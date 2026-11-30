@@ -1,0 +1,399 @@
+{
+  "reference_source": "independent assistant visual inspection; not human ground truth",
+  "blinded_to_original_model_answers": true,
+  "blinded_to_policy_ids": true,
+  "cases": [
+    {
+      "anonymous_case": "case01",
+      "annotation_status": "COMPLETE",
+      "source_image_sha256": {
+        "bird": "8aebb7816b48315fa45a9db399136e7a69fe923ffe7996069bd38bd6336126ed",
+        "human": "ea0f635c690008a5727e60e5fc3ec925d29ac9430ca457870cd92a1932f8c54c",
+        "robot": "02452bd515243b741b27ff0fa0a9401cbe0eca887d3c75d37fe9aee077656966"
+      },
+      "questions": {
+        "bag_on_pack_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [
+              "toiletry_bag"
+            ],
+            "status": "identified"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "A small teal handled toiletry bag visibly rests on the work tabletop in the human view; its bird projection identifies it."
+        },
+        "bags_on_ready_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [
+              "backpack"
+            ],
+            "status": "identified"
+          },
+          "evidence_views": [
+            "bird",
+            "human"
+          ],
+          "rationale": "The upright blue backpack rests on the separate narrow side table, with a matching bird ID projection. The other bag identities are visibly located away from this table."
+        },
+        "loose_items_on_pack_station": {
+          "scorable": false,
+          "reference": {
+            "ids": [],
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "No ordinary item has sufficiently clear visible tabletop support in the unobstructed area. The person hides the left portion; snack_cup and chocolate_bar projections near the table do not establish support, so an empty complete set cannot be scored."
+        },
+        "human_held_object": {
+          "scorable": false,
+          "reference": {
+            "id": null,
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "human",
+            "robot"
+          ],
+          "rationale": "The right hand appears empty, but the left hand is partly obscured against the body or table in these rear views. No held identity is established, and both hands are not sufficiently exposed for a visibly_empty reference."
+        }
+      }
+    },
+    {
+      "anonymous_case": "case02",
+      "annotation_status": "COMPLETE",
+      "source_image_sha256": {
+        "bird": "4030e94ec0526666f201aed67893faa4e12fd52d27f916d4eafc34016650e106",
+        "human": "d0bdc0e4f0060050bbdeacf7bdf3c405fb70b4e8639ced3a56c79c98ea4ed85e",
+        "robot": "f28302de002fc799e4c6e7c28bf62eb582034c8a676b196ba51c39ca048284cc"
+      },
+      "questions": {
+        "bag_on_pack_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [
+              "suitcase"
+            ],
+            "status": "identified"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "A large teal wheeled suitcase visibly rests on the work tabletop in the human and robot views; the bird label identifies it."
+        },
+        "bags_on_ready_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [],
+            "status": "none_visible"
+          },
+          "evidence_views": [
+            "bird",
+            "human"
+          ],
+          "rationale": "The separate narrow side-table top is visibly bare in the human view; no bag occupies it. Bird projections place the bags elsewhere."
+        },
+        "loose_items_on_pack_station": {
+          "scorable": false,
+          "reference": {
+            "ids": [
+              "crayons",
+              "reading_book"
+            ],
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "A small yellow/blue crayons packet and an upright green reading book are visibly supported on the left tabletop, with matching bird labels. The person and suitcase obscure other tabletop regions, so this is only a visible subset."
+        },
+        "human_held_object": {
+          "scorable": false,
+          "reference": {
+            "id": null,
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "human",
+            "robot"
+          ],
+          "rationale": "The right hand appears empty, but the left hand is partly obscured against the body or table in these rear views. No held identity is established, and both hands are not sufficiently exposed for a visibly_empty reference."
+        }
+      }
+    },
+    {
+      "anonymous_case": "case03",
+      "annotation_status": "COMPLETE",
+      "source_image_sha256": {
+        "bird": "df12c432c84b8d24b8d75a1ac5f2352bbe83cd8ce7fcde1bd82e753d0f6920d5",
+        "human": "5d155375137369d4cac11f28220533237973290147464c5b3539e4bcfe65b3f8",
+        "robot": "8360039a796110f586f90e4ee9c27f1571d5d6926d6e9e6be39fe2758d12769a"
+      },
+      "questions": {
+        "bag_on_pack_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [
+              "toiletry_bag"
+            ],
+            "status": "identified"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "A small teal handled toiletry bag visibly rests on the work tabletop in the human view; its bird projection identifies it."
+        },
+        "bags_on_ready_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [],
+            "status": "none_visible"
+          },
+          "evidence_views": [
+            "bird",
+            "human"
+          ],
+          "rationale": "The separate narrow side-table top is visibly bare in the human view; no bag occupies it. Bird projections place the bags elsewhere."
+        },
+        "loose_items_on_pack_station": {
+          "scorable": false,
+          "reference": {
+            "ids": [
+              "reading_book"
+            ],
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "An upright green reading book is visibly supported at the left rear tabletop and corresponds to the bird ID projection. The person hides much of the remaining table; the nearby crayons projection alone does not establish visible support or a complete set."
+        },
+        "human_held_object": {
+          "scorable": false,
+          "reference": {
+            "id": null,
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "human",
+            "robot"
+          ],
+          "rationale": "The right hand appears empty, but the left hand is partly obscured against the body or table in these rear views. No held identity is established, and both hands are not sufficiently exposed for a visibly_empty reference."
+        }
+      }
+    },
+    {
+      "anonymous_case": "case04",
+      "annotation_status": "COMPLETE",
+      "source_image_sha256": {
+        "bird": "b136dd66eb9c1937f5867deea900e8ac82d380ed24ce409bbd4a541e278d7116",
+        "human": "4b4b166319e6c92577599f3a34b6eab247c3c93c03041f7e7fdf27c97f7efd8b",
+        "robot": "b3b64b735d572dac3d05580899ee1a7fa60ca89559d3b4bb12a886ca22b1aa42"
+      },
+      "questions": {
+        "bag_on_pack_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [
+              "suitcase"
+            ],
+            "status": "identified"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "A large teal wheeled suitcase visibly rests on the work tabletop in the human and robot views; the bird label identifies it."
+        },
+        "bags_on_ready_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [
+              "backpack"
+            ],
+            "status": "identified"
+          },
+          "evidence_views": [
+            "bird",
+            "human"
+          ],
+          "rationale": "The upright blue backpack rests on the separate narrow side table, with a matching bird ID projection. The other bag identities are visibly located away from this table."
+        },
+        "loose_items_on_pack_station": {
+          "scorable": false,
+          "reference": {
+            "ids": [],
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "The suitcase and person obscure substantial tabletop area. No ordinary item is clearly supported in the exposed portion, but the hidden remainder prevents an empty-set reference."
+        },
+        "human_held_object": {
+          "scorable": false,
+          "reference": {
+            "id": null,
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "human",
+            "robot"
+          ],
+          "rationale": "The right hand appears empty, but the left hand is partly obscured against the body or table in these rear views. No held identity is established, and both hands are not sufficiently exposed for a visibly_empty reference."
+        }
+      }
+    },
+    {
+      "anonymous_case": "case05",
+      "annotation_status": "COMPLETE",
+      "source_image_sha256": {
+        "bird": "2a6ae440ea415340833c815b4bb78a96bb5e8d69849ba69979bf6c6b9edb764c",
+        "human": "f52f1a9d06d51aa3447a5719ec26db78814220321ba017792f7edd1ba938bb36",
+        "robot": "10a0d994280cfd584f67c7a00be4097f5cee641911e048756e0e5fb911f4f3e9"
+      },
+      "questions": {
+        "bag_on_pack_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [
+              "suitcase"
+            ],
+            "status": "identified"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "A large teal wheeled suitcase visibly rests on the work tabletop in the human and robot views; the bird label identifies it."
+        },
+        "bags_on_ready_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [],
+            "status": "none_visible"
+          },
+          "evidence_views": [
+            "bird",
+            "human"
+          ],
+          "rationale": "The separate narrow side-table top is visibly bare in the human view; no bag occupies it. Bird projections place the bags elsewhere."
+        },
+        "loose_items_on_pack_station": {
+          "scorable": false,
+          "reference": {
+            "ids": [
+              "crayons",
+              "reading_book"
+            ],
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "A small yellow/blue crayons packet and an upright green reading book are visibly supported on the left tabletop, with matching bird labels. The person and suitcase obscure other tabletop regions, so this is only a visible subset."
+        },
+        "human_held_object": {
+          "scorable": false,
+          "reference": {
+            "id": null,
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "human",
+            "robot"
+          ],
+          "rationale": "The right hand appears empty, but the left hand is partly obscured against the body or table in these rear views. No held identity is established, and both hands are not sufficiently exposed for a visibly_empty reference."
+        }
+      }
+    },
+    {
+      "anonymous_case": "case06",
+      "annotation_status": "COMPLETE",
+      "source_image_sha256": {
+        "bird": "df12c432c84b8d24b8d75a1ac5f2352bbe83cd8ce7fcde1bd82e753d0f6920d5",
+        "human": "5d155375137369d4cac11f28220533237973290147464c5b3539e4bcfe65b3f8",
+        "robot": "8360039a796110f586f90e4ee9c27f1571d5d6926d6e9e6be39fe2758d12769a"
+      },
+      "questions": {
+        "bag_on_pack_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [
+              "toiletry_bag"
+            ],
+            "status": "identified"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "A small teal handled toiletry bag visibly rests on the work tabletop in the human view; its bird projection identifies it."
+        },
+        "bags_on_ready_station": {
+          "scorable": true,
+          "reference": {
+            "ids": [],
+            "status": "none_visible"
+          },
+          "evidence_views": [
+            "bird",
+            "human"
+          ],
+          "rationale": "The separate narrow side-table top is visibly bare in the human view; no bag occupies it. Bird projections place the bags elsewhere."
+        },
+        "loose_items_on_pack_station": {
+          "scorable": false,
+          "reference": {
+            "ids": [
+              "reading_book"
+            ],
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "bird",
+            "human",
+            "robot"
+          ],
+          "rationale": "An upright green reading book is visibly supported at the left rear tabletop and corresponds to the bird ID projection. The person hides much of the remaining table; the nearby crayons projection alone does not establish visible support or a complete set."
+        },
+        "human_held_object": {
+          "scorable": false,
+          "reference": {
+            "id": null,
+            "status": "unknown"
+          },
+          "evidence_views": [
+            "human",
+            "robot"
+          ],
+          "rationale": "The right hand appears empty, but the left hand is partly obscured against the body or table in these rear views. No held identity is established, and both hands are not sufficiently exposed for a visibly_empty reference."
+        }
+      }
+    }
+  ]
+}

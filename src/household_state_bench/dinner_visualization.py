@@ -3,20 +3,140 @@
 Reuse common camera geometry and layout without changing the family protocol.
 These progress overlays are viewer-only and are never model input images.
 """
+from copy import deepcopy
 import hashlib
 import json
 import math
 from pathlib import Path
 
 
+PUBLIC_DINNER_STATIONS = ('fridge', 'input_counter', 'sink', 'chopping_board', 'stove', 'cupboard', 'dining_table')
+RAW_VIEW_ORDER = ('bird', 'human', 'robot')
+
+
+def public_station_camera_plan(stations):
+    """Freeze a station-only candidate PLAN; do not select/render it here.
+
+    A 90-degree horizontal FOV/4:3 aspect is only a planning assumption. Actual
+    projection, hood rays, complete dining-surface bounds and readable contents
+    must be checked in a new native run before replacing the current bird. This
+    intentionally isolates raw pre/post capture from an unverified camera change.
+    """
+    if set(stations) != set(PUBLIC_DINNER_STATIONS):
+        raise ValueError('Exact public static dinner-station anchors required')
+    fixed = {}
+    for key in PUBLIC_DINNER_STATIONS:
+        point = tuple(float(v) for v in stations[key])
+        if len(point) != 3 or not all(math.isfinite(v) for v in point):
+            raise ValueError('Three finite coordinates required per public station')
+        fixed[key] = point
+    lower = [min(p[i] for p in fixed.values()) for i in range(3)]
+    upper = [max(p[i] for p in fixed.values()) for i in range(3)]
+    center = [(lower[i] + upper[i]) / 2 for i in range(3)]
+    margin = .9
+    height = max((upper[0] - lower[0] + 2 * margin) / 2,
+                 (upper[2] - lower[2] + 2 * margin) / 1.5) * 1.15
+    return dict(status='UNVALIDATED_CANDIDATE_PLAN_NOT_APPLIED', selected_at_setup=False,
+        source='PUBLIC_FIXED_STATION_ANCHORS_ONLY', public_station_anchors={k:list(v) for k,v in fixed.items()},
+        candidate=dict(eye=[center[0], upper[1] + height, center[2]],
+                       target=[center[0], center[1], center[2] + .01]),
+        assumed_horizontal_fov_degrees=90, assumed_aspect_ratio=4/3,
+        anchor_padding_m=margin, full_dining_surface_bounds_supplied=False,
+        native_occlusion_tested=False, pot_contents_readability='UNVALIDATED',
+        implementation_scope='Current bird remains unchanged; apply only after actual full-surface projection and hood/content-ray review.')
+
+
+def audit_public_station_projection(stations, camera):
+    """Audit actual saved projection; anchors in frame do not prove visibility."""
+    from .family_visualization import project_world
+    if not {'view', 'projection', 'width', 'height'} <= set(camera):
+        return dict(status='UNVALIDATED_MISSING_ACTUAL_CAMERA_MATRICES', all_station_anchors_in_frame=None,
+                    full_dining_surface_in_frame=None, native_occlusion_tested=False,
+                    pot_contents_readability='UNVALIDATED')
+    projected = {key:project_world(point, camera) for key,point in stations.items()}
+    return dict(status='ACTUAL_ANCHOR_PROJECTION_ONLY_NOT_READABILITY_PASS', station_anchors=projected,
+                all_station_anchors_in_frame=all(p['on_screen'] for p in projected.values()),
+                full_dining_surface_in_frame=None, native_occlusion_tested=False,
+                pot_contents_readability='UNVALIDATED_NO_CONTENTS_RAY_OR_PIXEL_TEST')
+
+
 class DinnerRecorder:
-    def __init__(self, sim, objects, jobs, workflow, out, repo, *, ingredients, settings, containers):
+    def __init__(self, sim, objects, jobs, workflow, out, repo, *, ingredients, settings, containers,
+                 public_static_stations=None):
         self.sim, self.objects, self.jobs, self.flow = sim, objects, jobs, workflow
         self.out, self.repo = Path(out), Path(repo)
         self.ingredients, self.settings, self.containers = ingredients, settings, containers
         self.visualizers, self.records, self.frame_id = {}, [], 0
         self.metadata = (self.out / 'frame_metadata.jsonl').open('x', encoding='utf-8')
         self.samples = set()
+        self.overhead = dict(eye=[-8.8, 13.3, -4.6], target=[-8.8, .3, -4.59])
+        self.public_stations = {} if public_static_stations is None else deepcopy(public_static_stations)
+        self.camera_plan = None if not self.public_stations else public_station_camera_plan(self.public_stations)
+        if self.camera_plan:
+            self.camera_plan['actual_fixed_bird'] = deepcopy(self.overhead)
+            with (self.out / 'dinner_bird_camera_plan.json').open('x', encoding='utf-8') as stream:
+                json.dump(self.camera_plan, stream, indent=2, allow_nan=False)
+        self._previous_recorded_raw = None
+        self._ready_transition_recorded = False
+
+    def save_raw_triplet(self, name, raw_capture, *, tick, native_time_seconds, frame_id, qa_only=False):
+        """Write exactly three uncomposited images; phase names are operator QA."""
+        if name in self.samples:
+            raise ValueError('Dinner raw sample already preserved: ' + name)
+        if set(raw_capture['frames']) != set(RAW_VIEW_ORDER) or set(raw_capture['cameras']) != set(RAW_VIEW_ORDER):
+            raise ValueError('Exactly three same-tick native views required')
+        directory = self.out / 'raw_view_samples' / name
+        directory.mkdir(parents=True, exist_ok=False)
+        hashes = {}
+        for view in RAW_VIEW_ORDER:
+            path = directory / (view + '.png')
+            raw_capture['frames'][view].save(path)
+            hashes[view] = hashlib.sha256(path.read_bytes()).hexdigest()
+        metadata = dict(tick=int(tick), native_time_seconds=float(native_time_seconds), frame_id=int(frame_id),
+            cameras=raw_capture['cameras'], sha256=hashes, model_request_sent=False, viewer_overlay=False,
+            operator_phase_sampling_only=bool(qa_only), phase_names_are_model_input=False,
+            native_readability_status='UNVALIDATED',
+            current_object_center_projections=deepcopy(raw_capture.get('projected_labels', [])),
+            object_projection_scope='Current center projection only; not object extent, native occlusion or readable content proof.',
+            fixed_public_station_projection=audit_public_station_projection(self.public_stations, raw_capture['cameras']['bird'])
+                if self.public_stations else None)
+        with (directory / 'metadata.json').open('x', encoding='utf-8') as stream:
+            json.dump(metadata, stream, indent=2, allow_nan=False)
+        self.samples.add(name)
+        return dict(directory=str(directory.relative_to(self.out)), tick=int(tick),
+                    native_time_seconds=float(native_time_seconds), frame_id=int(frame_id), sha256=hashes)
+
+    def observe_ready_boundary(self, capture, *, tick, native_time_seconds, frame_id, ready,
+                               record, final_hold):
+        """Retain last actual pre-ready frame, then first actual post-ready frame.
+
+        Readiness only triggers operator sampling. It never enters camera
+        eye/target choice, raw pixels, public captions or a model request.
+        Stills/final holds cannot replace the prior recorded simulation frame.
+        """
+        if not record or final_hold:
+            return
+        previous = self._previous_recorded_raw
+        if ready and not self._ready_transition_recorded:
+            before = None
+            if previous is not None and previous['ready'] is False:
+                before = self.save_raw_triplet('before_meal_ready', previous['capture'],
+                    tick=previous['tick'], native_time_seconds=previous['time'], frame_id=previous['frame_id'], qa_only=True)
+            after = self.save_raw_triplet('after_meal_ready', capture, tick=tick,
+                native_time_seconds=native_time_seconds, frame_id=frame_id, qa_only=True)
+            receipt = dict(status='CAPTURED_NOT_READABILITY_VALIDATED' if before else 'MISSING_PRE_READY_RECORDED_FRAME',
+                operator_only=True, model_input=False, readiness_used_for_camera_selection=False,
+                sampling_boundary='last recorded non-ready frame / first recorded ready frame; not sub-tick event images',
+                before=before, after=after, native_readability_status='UNVALIDATED',
+                public_camera_plan_applied=False)
+            with (self.out / 'meal_ready_triplet_qa.json').open('x', encoding='utf-8') as stream:
+                json.dump(receipt, stream, indent=2, allow_nan=False)
+            self._ready_transition_recorded = True
+        self._previous_recorded_raw = dict(
+            capture=dict(frames={key:capture['frames'][key].copy() for key in RAW_VIEW_ORDER},
+                         cameras=deepcopy(capture['cameras']), projected_labels=deepcopy(capture.get('projected_labels', []))),
+            tick=int(tick), time=float(native_time_seconds),
+            frame_id=int(frame_id), ready=bool(ready))
 
     def actor(self, uid):
         actor = self.sim.agents_mgr[uid].articulated_agent
@@ -126,7 +246,7 @@ class DinnerRecorder:
                   for k, o in self.objects.items() if float(o.translation[1]) > -20]
         working = self.flow.washing_object or self.flow.chopping_object
         capture = capture_native_views(self.sim, robot=self.actor(0), human=self.actor(1),
-            overhead=dict(eye=[-8.8, 13.3, -4.6], target=[-8.8, .3, -4.59]), labels=labels,
+            overhead=self.overhead, labels=labels,
             human_work_target=list(self.objects[working].translation) if working else None,
             visualizers=self.visualizers, occlusion_test=self.clear)
         self.visualizers = capture['visualizers']
@@ -134,6 +254,8 @@ class DinnerRecorder:
             self.frame_current_work(capture, working)
         if float(self.sim.get_world_time()) != before:
             raise RuntimeError('Dinner cameras advanced the native world')
+        self.observe_ready_boundary(capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id,
+                                    ready=self.flow.meal_ready, record=record, final_hold=final_hold)
         current = dict(tick=int(tick), native_time_seconds=before, frame_id=self.frame_id,
             final_hold=bool(final_hold), robot_action=self.action(0), human_action=self.action(1),
             captions=['Static wash/chop, semantic preparation and cooking.',
@@ -159,16 +281,7 @@ class DinnerRecorder:
         sample = 'initial' if tick == 0 else ('wash' if self.flow.washing_object else
                  'chop' if self.flow.chopping_object else 'cooking' if self.flow.cooking else None)
         if sample and sample not in self.samples:
-            directory = self.out / 'raw_view_samples' / sample
-            directory.mkdir(parents=True, exist_ok=False)
-            hashes = {}
-            for name, raw in capture['frames'].items():
-                p = directory / (name + '.png'); raw.save(p)
-                hashes[name] = hashlib.sha256(p.read_bytes()).hexdigest()
-            (directory / 'metadata.json').write_text(json.dumps(dict(
-                tick=tick, native_time_seconds=before, cameras=capture['cameras'],
-                sha256=hashes, model_request_sent=False, viewer_overlay=False), indent=2), encoding='utf-8')
-            self.samples.add(sample)
+            self.save_raw_triplet(sample, capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id)
         metadata = dict(current, cameras=capture['cameras'], contains_demo_overlay=True, model_input=False)
         if record:
             self.metadata.write(json.dumps(metadata) + '\n'); self.metadata.flush()

@@ -16,10 +16,10 @@ class DecisionLimitReached(RuntimeError):
 
 
 def select_public_protocol(condition, requested=None):
-    """Preserve automatic V2/V3 defaults; V4 is an explicit image-only control."""
+    """Preserve V2/V3 defaults; V4 image-only and V5 joint controls are explicit."""
     version=requested if requested is not None else('v3'if condition=='native_state_diagnostic'else'v2')
     allowed={'v2':{'identity_captioned','raw_vision','current_caption'},
-             'v3':{'native_state_diagnostic'},'v4':{'identity_captioned'}}
+             'v3':{'native_state_diagnostic'},'v4':{'identity_captioned'},'v5':{'native_state_diagnostic'}}
     if version not in allowed or condition not in allowed[version]:
         raise ValueError('Unsupported protocol/condition pair: '+str(version)+' / '+str(condition))
     return version

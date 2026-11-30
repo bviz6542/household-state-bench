@@ -21,8 +21,8 @@ def main():
     parser.add_argument('--private-policy',default='private_priority_01',
                         choices=['private_priority_01','private_priority_02','private_priority_03'])
     parser.add_argument('--condition',default='identity_captioned',choices=['identity_captioned','raw_vision','current_caption','native_state_diagnostic'])
-    parser.add_argument('--protocol-version',choices=['v2','v3','v4'],default=None,
-                        help='Omit for V2 images/captions or V3 native-state diagnostic; V4 requires identity_captioned')
+    parser.add_argument('--protocol-version',choices=['v2','v3','v4','v5'],default=None,
+                        help='Default V2 images/captions or V3 native-state diagnostic; V4 image-only rules; V5 privileged joint control')
     parser.add_argument('--max-seconds',type=float,default=500.)
     parser.add_argument('--max-decisions',type=int,default=64)
     parser.add_argument('--wait-seconds',type=float,default=1.)
@@ -63,6 +63,9 @@ def main():
         if protocol_version=='v4':
             snapshot_paths+=('benchmark/scenarios/family_travel_packing_v2/inference_protocol_v4.json',
                              'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v4.json')
+        if protocol_version=='v5':
+            snapshot_paths+=('benchmark/scenarios/family_travel_packing_v2/inference_protocol_v5.json',
+                             'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v5.json')
         for relative in snapshot_paths:
             source=root/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(source.read_bytes())

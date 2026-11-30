@@ -476,7 +476,10 @@ def _execute(args):
 
     from .dinner_visualization import DinnerRecorder
     recorder= DinnerRecorder(sim, objects, jobs, workflow, out, args.repo,
-        ingredients=ingredients, settings=settings, containers=containers)
+        ingredients=ingredients, settings=settings, containers=containers,
+        public_static_stations={key:list(stations[source]) for key,source in (
+            ('fridge','fridge'),('input_counter','input_counter'),('sink','sink'),
+            ('chopping_board','chopping_board'),('stove','pot'),('cupboard','storage'),('dining_table','dining_table'))})
     def frame(final_hold=False,record=False):
         return recorder.capture(tick=tick, final_hold=final_hold,record=record)
 

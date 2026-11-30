@@ -108,3 +108,37 @@ planning failure. Conversely, an incorrect/uncertain answer can motivate a
 grounding diagnostic, but six selected final frames cannot establish a general
 perception deficit. Keep these conclusions separate from cooperation performance
 and from any future learning intervention.
+
+## CPU source resolver
+
+`scripts/resolve_family_observation_probe.py` implements source binding only:
+
+```bash
+python scripts/resolve_family_observation_probe.py \
+  --source-root /home/users/junwoojung/household-state-bench \
+  --out /absolute/fresh/observation-source-bundle
+```
+
+An optional `--plan` selects the predeclared plan file. The resolver requires
+closed source batches, matches metadata/image/request hashes and the exact
+pre-query ACK prefix, and snapshots the source JSON bytes under `operator/`.
+It does not create native support/ownership GT or infer visibility from private
+contexts. Missing/infrastructure cases are explicit skips; binding mismatches
+require review. An existing output directory is never reused, and output cannot
+be placed inside a selected immutable source batch.
+
+Eligible slots appear as `case01/` through `case06/`, retaining fixed slot numbers
+when another case is skipped. Each contains only `image1.png`–`image3.png` copied
+byte-for-byte, `prompt.json` and `prompt.txt`. The public prompt has the five
+whitelisted context fields, the exact prior ACK block and four questions; it
+omits original action instructions, case paths, policy labels, private contexts
+and original answers. Camera metadata and source mapping remain operator-only;
+the resolver does not assume equal cameras or visibility across the six cases.
+
+`resolved_manifest.json` freezes input hashes and records
+`annotation_status: PENDING`, `model_requests: 0` and
+`model_query_permitted: false`. `operator/annotation_manifest.template.json`
+contains blank references/visibility fields for subsequent blind annotation.
+Freeze a separately reviewed completed annotation manifest before any future
+probe query. Successful source resolution alone neither runs nor authorizes a
+model request.

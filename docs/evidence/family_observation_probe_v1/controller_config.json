@@ -1,0 +1,20 @@
+{
+  "repo": "/home/users/junwoojung/household-state-bench",
+  "model_root": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "download_verification": "/home/users/junwoojung/household-state-bench/outputs/operator_records/qwen27b_download_v1/verification.json",
+  "runtime_mode": "existing_cpu_verified",
+  "runtime_verification": "/home/users/junwoojung/household-state-bench/outputs/operator_records/qwen27b_existing_runtime_probe_v1/verification_with_interpreter_identity.json",
+  "runtime_verification_sha256": "3ebcb0a2a3d4fc96662ac3d44bebf32b022ecc8e334808b8a001b2a1eccec808",
+  "reference_audit": "/home/users/junwoojung/household-state-bench/outputs/family_reference_run08/independent_audit.json",
+  "reference_audit_sha256": "b6ccf23df105980e654e4ebe917c57ba8eb9eeb60174f383ede64ea8d6a7ce86",
+  "tag": "family_observation_probe_v1",
+  "output": "/home/users/junwoojung/household-state-bench/outputs/family_observation_probe_v1",
+  "resolved_manifest": "/home/users/junwoojung/household-state-bench/outputs/family_observation_probe_sources_v1/resolved_manifest.json",
+  "resolved_manifest_sha256": "f6e31badeb24ace5c2848f3c0f2fb4452b51bcc3e1c925e66ad44106f1a52e0b",
+  "annotation_manifest": "/home/users/junwoojung/household-state-bench/outputs/operator_records/family_observation_probe_annotations_v1.json",
+  "annotation_manifest_sha256": "e657b9934db5077d1448b98bc2154af5e0de0e65c0e9d3f271c480f7db06b828",
+  "port": 8845,
+  "readiness_timeout_seconds": 7200,
+  "server_startup_timeout_seconds": 1800,
+  "query_timeout_seconds": 180
+}

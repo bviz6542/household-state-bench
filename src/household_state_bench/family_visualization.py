@@ -530,7 +530,7 @@ def audit_frame_sequence(records):
 
 
 def _inference_protocol_path(version="v1"):
-    names={"v1":"inference_protocol.json","v2":"inference_protocol_v2.json","v3":"inference_protocol_v3.json","v4":"inference_protocol_v4.json"}
+    names={"v1":"inference_protocol.json","v2":"inference_protocol_v2.json","v3":"inference_protocol_v3.json","v4":"inference_protocol_v4.json","v5":"inference_protocol_v5.json"}
     if version not in names:
         raise ValueError("Unknown public inference protocol version")
     return Path(__file__).parent / "data/scenarios/family_travel_packing_v2" / names[version]
@@ -600,6 +600,8 @@ def export_model_input_sample(output_dir, views, public_current, *, condition="i
         condition = "raw_vision"
     if protocol_version=="v4" and condition!="identity_captioned":
         raise ValueError("V4 public-mechanics control requires identity_captioned without native state assistance")
+    if protocol_version=="v5" and condition!="native_state_diagnostic":
+        raise ValueError("V5 joint control requires the explicitly privileged native_state_diagnostic condition")
     if condition not in protocol["conditions"]:
         raise ValueError("Unknown inference sample condition")
     current = _public(public_current)
@@ -614,13 +616,13 @@ def export_model_input_sample(output_dir, views, public_current, *, condition="i
         identity_image, rendered = caption_bird_identities(views, object_ids=protocol["object_ids"],
                                                          font_path=font_path,
                                                          public_region_ids=protocol.get("public_region_ids",()))
-        if protocol_version in ("v2","v3","v4"):
+        if protocol_version in ("v2","v3","v4","v5"):
             counts={key:sum(row["id"]==key for row in rendered)for key in protocol["public_region_ids"]}
             if any(count!=1 for count in counts.values()):
-                raise ValueError("V2/V3/V4 captioned inputs require all three actual projected public regions exactly once")
+                raise ValueError("V2/V3/V4/V5 captioned inputs require all three actual projected public regions exactly once")
     prompt = protocol["neutral_prompt"]
     if identity_image is not None:
-        if protocol_version in ("v2","v3","v4"):
+        if protocol_version in ("v2","v3","v4","v5"):
             prompt += "\n\nIMAGE CONDITION\nThe bird image adds current object/actor IDs and the three fixed public region IDs at projected native positions. Region names identify locations, not bag readiness, a preferred action, or future human order."
         else:
             prompt += "\n\nIMAGE CONDITION\nThe bird image adds only current object/actor ID labels at projected native positions. These labels give identity, not a preferred action or future human order."
@@ -671,16 +673,18 @@ def export_model_input_sample(output_dir, views, public_current, *, condition="i
                 "model_response_present": False, "future_human_plan_included": False,
                 "native_capture_truth_verified_by_exporter": False,
                 "free_text_caption_truth_verified_by_exporter": False}
-    if protocol_version in ("v2","v3","v4"):
+    if protocol_version in ("v2","v3","v4","v5"):
         metadata["protocol_version"]=protocol_version
         metadata["public_region_captions"]=[row for row in rendered if row["id"]in protocol["public_region_ids"]]
-    if protocol_version=="v3":
+    if protocol_version in ("v3","v5"):
         metadata["privileged_current_state"]=condition=="native_state_diagnostic"
         if condition=="native_state_diagnostic":
             metadata["native_state_diagnostic_facts"]=caption_facts
             metadata["current_caption_facts"]=None
     if protocol_version=="v4":
         metadata["privileged_current_state"]=False
+        metadata["public_mechanics_control"]=True
+    if protocol_version=="v5":
         metadata["public_mechanics_control"]=True
     (out / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"output": str(out), "condition": condition, "image_count": 3,

@@ -128,3 +128,27 @@ Native integration and its [scoped evidence](family_native_reference.md) are
 separate from these pure contracts. One primary family reference has now passed;
 other policy/layout variants and model evaluation require their own evidence.
 
+## Check what the model can observe before explaining a failure
+
+List global task mechanics separately from the hidden human variation: capacity,
+slot reservation/release, exclusive ownership and what WAIT advances. Record
+whether time/decision budgets are public. Version an information control instead
+of silently adding a missing rule to an earlier run.
+
+Inspect the actual exported image triplets at meaningful decision boundaries.
+A projected ID near a table does not establish visible support, and an internal
+active object or reserved slot is not visual ground truth. Mark hidden hands,
+partly occluded surfaces and uncertain identities explicitly; either improve a
+public camera rule or declare the intended partial observability and memory.
+Do not assign a definite visual error to an unscorable question.
+
+For a small observation diagnostic, freeze source PNG/ACK/event boundaries and
+independent annotations before reading the new responses. State whether the
+reference was inspected by an assistant or a person. Keep strict output-format
+failures, qualitative raw claims and task outcomes separate. The
+[family selected-frame probe](family_observation_probe_plan.md) is a worked
+example, not a task-performance score or a template for revealing hidden GT.
+For changing appearances, preserve actual raw pre/post images as well as the
+full video; [dinner's current gate](dinner_meal_cue_run04.md) illustrates why a
+successful scripted rollout does not establish cue readability.
+

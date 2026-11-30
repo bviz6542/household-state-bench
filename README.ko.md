@@ -16,6 +16,9 @@
 공통 규칙 누락을 확인해 [두 규칙만 공개한 별도 대조실험](docs/family_public_rules_v1_results.md)도
 192회·성공 0/3으로 완료했다. 세 조건 합계 576회 평가이며 학습은 0회다.
 작은 진단 실험으로 일반적인 벤치마크 성능을 추정할 수는 없다.
+추가 [현재 화면 진단 6회](docs/family_observation_probe_v1_results.md)는 모두 응답했으나
+JSON 형식 검사에는 통과하지 못했다. 원문의 가방 위치 주장과 가림·판독의 한계를
+별도로 기록했고, 이를 추가 과제 실패나 학습 결과로 세지 않는다.
 [Qwen 평가 adapter](docs/family_qwen_evaluation.md)와 [세 정책 pilot controller](docs/family_qwen_pilot.md)는
 실험용 source와 검증된 모델·runtime을 사용하며 실제 GPU 추론이 확인됐다.
 과거 고정 순서 8개는 현재 실행 정책과 구분해 보존한다. 나머지 네 과제의 정의는 기존 상태로 보존한다.

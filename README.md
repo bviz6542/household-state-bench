@@ -35,6 +35,10 @@ also completed 192 calls and 0/3 tasks. No training occurred. A new
 [public-mechanics control](docs/family_public_rules_v1_results.md) also completed
 192 calls and 0/3 tasks. Together these are 576 evaluation calls, zero training;
 they are small diagnostic pilots, not general benchmark estimates.
+Six additional [selected-frame state queries](docs/family_observation_probe_v1_results.md)
+returned responses, all rejected by the strict JSON format rule. Their raw bag
+location claims and partial assistant visual references are reported separately;
+they add no task trials or training steps.
 The experimental [Qwen adapter](docs/family_qwen_evaluation.md) and
 [three-pilot controller](docs/family_qwen_pilot.md) are source-available; actual
 the model download/runtime gates have passed and actual GPU inference is established. The earlier two-bin case and

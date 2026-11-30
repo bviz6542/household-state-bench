@@ -1,0 +1,41 @@
+{
+  "anonymous_case": "case03",
+  "model_requests": 1,
+  "output_repaired": false,
+  "task_success_scored": false,
+  "request_sha256": "ad9d3ce77357f6ee5cf1915b93da4fb30cd53b77a961d83c0436164d0e101b51",
+  "images": [
+    {
+      "view": "bird",
+      "sha256": "df12c432c84b8d24b8d75a1ac5f2352bbe83cd8ce7fcde1bd82e753d0f6920d5",
+      "size": [
+        1200,
+        900
+      ]
+    },
+    {
+      "view": "human",
+      "sha256": "5d155375137369d4cac11f28220533237973290147464c5b3539e4bcfe65b3f8",
+      "size": [
+        776,
+        400
+      ]
+    },
+    {
+      "view": "robot",
+      "sha256": "8360039a796110f586f90e4ee9c27f1571d5d6926d6e9e6be39fe2758d12769a",
+      "size": [
+        776,
+        400
+      ]
+    }
+  ],
+  "raw_text": "```json\n{\n  \"bag_on_pack_station\": {\n    \"evidence_views\": [\n      \"bird\",\n      \"human\",\n      \"robot\"\n    ],\n    \"ids\": [\n      \"backpack\"\n    ],\n    \"status\": \"identified\"\n  },\n  \"bags_on_ready_station\": {\n    \"evidence_views\": [\n      \"bird\"\n    ],\n    \"ids\": [],\n    \"status\": \"none_visible\"\n  },\n  \"loose_items_on_pack_station\": {\n    \"evidence_views\": [\n      \"bird\",\n      \"human\",\n      \"robot\"\n    ],\n    \"ids\": [\n      \"handheld_game\"\n    ],\n    \"status\": \"identified\"\n  },\n  \"human_held_object\": {\n    \"evidence_views\": [\n      \"human\",\n      \"robot\"\n    ],\n    \"id\": null,\n    \"status\": \"visibly_empty\"\n  }\n}\n```",
+  "image_groups": 3,
+  "prompt_token_count": 2806,
+  "finish_reason": "stop",
+  "format_status": "FORMAT_ERROR",
+  "format_error": "Expecting value: line 1 column 1 (char 0)",
+  "status": "RESPONSE_RECEIVED",
+  "wall_seconds": 25.539911872940138
+}

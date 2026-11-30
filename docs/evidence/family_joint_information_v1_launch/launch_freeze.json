@@ -1,0 +1,54 @@
+{
+  "source_sha256": {
+    "assets/family_reference_context_v1.json": "05586f3544d13488820439b5d23ec9ff02b284d47415254ad1d16e36ff4a3a6b",
+    "assets/family_travel_packing_v2.json": "1b905e07858b8bb54ff1018d64b382d7a27ddba50ab2e1d1ab1e3a930d2ce67b",
+    "benchmark/scenarios/family_travel_packing_v2/inference_protocol_v3.json": "e0154364e990ce6e043ff758c5f90b56faaa5f29930e8176321af49ea8b4b79e",
+    "benchmark/scenarios/family_travel_packing_v2/inference_protocol_v5.json": "0e013c5895c15af3c5176af270c9fc481102f37c9f9884d479d07e7f3b8bb626",
+    "scripts/run_family_qwen.py": "396805e11cd4843674b0ecce33a846683610d5cc52efe792ec93cf85691abddd",
+    "scripts/run_family_qwen_pilot.py": "f33d85cb6ab97b4b1633d701e2e77603498e8911b55411049e3d8e05be2cf599",
+    "scripts/serve_family_qwen.py": "f9a10c6f496e6c0dbd3b90486211490acd2990e0e4d71915a379ac4277559440",
+    "src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol.json": "fd682c425056d65a4718198a0d54af74626aed4bd6be927f8f8f01d2126f2762",
+    "src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v2.json": "7bdccad2ffd45472171b45ebad171f832e716f25c04ff3ff448ebc7aef4d6da1",
+    "src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v3.json": "e0154364e990ce6e043ff758c5f90b56faaa5f29930e8176321af49ea8b4b79e",
+    "src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v5.json": "0e013c5895c15af3c5176af270c9fc481102f37c9f9884d479d07e7f3b8bb626",
+    "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+    "src/household_state_bench/family_observable_state.py": "3ec9571b26d81cc1c76ed2b20e13d7b6e085b95e29caacef39fce9790798c7f1",
+    "src/household_state_bench/family_qwen_policy.py": "ac918081440952b121f78a65f317042a3c208a30e0dfe2a0bbd3d86cf6d064b6",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/family_workflow.py": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_family_qwen.py": "2966df24c81d0d4ac1012f2ea1d5f53fe765ccc20350d094bc6964fe0e4b00b1",
+    "src/household_state_bench/native_family_reference.py": "737b320a3e0af189723fe743b67cfaaaf99913e7ebd9240e9bc1d0c16ab09026",
+    "src/household_state_bench/native_family_world.py": "004e000639bcbfda879d853da4dd480b75d365bc931afba48d03de0fe81cdf9b",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+  },
+  "reference_audit_sha256": "b6ccf23df105980e654e4ebe917c57ba8eb9eeb60174f383ede64ea8d6a7ce86",
+  "download_receipt_sha256": "a11dcc690cf7c3714e6c139d2cbc98f19d9f5c276745d18f2f3351b2cd4a41b5",
+  "runtime_receipt_sha256": "3ebcb0a2a3d4fc96662ac3d44bebf32b022ecc8e334808b8a001b2a1eccec808",
+  "parent": {
+    "pid": 3789244,
+    "start_tick": 55395092,
+    "argv": [
+      "/usr/bin/python3",
+      "/home/users/junwoojung/household-state-bench/scripts/run_family_qwen_pilot.py",
+      "--config",
+      "/home/users/junwoojung/household-state-bench/outputs/operator_records/family_qwen_rules_state_diagnostic_v1_config.json"
+    ]
+  },
+  "tag": "family_qwen27b_rules_state_diagnostic_v1",
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "policies": [
+    "private_priority_01",
+    "private_priority_02",
+    "private_priority_03"
+  ],
+  "seeds": [
+    104610071,
+    104610072,
+    104610073
+  ],
+  "public_protocol_version": "v5",
+  "observation_condition": "native_state_diagnostic"
+}

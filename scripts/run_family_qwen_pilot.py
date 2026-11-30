@@ -216,10 +216,13 @@ def public_protocol_gate(config):
     condition=config['condition']
     version=config.get('protocol_version')
     if version is None:version='v3'if condition=='native_state_diagnostic'else'v2'
-    allowed={'v2':{'identity_captioned','current_caption'},'v3':{'native_state_diagnostic'},'v4':{'identity_captioned'}}
+    allowed={'v2':{'identity_captioned','current_caption'},'v3':{'native_state_diagnostic'},'v4':{'identity_captioned'},'v5':{'native_state_diagnostic'}}
     require(version in allowed and condition in allowed[version],'Unsupported pilot protocol/condition pair')
     if version=='v4':
         require(config.get('observation_assistance','none')=='none','V4 is an image-only static-rules control, not native state assistance')
+    if version=='v5':
+        require(config.get('observation_assistance')=='PRIVILEGED_NATIVE_CURRENT_STATE_ASSISTANCE',
+                'V5 joint control requires explicit privileged native current-state assistance')
     return version
 
 
@@ -237,6 +240,9 @@ def source_hashes(repo, protocol_version=None):
     if protocol_version=='v4':
         paths+=[repo/'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v4.json',
                 repo/'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v4.json']
+    if protocol_version=='v5':
+        paths+=[repo/'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v5.json',
+                repo/'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v5.json']
     return {str(path.relative_to(repo)):sha(path) for path in sorted(set(paths))}
 
 

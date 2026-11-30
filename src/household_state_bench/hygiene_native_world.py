@@ -33,9 +33,21 @@ class HygieneWorld:
         import numpy as np
         import magnum as mn
         import habitat_sim as hs
+        import habitat_sim.scene  # Explicit selected module for pre-Env byte matching.
         from .native_runtime_adapter import build_scene_survey_dataset, write_survey_dataset, initialize_native_scene
         from .family_visualization import capture_native_views, compose_frame
         from .hygiene_workflow import ITEMS, MAP, HygieneWorkflow
+        from .native_mesh_frames import verify_loaded_descriptor_binding
+        if not frozen:raise ValueError('Exact reviewed SDK metadata/actual-parent-exit freeze required')
+        plan=frozen['plan']
+        api_docs={}
+        for key in ('mesh_frame_api_metadata','mesh_frame_api_launch'):
+            raw=Path(plan[key]).read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=plan[key+'_sha256']:raise ValueError('Descriptor raw-file pin changed before SDK use')
+            (self.out/(key+'.json')).write_bytes(raw);api_docs[key]=json.loads(raw)
+        api_metadata=api_docs['mesh_frame_api_metadata'];api_launch=api_docs['mesh_frame_api_launch']
+        self.mesh_frame_sdk_binding=verify_loaded_descriptor_binding(api_metadata,api_launch)
+        self.write('loaded_mesh_frame_sdk_binding.json',self.mesh_frame_sdk_binding.records)
         (self.out/'frames').mkdir();(self.out/'inputs').mkdir()
         self.np,self.mn,self.hs=np,mn,hs;self.tick=0;self.dt=.1;self.events=[];self.visualizers={}
         self.capture,self.compose=capture_native_views,compose_frame
@@ -56,6 +68,7 @@ class HygieneWorld:
         self.start_world_time=float(self.sim.get_world_time())
         manifest=json.loads((self.repo/'assets/after_work_hygiene_v1.json').read_text(encoding='utf-8'))
         self.rows={x['id']:x for x in manifest['assets']};self.items={};self.fixtures={};self.region={}
+        self.frame_bindings={};self.frame_diagnostics={}
         task=next(x for x in json.loads((self.repo/'benchmark/definitions/private_tasks.json').read_text(encoding='utf-8')) if x['case_id']=='9502')
         self.furniture={x['id']:self.lookup(x['handles'][0]) for x in task['locations']}
         for key,row in self.layout['fixtures'].items():
@@ -127,7 +140,31 @@ class HygieneWorld:
         native_id=manager.register_template(attr,'hygiene_'+key)
         obj=self.rom.add_object_by_template_id(native_id)
         obj.motion_type=self.hs.physics.MotionType.KINEMATIC
+        from .hygiene_frames import measure_native_frame,FrameBindingError
+        attributes={}
+        for field in ('com','compute_COM_from_shape','scale','mass','margin','orient_up','orient_front','render_asset_handle','collision_asset_handle'):
+            try:
+                value=getattr(attr,field)
+                if isinstance(value,(str,bool)) or value is None:attributes[field]=value
+                elif hasattr(value,'__iter__'):attributes[field]=[float(x) for x in value]
+                else:attributes[field]=float(value)
+            except (AttributeError,TypeError,ValueError,RuntimeError) as error:attributes[field]=dict(available=False,error=repr(error))
+        attributes['runtime_overrides']=dict(compute_COM_from_shape=False,COM=[0,0,0],margin=.001)
+        try:
+            binding=measure_native_frame(obj,mesh.read_bytes(),
+                anchors=dict(grip=row.get('grip_local_m'),tip=row.get('tip_local_m')),template_attributes=attributes,
+                descriptor_binding=self.mesh_frame_sdk_binding)
+        except FrameBindingError as error:
+            self.frame_diagnostics[key]=error.diagnostics
+            self.write('native_asset_frame_diagnostics.json',self.frame_diagnostics)
+            raise
+        self.frame_bindings[key]=binding;self.frame_diagnostics[key]=binding
+        self.write('native_asset_frame_diagnostics.json',self.frame_diagnostics)
         return obj
+
+    def anchor_body(self,key,name):
+        from .hygiene_frames import bound_anchor
+        return bound_anchor(self.frame_bindings[key],name)
 
     def surface_y(self,obj,point):
         ids={int(obj.object_id)}
@@ -193,6 +230,7 @@ class HygieneWorld:
                 if self.np.all(depth>.001):overlaps.append(dict(items=[a,b],world_AABB_overlap_m=depth.tolist()))
         return dict(**{'pass':all(x['native_support'] for x in rows) and not overlaps},objects=rows,overlaps=overlaps,
                     world_time=float(self.sim.get_world_time()),reach_or_motion_validated=False,
+                    native_asset_frame_status={k:v['status'] for k,v in self.frame_bindings.items()},
                     collision_force_or_liquid_validated=False)
 
     def capture_frame(self,action='WAIT',phase=None):

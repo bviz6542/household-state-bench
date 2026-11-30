@@ -64,6 +64,13 @@ class AuthoringTests(unittest.TestCase):
                   gpu_uuid='GPU-87736b57-143b-db07-62c0-3ab60b4165d8',source_sha256=pins,output=str(repo/'fresh'))
         for name in ('runtime','layout','seed_inventory'):
             path=repo/(name+'.json');plan[name]=str(path);plan[name+'_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+        # Synthetic CPU documents exercise linkage validation, not an actual SDK
+        # import/exit. Loaded-module matching is tested in test_native_mesh_frames.
+        from test_native_mesh_frames import descriptor_documents
+        metadata,launch=descriptor_documents()
+        for name,value in [('mesh_frame_api_metadata',metadata),('mesh_frame_api_launch',launch)]:
+            path=repo/(name+'.json');path.write_text(json.dumps(value));plan[name]=str(path)
+            plan[name+'_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
         return repo,plan
     def test_source_closure_hole_fails_before_native(self):
         with workspace_fixture() as folder:
@@ -78,6 +85,14 @@ class AuthoringTests(unittest.TestCase):
             (repo/'fresh').rmdir();seed=Path(p['seed_inventory']);data=json.loads(seed.read_bytes());data['consumed_seeds']=[999]
             seed.write_text(json.dumps(data));p['seed_inventory_sha256']=hashlib.sha256(seed.read_bytes()).hexdigest();path.write_text(json.dumps(p))
             with self.assertRaisesRegex(ValueError,'Consumed'):validate(repo,path,hashlib.sha256(path.read_bytes()).hexdigest())
+    def test_sdk_metadata_requires_exact_raw_parent_exit_file(self):
+        with workspace_fixture() as folder:
+            repo,p=self.fixture(folder);launch=Path(p['mesh_frame_api_launch'])
+            value=json.loads(launch.read_text());value['actual_returncode']=1;launch.write_text(json.dumps(value))
+            path=repo/'plan.json';path.write_text(json.dumps(p))
+            with self.assertRaisesRegex(ValueError,'raw-file pin'):validate(repo,path,hashlib.sha256(path.read_bytes()).hexdigest())
+            p['mesh_frame_api_launch_sha256']=hashlib.sha256(launch.read_bytes()).hexdigest();path.write_text(json.dumps(p))
+            with self.assertRaisesRegex(ValueError,'Actual parent'):validate(repo,path,hashlib.sha256(path.read_bytes()).hexdigest())
     def test_external_bytes_frozen_before_native_initialization(self):
         with workspace_fixture() as folder:
             repo,p=self.fixture(folder);data=repo/'native_data';data.mkdir()

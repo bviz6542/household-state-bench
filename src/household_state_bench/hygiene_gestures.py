@@ -89,12 +89,12 @@ def component_gesture(world, phase, *, samples=16, tolerance=.025):
         obj.transformation=human.ee_transform(0)@attachment
     def tip():
         sync_tool()
-        return np.asarray(obj.transformation.transform_point(mn.Vector3(world.rows[tool]['tip_local_m'])),dtype=float)
+        return np.asarray(obj.transformation.transform_point(mn.Vector3(world.anchor_body(tool,'tip'))),dtype=float)
     try:
         if held:
             if gm.is_grasped:raise RuntimeError('Human grasp manager occupied')
             original_transform=mn.Matrix4(obj.transformation)
-            grip=world.rows[tool]['grip_local_m']
+            grip=world.anchor_body(tool,'grip')
             target=np.asarray(obj.transformation.transform_point(mn.Vector3(grip)),dtype=float)
             solve(target,hand)
             gm.snap_to_obj(obj.object_id,force=True)
@@ -112,10 +112,10 @@ def component_gesture(world, phase, *, samples=16, tolerance=.025):
             if phase=='brush_strokes':target=mouth+right*.018*wave;measure=tip
             elif phase=='rinse':target=mouth+forward*.035+np.asarray([0,-.03+.02*wave,0]);measure=tip
             elif phase=='toothpaste_dispense':
-                brush=world.items['toothbrush'];point=brush.transformation.transform_point(mn.Vector3(world.rows['toothbrush']['tip_local_m']))
+                brush=world.items['toothbrush'];point=brush.transformation.transform_point(mn.Vector3(world.anchor_body('toothbrush','tip')))
                 target=np.asarray(point)+np.asarray([0,.02+.008*wave,0]);measure=tip
             elif phase in ('cleanser_dispense','moisturizer_dispense'):
-                point=obj.transformation.transform_point(mn.Vector3(world.rows[tool]['tip_local_m']))
+                point=obj.transformation.transform_point(mn.Vector3(world.anchor_body(tool,'tip')))
                 target=np.asarray(point)+np.asarray([0,.015+.01*wave,0]);measure=hand
             elif phase=='towel_dry':target=head+forward*.12+right*.045*wave+np.asarray([0,-.045+.025*math.sin(2*math.pi*u),0]);measure=tip
             else:
@@ -137,7 +137,7 @@ def component_gesture(world, phase, *, samples=16, tolerance=.025):
             world.capture_frame(phase=phase)
         if held:
             # Move same held object back by actual IK path before release. No pose teleport.
-            original_tip=original_transform.transform_point(mn.Vector3(world.rows[tool]['tip_local_m']))
+            original_tip=original_transform.transform_point(mn.Vector3(world.anchor_body(tool,'tip')))
             start=tip().copy()
             for u in (.25,.5,.75,1.):
                 solve(start*(1-u)+np.asarray(original_tip)*u,tip);sync_tool();world.step();sync_tool();world.capture_frame(phase='return_component_tool')

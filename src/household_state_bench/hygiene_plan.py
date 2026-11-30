@@ -8,6 +8,8 @@ PHASES=('toothpaste_dispense','brush_strokes','rinse','cleanser_dispense','face_
 REQUIRED_SOURCES=('scripts/run_hygiene_probe.py','src/household_state_bench/hygiene_plan.py',
  'src/household_state_bench/__init__.py','src/household_state_bench/hygiene_assets.py',
  'src/household_state_bench/hygiene_native_world.py','src/household_state_bench/hygiene_gestures.py',
+ 'src/household_state_bench/hygiene_frames.py','src/household_state_bench/native_mesh_frames.py',
+ 'src/household_state_bench/geometry_inspection.py',
  'src/household_state_bench/hygiene_workflow.py','src/household_state_bench/hygiene_protocol.py',
  'src/household_state_bench/native_runtime_adapter.py','src/household_state_bench/native_family_pose.py',
  'src/household_state_bench/family_visualization.py','assets/after_work_hygiene_v1.json',
@@ -32,6 +34,13 @@ def validate(repo,path,expected,receipts=None):
         if not target.is_relative_to(repo) or sha(target)!=digest:raise ValueError('Source mismatch: '+rel)
     for key in ('runtime','layout','seed_inventory'):
         if sha(p[key])!=p[key+'_sha256']:raise ValueError(key+' SHA mismatch')
+    # Pin child metadata and actual parent's returncode/owned-exit raw files.
+    from .native_mesh_frames import validate_descriptor_documents
+    api_docs={}
+    for key in ('mesh_frame_api_metadata','mesh_frame_api_launch'):
+        if key not in p or sha(p[key])!=p.get(key+'_sha256'):raise ValueError('Exact '+key+' raw-file pin required')
+        api_docs[key]=json.loads(Path(p[key]).read_text(encoding='utf-8'))
+    validate_descriptor_documents(api_docs['mesh_frame_api_metadata'],api_docs['mesh_frame_api_launch'])
     layout=json.loads(Path(p['layout']).read_text(encoding='utf-8'))
     if layout.get('stage')!='REVIEWED_LAYOUT_CANDIDATE':raise ValueError('Draft layout is not executable')
     seed=json.loads(Path(p['seed_inventory']).read_text(encoding='utf-8'))
@@ -82,5 +91,6 @@ def validate(repo,path,expected,receipts=None):
         assets.append(dict(id=row['id'],actual_config=str(cfg),config_sha256=sha(cfg),resolved=resolved))
     if receipts is not None:
         receipts.update(runtime_files=dict(external),actual_scene_config=scene,assets=assets,
+                        mesh_frame_api_files={key:dict(path=p[key],sha256=p[key+'_sha256']) for key in api_docs},
                         native_imports_at_receipt=0,scope='Selected hygiene inputs/config-resolved closures, not full-scene dependency closure')
     return p

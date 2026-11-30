@@ -55,8 +55,9 @@ work completion. Its result never reports a household workflow as complete.
 
 ## Evidence still required
 
-The 13 pure workflow tests, six asset/source/launch-boundary tests, and nine
-measurement/cleanup native-guard tests pass on CPU doubles.
+The workflow, asset/source/launch-boundary and measurement/cleanup guards have
+CPU-double coverage. New frame/status/SDK checks add 14 focused CPU cases;
+three hygiene-wrapper and five affected launch/grammar checks also pass.
 An initial two fixture tests hit the managed Windows temporary-directory ACL;
 workspace-owned fixture directories fixed that test setup issue. No native
 attempt was involved. Source grammar parses as Python 3.9; that is not a native
@@ -77,11 +78,33 @@ is written only after clean closure/evidence; none of these CPU guards is an
 actual native result.
 
 Config-relative cup render/collision paths must resolve to the exact declared
-files, including legitimate `hri-household-state` → `hri-household-themed`
-aliases. Pre-Env receipts record those actual paths/hashes. They establish
+files under `hri-household-state`. The original namespace is retained as
+provenance; unchanged source bytes require no new namespace alias. Pre-Env
+receipts record those actual paths/hashes. They establish
 declared input identity, not independent proof of GPU-loaded collision buffers.
 Current support checks additionally compare the actual object's world center
 with its declared region; being somewhere on the same table is insufficient.
+
+`native_mesh_frames.py` retains every measured SDK-owned visual node and
+deduplicates its body-relative matrix without skipping structural prefixes or
+guessing an importer rotation. One bounds-consistent candidate is insufficient
+for tool motion. `FRAME_BOUND` also requires the actual installed SDK metadata
+and parent exit records, current loaded-module file/version matching, live own
+`mesh_bb` empty/drawable classification, parent ownership, measured root/body
+conversion and agreement of every confirmed drawable plus its aggregate bounds.
+Missing API metadata stays unsupported; zero/multiple geometric matches and
+contradictory drawable frames remain separate failures. Actual root/body
+transforms need not be identical. The hygiene wrapper consumes markers only
+after `FRAME_BOUND` and per-marker native-AABB validation. These checks support
+only unchanged, unanimated, scale-one GLBs with identity source-node transforms.
+No front/up/COM-zero convention supplies a mapping. The previous strict
+all-node-equality prototype is preserved in the canonical build snapshot.
+
+The new matrix/status and descriptor-exit/module checks use CPU doubles. The
+actual Native3.9 preflight proved five installed descriptors exist; it did not
+observe a live hygiene node, validate an anchor or authorize a gesture. New
+native template measurements and independent source/plan review remain pending.
+Physical contact and loaded collision-buffer identity are separate limits.
 
 Native layout, scale/import frames, reach, grasp, body/hand trajectories,
 tool-tip alignment, supports and visibility remain **PENDING**. Motion uses

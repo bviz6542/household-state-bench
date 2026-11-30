@@ -17,11 +17,15 @@ after the download/runtime gates pass; it manages one owned server and GPU0 lock
   `qwen3_5`. No LoRA, optimizer, training or action-ranking head is used.
 - Execution: Pro6000 physical GPU0 only, with its pinned UUID. The native worker
   and one owned local model server share that GPU; no other process is stopped.
-- Inputs: exactly three current images in bird, human, robot order. Default
-  `identity_captioned` uses current ID captions on bird only. The static mission,
+- Inputs use **public protocol v2**, exactly three current images in bird, human,
+  robot order. Default `identity_captioned` uses current object/actor ID captions
+  and the three fixed public region IDs `pack_station`, `ready_station`,
+  `entrance` on bird only. Those roles ground task-defined table locations;
+  they do not label an individual bag as ready. The static mission,
   full 29-action grammar and last eight own execution ACKs are included. Selected
   human policy, future order, semantic packed counts and privileged progress are
   excluded. `current_caption` is a separately declared diagnostic condition.
+
 - Each choice starts one long native transport skill or a one-second WAIT. Human
   work continues during transports and waits. Native simulation is **paused
   during inference**, so measured HTTP wall latency and native task time are
@@ -30,6 +34,13 @@ after the download/runtime gates pass; it manages one owned server and GPU0 lock
   decoding, maximum 192 generated tokens, up to 1,048,576 pixels per image. No
   prompt truncation, output repair, resampling or oracle rescue is performed.
 - Human policies are authored examples, not a validated held-out human dataset.
+
+The original `inference_protocol.json` (v1), native reference, saved v1 samples
+and video remain unchanged. V2 is a separate source/packaged
+`inference_protocol_v2.json`. It adds only public static region semantics and
+location captions; all sixteen object IDs and twenty-nine actions are unchanged.
+Both captioned conditions require the three actual projected public anchors.
+The `raw_vision` ablation retains the three raw images without overlays.
 
 The strict text dispatcher accepts only `SUPPLY_ITEM <item>`, `RETURN_ITEM
 <item>`, `DELIVER_READY_BAG <bag>` and `WAIT`. Every static option stays offered.

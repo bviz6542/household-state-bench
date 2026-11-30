@@ -1,0 +1,149 @@
+{
+  "schema": "family_travel_inference_protocol_v2",
+  "scenario_id": "family_travel_packing_v2",
+  "status": "PUBLIC_REGIONS_GROUNDED_INPUT_PROTOCOL_UNRUN",
+  "model_requests_sent": 0,
+  "model_runs": 0,
+  "exact_image_count": 3,
+  "image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "same_simulation_tick": true,
+  "raw_uncomposited_images": false,
+  "public_mission": "Complete the family-trip preparation: the person packs the twelve specified items into their four assigned bags at the living-room work table; stage all four finalized, released bags at the entrance, with both partners empty handed and no active packing or transport. Supply alone is not packing. The simulator represents packing by explicit human work and current membership, not cloth or bag-interior physics.",
+  "bag_assignments": [
+    {
+      "id": "backpack",
+      "required_item_ids": [
+        "reading_book",
+        "crayons",
+        "handheld_game"
+      ]
+    },
+    {
+      "id": "suitcase",
+      "required_item_ids": [
+        "hat",
+        "hand_towel",
+        "sneaker"
+      ]
+    },
+    {
+      "id": "lunch_cooler",
+      "required_item_ids": [
+        "snack_cup",
+        "chocolate_bar",
+        "raisin_chocolate"
+      ]
+    },
+    {
+      "id": "toiletry_bag",
+      "required_item_ids": [
+        "conditioner_tube",
+        "boxed_cleanser",
+        "boxed_moisturizer"
+      ]
+    }
+  ],
+  "object_ids": [
+    "backpack",
+    "reading_book",
+    "crayons",
+    "handheld_game",
+    "suitcase",
+    "hat",
+    "hand_towel",
+    "sneaker",
+    "lunch_cooler",
+    "snack_cup",
+    "chocolate_bar",
+    "raisin_chocolate",
+    "toiletry_bag",
+    "conditioner_tube",
+    "boxed_cleanser",
+    "boxed_moisturizer"
+  ],
+  "action_grammar": [
+    "SUPPLY_ITEM <item_id>",
+    "RETURN_ITEM <item_id>",
+    "DELIVER_READY_BAG <bag_id>",
+    "WAIT"
+  ],
+  "action_adapter_implemented": true,
+  "static_menu_rule": "Every twelve ordinary item ID remains a SUPPLY_ITEM and RETURN_ITEM argument; every four bag ID remains a DELIVER_READY_BAG argument. No private-state candidate mask or highlighted answer.",
+  "neutral_prompt": "You control Spot in a household collaboration simulation. Observe the three current images in this exact order: Image 1 bird, Image 2 human, Image 3 robot. All three describe the same paused simulation state.\n\nPUBLIC MISSION\nComplete the family-trip preparation: the person packs the twelve specified items into their four assigned bags at the living-room work table; stage all four finalized, released bags at the entrance, with both partners empty handed and no active packing or transport. Supply alone is not packing. The simulator represents packing by explicit human work and current membership, not cloth or bag-interior physics.\n\nPUBLIC REGIONS\npack_station: the labeled work table where the person packs.\nready_station: the labeled separate table where the person places finished, released bags.\nentrance: the labeled final staging area for the robot to deliver those bags.\nThe region labels are fixed location names, not dynamic bag-readiness flags. The person may choose a different bag order; it is not supplied.\n\nBAG ASSIGNMENTS\nbackpack: reading_book, crayons, handheld_game\nsuitcase: hat, hand_towel, sneaker\nlunch_cooler: snack_cup, chocolate_bar, raisin_chocolate\ntoiletry_bag: conditioner_tube, boxed_cleanser, boxed_moisturizer\n\nOBJECT IDS\nbackpack, reading_book, crayons, handheld_game, suitcase, hat, hand_towel, sneaker, lunch_cooler, snack_cup, chocolate_bar, raisin_chocolate, toiletry_bag, conditioner_tube, boxed_cleanser, boxed_moisturizer\n\nPROPOSED ACTION GRAMMAR\nSUPPLY_ITEM <item_id>\nRETURN_ITEM <item_id>\nDELIVER_READY_BAG <bag_id>\nWAIT\n\nSUPPLY_ITEM brings and releases the named item at the work table. RETURN_ITEM returns a released item from the work table to its declared source. DELIVER_READY_BAG carries a finalized, released bag from the ready station to the entrance. Respect actual ownership and ongoing work. A command can fail under the runtime preconditions; no successful action is implied by this grammar.\n\nChoose one action using only the public mission, current observations and actual supplied feedback. Return exactly one action line. Do not assume a future human order. Do not output a plan or additional commentary.",
+  "conditions": {
+    "identity_captioned": {
+      "description": "Default evaluation: current object/actor IDs and exactly three fixed public region IDs on bird, raw human/robot views, static mission/semantics/grammar and own actual past ACKs only.",
+      "bird_identity_captions": true,
+      "dynamic_caption_fields": []
+    },
+    "raw_vision": {
+      "description": "Ablation: the exact three raw images and same static public mission/catalog/grammar, without ID overlays or dynamic captions.",
+      "bird_identity_captions": false,
+      "dynamic_caption_fields": []
+    },
+    "current_caption": {
+      "description": "Same region-and-identity-captioned triplet, additionally current observable facts only.",
+      "bird_identity_captions": true,
+      "dynamic_caption_fields": [
+        "robot_action",
+        "human_action",
+        "captions",
+        "current_objects"
+      ],
+      "object_fields": [
+        "id",
+        "name",
+        "position",
+        "support",
+        "held_by",
+        "current_action"
+      ],
+      "closed_bag_inside_membership_in_text": false
+    }
+  },
+  "excluded_from_model_inputs": [
+    "selected human variant or policy ID",
+    "future or remaining human order",
+    "prospective human timing or next preferred item",
+    "reference/complementary GT or recommended action",
+    "evaluator goal/success flags",
+    "semantic bag membership, packed counts or readiness flags",
+    "viewer progress overlays or target-state screenshots",
+    "highlighted action candidate"
+  ],
+  "sample_export": {
+    "status": "NOT_A_MODEL_REQUEST",
+    "files": [
+      "bird.png",
+      "human.png",
+      "robot.png",
+      "model_bird.png when identity-captioned",
+      "prompt.txt",
+      "metadata.json"
+    ],
+    "provenance": "Raw three-view PNGs always archived; metadata records exact selected model image order/PNG hashes, prompt hash, actual same-state tick/time and optional camera/ACK provenance. Not evidence of model inference."
+  },
+  "free_text_boundary": "The schema cannot prove that a caption is truthful or observable. Caption producers must never place private data in a permitted text field.",
+  "default_condition": "identity_captioned",
+  "raw_three_views_always_archived": true,
+  "model_image_rule": "Exactly three model images in bird,human,robot order. V2 captioned conditions add only current object/actor IDs and three fixed public region names to bird; human and robot remain raw. raw_vision supplies the three raw images without overlays.",
+  "identity_caption_rule": "Caption only actual projected known object/actor IDs and pack_station,ready_station,entrance. Static region anchors derive solely from declared native furniture/entrance geometry, never human policy, current bag readiness, membership, packed counts, future order or recommended action.",
+  "extends": "inference_protocol.json",
+  "public_protocol_version": "v2",
+  "public_region_ids": [
+    "pack_station",
+    "ready_station",
+    "entrance"
+  ],
+  "public_region_semantics": {
+    "pack_station": "The living-room work table where the human packs the currently chosen bag.",
+    "ready_station": "The separate table where the human puts a finished, released bag. This fixed place name is not a dynamic readiness flag.",
+    "entrance": "The final staging area where the robot delivers finished, released bags from ready_station."
+  },
+  "static_human_work_rule": "The person packs at pack_station and moves each finished, released bag to ready_station. The robot supplies items, can return items, and delivers finished released bags from ready_station to entrance. These public action semantics do not prescribe the selected human bag order.",
+  "reference_v1_preservation": "Original inference_protocol.json, frozen native reference, video and saved V1 input samples remain unchanged. V2 changes public model-input grounding only; no native task/physics/motion modification."
+}

@@ -16,6 +16,11 @@
 - Native execution is on **Pro6000 physical GPU0 only**. Check the current owner
   and coordinate access before launching; never duplicate a live run, signal an
   unrelated process, or use another GPU. CPU authoring may run locally.
+  Each independent GPU task group holds
+  `outputs/operator_records/pro6000_gpu0.lock` with a kernel flock for its whole
+  lifetime. One parent holds it across its owned model server and native workers.
+  `gpu0_current_owner.json` records the owner but is not a lock. CPU downloads,
+  installation and dependency waiting do not hold the GPU lock.
 - Preserve failed attempts and consumed seeds. A checklist passes only with
   actual evidence. A scripted native reference is not a VLM/RL result.
 - Finish a complete, uncut reference video and input examples before claiming

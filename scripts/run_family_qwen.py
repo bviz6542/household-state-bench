@@ -50,13 +50,15 @@ def main():
         world.__init__(root,args.runtime,args.out,args.seed)
         snapshot=world.out/'source_snapshot'
         for relative in ('scripts/run_family_qwen.py','src/household_state_bench/family_qwen_policy.py',
-                         'src/household_state_bench/native_family_qwen.py'):
+                         'src/household_state_bench/native_family_qwen.py',
+                         'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v2.json',
+                         'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v2.json'):
             source=root/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(source.read_bytes())
         world.write('qwen_execution_freeze.json',dict(seed=args.seed,private_policy=args.private_policy,
             physical_gpu=0,gpu_uuid=uuid,CUDA_VISIBLE_DEVICES='0',model_source=client.provenance,
             reference_audit=str(audit_path),reference_audit_sha256=hashlib.sha256(audit_path.read_bytes()).hexdigest(),
-            observation_condition=args.condition,max_seconds=args.max_seconds,max_decisions=args.max_decisions,
+            observation_condition=args.condition,public_protocol_version='v2',max_seconds=args.max_seconds,max_decisions=args.max_decisions,
             wait_seconds=args.wait_seconds,inference_native_time='paused',private_policy_is_model_input=False,
             frozen_before_first_physics_tick=world.tick==0 and float(world.sim.get_world_time())==0.,
             three_images='bird,human,robot',candidate_mask='complete static grammar; no private GT filtering'))

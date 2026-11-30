@@ -66,7 +66,8 @@ def build_request(sample_dir, feedback, protocol, served_model=SERVED_MODEL, max
     sample = Path(sample_dir)
     metadata = json.loads((sample/'metadata.json').read_text(encoding='utf-8'))
     if metadata.get('protocol_sha256_kind')=='packaged_file_bytes':
-        protocol_bytes=(Path(__file__).parent/'data/scenarios/family_travel_packing_v2/inference_protocol.json').read_bytes()
+        from .family_visualization import _inference_protocol_path
+        protocol_bytes=_inference_protocol_path(metadata.get('protocol_version','v1')).read_bytes()
         if json.loads(protocol_bytes)!=protocol:raise ValueError('Public protocol changed after loading')
         protocol_sha=digest(protocol_bytes)
     else:

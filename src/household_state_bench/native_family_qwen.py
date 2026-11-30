@@ -15,12 +15,31 @@ class DecisionLimitReached(RuntimeError):
     pass
 
 
+def add_public_region_anchors(capture, world):
+    """Add only fixed public geometry anchors; never read human/FSM state."""
+    from .family_visualization import project_world
+    pack,ready=world.centers['work'],world.centers['completed']
+    entries=list(world.entry_centers.values())
+    if not entries:raise ValueError('Declared public entrance geometry is missing')
+    points={'pack_station':[float(pack[0]),float(world.tops['work'])+.02,float(pack[2])],
+            'ready_station':[float(ready[0]),float(world.tops['completed'])+.02,float(ready[2])],
+            'entrance':[sum(float(p[0])for p in entries)/len(entries),
+                        sum(float(y)for y in world.entry_floor_y.values())/len(world.entry_floor_y)+.02,
+                        sum(float(p[1])for p in entries)/len(entries)]}
+    result=dict(capture)
+    labels=[dict(row)for row in capture.get('projected_labels',[])if row.get('key')not in points]
+    for key,point in points.items():
+        labels.append(dict(key=key,label=key,world_point=point,**project_world(point,capture['cameras']['bird'])))
+    result['projected_labels']=labels
+    return result
+
+
 class FamilyQwenEvaluation(FamilyReference):
     def __init__(self, world, client, private_policy, max_seconds, *, condition='identity_captioned',
                  max_decisions=64, wait_seconds=1.):
         super().__init__(world, private_policy, max_seconds)
         from .family_visualization import load_inference_protocol
-        self.client, self.protocol, self.condition = client, load_inference_protocol(), condition
+        self.client, self.protocol, self.condition = client, load_inference_protocol(version='v2'), condition
         if condition not in self.protocol['conditions']:raise ValueError('Unknown public observation condition')
         self.max_decisions, self.wait_seconds = int(max_decisions), float(wait_seconds)
         if self.max_decisions<1 or not 0<self.wait_seconds<=10:raise ValueError('Invalid evaluation budget')
@@ -59,9 +78,9 @@ class FamilyQwenEvaluation(FamilyReference):
         analysis=self.immediate_help_context()
         sample=w.out/'decisions'/('%04d'%len(self.decisions))
         before=float(w.sim.get_world_time())
-        capture=w.capture_now(self.work_target)
+        capture=add_public_region_anchors(w.capture_now(self.work_target),w)
         current=self.public_current()
-        export_model_input_sample(sample,capture,current,condition=self.condition,font_path=w.font,
+        export_model_input_sample(sample,capture,current,condition=self.condition,font_path=w.font,protocol_version='v2',
             frame_provenance={'source_run_id':w.out.name,'source_frame_id':w.frames,
                               'camera_metadata':capture['cameras'],'ack_record_path':'robot_feedback.json'})
         self.request_attempts+=1
@@ -150,7 +169,7 @@ class FamilyQwenEvaluation(FamilyReference):
             self.pending_feedback=None
 
     def capture(self, snapshot=None, final_hold=False, record=True):
-        w=self.w;capture=w.capture_now(self.work_target)
+        w=self.w;capture=add_public_region_anchors(w.capture_now(self.work_target),w)
         current=self.public_current();current['final_hold']=bool(final_hold)
         progress=self.flow.current_progress()
         demo=dict(bags=[dict(id=bag,label=bag,packed_count=progress['committed_counts'][bag],required_count=3,
@@ -201,7 +220,7 @@ def run_qwen_evaluation(world, client, private_policy='private_priority_01', max
                 tick=world.tick,dt=world.dt,native_time_seconds=float(world.sim.get_world_time()),frames=world.frames,
                 continuity=audit_frame_sequence(driver.frame_records)if driver.frame_records else None,
                 progress=driver.flow.current_progress(),final_native=final,
-                observation_condition=driver.condition,max_decisions=driver.max_decisions,
+                observation_condition=driver.condition,public_protocol_version='v2',max_decisions=driver.max_decisions,
                 wait_seconds=driver.wait_seconds,model_source=client.provenance,
                 pending_robot_feedback=driver.pending_feedback,
                 total_inference_wall_seconds=sum(x['wall_seconds']for x in driver.decisions),

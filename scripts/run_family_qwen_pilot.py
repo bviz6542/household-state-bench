@@ -133,6 +133,7 @@ def source_hashes(repo):
              'family_workflow','family_visualization','family_navigation','native_runtime_adapter')
     paths=[repo/'src/household_state_bench'/(name+'.py') for name in modules]
     paths+=[repo/'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol.json',
+            repo/'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v2.json',
             repo/'assets/family_travel_packing_v2.json',repo/'assets/family_reference_context_v1.json',
             repo/'vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py']
     paths+=[repo/'scripts'/name for name in ('serve_family_qwen.py','run_family_qwen.py','run_family_qwen_pilot.py')]

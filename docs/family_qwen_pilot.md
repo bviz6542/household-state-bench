@@ -10,7 +10,21 @@ The [primary run08 reference](family_native_reference.md) is now independently
 validated. This does not register any Qwen trial: actual pilot inference still
 requires the verified model download/runtime gates and one owned controller.
 
+The initial three model pilots use the **v2 public-input baseline**:
+`inference_protocol_v2.json` adds the static public pack-station, completed-bag
+area and entrance region labels. These describe task locations, not hidden human
+priority, future actions or oracle readiness. The controller pins the packaged
+v2 protocol in addition to the unchanged v1 protocol (17 execution-source pins).
+The run08 reference, its saved v1 inputs and video remain unchanged.
+
+The earlier v1 CPU watcher was stopped while waiting for dependencies, before
+any server/native child or GPU/model call. Its `operator_stop_receipt.json` is
+preserved. This is a new input baseline with zero prior model results, not a
+restart of an evaluated episode; use the fresh `family_qwen27b_pilot_v2` output.
+
 Copy `configs/family_qwen_pilot_v1.example.json` to a new reviewed operator config.
+The retained example filename now proposes the v2 tag/output; it is not the
+historical v1 operator config or stop receipt.
 Fill the actual decoded reference receipt path/SHA, original native interpreter
 and paths JSON, and three genuinely unused seeds. Use a fresh output directory
 and free loopback port. The example is intentionally not launchable unchanged.

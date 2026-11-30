@@ -529,14 +529,21 @@ def audit_frame_sequence(records):
             "raw_capture_and_ACK_truth_verified": False}
 
 
-def load_inference_protocol():
+def _inference_protocol_path(version="v1"):
+    names={"v1":"inference_protocol.json","v2":"inference_protocol_v2.json"}
+    if version not in names:
+        raise ValueError("Unknown public inference protocol version")
+    return Path(__file__).parent / "data/scenarios/family_travel_packing_v2" / names[version]
+
+
+def load_inference_protocol(version="v1"):
     """Load the packaged, public static input proposal; no model adapter."""
     import json
-    path = Path(__file__).parent / "data/scenarios/family_travel_packing_v2/inference_protocol.json"
+    path = _inference_protocol_path(version)
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def caption_bird_identities(views, *, object_ids, font_path=None):
+def caption_bird_identities(views, *, object_ids, font_path=None, public_region_ids=()):
     """Copy bird and add only known IDs at their actual projected positions.
 
     Requires capture metadata. This is identity assistance, not the viewer's
@@ -550,7 +557,9 @@ def caption_bird_identities(views, *, object_ids, font_path=None):
     image = frames["bird"].convert("RGB").copy()
     draw = ImageDraw.Draw(image)
     font = _font(max(13, round(16 * image.width / 1200)), font_path)
-    permitted = set(object_ids) | {"robot", "human"}
+    if public_region_ids and set(public_region_ids)!={"pack_station","ready_station","entrance"}:
+        raise ValueError("Only the three fixed public region IDs are permitted")
+    permitted = set(object_ids) | {"robot", "human"} | set(public_region_ids)
     occupied, rendered = [], []
     for row in views["projected_labels"]:
         key = row.get("key")
@@ -576,7 +585,7 @@ def caption_bird_identities(views, *, object_ids, font_path=None):
 
 
 def export_model_input_sample(output_dir, views, public_current, *, condition="identity_captioned",
-                              frame_provenance=None, font_path=None):
+                              frame_provenance=None, font_path=None, protocol_version="v1"):
     """Save a reviewable three-view input SAMPLE, never send a model request.
 
     Always save bird.png/human.png/robot.png unchanged in content. Default and
@@ -586,7 +595,7 @@ def export_model_input_sample(output_dir, views, public_current, *, condition="i
     """
     import hashlib
     import json
-    protocol = load_inference_protocol()
+    protocol = load_inference_protocol(protocol_version)
     if condition == "vision_minimal":
         condition = "raw_vision"
     if condition not in protocol["conditions"]:
@@ -601,10 +610,18 @@ def export_model_input_sample(output_dir, views, public_current, *, condition="i
     identity_image, rendered = None, []
     if protocol["conditions"][condition]["bird_identity_captions"]:
         identity_image, rendered = caption_bird_identities(views, object_ids=protocol["object_ids"],
-                                                         font_path=font_path)
+                                                         font_path=font_path,
+                                                         public_region_ids=protocol.get("public_region_ids",()))
+        if protocol_version=="v2":
+            counts={key:sum(row["id"]==key for row in rendered)for key in protocol["public_region_ids"]}
+            if any(count!=1 for count in counts.values()):
+                raise ValueError("V2 captioned inputs require all three actual projected public regions exactly once")
     prompt = protocol["neutral_prompt"]
     if identity_image is not None:
-        prompt += "\n\nIMAGE CONDITION\nThe bird image adds only current object/actor ID labels at projected native positions. These labels give identity, not a preferred action or future human order."
+        if protocol_version=="v2":
+            prompt += "\n\nIMAGE CONDITION\nThe bird image adds current object/actor IDs and the three fixed public region IDs at projected native positions. Region names identify locations, not bag readiness, a preferred action, or future human order."
+        else:
+            prompt += "\n\nIMAGE CONDITION\nThe bird image adds only current object/actor ID labels at projected native positions. These labels give identity, not a preferred action or future human order."
     else:
         prompt += "\n\nIMAGE CONDITION\nThree raw views. No dynamic text captions or identity overlays are supplied."
     caption_facts = None
@@ -638,13 +655,16 @@ def export_model_input_sample(output_dir, views, public_current, *, condition="i
                 "model_image_order": protocol["image_order"], "model_images": model_rows,
                 "identity_captions": rendered, "current_caption_facts": caption_facts,
                 "prompt": {"path": prompt_path.name, "sha256": hashlib.sha256(prompt_path.read_bytes()).hexdigest()},
-                "protocol_sha256": hashlib.sha256((Path(__file__).parent / "data/scenarios/family_travel_packing_v2/inference_protocol.json").read_bytes()).hexdigest(),
+                "protocol_sha256": hashlib.sha256(_inference_protocol_path(protocol_version).read_bytes()).hexdigest(),
                 "protocol_sha256_kind": "packaged_file_bytes",
                 "current_source_provenance": deepcopy(frame_provenance),
                 "viewer_progress_in_model_inputs": False, "model_request_sent": False,
                 "model_response_present": False, "future_human_plan_included": False,
                 "native_capture_truth_verified_by_exporter": False,
                 "free_text_caption_truth_verified_by_exporter": False}
+    if protocol_version=="v2":
+        metadata["protocol_version"]="v2"
+        metadata["public_region_captions"]=[row for row in rendered if row["id"]in protocol["public_region_ids"]]
     (out / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"output": str(out), "condition": condition, "image_count": 3,
             "metadata": str(out / "metadata.json"), "model_request_sent": False}

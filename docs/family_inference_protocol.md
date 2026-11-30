@@ -1,9 +1,12 @@
 # Family input samples and proposed inference protocol
 
-The [versioned protocol](../benchmark/scenarios/family_travel_packing_v2/inference_protocol.json)
-specifies inputs and proposed commands. **It is not an implemented model action
-adapter or an inference result.** No model request is sent by the sample exporter.
-The packaged protocol copy is identical to the authoring copy.
+The [v1 protocol](../benchmark/scenarios/family_travel_packing_v2/inference_protocol.json)
+records the preserved reference input samples. No model request is sent by the
+sample exporter; the guarded [evaluation adapter](family_qwen_evaluation.md) is a
+separate execution path. The first Qwen pilot explicitly uses
+[v2 public region grounding](family_public_regions_v2.md), which names the three
+fixed work/ready/entrance locations without exposing human future order.
+Both protocol versions retain identical authoring and packaged copies.
 
 The public mission is fixed: the person packs twelve named items into four
 assigned bags at the living-room table, and the four finalized, released bags

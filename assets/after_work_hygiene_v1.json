@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "scenario_id": "after_work_hygiene_v1",
+  "stage": "CPU_ASSETS_AUTHORED",
+  "native_ready": false,
+  "builder_sha256": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39",
+  "assets": [
+    {
+      "id": "toothbrush",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/toothbrush/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/toothbrush/toothbrush.object_config.json",
+      "mesh_sha256": "316f1452681fc7b5f169769ee65a09ed381ba969b18aa11c1bd249984422eab7",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": [
+        0,
+        0.006,
+        -0.025
+      ],
+      "tip_local_m": [
+        0,
+        0.03,
+        0.075
+      ],
+      "bounds_min_m": [
+        -0.011,
+        0.0,
+        -0.095
+      ],
+      "bounds_max_m": [
+        0.011,
+        0.03,
+        0.089
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "toothpaste",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/toothpaste/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/toothpaste/toothpaste.object_config.json",
+      "mesh_sha256": "13c4052811df49bf24c209900efe1848f950563b8643436ce658e323a6ff9579",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": [
+        0,
+        0.011,
+        -0.02
+      ],
+      "tip_local_m": [
+        0,
+        0.01,
+        0.068
+      ],
+      "bounds_min_m": [
+        -0.016,
+        0.0,
+        -0.055
+      ],
+      "bounds_max_m": [
+        0.016,
+        0.024,
+        0.067
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "face_cleanser",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/face_cleanser/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/face_cleanser/face_cleanser.object_config.json",
+      "mesh_sha256": "cfcc09361767525b5a5ec13bd03922643e68060c643d332d74bdc3b6d9dd812b",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": [
+        0,
+        0.065,
+        0
+      ],
+      "tip_local_m": [
+        0.025,
+        0.152,
+        0
+      ],
+      "bounds_min_m": [
+        -0.0275,
+        0.0,
+        -0.0225
+      ],
+      "bounds_max_m": [
+        0.0365,
+        0.158,
+        0.0225
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "moisturizer",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/moisturizer/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/moisturizer/moisturizer.object_config.json",
+      "mesh_sha256": "0c185659c74900eb3935c0fd5ca2e20ea038dbe7e4d08f3634f31806ff963a6a",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": [
+        0,
+        0.05,
+        0
+      ],
+      "tip_local_m": [
+        0.025,
+        0.122,
+        0
+      ],
+      "bounds_min_m": [
+        -0.0275,
+        0.0,
+        -0.0225
+      ],
+      "bounds_max_m": [
+        0.0365,
+        0.128,
+        0.0225
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "brush_rest",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/brush_rest/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/brush_rest/brush_rest.object_config.json",
+      "mesh_sha256": "36b6284bfd5128b68405660039df624984c047d4ab52ed0b4b278d9d2e2eb569",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": null,
+      "tip_local_m": null,
+      "bounds_min_m": [
+        -0.025,
+        0.0,
+        -0.105
+      ],
+      "bounds_max_m": [
+        0.025,
+        0.019,
+        0.105
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "towel_receiver_fixture",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/towel_receiver_fixture.object_config.json",
+      "mesh_sha256": "7eac6434ed3a18438ca2cd85a53c1e351a2bf7b8735d7354e19d61ad05321e69",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": null,
+      "tip_local_m": null,
+      "bounds_min_m": [
+        -0.16,
+        0.0,
+        -0.14500000000000002
+      ],
+      "bounds_max_m": [
+        0.16,
+        0.07500000000000001,
+        0.14500000000000002
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "basin_fixture",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/basin_fixture/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/basin_fixture/basin_fixture.object_config.json",
+      "mesh_sha256": "970e39167653f645b0edf8b92fb1006e940056d6b0b2fe62d34c6e5409e46b3e",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": null,
+      "tip_local_m": null,
+      "bounds_min_m": [
+        -0.23,
+        0.0,
+        -0.17
+      ],
+      "bounds_max_m": [
+        0.23,
+        0.11,
+        0.17
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "faucet_fixture",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/faucet_fixture/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/faucet_fixture/faucet_fixture.object_config.json",
+      "mesh_sha256": "ce37600b3019272c9595fa4999a8e1a6b8cea86dc5458cf22c7e8aed925b4f30",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": null,
+      "tip_local_m": null,
+      "bounds_min_m": [
+        -0.0175,
+        0.0,
+        -0.0175
+      ],
+      "bounds_max_m": [
+        0.1125,
+        0.2025,
+        0.0175
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "mirror_fixture",
+      "root": "repository",
+      "mesh": "assets/payloads/after_work_hygiene_v1/mirror_fixture/mesh.glb",
+      "object_config": "assets/payloads/after_work_hygiene_v1/mirror_fixture/mirror_fixture.object_config.json",
+      "mesh_sha256": "1025c634cd0d91ed9f4a536469e3dbf2b70d02a9930cc372d7e322238bfb2a70",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "grip_local_m": null,
+      "tip_local_m": null,
+      "bounds_min_m": [
+        -0.23,
+        0.0,
+        -0.0075
+      ],
+      "bounds_max_m": [
+        0.23,
+        0.5,
+        0.012
+      ],
+      "native_validated": false,
+      "license": "CC0-1.0",
+      "source": "Original procedural geometry by this project",
+      "semantics": "Rigid closed prop; no fluid, cloth, oral contact or medical efficacy."
+    },
+    {
+      "id": "face_towel",
+      "root": "repository",
+      "mesh": "assets/payloads/family_travel_packing_v2/objects/hand_towel/mesh.glb",
+      "object_config": "assets/payloads/family_travel_packing_v2/objects/hand_towel/hand_towel.object_config.json",
+      "mesh_sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131",
+      "config_sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "grip_local_m": [
+        0,
+        0.025,
+        0
+      ],
+      "tip_local_m": [
+        0,
+        0.025,
+        0.09
+      ],
+      "license": "CC-BY-4.0",
+      "source_record": "assets/sources/family_travel_packing_v2/hand_towel.json",
+      "native_validated": false
+    },
+    {
+      "id": "rinse_cup",
+      "root": "upstream_handoff",
+      "mesh": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+      "object_config": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.object_config.json",
+      "mesh_sha256": "734c2b1c4952678e1d2a1f2c8517b66405fb8984704490637db256f77ededbfb",
+      "grip_local_m": [
+        0,
+        0.05,
+        0
+      ],
+      "tip_local_m": [
+        0,
+        0.095,
+        0
+      ],
+      "license": "See original asset-specific upstream terms; no relicensing by this repository",
+      "source_record": "assets/bindings.json#upstream_c89ad9df5af596d19da02bea32f469ecb872e57d",
+      "native_validated": false,
+      "config_sha256": "04ef569eeb6793839ccda4e9447fe8d53563baf5a5a1acda6c84edbbf68f7504"
+    }
+  ],
+  "rights_boundary": "CC0 applies only to the nine newly authored props/fixtures, not upstream resources.",
+  "logical_movable_count": 6,
+  "new_original_fixture_count": 5,
+  "upstream_rights_gate": "Exact cup asset terms/attribution must be checked before distribution; no relicensing."
+}

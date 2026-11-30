@@ -1,0 +1,52 @@
+{
+  "status": "AUTHOR_CPU_PASS_PENDING_INDEPENDENT_REVIEW",
+  "workflow_tests": 12,
+  "authoring_tests": 5,
+  "initial_fixture_permission_errors": 2,
+  "fixture_issue_resolved": true,
+  "source_rows": [
+    {
+      "path": "src/household_state_bench/hygiene_assets.py",
+      "sha256": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_gestures.py",
+      "sha256": "ac727b2acbbabb0569de0e178bdc4782169bf665410b4fd8eef090ae0218a697"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_native_world.py",
+      "sha256": "881d7a4a3701f13fd8227a32b9f68cb1efd6c1d0518103ebc694b83bc3f7c20c"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_plan.py",
+      "sha256": "afdd9258bcca89810cf323193f0988a65726d74e1de4b7ec0dc186e7d80b46bb"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_protocol.py",
+      "sha256": "f6046b50a183e6e4741bafd78b921265e57225ca5af3c7a4394b7accac4534d6"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_workflow.py",
+      "sha256": "c26bac114725f713ae15d8d6b99084f11803635b8c03a30cff550b304ebbefcf"
+    },
+    {
+      "path": "scripts/run_hygiene_asset_build.py",
+      "sha256": "e89c6965df9d6b7bd3a21e7ded6d4f292d1aea090f5a1665a213f9fe25c8794a"
+    },
+    {
+      "path": "scripts/run_hygiene_probe.py",
+      "sha256": "784c749e8860d35ec00e47bbfa2bc2b98dcb156e57541d4a504eb73e00b4671a"
+    },
+    {
+      "path": "tests/test_hygiene_authoring.py",
+      "sha256": "6f1d2ab7737e30d4a8970e81bb8828d68769f795bf4576bb04a979b90b9c481f"
+    },
+    {
+      "path": "tests/test_hygiene_workflow.py",
+      "sha256": "e41ecf64320252dd7914ea6361b6896ca265bb97ac110c8b40dde3a048deb95e"
+    }
+  ],
+  "native_runs": 0,
+  "model_runs": 0,
+  "native_ready": false
+}

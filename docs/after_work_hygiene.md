@@ -1,0 +1,76 @@
+# After-work personal care
+
+The person returns home and brushes teeth, washes their face, dries it and
+applies moisturizer. WashFace → DryFace → Moisturize is required; BrushTeeth
+is an independent block. The robot can prepare several upcoming tools or clear
+finished released tools. Human self-fetch is allowed. There is no unique correct
+next robot command and no forced idle to manufacture a benefit.
+
+The six movable items are toothbrush, toothpaste, rinse cup, face cleanser,
+folded face towel and moisturizer. The exact source, supply target, unused
+return and acknowledged-use return map is in the task's inference protocol and
+is serialized into every neutral prompt. Toothbrush supply releases directly
+onto `brush_rest_home`, the region of the `brush_rest` fixture. The human may
+perform that same-ID transport instead. Paste preparation starts only with the
+brush physically released/reserved there and the hand empty. The person holds
+paste, releases it, holds/releases the brush, then holds/releases the cup.
+
+An unused towel returns to the clean linen home. Only an acknowledged DryFace
+gesture followed by release of the same towel at `used_towel_stage` makes the
+receiver its return target. Neither a timer nor moving a towel creates drying.
+Use reservations, physical gripper ownership and transport claims are separate.
+Supported dispenser use can finish before hand application does; this allows
+early bottle cleanup without stealing an active tool.
+
+## Implemented CPU stage
+
+- `hygiene_workflow.py`: finite work/ownership/ACK contract, three adaptive private
+  priorities, current terminal and private multi-action helpful sets.
+- `hygiene_protocol.py`: full static grammar, six-item map and exactly three
+  same-tick image export using generic capture/identity-label facilities. It
+  does not call a model or use the family scenario's prompt/exporter.
+- `hygiene_assets.py`: original CC0 brush, paste, two pump dispensers, brush
+  rest, towel receiver, basin, faucet and mirror. These are rigid geometry.
+  Existing boxed cleanser/moisturizer are not functional props. Existing GSO
+  towel and upstream cup retain separate source/rights evidence.
+- `hygiene_native_world.py`, `hygiene_gestures.py` and
+  `scripts/run_hygiene_probe.py`: explicit fresh, reviewed layout or gesture
+  component attempt. They initialize an empty-movable scene scaffold, author
+  the declared geometry once and retain support/FK/ownership/frame evidence.
+
+The current layout file is **DRAFT**. It deliberately cannot execute until an
+independent review produces a new reviewed candidate and ROOT freezes paths,
+hashes, unused seed evidence and the exact mode/phases. Logical aliases are not
+geometry validation. Existing survey data showed `cabinet_39` in the kitchen and
+the dresser top about 1.95 m high; the candidate instead uses the actual bathroom
+bench and an accessible bedroom table for source roles. New supports/reach still
+need native checks. No source scene objects are hidden or relabeled as sinks;
+the new visible basin/faucet/mirror explicitly author the proposed workstation.
+
+The probe holds the kernel `outputs/operator_records/pro6000_gpu0.lock`, checks
+the Pro6000 physical GPU0 UUID and preserves seed/output exclusivity. It does
+not kill other jobs or start a model. A gesture component starts with tools
+explicitly staged as authoring setup, which is **not** a reference transport or
+work completion. Its result never reports a household workflow as complete.
+
+## Evidence still required
+
+The 12 pure workflow tests and five new asset/source/launch-boundary tests pass.
+An initial two fixture tests hit the managed Windows temporary-directory ACL;
+workspace-owned fixture directories fixed that test setup issue. No native
+attempt was involved. Source grammar parses as Python 3.9; that is not a native
+import or compatibility proof.
+
+Native layout, scale/import frames, reach, grasp, body/hand trajectories,
+tool-tip alignment, supports and visibility remain **PENDING**. Motion uses
+measured native-FK paths with actual tool IDs and explicit kinematic force-grasp
+attachments, not physical tooth/skin contact. Fluids, biological cleanliness,
+cloth absorption and medical efficacy are not simulated. Foot skeleton visual
+bounds are not full-skinned-body contact or force validation.
+
+The complete scripted reference controller, concurrent actual supply/clear
+navigation and work integration, uncut native movie, current-state terminal
+audit and model evaluation remain separate unfinished milestones. Component
+success cannot satisfy those checklist rows. ROOT coordinates each later fresh
+GPU0 run after the current family window and independent source/plan review.
+Never reuse a consumed seed or tune a failed frozen attempt into success.

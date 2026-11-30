@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "template_id": "household_task_authoring_checklist_v1",
+  "task_id": "washing_after_work",
+  "task_version": "after_work_hygiene_v1",
+  "stage": "CPU_CONTRACT_TESTED",
+  "allowed_stages": [
+    "DEFINITION_ONLY",
+    "CPU_CONTRACT_TESTED",
+    "NATIVE_LAYOUT_VALIDATED",
+    "NATIVE_REFERENCE_VALIDATED",
+    "MODEL_EVALUATED"
+  ],
+  "native_ready": false,
+  "allowed_check_statuses": [
+    "PENDING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
+  "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Human subject explicitly clarified; this four-action minimal reference is a new ROOT proposal, not an already fixed human sequence. Proposed terminal is specified below; no implementation."
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Six movable logical instances proposed; two existing template candidates and four uncreated procedural templates; two new fixed support designs plus unverified scene basin/faucet/mirror. Exact supporting-file inventory pending."
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Existing towel and boxed packaging hashes/CC-BY source records retained. Cup exact upstream rights/closure pending; four functional tools and two supports not created."
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "No new native washing scene or assets inspected; dimensions are proposals or existing CPU/prepared metadata only."
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Logical source/staging supports only; real bathroom surface, posture, reach, routes and gripper/near-face trajectories unvalidated."
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Four finite work actions and three adaptive private policy proposals; no motion/controller implementation or timing freeze."
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "WASH-001 successor: robot direct brush-to-rest and human fallback routes explicitly require named-actor same-native-ID grasp/carry/release/support ACK; supported use reservation and one-object grasp are separate. Runtime/native validation remains pending."
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Gesture-level bodily care abstraction explicit; no timer/hidden object/native Clean toggle alone; native work evidence contract pending."
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Proposes exact bird/human/robot shared-rule condition; no actual washing camera samples or visibility review."
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "WASH-002 successor: exact six-tool static source/supply/unused-return/acknowledged-use-return/final support catalog and full grammar now included verbatim in proposed prompt. No serializer/model exists; no dynamic private flags."
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Shared raw/input/viewer separation adopted; complete uncut washing footage not produced."
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "No seed, private variant, layout, motion durations or execution source is frozen; no run exists."
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PASS",
+      "evidence": [
+        "tests/test_hygiene_workflow.py",
+        "tests/test_hygiene_authoring.py"
+      ],
+      "note": "12workflow+5asset/source/launch-boundary CPU tests pass. No native/environment/model exercised; source Python3.9 grammar only."
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "BLOCKED",
+      "evidence": [],
+      "note": "Blocked by uncreated functional props, missing validated motions/layout/runtime and download/owner gate; not native-ready."
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Model run not requested at this planning stage; future protocol follows full reference evidence. No washing training/RL/performance result."
+    }
+  ]
+}

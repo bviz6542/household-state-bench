@@ -28,13 +28,13 @@ def measured_native_delta(before,after,requested):
 
 
 class WorkspaceWorld:
-    def __init__(self, repo, runtime_path, out, seed, private_policy='prepare_first', max_seconds=180):
+    def __init__(self, repo, runtime_path, out, seed, private_policy='prepare_first', max_seconds=180, pose_method='original'):
         import numpy as np
         import magnum as mn
         import habitat_sim as hs
         from .native_runtime_adapter import build_scene_survey_dataset, write_survey_dataset, initialize_native_scene
         from .family_visualization import capture_native_views, compose_frame
-        from .workspace_pose import controller, _merge_pose, _measure_hands
+        from .workspace_pose import controller, _merge_pose, _merge_pose_heading_aligned_v1, _measure_hands
         from .workspace_workflow import WorkspaceWorkflow, ITEMS
         self.np, self.mn, self.hs = np, mn, hs
         self.repo, self.out = Path(repo).resolve(), Path(out).resolve()
@@ -49,8 +49,14 @@ class WorkspaceWorld:
         self.work_motion_links=[];self.work_actual_motion=None
         self.diagnostic_pose_kind=None
         self.pose_gate_records=[];self.pose_gate_capture_active=False
+        self.pose_alignment_records=[];self.pose_method=pose_method
+        self.runtime_version='workspace_root_heading_once_v1_paused_prerequisite'if pose_method=='root_heading_once_v1'else'workspace_original_pose_v1'
+        if pose_method not in ('original','root_heading_once_v1'):raise ValueError('Unknown workspace pose method')
         self.capture_views, self.compose = capture_native_views, compose_frame
         self.merge_pose, self.measure_hands = _merge_pose, _measure_hands
+        if pose_method=='root_heading_once_v1':
+            self.merge_pose=lambda *args,**kwargs:_merge_pose_heading_aligned_v1(*args,**kwargs,
+                diagnostic_sink=self.record_pose_alignment)
         self.flow = WorkspaceWorkflow(private_policy)
         self.inventory = json.loads((self.repo/'assets/workspace_relocation_v2.json').read_text())
         self.asset_rows = {r['id']:r for r in self.inventory['assets']}
@@ -89,8 +95,9 @@ class WorkspaceWorld:
                 if actual != row[digest_key]:raise RuntimeError('Pinned asset differs: '+row[field])
                 asset_freeze.append(dict(path=row[field], sha256=actual))
         self.write('run_config.json',dict(seed=int(seed),private_policy=private_policy,
+            pose_method=pose_method,runtime_version=self.runtime_version,pose_transition_implemented=False if pose_method!='original'else None,
             source_snapshot=self.source_freeze, asset_files=asset_freeze,
-            stage='NEW_SCRIPTED_KINEMATIC_WORKSPACE_REFERENCE', model_calls=0, training_steps=0,
+            stage='PAUSED_ROOT_HEADING_PREREQUISITE'if pose_method!='original'else'NEW_SCRIPTED_KINEMATIC_WORKSPACE_REFERENCE', model_calls=0, training_steps=0,
             one_laptop_native_ID_entire_run=True, physical_hinge_OS_plug_simulation=False,
             attribute_policy=self.inventory['native_attribute_policy']))
         definition=json.loads((self.repo/'benchmark/scenarios/workspace_relocation_v2/definition.json').read_text())
@@ -494,6 +501,7 @@ class WorkspaceWorld:
         restore=max(float(self.np.max(self.np.abs(self.np.asarray(a)-self.np.asarray(b))))for a,b in zip(
             original,(list(human.sim_obj.joint_positions),human.offset_transform,human.base_transformation)))
         result=dict(status='LAYOUT_AND_HYPOTHETICAL_POSE_PREREQUISITE_PASS'if before==after and restore<=1e-5 else 'FAIL',
+            pose_method=self.pose_method,entry_exit_transition_implemented=False,
             records=records,world_time_unchanged=before['time']==after['time'],objects_unchanged=before['objects']==after['objects'],
             workflow_unchanged=before['workflow']==after['workflow'],human_restore_max_error=restore,
             motor_commands=0,control_ticks=self.tick,scope='New layout and hypothetical standing reach only; no task work committed')
@@ -503,6 +511,7 @@ class WorkspaceWorld:
         return result
 
     def run(self):
+        if self.pose_method!='original':raise RuntimeError('Aligned heading runtime is paused setup prerequisite only; entry/exit transition not implemented')
         from .workspace_transport import held_update
         import imageio.v2 as imageio
         self.writer=imageio.get_writer(str(self.out/'workspace_reference.mp4'),fps=10,codec='libx264',quality=7,macro_block_size=1)
@@ -746,6 +755,13 @@ class WorkspaceWorld:
             print('WORKSPACE_POSE_GATE_PERSIST_ERROR '+repr(error),flush=True)
             print('WORKSPACE_POSE_GATE_RAW '+json.dumps(self.pose_gate_records,default=str),flush=True)
 
+    def record_pose_alignment(self,record):
+        if not any(row is record for row in self.pose_alignment_records):self.pose_alignment_records.append(record)
+        try:self.write('pose_alignment_samples.json',self.pose_alignment_records)
+        except Exception as error:
+            print('WORKSPACE_HEADING_DIAGNOSTIC_IO_ERROR '+repr(error),flush=True)
+            print(json.dumps(self.pose_alignment_records,default=str),flush=True)
+
     def capture_failed_pose_gate(self,record):
         """One marked paused capture; ordinary camera errors never mask the gate."""
         if record['diagnostic_capture']['status']!='NOT_ATTEMPTED':return
@@ -783,6 +799,16 @@ class WorkspaceWorld:
     def release_pose(self):
             if self.pose:
                 self.pose.restore()
+                if self.pose.method=='workspace_root_heading_once_v1_paused_prerequisite':
+                    from .workspace_pose import _heading_pose_snapshot, _heading_restore_errors
+                    record=self.pose.details['heading_alignment']
+                    try:
+                        record['after_release_restore']=_heading_pose_snapshot(self.pose,self.env,record['center'])
+                        _heading_restore_errors(record,record['after_release_restore'])
+                    except Exception as error:record['release_restore_measurement_error']=repr(error)
+                    self.record_pose_alignment(record)
+                    if record.get('restoration_within_1e5')is not True:
+                        raise RuntimeError('Aligned pose restoration measurement failed')
             self.pose, self.work_targets = None, None
             self.work_motion = None
 

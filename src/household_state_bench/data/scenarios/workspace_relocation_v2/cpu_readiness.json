@@ -1,28 +1,18 @@
 {
-  "kind": "workspace_pose_gate_instrumentation_cpu_readiness_v1",
-  "status": "CPU_DIAGNOSTIC_SUCCESSOR_READY_PENDING_INDEPENDENT_REVIEW",
-  "created_utc": "2026-11-30T22:15:10.014995+00:00",
+  "kind": "workspace_root_heading_once_cpu_readiness_v1",
+  "status": "CPU_PAUSED_ENDPOINT_SOURCE_READY_PENDING_INDEPENDENT_REVIEW",
+  "created_utc": "2026-11-30T23:01:46.468972+00:00",
   "stage": "CPU_CONTRACT_TESTED",
   "native_ready": false,
   "tests": {
-    "diagnostic_successor_boundary_checks": 9,
-    "new_test_command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_pose_diagnostics.py -v",
-    "scope": "Synthetic CPU gate/capture/recording behavior only; no Habitat environment or loaded-class binding proof.",
-    "previous_32_contract_tests": {
-      "status": "PREVIOUSLY_PASS_AT_d2f8f9d_NOT_RERUN_FOR_THIS_SUCCESSOR",
-      "count": 32
-    },
-    "focused_existing_checks": {
-      "planned": [
-        "native39 grammar/no top-level native imports",
-        "partial-init close/error preservation",
-        "six scenario JSON package byte equality"
-      ],
-      "status": "PREVIOUSLY_PASS_AT_ec543db_NOT_RERUN_FOR_FLOAT32_ONLY_FIX",
-      "passed": 3,
-      "command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_inputs.py -k new_native_sources -k scenario_packaged -k partial_native -v"
-    },
-    "passed_current_focused_total": 9
+    "new_heading_numeric_restoration_budget_and_selector": 9,
+    "heading_command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_heading_once.py -v",
+    "unchanged_facing_gate_diagnostic_regressions": 9,
+    "focused_existing_native39_and_partial_cleanup": 2,
+    "passed_current_focused_total": 21,
+    "previous_32_contract_tests": "Historical PASS preserved; no full32 or old native audit rerun.",
+    "scope": "Synthetic matrices/native-manager stubs, callback and call-budget boundaries only. No actual Native3.9/SDK/FK/foot/navmesh/transition proof.",
+    "packaged_six_byte_pairs": 1
   },
   "asset_inventory_sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
   "new_original_mesh_bytes": 2207976,
@@ -34,7 +24,7 @@
     },
     {
       "path": "scripts/run_workspace_reference.py",
-      "sha256": "311d722be021a47ece3676bb21fd45b78822f228d465dcf7461728233c7145d8"
+      "sha256": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7"
     },
     {
       "path": "src/household_state_bench/workspace_evidence.py",
@@ -46,11 +36,11 @@
     },
     {
       "path": "src/household_state_bench/workspace_native.py",
-      "sha256": "a3fe567c8cb69cb81c1f8d4afba3a5320a2fa0d6a8fae49958fa6a818067c407"
+      "sha256": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72"
     },
     {
       "path": "src/household_state_bench/workspace_pose.py",
-      "sha256": "33c75cb3088fdbf2676117215e676a288ec14ef0ebddf8864cf3a01885139c70"
+      "sha256": "d0f8674bf9bfc3351e661c5ab0b54f4687f858fe9d4affd848b8f033496dd6c3"
     },
     {
       "path": "src/household_state_bench/workspace_transport.py",
@@ -75,21 +65,25 @@
     {
       "path": "tests/test_workspace_pose_diagnostics.py",
       "sha256": "5f0066dd4609beb4eaa03738b331dae956295e5db57107b2fe254f0dc2cd5fba"
+    },
+    {
+      "path": "tests/test_workspace_heading_once.py",
+      "sha256": "44f01cd70564cb6b782fb43995d12e5c90d7f30f0dd0aef80573d6eeae57de70"
     }
   ],
   "unrun": [
-    "Independent review of this exact new instrumentation source",
-    "Fresh globally inventoried and separately frozen diagnostic native attempt",
-    "Actual logged gate locals/current heading/root-offset comparison and marked camera capture",
-    "Complete successful five-pose prerequisite and full reference",
-    "Qwen/VLM/model/training"
+    "Independent exact successor source review and separately frozen fresh unused-seed plan",
+    "Actual native root/O roundtrip, two-hand FK/refit, foot identities and ground/frame compatibility",
+    "Actual successful five-pose setup prerequisite",
+    "Bounded entry/exit transition or verified native turn/gait; currently NOT implemented and full work blocked",
+    "Complete native transport/work/cleanup/reference and model evaluation"
   ],
   "launch_gate": "ROOT independent review + fresh global unused seed receipt + serial Pro6000GPU0 owner/flock. No automatic execution.",
   "source_provenance": {
     "historical_workspace_runner_sha256": "a997d1ece75d74bfa21757534e72eee57430fc118f0108217e96d74ca0fbb680",
     "historical_two_hand_helper_sha256": "ff923504cdc2f96baa3d8954cae516116a32512456f3159d1c66443588dcdbbf"
   },
-  "source_edits_scope": "Only task-owned workspace_native.py, narrow diagnostic CPU tests and this readiness authoring/packaged pair; layout/thresholds/actions/timing/FSM/public inputs/shared family/vendor unchanged.",
+  "source_edits_scope": "Task-owned workspace_pose/new version, workspace_native selector/logging, run_workspace_reference explicit paused selector, narrow test and readiness packaged pair; shared sources/assets/layout/FSM/protocol unchanged.",
   "new_native_or_model_runs": 0,
   "transport_reach_implementation": "IMPLEMENTED_SOURCE: native scalar-arm/fixed-root-human FK; bounded reach/carry/retract; <=.08 actual grip/root gates; no postrelease pose correction +9support rays. Independent source/candidate and actual native fit remain PENDING.",
   "timing_fix": "Work/WAIT uses actual get_world_time after-before, not nominal dt. Raw attempted clocks saved on failure.",
@@ -98,7 +92,25 @@
   "candidate_id": "workspace_fixed_front_yaw_free_v1",
   "definition_sha256": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
   "scenario_packaging": "All6 authoring JSON files copied byte-exact under data/scenarios/workspace_relocation_v2; no globalindex/CLI/manifest changes.",
-  "diagnostic_successor": {
+  "root_heading_once": {
+    "version": "workspace_root_heading_once_v1_paused_prerequisite",
+    "selector": "--pose-method root_heading_once_v1 --setup-only",
+    "default_original_path_preserved": true,
+    "original_workspace_pose_prefix_sha256": "33c75cb3088fdbf2676117215e676a288ec14ef0ebddf8864cf3a01885139c70",
+    "original_merge_pose_AST_unchanged": true,
+    "original_facing_gate": ".2/.8/.95 original three-way getter gate; .12 hand gate unchanged, no B-forward rescue.",
+    "correction": "delta=atan2(fz*dx-fx*dz,f dot d) once; G=T(a)Ry(delta)T(-a); static.offset=C B^-1 G F and static.base=B saved BEFORE the sole existing final_FK iterations48 call.",
+    "source_observations": "Actual before/after F/B/O/C/root quaternion/getter/root+Z/EE/nonarm/left-right foot FK link IDs and matrices plus fixed-anchor navmesh ground. Failure/restoration samples preserved. Foot origins are not sole contacts.",
+    "scope": "Paused hypothetical endpoint only; --pose-method rejects full runner, World.run also rejects non-original method.",
+    "entry_exit_transition_implemented": false,
+    "foot_plant_verified": false,
+    "loaded_SDK_binding_proved": false,
+    "actual_native_endpoint_success": false,
+    "fresh_seed_or_plan_frozen": false,
+    "no_pose_or_angle_candidate_search": true,
+    "props_layout_target_and_scene_changes": false
+  },
+  "previous_pose_gate_instrumentation": {
     "predecessor_commit": "d2f8f9df2ac8d73e813b08c9159ca1cfce576841",
     "predecessor_native_sha256": "5878f9c588dda05115510743d1a351050d100b247aefb95031b6c43e491534e2",
     "predecessor_attempt": {
@@ -114,6 +126,7 @@
     "actual_installed_humanoid_source_note": "ROOT collected source-only Pro kinematic_humanoid14403bb5... and controller ea9b9982..., matching earlier captures. This successor does not claim actual loaded-class binding or prior failed gate values.",
     "new_native_sha256": "a3fe567c8cb69cb81c1f8d4afba3a5320a2fa0d6a8fae49958fa6a818067c407",
     "diagnostic_test_sha256": "5f0066dd4609beb4eaa03738b331dae956295e5db57107b2fe254f0dc2cd5fba",
-    "float32_review_finding_fix": "Raw vector components are converted to builtin float before JSON default=str; finite float32 regression checks actual parsed numbers. Gate thresholds/actions/camera behavior unchanged."
+    "float32_review_finding_fix": "Raw vector components are converted to builtin float before JSON default=str; finite float32 regression checks actual parsed numbers. Gate thresholds/actions/camera behavior unchanged.",
+    "scope": "Preserved predecessor instrumentation metadata at4f1ca; nested source hashes are historical, current new_source_sha256 above is authoritative."
   }
 }

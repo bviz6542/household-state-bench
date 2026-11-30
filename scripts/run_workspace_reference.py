@@ -65,6 +65,12 @@ def seed_gate(path,expected,seed,repo):
     return data
 
 
+def pose_method_gate(method,setup_only):
+    if method not in ('original','root_heading_once_v1'):raise ValueError('Unknown workspace pose method')
+    if method!='original'and not setup_only:
+        raise ValueError('Root-heading alignment is paused setup-only; full entry/exit motion is not implemented')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo',required=True);p.add_argument('--runtime',required=True);p.add_argument('--out',required=True)
@@ -73,7 +79,9 @@ def main():
     p.add_argument('--source-review');p.add_argument('--source-review-sha256')
     p.add_argument('--private-policy',choices=['prepare_first','available_peripheral','transport_when_free'],default='prepare_first')
     p.add_argument('--setup-only',action='store_true');p.add_argument('--max-seconds',type=float,default=180.)
+    p.add_argument('--pose-method',choices=['original','root_heading_once_v1'],default='original')
     args=p.parse_args();repo=Path(args.repo).resolve();out=Path(args.out).resolve()
+    pose_method_gate(args.pose_method,args.setup_only)
     if not args.setup_only:
         full_reference_gate(args.source_review,args.source_review_sha256,repo)
     if args.seed<0 or not 0<args.max_seconds<=600:raise ValueError('Invalid bounded run settings')
@@ -108,8 +116,9 @@ def main():
         from household_state_bench.workspace_native import WorkspaceWorld
         world=WorkspaceWorld.__new__(WorkspaceWorld)
         try:
-            world.__init__(repo,args.runtime,out,args.seed,args.private_policy,args.max_seconds)
+            world.__init__(repo,args.runtime,out,args.seed,args.private_policy,args.max_seconds,args.pose_method)
             world.write('execution_freeze.json',dict(seed=args.seed,private_policy=args.private_policy,setup_only=args.setup_only,
+                pose_method=args.pose_method,runtime_version=world.runtime_version,pose_transition_implemented=False if args.pose_method!='original'else None,
                 gpu_uuid=UUID,physical_gpu=0,gpu_lock_held=True,native_python=sys.version,
                 seed_inventory_sha256=args.seed_inventory_sha256,control_dt=.1,max_seconds=args.max_seconds,
                 independent_source_review_sha256=args.source_review_sha256 if not args.setup_only else None,

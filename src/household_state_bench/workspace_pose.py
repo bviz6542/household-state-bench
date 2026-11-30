@@ -272,3 +272,182 @@ def _merge_pose(env, center, hand_targets, *, human_uid=1,
     except BaseException:
         static.restore()
         raise
+
+
+
+def _heading_pose_snapshot(static, env, center):
+    """Actual paused FK/ground diagnostics; foot points are not planted contacts."""
+    import numpy as np
+    import magnum as mn
+    h=static.human;obj=h.sim_obj;sim=_sim(env)
+    F=np.asarray(obj.transformation,dtype=float);B=np.asarray(h.base_transformation,dtype=float)
+    O=np.asarray(h.offset_transform,dtype=float);C=np.asarray(h.offset_transform_base,dtype=float)
+    a=np.asarray(h.base_pos,dtype=float);d=np.asarray(center,dtype=float)-a;d[1]=0.
+    f=np.asarray(obj.transformation.transform_vector(mn.Vector3(0,0,1)),dtype=float);f[1]=0.
+    dn=float(np.linalg.norm(d));fn=float(np.linalg.norm(f));yaw=float(h.base_rot)
+    getter=np.asarray([math.cos(yaw),0.,-math.sin(yaw)])
+    data=dict(F=F.tolist(),B=B.tolist(),O=O.tolist(),C=C.tolist(),base_anchor=a.tolist(),
+        root_id=int(obj.object_id),root_rotation_xyzw=[float(v)for v in obj.rotation.vector]+[float(obj.rotation.scalar)],
+        native_time=float(sim.get_world_time()),joints=[float(v)for v in obj.joint_positions],
+        EE_world=[[float(v)for v in x]for x in _measure_hands(h)],
+        root_positiveZ_planar=(f/fn).tolist()if fn>1e-12 else None,
+        target_planar=(d/dn).tolist()if dn>1e-12 else None,root_planar_norm=fn,target_planar_norm=dn,
+        base_rot_getter=yaw,getter_forward=getter.tolist(),
+        getter_cosine=float(getter@(d/dn))if dn>1e-12 else None,
+        root_cosine=float((f/fn)@(d/dn))if fn>1e-12 and dn>1e-12 else None,
+        foot_links=[],foot_plant_verified=False,errors={})
+    for link in obj.get_link_ids():
+        name=obj.get_link_name(link);low=name.lower()
+        if not any(k in low for k in ('foot','ankle','toe')):continue
+        try:
+            node=obj.get_link_scene_node(link);value=node.absolute_transformation
+            M=np.asarray(value()if callable(value)else value,dtype=float)
+            data['foot_links'].append(dict(link_id=int(link),name=name,world_transform=M.tolist(),
+                position=M[:3,3].tolist(),point_scope='native link origin, not a sole contact'))
+        except Exception as error:data['errors']['foot_'+str(link)]=repr(error)
+    try:data['ground_navmesh_at_anchor']=[float(v)for v in sim.pathfinder.snap_point(mn.Vector3(a))]
+    except Exception as error:data['errors']['ground_navmesh_at_anchor']=repr(error)
+    return data
+
+
+def _require_heading_snapshot(data):
+    import numpy as np
+    if data['errors'] or data['root_positiveZ_planar']is None or data['target_planar']is None:
+        raise RuntimeError('Root heading/foot/ground measurement unavailable')
+    names=[r['name'].lower()for r in data['foot_links']]
+    if not any('left'in n or n.startswith('l_')for n in names)or not any('right'in n or n.startswith('r_')for n in names):
+        raise RuntimeError('Actual left/right foot FK identities required; no guessed links')
+    values=[data[k]for k in ('F','B','O','C','base_anchor','EE_world','ground_navmesh_at_anchor','joints','base_rot_getter','native_time')]
+    values += [row['world_transform']for row in data['foot_links']]
+    if any(not np.all(np.isfinite(np.asarray(v,dtype=float)))for v in values):
+        raise RuntimeError('Nonfinite native heading/FK/ground data')
+
+
+def _align_root_heading_once(static, env, center, record, emit):
+    """One analytic world-Y correction, stored before the sole final FK call."""
+    import numpy as np
+    import magnum as mn
+    before=_heading_pose_snapshot(static,env,center);record['before_alignment']=before;emit(record)
+    _require_heading_snapshot(before)
+    f=np.asarray(before['root_positiveZ_planar']);d=np.asarray(before['target_planar'])
+    delta=math.atan2(float(f[2]*d[0]-f[0]*d[2]),float(f@d))
+    if not math.isfinite(delta):raise RuntimeError('Nonfinite analytic heading correction')
+    B=mn.Matrix4(static.base);C=mn.Matrix4(static.human.offset_transform_base)
+    F=mn.Matrix4(static.human.sim_obj.transformation);a=mn.Vector3(before['base_anchor'])
+    rotation=mn.Matrix4.rotation_y(mn.Rad(delta))
+    G=mn.Matrix4.from_(rotation.rotation(),a-rotation.transform_vector(a))
+    expected=G@F
+    static.offset=C@B.inverted()@expected
+    static.base=B
+    record.update(correction_count=1,delta_radians=float(delta),G=np.asarray(G).tolist(),
+        expected_root=np.asarray(expected).tolist(),stored_base=np.asarray(B).tolist(),
+        stored_offset=np.asarray(static.offset).tolist(),stage='OFFSET_STORED_BEFORE_FINAL_FK')
+    static.apply()
+    after=_heading_pose_snapshot(static,env,center);record['after_alignment']=after;emit(record)
+    _require_heading_snapshot(after)
+    root_error=float(np.max(np.abs(np.asarray(after['F'])-np.asarray(expected))))
+    base_error=float(np.max(np.abs(np.asarray(after['B'])-np.asarray(B))))
+    anchor_error=float(np.max(np.abs(np.asarray(after['base_anchor'])-np.asarray(before['base_anchor']))))
+    record['roundtrip']=dict(root_max_error=root_error,base_max_error=base_error,anchor_max_error=anchor_error,
+        requested_base_fixed=True,foot_plant_verified=False)
+    emit(record)
+    if max(root_error,base_error,anchor_error)>1e-5:
+        raise RuntimeError('Analytic heading transform/anchor roundtrip failed')
+    if before['native_time']!=after['native_time']:
+        raise RuntimeError('Paused heading composition advanced native time')
+
+
+def _merge_pose_heading_aligned_v1(env, center, hand_targets, *, human_uid=1,
+                                  face_target=True, correction_rounds=4, diagnostic_sink=None):
+    """Paused prerequisite only: one root correction before the same48 FK budget.
+
+    The original _merge_pose remains selectable. Entry/exit motion is NOT
+    implemented here, so this endpoint must never be used as a full work action.
+    """
+    import numpy as np
+    import magnum as mn
+    if not callable(diagnostic_sink):raise ValueError('Persistent heading diagnostic sink required')
+    record=dict(version='workspace_root_heading_once_v1_paused_prerequisite',stage='STARTED',
+        correction_count=0,final_FK_calls=0,final_FK_iterations_budget=48,transition_implemented=False,
+        foot_plant_verified=False,targets=[[float(v)for v in x]for x in hand_targets])
+    def emit(value):
+        try:diagnostic_sink(value)
+        except Exception as error:
+            import json
+            print('WORKSPACE_HEADING_DIAGNOSTIC_IO_ERROR '+repr(error),flush=True)
+            print(json.dumps(value,default=str),flush=True)
+    static=None;emit(record)
+    try:
+        static=set_human_work_pose(env,center,human_uid=human_uid,face_target=face_target,allow_manual_fallback=False)
+        human,controller=static.human,static.controller
+        record['restore_target']=dict(joints=[float(v)for v in static.original_joints],
+            B=np.asarray(static.original_base).tolist(),O=np.asarray(static.original_offset).tolist())
+        record['center']=[float(v)for v in center];emit(record)
+        hand_data=getattr(controller,'hand_processed_data',{})
+        if any(hand_data.get(n)is None for n in ('left_hand','right_hand')):
+            raise RuntimeError('Both native hand reach motions are required')
+        sim=_sim(env);agent_name=sim.habitat_config.agents_order[human_uid]
+        indices,chain_info=_arm_slices(human,sim.habitat_config.agents[agent_name].articulated_agent_urdf)
+        targets=[np.asarray(x,dtype=float)for x in hand_targets];requested=[x.copy()for x in targets]
+        merged=list(static.joints);history=[];best=None
+        for iteration in range(int(correction_rounds)+1):
+            for hand in (0,1):
+                controller.reset(static.base);controller.calculate_stop_pose()
+                controller.calculate_reach_pose(mn.Vector3(requested[hand]),index_hand=hand)
+                sample=list(controller.joint_pose)
+                for index in indices[hand]:merged[index]=sample[index]
+            static.joints=list(merged);static.apply();actual=_measure_hands(human)
+            errors=[targets[h]-actual[h]for h in (0,1)];distances=[float(np.linalg.norm(e))for e in errors]
+            history.append(dict(iteration=iteration,hand_distances_m=distances));score=max(distances)
+            if best is None or score<best[0]:best=(score,list(merged))
+            if score<=.015:break
+            for hand in (0,1):
+                requested[hand]+=errors[hand]*.8;offset=requested[hand]-targets[hand];length=float(np.linalg.norm(offset))
+                if length>.20:requested[hand]=targets[hand]+offset*(.20/length)
+        static.joints=best[1];static.apply()
+        allowed={i for group in indices for i in group};nonarm=[i for i in range(len(static.joints))if i not in allowed]
+        record['nonarm_indices']=nonarm;record['nonarm_before']=[float(human.sim_obj.joint_positions[i])for i in nonarm]
+        _align_root_heading_once(static,env,center,record,emit)
+        record['stage']='FINAL_FK_RUNNING';record['final_FK_calls']=1;emit(record)
+        ik_result=_refine_native_hands(static,targets,chain_info,iterations=48)
+        after=_heading_pose_snapshot(static,env,center);record['after_final_FK']=after
+        record['nonarm_after']=[float(human.sim_obj.joint_positions[i])for i in nonarm]
+        record['hand_errors_m']=[float(np.linalg.norm(a-b))for a,b in zip(_measure_hands(human),targets)]
+        record['native_FK_IK']=ik_result;emit(record);_require_heading_snapshot(after)
+        if record['nonarm_before']!=record['nonarm_after']:
+            raise RuntimeError('Arm FK changed a non-arm native joint')
+        if max(record['hand_errors_m'])>.12:raise RuntimeError('Aligned endpoint hand refit failed original .12m gate')
+        before=record['before_alignment']
+        record['final_FK_root_max_error']=float(np.max(np.abs(np.asarray(after['F'])-np.asarray(record['expected_root']))))
+        if record['final_FK_root_max_error']>1e-5:raise RuntimeError('Final FK changed corrected root offset')
+        if max(float(np.max(np.abs(np.asarray(after['B'])-np.asarray(record['stored_base'])))),
+               float(np.max(np.abs(np.asarray(after['base_anchor'])-np.asarray(before['base_anchor'])))))>1e-5:
+            raise RuntimeError('Final FK moved the fixed base/anchor')
+        if after['native_time']!=before['native_time']:raise RuntimeError('Paused final FK advanced native time')
+        static.method='workspace_root_heading_once_v1_paused_prerequisite'
+        static.details=dict(chain_info=chain_info,correction_history=history,native_FK_IK=ik_result,heading_alignment=record)
+        record['stage']='ENDPOINT_REFIT_AVAILABLE_ORIGINAL_FACING_GATE_STILL_REQUIRED';emit(record)
+        return static
+    except BaseException as error:
+        record.update(stage='REJECTED',error=repr(error));emit(record)
+        if static is not None:
+            try:record['before_restore_on_failure']=_heading_pose_snapshot(static,env,center)
+            except Exception as measurement:record['before_restore_error']=repr(measurement)
+            try:
+                static.restore();record['after_restore_on_failure']=_heading_pose_snapshot(static,env,center)
+                _heading_restore_errors(record,record['after_restore_on_failure'])
+            except Exception as restoration:record['restore_error']=repr(restoration)
+            emit(record)
+        raise
+
+
+
+def _heading_restore_errors(record,after):
+    import numpy as np
+    target=record['restore_target']
+    errors=dict(base=float(np.max(np.abs(np.asarray(after['B'])-np.asarray(target['B'])))),
+        offset=float(np.max(np.abs(np.asarray(after['O'])-np.asarray(target['O'])))),
+        joints=float(np.max(np.abs(np.asarray(after['joints'])-np.asarray(target['joints'])))))
+    record['restoration_errors']=errors
+    record['restoration_within_1e5']=max(errors.values())<=1e-5
+    return errors

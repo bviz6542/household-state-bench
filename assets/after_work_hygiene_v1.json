@@ -294,8 +294,10 @@
       "source_record": "assets/bindings.json#upstream_c89ad9df5af596d19da02bea32f469ecb872e57d",
       "native_validated": false,
       "config_sha256": "04ef569eeb6793839ccda4e9447fe8d53563baf5a5a1acda6c84edbbf68f7504",
-      "collision_mesh": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
-      "collision_sha256": "36b8595e99cda517e1bc056e0b8aa377d77416aab185675c530bf7f42bbf964b"
+      "collision_mesh": "data/hri-household-state/assets/files/train_val/hssd/assets/collision_meshes/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+      "collision_sha256": "36b8595e99cda517e1bc056e0b8aa377d77416aab185675c530bf7f42bbf964b",
+      "original_collision_mesh_namespace": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+      "path_normalization_note": "Stage the unchanged source config, render and collision bytes in the declared hri-household-state tree. The original config's ../../assets/collision_meshes relative path resolves to this collision_mesh; no namespace alias or hardlink is required."
     }
   ],
   "rights_boundary": "CC0 applies only to the nine newly authored props/fixtures, not upstream resources.",

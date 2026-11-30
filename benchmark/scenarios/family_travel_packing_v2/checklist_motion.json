@@ -1,0 +1,53 @@
+{
+  "schema": "family_travel_packing_v2_motion_checklist_v1",
+  "scenario_id": "family_travel_packing_v2",
+  "status": "INCOMPLETE",
+  "native_motion_ready": false,
+  "source_archive_ready": true,
+  "motion_bindings": "benchmark/scenarios/family_travel_packing_v2/motion_bindings.json",
+  "items": [
+    {
+      "id": "historical_standing_helper_preservation",
+      "status": "DONE_SOURCE_ARCHIVE_ONLY",
+      "evidence": "vendor/prototypes/family_travel_packing_v1/SOURCE_MANIFEST.json",
+      "note": "Three exact sources and direct local helper closure are present; not installed as a new controller."
+    },
+    {
+      "id": "external_native_reach_data",
+      "status": "PENDING_EXTERNAL_DEPENDENCY",
+      "path": "data/humanoids/humanoid_data/female_0/female_0_motion_data_smplx.pkl",
+      "included_in_git": false,
+      "revision": null,
+      "sha256": null
+    },
+    {
+      "id": "sit_and_stand_transitions",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "seated_packing_static_motion",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "seat_body_geometry_fit",
+      "status": "PENDING_NATIVE_VALIDATION"
+    },
+    {
+      "id": "seated_two_hand_table_item_reach",
+      "status": "PENDING_NATIVE_VALIDATION"
+    },
+    {
+      "id": "four_bag_packing_motion_and_scheduler",
+      "status": "NOT_IMPLEMENTED",
+      "note": "Do not promote the old one-backpack source or its historical outcome to a four-bag result."
+    },
+    {
+      "id": "new_task_native_controller_and_capture",
+      "status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "completed_scope": "Local archival source copying, JSON parsing and SHA equality only.",
+  "new_native_runs": 0,
+  "new_model_runs": 0,
+  "new_training_runs": 0
+}

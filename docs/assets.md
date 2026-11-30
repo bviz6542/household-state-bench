@@ -1,9 +1,14 @@
 # Assets and provenance
 
-The repository contains **56 selected model/configuration/texture/preview
-files (77,575,522 bytes)** under `assets/payloads/`, with per-file SHA256 and size
+The repository contains **70 selected model/configuration/texture/preview
+files (133,082,121 bytes)** under `assets/payloads/`, with per-file SHA256 and size
 in `assets/manifest.json`. A fresh clone includes these bytes directly. No
 model weights or complete house dataset are included.
+
+The [corrected family-trip inventory](../assets/family_travel_packing_v2.json)
+binds four bags and twelve contents. Nine model/config pairs reuse existing exact
+bytes; seven missing pairs were added. Included source records retain rights and
+original receipt hashes. None of these counts proves four-bag seated execution.
 
 ```sh
 hsb assets verify
@@ -33,11 +38,15 @@ scene, articulated objects, navmesh, metadata, environment and transitive
 runtime closure still need the original handoff; these 60 receipts alone do
 not install it. See [runtime setup](runtime.md).
 
-The four travel bags are distinct **closed rigid props**, never hidden-content
+In the historical `--legacy` final-state suite, the four travel bags are distinct **closed rigid props**, never hidden-content
 containers. Only the two real open bins are PACK targets. All ten ordinary
 objects, including a closed bag, remain public PACK candidates for either bin;
 the native geometric fit check may reject a candidate. No object-specific
 action mask supplies the answer.
+
+Current 9501 instead uses explicit human work and timed membership for its four
+bags, as specified in [family packing semantics](family_travel_packing.md).
+That does not establish physical bag-interior containment or cloth simulation.
 
 The workspace uses actual laptop/monitor/keyboard/mouse/dock meshes. Its laptop
 is a static closed model; the cable is a rigid USB data-cable model. The new

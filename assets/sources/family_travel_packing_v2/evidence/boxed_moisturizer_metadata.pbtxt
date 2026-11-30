@@ -1,0 +1,39 @@
+model {
+  file: "model.sdf"
+}
+name: "Perricone_MD_Face_Finishing_Moisturizer"
+description: "Perricone MD Face Finishing Moisturizer\nA bestselling and performance-driven moisturizer rich in corrective antioxidants to hydrate, nourish and impart a glow."
+version: 1
+authors {
+  name: "Google"
+  email: "scanned-objects@google.com"
+}
+legal {
+  copyright: "Copyright 2020 Google LLC."
+  license: "Creative Commons Attribution 4.0 International"
+}
+annotations {
+  key: "brand"
+  value: "Perricone MD"
+}
+annotations {
+  key: "gtin"
+  value: "651473510901"
+}
+annotations {
+  key: "mpn"
+  value: "5109"
+}
+annotations {
+  key: "sku"
+  value: "5109"
+}
+compatibilities {
+  name: "Gazebo"
+  version {
+    major: 11
+  }
+}
+categories {
+  first: "Consumer Goods"
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "status": "PASS_ACTUAL_INITIAL_PLACEMENT_EVIDENCE_CONSISTENT",
+  "failures": [],
+  "scope": "Independent CPU review of preserved actual stage2 raw data, snap traces, archived source and owned exit; no model/native/author-test rerun and no ZIP/prior-survey audit repeat",
+  "transport_receipt_reused": {
+    "status": "TRANSPORT_PASS",
+    "archive_sha256": "ff8496dbf91e72cc4d725614745d3370f1cdb314902fabd7df620723e4d492ae",
+    "archive_bytes": 325320,
+    "payload_files": 55,
+    "zip_crc": "PASS",
+    "all_manifest_bytes_sha256": "PASS",
+    "active_partial": false
+  },
+  "zip_crc_or_transport_repeated": false,
+  "prior_survey_audit_repeated": false,
+  "actual_prerequisite_status": "INITIAL_PLACEMENT_PREREQUISITE_PASS",
+  "frozen_plan_sha256": "0178d3a5557012ec3fe23547a9bca1a68cc9f70eda4145817beda12a9a79e545",
+  "seed_consumed": 104500001,
+  "owned_pid_absent": 3524132,
+  "physical_gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "source_snapshot_files_verified": 24,
+  "raw_manifest_link_files_verified": 18,
+  "checks_passed": 357,
+  "checks_total": 357,
+  "actual_environment_initializations": 1,
+  "distinct_manual_native_instances": 12,
+  "true_snap_calls": 12,
+  "false_snap_calls": 0,
+  "false_return_object_pose_restore_observed": false,
+  "passive_trace_hooks_restored": 12,
+  "matching_short_support_samples": 108,
+  "readonly_post_contact_scan_calls": 1,
+  "native_pair_penetrations_reported": 0,
+  "native_contacts_involving_manual_instances_reported": 0,
+  "max_native_assignment_error_m": 3.874301874873254e-07,
+  "max_origin_bound_error_m": 0.0,
+  "native_world_time_before_after": [
+    0.0,
+    0.0
+  ],
+  "controlled_calls": {
+    "environment_steps": 0,
+    "motor_commands": 0,
+    "model_generations": 0,
+    "optimizer_steps": 0,
+    "StateWorld_or_StateEngine": 0,
+    "object_instantiations": 12,
+    "snap_down_calls": 12,
+    "snap_call_attempts": 12,
+    "post_collision_detection_calls": 1,
+    "post_support_ray_calls": 108
+  },
+  "new_task_native_ready": false,
+  "full_task_or_reference_success": false,
+  "per_object": [
+    {
+      "object_id": "casserole",
+      "native_id": 372,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 1.1920928599806757e-07,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "plate_1",
+      "native_id": 373,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 2.53148996876007e-07,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "plate_2",
+      "native_id": 374,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 1.8828792303082764e-08,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "spoon_1",
+      "native_id": 375,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 3.1309512849020393e-07,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "spoon_2",
+      "native_id": 376,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 3.874301874873254e-07,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "bread",
+      "native_id": 377,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 4.261732100552251e-08,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "bowl",
+      "native_id": 378,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 2.498062157130221e-08,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "mill",
+      "native_id": 379,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 2.6059957747293083e-07,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "soap",
+      "native_id": 380,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 2.6168385147684603e-07,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "sponges",
+      "native_id": 381,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 2.58535146624439e-08,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "bin_1",
+      "native_id": 382,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 1.1710810099430091e-07,
+      "origin_box_error_m": 0.0
+    },
+    {
+      "object_id": "bin_2",
+      "native_id": 383,
+      "snap_calls": 1,
+      "snap_return": true,
+      "trace_hook_restored": true,
+      "matching_support_rays": 9,
+      "assigned_error_m": 9.536743172944284e-09,
+      "origin_box_error_m": 0.0
+    }
+  ],
+  "actual_native_report_sha256": "89610eb6a158d51c69d54daf4686dac0d6dcedeea7f9f00cd514457fcc79323d",
+  "raw_manifest_sha256": "f2d7ce649094dc2f05b323a35d24146e3e3f06a43150920fb5c206ea6ccf5883",
+  "owned_exit_sha256": "6aad38d1a900abf9b28707d3440c1e19a69635666e1c5a5e47adce4784687e03",
+  "source_after_sha256": "26e4bce69c7374667a29fb70f4de8892c170a99800eafaf02f23b58828416946",
+  "limitations": [
+    "All twelve snaps returned true, so only observer trace-hook restoration is exercised; the original false-return object-pose restoration branch is not tested.",
+    "The empty native episode is followed by manual12placements; this does not validate a native12-object task episode/reset binding, current15-goal state, navigation/reach/grasp/release, PACK/inside/carry, successful reference or policy performance.",
+    "The native kinematic detector returned no contacts involving these instances; zero detected pair penetration is not a force/dynamics or exact visual-mesh separation proof.",
+    "The nine short support rays per object are recorded diagnostic current support evidence, not a complete task-goal evaluator or motor ACK.",
+    "Original snap internals also perform contact detection; the count1 refers to the additional explicit final postscan, not all internal detector calls.",
+    "Zero explicit steps/motors/model/WorldEngine calls and unchanged worldtime do not assert that constructor/reset internals perform no initialization operations.",
+    "Saved runtime records and source links were checked without rerunning a simulator, querying live remote processes or revalidating the prior survey archive."
+  ]
+}

@@ -1,0 +1,2150 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "IMMUTABLE_LEGACY_RUNTIME_SOURCE_SUBSET",
+  "source_archive": "habitat-hri-state-handoff-20261129.tar.gz",
+  "source_archive_sha256": "f8f9877ace6e6796931c8d6666ee1b0e5b95d473d01b567a9cd839f3e01886a8",
+  "source_drive_file_id": "1PDaZ_PZ6w4MqU2PMNtod19zTBpHQxa7A",
+  "source_manifest_sha256": "9e66fa7c5d7cd901c3332bbfd22bf579f739bfc0534af8a24acb85cdc0abee02",
+  "selected_file_count": 356,
+  "selected_bytes": 2264792,
+  "verification": "Every selected regular file SHA-256/size matches supplied HANDOFF_MANIFEST.json; not an assertion that all archive payloads were independently rehashed.",
+  "runtime_execution_in_this_repository": false,
+  "files": [
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/README.txt",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/README.txt",
+      "bytes": 1079,
+      "sha256": "8c2cbff3bca0c8ac73753143f5fcb87c327a14cc0ae5c02649b228a455b8a000"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/agent/oracle_rearrange_agent_motortoolsonly.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/agent/oracle_rearrange_agent_motortoolsonly.yaml",
+      "bytes": 215,
+      "sha256": "dcd4010457a9fa53d939079e403b779d68b1886f4ac0233e9795767dcb544dc7"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/agent/oracle_rearrange_object_states_agent_motortoolsonly.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/agent/oracle_rearrange_object_states_agent_motortoolsonly.yaml",
+      "bytes": 360,
+      "sha256": "67f8649f1e38f372ce4f7ddde608a29e244b124d9fafcb543640c2fbe1e8d02e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/examples/planner_multi_agent_demo_config.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/examples/planner_multi_agent_demo_config.yaml",
+      "bytes": 2041,
+      "sha256": "0b0eca34ac6cccce39a38b0a600159cb90b2959f0a423efb4139cb4600708661"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/habitat_conf/oracle_spot_kinematic_multi_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/habitat_conf/oracle_spot_kinematic_multi_agent.yaml",
+      "bytes": 2899,
+      "sha256": "f419315122f164b35806d98c664fcb94280be017db5c96637be4a90f683f84bf"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/habitat_conf/task/rearrange_easy_multi_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/habitat_conf/task/rearrange_easy_multi_agent.yaml",
+      "bytes": 1987,
+      "sha256": "1c4819227786a46b5b2627d4798b473b5bf4c01d437c20c3eafbe0eb01122ef8"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_close.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_close.yaml",
+      "bytes": 802,
+      "sha256": "b8b0bd5f09061f571e717e87a7a84eb54f9482903ee4f8fa5e4b65d43205edd6"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_explore.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_explore.yaml",
+      "bytes": 1719,
+      "sha256": "9ce69a1441fb279d1b9c5786550c039d317cd147533aeac4bdbfd453e07905a5"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_nav.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_nav.yaml",
+      "bytes": 896,
+      "sha256": "23500a37cfb8779c99d9a10bfd58d608e2281998c5ccd1e68a18d011951bd99c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_open.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_open.yaml",
+      "bytes": 797,
+      "sha256": "00c74eaf49a98cbed12fe2744d3c0114b28a28e4319486d51b215d194e10fdb4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_pick.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_pick.yaml",
+      "bytes": 930,
+      "sha256": "3b6b086850ca4eb29bd0b75821fd8d5ace5b4055345f4e5c8f2c22dbfca67a98"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_place.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_place.yaml",
+      "bytes": 1554,
+      "sha256": "26b2e693c073d376a1e0fdf9ff093bbeee8a86522d1038a30061ac9e8ba6b0ad"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_rearrange.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/oracle_rearrange.yaml",
+      "bytes": 4374,
+      "sha256": "e3e70d70b3088cadece455965aa56bedf64c1536012ea45a5a33fc64f7fc67ca"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/wait.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/tools/motor_skills/wait.yaml",
+      "bytes": 635,
+      "sha256": "42b652a05dcf2ef3e0ed160641847b69156efb252f1fbab71453b28433b7443b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/world_model/gt_graph.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/habitat_yaml/world_model/gt_graph.yaml",
+      "bytes": 73,
+      "sha256": "52d6c65592dfe613cedaadf7c0505bc23b5d7cf3b3a0489b215eeddad24f3e5a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/manifest.json",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/manifest.json",
+      "bytes": 3166,
+      "sha256": "d6de51237fe88a3ec2b33dada5667a35722d1d92ee03a1ffa04269f823524533"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/simulation_task_setup.json",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/simulation_task_setup.json",
+      "bytes": 6323,
+      "sha256": "ac5075fd2cc709eac5a32ff4147ff95fca95dd10c88d2546890f2b2c4242b084"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/tasks/task_536.json",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/tasks/task_536.json",
+      "bytes": 4803,
+      "sha256": "766a72a9c59ff5400c42640cfb4e8c4faedd9ccc0fc1f378c1f8427482320db9"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/configs/simulation/tasks/task_545.json",
+      "source_path": "HRI_worker_Qwen_reproduction_source/configs/simulation/tasks/task_545.json",
+      "bytes": 7067,
+      "sha256": "642059c5c420f2472b73473b7d81aa85c2442dd4c20ef46dde8d14190ede5e54"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/partnr_bridge/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/partnr_bridge/__init__.py",
+      "bytes": 73,
+      "sha256": "b207e0aae609fa359b7c82711e0f78e9bf16cdafe2bc5a86481cd8af69f2e5ae"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/partnr_bridge/generic_candidate_vlm.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/partnr_bridge/generic_candidate_vlm.py",
+      "bytes": 15883,
+      "sha256": "90393d2c67634f344f87034345367b09ffc9986424cbfa93c0eb6ab536f5e065"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/partnr_bridge/qwen_freeform_lora_policy.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/partnr_bridge/qwen_freeform_lora_policy.py",
+      "bytes": 25836,
+      "sha256": "7cdcf76ddcc362b4d0e1a7d4174c34ad9dc81f0536827efdd35f205b13cc0df4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/partnr_bridge/runtime.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/partnr_bridge/runtime.py",
+      "bytes": 5015,
+      "sha256": "99dcfc2b26dfc6f26a90c6ec488948fddb6a1612b977162ef8c26f269a2214c2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/LICENSE",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/LICENSE",
+      "bytes": 1092,
+      "sha256": "2d4c3d00d67067461412a2d9a2f3f8b7b9cda62b3db501e4b6844ccf35c949aa"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/__init__.py",
+      "bytes": 56,
+      "sha256": "aabb40e558b56a8d8ccce2bd7deca076da93074b3a72ae6c9a5d7641753ac816"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/agent.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/agent.py",
+      "bytes": 7167,
+      "sha256": "d544f39ef020ceeb33e1d7ed6ef29ddcb348103d7b20dccbfb7e352e2834381c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/__init__.py",
+      "bytes": 561,
+      "sha256": "11692314aa754972ea2242e9810b574a1216ad264dc8ffa549ca227708f1d541"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/actions.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/actions.py",
+      "bytes": 31733,
+      "sha256": "559e7897f8cc45248689d49d4247ee9d6d6100dab8d415f58e5009135ce3005a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/dataset.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/dataset.py",
+      "bytes": 6860,
+      "sha256": "3b05425cd7a3711c031a8744f7e4bc858c5b10d24347fe4a86ba96ae1a5a0255"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/environment_interface.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/environment_interface.py",
+      "bytes": 29533,
+      "sha256": "6910d438bc81f0d4eb1c7ef3e87e28804ddc9eb08562c3f8e43692637490e306"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/evaluation/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/evaluation/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/evaluation/evaluation_functions.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/evaluation/evaluation_functions.py",
+      "bytes": 25015,
+      "sha256": "f1b62ec89bc41fef1b1f711dd9ea4b5f0c1650df8f4e5a85540dbdbaa05175d9"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/evaluation/failure_explanations.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/evaluation/failure_explanations.py",
+      "bytes": 8911,
+      "sha256": "0f436f9ae49bb48256719b83543def8943539c226d64b6a6e5199b4f75dc6640"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/evaluation/predicate_wrappers.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/evaluation/predicate_wrappers.py",
+      "bytes": 17787,
+      "sha256": "698d6d1878e36168096481ac8d8ce087ac33899ab1b71e97f92469dc554ea791"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/map/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/map/__init__.py",
+      "bytes": 241,
+      "sha256": "e06994a81f4d2278ebef36457d43556aaf014a02773191a4058d42edce7082ee"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/map/semantic_map.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/map/semantic_map.py",
+      "bytes": 18537,
+      "sha256": "c73999735b1e2d668454dcf01a2ec196ed7a3aaa1e68ded7d03299e364a0e212"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/measures.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/measures.py",
+      "bytes": 14672,
+      "sha256": "947b669b0fdd1d81b82541fbdcc77cdf5c06b749baeb0c790cd7dc2a27092d59"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/sensors.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/sensors.py",
+      "bytes": 6394,
+      "sha256": "cec454b542b3f98e6b84d61322d739ec81fa55be37bbd39c684fb3afa8f2f2fb"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/concept_graphs/datautils.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/concept_graphs/datautils.py",
+      "bytes": 37184,
+      "sha256": "bd227ee47ad18936657d20dd73cc9dff4db30cc9a4935213d33b56eaabc848bd"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/concept_graphs/hab_dataset.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/concept_graphs/hab_dataset.py",
+      "bytes": 16575,
+      "sha256": "05b968098eca0ab9c81e07f751e9679d14eb1fb69de99f70afc4d1b5c19526db"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/concept_graphs/typecasting_utils.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/concept_graphs/typecasting_utils.py",
+      "bytes": 1175,
+      "sha256": "4296323fa07ad78b913bc8da732374c80b766d9e29f6b3384b754f9dff7b23e2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/nn_rearrange_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/nn_rearrange_agent.yaml",
+      "bytes": 645,
+      "sha256": "66283c08dc41790182730871b9e22a493f459b11b2328aca6cbcf7b40f050cb9"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/nn_rearrange_agent_motortoolsonly.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/nn_rearrange_agent_motortoolsonly.yaml",
+      "bytes": 505,
+      "sha256": "4401b1e490cdf6a7da8935cb86f31a69bc11842cd72f1f18416e30420b16c610"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_nav_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_nav_agent.yaml",
+      "bytes": 239,
+      "sha256": "a4d501b0a87af34b7bbae93628f69997678f999a7c5df09a28b5bf2c18b70f66"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_point_skills_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_point_skills_agent.yaml",
+      "bytes": 115,
+      "sha256": "55bcfeece2950a902efc169646fba5907b50d9b571002c084d755387b7fe59f0"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_agent.yaml",
+      "bytes": 355,
+      "sha256": "5a8142487aee2b7b66b198ec2b1a62d84c460586cd41969d55c885b7c483e87c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_agent_motortoolsonly.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_agent_motortoolsonly.yaml",
+      "bytes": 215,
+      "sha256": "dcd4010457a9fa53d939079e403b779d68b1886f4ac0233e9795767dcb544dc7"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_agent_no_explore.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_agent_no_explore.yaml",
+      "bytes": 334,
+      "sha256": "4bc9be2230f0f28974f9519a38390ed3bb91dc250d2234dfc021a82561afc132"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_agent_no_find_agent_action.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_agent_no_find_agent_action.yaml",
+      "bytes": 326,
+      "sha256": "db1ab6fa564c2986fb28e904b497510ab1d8e463b70be5f53e020d3c98337144"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_object_states_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_object_states_agent.yaml",
+      "bytes": 500,
+      "sha256": "bf942ac39c8b018d92587b54c2fb096c03c94c44deeb0448dccfd2463a70b4d4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_object_states_agent_motortoolsonly.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/oracle_rearrange_object_states_agent_motortoolsonly.yaml",
+      "bytes": 360,
+      "sha256": "67f8649f1e38f372ce4f7ddde608a29e244b124d9fafcb543640c2fbe1e8d02e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/rl_rearrange_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/rl_rearrange_agent.yaml",
+      "bytes": 293,
+      "sha256": "84284d20c0bbd94c58755ffeeb11e8d1624c2d414f322d2dc698794481e9ba99"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/search_engine_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/agent/search_engine_agent.yaml",
+      "bytes": 103,
+      "sha256": "422b99c17c5f327a60632f462bb3964d7ca2d591e40e457c8be221efeba59fc1"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/centralized_zero_shot_react_summary.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/centralized_zero_shot_react_summary.yaml",
+      "bytes": 596,
+      "sha256": "d93224382fa1850e9603eb65572e7b1be668dbba53717d6efe6358659f49f87e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_ft_human_react_summary.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_ft_human_react_summary.yaml",
+      "bytes": 666,
+      "sha256": "47a8f6672073848c904cce7449b077a234739d74458b606fb55b1d66579b73e0"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_react_baseline.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_react_baseline.yaml",
+      "bytes": 1095,
+      "sha256": "e9f6c166ab37295527eee7f13afcbcba457d00248d8383e94080e220de2cf869"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_state_based_baseline.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_state_based_baseline.yaml",
+      "bytes": 1098,
+      "sha256": "c7a8d12f5671719e6c5eeb5ffb3c0a88bd3c67c5deef75ba80ef55653847a95f"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_human_summary_robot_tools.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_human_summary_robot_tools.yaml",
+      "bytes": 1183,
+      "sha256": "87e3b5b27d80d5aebfc5ed4d79aa9218603cfc24c028fd8587ab2dc0a660fea8"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_human_tools_robot_summary.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_human_tools_robot_summary.yaml",
+      "bytes": 1183,
+      "sha256": "083da4ee7af90d0a73dcbcf3e2623e468fbcff56f24ada3d1d6a21f7ed2fe801"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_react_summary.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_react_summary.yaml",
+      "bytes": 1197,
+      "sha256": "39440030d71a882cde4e756aa8fdde620ecfe8ee799deab74480e37fa02dffc3"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_react_summary_nn.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_react_summary_nn.yaml",
+      "bytes": 1202,
+      "sha256": "91b139c778523a772d8116e668e5947cdd3fc0d4807a964c13c869863498d1b2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_react_tools.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/decentralized_zero_shot_react_tools.yaml",
+      "bytes": 1168,
+      "sha256": "aedeb8d905ca0ecd86b65254976231224da265b97bc416b3d7614ebcbaa57834"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/heuristic_full_obs.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/heuristic_full_obs.yaml",
+      "bytes": 132,
+      "sha256": "622f306f615cc96d8138c2cdcb31da720955c0908c7b9cf6a9f52e0752929c65"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/single_agent_zero_shot_react_summary.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/baselines/single_agent_zero_shot_react_summary.yaml",
+      "bytes": 720,
+      "sha256": "ec7094d66b3dc504a631f9d4b6783117a34c943e02448d66b650ba3b20c39154"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/benchmark_gen/evaluation_validation.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/benchmark_gen/evaluation_validation.yaml",
+      "bytes": 290,
+      "sha256": "1ea671844e1bb45fe0928b482c4a4102c0929953e53057c3959f33b5185224ab"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_motortoolsonly_multiagent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_motortoolsonly_multiagent.yaml",
+      "bytes": 524,
+      "sha256": "266617bd4c078d41c5815c176f599c9890877cda9b5c08b0687cf1906b32ec3e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_multi_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_multi_agent.yaml",
+      "bytes": 496,
+      "sha256": "4707cb4346716f61ebdbea8c6fb197b5c949977531b32255a8a3e217f21b3149"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_multi_agent_nn_skills.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_multi_agent_nn_skills.yaml",
+      "bytes": 118,
+      "sha256": "e8c465a0d3a420c4a02259c7d4a8438731f1cfd3a1f9c99a839c4abaf1f2bdc5"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_single_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_single_agent.yaml",
+      "bytes": 277,
+      "sha256": "88ef9770743a33a6e85a8137cb1cd81688dc4c6e126b24587ff2b835df571fe0"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_statebased_multiagent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/centralized_evaluation_runner_statebased_multiagent.yaml",
+      "bytes": 508,
+      "sha256": "acfb4d4c1d5a753a4dbd15f4babfe3d6c24eb72c883a1d063cc307162ff19148"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_multi_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_multi_agent.yaml",
+      "bytes": 445,
+      "sha256": "6c01641cee780b1c88034c74d12129b7b0a1b88a7cd86748f8abfc8d386aa38d"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_multi_agent_nn_skills.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_multi_agent_nn_skills.yaml",
+      "bytes": 120,
+      "sha256": "ececadce58c4c066fe81f9ecaf1cfd160220631a73aaec9152f5108a041e24e4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_multi_agent_no_explore.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_multi_agent_no_explore.yaml",
+      "bytes": 471,
+      "sha256": "775dd9815af692287389682d40d7e60167eab1c5c3082712159887d442f42256"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_single_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_single_agent.yaml",
+      "bytes": 337,
+      "sha256": "d1b39455d36ab80245f578a54e00b1d4d236f0f5b088764136b730f45ff90bb1"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_statebased_multiagent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_statebased_multiagent.yaml",
+      "bytes": 607,
+      "sha256": "70ac6d6c932f0b5bda5d33b952d03296044071df9ef19ae6fd1b11ede9583aa2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_statebased_reacthuman.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/evaluation/decentralized_evaluation_runner_statebased_reacthuman.yaml",
+      "bytes": 586,
+      "sha256": "0336a5f46fabde041d15b7b91b35935124d80877fe77b3f0674a55a52648dda2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/centralized_full_obs.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/centralized_full_obs.yaml",
+      "bytes": 213,
+      "sha256": "95df1f4963aa3e9ba6c527974a8d6840adf761d6c1703135243ab29ff8805da5"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/centralized_planner_single_agent_demo_config.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/centralized_planner_single_agent_demo_config.yaml",
+      "bytes": 686,
+      "sha256": "169934f5345af9f7625cbba99e4de7e6303dcd6229e643a8a2faeeb535e28aa6"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/planner_multi_agent_demo_config.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/planner_multi_agent_demo_config.yaml",
+      "bytes": 2041,
+      "sha256": "0b0eca34ac6cccce39a38b0a600159cb90b2959f0a423efb4139cb4600708661"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/random_rearrange.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/random_rearrange.yaml",
+      "bytes": 133,
+      "sha256": "775530bdbe64fb3858963528c2113426c736c7b98fd4dd95f02f3dba8d753225"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/single_agent_scene_mapping.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/single_agent_scene_mapping.yaml",
+      "bytes": 1175,
+      "sha256": "1ae93b1262a74b95084a250507fe2938cf22f2ebaf5c8cc674585414eafbaf40"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/skill_runner_default_config.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/skill_runner_default_config.yaml",
+      "bytes": 2004,
+      "sha256": "9bd62dfb51b667c89fb7f2450027d8324b1fe8bf4fd6ae00c1e296eec1d92821"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/spot_oracle_config_with_explore.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/examples/spot_oracle_config_with_explore.yaml",
+      "bytes": 610,
+      "sha256": "9ac678ae91f697825ef8260991defd716634ed229d22143f347b72dd7365bc66"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/finetuning/finetuning.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/finetuning/finetuning.yaml",
+      "bytes": 1116,
+      "sha256": "c7e1ab10b7d556532a9f0db61ac1c768cb98afdea2dd22f38d27b7514643a0fd"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/finetuning/hydra/launcher/slurm_train.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/finetuning/hydra/launcher/slurm_train.yaml",
+      "bytes": 523,
+      "sha256": "cee15152f9b2f9158aef7dbadc96aa19fe6733b51587bc29382113fae3623784"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/dataset/collaboration_hssd.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/dataset/collaboration_hssd.yaml",
+      "bytes": 220,
+      "sha256": "84021fd3baa3ee44200d983b34047201944caf1ac5767936fbc8a409c422b51c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/habitat_agent/rgbd_head_rgbd_arm_agent_vis.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/habitat_agent/rgbd_head_rgbd_arm_agent_vis.yaml",
+      "bytes": 859,
+      "sha256": "921176692c2dae5f15819fe44bc36bbd67ea9cdddae3e37870724f9c4bbfa9ae"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/habitat_agent/rgbd_head_rgbd_arm_rgbd_jaw_agent_vis.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/habitat_agent/rgbd_head_rgbd_arm_rgbd_jaw_agent_vis.yaml",
+      "bytes": 1026,
+      "sha256": "ded3f10bebc7c3d33170e666f7aa19180c341b1c71c991e37d7f6b0c0b0a0e99"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/oracle_spot_kinematic.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/oracle_spot_kinematic.yaml",
+      "bytes": 1826,
+      "sha256": "db7e263feeaa570946535c1c6593f0127ba4bb8e42ce382e50495cc93b91fd6d"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/oracle_spot_kinematic_multi_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/oracle_spot_kinematic_multi_agent.yaml",
+      "bytes": 2899,
+      "sha256": "f419315122f164b35806d98c664fcb94280be017db5c96637be4a90f683f84bf"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/oracle_spot_kinematic_single_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/oracle_spot_kinematic_single_agent.yaml",
+      "bytes": 1867,
+      "sha256": "0372aec7c4e1722df88108165517efdee77c74ceb2043303e6a8abacd84baec9"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/rl_fetch_dynamic.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/rl_fetch_dynamic.yaml",
+      "bytes": 1161,
+      "sha256": "4f225aaa056e2ed34202ab8cd92c0ecab159aa09bf8a791949e509904932a505"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/sandbox.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/sandbox.yaml",
+      "bytes": 899,
+      "sha256": "88dcf68ecf7d89c4073f1da4a6e7554ba95f6591a007e1f48a06d400fdec0f08"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_easy.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_easy.yaml",
+      "bytes": 1238,
+      "sha256": "e7eb4819471c518de4c1922f493d1b04ff8b7657b273213ccafca7bb7fb4594c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_easy_multi_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_easy_multi_agent.yaml",
+      "bytes": 1987,
+      "sha256": "1c4819227786a46b5b2627d4798b473b5bf4c01d437c20c3eafbe0eb01122ef8"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_easy_multi_agent_nn.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_easy_multi_agent_nn.yaml",
+      "bytes": 591,
+      "sha256": "5645d2fa981603b528b455641f144b579807e6f26c04d1a22015e34534df6fee"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_easy_single_agent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_easy_single_agent.yaml",
+      "bytes": 1633,
+      "sha256": "08371ef81a800cb8c440e052b6374adfe7a32f8bd3e7486cf5a6d96acf7870bd"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_single_agent_mapping.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/rearrange_single_agent_mapping.yaml",
+      "bytes": 1101,
+      "sha256": "e53003e1214278de4139e4e3318a1d727d18c6d7ca818d00070385c693df8167"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/sandbox.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/habitat_conf/task/sandbox.yaml",
+      "bytes": 955,
+      "sha256": "88f9cb93bfac26720c90d57040d7e119660a9a70447a14fe9e3bcada4c3800cb"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/hydra/output/output.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/hydra/output/output.yaml",
+      "bytes": 295,
+      "sha256": "94b25598589c57b80bf2916a9c05ac66863681eac3acbad2d58e86e138166d66"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_full_obs_multiagent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_full_obs_multiagent.yaml",
+      "bytes": 6552,
+      "sha256": "2c233b2d5bcae2e1bf1b94a8ba067518dae5d5d22a56daeed6628e50afa28b84"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_full_obs_multiagent_motoronly.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_full_obs_multiagent_motoronly.yaml",
+      "bytes": 5866,
+      "sha256": "e06892a7d7edc39c6bd2e38a5af77e67959c04ab1f8ebdc95f75ee997e0c223e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_full_obs_multiagent_spatial.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_full_obs_multiagent_spatial.yaml",
+      "bytes": 9049,
+      "sha256": "e2d8092c449a229219207a2f95d1b7018f71912ccf64477391cbf813fd2aa535"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_multiagent_proposition.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_multiagent_proposition.yaml",
+      "bytes": 10338,
+      "sha256": "5f80f2a60cfb151dc9b65720a1aeea1bab4d33bb7db93ec45ee4459c88b11e9f"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_partial_obs_multiagent.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_partial_obs_multiagent.yaml",
+      "bytes": 7069,
+      "sha256": "30133e14c5b2737878038df62ff20c544605f761ca2a849a0041c0c62f709c42"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_state_replan.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_state_replan.yaml",
+      "bytes": 9134,
+      "sha256": "0f9ff795fee64ae5b76eb9f0ffb9e9b55e3ba117fa1719f9166778a64973b1a4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_state_replan_llama.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_centralized_state_replan_llama.yaml",
+      "bytes": 9674,
+      "sha256": "163d73d865ff8fa3e4b84d9be4287b1fbd4c6044794148689a3f41df6bffe847"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_human.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_human.yaml",
+      "bytes": 14804,
+      "sha256": "a7140e012a25297dec61b0220c238496d4039a79ce0ae3503eae471606e7369e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_human_llama.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_human_llama.yaml",
+      "bytes": 15579,
+      "sha256": "f7e116946fd1363fdc6984abeebdc9903e8f61996eb28c892d193d9804a01199"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_robot.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_robot.yaml",
+      "bytes": 14907,
+      "sha256": "1b1df64c2ec45211727456f7058f0d3505aaa2204217b962e726e2f330b9e919"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_robot_llama.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_robot_llama.yaml",
+      "bytes": 15681,
+      "sha256": "9be94336c590184aac5ec11ef3c88408f9d16b29778f90df1832598eaefeeb53"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_robot_llamainstruct.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_dc_partial_state_robot_llamainstruct.yaml",
+      "bytes": 16563,
+      "sha256": "26871f263d4484d20ae6490a7d969f0a331113f524de6ed6a5955412e221c787"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_coordinated_human.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_coordinated_human.yaml",
+      "bytes": 5895,
+      "sha256": "620e79fc0be024d237edf43e9f250a3b08fbcd37a494fee2ff4be12637645f63"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_coordinated_human_spatial.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_coordinated_human_spatial.yaml",
+      "bytes": 9405,
+      "sha256": "ead41fef4e3df89037788a6c24b07bf6076a9b6beddac7471e8e66e3ccab07e8"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_coordinated_robot.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_coordinated_robot.yaml",
+      "bytes": 5895,
+      "sha256": "546e3177a4b47dff3dce110abbe12eae6a68853befee635d00d352d05c0c625c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_coordinated_robot_spatial.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_coordinated_robot_spatial.yaml",
+      "bytes": 9405,
+      "sha256": "ead41fef4e3df89037788a6c24b07bf6076a9b6beddac7471e8e66e3ccab07e8"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_uncoordinated.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_uncoordinated.yaml",
+      "bytes": 6107,
+      "sha256": "709494324b5b10fe9c048513ee09573ddafc55e8cc7565b44b40f8ff2ff52278"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_uncoordinated_spatial.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_full_obs_uncoordinated_spatial.yaml",
+      "bytes": 9148,
+      "sha256": "e093211c3f0aa6ece3e92e2a7b415f9ceaa276dbb4dc7f47e3e322022ded0ffc"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_fullobs_human_spatialobjstates.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_fullobs_human_spatialobjstates.yaml",
+      "bytes": 10802,
+      "sha256": "3dbe7b124e1a06bf439cb2781c127592d5e99931e21e66d0d840925b434a5b44"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_fullobs_human_spatialobjstates_instruct.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_fullobs_human_spatialobjstates_instruct.yaml",
+      "bytes": 13197,
+      "sha256": "9fc24c85c70af0e6cf8274ca56c23035088f148acec278b115b7e01bf4599deb"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_fullobs_robot_spatialobjstates.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_fullobs_robot_spatialobjstates.yaml",
+      "bytes": 12097,
+      "sha256": "2e3a00a05d478a5383c62a6a2a2a0e94a80491d7255c1e2dd0c3dfffcb41a57f"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_fullobs_robot_spatialobjstates_instruct.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_fullobs_robot_spatialobjstates_instruct.yaml",
+      "bytes": 14702,
+      "sha256": "8804965ae0494d4f46aa398ad8f000e898d9805e8820daaf6cb67102086d0fab"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_human_spatialobjstates_instruct.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_human_spatialobjstates_instruct.yaml",
+      "bytes": 19912,
+      "sha256": "e34f236ae835760e6df51c0ee8a45585eee4b8e28a689e19733328d55a070942"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_coordinated_human.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_coordinated_human.yaml",
+      "bytes": 8728,
+      "sha256": "a6c9d7376f42da6a00e5d65e1a7c92f7825337221b80d8b08df559e6bb400e98"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_coordinated_human_spatial.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_coordinated_human_spatial.yaml",
+      "bytes": 14057,
+      "sha256": "e09858878bc4c2cc01ba04a183aa081e4f1dab4832004e9c59fbf78cf42af863"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_coordinated_robot.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_coordinated_robot.yaml",
+      "bytes": 8722,
+      "sha256": "04bab332c721772e579ad9bccd1bdf898c42f27c24e14559da8be1270e2e7ccc"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_coordinated_robot_spatial.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_coordinated_robot_spatial.yaml",
+      "bytes": 14057,
+      "sha256": "e09858878bc4c2cc01ba04a183aa081e4f1dab4832004e9c59fbf78cf42af863"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_uncoordinated.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_uncoordinated.yaml",
+      "bytes": 8164,
+      "sha256": "2dff24fe482e2e16b2203f777de0aae7c2fa43b20dfdcb1c1f59d5129570c21b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_uncoordinated_spatial.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_obs_uncoordinated_spatial.yaml",
+      "bytes": 12658,
+      "sha256": "c87da18ac4c2551e0b7afb60099c219d16fa3ff8552cfdb8f4477ff588d5ac66"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_robot_spatialobjstates_instruct.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_partial_robot_spatialobjstates_instruct.yaml",
+      "bytes": 20731,
+      "sha256": "2b6bb44b851bb8179fb7f1620e4a047ff7f08a6e695c923e5f34ef379ca3b931"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_human.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_human.yaml",
+      "bytes": 11531,
+      "sha256": "cd9ab2d71debbea8ff5cc5cce8c1a678211970ee0b9c22f3cecacbc6a08e7c22"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_human_llama.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_human_llama.yaml",
+      "bytes": 12619,
+      "sha256": "30d91bf402c2cfa4bc028cb8e49108c118a2cdc76cceb9480537c9ac83123fd3"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_robot.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_robot.yaml",
+      "bytes": 12088,
+      "sha256": "f2f16f20e0b6024e85b256163eafb299cd182213ace4fc7c2d4ce3cee515d732"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_robot_llama.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_robot_llama.yaml",
+      "bytes": 12427,
+      "sha256": "3ee9c07ea4eca4817e44ae519f325f922cce27b24266f12896151452e93a5976"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_robot_llamainstruct.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/few_shot_decentralized_state_replan_robot_llamainstruct.yaml",
+      "bytes": 13144,
+      "sha256": "b2a59762dda2964ec64d1a3f55844fa3a4f3fd36e7456f5c102d9242b317146e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/finetuned_zero_shot.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/finetuned_zero_shot.yaml",
+      "bytes": 360,
+      "sha256": "76377d561e442fcb9d19c60a6ebb044d54d279e783f986845b307d5209a32930"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/zero_shot_centralized.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/zero_shot_centralized.yaml",
+      "bytes": 3921,
+      "sha256": "7edd5dc5db9857e2d4ce685277afd48b527af2b69eced0a7df70c810537c5e65"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/zero_shot_prompt.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/instruct/zero_shot_prompt.yaml",
+      "bytes": 2146,
+      "sha256": "30d0b1c7af1e8692233f757fcb926a763e5eecbf5dd636663c9f5993d0a369fa"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/llama.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/llama.yaml",
+      "bytes": 1738,
+      "sha256": "5e241ca04bc5beb679b8538d5b13e948ea01723270078f4dc7206b140d51f7b4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/llama_non_instruct.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/llama_non_instruct.yaml",
+      "bytes": 1609,
+      "sha256": "0ecc799728d2135551f690eae5e9b0c1c11b9bf5804b4fb10f1403dc72ac2cbf"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/mock.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/mock.yaml",
+      "bytes": 580,
+      "sha256": "06a42c1ae65d9fcc2981ad0ddef743e3e8da76c28aa206cb92e823b58fcdba25"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/multimodal_llama.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/multimodal_llama.yaml",
+      "bytes": 1731,
+      "sha256": "911db1783c461d6a353159eef1438789909c3801714b531d94eaa0cb19319d69"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/openai_chat.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/llm/openai_chat.yaml",
+      "bytes": 1541,
+      "sha256": "0b304fea8d3b58707d5d072584b7bd407caa3dbcff81cc40110f66376284783e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/logging/logging_defaults.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/logging/logging_defaults.yaml",
+      "bytes": 116,
+      "sha256": "1169ce0e197da74a6df0169dc9afa41e0da4770ec29f7a670a91cf03d81f507a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/map/semantic_map.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/map/semantic_map.yaml",
+      "bytes": 1732,
+      "sha256": "c14785c3f682b86367c77817c266a2f42ca0943b212ff4ec688adfd9471eb438"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/dag_centralized_planner.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/dag_centralized_planner.yaml",
+      "bytes": 115,
+      "sha256": "ac22b24171044dbcacacc39e88217ae8dc5cdac9fcf07f4fe9ec22d72b92b6c7"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_centralized_motortoolsonly.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_centralized_motortoolsonly.yaml",
+      "bytes": 462,
+      "sha256": "23c089b22b19d934f383cee28e33980cdb0f756a36d027bca90d77b2abad570a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_centralized_planner.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_centralized_planner.yaml",
+      "bytes": 404,
+      "sha256": "9cd2f48235107034ebc218d2819696cfdb60d6d9429a063fd2c2a7036d66d053"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_centralized_state_planner.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_centralized_state_planner.yaml",
+      "bytes": 285,
+      "sha256": "896026a8135bb5b91b8d89ac144bd8890c0ba9f0e7fe986a401f790c653aeb29"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_decentralized_state_planner.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_decentralized_state_planner.yaml",
+      "bytes": 872,
+      "sha256": "080c8bd5293825fb22a13efd3806d2dbb2c7992de83af77e626fdbf863cbf86b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_decentralized_thoughtless_planner.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_decentralized_thoughtless_planner.yaml",
+      "bytes": 301,
+      "sha256": "4ddd998b6f2bcbdbd06d3b09b824bc075a89d6b8a9bb253c46c378f9d4366a97"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_planner.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_planner.yaml",
+      "bytes": 645,
+      "sha256": "49bea04dba9ca992d7f1232dfe330af545ffdad6f74eeaa14544c3759b96368e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_zero_shot_react_planner.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/llm_zero_shot_react_planner.yaml",
+      "bytes": 685,
+      "sha256": "bd7921254ff8836940b3e35662bc8f7c9d9ecb73a0238d5c709119448ce7d690"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/random_rearrange_planner.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/planner/random_rearrange_planner.yaml",
+      "bytes": 114,
+      "sha256": "72a601ab195c024bceedfc7e03f0ff13d3972cd5a1d053b80ffdaf5db11ffad2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/rlm/base.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/rlm/base.yaml",
+      "bytes": 350,
+      "sha256": "81f1eb36a992bb1070c38d9c58362ea4befd52887a1b4cb7e259981ed80f1596"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/general/active_user_feedback_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/general/active_user_feedback_tool.yaml",
+      "bytes": 397,
+      "sha256": "7ba7f71f49e703265ee3a77e1cf241e08e51ef7931506dc5b0ad289a4ffa5650"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/general/calculator_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/general/calculator_tool.yaml",
+      "bytes": 161,
+      "sha256": "f3413cfc980322045c251bade7e43bae4f5661257b8811b65a391e5d5e250787"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/general/greet_user_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/general/greet_user_tool.yaml",
+      "bytes": 160,
+      "sha256": "dddb2d2ac274a7981f46a3f5f68471fcb257ff5c03cfd52f4d049348295e85c1"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/general/search_engine_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/general/search_engine_tool.yaml",
+      "bytes": 113,
+      "sha256": "f3c03be04773c25e4f6c57789f75963335864df3b80c800711b3627ba2213f5c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/explore.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/explore.yaml",
+      "bytes": 2204,
+      "sha256": "668f812c07979817313d663bfbc84d82eed1f9bfe889c0c0c3939e494f099641"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_close.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_close.yaml",
+      "bytes": 1288,
+      "sha256": "b93eabd2db392f1b8370ebb9b99c37a03b28dbe000caeb5f2f3b367017403e37"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_explore.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_explore.yaml",
+      "bytes": 1800,
+      "sha256": "acbfe6e59b916026c23504a749482346787b99aa0f8c73f710aa2a3da318fb48"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_nav.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_nav.yaml",
+      "bytes": 983,
+      "sha256": "f11e5fe2d1cf6fcdd13a21e2d0b92761bed1da01ebcaab717c15af4a3397334f"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_open.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_open.yaml",
+      "bytes": 1282,
+      "sha256": "e88c6ea5450728f0bcf7af955828caf0fa05cb01f7a890e95d49331aea5a7744"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_pick.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_pick.yaml",
+      "bytes": 1271,
+      "sha256": "a6b2298079ab830e31a57f25f43a143b6e2a21a9379c5826434b20b78883bc35"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_place.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_place.yaml",
+      "bytes": 1247,
+      "sha256": "6a04a792254942525dd705a0f950795feed4cccb0dd9782ef7d4552472d2f2ac"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_rearrange.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/nn_rearrange.yaml",
+      "bytes": 3134,
+      "sha256": "8530827b6b173840cb76cbcd4b62cdc2830fd9db4adad09ae7d80e16b440bbcb"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_clean.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_clean.yaml",
+      "bytes": 1842,
+      "sha256": "4633e787144a06d40813078ac327631e25fa1f3517c49cb76d7b70a48a7082db"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_clean_in_place.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_clean_in_place.yaml",
+      "bytes": 717,
+      "sha256": "f51d326c52d8b68b3b50f169bc1641f216e35944e48ece797d10beb2cf030549"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_close.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_close.yaml",
+      "bytes": 802,
+      "sha256": "b8b0bd5f09061f571e717e87a7a84eb54f9482903ee4f8fa5e4b65d43205edd6"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_explore.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_explore.yaml",
+      "bytes": 1719,
+      "sha256": "9ce69a1441fb279d1b9c5786550c039d317cd147533aeac4bdbfd453e07905a5"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_fill.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_fill.yaml",
+      "bytes": 1727,
+      "sha256": "49215d9ceb24ac8aa70191bfce3537fa84e9add7287c7112c119fd101b66a512"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_fill_in_place.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_fill_in_place.yaml",
+      "bytes": 712,
+      "sha256": "57954e2878b5cede8ad430da51042dc0c049e8956a3f424e1a41c5661f1b4dbb"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_nav.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_nav.yaml",
+      "bytes": 896,
+      "sha256": "23500a37cfb8779c99d9a10bfd58d608e2281998c5ccd1e68a18d011951bd99c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_open.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_open.yaml",
+      "bytes": 797,
+      "sha256": "00c74eaf49a98cbed12fe2744d3c0114b28a28e4319486d51b215d194e10fdb4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_pick.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_pick.yaml",
+      "bytes": 930,
+      "sha256": "3b6b086850ca4eb29bd0b75821fd8d5ace5b4055345f4e5c8f2c22dbfca67a98"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_place.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_place.yaml",
+      "bytes": 1554,
+      "sha256": "26b2e693c073d376a1e0fdf9ff093bbeee8a86522d1038a30061ac9e8ba6b0ad"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_point_nav.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_point_nav.yaml",
+      "bytes": 351,
+      "sha256": "76deb0bce176567326b4671107743c5f6c055e7072213fa7f074487205f2ca88"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_point_pick.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_point_pick.yaml",
+      "bytes": 395,
+      "sha256": "368881d401bf763ef647aa3a40f90dcf2b17c313c50831a37b48006521016774"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_pour.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_pour.yaml",
+      "bytes": 1872,
+      "sha256": "a53742f8ec099c71211ce1e03e620cd30eec2fda955660f7ac5d21189d788af1"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_pour_in_place.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_pour_in_place.yaml",
+      "bytes": 787,
+      "sha256": "3f6504f3f4e760c0fd6fa47575d7759f7b739494a302515699609536a645f707"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_power_off.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_power_off.yaml",
+      "bytes": 1682,
+      "sha256": "bd2e6a77a2c44ddf744441fa7bbee7a0c5e54165ae0ee54548ec0e7de0ba34e9"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_power_off_in_place.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_power_off_in_place.yaml",
+      "bytes": 745,
+      "sha256": "e9b2e553a6c9353bb1087769f922aa02c438ebeecc617337869bb2dcb0bf7597"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_power_on.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_power_on.yaml",
+      "bytes": 1714,
+      "sha256": "2d95bcfb5e61e007d5a4f68ccd1c533f2447239839290d85b30f31c3dde83137"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_power_on_in_place.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_power_on_in_place.yaml",
+      "bytes": 780,
+      "sha256": "2ddd2ff41ca24ed446588bfaf4cfe8960904f42f067f474c5d023ef715af967b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_rearrange.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/oracle_rearrange.yaml",
+      "bytes": 4374,
+      "sha256": "e3e70d70b3088cadece455965aa56bedf64c1536012ea45a5a33fc64f7fc67ca"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/wait.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/motor_skills/wait.yaml",
+      "bytes": 635,
+      "sha256": "42b652a05dcf2ef3e0ed160641847b69156efb252f1fbab71453b28433b7443b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/find_agent_action_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/find_agent_action_tool.yaml",
+      "bytes": 308,
+      "sha256": "e071be7aff7d2704f3f0559c0ff4359bfc0b89b3cdbbf6b8636000036117090a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/find_object_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/find_object_tool.yaml",
+      "bytes": 470,
+      "sha256": "a3e8fd89bf3b1f75c327eb60e670c9ec7818d2a95c00a12d1b07ac690a7e432e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/find_receptacle_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/find_receptacle_tool.yaml",
+      "bytes": 427,
+      "sha256": "85e1aa3f22b2c332145138ebf4ded0b56b2209149d40b543a90a004f7143fdb9"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/find_room_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/find_room_tool.yaml",
+      "bytes": 397,
+      "sha256": "ceca99ec43cd769d6e84133a74c212633766b8e02089a106172a70ea245e8892"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/query_map_tool.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/tools/perception/query_map_tool.yaml",
+      "bytes": 289,
+      "sha256": "fee72686dffd63b432bf821fc9eb1cc98b5a007b3006e8b6982f891766fda51f"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/training/base_train.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/training/base_train.yaml",
+      "bytes": 2729,
+      "sha256": "4eeb4b6f3f01314e1e333e8467ada0ae528cfdcc09383eec4c1bfe2dd219f22f"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/trajectory/trajectory_logger.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/trajectory/trajectory_logger.yaml",
+      "bytes": 557,
+      "sha256": "fd4eac4b4ab1b20f5a67cf28db992d5ae89d8720c3e351990ade5a9bbc084b83"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/wandb_conf/own.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/wandb_conf/own.yaml",
+      "bytes": 130,
+      "sha256": "2bdfca191daf567e15955dac166d29e159b2e83f51a4ea7d1050c27b82bc825d"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/world_model/concept_graph.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/world_model/concept_graph.yaml",
+      "bytes": 169,
+      "sha256": "3bed14b625a45a7d9905a3010954e1979001e75081d1c8ddd86216968f35c779"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/world_model/gt_graph.yaml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/conf/world_model/gt_graph.yaml",
+      "bytes": 73,
+      "sha256": "52d6c65592dfe613cedaadf7c0505bc23b5d7cf3b3a0489b215eeddad24f3e5a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/evaluation/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/evaluation/__init__.py",
+      "bytes": 498,
+      "sha256": "862e4730698bd5eca393785b5e79328c2bbf719799984a9ae68659cb9fafe6c6"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/evaluation/centralized_evaluation_runner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/evaluation/centralized_evaluation_runner.py",
+      "bytes": 4148,
+      "sha256": "ba9e4f3e175f79d8c2852d445b88d6a9a27282d6f8ad9a14bf97eeb52d1ba25b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/evaluation/decentralized_evaluation_runner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/evaluation/decentralized_evaluation_runner.py",
+      "bytes": 6052,
+      "sha256": "1288704e5856aa332c8201ff5e17c88afad85a45381e4644a247cb73fc5b07ec"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/evaluation/evaluation_runner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/evaluation/evaluation_runner.py",
+      "bytes": 28369,
+      "sha256": "fa3e023f2de9ce2bcb2862c9d9c1b38c6111809189de172c83efc9ab74f638c4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/example_utils.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/example_utils.py",
+      "bytes": 7979,
+      "sha256": "556088434ce1883988e9c792ca4767aef253dc02117426385293f36d9b3149a5"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/fix_episode_placements.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/fix_episode_placements.py",
+      "bytes": 34299,
+      "sha256": "3da8b356885979181f009e833e8582490aea6f4049479ed8937d3b453420e5ad"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/planner_demo.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/planner_demo.py",
+      "bytes": 17295,
+      "sha256": "599ac62008ef68d3f067c452feee1abd56a828aa17640cd8aa8139c6764e7204"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/scene_mapping.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/scene_mapping.py",
+      "bytes": 6386,
+      "sha256": "c54866710cc7e61ee362cb814fe6d62e753172818da7f78e3ba95319fe794809"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/skill_runner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/skill_runner.py",
+      "bytes": 13014,
+      "sha256": "fc7f4b05073ee01342c7751c34762db29143b77ac8d23ae4a6f91e5b0720be19"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/verify_episodes.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/examples/verify_episodes.py",
+      "bytes": 7268,
+      "sha256": "db9e12c83c43c0df95058617083496233210141e2cf57fd9a976daba128ec703"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/build_trace_dataset.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/build_trace_dataset.py",
+      "bytes": 10862,
+      "sha256": "5b9c4d4acd25a253b3b1f9cfbe27d073d6828e655f1d7ae08bde2635ae4a6296"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/build_trace_react.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/build_trace_react.py",
+      "bytes": 3127,
+      "sha256": "0efeca51e882082b28533d7726d72da8313a4a6c87481ea9e35782f7d4e99917"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/dataset.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/dataset.py",
+      "bytes": 5272,
+      "sha256": "eb11add0686d38fc7a0f0204f3dfaf672f80889ccdccb4060c651045f7e48c61"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/flatten_checkpoint.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/flatten_checkpoint.py",
+      "bytes": 2416,
+      "sha256": "08b8888862399afa48315a51d1535ea6dafaf79b8e6ee8b39949e6fa22face94"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/ft_utils.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/ft_utils.py",
+      "bytes": 920,
+      "sha256": "b99d52081db091e1624f8f9c622e22c526445ee83ae0a3f77be245dd6f6172cd"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/trainer.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/finetuning/trainer.py",
+      "bytes": 14436,
+      "sha256": "a8ae45fc1c2f9663cf9673d5b842c0c307bcb92af6d1c469dc034b7cd8d9c68c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/__init__.py",
+      "bytes": 1740,
+      "sha256": "b7db11e2f72dad4c02135da71323b4b574a4dbdb47288c85630c4359d94e9544"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/base_llm.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/base_llm.py",
+      "bytes": 1084,
+      "sha256": "c20f9c00145b34c3490d437edfd1078652568bcddc7177cd3cd9b587bb42ac82"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/hf_model.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/hf_model.py",
+      "bytes": 9907,
+      "sha256": "d8b0f254df431b337d0c06ed70c331ed09c04752703821860640a0e8bd54a32c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/instruct/utils.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/instruct/utils.py",
+      "bytes": 21577,
+      "sha256": "b44bf7a6e0292abc6500f4c452f440a9d5e024154ed33d2a4158f2b0760385d4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/llama.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/llama.py",
+      "bytes": 4470,
+      "sha256": "ba4cec71f20d8b0919bee7907f0b811851c286b8a69e2ba9e41492b013eecfbf"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/mock.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/mock.py",
+      "bytes": 1194,
+      "sha256": "301eeaf39fb18e47bd8f96ee407e4d7f887760e316cc0a515c879293243fa8b5"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/multimodal_llama.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/multimodal_llama.py",
+      "bytes": 5472,
+      "sha256": "581a4fdca07fb9fa5d1a9b0a0eef6f88ab8b3684823229d699a5f7f3bc02575e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/openai_chat.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/openai_chat.py",
+      "bytes": 4467,
+      "sha256": "1506d8e087082a31ace2b1a2fd535f0ec2cf1793c366103e4f6b320bc1a0e45d"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/rlm_lock.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/llm/rlm_lock.py",
+      "bytes": 3875,
+      "sha256": "9c59e0cf3ae8c8381b4a70fc0619d14d947dd4a8c4612f0505e760753cee5ac2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/perception/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/perception/__init__.py",
+      "bytes": 362,
+      "sha256": "e9082ef888ba2d12082313eb4244932ddad2bbe7cc399e2db88042394d6d1e8e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/perception/perception.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/perception/perception.py",
+      "bytes": 696,
+      "sha256": "f19c5d839f30f46c8a05c6c280318e56ef416eb11196d15e1deac0f27329a4a5"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/perception/perception_obs.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/perception/perception_obs.py",
+      "bytes": 12179,
+      "sha256": "a604dd8885a8089e5126a815bd1c08c86af48d69ba081fb54e2000dda722cc96"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/perception/perception_sim.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/perception/perception_sim.py",
+      "bytes": 33624,
+      "sha256": "1076afce0558ce2b03b32c2f096112d7d0005aeab85f556b6b8c91ec22281cd0"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/__init__.py",
+      "bytes": 698,
+      "sha256": "0c4e762ccfc4a96fdd7cf1fb64b6b339d2e9368225323e35b8ca9c9aea69fefd"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/centralized_llm_planner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/centralized_llm_planner.py",
+      "bytes": 3752,
+      "sha256": "dee76b0ee49aee05cba45c782b514c54130e832051fe1c210a679582173d1195"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/llm_planner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/llm_planner.py",
+      "bytes": 29935,
+      "sha256": "7634be95584fbad93842ddd993c4e80750a0c62bd18b2447f31b07168a918409"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/planner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/planner.py",
+      "bytes": 11062,
+      "sha256": "3c7052ee1f34bee8d2b470a4ef63024af75439015c39ae0b7e5070504d0f36d0"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/rag.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/rag.py",
+      "bytes": 16231,
+      "sha256": "5dd6362c50b9be55a86ca0c9604320a375228496c333a1fdf9aaf28ee23802e3"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/random_rearrange_planner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/random_rearrange_planner.py",
+      "bytes": 4294,
+      "sha256": "621ad64ddaeca008c37f87da13b6313b1243cdf5b813eaa57018329a60ec8456"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/scripted_centralized_planner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/scripted_centralized_planner.py",
+      "bytes": 59559,
+      "sha256": "ea91c0acb4fabd916d980e96e7b8412e1db30468854b2c076c8fe79558fa3aec"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/thoughtless_llm_planner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/thoughtless_llm_planner.py",
+      "bytes": 5724,
+      "sha256": "5cdaa191180a189a333e26d196a8e30958d3d686f0ef8f42af9a416469eed1e3"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/zero_shot_react_planner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/planner/zero_shot_react_planner.py",
+      "bytes": 3125,
+      "sha256": "edcd312b550a0a3b66a3a69a0fe802b571044f4585990257577666513129b681"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/sims/collaboration_sim.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/sims/collaboration_sim.py",
+      "bytes": 5242,
+      "sha256": "c9cef782794e58da2b68eb72e581b106a80f8f9e8c0ac61729fa2f6c8e2256b3"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/sims/metadata_interface.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/sims/metadata_interface.py",
+      "bytes": 22973,
+      "sha256": "eba79a27fbc1e3ab3e1487a208728e3a872a8166daef74ad9f731ff36309527c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_cg_graph.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_cg_graph.py",
+      "bytes": 2133,
+      "sha256": "e713d328f63095d72c37fc634951ad5e70b3212044a3429a1e845951fbb8d827"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_constrained_generation.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_constrained_generation.py",
+      "bytes": 7468,
+      "sha256": "51b2ffab551e1b8f48fc238fbf31aeb1cfe69256654f2aad539fff769e1ed2d6"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_dataset.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_dataset.py",
+      "bytes": 3015,
+      "sha256": "872fd33c8eb17b59566c37a393d9ec409e655e4a298c7e43c1852ca3ceab134b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_evaluation.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_evaluation.py",
+      "bytes": 23267,
+      "sha256": "47ece5a8c83de8f800fe6a86591220b04533ca4bccc05215394d4d1db4adfcb9"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_generation.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_generation.py",
+      "bytes": 362,
+      "sha256": "01a9900547ba43ae5b79c0106deec0a26e30c5ddf3c941dfacadcacf43badcf3"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_graph.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_graph.py",
+      "bytes": 4976,
+      "sha256": "3fe6ecf70ad3048f09ed9bfdbb6c5e67e6bdc34194952384f70bab289e89c799"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_imports.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_imports.py",
+      "bytes": 5202,
+      "sha256": "14ad3ff8a7a425e6f8a2b1004b535a396eee981c384ce8324d02afb3ce429555"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_metadata_interface.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_metadata_interface.py",
+      "bytes": 6451,
+      "sha256": "3c86156c334a4b810eec0df7397c2fbf223dd34294d60b8e8e1f9c5d511445c2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_planner.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_planner.py",
+      "bytes": 28306,
+      "sha256": "bf50b8e506178846c827745de0d7377c96ac3771d50d9c844507d49ad1801859"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_skills.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_skills.py",
+      "bytes": 37598,
+      "sha256": "a7b059cc626bd48c398594a9d238e7e44873b79c638e8d0c195f1a9071bf7964"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_verification.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_verification.py",
+      "bytes": 2255,
+      "sha256": "681438f741f9a4d5cb48b17c54ca37371ac9f10091ad739356fd8fe2160f8c26"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_world_graph.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tests/test_world_graph.py",
+      "bytes": 17287,
+      "sha256": "8ff11200d3598c8fff50e226332e169e31ce5f6b196655c1aabd1bef00e2f23d"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/__init__.py",
+      "bytes": 310,
+      "sha256": "63fcabe8fd5e9dac91b09022458ae5b79e0ff771b894faa0c235d016d643fd96"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/__init__.py",
+      "bytes": 2379,
+      "sha256": "e597035a84704f9d9d5e1d44581b43de873764003fa7435b21dcea03c6475322"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/art_obj/nn_art_obj_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/art_obj/nn_art_obj_skill.py",
+      "bytes": 1325,
+      "sha256": "d4295409f09928b4a2e796586cc0526a6c7c8ca102c9256df2c4dc2a4c91cdc7"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/art_obj/nn_close_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/art_obj/nn_close_skill.py",
+      "bytes": 3719,
+      "sha256": "5019a20a8e80f4ec833bf1404d2c894a657703cbed4337fff49eabc08df7fae3"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/art_obj/nn_open_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/art_obj/nn_open_skill.py",
+      "bytes": 11173,
+      "sha256": "fda34c9429aec06c1e66116334820ca0db68cc91acb7d9fd4b43a9db0878fac4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/art_obj/oracle_open_close_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/art_obj/oracle_open_close_skill.py",
+      "bytes": 9397,
+      "sha256": "93e85dbb981d38c8371e0373a92c33642d1c089a7369dac979f4de39aa4c994a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/compound_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/compound_skill.py",
+      "bytes": 4515,
+      "sha256": "96eb004f5209bb7ef78658556e99da3b8365bd2ac3824ef31224a837ab70ed81"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/explore/explore_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/explore/explore_skill.py",
+      "bytes": 7893,
+      "sha256": "4201aa38f92a0ee53c0a2667e536aa1e61a13f325fb515b3bf92b4d8bb5298f5"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/explore/nn_explore_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/explore/nn_explore_skill.py",
+      "bytes": 5144,
+      "sha256": "934944390d4fb69be14c00d7d9c7a8bd5811a068e6b5dcab507212c9ecf7dffa"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/explore/oracle_explore_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/explore/oracle_explore_skill.py",
+      "bytes": 7203,
+      "sha256": "34059fc17f93c1db179cab0b3bcdedaca2e7b0f87cf3c3c29e375cf7afdfeb6b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/motor_skill_tool.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/motor_skill_tool.py",
+      "bytes": 5877,
+      "sha256": "c32b4c8bae091ad107d7c0287cfaf807004c90d5bfb80ba0fec7c7482fecad5e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nav/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nav/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nav/nn_nav_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nav/nn_nav_skill.py",
+      "bytes": 1863,
+      "sha256": "0c548703f0f14d647ef3da1a3b25b7bb6b0794e6fe8c7a93fb78c22709d11653"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nav/oracle_nav_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nav/oracle_nav_skill.py",
+      "bytes": 28102,
+      "sha256": "21d56de02f1a4d4a61d25956138b297c6177c34d4d115cec1e59b64383095dbe"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nav/oracle_point_nav_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nav/oracle_point_nav_skill.py",
+      "bytes": 2444,
+      "sha256": "532e6b3d406ccdd5c776c7a3e9fa51222b5d82f54e10b90ae4653a1f89c7a319"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nn_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/nn_skill.py",
+      "bytes": 9577,
+      "sha256": "6adecc76ed1d80770cd44c889c0095924577ed698d706193555027e651f7b01e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_clean_skills.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_clean_skills.py",
+      "bytes": 5059,
+      "sha256": "0f5f2165d1e4c1646ea67e339f356cb9a4bb4eb926f8ae68af725099df6a8873"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_fill_skills.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_fill_skills.py",
+      "bytes": 4447,
+      "sha256": "9e05d98460e7302ba30b35360ac064f6597af48a75c8f4a7102789ce2f1d598b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_object_state_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_object_state_skill.py",
+      "bytes": 10262,
+      "sha256": "0f6a43471143039769b359d9196e4e6d9100ce8f57bca0ce7e9ab5d6fbb73160"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_pour_skills.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_pour_skills.py",
+      "bytes": 5393,
+      "sha256": "8d00c7abd6650dc0e608c925780ddee4579258566bf794109c31f00b587ddf0e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_power_skills.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/object_states/oracle_power_skills.py",
+      "bytes": 6652,
+      "sha256": "09064fa05f993d9a2cdf3428fec163e87da68ffdc241a68314a2d102cc3e73fe"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/pick/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/pick/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/pick/nn_pick_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/pick/nn_pick_skill.py",
+      "bytes": 9871,
+      "sha256": "ce9d23d1eff54cdca618f739b88445cd3ce45a8e3e1df41abc8ad4fd8e738989"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/pick/oracle_pick_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/pick/oracle_pick_skill.py",
+      "bytes": 6669,
+      "sha256": "fa67675121de8e141d8f93976edaec301c0d804ecf3646a53bd66381a29ea081"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/pick/oracle_point_pick_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/pick/oracle_point_pick_skill.py",
+      "bytes": 2833,
+      "sha256": "2fedb441a23d1974aeef70406a7a95b99f0e6a8d7ea94fc22eac1d67fd5f5b06"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/place/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/place/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/place/nn_place_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/place/nn_place_skill.py",
+      "bytes": 14538,
+      "sha256": "1286677fb8ab6d4eca4e8b3541c7d8ae6ca56b01b19c9e540d430bad74762295"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/place/oracle_place_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/place/oracle_place_skill.py",
+      "bytes": 14324,
+      "sha256": "4062fdf18aeba4f516b8d6e3467e49c201a0f21e91dbc598fedc965f6b2a6deb"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/rearrange/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/rearrange/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/rearrange/nn_rearrange_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/rearrange/nn_rearrange_skill.py",
+      "bytes": 6827,
+      "sha256": "ba888914d4c937d7a789935e3181221c6726ab6d19986fb656627eb1b4d1da81"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/rearrange/oracle_rearrange_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/rearrange/oracle_rearrange_skill.py",
+      "bytes": 8653,
+      "sha256": "cf325b2f6f586e79305e8bee8fd87b924c7b7a0aade907ca79e4d8027cea9de2"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/reset_arm/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/reset_arm/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/reset_arm/reset_arm_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/reset_arm/reset_arm_skill.py",
+      "bytes": 2425,
+      "sha256": "331851c7a77f341929b68a76816ac353510ada466246586e5072df5b125f6b7a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/skill.py",
+      "bytes": 13006,
+      "sha256": "25555054f9ea9424b75719e076657f879a41742202a56c22dc8af38988fa733d"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/wait/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/wait/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/wait/wait_skill.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/motor_skills/wait/wait_skill.py",
+      "bytes": 3035,
+      "sha256": "294f685973b73184a8b124f3cec5d1fdf0b4b1146048e83822bbea817b6b0ae6"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/__init__.py",
+      "bytes": 558,
+      "sha256": "530f6f5d8ab3c9aa58a7628f2241b8a29a694ecfd719080eea062696126b11a3"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/find_agent_action_tool.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/find_agent_action_tool.py",
+      "bytes": 4273,
+      "sha256": "e9c6211833771978ed93a45d1a8184c441d20f6bbe502305b9b37c86633b62e8"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/find_object_tool.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/find_object_tool.py",
+      "bytes": 6614,
+      "sha256": "f47c7c6a1054d4592d4d08196901f091a1d3f7f65a244483b7a1f105b5a05011"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/find_receptacle_tool.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/find_receptacle_tool.py",
+      "bytes": 4787,
+      "sha256": "93fe385224f84efa2f777cd721a8cb457efd84974859bdcf547e67d3faf425a0"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/find_room_tool.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/find_room_tool.py",
+      "bytes": 3773,
+      "sha256": "3f38101fda13d5a255d907639749c330a36cad21fb6b200775d3f4c9b583c02a"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/query_map_tool.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/perception/query_map_tool.py",
+      "bytes": 900,
+      "sha256": "0c1609483bff96598931c017c0285d4f34ede78c80861769bb44fb3a108b2795"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/prompts.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/prompts.py",
+      "bytes": 13489,
+      "sha256": "9839300114a90bf5d049d5a8c66b0959e2181b90c3d7eacae3e9e01bde05c156"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/tool.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/tools/tool.py",
+      "bytes": 3198,
+      "sha256": "9316f98b81bd44c65800cce58cd720e3cad88442d7b652d6d4d09670a1c1800f"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/__init__.py",
+      "bytes": 466,
+      "sha256": "eb3014c7d0b785c13599a4ba69609df25ac40b12380a3b8583124fd4830eb365"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/core.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/core.py",
+      "bytes": 8165,
+      "sha256": "7649ba6f9f61af84c9eb0a253151a35a0dd9e6b375783fc6b7c5d8ae10aa2812"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/geometric.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/geometric.py",
+      "bytes": 4894,
+      "sha256": "cee8833da04b970e2dae4e3b005ed03fa616dab48050385ad1c8dfa4b70abf2e"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/grammar.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/grammar.py",
+      "bytes": 428,
+      "sha256": "679735757c07a4de3778d438878b0b4a586b4b578fd58ac2068b1f5dde484bc4"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/semantic_constants.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/semantic_constants.py",
+      "bytes": 4318,
+      "sha256": "a1bfc5caeb015d33227c49884dc319c432b852917a445e680424bc1986252876"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/sim.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/sim.py",
+      "bytes": 23167,
+      "sha256": "7f0990a10a847c028bb5f71164b679c37dbe09550d6805ac596753d6a3a4b217"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/world_graph.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/utils/world_graph.py",
+      "bytes": 3014,
+      "sha256": "6e7fd3ef9191736ee6209f11d33cc118cdf2f85b730046242901d2ddec32f803"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/__init__.py",
+      "bytes": 655,
+      "sha256": "12048a688b04bbf87a392e7284a4162c5026edd1faa6c4e006682aca83ab11ab"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/dynamic_world_graph.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/dynamic_world_graph.py",
+      "bytes": 65205,
+      "sha256": "aa1f174a8d9c52d814c2a56250f2a2fad11a604036f5586a99469c3fc9059036"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/entities/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/entities/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/entities/floor.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/entities/floor.py",
+      "bytes": 10509,
+      "sha256": "a0f7769295a4797e69c816e15eaca86d306e792c4323d2222f71fb10223fd770"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/entities/furniture.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/entities/furniture.py",
+      "bytes": 9766,
+      "sha256": "6ce21a961a2438ae00469e705c4d1db8d2a0e8b29b1f1e4203f5ed30760c20eb"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/entity.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/entity.py",
+      "bytes": 6034,
+      "sha256": "47b7758ba7afeeb4d0b52500f18c6d9231a83bfe14864e86d80f087b4f5976c1"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/graph.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/graph.py",
+      "bytes": 15881,
+      "sha256": "fe22b9f0e7c5d9e403e1cad7c44cdb6f04955ff9db8d7fca3da905ab00bf9c7d"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/object_states.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/object_states.py",
+      "bytes": 1260,
+      "sha256": "90e840ecb19cf9f90c09fdf816d7cfffaf3332b32a04b337501004f51a5fb7ea"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/world_graph.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/world_model/world_graph.py",
+      "bytes": 22530,
+      "sha256": "07ec0c02fe242ea3faf56ec178323febabe8557b244f9c77f9e9077081516418"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/pyproject.toml",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/pyproject.toml",
+      "bytes": 477,
+      "sha256": "3abb182568f456030372202f50cefab93bb7e3b153151df25b2502e041bd7647"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/requirements.txt",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/requirements.txt",
+      "bytes": 397,
+      "sha256": "1761f44894b85a1fb2c3de44d86a2f039d0463f669d9ab927ad014f3a8495b7b"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/setup.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/setup.py",
+      "bytes": 305,
+      "sha256": "df22014da7ce7c21aeed6d0c995d4fb423ff76513b8f4d988af5b3c78a978a78"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/tools/__init__.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/tools/__init__.py",
+      "bytes": 83,
+      "sha256": "c1ab9be93f4cb72225824921b6e593bb5dbf82573e8b35a43f681375fc593980"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/tools/eval_reactive_skill_worker.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/tools/eval_reactive_skill_worker.py",
+      "bytes": 44233,
+      "sha256": "efb84d57ef510bdea26711ddd665600b68086db34bc80a13085d8969b145a0df"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/tools/run_official_hard_case_v2.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/tools/run_official_hard_case_v2.py",
+      "bytes": 23649,
+      "sha256": "9419ab80e804597149d35a65635a0272189cc9e2442e451351950c0450a51f0c"
+    },
+    {
+      "path": "HRI_worker_Qwen_reproduction_source/tools/train_surface_reactive_skill_worker_v1.py",
+      "source_path": "HRI_worker_Qwen_reproduction_source/tools/train_surface_reactive_skill_worker_v1.py",
+      "bytes": 52175,
+      "sha256": "b3ba0a4112de8c824660d20b7474f577aa8a63989e33cf13f1e46f82dc4e4a83"
+    },
+    {
+      "path": "environment/base-conda-explicit.txt",
+      "source_path": "environment/base-conda-explicit.txt",
+      "bytes": 10380,
+      "sha256": "5ff0663ffad8d58fee8ea82983241d84908266daaf902dc319b746c08579a87b"
+    },
+    {
+      "path": "environment/native-pip-freeze.txt",
+      "source_path": "environment/native-pip-freeze.txt",
+      "bytes": 3809,
+      "sha256": "8a96d8fd1c9282104001eb4e909b58705621ae73e5c347bb6a1a42c83923d828"
+    },
+    {
+      "path": "environment/source-versions.json",
+      "source_path": "environment/source-versions.json",
+      "bytes": 1889,
+      "sha256": "2119ddfe135199739fc9eedc9ff30bbfe581b06397c25739269f5406e91f830f"
+    },
+    {
+      "path": "scripts/build_household_causal.py",
+      "source_path": "scripts/build_household_causal.py",
+      "bytes": 15646,
+      "sha256": "e436a8e427c0ce5577ac8488fdcb3c4f598d79fbbe51afd029c6407f19f2f5f5"
+    },
+    {
+      "path": "scripts/build_household_hard_visual.py",
+      "source_path": "scripts/build_household_hard_visual.py",
+      "bytes": 5935,
+      "sha256": "f8aa0c496d2ecc1c333f804be9943a752800de623b557c1f51ea080dfbf77149"
+    },
+    {
+      "path": "scripts/build_household_state.py",
+      "source_path": "scripts/build_household_state.py",
+      "bytes": 25272,
+      "sha256": "2ccbd244df6112c76126c15cd3d5a2045ba803a85901050964d145909a2e0bbd"
+    },
+    {
+      "path": "scripts/build_household_themed.py",
+      "source_path": "scripts/build_household_themed.py",
+      "bytes": 12210,
+      "sha256": "085744f3ffb50dc67afbbe5134de8bdc8c7701f06e1c921f487bfed73bc5fb7f"
+    },
+    {
+      "path": "scripts/build_hri_long_tasks.py",
+      "source_path": "scripts/build_hri_long_tasks.py",
+      "bytes": 7649,
+      "sha256": "55cc651c65d3cb2dfcbbf086941d8c72f475e45879db377f5e9bcfa12921e386"
+    },
+    {
+      "path": "scripts/causal_household_design.py",
+      "source_path": "scripts/causal_household_design.py",
+      "bytes": 15424,
+      "sha256": "97efa5bef05cf8058343aca29a7b7e2c22ba1d69071bf036df194b3562398890"
+    },
+    {
+      "path": "scripts/check_household_state_assets.py",
+      "source_path": "scripts/check_household_state_assets.py",
+      "bytes": 3292,
+      "sha256": "2cadfc3629884d18b64de40e7adca7417d96fc570c03bfb7abc66c15265d1e09"
+    },
+    {
+      "path": "scripts/check_household_state_inputs.py",
+      "source_path": "scripts/check_household_state_inputs.py",
+      "bytes": 4588,
+      "sha256": "c1b8fd2704065fff3afa412d771cbf49a1c2f032aad5111ae76b878dab1f5622"
+    },
+    {
+      "path": "scripts/check_household_state_results.py",
+      "source_path": "scripts/check_household_state_results.py",
+      "bytes": 6579,
+      "sha256": "77a145b77fabab57856fc2f28aa55b3553e27394d1df025c1a356f044207cc83"
+    },
+    {
+      "path": "scripts/household_long_qwen.py",
+      "source_path": "scripts/household_long_qwen.py",
+      "bytes": 3194,
+      "sha256": "7cda1cf3a8d230bc97274e7f2428a46ea2cde0ed6a79de628249b7d8eda61362"
+    },
+    {
+      "path": "scripts/hri_hard_bird_worker.patch",
+      "source_path": "scripts/hri_hard_bird_worker.patch",
+      "bytes": 3570,
+      "sha256": "bc157a4db032006538638572df9397a13b69c14b0c63addf4c5c5bce333fdb7d"
+    },
+    {
+      "path": "scripts/hri_hard_worker.patch",
+      "source_path": "scripts/hri_hard_worker.patch",
+      "bytes": 13961,
+      "sha256": "d22bab41e5e94c60c8f881024c9e973c0dfde67859f3f2df5e8abba9c3787f17"
+    },
+    {
+      "path": "scripts/hri_house_birdview.py",
+      "source_path": "scripts/hri_house_birdview.py",
+      "bytes": 5993,
+      "sha256": "4280f2600d618adcc1ed33a44cc333002cb5701ce215e0c2456f1874954db415"
+    },
+    {
+      "path": "scripts/hri_long_worker.patch",
+      "source_path": "scripts/hri_long_worker.patch",
+      "bytes": 10217,
+      "sha256": "ed378f2209937675d2e847401eb872452ee4fb4cb201c25179d2116ed1c19f73"
+    },
+    {
+      "path": "scripts/hri_state_rpc.py",
+      "source_path": "scripts/hri_state_rpc.py",
+      "bytes": 3018,
+      "sha256": "ff8a7e6c46db73088d03b409b21361c5bb7cd3c599b4b7334144c4cb587fb9f5"
+    },
+    {
+      "path": "scripts/hri_themed_actor_camera.py",
+      "source_path": "scripts/hri_themed_actor_camera.py",
+      "bytes": 3385,
+      "sha256": "f080561c1c111f14495768e4cd8d6d0824e7f00e4b0073e239bdfffe60c10bc3"
+    },
+    {
+      "path": "scripts/hri_visual_goal_worker.patch",
+      "source_path": "scripts/hri_visual_goal_worker.patch",
+      "bytes": 3780,
+      "sha256": "397fb4c0baf39d29bda572fc1eecce823a5b76739e05a007539954d27dd9f7c5"
+    },
+    {
+      "path": "scripts/hri_visual_suite_worker.patch",
+      "source_path": "scripts/hri_visual_suite_worker.patch",
+      "bytes": 1718,
+      "sha256": "5879fad97ef2ad709fe058c1dbe37229013e40b41d9feec483fed2ad6e1dfbc1"
+    },
+    {
+      "path": "scripts/prepare_hri_long_native.py",
+      "source_path": "scripts/prepare_hri_long_native.py",
+      "bytes": 6881,
+      "sha256": "9ce7de1398e4edf5d191e038137ca074852892f8f6657a7563604a18fbe16235"
+    },
+    {
+      "path": "scripts/prepare_hri_native.py",
+      "source_path": "scripts/prepare_hri_native.py",
+      "bytes": 5771,
+      "sha256": "c49f4ae24fce19901fd65c1f5d6e1acbdaef826520c90f8f2a94c5dee46b2bd1"
+    },
+    {
+      "path": "scripts/probe_household_state_qwen.py",
+      "source_path": "scripts/probe_household_state_qwen.py",
+      "bytes": 7183,
+      "sha256": "45205b12c40ed05958aa461cf8783e2e9ebaed44d68d0c13c5c412825f194a9f"
+    },
+    {
+      "path": "scripts/replay_hri_household_bird.py",
+      "source_path": "scripts/replay_hri_household_bird.py",
+      "bytes": 8164,
+      "sha256": "2c9d5713184fa96a58410d3983f663436bd7b2ebeee9efbbfc65a667ef48c91e"
+    },
+    {
+      "path": "scripts/run_household_state.py",
+      "source_path": "scripts/run_household_state.py",
+      "bytes": 21360,
+      "sha256": "a552c566baf771d6d7b83c0e985b5f0183330daea446f91e4f1d277e7a01531b"
+    },
+    {
+      "path": "scripts/run_visual_collab_pilot.py",
+      "source_path": "scripts/run_visual_collab_pilot.py",
+      "bytes": 13220,
+      "sha256": "0974ca32a0d3fc62c67a820c4c8cb1081f83a9c569099144b5038da7f5598f28"
+    },
+    {
+      "path": "scripts/run_visual_collab_suite.py",
+      "source_path": "scripts/run_visual_collab_suite.py",
+      "bytes": 16202,
+      "sha256": "469e1c26d9be5f3dfb59939dec33003da654de4fa065dabb4a79dadb9c43cb1f"
+    },
+    {
+      "path": "scripts/state_benchmark_contract.py",
+      "source_path": "scripts/state_benchmark_contract.py",
+      "bytes": 5713,
+      "sha256": "75a237506bb44ae7b4b28fdffe8872923a9a4e516f0762be12f3bda1415995da"
+    },
+    {
+      "path": "scripts/state_household_design.py",
+      "source_path": "scripts/state_household_design.py",
+      "bytes": 9242,
+      "sha256": "94415fd479bc6283d7c9c0fab4b420add1d90378dfc611f3ee97421b9e5fdd2a"
+    },
+    {
+      "path": "scripts/state_native_initialize.py",
+      "source_path": "scripts/state_native_initialize.py",
+      "bytes": 3328,
+      "sha256": "dd51ce4481bbab03ec2d4222b0e508457383a8e7415d2ff6fedd7cedfabd6838"
+    },
+    {
+      "path": "scripts/state_native_runtime.py",
+      "source_path": "scripts/state_native_runtime.py",
+      "bytes": 30629,
+      "sha256": "218bc3be532d855ba956e69f44757824da589f5735ba44faeeea4852df21eb1f"
+    },
+    {
+      "path": "scripts/state_native_worker.py",
+      "source_path": "scripts/state_native_worker.py",
+      "bytes": 5140,
+      "sha256": "867ef9f34fada4bde4ed2fbbecc54bdca3abc8e0e57bcb8df8980c133bd604b9"
+    },
+    {
+      "path": "scripts/state_observation_image.py",
+      "source_path": "scripts/state_observation_image.py",
+      "bytes": 10834,
+      "sha256": "ce15968174750c06390b8de549c2c5987f1071485c7cf2b6538a39883bd9ae08"
+    },
+    {
+      "path": "scripts/test_household_state_contract.py",
+      "source_path": "scripts/test_household_state_contract.py",
+      "bytes": 7415,
+      "sha256": "2b3a824ba5b9175631950937aad5fb1e72662457cb780c569b5315f2e68e1b10"
+    },
+    {
+      "path": "scripts/test_state_observation_image.py",
+      "source_path": "scripts/test_state_observation_image.py",
+      "bytes": 2853,
+      "sha256": "ae211905f777aa1ce7bb90676ee9d3414e03011497e9f440abc7df8c59af935c"
+    },
+    {
+      "path": "scripts/themed_household_design.py",
+      "source_path": "scripts/themed_household_design.py",
+      "bytes": 10110,
+      "sha256": "c9041f3e80df99124fad5a1986aa3b0b3287609a4a9060a79443ce1b2e0f0bbe"
+    },
+    {
+      "path": "scripts/themed_household_objects.py",
+      "source_path": "scripts/themed_household_objects.py",
+      "bytes": 2096,
+      "sha256": "018f3b2efa3dce4b507da84e16b8ef8ac635eaeec9ac8a9d70ea2ef7e5e21428"
+    }
+  ]
+}

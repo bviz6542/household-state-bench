@@ -74,3 +74,33 @@ native placement:
 ```sh
 python -m unittest discover -s tests -p test_placement_authoring.py -v
 ```
+
+## Actual single attempt on Pro6000
+
+The separately frozen seed 104500001 ran once on physical GPU0. All 12 exact
+source-template instances existed simultaneously before any snap; each received
+one original `snap_down` call at its declared pose. All 12 returned true and the
+bounded downward support queries saw the declared fresh support IDs. The one
+post-query native contact scan reported no penetrating task-object pairs. Both
+hands were empty, native world time stayed 0.0, and the owned environment closed
+before external inspection confirmed PID 3524132 absent. No motor, explicit
+environment step, StateWorld/StateEngine, model or optimizer ran.
+
+This passes the **initial-placement prerequisite** only. The scaffold still has
+no benchmark goals; reach, actual grasps, destinations, bin containment/carry and
+a complete task reference remain unvalidated. Native collision settings and
+read-only support queries do not prove exact visual separation or contact forces.
+Raw records, the frozen plan, source snapshot and process-exit proof are preserved
+in `benchmark/evidence/pro6000_9502_initial_placement_v1/`.
+
+`initial_placement_plan.json` preserves the exact historical draft used for this
+attempt. A later family-resource inventory update changes its manifest source
+pin; do not rewrite it or relaunch the consumed case against current sources.
+A fresh future plan would need an explicit separate scope.
+
+The separate actual-evidence audit reports 357 checks and zero findings. It
+checks saved source/plan links, same native IDs, original function call/return
+traces, 108 support rays, native contact results, time/hands and external exit.
+It does not rerun the simulator. All returns were true: restoring the passive
+Python trace hook was exercised; the original function's false-return pose
+restoration branch was **not** exercised by this attempt.

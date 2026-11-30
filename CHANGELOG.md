@@ -8,8 +8,22 @@
   receptacles, with one declared clearance and no alternative-pose retry.
 - Add a separately frozen initial-placement probe with one unchanged snap per
   object, passive native failure traces and bounded support/contact queries.
+- Complete one actual 12-object initial-placement prerequisite: all original
+  snaps true, zero explicit steps/motors/model calls, environment closed and
+  owned PID absent. Full task/reference and model evaluation remain pending.
 - Pro6000 physical GPU0 is the user-authorized temporary execution host. Source
   assets and standard humanoid motion already present there are reused.
+
+## Unreleased — corrected family travel goals and resources
+
+- Replace the current 9501 interpretation with four-bag human packing and robot
+  assistance; declare five sub-goals and supply/pack/delivery dependencies.
+- Include all 16 exact asset bindings, source terms and missing model payloads;
+  archive the existing standing-packing helpers and mark seated motion pending.
+- Add eight private 12-intent human-order examples and public-boundary checks.
+- Inspect corrected 9501 by default and require `--legacy` to export the old
+  final-state suite. Preserve the other four definitions and immutable source.
+- No new native execution, Qwen inference, training or benchmark result.
 
 ## Unreleased — native authoring milestone
 

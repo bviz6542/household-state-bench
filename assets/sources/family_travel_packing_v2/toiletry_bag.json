@@ -1,0 +1,149 @@
+{
+  "role": "toiletry_pouch",
+  "display_name": "Blue-green zippered travel wash bag",
+  "source": "Innerscene original CC0 model",
+  "source_page": "https://www.innerscene.com/tools/library/3d-parts/wash-kit-travel-storage-9c78c63f",
+  "download_url": "https://files.innerscene.com/library/wash-kit-travel-storage-9c78c63f/313eac01fad03169139c/toiletry-bag.glb",
+  "download_api": "https://www.innerscene.com/api/library/wash-kit-travel-storage-9c78c63f/download",
+  "bytes": 328788,
+  "sha256": "7dbfb7ecd2d9eb62aee1a72ad549f54a608bdc0c61e2263d2cf2162b0e8c328a",
+  "license": "CC0-1.0",
+  "license_evidence": "Both source webpage and GLB asset.copyright explicitly dedicate original model to CC0",
+  "embedded_copyright": "Authored by Innerscene Corp (innerscene.com). Public domain: dedicated under CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/. Free to use, modify and redistribute for any purpose, with no credit required.",
+  "revision_binding": "Exact final file-token URL plus SHA256; not represented as a Git commit",
+  "scale": "Meters; glTF Y-up. Exact transformed POSITION vertices inspected locally.",
+  "geometry": {
+    "bytes": 328788,
+    "sha256": "7dbfb7ecd2d9eb62aee1a72ad549f54a608bdc0c61e2263d2cf2162b0e8c328a",
+    "format": "GLB2",
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v5.2.40",
+      "version": "2.0",
+      "copyright": "Authored by Innerscene Corp (innerscene.com). Public domain: dedicated under CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/. Free to use, modify and redistribute for any purpose, with no credit required."
+    },
+    "world_vertex_min_xyz": [
+      -0.11900000274181366,
+      0.0,
+      -0.061000000685453415
+    ],
+    "world_vertex_max_xyz": [
+      0.1770000010728836,
+      0.14700000337325037,
+      0.061000000685453415
+    ],
+    "world_vertex_extent_xyz_m": [
+      0.29600000381469727,
+      0.14700000337325037,
+      0.12200000137090683
+    ],
+    "triangles": 2476,
+    "parts": [
+      {
+        "node": "Padded fabric travel shell",
+        "vertices": 216,
+        "triangles": 300,
+        "min_xyz": [
+          -0.11900000274181366,
+          0.0,
+          -0.061000000685453415
+        ],
+        "max_xyz": [
+          0.11900000274181366,
+          0.13899999856948853,
+          0.061000000685453415
+        ]
+      },
+      {
+        "node": "Reinforced bag end panel",
+        "vertices": 216,
+        "triangles": 300,
+        "min_xyz": [
+          -0.11550000123679638,
+          0.009645003825426102,
+          -0.0567299984395504
+        ],
+        "max_xyz": [
+          -0.10650000162422657,
+          0.1333550028502941,
+          0.0567299984395504
+        ]
+      },
+      {
+        "node": "Reinforced bag end panel.001",
+        "vertices": 216,
+        "triangles": 300,
+        "min_xyz": [
+          0.10650000162422657,
+          0.009645003825426102,
+          -0.0567299984395504
+        ],
+        "max_xyz": [
+          0.11550000123679638,
+          0.1333550028502941,
+          0.0567299984395504
+        ]
+      },
+      {
+        "node": "Wash-bag side carry loop",
+        "vertices": 600,
+        "triangles": 768,
+        "min_xyz": [
+          0.09099999815225601,
+          0.037620000541210175,
+          -0.007000001613050699
+        ],
+        "max_xyz": [
+          0.1770000010728836,
+          0.1036200001835823,
+          0.0070000020787119865
+        ]
+      },
+      {
+        "node": "Zipper sliding pull",
+        "vertices": 216,
+        "triangles": 300,
+        "min_xyz": [
+          0.046380000188946724,
+          0.14300000318326056,
+          0.0034999996423721313
+        ],
+        "max_xyz": [
+          0.07737999968230724,
+          0.14700000337325037,
+          0.014499999582767487
+        ]
+      },
+      {
+        "node": "Zipper top seam",
+        "vertices": 324,
+        "triangles": 508,
+        "min_xyz": [
+          -0.09758000075817108,
+          0.13700000802055,
+          -0.003000000026077032
+        ],
+        "max_xyz": [
+          0.09758000075817108,
+          0.14300000807270408,
+          0.003000000026077032
+        ]
+      }
+    ],
+    "textures": 5,
+    "images": 5,
+    "animations": 0,
+    "skins": 0,
+    "external_buffers": [],
+    "external_images": [],
+    "geometry_only_not_native_collision_or_reach_proof": true
+  },
+  "visual_review": {
+    "reviewed": true,
+    "fit": "Small rectangular fabric wash pouch with zip, piped edges, side carry loop; correct toiletry pouch form."
+  },
+  "rigid_closed_prop_not_dynamic_packing": true,
+  "source_record_original_sha256": "11233bf5772360e4a8be88cc17255a86da4a4dfe305ffc7144626a5c1d89bbcf",
+  "record_projection": "Portable projection of pinned original source JSON; machine-local acquisition paths/counters omitted; original source URLs and hashes retained.",
+  "original_attribution_evidence": "assets/sources/family_travel_packing_v2/evidence/original_ATTRIBUTION.txt",
+  "source_license_evidence": "assets/sources/family_travel_packing_v2/evidence/toiletry_bag_source_page.html"
+}

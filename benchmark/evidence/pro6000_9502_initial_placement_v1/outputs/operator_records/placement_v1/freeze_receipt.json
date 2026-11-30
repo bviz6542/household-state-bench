@@ -1,0 +1,16 @@
+{
+  "status": "FROZEN_NOT_LAUNCHED",
+  "observed_at_unix": 1796058089.3441331,
+  "plan": {
+    "path": "outputs/operator_records/placement_v1/frozen_plan.json",
+    "sha256": "0178d3a5557012ec3fe23547a9bca1a68cc9f70eda4145817beda12a9a79e545"
+  },
+  "validation": {
+    "status": "INITIAL_PLACEMENT_PLAN_VALID",
+    "frozen": true,
+    "stage": "INITIAL_PLACEMENT_PREREQUISITE",
+    "native_ready": false,
+    "planned_objects": 12,
+    "native_or_model_started": false
+  }
+}

@@ -18,7 +18,7 @@
   "new_training_for_repository_creation": 0,
   "historical_results_inherited": false,
   "native_authoring": {
-    "stage": "ACTUAL_SCENE_ASSET_SURVEY_COMPLETE_INITIAL_PLACEMENT_PREPARED",
+    "stage": "ACTUAL_INITIAL_PLACEMENT_PREREQUISITE_PASS",
     "first_target_case": "9502",
     "CPU_asset_templates_inspected": 39,
     "source_support_aliases": 23,
@@ -44,14 +44,47 @@
       "owned_pid_absent": 3500535,
       "evidence": "benchmark/evidence/pro6000_9502_scene_survey_v1",
       "not_a_task_or_reference_success": true
+    },
+    "updated_inventory_draft": "benchmark/native_authoring/authoring_plan_after_family_resources.json",
+    "actual_initial_placement": {
+      "host": "pro6000",
+      "physical_gpu_index": 0,
+      "physical_gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+      "seed_consumed": 104500001,
+      "source_commit": "82fb81e8f334bf4c081bc653c9d97d48793bee83",
+      "plan_sha256": "0178d3a5557012ec3fe23547a9bca1a68cc9f70eda4145817beda12a9a79e545",
+      "environment_initializations": 1,
+      "simultaneous_object_instances": 12,
+      "snap_down_calls": 12,
+      "snap_returns_true": 12,
+      "post_readonly_support_ray_calls": 108,
+      "post_collision_detection_calls": 1,
+      "native_time_before_after": [
+        0.0,
+        0.0
+      ],
+      "model_or_motor_calls": 0,
+      "owned_environment_closed": true,
+      "owned_pid_absent": 3524132,
+      "evidence": "benchmark/evidence/pro6000_9502_initial_placement_v1",
+      "not_a_task_or_reference_success": true
     }
   },
   "pending": [
-    "Native instance and pose authoring",
-    "Released support, nonoverlap, navigation and grasp/release validation",
-    "Real bin containment, exact contents and carry validation",
+    "Check actual full-task reset with authored initial poses and current physical state",
+    "Validate destinations, navigation and real grasp/release",
+    "Validate real bin containment, exact contents and carry",
     "New successful privileged reference",
     "Frozen model evaluation with paired initial state and fresh seeds"
   ],
-  "seed_scope": "Full benchmark task/evaluation episodes only; authoring surveys are recorded separately"
+  "seed_scope": "Full benchmark task/evaluation episodes only; authoring surveys are recorded separately",
+  "current_task_authoring": {
+    "index": "benchmark/scenarios/index.json",
+    "family_9501": "family_travel_packing_v2",
+    "definition_only": true,
+    "old_9501_superseded": true,
+    "other_four_goals_pending_user_alignment": true,
+    "human_variation_examples": 8,
+    "new_native_or_model_runs": 0
+  }
 }

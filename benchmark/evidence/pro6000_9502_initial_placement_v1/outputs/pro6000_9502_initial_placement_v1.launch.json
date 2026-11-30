@@ -1,0 +1,45 @@
+{
+  "stage": "LAUNCHED",
+  "scope": "INITIAL_PLACEMENT_PREREQUISITE",
+  "created_at_unix": 1796058101.9378924,
+  "plan_sha256": "0178d3a5557012ec3fe23547a9bca1a68cc9f70eda4145817beda12a9a79e545",
+  "launcher_sha256": "c3b0dee004bc1f3bc7ff8f12060c1b954072aeb7a91c8476beb01d986e202b38",
+  "worker_sha256": "7d2aa273842c3a05637bf472364697ab9ef4a573c398518ca127574c7fbd2bf7",
+  "gpu": {
+    "physical_index": 0,
+    "uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+    "free_mib": 81862
+  },
+  "seed_inventory": {
+    "candidate_seed": 104500001,
+    "unused_seed_receipt_sha256": "def5ed7d6e082ef0a24102366d133a470bf8e35a446a6594be090ff864b1b854",
+    "inventory_scope": "local_and_remote_owned_project_records",
+    "evidence": {
+      "local": {
+        "path": "outputs/operator_records/placement_v1/local_seed_inventory.json",
+        "sha256": "c1e8f2bc8f620286de75b25968976f33bb8bd7309576a6fa908abebac8d62bcb"
+      },
+      "remote": {
+        "path": "outputs/operator_records/placement_v1/remote_seed_inventory.json",
+        "sha256": "c70ed2028322fe975d8586e53f0241bfb0df3bec2cc17f7e7934c9f73336fd27"
+      }
+    }
+  },
+  "other_owned_compute": [],
+  "command": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "-u",
+    "/home/users/junwoojung/household-state-bench/scripts/native_placement_probe.py",
+    "--plan",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/placement_v1/frozen_plan.json",
+    "--plan-sha256",
+    "0178d3a5557012ec3fe23547a9bca1a68cc9f70eda4145817beda12a9a79e545",
+    "--paths",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/placement_v1/native_paths.json",
+    "--out",
+    "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_initial_placement_v1"
+  ],
+  "automatic_retry": false,
+  "pid": 3524132,
+  "launched_at_unix": 1796058101.9394038
+}

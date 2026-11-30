@@ -1,5 +1,9 @@
 # Benchmark protocol
 
+This page preserves the historical final-state protocol (`--legacy`). Current
+9501 instead uses the [four-bag packing definition](family_travel_packing.md),
+with supply/packing/delivery dependencies and private human sequence declarations.
+
 This preview preserves the supplied household-state final-state protocol.
 The changed task/asset definitions are CPU-validated authoring blueprints;
 native scene and episode validation is pending.

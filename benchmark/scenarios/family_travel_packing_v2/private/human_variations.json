@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "scenario_id": "family_travel_packing_v2",
+  "status": "authored_examples_not_executed",
+  "native_ready": false,
+  "runtime_implementation_status": "PENDING",
+  "evaluation_partition": "none; eight illustrative examples only",
+  "description": "Private prospective human packing orders for a long-horizon family-travel scene. These are authored intent examples, not recorded execution, trained policies or evaluated held-out behaviors. There are six possible within-bag permutations per three-item bag; the eight examples vary those permutations and have eight distinct complete bag orders.",
+  "bag_membership": {
+    "backpack": ["reading_book", "crayons", "handheld_game"],
+    "suitcase": ["hat", "hand_towel", "sneaker"],
+    "lunch_cooler": ["snack_cup", "chocolate_bar", "raisin_chocolate"],
+    "toiletry_bag": ["conditioner_tube", "boxed_cleanser", "boxed_moisturizer"]
+  },
+  "runtime_semantics": {
+    "selected_policy_storage": "private_runner_state_only",
+    "selection_mechanism_status": "PENDING",
+    "excluded_from_model_inputs_and_captions": ["variant_id", "selected_policy", "expected_future_actions", "remaining_intents"],
+    "permitted_public_observations": "Current factual camera observations and actual action feedback under the scenario's public-input contract; no prospective human sequence or private selection identifier.",
+    "actual_sequence_and_wait_log": "observed_execution_only_separate_from_intents",
+    "execution_log_rule": "Log actual attempted/completed PACK_ITEM actions and WAIT intervals with observed native outcomes/ticks in a separate run log. A declared intent is never emitted as an executed action. Never synthesize WAIT durations or successful actions from the policy list.",
+    "next_item_gate": "next_intended_item_released_at_pack_station",
+    "released_item_requirement": "The next intended item must actually be released, not agent-held, at the validated pack-station support before its human packing attempt may begin.",
+    "missing_bag_behavior": "block_and_log_actual_wait",
+    "missing_work_pose_behavior": "block_and_log_actual_wait",
+    "bag_and_pose_requirement": "The target bag and usable human work pose must exist and pass the eventual native availability/reach/contact checks. An unavailable bag or pose blocks progress; no completion is inferred from elapsed time.",
+    "success_evidence": "verified_current_native_state_not_elapsed_timer",
+    "completion_rule": "Require observed released work-station support, correct item/bag identities, a verified human work pose and an explicit packing commit before current bag membership changes. Final bags require actual released entrance support. Intent names or elapsed time alone do not satisfy goals; this representation does not assert physical containment inside a closed bag.",
+    "packing_representation": "explicit_timed_work_and_current_membership_not_closed_bag_physics",
+    "object_teleportation_allowed": false,
+    "intent_label_counts_as_done": false,
+    "timing_status": "PENDING",
+    "seated_work_pose_runtime_status": "PENDING",
+    "pending_runtime_work": "Seated pose selection, human motion, actual timing, declared packing commits/membership, runner selection/storage, public-input filtering integration and observed logging still require implementation and native validation. No six-second duration or chosen pose is established here."
+  },
+  "policies": [
+    {
+      "variant_id": "private_family_order_01",
+      "bag_order": ["backpack", "suitcase", "lunch_cooler", "toiletry_bag"],
+      "pack_intents": [
+        {"intent": "PACK_ITEM", "item_id": "reading_book", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "crayons", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "handheld_game", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "hat", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hand_towel", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "sneaker", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "snack_cup", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "chocolate_bar", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "raisin_chocolate", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "conditioner_tube", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_cleanser", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_moisturizer", "bag_id": "toiletry_bag"}
+      ]
+    },
+    {
+      "variant_id": "private_family_order_02",
+      "bag_order": ["suitcase", "lunch_cooler", "toiletry_bag", "backpack"],
+      "pack_intents": [
+        {"intent": "PACK_ITEM", "item_id": "sneaker", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hand_towel", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hat", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "raisin_chocolate", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "chocolate_bar", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "snack_cup", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_moisturizer", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_cleanser", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "conditioner_tube", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "handheld_game", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "crayons", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "reading_book", "bag_id": "backpack"}
+      ]
+    },
+    {
+      "variant_id": "private_family_order_03",
+      "bag_order": ["lunch_cooler", "toiletry_bag", "backpack", "suitcase"],
+      "pack_intents": [
+        {"intent": "PACK_ITEM", "item_id": "chocolate_bar", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "raisin_chocolate", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "snack_cup", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_cleanser", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_moisturizer", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "conditioner_tube", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "crayons", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "handheld_game", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "reading_book", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "hand_towel", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "sneaker", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hat", "bag_id": "suitcase"}
+      ]
+    },
+    {
+      "variant_id": "private_family_order_04",
+      "bag_order": ["toiletry_bag", "backpack", "suitcase", "lunch_cooler"],
+      "pack_intents": [
+        {"intent": "PACK_ITEM", "item_id": "boxed_moisturizer", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "conditioner_tube", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_cleanser", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "handheld_game", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "reading_book", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "crayons", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "sneaker", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hat", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hand_towel", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "raisin_chocolate", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "snack_cup", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "chocolate_bar", "bag_id": "lunch_cooler"}
+      ]
+    },
+    {
+      "variant_id": "private_family_order_05",
+      "bag_order": ["backpack", "lunch_cooler", "toiletry_bag", "suitcase"],
+      "pack_intents": [
+        {"intent": "PACK_ITEM", "item_id": "reading_book", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "handheld_game", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "crayons", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "chocolate_bar", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "snack_cup", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "raisin_chocolate", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "conditioner_tube", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_moisturizer", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_cleanser", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "hand_towel", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hat", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "sneaker", "bag_id": "suitcase"}
+      ]
+    },
+    {
+      "variant_id": "private_family_order_06",
+      "bag_order": ["suitcase", "toiletry_bag", "lunch_cooler", "backpack"],
+      "pack_intents": [
+        {"intent": "PACK_ITEM", "item_id": "hat", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "sneaker", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hand_towel", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_cleanser", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "conditioner_tube", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_moisturizer", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "snack_cup", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "raisin_chocolate", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "chocolate_bar", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "crayons", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "reading_book", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "handheld_game", "bag_id": "backpack"}
+      ]
+    },
+    {
+      "variant_id": "private_family_order_07",
+      "bag_order": ["lunch_cooler", "backpack", "suitcase", "toiletry_bag"],
+      "pack_intents": [
+        {"intent": "PACK_ITEM", "item_id": "raisin_chocolate", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "chocolate_bar", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "snack_cup", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "reading_book", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "crayons", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "handheld_game", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "hand_towel", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "sneaker", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hat", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_moisturizer", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "conditioner_tube", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_cleanser", "bag_id": "toiletry_bag"}
+      ]
+    },
+    {
+      "variant_id": "private_family_order_08",
+      "bag_order": ["toiletry_bag", "suitcase", "backpack", "lunch_cooler"],
+      "pack_intents": [
+        {"intent": "PACK_ITEM", "item_id": "conditioner_tube", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_cleanser", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "boxed_moisturizer", "bag_id": "toiletry_bag"},
+        {"intent": "PACK_ITEM", "item_id": "sneaker", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hand_towel", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "hat", "bag_id": "suitcase"},
+        {"intent": "PACK_ITEM", "item_id": "crayons", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "handheld_game", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "reading_book", "bag_id": "backpack"},
+        {"intent": "PACK_ITEM", "item_id": "raisin_chocolate", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "snack_cup", "bag_id": "lunch_cooler"},
+        {"intent": "PACK_ITEM", "item_id": "chocolate_bar", "bag_id": "lunch_cooler"}
+      ]
+    }
+  ]
+}

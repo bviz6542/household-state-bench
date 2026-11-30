@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "scenario_id": "family_travel_packing_v2",
+  "purpose_ko": "Qwen 27B로 행동을 평가하기 전에 과제별로 확인할 항목. 파일 준비와 실제 native 검증을 구분한다.",
+  "items": [
+    {
+      "id": "goal_alignment",
+      "status": "DOCUMENTED_FOR_REVIEW",
+      "requirement_ko": "Ultimate Goal과 다섯 Sub Goal이 네 가방 포장과 현관 준비라는 사용자 의도에 맞는다.",
+      "evidence": "definition.json"
+    },
+    {
+      "id": "correct_bag_contents",
+      "status": "DOCUMENTED",
+      "requirement_ko": "가방 네 종류와 내용물 세 개씩을 정확히 지정한다. 캐리어의 운동화는 실제 에셋 한 짝이다.",
+      "evidence": "definition.json#bags"
+    },
+    {
+      "id": "actual_assets_in_git",
+      "status": "BYTE_VERIFIED_NATIVE_PENDING",
+      "requirement_ko": "16개 모델과 configs, 출처·라이선스·해시를 Git에서 확인할 수 있다.",
+      "evidence": "assets/family_travel_packing_v2.json"
+    },
+    {
+      "id": "motion_resources_and_scope",
+      "status": "REFERENCE_SOURCE_ONLY",
+      "requirement_ko": "기존 서서 포장하는 모션 연결과 필요한 외부 reach 데이터, 새 착석 자세 미구현을 기록한다.",
+      "evidence": "motion_bindings.json"
+    },
+    {
+      "id": "seated_human_and_work_pose",
+      "status": "NOT_IMPLEMENTED",
+      "requirement_ko": "의자·골반·발·손과 탁자/물건 위치가 맞는 착석 포장 자세와 전환 모션을 실제 native에서 확인한다."
+    },
+    {
+      "id": "initial_placements_and_variations",
+      "status": "NOT_AUTHORED",
+      "requirement_ko": "물체 종류는 고정하고 초기 위치 variation별 실제 지지·충돌·도달성과 가방 대기 위치를 확인한다."
+    },
+    {
+      "id": "packing_and_delivery_dependencies",
+      "status": "DEFINED_NOT_EXECUTED",
+      "requirement_ko": "공급만으로 포장이 완료되지 않으며, 포장 중인 가방을 운반할 수 없고, 완료 가방은 서로 독립적으로 현관으로 옮길 수 있다.",
+      "evidence": "definition.json#work_flow"
+    },
+    {
+      "id": "private_human_variations",
+      "status": "DECLARATIONS_NOT_EXECUTED",
+      "requirement_ko": "서로 다른 사람 계획을 별도 비공개 파일로 버전 관리하고, 의도한 순서와 실제 수행/대기 이벤트를 따로 남긴다.",
+      "evidence": "private/human_variations.json"
+    },
+    {
+      "id": "policy_input_boundary",
+      "status": "PUBLIC_PROJECTION_CPU_CHECK_ONLY",
+      "requirement_ko": "로봇은 현재 영상·현재 사실·공개 목표만 보고, 미래 사람 순서와 선택된 variation ID/GT를 입력이나 캡션으로 받지 않는다."
+    },
+    {
+      "id": "action_adapter_and_failures",
+      "status": "NOT_IMPLEMENTED_FOR_FOUR_BAGS",
+      "requirement_ko": "실제 행동 언어, 전제조건, 실패 ACK, 재관측 시점과 적절한 대기/불필요한 대기를 구분할 로그를 정한다."
+    },
+    {
+      "id": "reference_then_Qwen",
+      "status": "NOT_RUN",
+      "requirement_ko": "새 네 가방 환경의 참조 실행을 검증한 뒤, 고정된 모델/소스와 새로운 run으로 Qwen 27B의 행동·작업 순서 이해·대기를 평가한다."
+    }
+  ],
+  "native_ready": false,
+  "completed_native_checks": 0
+}

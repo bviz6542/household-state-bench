@@ -1,0 +1,874 @@
+{
+  "files": [
+    {
+      "root_namespace": "repository",
+      "path": "assets/ATTRIBUTION.md",
+      "sha256": "98845ebb7f83debd7b6f775ee5f91783f8426617c7fe0853288f988874fb701c",
+      "bytes": 2790
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/bin_profiles.json",
+      "sha256": "5f816f31a13500fd8cfe3f45e059fafee3c46ea3a1519fc0f1a54625db16db80",
+      "bytes": 2254
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/bindings.json",
+      "sha256": "4fc52959ae067153c40dcf883a9eb0f2966c09b68b7292af25699a092ffce0af",
+      "bytes": 31313
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/catalog.json",
+      "sha256": "319a7528e16251a43da49e667730ea1e1b33789ee05d110fc282314b4b5f9d16",
+      "bytes": 6503
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/keyboard/keyboard.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "bytes": 227
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/keyboard/mesh.glb",
+      "sha256": "2226a060685e27e2bb4aa31dcdb9b78871d7c975ded15cd0a86df2110cb34a39",
+      "bytes": 1144196
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/laptop_closed/laptop_closed.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "bytes": 227
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/laptop_closed/mesh.glb",
+      "sha256": "9e4225b7a8bde04b1f48099ea8d60b5f3a21220dd928544bf15d6f92a460ad06",
+      "bytes": 2203856
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/monitor/mesh.glb",
+      "sha256": "e385213fd3f2fe8c0a9c2dd2238c674426baa1396110a4475c90f38009e4aa11",
+      "bytes": 4964548
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/monitor/monitor.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "bytes": 227
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/mouse/mesh.glb",
+      "sha256": "f03d3331ef418d6787beb4e6d371778e6601948f6b87ceccf4a2c4bb087653bf",
+      "bytes": 2571504
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/mouse/mouse.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "bytes": 227
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/usb_cable/mesh.glb",
+      "sha256": "36afd473bff4f250c0b62958899b75fa0de0dbb0a039fb2f23a763a6c3d5f544",
+      "bytes": 1252676
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/usb_cable/usb_cable.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "bytes": 227
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/usb_dock/mesh.glb",
+      "sha256": "05a9086d3d0c13fdd15f5198e225786fe7fb8be6b4ff76f63e674aedeeb38c41",
+      "bytes": 201008
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/objects/usb_dock/usb_dock.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "bytes": 227
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/previews/keyboard.jpg",
+      "sha256": "0da63e179d0ebb2c21b44f2e5612ee36920f8902853b099fdb0016b2a38c1a2f",
+      "bytes": 26402
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/previews/laptop_closed.jpg",
+      "sha256": "0854ceff983b0fa808a274d4f455915ed3b43b81280fc374b699f8a2778c4a54",
+      "bytes": 16439
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/previews/monitor.jpg",
+      "sha256": "400c476c02d23840422aabb9103d5280511bb788d57b143bb6ba9e1b36809d1f",
+      "bytes": 14239
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/previews/mouse.jpg",
+      "sha256": "8829c5dc2f5f684b25d9f03f9919c7ff2a3485ac97d542afdd2f113d1f2cfe61",
+      "bytes": 7352
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/previews/usb_cable.jpg",
+      "sha256": "54b1d3638f26c9986439435a2af8f71240e332f72f4518bd2cf224c04871b97d",
+      "bytes": 66892
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/home_workspace_assets_v2/previews/usb_dock.jpg",
+      "sha256": "c6919ab926c3265a811eaad14ee5dc04d7261ac6b393703757906a519e12a4f1",
+      "bytes": 17375
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/collision_meshes/Bread_5.glb",
+      "sha256": "dd103672e7c9d137f778e7c09c076af66dab7aaba1d2f68664351e907edb4feb",
+      "bytes": 150120
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/collision_meshes/Spoon_1.glb",
+      "sha256": "7f3d0e215d0106c53a528a7983cac756648be32e081151c40f33cb64d4dc0489",
+      "bytes": 20916
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/objects/Bread_5.glb",
+      "sha256": "dc4c0a76020bb17f68108f29e2e2ea4872112014bd522ff3b0fd1a25bc0ca716",
+      "bytes": 48980
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/objects/Spoon_1.glb",
+      "sha256": "1e55099af4c83d00403565a8797214db6efc83e31e269294fef799e38e590207",
+      "bytes": 23404
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json",
+      "sha256": "b8468a6b8771469f306986ac466b57b2670c40be520db2a067289fa94e1b73e0",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json",
+      "sha256": "eaf5e8381b72d5dbcef9e462e5164830b9d0d9861f1c5f7c03672005a9cc5b8b",
+      "bytes": 246
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj",
+      "sha256": "bd5565e47d6f4472aa43545c2d879fa896fa836016a7be13a6b47850ef5e8d27",
+      "bytes": 44431
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.mtl",
+      "sha256": "084dae18d8c79ee451db414392e96e018a64df2baab732e5a157b6cadff1c549",
+      "bytes": 395
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj",
+      "sha256": "5ec42f48b0b6805d3803860b932cb8013e069fda208117c17d7f09aaeb6790d4",
+      "bytes": 297757
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/texture.png",
+      "sha256": "ad7ade267cbf0f5f8e9d6db01cfa81d9d9448006744214e220fa3a6cc4f36889",
+      "bytes": 45345
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+      "sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+      "bytes": 500
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/backpack/backpack.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/backpack/mesh.glb",
+      "sha256": "78d3c82c8a2196c2b4a74f6f38e6548ee44d5b3012cc3085a8225a95035db2ac",
+      "bytes": 9498756
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/boxed_cleanser/boxed_cleanser.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/boxed_cleanser/mesh.glb",
+      "sha256": "fa756a0a85339b13d1b4b235c734bed2ad519a0dc41d0e51654a810ca9840811",
+      "bytes": 9027332
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/boxed_moisturizer/boxed_moisturizer.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/boxed_moisturizer/mesh.glb",
+      "sha256": "df6a0c3cec7b3a9209d3b6186cb9ad09b990bd8d83fc1758c82e674de1208417",
+      "bytes": 6613020
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/conditioner_tube/conditioner_tube.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/conditioner_tube/mesh.glb",
+      "sha256": "768b453f77b9d58ba7ad19a57eda5a6e4a62d70b4b436dfa7c4c5d45cee9366d",
+      "bytes": 7940468
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/crayons/crayons.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/crayons/mesh.glb",
+      "sha256": "17c7a8d9fee1a1a91170fd25b362c7ddae99e3ed504e084ff7bd25d78e3674f4",
+      "bytes": 11597084
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/handheld_game/handheld_game.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/handheld_game/mesh.glb",
+      "sha256": "59546003ece5a3fbe12100549c86be5e7308a646bfe0d791ba506194cfa8aace",
+      "bytes": 4811016
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/lunch_cooler/lunch_cooler.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/lunch_cooler/mesh.glb",
+      "sha256": "ed6355d46704bf1e139ae3a856e5a85b9db65e92bf0478e645174f412b40cc6d",
+      "bytes": 7721260
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/suitcase/mesh.glb",
+      "sha256": "547ffc392c6583bc4a01c8459e8fbaa0cdc8aa4fb4dfff10bb4b63c40a228735",
+      "bytes": 6707076
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/suitcase/suitcase.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/toiletry_bag/mesh.glb",
+      "sha256": "7dbfb7ecd2d9eb62aee1a72ad549f54a608bdc0c61e2263d2cf2162b0e8c328a",
+      "bytes": 328788
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/objects/toiletry_bag/toiletry_bag.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "bytes": 245
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/backpack.jpg",
+      "sha256": "433591746893bf2a38950faf8a4e5994b4ed12e7add68994e4db753c6bd214ab",
+      "bytes": 25062
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/boxed_cleanser.jpg",
+      "sha256": "0df5529485a72d34973543ddbff352138919f55b530153e344f22503b7a5eef3",
+      "bytes": 17917
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/boxed_moisturizer.jpg",
+      "sha256": "ca076c0d75f06f3b6c145965f59b4931bc3a2657786c6e00bc25c9ae82c57b8e",
+      "bytes": 26808
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/conditioner_tube.jpg",
+      "sha256": "80c9b5e99ae3be35d324598439e04c16132e112924a805b4a4d6efbebdb13ec8",
+      "bytes": 20324
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/crayons.jpg",
+      "sha256": "db3e3db5424923d1809ae3d065eda7abf2b1b46187b7b8a8bbd319fb1e56f411",
+      "bytes": 38025
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/handheld_game.jpg",
+      "sha256": "3567d740d4cd891f3ee91ab257a9bf0a9d26d89a5cb1b26ef13d3967c7663b61",
+      "bytes": 21649
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/lunch_cooler.jpg",
+      "sha256": "acb0e9fe2cbe90bcecaa26f903b49efa03bf3a936416a54967f076903664f316",
+      "bytes": 24343
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/suitcase.jpg",
+      "sha256": "d29b860ba206986a738483af4272dd44aeaae9166f29c9cea1dc09e83c17dd45",
+      "bytes": 17798
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/travel_packing_assets_v1/previews/toiletry_bag.jpg",
+      "sha256": "3e6ff6baddfada9a0cda6e4165410d9e592e745df37ef9737767791865c1f0f5",
+      "bytes": 16403
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/home_workspace_assets_v2/keyboard.json",
+      "sha256": "3a061c89dfa245f835a1344a4c2f02cd0017dc6d69188b3efe55050929857e00",
+      "bytes": 1565
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/home_workspace_assets_v2/laptop_closed.json",
+      "sha256": "40915fcbe4713e2c763e4dda143690fdac7b5b2f45a3ae2dddeb4dec66f2a856",
+      "bytes": 2219
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/home_workspace_assets_v2/monitor.json",
+      "sha256": "4a97df6781aff77acf823b6bb03a9a061990b29b60dcc7955c2c4eecf5ad5a5c",
+      "bytes": 2202
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/home_workspace_assets_v2/mouse.json",
+      "sha256": "36a874ad5a8ffd741a3649b7fa8f030362e18e62c491682097cace9f41f2b1dc",
+      "bytes": 1501
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/home_workspace_assets_v2/usb_cable.json",
+      "sha256": "9d05a18ca8a9257fce3a106053191b207b83b6354b2ff59f3d35df8d604dfb72",
+      "bytes": 3447
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/home_workspace_assets_v2/usb_dock.json",
+      "sha256": "363390c897bdedd269a7b7de067900c43c50da1b72a2ecc701c0e501b85acf57",
+      "bytes": 1759
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/local_dinner.json",
+      "sha256": "b16092c53f39a8f122e7662b278f09ee8e23b823d9b1936f768601259b4d50c3",
+      "bytes": 5638
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/backpack.json",
+      "sha256": "5fb49eb0e7355a9dbb9037e8d1d97e69158133efdef83317a75cfeff8ac018ec",
+      "bytes": 1315
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/boxed_cleanser.json",
+      "sha256": "3e12fb7359ae35992896ddec783a42ed4c2185a73477233f7404945f3fd50d1d",
+      "bytes": 1480
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/boxed_moisturizer.json",
+      "sha256": "290407471719f6a8e63659348ccd8c840d58bd51ea0798ea3ec0a4e108762ae9",
+      "bytes": 1426
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/conditioner_tube.json",
+      "sha256": "e490462585cdddfd5123dedc189d3fb1fc9bfa3aa8d7c8360c69c6209712ae3f",
+      "bytes": 1560
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/crayons.json",
+      "sha256": "af851444689c137c9e101d5f7f0594be76aa32e36313846e01411fd225b16762",
+      "bytes": 1720
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/handheld_game.json",
+      "sha256": "fb74017f47a04d9f4c967780ffac880e5ebb0f5e3492e78f3a204e712f31f97e",
+      "bytes": 1870
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/lunch_cooler.json",
+      "sha256": "e327c36f75f2024e4e1f8a1b944c181ff66b9e5e70dc61793073fad46c125802",
+      "bytes": 1338
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/suitcase.json",
+      "sha256": "b7ff681bd705f09b0f78c61ff049ed251f632a09994af44e619562283c2efcd3",
+      "bytes": 4469
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/sources/travel_packing_assets_v1/toiletry_bag.json",
+      "sha256": "d40d3c0670fabf11668bcdac0230e60939bf7525b71ff23796770d4329214b16",
+      "bytes": 4093
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/upstream_files.json",
+      "sha256": "bb42a64f05cd54720b785a696c0837b62f25d5bd3cf423354f8b8f26cf5112c7",
+      "bytes": 34556
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/verify_upstream.py",
+      "sha256": "3040c885fbdb67b9f98c9b155a8176dc57ac8ac6f42997a423dbc5362b3e0d7e",
+      "bytes": 2233
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.glb",
+      "sha256": "f867501abd0e742b02802a82606927352fd7ac6b1aa8eeb5ef558a73aab1f0f1",
+      "bytes": 6404
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.object_config.json",
+      "sha256": "2036d558480917a22c760cf11927533af457a31d5d5ae44d0f27a35c4878cda2",
+      "bytes": 396
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.glb",
+      "sha256": "d0def53727e983d47593772a1d520aa24b616d1c3d10df2dc0f984e3667754e2",
+      "bytes": 6460
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.object_config.json",
+      "sha256": "6de30e90cbdba0799e487b8a74d9bace2e9f85d7dbac7cfa961608c4d9b198f7",
+      "bytes": 400
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Big_O_Sponges_Assorted_Cellulose_12_pack.object_config.json",
+      "sha256": "da3948ab5f6fe6f597a5d44a9a1967fe30b3925a82f69c6e0e478713b188a796",
+      "bytes": 593
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Cole_Hardware_Bowl_Scirocco_YellowBlue.object_config.json",
+      "sha256": "07a7387a4631e19463af94b12066c0321d50cc638eee7ee93dd0f950d8642a0a",
+      "bytes": 589
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+      "sha256": "a3bda2bccb753da74c935d764ea82a8fc1765216e639c4135aa83f51e028f296",
+      "bytes": 33376
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+      "sha256": "e3e7e6da8f2be704fa53186daa7b7afaaa2ffe9d4cfb59cb0379c1de822d5498",
+      "bytes": 22579
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/configs/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.object_config.json",
+      "sha256": "8e96421570deec60de9c6b3581076a049d75733cfd782fde7b6d0219a3545866",
+      "bytes": 325
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Big_O_Sponges_Assorted_Cellulose_12_pack/model.obj",
+      "sha256": "83ceaa8f299e7a43b86f7bbae3983cac6bb6ebcdc203abc07283ae3b69f42faa",
+      "bytes": 9226
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Cole_Hardware_Bowl_Scirocco_YellowBlue/model.obj",
+      "sha256": "3e978ea6c75bebfd9f61b9232a58e3ebd3ece5c461e8aeb5b02b06d546cf7750",
+      "bytes": 132146
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/objects/Big_O_Sponges_Assorted_Cellulose_12_pack/meshes/model.obj",
+      "sha256": "13ae48fa8e65ed12baefaa53c6ce8ba2ae6e1414c9ab886015f7df19c588f2a8",
+      "bytes": 2851871
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/objects/Cole_Hardware_Bowl_Scirocco_YellowBlue/meshes/model.obj",
+      "sha256": "d79dfced85104d9af9706492175ed899ace90c3834e50b93b6909f0c9c070cb4",
+      "bytes": 897412
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/eee3b2d1fa82d72e09107a69f66e366363c58619.glb",
+      "sha256": "37bff6c08e94763759001e323ab364311a0e4a3ec52a4602bab6ce2ccb571694",
+      "bytes": 12892
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.glb",
+      "sha256": "a2774565fc897f25229f467d69678ee08728a0fecdf3a7f943aa295a6090a7c9",
+      "bytes": 19415
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/hssd/configs/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.object_config.json",
+      "sha256": "2a7bbecac9387f6cb6d3fb244a430f58d3290cd783a620ba7a530fc9dfd4b265",
+      "bytes": 325
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/assets/collision_meshes/B07FFSKHK4.obj",
+      "sha256": "fde777a5bea45b863bc62588468e1172551b7176989d6d82c3b1e18fdf325410",
+      "bytes": 98128
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/assets/objects/B07FFSKHK4.glb",
+      "sha256": "17c78174d8700e3d82e8d552f2e01ec07bb1449fe26cbd8bcb714a4dc80640ab",
+      "bytes": 1010816
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/configs/B07FFSKHK4.object_config.json",
+      "sha256": "9de6c3d370ecda1bdda9e0fd742612fc853302f86febc64cb91cd2b74930d0c9",
+      "bytes": 309
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/configs/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.object_config.json",
+      "sha256": "8e96421570deec60de9c6b3581076a049d75733cfd782fde7b6d0219a3545866",
+      "size_bytes": 325,
+      "requested_object": "casserole",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+      "sha256": "e3e7e6da8f2be704fa53186daa7b7afaaa2ffe9d4cfb59cb0379c1de822d5498",
+      "size_bytes": 22579,
+      "requested_object": "casserole",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+      "sha256": "a3bda2bccb753da74c935d764ea82a8fc1765216e639c4135aa83f51e028f296",
+      "size_bytes": 33376,
+      "requested_object": "casserole",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+      "sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+      "size_bytes": 500,
+      "requested_object": "plate_1",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj",
+      "sha256": "5ec42f48b0b6805d3803860b932cb8013e069fda208117c17d7f09aaeb6790d4",
+      "size_bytes": 297757,
+      "requested_object": "plate_1",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj",
+      "sha256": "bd5565e47d6f4472aa43545c2d879fa896fa836016a7be13a6b47850ef5e8d27",
+      "size_bytes": 44431,
+      "requested_object": "plate_1",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+      "sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+      "size_bytes": 500,
+      "requested_object": "plate_2",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj",
+      "sha256": "5ec42f48b0b6805d3803860b932cb8013e069fda208117c17d7f09aaeb6790d4",
+      "size_bytes": 297757,
+      "requested_object": "plate_2",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/google_scanned/assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj",
+      "sha256": "bd5565e47d6f4472aa43545c2d879fa896fa836016a7be13a6b47850ef5e8d27",
+      "size_bytes": 44431,
+      "requested_object": "plate_2",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json",
+      "sha256": "eaf5e8381b72d5dbcef9e462e5164830b9d0d9861f1c5f7c03672005a9cc5b8b",
+      "size_bytes": 246,
+      "requested_object": "spoon_1",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/objects/Spoon_1.glb",
+      "sha256": "1e55099af4c83d00403565a8797214db6efc83e31e269294fef799e38e590207",
+      "size_bytes": 23404,
+      "requested_object": "spoon_1",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/collision_meshes/Spoon_1.glb",
+      "sha256": "7f3d0e215d0106c53a528a7983cac756648be32e081151c40f33cb64d4dc0489",
+      "size_bytes": 20916,
+      "requested_object": "spoon_1",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json",
+      "sha256": "eaf5e8381b72d5dbcef9e462e5164830b9d0d9861f1c5f7c03672005a9cc5b8b",
+      "size_bytes": 246,
+      "requested_object": "spoon_2",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/objects/Spoon_1.glb",
+      "sha256": "1e55099af4c83d00403565a8797214db6efc83e31e269294fef799e38e590207",
+      "size_bytes": 23404,
+      "requested_object": "spoon_2",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/collision_meshes/Spoon_1.glb",
+      "sha256": "7f3d0e215d0106c53a528a7983cac756648be32e081151c40f33cb64d4dc0489",
+      "size_bytes": 20916,
+      "requested_object": "spoon_2",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json",
+      "sha256": "b8468a6b8771469f306986ac466b57b2670c40be520db2a067289fa94e1b73e0",
+      "size_bytes": 245,
+      "requested_object": "bread",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/objects/Bread_5.glb",
+      "sha256": "dc4c0a76020bb17f68108f29e2e2ea4872112014bd522ff3b0fd1a25bc0ca716",
+      "size_bytes": 48980,
+      "requested_object": "bread",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "repository",
+      "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/collision_meshes/Bread_5.glb",
+      "sha256": "dd103672e7c9d137f778e7c09c076af66dab7aaba1d2f68664351e907edb4feb",
+      "size_bytes": 150120,
+      "requested_object": "bread",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Cole_Hardware_Bowl_Scirocco_YellowBlue.object_config.json",
+      "sha256": "07a7387a4631e19463af94b12066c0321d50cc638eee7ee93dd0f950d8642a0a",
+      "size_bytes": 589,
+      "requested_object": "bowl",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/objects/Cole_Hardware_Bowl_Scirocco_YellowBlue/meshes/model.obj",
+      "sha256": "d79dfced85104d9af9706492175ed899ace90c3834e50b93b6909f0c9c070cb4",
+      "size_bytes": 897412,
+      "requested_object": "bowl",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Cole_Hardware_Bowl_Scirocco_YellowBlue/model.obj",
+      "sha256": "3e978ea6c75bebfd9f61b9232a58e3ebd3ece5c461e8aeb5b02b06d546cf7750",
+      "size_bytes": 132146,
+      "requested_object": "bowl",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/hssd/configs/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.object_config.json",
+      "sha256": "2a7bbecac9387f6cb6d3fb244a430f58d3290cd783a620ba7a530fc9dfd4b265",
+      "size_bytes": 325,
+      "requested_object": "mill",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.glb",
+      "sha256": "a2774565fc897f25229f467d69678ee08728a0fecdf3a7f943aa295a6090a7c9",
+      "size_bytes": 19415,
+      "requested_object": "mill",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/eee3b2d1fa82d72e09107a69f66e366363c58619.glb",
+      "sha256": "37bff6c08e94763759001e323ab364311a0e4a3ec52a4602bab6ce2ccb571694",
+      "size_bytes": 12892,
+      "requested_object": "mill",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/configs/B07FFSKHK4.object_config.json",
+      "sha256": "9de6c3d370ecda1bdda9e0fd742612fc853302f86febc64cb91cd2b74930d0c9",
+      "size_bytes": 309,
+      "requested_object": "soap",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/assets/objects/B07FFSKHK4.glb",
+      "sha256": "17c78174d8700e3d82e8d552f2e01ec07bb1449fe26cbd8bcb714a4dc80640ab",
+      "size_bytes": 1010816,
+      "requested_object": "soap",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/assets/collision_meshes/B07FFSKHK4.obj",
+      "sha256": "fde777a5bea45b863bc62588468e1172551b7176989d6d82c3b1e18fdf325410",
+      "size_bytes": 98128,
+      "requested_object": "soap",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Big_O_Sponges_Assorted_Cellulose_12_pack.object_config.json",
+      "sha256": "da3948ab5f6fe6f597a5d44a9a1967fe30b3925a82f69c6e0e478713b188a796",
+      "size_bytes": 593,
+      "requested_object": "sponges",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/objects/Big_O_Sponges_Assorted_Cellulose_12_pack/meshes/model.obj",
+      "sha256": "13ae48fa8e65ed12baefaa53c6ce8ba2ae6e1414c9ab886015f7df19c588f2a8",
+      "size_bytes": 2851871,
+      "requested_object": "sponges",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Big_O_Sponges_Assorted_Cellulose_12_pack/model.obj",
+      "sha256": "83ceaa8f299e7a43b86f7bbae3983cac6bb6ebcdc203abc07283ae3b69f42faa",
+      "size_bytes": 9226,
+      "requested_object": "sponges",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.object_config.json",
+      "sha256": "2036d558480917a22c760cf11927533af457a31d5d5ae44d0f27a35c4878cda2",
+      "size_bytes": 396,
+      "requested_object": "bin_1",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.glb",
+      "sha256": "f867501abd0e742b02802a82606927352fd7ac6b1aa8eeb5ef558a73aab1f0f1",
+      "size_bytes": 6404,
+      "requested_object": "bin_1",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.glb",
+      "sha256": "f867501abd0e742b02802a82606927352fd7ac6b1aa8eeb5ef558a73aab1f0f1",
+      "size_bytes": 6404,
+      "requested_object": "bin_1",
+      "input_kind": "collision_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.object_config.json",
+      "sha256": "6de30e90cbdba0799e487b8a74d9bace2e9f85d7dbac7cfa961608c4d9b198f7",
+      "size_bytes": 400,
+      "requested_object": "bin_2",
+      "input_kind": "template_config"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.glb",
+      "sha256": "d0def53727e983d47593772a1d520aa24b616d1c3d10df2dc0f984e3667754e2",
+      "size_bytes": 6460,
+      "requested_object": "bin_2",
+      "input_kind": "render_asset"
+    },
+    {
+      "root_namespace": "upstream_handoff",
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.glb",
+      "sha256": "d0def53727e983d47593772a1d520aa24b616d1c3d10df2dc0f984e3667754e2",
+      "size_bytes": 6460,
+      "requested_object": "bin_2",
+      "input_kind": "collision_asset"
+    }
+  ]
+}

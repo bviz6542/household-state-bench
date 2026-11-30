@@ -1,5 +1,11 @@
 # Native authoring: first geometry milestone
 
+Adding family-trip resource files intentionally changed `assets/manifest.json`.
+The old `authoring_plan.json` is preserved with its original source lock; it now
+predates that inventory. Use `authoring_plan_after_family_resources.json` for the
+updated unfrozen draft. Only the inventory source hash changes; no native input
+pose, seed, surveyed geometry or execution result is added by that refresh.
+
 The first target is **9502 dinner preparation**. Its six loose dining items,
 four kit items and two real open bins still have 15 final predicates. Those
 task definitions and the source action/success protocol are unchanged.

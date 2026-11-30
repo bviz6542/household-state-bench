@@ -1,5 +1,9 @@
 # Readiness and release gates
 
+For corrected family case 9501, use its [per-task checklist](../benchmark/scenarios/family_travel_packing_v2/checklist.json)
+and [motion checklist](../benchmark/scenarios/family_travel_packing_v2/checklist_motion.json).
+The final-state gates below remain relevant to the preserved historical suite.
+
 The repository is a benchmark **research preview**, not a newly validated native
 evaluation release. This status is intentional and machine-readable in the
 refined blueprints (`native_ready: false`, `seed: null`).
@@ -50,3 +54,13 @@ completion times. Include ties and negative help.
 This repository does not establish generalization to unseen homes, tasks or real
 humans, a visual contribution, RL gains, contact dynamics, or superiority over
 Habitat 3.0/PARTNR. No new training is part of repository creation.
+
+## Actual initial-placement prerequisite
+
+Case 9502 additionally passed a separate one-attempt 12-object initial-placement
+check on Pro6000 GPU0. Each original snap returned true, declared support was
+observed, and the native scan reported no task-pair penetration. This is one
+zero-step initialization; it does not validate a full authored task reset, goals,
+navigation, grasp/release, PACK, carry or reference performance. See
+[the actual scope and records](native_initial_placement.md#actual-single-attempt-on-pro6000).
+The full task remains `native_ready: false`.

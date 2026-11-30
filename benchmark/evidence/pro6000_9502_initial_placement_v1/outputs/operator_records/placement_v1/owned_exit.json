@@ -1,0 +1,13 @@
+{
+  "kind": "household_state_bench.owned_initial_placement_exit",
+  "observed_at_unix": 1796058147.5078096,
+  "pid": 3524132,
+  "proc_exists": false,
+  "signals_sent": 0,
+  "plan_sha256": "0178d3a5557012ec3fe23547a9bca1a68cc9f70eda4145817beda12a9a79e545",
+  "worker_report_cleanup": {
+    "owned_environment_closed": true
+  },
+  "status": "OWNED_PROCESS_ABSENT_AFTER_TERMINAL_REPORT",
+  "scope": "Only this exact owned worker; no other process signalled"
+}

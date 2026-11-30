@@ -18,5 +18,5 @@ household-state-bench = "household_state_bench.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-household_state_bench = ["data/*.json"]
+household_state_bench = ["data/*.json", "data/scenarios/*.json", "data/scenarios/*/*.json", "data/scenarios/*/private/*.json"]
 

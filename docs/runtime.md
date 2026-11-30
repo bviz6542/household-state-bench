@@ -108,7 +108,7 @@ The original `run_household_state.py` is retained unchanged. It defaults to
 four jobs and distributes workers over GPU indices 0–3, and some source-hash
 checks name an original absolute font path. **Do not invoke it unchanged on the
 current machine or treat it as the new benchmark launcher.** A reviewed new
-adapter is still needed to bind the new data paths, packaged font, output
+full-task adapter is still needed to bind the new data paths, packaged font, output
 directory, matched references, process ownership and a single physical GPU0.
 Never patch the immutable source snapshot in place.
 
@@ -121,3 +121,56 @@ a teacher model, or installs a CUDA environment automatically.
 The historical native runner's hash locks, launch behavior and four-worker
 defaults are documented rather than silently changed. Its original results and
 seeds remain external historical evidence; they are not new benchmark scores.
+
+## First native authoring milestone: scene and asset survey
+
+The new adapter in `src/household_state_bench/native_runtime_adapter.py` and
+one-shot worker in `scripts/native_scene_survey.py` are separate from the
+immutable original runtime. The current first milestone targets the supports
+and asset templates needed by dinner case 9502. It is an **empty-movable scene
+survey**, not the revised twelve-object task or its reference rollout.
+
+CPU-only plan inspection does not initialize Habitat:
+
+```bash
+hsb native validate --plan benchmark/native_authoring/authoring_plan.json
+python scripts/test_native_runtime_adapter.py
+python scripts/test_native_scene_survey.py
+```
+
+The reviewed draft fixes all twelve requested object bindings and destination
+observations while leaving actual object handles and poses unset. Its native
+execution section must be frozen separately with an unused seed, exact source
+dataset bytes, explicit runtime paths, adapter/worker source locks, and the
+actual physical GPU0 UUID. `scripts/native_paths.example.json` is a template;
+its placeholder paths are not an installed environment or valid launch plan.
+
+The survey dataset retains the declared source house and agent reset scaffold
+but clears every source movable, target, old goal, object state and initial-state
+annotation. Its new `survey_*` episode has no household goals or human plan.
+The adapter verifies the resolved `scenes_dir/basename(scene_dataset_config)`
+path before construction. The installed native initialization then builds one
+environment. Native constructor/reset internals are recorded as initialization,
+not described as "no simulation executed".
+
+The worker reads actual furniture/receptacle support IDs and transforms, native
+bounding volumes and navmesh availability. Each requested template is then
+instantiated once at the default origin, inspected and removed before the next;
+this does not establish initial/final placement, grasp, support, packing or
+reachability. Exact source scale, up/front, collision mesh and COM settings
+remain unchanged. A separate collision-bound property that the installed API
+does not expose is marked unavailable, not inferred from render bounds.
+
+All included and selected template/render/collision source bytes are checked
+before native imports. The worker makes zero explicit environment-step, snap,
+motor, `StateWorld`/`StateEngine`, model and optimizer calls. It logs native
+initialization, partial failures and cleanup, refuses existing output folders,
+and never tries another height, pose, surface, seed or asset to obtain success.
+The launcher/ROOT must separately preserve actual owned-process exit evidence;
+the worker cannot certify its own future exit. Source-only Python-3.9 parser
+checks do not certify a successful actual native-3.9 binding or simulator run.
+
+Only after the actual raw survey and exit are reviewed may a distinct plan
+declare one explicit world pose per object and test those placements. No survey
+result promotes `native_ready`, assigns a benchmark score, or substitutes for a
+successful new reference and matched model evaluation.

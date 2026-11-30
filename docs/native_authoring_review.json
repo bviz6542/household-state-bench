@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_AND_ACTUAL_DRAFT",
+  "review_date_client": "2026-12-01",
+  "review_scope": [
+    "Independent source reading of native_authoring.py, CLI additions and six author test definitions",
+    "Independent actual draft shape, canonical 9502 private/public links, template receipts and every source-lock byte check",
+    "Launcher/worker receipt API read for compatibility only; independent native runtime and launcher reviews are separate"
+  ],
+  "files": [
+    {
+      "path": "src/household_state_bench/native_authoring.py",
+      "sha256": "9c608b0d4f0f3aa0dffc80f499c31f113e83536450b67fbad0aea9d6cdfb60cc"
+    },
+    {
+      "path": "src/household_state_bench/cli.py",
+      "sha256": "cd0539cda5993b2eae6789f189b6c17872ec21ead8be6c4e8b88382b561e0bb1"
+    },
+    {
+      "path": "tests/test_native_authoring.py",
+      "sha256": "16a6e35b79d54f8a0241dc4e4f7072e46f4f1288d3978e2799cf586a358bc918"
+    },
+    {
+      "path": "src/household_state_bench/suite.py",
+      "sha256": "6ce6df238e111c51bbcec78ac86e2d67b728fa28e116b69e8a4248e361e4ae5c"
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+    },
+    {
+      "path": "benchmark/native_authoring/authoring_plan.json",
+      "sha256": "8633cde979f41bd230d4a3817804e7699650882eea007aa902594d98b11bbeda"
+    }
+  ],
+  "actual_draft_checks": {
+    "target_case_id": "9502",
+    "status": "DRAFT_UNFROZEN",
+    "execution_is_null": true,
+    "source_locks_checked": 17,
+    "requested_objects": 12,
+    "requested_open_bins": 2,
+    "requested_locations": 19,
+    "native_handles_and_poses_unassigned": true,
+    "canonical_private_public_match": true,
+    "template_receipts_match": true,
+    "empty_movable_scene_scope": true,
+    "new_task_objects_placed": 0,
+    "all_noninitialization_execution_budgets_zero": true,
+    "planned_environment_initializations": 1,
+    "public_private_boundary_unchanged": true,
+    "native_ready": false,
+    "seed_reserved": false
+  },
+  "source_checks": {
+    "required_execution_locks": [
+      "src/household_state_bench/native_runtime_adapter.py",
+      "scripts/native_scene_survey.py",
+      "scripts/launch_native_survey.py"
+    ],
+    "core_imports_are_stdlib_and_checked_cpu_helpers": true,
+    "frozen_execution_requires_distinct_survey_identity_dataset_hash_GPU0_and_seed_inventory_link": true,
+    "draft_write_is_exclusive": true,
+    "future_placement_output_is_unfrozen_native_false_and_link_only": true,
+    "no_native_or_model_dispatch_from_CLI_plan_validate": true
+  },
+  "resolved_findings": [
+    {
+      "id": "CORE-01",
+      "finding": "Shared suite.py helper was not pinned in the initial source-lock closure",
+      "resolution": "suite.py and package __init__.py added; final actual draft hashes match both files",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "CORE-02",
+      "finding": "Future placement helper receipt is a caller-supplied link, not independent raw/owned-exit verification; raw hash accepted length alone",
+      "resolution": "Explicit LINK_ONLY_ROOT_MUST_VERIFY_RAW_ARCHIVE_AND_OWNED_EXIT scope and strict lower-case SHA256 syntax; output remains a separately reviewed unfrozen draft with no execution authority",
+      "status": "RESOLVED"
+    }
+  ],
+  "blocking_findings": [],
+  "reviewer_author_tests_rerun": 0,
+  "author_tests_inspected": 6,
+  "reviewer_native_or_model_runs": 0,
+  "reviewer_SSH_calls": 0,
+  "limits": [
+    "This is not an actual native Python binding, environment initialization or object-placement result",
+    "The reviewer did not independently review their own geometry_inspection implementation or certify asset_geometry physical fit",
+    "Actual one-shot execution still requires reviewed runtime/launcher, explicit source/runtime/unused-seed freeze, live GPU0 and owned-job gates",
+    "Future placement receipt byte/archive and actual owned-exit verification remain the root operator responsibility; link-only helper is not proof",
+    "No twelve-object benchmark or reference success is inferred from a scene/asset survey"
+  ]
+}

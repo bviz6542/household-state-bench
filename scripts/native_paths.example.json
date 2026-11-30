@@ -1,0 +1,12 @@
+{
+  "partnr_root": "/absolute/partnr-planner",
+  "scenes_dir": "/absolute/household-state-handoff/data/hri/data/hssd-partnr-ci",
+  "humanoid_urdf": "/absolute/household-state-handoff/data/humanoids/female_0/female_0.urdf",
+  "humanoid_motion": "/absolute/household-state-handoff/data/humanoids/female_0/female_0_motion_data_smplx.pkl",
+  "dataset": "/absolute/household-state-handoff/data/hri/train_2k.json.gz",
+  "metadata_root": "/absolute/household-state-handoff/data/hri-household-state/metadata",
+  "upstream_handoff_root": "/absolute/household-state-handoff",
+  "native_python": "/absolute/native-env/bin/python",
+  "output": "/absolute/household-state-bench/outputs/one-frozen-scene-survey",
+  "object_template_dirs": []
+}

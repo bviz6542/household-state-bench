@@ -10,6 +10,11 @@ refined blueprints (`native_ready: false`, `seed: null`).
 - Exact public/private projection boundaries and complete action menus.
 - Blueprint compilation, consistency validation, and portable packaging.
 - Asset source/hash/rights inventory; unchanged source runtime provenance.
+- Actual source mesh vertex decoding for 39 asset bindings and source support
+  metadata; a separate 9502 geometry-survey plan and guarded native worker.
+
+See [native authoring](native_authoring.md) for the new toolchain. It remains
+unfrozen and has not performed a new native survey or reserved an episode seed.
 
 CPU validation cannot establish geometric feasibility or task success.
 

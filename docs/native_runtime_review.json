@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_REVIEW_NATIVE_NOT_EXECUTED",
+  "reviewed_client_date": "2026-12-01",
+  "reviewer": "benchmark_core (independent of runtime adapter, worker, and ROOT launcher authors)",
+  "review_scope": "Static source and actual vendored API references plus Python3.9 grammar parsing in CPU Python3.12; no author tests repeated and no native imports/runtime binding executed",
+  "reviewed_files": [
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "size_bytes": 13374,
+      "python39_grammar_check": "PASS_CPU_PARSER_ONLY",
+      "explicit_step_snap_generation_StateWorld_StateEngine_calls": 0
+    },
+    {
+      "path": "scripts/native_scene_survey.py",
+      "sha256": "78012c5e9614809fc98425f2dfa4adf5f08e2bc8eee1ad6ffe765672a46db444",
+      "size_bytes": 18742,
+      "python39_grammar_check": "PASS_CPU_PARSER_ONLY",
+      "explicit_step_snap_generation_StateWorld_StateEngine_calls": 0
+    },
+    {
+      "path": "scripts/launch_native_survey.py",
+      "sha256": "5fa35c9063376a96cece98c643de0465a39fe005615c8a0e733af4f34c93d005",
+      "size_bytes": 10105,
+      "python39_grammar_check": "PASS_CPU_PARSER_ONLY",
+      "explicit_step_snap_generation_StateWorld_StateEngine_calls": 0
+    },
+    {
+      "path": "scripts/native_paths.example.json",
+      "sha256": "194cadf5ddf087e2c374a4fc732ad4f6d3ae67f1fcbf24fe1168dc9056359c62",
+      "size_bytes": 730
+    },
+    {
+      "path": "scripts/test_native_runtime_adapter.py",
+      "sha256": "fa06241d7c2747027167f1b64d9d9a7a9b93a3550fc5a96f44ef21c2c302a11e",
+      "size_bytes": 4020,
+      "python39_grammar_check": "PASS_CPU_PARSER_ONLY",
+      "explicit_step_snap_generation_StateWorld_StateEngine_calls": 0
+    },
+    {
+      "path": "scripts/test_native_scene_survey.py",
+      "sha256": "41dfcf8b390fb415c665e86b3dacb12efa5b885407ca15fd47a165b7178bbdd5",
+      "size_bytes": 3167,
+      "python39_grammar_check": "PASS_CPU_PARSER_ONLY",
+      "explicit_step_snap_generation_StateWorld_StateEngine_calls": 0
+    },
+    {
+      "path": "tests/test_survey_launch_guards.py",
+      "sha256": "eafab98398d71e2fe6184cee90c4a2598f113334799afca65d46c47a65f415ff",
+      "size_bytes": 5544,
+      "python39_grammar_check": "PASS_CPU_PARSER_ONLY",
+      "explicit_step_snap_generation_StateWorld_StateEngine_calls": 0
+    }
+  ],
+  "api_reference_files": [
+    {
+      "path": "vendor/household_state/HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/environment_interface.py",
+      "sha256": "6910d438bc81f0d4eb1c7ef3e87e28804ddc9eb08562c3f8e43692637490e306"
+    },
+    {
+      "path": "vendor/household_state/HRI_worker_Qwen_reproduction_source/third_party/partnr-planner/habitat_llm/agent/env/dataset.py",
+      "sha256": "3b05425cd7a3711c031a8744f7e4bc858c5b10d24347fe4a86ba96ae1a5a0255"
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "NATIVE_VECTOR_SERIALIZATION",
+      "finding": "Vector min/max reduction methods could be confused with Range min/max properties",
+      "resolution": "Range path requires noncallable properties; Vector iterable path retained; added author CPU fixture source inspected"
+    },
+    {
+      "id": "SCENE_CONFIG_BINDING",
+      "finding": "Inherited relative scene_dataset_config needed explicit target binding",
+      "resolution": "Exact vendored apply_scene_dir_prefix scenes_dir/basename semantics checked; resolved actual config exists/hash audited before native imports; loaded path rechecked before Gym constructor"
+    },
+    {
+      "id": "ASSET_HASH_GATE_ORDER",
+      "finding": "Requested template and actual payload checks previously occurred after Env initialization",
+      "resolution": "Worker preflight hashes included metadata/payloads and selected upstream config/render/collision plus all12 explicit template requests before initialization; source-only asset_geometry metadata is pinned by plan"
+    }
+  ],
+  "checks": {
+    "new_empty_movable_survey_identity": true,
+    "old_movable_objects_goals_states_human_task_info_removed": true,
+    "target12_objects_remain_requested_not_placed": true,
+    "no_automatic_placement_search_or_retry": true,
+    "all_native_imports_delayed_until_worker_preflight_and_exclusive_output": true,
+    "frozen_plan_source_dataset_runtime_paths_and_seed_evidence_checked_before_env": true,
+    "actual_adapter_worker_and_launcher_source_pins_required_by_plan": true,
+    "single_physical_gpu0_uuid_and_4gib_admission_in_launcher": true,
+    "marker_first_process_guard_no_unrelated_cwd_or_signals": true,
+    "native_python_overlay_and_library_environment_isolated": true,
+    "one_gym_constructor_and_owned_exception_cleanup": true,
+    "temporary_origin_instance_removed_before_next_and_partial_failure_preserved": true,
+    "source_template_before_after_hash_and_unchanged_native_world_time_checked": true,
+    "external_owned_process_exit_required_not_self_certified": true
+  },
+  "author_tests_reported_not_rerun": {
+    "adapter": 5,
+    "worker": 4,
+    "launcher": 6
+  },
+  "remaining_findings": [],
+  "actual_runtime_proof": {
+    "native_python39_binding_executed": false,
+    "Habitat_env_initialized": false,
+    "GPU_or_model_or_SGD_run": false,
+    "native_geometry_ready": false
+  },
+  "limitations": [
+    "Source and grammar checks do not establish actual Native3.9 imports, installed native API compatibility, full asset closure or runtime feasibility.",
+    "Survey COMPLETE means declared inspection attempts, retained observations and cleanup/time checks; unavailable COM/separate collision fields are explicitly unavailable, not inferred or validated.",
+    "No new task released support/nonoverlap, reach/grasp/release, bin containment/carry, successful reference or robot-policy comparison is validated.",
+    "No actual unused-seed inventory, runtime path freeze or native launch can be confirmed while the authorized SSH endpoint is unavailable.",
+    "Only reviewed manual ROOT freeze/launcher after actual local+remote inventory and live GPU/PID/path checks may start one new survey."
+  ]
+}

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — native authoring milestone
+
+- Decode source render/collision vertices for 39 templates and retain 23 source
+  support bindings, including three explicit missing mesh records.
+- Add source-only `hsb native plan` and `native validate` for dinner case 9502.
+- Add a separately identified empty-movable geometry survey, delayed native
+  initialization, immutable input/source checks and a one-shot GPU0 launcher.
+- Add CPU tests for mesh coordinates, plans, seed/source boundaries, native
+  environment separation and Python 3.9 grammar.
+- Native scene/API/placement execution is still pending; no seed is reserved
+  and no benchmark performance result is added.
+
 ## 0.1.0.dev0 — 2026-11-30
 
 - Establish a dedicated repository for the five refined household-state tasks.

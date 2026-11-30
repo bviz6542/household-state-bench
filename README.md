@@ -13,6 +13,10 @@ There is no new benchmark score or leaderboard in this repository.
 [Protocol](docs/protocol.md) · [Assets](docs/assets.md) ·
 [Native runtime](docs/runtime.md) · [Readiness](docs/readiness.md)
 
+Native-authoring work now includes [actual asset geometry evidence](docs/native_asset_feasibility.md)
+and a [guarded first-survey workflow](docs/native_authoring.md). These remain
+separate from task-level native validation.
+
 ## Quick start — CPU only
 
 Python 3.10+; this layer needs neither a GPU nor Habitat/PyTorch.
@@ -22,6 +26,7 @@ python -m pip install -e .
 hsb validate
 hsb inspect 9501
 hsb build --out outputs/refined-v1
+hsb native validate --plan benchmark/native_authoring/authoring_plan.json
 python -m unittest discover -s tests -v
 ```
 

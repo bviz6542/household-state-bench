@@ -8,6 +8,7 @@ preservation. The next milestone is actual native authoring for the revised asse
 | Final-state task specification | Implemented | Five tasks; 12 objects and 15 predicates each; public/private boundary and full menus |
 | CPU toolchain | Implemented | Installable package, build/inspect/validate CLI and CPU tests |
 | Asset and source preservation | Implemented | Selected actual payloads, rights records and per-file hashes |
+| Native authoring tools | CPU checked | 39 template mesh bounds; draft 9502 survey; guarded single-GPU0 launcher and source-only tests |
 | Revised native episodes | Pending | Full poses and native instance/receptacle binding; no copied historical success |
 | Geometry and execution | Pending | Actual support, fit, navigation, grasp/release, carry and current-goal evidence |
 | Native reference | Pending | Preserved successful new run; disclosed privileged human-plan access |

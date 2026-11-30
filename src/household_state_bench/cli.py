@@ -32,6 +32,15 @@ def parser() -> argparse.ArgumentParser:
     verify = asset_sub.add_parser("verify", help="SHA256/size checks only, never a geometry test")
     verify.add_argument("--manifest", default="assets/manifest.json")
     verify.add_argument("--root", help="External payload root; omission checks metadata only")
+    native = sub.add_parser("native", help="Source-only geometry authoring plans; no simulator is started")
+    native_sub = native.add_subparsers(dest="native_command", required=True)
+    plan = native_sub.add_parser("plan", help="Write a fresh unfrozen empty-scene geometry-survey draft")
+    plan.add_argument("--case", default="9502", dest="case_id")
+    plan.add_argument("--repo-root", default=".")
+    plan.add_argument("--out", required=True)
+    check = native_sub.add_parser("validate", help="Validate a draft/frozen plan and pinned local source bytes")
+    check.add_argument("--repo-root", default=".")
+    check.add_argument("--plan", required=True)
     return command
 
 
@@ -49,6 +58,14 @@ def main(argv: list[str] | None = None) -> int:
             result = inspect_case(args.case_id, args.definitions, private=args.private)
         elif args.command == "assets":
             result = verify_assets(args.manifest, args.root)
+        elif args.command == "native":
+            from .native_authoring import validate_survey_plan, write_draft_plan
+            if args.native_command == "plan":
+                result = write_draft_plan(args.repo_root, args.out, args.case_id)
+            else:
+                from pathlib import Path
+                from .suite import read_json
+                result = validate_survey_plan(read_json(Path(args.plan)), args.repo_root)
         else:
             require_native_ready(args.case_id, args.definitions)
             return 2

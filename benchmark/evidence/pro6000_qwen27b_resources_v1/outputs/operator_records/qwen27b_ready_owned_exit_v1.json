@@ -1,0 +1,20 @@
+{
+  "observed_at_unix": 1796069162.4549553,
+  "GPU_or_model_started_by_this_check": false,
+  "jobs": {
+    "qwen27b_download_v1": {
+      "pid": 3593721,
+      "proc_exists": false,
+      "verification_sha256": "a11dcc690cf7c3714e6c139d2cbc98f19d9f5c276745d18f2f3351b2cd4a41b5",
+      "status": "DOWNLOAD_VERIFIED",
+      "signals_sent": 0
+    },
+    "qwen27b_runtime_setup_v1": {
+      "pid": 3600108,
+      "proc_exists": false,
+      "verification_sha256": "9e2e4ec5053142cb0e14633dc291332670cac3cc36cc9caf9a51c3bbe98461b2",
+      "status": "ISOLATED_RUNTIME_CPU_IMPORT_PASS",
+      "signals_sent": 0
+    }
+  }
+}

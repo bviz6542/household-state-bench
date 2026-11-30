@@ -1,0 +1,20 @@
+{
+  "status": "ISOLATED_RUNTIME_CPU_IMPORT_PASS",
+  "completed_at_unix": 1796068747.8333933,
+  "python": "/home/users/junwoojung/household-state-bench/external/runtime_envs/qwen27b_pro6000_v1/bin/python",
+  "metadata": {
+    "python": "3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]",
+    "torch": "2.10.0+cu128",
+    "cuda_build": "12.8",
+    "transformers": "5.24.1",
+    "class": "Qwen3_5ForConditionalGeneration",
+    "cuda_initialized": false,
+    "model_loaded": false
+  },
+  "GPU_used": false,
+  "model_loaded": false,
+  "native_started": false,
+  "previous_environments_changed": false,
+  "torch_selection": "Official stable 2.10.0 CUDA12.8; historical NHN used a different NVIDIA2.10 development build",
+  "torch_install_source": "https://pytorch.org/get-started/previous-versions/"
+}

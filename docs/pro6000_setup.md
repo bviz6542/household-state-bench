@@ -46,3 +46,23 @@ The native child uses the installed Python3.9 environment, with system/runtime
 Python overlays removed. Existing external datasets, native libraries and EGL
 configuration are reused. Source and runtime paths are frozen separately for
 each authorized attempt; historical consumed attempts must not be relaunched.
+
+## Qwen27B download and isolated runtime complete
+
+The exact checkpoint `Qwen/Qwen3.8-27B` at revision
+`1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0` is stored in
+`models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0`. All 32 files
+(18 weight shards, 55,586,114,863 bytes) passed pinned LFS/Git integrity checks on Pro.
+The full file size/SHA map also matches the previously verified NHN copy.
+
+The new isolated Python is
+`external/runtime_envs/qwen27b_pro6000_v1/bin/python`: Python3.12.3,
+Torch2.10.0+cu128, Transformers5.24.1. Qwen3_5ForConditionalGeneration and
+AutoProcessor imported on CPU with CUDA uninitialized. Existing environments
+were not modified. This is a CPU environment check, not a full GPU model test.
+The Torch stable build differs from the original NHN NVIDIA development build.
+
+Small verified receipts and model metadata are preserved in
+`benchmark/evidence/pro6000_qwen27b_resources_v1/`; weights remain external.
+A later GPU task must hold the shared kernel lock for its entire task-group
+lifetime and record its own actual loaded model/runtime.

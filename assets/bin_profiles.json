@@ -1,0 +1,99 @@
+{
+  "HriStateBlueBin": {
+    "asset_definition": {
+      "asset_id": "HriStateBlueBin",
+      "template_config": "files/state_bins/HriStateBlueBin.object_config.json",
+      "render_asset": "files/state_bins/HriStateBlueBin.glb",
+      "native_category": "basket"
+    },
+    "dimensions_xyz_m": [
+      0.9,
+      0.38,
+      0.32
+    ],
+    "interior_bounds_xyz_m": [
+      [
+        -0.435,
+        -0.175,
+        -0.14500000000000002
+      ],
+      [
+        0.435,
+        0.19,
+        0.14500000000000002
+      ]
+    ],
+    "source": "external_supplied_handoff",
+    "native_validation_in_refined_suite": false,
+    "cases": [
+      "9501",
+      "9502",
+      "9504",
+      "9505"
+    ]
+  },
+  "HriStateOrangeBin": {
+    "asset_definition": {
+      "asset_id": "HriStateOrangeBin",
+      "template_config": "files/state_bins/HriStateOrangeBin.object_config.json",
+      "render_asset": "files/state_bins/HriStateOrangeBin.glb",
+      "native_category": "basket"
+    },
+    "dimensions_xyz_m": [
+      0.46,
+      0.38,
+      0.32
+    ],
+    "interior_bounds_xyz_m": [
+      [
+        -0.21500000000000002,
+        -0.175,
+        -0.14500000000000002
+      ],
+      [
+        0.21500000000000002,
+        0.19,
+        0.14500000000000002
+      ]
+    ],
+    "source": "external_supplied_handoff",
+    "native_validation_in_refined_suite": false,
+    "cases": [
+      "9501",
+      "9502",
+      "9503",
+      "9504",
+      "9505"
+    ]
+  },
+  "HriStateBlueBinSmall": {
+    "asset_definition": {
+      "asset_id": "HriStateBlueBinSmall",
+      "template_config": "files/state_bins/HriStateBlueBinSmall.object_config.json",
+      "render_asset": "files/state_bins/HriStateBlueBinSmall.glb",
+      "native_category": "basket"
+    },
+    "dimensions_xyz_m": [
+      0.46,
+      0.38,
+      0.32
+    ],
+    "interior_bounds_xyz_m": [
+      [
+        -0.21500000000000002,
+        -0.175,
+        -0.14500000000000002
+      ],
+      [
+        0.21500000000000002,
+        0.19,
+        0.14500000000000002
+      ]
+    ],
+    "source": "external_supplied_handoff",
+    "native_validation_in_refined_suite": false,
+    "cases": [
+      "9503"
+    ]
+  }
+}

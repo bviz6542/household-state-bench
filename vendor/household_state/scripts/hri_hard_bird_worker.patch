@@ -1,0 +1,62 @@
+--- a/tools/train_surface_reactive_skill_worker_v1.py
++++ b/tools/train_surface_reactive_skill_worker_v1.py
+@@ -254,6 +254,7 @@
+     args = p.parse_args(); root = Path(__file__).resolve().parents[1]
+     assert os.environ['HRI_EXECUTION_HOST'] == os.uname().nodename
+     env = None
++    bird_camera = bird_writer = None
+     try:
+         need(hashlib.sha256((root/ORIGINAL_WORKER).read_bytes()).hexdigest() == ORIGINAL_WORKER_SHA,
+              'Frozen original efb84 worker changed; this draft never patches it')
+@@ -357,6 +358,12 @@
+                     'place_argument': place[1], 'rearrange_argument': place[1],
+                     'actions': [list(item) for item in record['actions']]})
+             validate_catalog(surface_spec, catalog)
++        import imageio.v2 as imageio
++        from hri_house_birdview import HouseCamera
++        bird_camera = HouseCamera(env.sim, int(os.getenv('HRI_BIRD_WIDTH','600')))
++        bird_writer = imageio.get_writer(os.environ['HRI_BIRD_VIDEO'], format='ffmpeg', fps=10,
++            codec='libx264', macro_block_size=1, ffmpeg_params=['-crf','19','-preset','veryfast','-threads','1'])
++        bird_frame_count = 0
+         ticks = 0; pending = {}; pointer = 0; next_job = 0; done = False; native_terminated = False
+         life = DrainState(args.deadline); jobs = {}; latch_jobs = []; robot_events = []; human_events = []
+         control_events = []; tick_trace = []; response_snapshots = []; frames = []; robot_done = False
+@@ -672,10 +679,9 @@
+                         physical_final_success=bool(native_success and all_terminal_acks(jobs.values()) and not pending
+                             and result['all_released'] and result['current_goal_status']['tracked_all_true']
+                             and result['current_goal_status']['raw_all_true']))
+-                    if frames:
+-                        import imageio
+-                        imageio.mimsave(Path(args.out)/'replay.mp4', frames, fps=20)
+-                    response = {'result': result, 'frames': len(frames)}
++                    bird_writer.close()
++                    response = {'result': result, 'frames': len(frames), 'bird_frame_count': bird_frame_count,
++                                'bird_stride': 2, 'bird_fps': 10}
+                 else:
+                     assert msg['cmd'] == 'step' and not done
+                     if 'commit_idle_tail' in msg:
+@@ -751,9 +757,11 @@
+                         assert int(metrics()['num_steps']) == ticks
+                         observe_grippers()
+                         tick_trace.append(snapshot())
++                        if ticks % 2 == 0:
++                            bird_writer.append_data(bird_camera.capture())
++                            bird_frame_count += 1
+                         if ticks % 8 == 0:
+-                            images = camera_images(env.batch)
+-                            frames.append(np.concatenate([np.asarray(Image.fromarray(images[f'agent_{uid}_third_rgb']).resize((384,384))) for uid in (0,1)], axis=1))
++                            frames.append(None)
+                         latch()
+                         if native_terminated:
+                             strict_stop(); break
+@@ -789,6 +797,10 @@
+         emit({'error': traceback.format_exc()})
+         raise
+     finally:
++        if bird_writer is not None:
++            bird_writer.close()
++        if bird_camera is not None:
++            bird_camera.close()
+         if env is not None:
+             with contextlib.redirect_stdout(sys.stderr):
+                 env.env.close()

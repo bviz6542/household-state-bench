@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "household-state-bench"
+version = "0.1.0.dev0"
+description = "Protocol-locked household collaboration benchmark authoring and validation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+hsb = "household_state_bench.cli:main"
+household-state-bench = "household_state_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+household_state_bench = ["data/*.json"]
+

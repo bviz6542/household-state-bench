@@ -1,0 +1,50 @@
+{
+  "reference_drive": "https://drive.google.com/file/d/1PDaZ_PZ6w4MqU2PMNtod19zTBpHQxa7A/view",
+  "archive_sha256": "f8f9877ace6e6796931c8d6666ee1b0e5b95d473d01b567a9cd839f3e01886a8",
+  "sources": {
+    "START_HERE.md": "a236357e22d7dd2ff59ff5f2b7c2ab44320dcc1d82e27f609b211a44fcd314f8",
+    "scripts/state_benchmark_contract.py": "75a237506bb44ae7b4b28fdffe8872923a9a4e516f0762be12f3bda1415995da",
+    "scripts/state_household_design.py": "94415fd479bc6283d7c9c0fab4b420add1d90378dfc611f3ee97421b9e5fdd2a",
+    "scripts/state_native_runtime.py": "218bc3be532d855ba956e69f44757824da589f5735ba44faeeea4852df21eb1f",
+    "scripts/state_native_worker.py": "867ef9f34fada4bde4ed2fbbecc54bdca3abc8e0e57bcb8df8980c133bd604b9",
+    "scripts/state_observation_image.py": "ce15968174750c06390b8de549c2c5987f1071485c7cf2b6538a39883bd9ae08",
+    "scripts/run_household_state.py": "a552c566baf771d6d7b83c0e985b5f0183330daea446f91e4f1d277e7a01531b",
+    "scripts/probe_household_state_qwen.py": "45205b12c40ed05958aa461cf8783e2e9ebaed44d68d0c13c5c412825f194a9f",
+    "scripts/build_household_state.py": "2ccbd244df6112c76126c15cd3d5a2045ba803a85901050964d145909a2e0bbd"
+  },
+  "protocol": {
+    "suite_themes": 5,
+    "physical_objects_per_case": 12,
+    "ordinary_objects": 10,
+    "open_rigid_bins": 2,
+    "final_relations": 12,
+    "contents_exact": 2,
+    "empty_hands": 1,
+    "goals_total": 15,
+    "private_human_priority_actions": 4,
+    "robot_action_grammar": [
+      "MOVE object_id furniture_id",
+      "PACK object_id bin_id",
+      "WAIT",
+      "FINISH"
+    ],
+    "actor_free": true,
+    "mandatory_precedence_edges": [],
+    "current_goals_recomputed": true,
+    "robot_choice_cap": 48,
+    "native_deadline_ticks": 12000,
+    "inference_pauses_simulation": true,
+    "finish": "immediate no human grace",
+    "automatic_complete": "all current physical goals and both hands free",
+    "model": "qwen3.8-27b",
+    "model_revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "temperature": 0,
+    "top_p": 1,
+    "enable_thinking": false,
+    "max_output_tokens": 256,
+    "robot_images": "1-3 actual temporal mosaics, each birdview+Robot/Human exterior views, current and ~40/80 ticks history",
+    "caption": "current factual simulator state only; no futurehumanplan/complementaryGT/goalflags/recommendations"
+  },
+  "new_native_or_model_runs": 0,
+  "status": "CPU_DESIGN_NOT_NATIVE_READY"
+}

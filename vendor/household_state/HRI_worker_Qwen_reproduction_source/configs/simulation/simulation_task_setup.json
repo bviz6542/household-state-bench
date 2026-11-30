@@ -1,0 +1,131 @@
+{
+  "schema": "hri_simulation_task_setup_snapshot_v1",
+  "generated_utc": "2026-11-27T07:29:12.645145+00:00",
+  "snapshot_only_not_directly_consumed_by_runtime": true,
+  "environment": {
+    "engine": "Habitat / PARTNR native environment",
+    "scene_id": "102817140",
+    "dataset": "ai-habitat/partnr_episodes v0_0/train_2k.json.gz",
+    "dataset_revision": "c6cffbdd82691c2f4240b75aa5289cd9efd0a32b",
+    "dataset_sha256": "93c0c956828296adc4998fe34c2ce0ac8a4fe199d4a9dbe840068a685771f69e",
+    "scene_dataset_config": "data/hssd-hab/hssd-hab-partnr.scene_dataset_config.json",
+    "agents": {
+      "0": "Spot robot with arm",
+      "1": "KinematicHumanoid; female_0 URDF and motion data override"
+    },
+    "kinematic_mode": true,
+    "step_physics": false,
+    "enable_physics_engine": true,
+    "observation_scope": "full_world_graph",
+    "GPU_device_id": 0,
+    "hydra_base_config": "examples/planner_multi_agent_demo_config.yaml",
+    "hydra_environment_max_episode_steps": 20000,
+    "asset_manifest_sha256": "9b3e343fd5da235d8e208fb9215932408cefa610cdbd4e55dc2fce8aa36bc74a"
+  },
+  "original_tasks": [
+    {
+      "episode_id": "536",
+      "scene_id": "102817140",
+      "instruction": "Move the candle holder to the bedroom bench, and put the tray on the bedroom table?",
+      "original_episode_file": "tasks/task_536.json",
+      "sha256": "766a72a9c59ff5400c42640cfb4e8c4faedd9ccc0fc1f378c1f8427482320db9",
+      "native_goal_count": 2,
+      "original_poses_goals_constraints_preserved": true
+    },
+    {
+      "episode_id": "545",
+      "scene_id": "102817140",
+      "instruction": "Move the handbag to the living room table, and put the backpack on the bedroom bench.",
+      "original_episode_file": "tasks/task_545.json",
+      "sha256": "642059c5c420f2472b73473b7d81aa85c2442dd4c20ef46dde8d14190ede5e54",
+      "native_goal_count": 2,
+      "original_poses_goals_constraints_preserved": true
+    }
+  ],
+  "simulated_partner": {
+    "real_human_participant": false,
+    "runtime_protocol": "training_surface_reactive_all_goal_human_order_v1",
+    "scheduler": "Ordered all-goal object blocks; choose next available block using current completion and robot claims; skip a currently robot-claimed object.",
+    "order_conditions": [
+      "forward",
+      "reverse"
+    ],
+    "future_plan_supplied_to_robot_policy": false,
+    "privileged_goal_catalog_used_by_simulated_human": true,
+    "active_block_continues_to_actual_terminal_ACK_and_release": true,
+    "human_Place_retry_limit": 3
+  },
+  "robot_motor_tools": [
+    "Navigate",
+    "Pick",
+    "Place",
+    "Open",
+    "Close",
+    "Rearrange",
+    "Explore",
+    "Wait"
+  ],
+  "motor_runtime": {
+    "oracle_kinematic_navigation_and_manipulation": true,
+    "robot_failed_tool_recovery": "The policy chooses its next tool; no automatic robot Place retry macro.",
+    "human_failed_Place_recovery": "Up to three retries inside the human block.",
+    "dynamic_contact_or_force_control_validated": false
+  },
+  "native_protocol": {
+    "episode_deadline_ticks": 6000,
+    "per_motor_assignment_ticks": 1500,
+    "post_success_drain_limit_ticks": 1500,
+    "common_lead_in": "Actual Wait120",
+    "after_zero_duration_nonterminal_command": "Separate actual Wait120",
+    "after_model_choice_budget": "Separate literal passive Wait tail until native terminal",
+    "READY_and_FINISH_wall_timeout_seconds": 300,
+    "STEP_wall_timeout_seconds": 1200,
+    "wall_timeout_is_not_simulated_deadline": true,
+    "success": "Current raw and tracked goals satisfied, all required actual terminal tool ACKs received, both hands released, no pending jobs.",
+    "post_goal_robot_commands": "Only Place for the same actually held object; no new object or Navigate after latch."
+  },
+  "current_native_command": {
+    "python": ".habitat/bin/python (native Python3.9)",
+    "module": "tools.train_surface_reactive_skill_worker_v1",
+    "dataset_argument": "\\tmp\\hri-nhn1-eval-20261126-v2\\artifacts\\qwen_freeform_train_inventory_v1\\train_2k.json.gz",
+    "assets_argument": "/tmp/hri-nhn1-eval-20261126-v2/artifacts/qwen_freeform_train8_assets_v2",
+    "required_arguments": [
+      "--episode-id",
+      "--seed",
+      "--human-order",
+      "--out"
+    ],
+    "deadline_argument": 6000,
+    "worker_source_sha256": "b3ba0a4112de8c824660d20b7474f577aa8a63989e33cf13f1e46f82dc4e4a83",
+    "initialize_source_sha256": "9419ab80e804597149d35a65635a0272189cc9e2442e451351950c0450a51f0c"
+  },
+  "native_hydra_overrides": [
+    "device=cpu",
+    "habitat.dataset.data_path=<train_2k.json.gz>",
+    "habitat.dataset.scenes_dir=data/hssd-partnr-ci",
+    "+habitat.dataset.metadata.metadata_folder=data/hssd-partnr-ci/metadata",
+    "habitat.simulator.agents.agent_1.articulated_agent_urdf=data/humanoids/humanoid_data/female_0/female_0.urdf",
+    "habitat.simulator.agents.agent_1.motion_data_path=data/humanoids/humanoid_data/female_0/female_0_motion_data_smplx.pkl",
+    "habitat.environment.iterator_options.shuffle=False",
+    "habitat.simulator.habitat_sim_v0.gpu_device_id=0",
+    "habitat_baselines.torch_gpu_id=0",
+    "agent@evaluation.agents.agent_0.config=oracle_rearrange_agent_motortoolsonly",
+    "agent@evaluation.agents.agent_1.config=oracle_rearrange_object_states_agent_motortoolsonly",
+    "world_model.partial_obs=False"
+  ],
+  "runtime_paths": {
+    "execution_root": "/tmp/hri-nhn1-eval-20261126-v2",
+    "native_executables_libraries_repo_EGL": "/var/tmp/hri-nhn1-native-20261126-v1",
+    "assets": "/tmp/hri-nhn1-eval-20261126-v2/artifacts/qwen_freeform_train8_assets_v2",
+    "parent_python": "SYSTEM Python3.12",
+    "native_python": "Python3.9",
+    "native_child_PYTHONPATH_PYTHONHOME_cleared": true
+  },
+  "limits": [
+    "One scene, two known TRAIN tasks, synthetic privileged reactive partner, seen order families.",
+    "This custom scheduler/runtime is not an unchanged reproduction of the original paper protocol.",
+    "Physics stepping is disabled; no force/contact or real Human-Human study.",
+    "Included upstream YAML files are selected exact source configs, not a full Hydra dependency closure.",
+    "Scene/object assets and installed Habitat/PARTNR code are required separately."
+  ]
+}

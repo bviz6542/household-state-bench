@@ -1,0 +1,60 @@
+--- a/tools/train_surface_reactive_skill_worker_v1.py
++++ b/tools/train_surface_reactive_skill_worker_v1.py
+@@ -363,6 +363,9 @@
+         bird_camera = HouseCamera(env.sim, int(os.getenv('HRI_BIRD_WIDTH','600')))
+         bird_writer = imageio.get_writer(os.environ['HRI_BIRD_VIDEO'], format='ffmpeg', fps=10,
+             codec='libx264', macro_block_size=1, ffmpeg_params=['-crf','19','-preset','veryfast','-threads','1'])
++        frame_dir = Path(args.out) / 'camera'
++        frame_dir.mkdir(exist_ok=True)
++        Image.fromarray(bird_camera.capture()).save(frame_dir / '000000.jpg', quality=94)
+         bird_frame_count = 0
+         ticks = 0; pending = {}; pointer = 0; next_job = 0; done = False; native_terminated = False
+         life = DrainState(args.deadline); jobs = {}; latch_jobs = []; robot_events = []; human_events = []
+@@ -431,14 +434,8 @@
+                     'constraint_validity': np.asarray(native_metrics['task_constraint_validation'], dtype=bool).tolist()}
+ 
+         def public_observation():
+-            image = Image.fromarray(camera_images(env.get_observations())['agent_0_third_rgb']).resize((256, 256))
+-            buffer = io.BytesIO(); image.save(buffer, format='JPEG', quality=85)
+-            description = get_world_descr(env.full_world_graph, agent_uid=0, include_room_name=True,
+-                                         add_state_info=True, centralized=False)
+-            human = jobs[pending[1]]['skill_tuple'] if 1 in pending else None
+-            return public_observation_fields(episode.instruction, description,
+-                base64.b64encode(buffer.getvalue()).decode(), executor.agents[0].tool_descriptions,
+-                partner_current_action=human)
++            # The planner receives the goal and clean chronological RGB from disk only.
++            return {'instruction': episode.instruction}
+ 
+         def held_handle(uid):
+             value = env.sim.agents_mgr[uid].grasp_mgr.snap_idx
+@@ -689,7 +686,7 @@
+                         assert set(msg) == {'cmd', 'text', 'commit_idle_tail'}
+                         idle_commitment = 'model_budget'
+                     else:
+-                        assert set(msg) == {'cmd', 'text'}
++                        assert set(msg) in ({'cmd', 'text'}, {'cmd','text','wait_ticks'})
+                     if idle_commitment:
+                         assert msg['text'] == 'Agent_0_Action: Wait[]'
+                     start = ticks; parse_error = None; robot_job = None; reply_text = ''; robot_reply_at = None
+@@ -709,6 +706,9 @@
+                     if skill not in ('Wait', 'Done'):
+                         robot_job = assign(0, skill, argument)
+                     normal_budget = 12 if parse_error else 120 if skill in ('Wait', 'Done') else 1500
++                    if 'wait_ticks' in msg:
++                        assert skill == 'Wait' and 1 <= msg['wait_ticks'] <= 120
++                        normal_budget = msg['wait_ticks']
+                     while not done:
+                         latch(); next_human()
+                         actions = {uid: tuple(jobs[j]['skill_tuple']) for uid, j in pending.items()}
+@@ -758,7 +758,10 @@
+                         observe_grippers()
+                         tick_trace.append(snapshot())
+                         if ticks % 2 == 0:
+-                            bird_writer.append_data(bird_camera.capture())
++                            rgb = bird_camera.capture()
++                            bird_writer.append_data(rgb)
++                            if ticks % 10 == 0:
++                                Image.fromarray(rgb).save(frame_dir / f'{ticks:06}.jpg', quality=94)
+                             bird_frame_count += 1
+                         if ticks % 8 == 0:
+                             frames.append(None)

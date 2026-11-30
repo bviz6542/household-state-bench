@@ -1,0 +1,23 @@
+--- a/tools/train_surface_reactive_skill_worker_v1.py
++++ b/tools/train_surface_reactive_skill_worker_v1.py
+@@ -469,7 +469,11 @@
+             nonlocal first_success_snapshot, latch_jobs, latched_human_block
+             nonlocal frozen_robot_release_id, frozen_robot_release_handle, frozen_robot_release_name
+             previous = life.first_success_tick
+-            life.observe(ticks, ledger.complete() and bool(metrics()['task_state_success']))
++            if previous is None and bool(metrics()['task_state_success']):
++                physical = snapshot()
++                on_targets = all(g['raw_satisfied'] for g in physical['native_goal_flags'])
++                released = all(not a['is_grasped'] and a['held_object_id'] is None for a in physical['agents'])
++                life.observe(ticks, on_targets and released)
+             if previous is None and life.first_success_tick is not None:
+                 latch_jobs = list(pending.values()); first_success_snapshot = snapshot()
+                 latched_human_block = human_block_active
+@@ -676,6 +680,7 @@
+                         physical_final_success=bool(native_success and all_terminal_acks(jobs.values()) and not pending
+                             and result['all_released'] and result['current_goal_status']['tracked_all_true']
+                             and result['current_goal_status']['raw_all_true']))
++                    Image.fromarray(bird_camera.capture()).save(Path(args.out) / 'terminal.jpg', quality=94)
+                     bird_writer.close()
+                     response = {'result': result, 'frames': len(frames), 'bird_frame_count': bird_frame_count,
+                                 'bird_stride': 2, 'bird_fps': 10}

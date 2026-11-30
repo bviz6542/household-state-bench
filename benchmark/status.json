@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "suite_id": "household_state_protocol_refinement_v1",
+  "repository_version": "0.1.0.dev0",
+  "release_stage": "research_preview",
+  "refined_cases": ["9501", "9502", "9503", "9504", "9505"],
+  "native_ready": false,
+  "native_episode_dataset_generated": false,
+  "new_seeds_assigned": false,
+  "new_native_runs_for_repository_creation": 0,
+  "new_model_runs_for_repository_creation": 0,
+  "new_training_for_repository_creation": 0,
+  "historical_results_inherited": false,
+  "pending": [
+    "Native instance and pose authoring",
+    "Released support, nonoverlap, navigation and grasp/release validation",
+    "Real bin containment, exact contents and carry validation",
+    "New successful privileged reference",
+    "Frozen model evaluation with paired initial state and fresh seeds"
+  ]
+}

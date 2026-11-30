@@ -1,0 +1,27 @@
+# Selected model sources and terms
+
+This directory includes selected existing model payloads under `payloads/`.
+Geometry, object configuration, texture and preview bytes are preserved from
+the completed local asset collection. New portable source records are
+projections of that collection: local machine paths and acquisition counters
+were removed; the original source-record SHA256 is retained.
+
+| Selected collection | Source and terms | Preparation |
+| --- | --- | --- |
+| Backpack, lunch cooler, conditioner, cleanser, moisturizer, crayons, handheld game | Google Scanned Objects / GoogleResearch on Gazebo Fuel; copyright 2020 Google LLC; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | OBJ/material/texture sources converted to self-contained GLB with Z-up to Y-up rotation; no resize or recentering. Per-model original URLs, version 1 archive identifiers and hashes are in `sources/travel_packing_assets_v1/`. |
+| Rolling suitcase, toiletry pouch | Innerscene original models; [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Original GLB bytes and embedded copyright notices preserved. |
+| Closed laptop, monitor, keyboard, mouse, USB dock | Innerscene original models; [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Original-scale rigid models; no lid, button, wiring or electrical simulation. Exact file-token URLs and source hashes are recorded. |
+| USB-A to USB-C cable | Grab3D; CC0 declaration recorded in `sources/home_workspace_assets_v2/usb_cable.json` | Static rigid mesh, not a deformable cable or laptop power adapter. |
+| Ruby Ring dinner plate | Google Scanned Objects via official `ai-habitat/OVMM_objects`, revision `e69d754e7256f6f906a5d553f79ad38edc37e462`; CC BY 4.0 source family | Original OBJ/MTL/texture/collision/configuration bytes retained. |
+| `Bread_5`, `Spoon_1` | AI2-THOR-derived assets distributed through the same pinned OVMM collection | Exact source Git/LFS identifiers are recorded. The collected per-file records did not contain a separate license declaration; consult the original collection and AI2-THOR terms before redistribution. This repository does not assign its code license to these files. |
+
+Source URLs and saved license declarations are in `sources/`. Product names,
+brands and logos remain those of their respective owners. No endorsement is
+implied. The unchanged source house, other ordinary objects and three open-bin
+template variants are external; their terms remain those of the original
+handoff and underlying datasets.
+
+`manifest.json` hashes the included payload and portable metadata bytes. It
+does not certify reachability, collisions, successful packing or benchmark
+performance. `upstream_files.json` is a selected file inventory, not a complete
+scene dependency manifest.

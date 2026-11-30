@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "reviewed_at_utc": "2026-11-30T15:02:27.332158+00:00",
+  "review_kind": "INDEPENDENT_STATIC_REPOSITORY_RELEASE_REVIEW",
+  "scope": "Portable core, tests as source, five task/public/private definitions, asset metadata and selected bytes, root documentation, packaging and CPU CI. No author tests rerun. Not native feasibility or model evaluation.",
+  "reviewer_independence": "Reviewer authored vendor/runtime helper/docs-runtime only; those own-authored sources are excluded from this independent review.",
+  "checks": {
+    "protocol_fidelity": "Fivecases/12objects/2openbins/15currentgoals/sharedfullMOVE-PACK-WAIT-FINISH/actorfree/fourprivatehumanpriorities",
+    "public_boundary": "Exact compiler projection; defaultinspect validates canonical snapshots and returns freshly compiled public data; nested-private tampering regression source present",
+    "native_execution": "Native readiness command fails closed, including manually flipped readyflag; no subprocess/native/model imports in portable core",
+    "definitions_package_sync": true,
+    "packaged_resource_tracking": "Root-anchored /data/ ignore preserves packaged six JSONresources",
+    "deterministic_build": "Exclusive freshoutput; JSON sorted fixed source/menu/blueprint; no nativeepisodes/seeds",
+    "asset_selected_files_checked": 78,
+    "asset_payload_files": 56,
+    "asset_payload_bytes": 77575522,
+    "asset_hash_failures": [],
+    "doc_relative_link_failures": [],
+    "rights": "Private research repository; no blanket relicense of unknown importedcode/assets, source-specific attribution retained",
+    "ci_static": "Linux/Windows Python3.10/3.12 corecontracts,validate,build,assetbytes,vendorintegrity,runtimetools; remoteexecution not observed"
+  },
+  "cases": [
+    {
+      "case_id": "9501",
+      "objects": 12,
+      "goals": 15,
+      "human_priorities": 4,
+      "options": 262,
+      "native_ready": false,
+      "seed": null
+    },
+    {
+      "case_id": "9502",
+      "objects": 12,
+      "goals": 15,
+      "human_priorities": 4,
+      "options": 250,
+      "native_ready": false,
+      "seed": null
+    },
+    {
+      "case_id": "9503",
+      "objects": 12,
+      "goals": 15,
+      "human_priorities": 4,
+      "options": 250,
+      "native_ready": false,
+      "seed": null
+    },
+    {
+      "case_id": "9504",
+      "objects": 12,
+      "goals": 15,
+      "human_priorities": 4,
+      "options": 238,
+      "native_ready": false,
+      "seed": null
+    },
+    {
+      "case_id": "9505",
+      "objects": 12,
+      "goals": 15,
+      "human_priorities": 4,
+      "options": 250,
+      "native_ready": false,
+      "seed": null
+    }
+  ],
+  "findings": [],
+  "resolved_before_final_review": [
+    {
+      "finding": "Default inspect returned unchecked public snapshot from --definitions",
+      "resolution": "Validate deterministic private/public compile first, return freshprojection, add nestedprivate injection rejectiontestsource"
+    },
+    {
+      "finding": "Unanchored data/ gitignore could omit wheelresources",
+      "resolution": "Root-anchor /data/ and preserve src package sixresourceJSON"
+    }
+  ],
+  "not_claimed": [
+    "New native geometry/reach/inside/carry success",
+    "Fresh simulator/episode/model/training run",
+    "Author tests rerun by reviewer",
+    "Remote CI completion",
+    "Fullscene dependency closure or public redistribution clearance",
+    "Independent review of own-authored vendor/runtime helpers"
+  ],
+  "reviewed_files_sha256": {
+    ".gitattributes": "81a3db23aeabb5db463e82fc1020b0dd9478e9025ac257c70bcb0c2a52428cd5",
+    ".github/workflows/cpu-contracts.yml": "c4cc7f7a764041859448a4da1e9a1e4c34e2e83b274e6bf8d47851be6baddf0e",
+    ".gitignore": "d9bb1f4fa28e12d1a16b9c430d102010cad4cde167977fe0ec1b717d6b7a3f31",
+    "assets/ATTRIBUTION.md": "98845ebb7f83debd7b6f775ee5f91783f8426617c7fe0853288f988874fb701c",
+    "assets/bin_profiles.json": "5f816f31a13500fd8cfe3f45e059fafee3c46ea3a1519fc0f1a54625db16db80",
+    "assets/bindings.json": "4fc52959ae067153c40dcf883a9eb0f2966c09b68b7292af25699a092ffce0af",
+    "assets/catalog.json": "319a7528e16251a43da49e667730ea1e1b33789ee05d110fc282314b4b5f9d16",
+    "assets/manifest.json": "584a124da3a5071d7d943355b341a9186874cbc390b1f649a99e924035d109ab",
+    "assets/upstream_files.json": "bb42a64f05cd54720b785a696c0837b62f25d5bd3cf423354f8b8f26cf5112c7",
+    "assets/verify_upstream.py": "3040c885fbdb67b9f98c9b155a8176dc57ac8ac6f42997a423dbc5362b3e0d7e",
+    "benchmark/definitions/asset_catalog.json": "319a7528e16251a43da49e667730ea1e1b33789ee05d110fc282314b4b5f9d16",
+    "benchmark/definitions/designs.json": "440dec11c3a99b9dc0219d3172cbfab2548c43e8bea617081be1b4c49b769925",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/definitions/protocol_lock.json": "974c0825f4c08c8c5388f8edded771912e770d30d7a5115c7b1f895dc9f02d72",
+    "benchmark/definitions/public_tasks.json": "a463779c152d5ee2ec38abab54e0fec56290bca25eac21e7af20b20630b4f51b",
+    "benchmark/definitions/source_manifest.json": "a88baddb0cb0878750dd57f61abaeda74d5e2f9df433796d688238cd672e87dc",
+    "CHANGELOG.md": "b0d5267cbd73765bd8b54c03c1f11919e5556a9520f71036a409f900bfb1dc88",
+    "CONTRIBUTING.md": "5056d6c15b3322e58d97b4147bb676ca81bded57c2c98d5e7287655646bfa624",
+    "docs/assets.md": "6dbac7812dfe2f8cd800b633e9e9e4e42e8d579dfaf10420e098789bebecaeb4",
+    "docs/development.md": "9b75ce5afdda38c106e1721961a2f8ea4664b04a49484ea98315f4933f8de999",
+    "docs/protocol.md": "2aecd8389080bfcdc5660713e11e0bccd925cd32a0b467ef4db2fcfe1773368d",
+    "docs/readiness.md": "d4e8476054e3e04e0d1a8ad880ec5810b58af31a4922d3bc8184cd60375800c6",
+    "docs/tasks.md": "68a062db14a1fa2f383008f78678ff1ad936680b3d082eebadc17629a3b7a86b",
+    "LICENSE.md": "ac88bc2183cbe89c8a1b3358be86410d96550b2990da26932a0fe98c751f106f",
+    "pyproject.toml": "c2011f9d36ed36b491737b76e5cb1e55ed13ee32dcd5b2b1e57f3b616ac5f39a",
+    "README.ko.md": "e677deb28baa6676fe76cc37014eedbf0e0947798afc30114ab6c182456ea637",
+    "README.md": "e1edc352d1612ba64e4f236a8effd3c8d4c940e88aaf0421c2d3fa96f5bf4a69",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/__main__.py": "76fa916e93e0ae1a6c1bb51dcc0bcf289c014e9f760a47165f8a84401ccf41d7",
+    "src/household_state_bench/assets.py": "99282c1c8ef7c4ffa32ac5e14002a950cf43f8df33c707104e51babd62a7d97a",
+    "src/household_state_bench/cli.py": "8d67a8cd8ed025d9485ba6238d68b7939b5a922851bb36cac6b94535bd12f2ba",
+    "src/household_state_bench/compiler.py": "79e09e543400b4307b2dff4fd2bf5b22b5c64b3a624944b8af8183f1158137a8",
+    "src/household_state_bench/data/asset_catalog.json": "319a7528e16251a43da49e667730ea1e1b33789ee05d110fc282314b4b5f9d16",
+    "src/household_state_bench/data/designs.json": "440dec11c3a99b9dc0219d3172cbfab2548c43e8bea617081be1b4c49b769925",
+    "src/household_state_bench/data/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "src/household_state_bench/data/protocol_lock.json": "974c0825f4c08c8c5388f8edded771912e770d30d7a5115c7b1f895dc9f02d72",
+    "src/household_state_bench/data/public_tasks.json": "a463779c152d5ee2ec38abab54e0fec56290bca25eac21e7af20b20630b4f51b",
+    "src/household_state_bench/data/source_manifest.json": "a88baddb0cb0878750dd57f61abaeda74d5e2f9df433796d688238cd672e87dc",
+    "src/household_state_bench/reference_contract.py": "75a237506bb44ae7b4b28fdffe8872923a9a4e516f0762be12f3bda1415995da",
+    "src/household_state_bench/suite.py": "6ce6df238e111c51bbcec78ac86e2d67b728fa28e116b69e8a4248e361e4ae5c",
+    "tests/test_portable_release.py": "a52590f06e6d3bcb7ffaf398eaa68f2924350988c2772d88a1dc2ccac5fb1c75",
+    "tests/test_protocol_contracts.py": "8fdccfc13940bd0497c25fdd878d233ac99a963f74369547947f585ac4590461",
+    "THIRD_PARTY_NOTICES.md": "ea2bd5d8cd338213824d0e82cf0443c0f8cd2cf0efa4410691296b48b02005bf"
+  }
+}

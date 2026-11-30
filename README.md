@@ -1,0 +1,101 @@
+# Household State Bench
+
+A visual human–robot collaboration benchmark under development: five household
+scenarios, shared actions, and success defined by the **current physical final
+state**, rather than by matching a prescribed action sequence.
+
+**Status: `0.1.0.dev0` · research preview.** The refined task definitions and
+CPU validation tools are implemented. The refined assets have **not** yet passed
+new Habitat placement, reachability, packing, and reference-rollout checks.
+There is no new benchmark score or leaderboard in this repository.
+
+[한국어 안내](README.ko.md) · [Tasks](docs/tasks.md) ·
+[Protocol](docs/protocol.md) · [Assets](docs/assets.md) ·
+[Native runtime](docs/runtime.md) · [Readiness](docs/readiness.md)
+
+## Quick start — CPU only
+
+Python 3.10+; this layer needs neither a GPU nor Habitat/PyTorch.
+
+```sh
+python -m pip install -e .
+hsb validate
+hsb inspect 9501
+hsb build --out outputs/refined-v1
+python -m unittest discover -s tests -v
+```
+
+`build` produces task blueprints and their separate public projections. It does
+not generate native episodes, assign experimental seeds, initialize a simulator,
+or claim physical success. The native run command rejects unvalidated blueprints.
+See [runtime instructions](docs/runtime.md) for the preserved original worker,
+human scheduler, Qwen interface, external data, and native environment requirements.
+
+## Five scenarios
+
+| Case | Theme | Refined assets and final arrangement |
+| --- | --- | --- |
+| 9501 | Family trip / 가족 여행 준비 | Four distinct closed bag props; stationery/game and care products sorted into two actual open bins. |
+| 9502 | Dinner table / 저녁상 준비 | A casserole, two plates, two spoons and bread; serving and cleanup items sorted into bins. |
+| 9503 | Guest stay / 손님맞이 | Preserve the original guest-stay final-state objective and assets. |
+| 9504 | Drawing / 그림 활동 준비 | Preserve the original drawing objective, including the actual activity book. |
+| 9505 | Workspace relocation / 재택 작업 공간 이전 | Actual laptop, monitor, keyboard, mouse and dock; spare electronics and play materials sorted into bins. |
+
+All five refined cases belong to a new suite version. Reusing case IDs links
+their themes to the source protocol; it does not inherit old native instance
+handles, poses, seeds, or results.
+
+## Fixed benchmark contract
+
+- **12 movable physical objects:** ten ordinary objects and two real open bins.
+- **15 current predicates:** twelve on/inside relations, two exact-content
+  checks, and one joint empty-hands condition. Predicates can become false again.
+- **Shared actions:** `MOVE object_id furniture_id`, `PACK object_id bin_id`,
+  `WAIT`, `FINISH`. Every ordinary object remains a PACK candidate for either bin;
+  physical fit can fail. A closed bag prop is not a PACK target.
+- **Actor-free goals:** no required robot/human assignment or mandatory order
+  between independent actions. The human has four private priority actions.
+- **Robot observations:** current factual captions and 1–3 temporal mosaics,
+  each with birdview and external robot/human views. No future human plan,
+  private evaluator state, or action recommendation enters model inputs.
+- **Budgets:** 48 robot choices and 12,000 native ticks; simulation pauses during
+  inference. `FINISH` is immediate, without a human grace period.
+
+Timed cooking, washing, installation, typing, hidden-item packing, forced robot
+roles, buffer-capacity changes, and RL rewards from older prototypes are outside
+this version. See [protocol](docs/protocol.md) for the exact boundary.
+
+## Repository map
+
+```text
+src/household_state_bench/  portable compiler, CLI and packaged definitions
+benchmark/definitions/    editable task designs and pinned source definitions
+assets/                   selected model payloads, catalog, hashes and rights
+vendor/household_state/   byte-preserved source runtime and provenance
+scripts/                  source-only runtime integrity and dependency checks
+tests/                    CPU schema, public/private and portability checks
+docs/                     protocol, assets, native setup and readiness
+```
+
+The selected replacement models and their source records are included under
+`assets/payloads/`. Large scene assets, unchanged upstream assets, model weights,
+virtual environments, generated episodes and historical run outputs remain
+external to Git. Their manifests and source requirements are documented.
+
+## Reproducibility and reporting
+
+The source protocol is pinned to the supplied 2026-11-29 handoff archive
+(`f8f9877ace6e6796931c8d6666ee1b0e5b95d473d01b567a9cd839f3e01886a8`).
+Native evidence from earlier prototypes is not a score for these refined tasks.
+The original reference policy can access private information and must be labeled
+as privileged; it is not an equally informed model baseline.
+
+Before reporting new results, complete the [native readiness gates](docs/readiness.md),
+freeze episode/source/asset/model hashes and fresh seeds, retain initial-state
+and camera pairing evidence, and preserve failed and interrupted attempts.
+
+## Rights
+
+See [LICENSE.md](LICENSE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Asset-specific rights remain attached to their original sources. No blanket
+open-source license is asserted for imported code with unspecified terms.

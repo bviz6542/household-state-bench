@@ -1,0 +1,157 @@
+{
+  "role": "rolling_suitcase",
+  "display_name": "Teal four-spinner rolling suitcase",
+  "source": "Innerscene original CC0 model",
+  "bytes": 6707076,
+  "sha256": "547ffc392c6583bc4a01c8459e8fbaa0cdc8aa4fb4dfff10bb4b63c40a228735",
+  "license": "CC0-1.0",
+  "license_evidence": "Both source webpage and GLB asset.copyright explicitly dedicate original model to CC0",
+  "revision_binding": "Exact final file-token URL plus SHA256; not represented as a Git commit",
+  "scale": "Meters; glTF Y-up. Exact transformed POSITION vertices inspected locally.",
+  "geometry": {
+    "bytes": 6707076,
+    "sha256": "547ffc392c6583bc4a01c8459e8fbaa0cdc8aa4fb4dfff10bb4b63c40a228735",
+    "format": "GLB2",
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v5.2.40",
+      "version": "2.0"
+    },
+    "world_vertex_min_xyz": [
+      -0.21504831314086914,
+      -1.52989856894159e-10,
+      -0.13882309198379517
+    ],
+    "world_vertex_max_xyz": [
+      0.2529980540275574,
+      0.8069975972175598,
+      0.1388596147298813
+    ],
+    "world_vertex_extent_xyz_m": [
+      0.4680463671684265,
+      0.8069975973705497,
+      0.27768270671367645
+    ],
+    "triangles": 11728,
+    "parts": [
+      {
+        "node": "Handles and castors",
+        "vertices": 2440,
+        "triangles": 3340,
+        "min_xyz": [
+          -0.20000000298023224,
+          0.02800000086426735,
+          -0.1300000101327896
+        ],
+        "max_xyz": [
+          0.2529980540275574,
+          0.8069975972175598,
+          0.1300000101327896
+        ]
+      },
+      {
+        "node": "Handles and castors",
+        "vertices": 582,
+        "triangles": 620,
+        "min_xyz": [
+          -0.17600001394748688,
+          0.021000001579523087,
+          -0.12050000578165054
+        ],
+        "max_xyz": [
+          0.17600001394748688,
+          0.7864155769348145,
+          0.12050000578165054
+        ]
+      },
+      {
+        "node": "Handles and castors",
+        "vertices": 1184,
+        "triangles": 1536,
+        "min_xyz": [
+          -0.19700001180171967,
+          -1.52989856894159e-10,
+          -0.11950000375509262
+        ],
+        "max_xyz": [
+          0.19700001180171967,
+          0.058000002056360245,
+          0.11950000375509262
+        ]
+      },
+      {
+        "node": "Hard shell",
+        "vertices": 1785,
+        "triangles": 3200,
+        "min_xyz": [
+          -0.21504831314086914,
+          0.07991340011358261,
+          -0.13882309198379517
+        ],
+        "max_xyz": [
+          0.21513018012046814,
+          0.7601304054260254,
+          0.1388596147298813
+        ]
+      },
+      {
+        "node": "Zip and lock",
+        "vertices": 1455,
+        "triangles": 2688,
+        "min_xyz": [
+          -0.2144984006881714,
+          0.08096425980329514,
+          -0.005000000353902578
+        ],
+        "max_xyz": [
+          0.21375231444835663,
+          0.758752167224884,
+          0.005000000353902578
+        ]
+      },
+      {
+        "node": "Zip and lock",
+        "vertices": 200,
+        "triangles": 212,
+        "min_xyz": [
+          0.11870000511407852,
+          0.7322663068771362,
+          -0.015000000596046448
+        ],
+        "max_xyz": [
+          0.18130001425743103,
+          0.7638530731201172,
+          0.030671754851937294
+        ]
+      },
+      {
+        "node": "Zip and lock",
+        "vertices": 150,
+        "triangles": 132,
+        "min_xyz": [
+          0.13199999928474426,
+          0.7548530697822571,
+          0.014600001275539398
+        ],
+        "max_xyz": [
+          0.1680000126361847,
+          0.7628530859947205,
+          0.016600001603364944
+        ]
+      }
+    ],
+    "textures": 10,
+    "images": 9,
+    "animations": 0,
+    "skins": 0,
+    "external_buffers": [],
+    "external_images": [],
+    "geometry_only_not_native_collision_or_reach_proof": true
+  },
+  "visual_review": {
+    "reviewed": true,
+    "fit": "Actual upright hard-shell case, four double spinner castors, top/side grips, retracted telescopic handle; correct suitcase form."
+  },
+  "rigid_closed_prop_not_dynamic_packing": true,
+  "source_record_original_sha256": "9238161981b0364012423e880b2aca95094b162a4d0705596bc711857c52be93",
+  "record_projection": "Portable source metadata projection; local machine paths and acquisition counters omitted"
+}

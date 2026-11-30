@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "source_archive_sha256": "f8f9877ace6e6796931c8d6666ee1b0e5b95d473d01b567a9cd839f3e01886a8",
+  "scope": "Selected unchanged ordinary-object templates/render/collision payloads and actual open-bin templates. This is not the full scene/navmesh/metadata dependency closure.",
+  "paths_relative_to": "Unpacked household-state-handoff root",
+  "files": [
+    {
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.glb",
+      "sha256": "f867501abd0e742b02802a82606927352fd7ac6b1aa8eeb5ef558a73aab1f0f1",
+      "size_bytes": 6404,
+      "requested_by": [
+        {
+          "binding": "HriStateBlueBin",
+          "kind": "render_asset",
+          "logical_path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.object_config.json",
+      "sha256": "2036d558480917a22c760cf11927533af457a31d5d5ae44d0f27a35c4878cda2",
+      "size_bytes": 396,
+      "requested_by": [
+        {
+          "binding": "HriStateBlueBin",
+          "kind": "template_config",
+          "logical_path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBinSmall.glb",
+      "sha256": "53ec20697d196d32c8a7fda9761cb2c5d84463e2ae18547fa5efb912ef9afd8f",
+      "size_bytes": 6460,
+      "requested_by": [
+        {
+          "binding": "HriStateBlueBinSmall",
+          "kind": "render_asset",
+          "logical_path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBinSmall.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBinSmall.object_config.json",
+      "sha256": "355e7a6d6e2857ab1f48f69aad3195b8a708c3d0b01e8b87fb3e375a887ab2f7",
+      "size_bytes": 406,
+      "requested_by": [
+        {
+          "binding": "HriStateBlueBinSmall",
+          "kind": "template_config",
+          "logical_path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBinSmall.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.glb",
+      "sha256": "d0def53727e983d47593772a1d520aa24b616d1c3d10df2dc0f984e3667754e2",
+      "size_bytes": 6460,
+      "requested_by": [
+        {
+          "binding": "HriStateOrangeBin",
+          "kind": "render_asset",
+          "logical_path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.object_config.json",
+      "sha256": "6de30e90cbdba0799e487b8a74d9bace2e9f85d7dbac7cfa961608c4d9b198f7",
+      "size_bytes": 400,
+      "requested_by": [
+        {
+          "binding": "HriStateOrangeBin",
+          "kind": "template_config",
+          "logical_path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Android_Figure_Orange.object_config.json",
+      "sha256": "5e9d2266061f8d3534db286d347a96d942bd130d04441d04f483601d65d8da5a",
+      "size_bytes": 538,
+      "requested_by": [
+        {
+          "binding": "upstream_Android_Figure_Orange",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/Android_Figure_Orange.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Android_Figure_Panda.object_config.json",
+      "sha256": "02b16a435c0ea857e57e054d95e25813d09098bd78f7a07facfc8ef4b0094646",
+      "size_bytes": 491,
+      "requested_by": [
+        {
+          "binding": "upstream_Android_Figure_Panda",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/Android_Figure_Panda.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Big_O_Sponges_Assorted_Cellulose_12_pack.object_config.json",
+      "sha256": "da3948ab5f6fe6f597a5d44a9a1967fe30b3925a82f69c6e0e478713b188a796",
+      "size_bytes": 593,
+      "requested_by": [
+        {
+          "binding": "upstream_Big_O_Sponges_Assorted_Cellulose_12_pack",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/Big_O_Sponges_Assorted_Cellulose_12_pack.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Cole_Hardware_Bowl_Scirocco_YellowBlue.object_config.json",
+      "sha256": "07a7387a4631e19463af94b12066c0321d50cc638eee7ee93dd0f950d8642a0a",
+      "size_bytes": 589,
+      "requested_by": [
+        {
+          "binding": "upstream_Cole_Hardware_Bowl_Scirocco_YellowBlue",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/Cole_Hardware_Bowl_Scirocco_YellowBlue.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Deskstar_Desk_Top_Hard_Drive_1_TB.object_config.json",
+      "sha256": "8fbd0a0c04d1d2ed0a298e846550b4430cdf43d50a2450856b47b8711a8d2f9d",
+      "size_bytes": 517,
+      "requested_by": [
+        {
+          "binding": "upstream_Deskstar_Desk_Top_Hard_Drive_1_TB",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/Deskstar_Desk_Top_Hard_Drive_1_TB.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count.object_config.json",
+      "sha256": "d2919e9a130bda840a89bdf5de28a64252817b0bd207a863dd9247b157708efd",
+      "size_bytes": 621,
+      "requested_by": [
+        {
+          "binding": "upstream_Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Perricone_MD_Neuropeptide_Firming_Moisturizer.object_config.json",
+      "sha256": "2893649360d47125b755fecaf4f1b69e28e25b82ddabd6e761670e5326610ba1",
+      "size_bytes": 541,
+      "requested_by": [
+        {
+          "binding": "upstream_Perricone_MD_Neuropeptide_Firming_Moisturizer",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/Perricone_MD_Neuropeptide_Firming_Moisturizer.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Perricone_MD_The_Crease_Cure_Duo.object_config.json",
+      "sha256": "3f404f654ad80f06fbe7868b0e5cc47fd880fe77579fdc77374ea5c7c51a9593",
+      "size_bytes": 515,
+      "requested_by": [
+        {
+          "binding": "upstream_Perricone_MD_The_Crease_Cure_Duo",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/Perricone_MD_The_Crease_Cure_Duo.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/RJ_Rabbit_Easter_Basket_Blue.object_config.json",
+      "sha256": "838920e1d00e5db7c0d5be392d3e7d6160194907e88a1f22d0787f93428a43bb",
+      "size_bytes": 569,
+      "requested_by": [
+        {
+          "binding": "upstream_RJ_Rabbit_Easter_Basket_Blue",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/themed/google_scanned/configs/RJ_Rabbit_Easter_Basket_Blue.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Android_Figure_Orange/model.obj",
+      "sha256": "6754dc84d55d6b1663e92ed7bced4e0746de812f30c459971c819a42e42502f6",
+      "size_bytes": 100094,
+      "requested_by": [
+        {
+          "binding": "upstream_Android_Figure_Orange",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Android_Figure_Orange/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Android_Figure_Panda/model.obj",
+      "sha256": "fe110deb55cb5c78c45b29b388aa4d440cac4423c25d5c27263135ef06e78bb6",
+      "size_bytes": 115387,
+      "requested_by": [
+        {
+          "binding": "upstream_Android_Figure_Panda",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Android_Figure_Panda/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Deskstar_Desk_Top_Hard_Drive_1_TB/model.obj",
+      "sha256": "21a2d1b45b74e01e9e16757ea79b086ec447b4ea5e89d715e508b13dcfc4dd00",
+      "size_bytes": 11717,
+      "requested_by": [
+        {
+          "binding": "upstream_Deskstar_Desk_Top_Hard_Drive_1_TB",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Deskstar_Desk_Top_Hard_Drive_1_TB/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count/model.obj",
+      "sha256": "0d37fe7bba21aa88c2adb3dbad784fca4aee22c7d542aa7df47669bb9e35b211",
+      "size_bytes": 22074,
+      "requested_by": [
+        {
+          "binding": "upstream_Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Perricone_MD_Neuropeptide_Firming_Moisturizer/model.obj",
+      "sha256": "9a2563a81f93a6721544b85a59c90cf87f320a39d4cc36a60c8a6c509e36fa75",
+      "size_bytes": 16176,
+      "requested_by": [
+        {
+          "binding": "upstream_Perricone_MD_Neuropeptide_Firming_Moisturizer",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Perricone_MD_Neuropeptide_Firming_Moisturizer/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Perricone_MD_The_Crease_Cure_Duo/model.obj",
+      "sha256": "20645d6deb050a6e2efdd3e7271f01742a9180983ef3c8bef8e2aa0446916451",
+      "size_bytes": 11034,
+      "requested_by": [
+        {
+          "binding": "upstream_Perricone_MD_The_Crease_Cure_Duo",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/collision_meshes/Perricone_MD_The_Crease_Cure_Duo/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/objects/Android_Figure_Orange/meshes/model.obj",
+      "sha256": "b5361ddbe4a69b709fbfbbdb1a716e36b1e6a0058d36d6f47e4e4dcdda456b12",
+      "size_bytes": 844415,
+      "requested_by": [
+        {
+          "binding": "upstream_Android_Figure_Orange",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/google_scanned/assets/objects/Android_Figure_Orange/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/objects/Android_Figure_Panda/meshes/model.obj",
+      "sha256": "a528ad5461401b8ddf636be857c2fe305a03cf7d875ce25d75c59af26ef30485",
+      "size_bytes": 925665,
+      "requested_by": [
+        {
+          "binding": "upstream_Android_Figure_Panda",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/google_scanned/assets/objects/Android_Figure_Panda/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/objects/Deskstar_Desk_Top_Hard_Drive_1_TB/meshes/model.obj",
+      "sha256": "0052dd8d3c0a9793bd7250c8f1d502fdde0f04ff0d74be9aa3cc230316fb494a",
+      "size_bytes": 217769,
+      "requested_by": [
+        {
+          "binding": "upstream_Deskstar_Desk_Top_Hard_Drive_1_TB",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/google_scanned/assets/objects/Deskstar_Desk_Top_Hard_Drive_1_TB/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/objects/Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count/meshes/model.obj",
+      "sha256": "3270c0acbca865dff3130e0d6cd1c03c1d1f9a77c2d5000fe3f9d34c34d9037e",
+      "size_bytes": 355372,
+      "requested_by": [
+        {
+          "binding": "upstream_Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/google_scanned/assets/objects/Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/objects/Perricone_MD_Neuropeptide_Firming_Moisturizer/meshes/model.obj",
+      "sha256": "3e3604914a9ddd5dc06e3280fe43de47fc0a58294c56e40de0f4e753f814756a",
+      "size_bytes": 1070192,
+      "requested_by": [
+        {
+          "binding": "upstream_Perricone_MD_Neuropeptide_Firming_Moisturizer",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/google_scanned/assets/objects/Perricone_MD_Neuropeptide_Firming_Moisturizer/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/google_scanned/assets/objects/Perricone_MD_The_Crease_Cure_Duo/meshes/model.obj",
+      "sha256": "ffdfab767fdb2dbfa91919a5c860efba69ebed0e39ba7ce7b3d4b3a92590fb96",
+      "size_bytes": 577587,
+      "requested_by": [
+        {
+          "binding": "upstream_Perricone_MD_The_Crease_Cure_Duo",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/google_scanned/assets/objects/Perricone_MD_The_Crease_Cure_Duo/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+      "sha256": "a3bda2bccb753da74c935d764ea82a8fc1765216e639c4135aa83f51e028f296",
+      "size_bytes": 33376,
+      "requested_by": [
+        {
+          "binding": "upstream_214f1f476b131b11636fd17e6f8e8d8ec86e2c59",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/2a06baac13fbb8210ccc11325b72b844426c208f.glb",
+      "sha256": "0d166dcfda911a0e029182ba7ccad60d15ac48f8549773cbf21596ad2c77ee99",
+      "size_bytes": 5364,
+      "requested_by": [
+        {
+          "binding": "upstream_2a06baac13fbb8210ccc11325b72b844426c208f",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/2a06baac13fbb8210ccc11325b72b844426c208f.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+      "sha256": "36b8595e99cda517e1bc056e0b8aa377d77416aab185675c530bf7f42bbf964b",
+      "size_bytes": 43432,
+      "requested_by": [
+        {
+          "binding": "upstream_c89ad9df5af596d19da02bea32f469ecb872e57d",
+          "kind": "collision",
+          "logical_path": "data/hri-household-themed/assets/files/train_val/hssd/assets/collision_meshes/c89ad9df5af596d19da02bea32f469ecb872e57d.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+      "sha256": "e3e7e6da8f2be704fa53186daa7b7afaaa2ffe9d4cfb59cb0379c1de822d5498",
+      "size_bytes": 22579,
+      "requested_by": [
+        {
+          "binding": "upstream_214f1f476b131b11636fd17e6f8e8d8ec86e2c59",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/objects/2a06baac13fbb8210ccc11325b72b844426c208f.glb",
+      "sha256": "bbd7dbd273d7712a8e558baa849abc65c9517e84019bc00d6f04cc24e0e5986e",
+      "size_bytes": 36192,
+      "requested_by": [
+        {
+          "binding": "upstream_2a06baac13fbb8210ccc11325b72b844426c208f",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/2a06baac13fbb8210ccc11325b72b844426c208f.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/assets/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+      "sha256": "734c2b1c4952678e1d2a1f2c8517b66405fb8984704490637db256f77ededbfb",
+      "size_bytes": 13380,
+      "requested_by": [
+        {
+          "binding": "upstream_c89ad9df5af596d19da02bea32f469ecb872e57d",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/configs/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.object_config.json",
+      "sha256": "8e96421570deec60de9c6b3581076a049d75733cfd782fde7b6d0219a3545866",
+      "size_bytes": 325,
+      "requested_by": [
+        {
+          "binding": "upstream_214f1f476b131b11636fd17e6f8e8d8ec86e2c59",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/configs/objects/2a06baac13fbb8210ccc11325b72b844426c208f.object_config.json",
+      "sha256": "290daaea7a49d8ca5b348c6b8177c90a240c596e94679280a2f77b9328411c40",
+      "size_bytes": 325,
+      "requested_by": [
+        {
+          "binding": "upstream_2a06baac13fbb8210ccc11325b72b844426c208f",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/2a06baac13fbb8210ccc11325b72b844426c208f.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-household-themed/assets/files/train_val/hssd/configs/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.object_config.json",
+      "sha256": "04ef569eeb6793839ccda4e9447fe8d53563baf5a5a1acda6c84edbbf68f7504",
+      "size_bytes": 325,
+      "requested_by": [
+        {
+          "binding": "upstream_c89ad9df5af596d19da02bea32f469ecb872e57d",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Big_O_Sponges_Assorted_Cellulose_12_pack/model.obj",
+      "sha256": "83ceaa8f299e7a43b86f7bbae3983cac6bb6ebcdc203abc07283ae3b69f42faa",
+      "size_bytes": 9226,
+      "requested_by": [
+        {
+          "binding": "upstream_Big_O_Sponges_Assorted_Cellulose_12_pack",
+          "kind": "collision",
+          "logical_path": "data/hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Big_O_Sponges_Assorted_Cellulose_12_pack/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Cole_Hardware_Bowl_Scirocco_YellowBlue/model.obj",
+      "sha256": "3e978ea6c75bebfd9f61b9232a58e3ebd3ece5c461e8aeb5b02b06d546cf7750",
+      "size_bytes": 132146,
+      "requested_by": [
+        {
+          "binding": "upstream_Cole_Hardware_Bowl_Scirocco_YellowBlue",
+          "kind": "collision",
+          "logical_path": "data/hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Cole_Hardware_Bowl_Scirocco_YellowBlue/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/objects/Big_O_Sponges_Assorted_Cellulose_12_pack/meshes/model.obj",
+      "sha256": "13ae48fa8e65ed12baefaa53c6ce8ba2ae6e1414c9ab886015f7df19c588f2a8",
+      "size_bytes": 2851871,
+      "requested_by": [
+        {
+          "binding": "upstream_Big_O_Sponges_Assorted_Cellulose_12_pack",
+          "kind": "render",
+          "logical_path": "data/hri-long/assets/files/train_val/google_scanned/assets/objects/Big_O_Sponges_Assorted_Cellulose_12_pack/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/google_scanned/assets/objects/Cole_Hardware_Bowl_Scirocco_YellowBlue/meshes/model.obj",
+      "sha256": "d79dfced85104d9af9706492175ed899ace90c3834e50b93b6909f0c9c070cb4",
+      "size_bytes": 897412,
+      "requested_by": [
+        {
+          "binding": "upstream_Cole_Hardware_Bowl_Scirocco_YellowBlue",
+          "kind": "render",
+          "logical_path": "data/hri-long/assets/files/train_val/google_scanned/assets/objects/Cole_Hardware_Bowl_Scirocco_YellowBlue/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/b7cb814bf208d769ae2e1143b630ed80288c9e38.glb",
+      "sha256": "41a07b98e9baba37a5c47a6e50798e0015b045bdb55c02210cf6d8f23e6cc004",
+      "size_bytes": 16908,
+      "requested_by": [
+        {
+          "binding": "upstream_b7cb814bf208d769ae2e1143b630ed80288c9e38",
+          "kind": "collision",
+          "logical_path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/b7cb814bf208d769ae2e1143b630ed80288c9e38.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/bf3d6b452f8d2ea2af24debf3b19cb187d6798af.glb",
+      "sha256": "3ac9cff75d090b3cc99554912f4dbc5a7138a798f9a8ac99b6cd2a2559f83ef0",
+      "size_bytes": 3168,
+      "requested_by": [
+        {
+          "binding": "upstream_bf3d6b452f8d2ea2af24debf3b19cb187d6798af",
+          "kind": "collision",
+          "logical_path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/bf3d6b452f8d2ea2af24debf3b19cb187d6798af.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/eee3b2d1fa82d72e09107a69f66e366363c58619.glb",
+      "sha256": "37bff6c08e94763759001e323ab364311a0e4a3ec52a4602bab6ce2ccb571694",
+      "size_bytes": 12892,
+      "requested_by": [
+        {
+          "binding": "upstream_eee3b2d1fa82d72e09107a69f66e366363c58619",
+          "kind": "collision",
+          "logical_path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/eee3b2d1fa82d72e09107a69f66e366363c58619.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/f9ce9e87b840524cfd4404f4a0cfc52d88f2c794.glb",
+      "sha256": "8650ba7d15ddbe039b5fe977f15248400f3dcfeb46163ef3e2d8ea36048c0d92",
+      "size_bytes": 32436,
+      "requested_by": [
+        {
+          "binding": "upstream_f9ce9e87b840524cfd4404f4a0cfc52d88f2c794",
+          "kind": "collision",
+          "logical_path": "data/hri-long/assets/files/train_val/hssd/assets/collision_meshes/f9ce9e87b840524cfd4404f4a0cfc52d88f2c794.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/objects/b7cb814bf208d769ae2e1143b630ed80288c9e38.glb",
+      "sha256": "d67f91e5ee7c636826051989486416540cd2e60a35bbb05806c080a6b621f403",
+      "size_bytes": 37633,
+      "requested_by": [
+        {
+          "binding": "upstream_b7cb814bf208d769ae2e1143b630ed80288c9e38",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/b7cb814bf208d769ae2e1143b630ed80288c9e38.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/objects/bf3d6b452f8d2ea2af24debf3b19cb187d6798af.glb",
+      "sha256": "5339fe1ff96f1f2cc492bac468657b930261a9072567eef255b9e160f34f6b11",
+      "size_bytes": 40547,
+      "requested_by": [
+        {
+          "binding": "upstream_bf3d6b452f8d2ea2af24debf3b19cb187d6798af",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/bf3d6b452f8d2ea2af24debf3b19cb187d6798af.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.glb",
+      "sha256": "a2774565fc897f25229f467d69678ee08728a0fecdf3a7f943aa295a6090a7c9",
+      "size_bytes": 19415,
+      "requested_by": [
+        {
+          "binding": "upstream_eee3b2d1fa82d72e09107a69f66e366363c58619",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/assets/objects/f9ce9e87b840524cfd4404f4a0cfc52d88f2c794.glb",
+      "sha256": "20fd0477d4982a341e75cb6f19be7ee94e22d376878ab4b4a70dba1edf2008fd",
+      "size_bytes": 15874,
+      "requested_by": [
+        {
+          "binding": "upstream_f9ce9e87b840524cfd4404f4a0cfc52d88f2c794",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/f9ce9e87b840524cfd4404f4a0cfc52d88f2c794.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/configs/objects/b7cb814bf208d769ae2e1143b630ed80288c9e38.object_config.json",
+      "sha256": "da646b67a891915cf5276a4dd680c90ffd41449f94f49ceb56da29cb43c1c524",
+      "size_bytes": 325,
+      "requested_by": [
+        {
+          "binding": "upstream_b7cb814bf208d769ae2e1143b630ed80288c9e38",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/b7cb814bf208d769ae2e1143b630ed80288c9e38.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/configs/objects/bf3d6b452f8d2ea2af24debf3b19cb187d6798af.object_config.json",
+      "sha256": "2b4af846559e77e96c40c3a92edf6aadedd617eb5aa73899cecbf66044905fcf",
+      "size_bytes": 325,
+      "requested_by": [
+        {
+          "binding": "upstream_bf3d6b452f8d2ea2af24debf3b19cb187d6798af",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/bf3d6b452f8d2ea2af24debf3b19cb187d6798af.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/configs/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.object_config.json",
+      "sha256": "2a7bbecac9387f6cb6d3fb244a430f58d3290cd783a620ba7a530fc9dfd4b265",
+      "size_bytes": 325,
+      "requested_by": [
+        {
+          "binding": "upstream_eee3b2d1fa82d72e09107a69f66e366363c58619",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri-long/assets/files/train_val/hssd/configs/objects/f9ce9e87b840524cfd4404f4a0cfc52d88f2c794.object_config.json",
+      "sha256": "ac1f826c9a0b167c55ac692cbf53fc4b3cbb1cbaaf5ddbbbef1aaff0b2bf1ce8",
+      "size_bytes": 325,
+      "requested_by": [
+        {
+          "binding": "upstream_f9ce9e87b840524cfd4404f4a0cfc52d88f2c794",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/f9ce9e87b840524cfd4404f4a0cfc52d88f2c794.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/assets/collision_meshes/B07FFSKHK4.obj",
+      "sha256": "fde777a5bea45b863bc62588468e1172551b7176989d6d82c3b1e18fdf325410",
+      "size_bytes": 98128,
+      "requested_by": [
+        {
+          "binding": "upstream_B07FFSKHK4",
+          "kind": "collision",
+          "logical_path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/assets/collision_meshes/B07FFSKHK4.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/assets/objects/B07FFSKHK4.glb",
+      "sha256": "17c78174d8700e3d82e8d552f2e01ec07bb1449fe26cbd8bcb714a4dc80640ab",
+      "size_bytes": 1010816,
+      "requested_by": [
+        {
+          "binding": "upstream_B07FFSKHK4",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/amazon_berkeley/assets/objects/B07FFSKHK4.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/configs/B07FFSKHK4.object_config.json",
+      "sha256": "9de6c3d370ecda1bdda9e0fd742612fc853302f86febc64cb91cd2b74930d0c9",
+      "size_bytes": 309,
+      "requested_by": [
+        {
+          "binding": "upstream_B07FFSKHK4",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/amazon_berkeley/configs/B07FFSKHK4.object_config.json"
+        }
+      ]
+    },
+    {
+      "path": "data/hri/data/objects_ovmm/train_val/google_scanned/assets/collision_meshes/RJ_Rabbit_Easter_Basket_Blue/model.obj",
+      "sha256": "a9735235ef3e1e26858213213fef4cfc6360c0cb7e4a6790ba0abdf52a4182af",
+      "size_bytes": 67992,
+      "requested_by": [
+        {
+          "binding": "upstream_RJ_Rabbit_Easter_Basket_Blue",
+          "kind": "collision",
+          "logical_path": "data/hri/data/objects_ovmm/train_val/google_scanned/assets/collision_meshes/RJ_Rabbit_Easter_Basket_Blue/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri/data/objects_ovmm/train_val/google_scanned/assets/objects/RJ_Rabbit_Easter_Basket_Blue/meshes/model.obj",
+      "sha256": "64d19981ba8d5e822929976b23f556a0b50c478df1f35b937a46592f38ff12b2",
+      "size_bytes": 3845212,
+      "requested_by": [
+        {
+          "binding": "upstream_RJ_Rabbit_Easter_Basket_Blue",
+          "kind": "render",
+          "logical_path": "data/hri/data/objects_ovmm/train_val/google_scanned/assets/objects/RJ_Rabbit_Easter_Basket_Blue/meshes/model.obj"
+        }
+      ]
+    },
+    {
+      "path": "data/hri/data/objects_ovmm/train_val/hssd/assets/collision_meshes/cb84dcea9f11b0699855eed316a11f1cae277490.glb",
+      "sha256": "399b787fe49b47f952788c803a8f050a37f6c4f47e3986fda6a1bdfe46980887",
+      "size_bytes": 15196,
+      "requested_by": [
+        {
+          "binding": "upstream_cb84dcea9f11b0699855eed316a11f1cae277490",
+          "kind": "collision",
+          "logical_path": "data/hri/data/objects_ovmm/train_val/hssd/assets/collision_meshes/cb84dcea9f11b0699855eed316a11f1cae277490.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri/data/objects_ovmm/train_val/hssd/assets/objects/cb84dcea9f11b0699855eed316a11f1cae277490.glb",
+      "sha256": "2cb3bc49d1a230145f2ebff45a46d3fce0881ccd2b90cbbbeb72460e115b6cd1",
+      "size_bytes": 15010,
+      "requested_by": [
+        {
+          "binding": "upstream_cb84dcea9f11b0699855eed316a11f1cae277490",
+          "kind": "render",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/cb84dcea9f11b0699855eed316a11f1cae277490.glb"
+        }
+      ]
+    },
+    {
+      "path": "data/hri/data/objects_ovmm/train_val/hssd/configs/objects/cb84dcea9f11b0699855eed316a11f1cae277490.object_config.json",
+      "sha256": "f1dc57965de82f1ffa6bf5ff9802cd4b3db0542ed0caf8f415b51fc6ea75ebff",
+      "size_bytes": 325,
+      "requested_by": [
+        {
+          "binding": "upstream_cb84dcea9f11b0699855eed316a11f1cae277490",
+          "kind": "object_config",
+          "logical_path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/cb84dcea9f11b0699855eed316a11f1cae277490.object_config.json"
+        }
+      ]
+    }
+  ],
+  "unresolved_records": [],
+  "native_geometry_verified": false
+}

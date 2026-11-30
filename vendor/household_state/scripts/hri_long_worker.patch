@@ -1,0 +1,156 @@
+--- a/tools/train_surface_reactive_skill_worker_v1.py
++++ b/tools/train_surface_reactive_skill_worker_v1.py
+@@ -1,29 +1,4 @@
+-"""DRAFT: original TRAIN536/538/545/546 two/four-block reactive human.
+-
+-Official evaluation sources stay frozen. Success latches do not discard active
+-skills. Only remaining primitives of the already-active singleton-object human
+-block may start after the latch. The robot may start Place only for its frozen
+-current-held object after its prior active skill replies. Public inputs stay
+-unchanged; evaluator/latch permissions remain audit-only. Original workers and
+-all previously recorded outcomes are immutable.
+-Audit state is never placed in the public observation.
+-
+-Terminal ACK means a real nonempty native callback, including a failed tool
+-reply. Earlier failed attempts do not veto a physically recovered team result.
+-Positive per-command labels remain a separate downstream SFT filter.
+-
+-This NEW module copies frozen efb84 without importing or changing that worker.
+-Only the allowlist, validated independent singleton-surface goal count, dynamic
+-catalog and source-audit metadata are generalized. Forward/reverse ordering,
+-current robot claims, active-object completion and motor/release rules remain
+-the same. No speed variation, automatic macro, shared capacity or collision
+-penalty is added. Post-latch robot continuation still permits only Place of
+-the frozen held object; additional Navigate can remain unavailable.
+-
+-No native/model execution is authorized by this CPU draft. Independent review,
+-a prospective fresh TRAIN-only seed plan and human-alone/public-helper headroom
+-must precede a separately authorized execution. This is not research evidence.
+-"""
++"""Habitat household collaboration with role-assigned object goals and reactive human skills."""
+ import argparse
+ import base64
+ import contextlib
+@@ -39,13 +14,18 @@
+ 
+ PREFIX = '@@TRAIN@@'
+ SUCCESS_REPLY = 'Successful execution!'
+-EPISODE_GOAL_COUNTS = {'536': 2, '538': 2, '545': 2, '546': 4}
++CASE = json.loads(os.environ['HRI_LONG_CASE'])
++EPISODE_GOAL_COUNTS = {CASE['episode_id']: CASE['goal_count']}
++HUMAN_GOALS = tuple(CASE['human_goal_indices'])
++ROBOT_GOALS = tuple(i for i in range(CASE['goal_count']) if i not in HUMAN_GOALS)
++ROLE_AUDIT = {'human_goal_indices_for_audit_only': list(HUMAN_GOALS),
++              'robot_goal_indices_for_audit_only': list(ROBOT_GOALS)}
+ TRAIN_IDS = tuple(EPISODE_GOAL_COUNTS)
+-PROTOCOL = 'training_surface_reactive_all_goal_human_order_v1'
++PROTOCOL = 'household_long_role_assigned_v1'
+ SELF = 'tools/train_surface_reactive_skill_worker_v1.py'
+ ORIGINAL_WORKER = 'tools/eval_reactive_skill_worker.py'
+ ORIGINAL_WORKER_SHA = 'efb84d57ef510bdea26711ddd665600b68086db34bc80a13085d8969b145a0df'
+-DATASET_SHA = '93c0c956828296adc4998fe34c2ce0ac8a4fe199d4a9dbe840068a685771f69e'
++DATASET_SHA = CASE['dataset_sha256']
+ MAX_RELEASE_ATTEMPTS = 4
+ 
+ 
+@@ -56,7 +36,7 @@
+ def validate_surface_episode(raw):
+     """Pure CPU eligibility; reject unsupported goals rather than repairing them."""
+     episode_id = str(raw['episode_id'])
+-    need(episode_id in EPISODE_GOAL_COUNTS, 'Only original TRAIN536/538/545/546 are eligible')
++    need(episode_id in EPISODE_GOAL_COUNTS, 'Unexpected household scenario ID')
+     props = raw['evaluation_propositions']; count = EPISODE_GOAL_COUNTS[episode_id]
+     need(isinstance(props, list) and len(props) == count, 'Original episode-specific two/four goal count changed')
+     need(raw.get('evaluation_proposition_dependencies', []) == [], 'Dependent propositions are outside this worker scope')
+@@ -147,7 +127,7 @@
+         self.max_block_attempts = max_block_attempts; self.max_release_retries = max_release_retries
+         self.release_retries = 0; self.blocked = None
+         count = len(self.blocks)
+-        need(count in (2, 4) and len(self.attempts) == count, 'Only two/four distinct work blocks are eligible')
++        need(count == CASE['goal_count'] and len(self.attempts) == count, 'Missing or duplicated household work block')
+         need({block['proposition_index'] for block in self.blocks} == set(range(count))
+              and len({block['object_handle'] for block in self.blocks}) == count, 'Scheduler goal identities must be unique/complete')
+         need(all(len(block['object_names']) == 1 and 1 in block['allowed_agents'] for block in self.blocks),
+@@ -160,7 +140,8 @@
+         skipped = []
+         for offset in range(len(self.blocks)):
+             index = (self.cursor+self.direction*offset) % len(self.blocks); block = self.blocks[index]
+-            why = ('current_goal_satisfied' if goals[block['proposition_index']] else
++            why = ('assigned_to_spot' if block['proposition_index'] not in HUMAN_GOALS else
++                   'current_goal_satisfied' if goals[block['proposition_index']] else
+                    'current_robot_claim' if block['object_handle'] in robot_claims else
+                    'declared_attempt_cap' if self.attempts[block['block_id']] >= self.max_block_attempts else None)
+             if why:
+@@ -271,7 +252,7 @@
+     p.add_argument('--human-order', choices=('forward', 'reverse'), required=True)
+     p.add_argument('--out', required=True); p.add_argument('--deadline', type=int, default=6000)
+     args = p.parse_args(); root = Path(__file__).resolve().parents[1]
+-    assert os.environ.get('CUDA_VISIBLE_DEVICES') == '0' and os.environ.get('HRI_EXECUTION_HOST') == 'nhncloud_1'
++    assert os.environ['HRI_EXECUTION_HOST'] == os.uname().nodename
+     env = None
+     try:
+         need(hashlib.sha256((root/ORIGINAL_WORKER).read_bytes()).hexdigest() == ORIGINAL_WORKER_SHA,
+@@ -364,6 +345,7 @@
+         robot_release_attempts = 0; robot_release_job_ids = []; awaiting_robot_release = False
+         scheduler = OrderedAllGoalScheduler(catalog, order=args.human_order)
+         scheduler_events = []
++        idle_commitment = 'idle_control' if CASE['idle_control'] else None
+         last_scheduler_decision_signature = None
+ 
+         def metrics():
+@@ -563,6 +545,12 @@
+             awaiting_robot_release = False
+             reason = life.stop(ticks, {uid: jobs[j]['started_at'] for uid, j in pending.items()}, released,
+                                bool(metrics()['task_state_success']), acknowledged, native_terminated)
++            if (reason is None and idle_commitment and not pending and scheduler.active is None
++                    and released and acknowledged and life.first_success_tick is None):
++                flags = state['native_goal_flags']
++                if (all(flags[i]['raw_satisfied'] is True and flags[i]['satisfied'] for i in HUMAN_GOALS)
++                        and any(not flags[i]['satisfied'] or flags[i]['raw_satisfied'] is False for i in ROBOT_GOALS)):
++                    reason = idle_commitment + '_human_work_complete'
+             if reason:
+                 goals = current_goal_status(state['native_goal_flags'])
+                 if reason == 'drained_success' and not goals['raw_available']:
+@@ -577,7 +565,7 @@
+             initial = snapshot(); assert initial['official_metrics']['num_steps'] == 0
+             initial_obs = public_observation()
+             latch()
+-        emit({'ready': True, 'obs': initial_obs, 'initial_metrics': initial['official_metrics'],
++        emit({**ROLE_AUDIT, 'ready': True, 'obs': initial_obs, 'initial_metrics': initial['official_metrics'],
+               'initial_native_audit': initial, 'human_plan_for_audit_only': queues[1],
+               'resolver_barrier_propositions_for_audit_only': barriers,
+               'balanced_assignment_for_audit_only': assignment_audit,
+@@ -608,7 +596,7 @@
+             with contextlib.redirect_stdout(sys.stderr):
+                 if msg['cmd'] == 'finish':
+                     final = snapshot(); native_success = bool(metrics()['task_state_success'])
+-                    result = {'episode_id': args.episode_id, 'seed': args.seed, 'steps': ticks, 'final_tick': ticks,
++                    result = {**ROLE_AUDIT, 'idle_commitment_for_audit_only': idle_commitment, 'episode_id': args.episode_id, 'seed': args.seed, 'steps': ticks, 'final_tick': ticks,
+                         'protocol': PROTOCOL, 'official_ever_success': life.first_success_tick is not None,
+                         'current_goal_status': current_goal_status(final['native_goal_flags']),
+                         'first_success_tick': life.first_success_tick, 'drain_ticks': 0 if life.first_success_tick is None else ticks-life.first_success_tick,
+@@ -653,7 +641,15 @@
+                         imageio.mimsave(Path(args.out)/'replay.mp4', frames, fps=20)
+                     response = {'result': result, 'frames': len(frames)}
+                 else:
+-                    assert msg['cmd'] == 'step' and set(msg) == {'cmd', 'text'} and not done
++                    assert msg['cmd'] == 'step' and not done
++                    if 'commit_idle_tail' in msg:
++                        assert msg['commit_idle_tail'] is True and not CASE['idle_control']
++                        assert set(msg) == {'cmd', 'text', 'commit_idle_tail'}
++                        idle_commitment = 'model_budget'
++                    else:
++                        assert set(msg) == {'cmd', 'text'}
++                    if idle_commitment:
++                        assert msg['text'] == 'Agent_0_Action: Wait[]'
+                     start = ticks; parse_error = None; robot_job = None; reply_text = ''; robot_reply_at = None
+                     try:
+                         parsed = actions_parser([executor.agents[0]], msg['text'], None)
+@@ -745,6 +741,7 @@
+                         'awaiting_same_held_robot_release_for_audit_only': awaiting_robot_release}
+                     robot_events.append(event)
+                     response = {'obs': public_observation(), 'event': event, 'done': done,
++                                'idle_commitment_for_audit_only': idle_commitment,
+                                 'robot_done': robot_done, 'native_terminated': native_terminated,
+                                 'collection_success': collection_success, 'stop_reason': stop_reason,
+                                 'planner_view_for_audit_only': planner_view()}

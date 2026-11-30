@@ -1,0 +1,194 @@
+--- a/tools/train_surface_reactive_skill_worker_v1.py
++++ b/tools/train_surface_reactive_skill_worker_v1.py
+@@ -21,7 +21,7 @@
+ ROLE_AUDIT = {'human_goal_indices_for_audit_only': list(HUMAN_GOALS),
+               'robot_goal_indices_for_audit_only': list(ROBOT_GOALS)}
+ TRAIN_IDS = tuple(EPISODE_GOAL_COUNTS)
+-PROTOCOL = 'household_long_role_assigned_v1'
++PROTOCOL = 'household_handoff_stage_dag_v1'
+ SELF = 'tools/train_surface_reactive_skill_worker_v1.py'
+ ORIGINAL_WORKER = 'tools/eval_reactive_skill_worker.py'
+ ORIGINAL_WORKER_SHA = 'efb84d57ef510bdea26711ddd665600b68086db34bc80a13085d8969b145a0df'
+@@ -300,6 +300,27 @@
+                         queue_metadata[uid].append({'kind': 'barrier', 'group': group_index})
+                 return result
+ 
++            resolve = scripted.prop_res.construct_rearrange_from_propositions
++            def resolve_surface_actions(propositions, constraints, groups, dependencies, graph, temporal):
++                actions, groups = resolve(propositions, constraints, groups, dependencies, graph, temporal)
++                for action in actions:
++                    prop = propositions[action.prop_ind]
++                    if prop.function_name != 'is_on_top' or action.preposition == 'on':
++                        continue
++                    # PARTNR falls back to 'within' for an interior-only furniture sample.
++                    # Select an explicitly allowed item with a real 'on' surface before
++                    # PARTNR expands that action into its ordinary navigation/open skills.
++                    for handle in prop.args['receptacle_handles']:
++                        furniture = graph.get_node_from_sim_handle(handle)
++                        if any(rel == 'joint' and node.get_property('type') == 'on'
++                               for node, rel in graph.get_neighbors(furniture).items()):
++                            action.to, action.preposition = furniture.name, 'on'
++                            break
++                    else:
++                        raise ValueError(f"No native top surface among allowed targets for {action.obj}")
++                return actions, groups
++
++            scripted.prop_res.construct_rearrange_from_propositions = resolve_surface_actions
+             scripted.prop_res.assign_dag = balanced; scripted.get_plan_dag(env.full_world_graph)
+             queues = scripted.actions_per_agent
+             assert all(len(queues[uid]) == len(queue_metadata[uid]) for uid in (0, 1))
+@@ -343,7 +364,15 @@
+         human_block_active = None; latched_human_block = None; completed_human_blocks = []
+         frozen_robot_release_id = None; frozen_robot_release_handle = None; frozen_robot_release_name = None
+         robot_release_attempts = 0; robot_release_job_ids = []; awaiting_robot_release = False
+-        scheduler = OrderedAllGoalScheduler(catalog, order=args.human_order)
++        from hri_hard_stages import HardStages
++        from hri_hard_human import HardHumanScheduler
++        class HouseholdScheduler(HardHumanScheduler, OrderedAllGoalScheduler):
++            pass
++        ledger = HardStages(CASE['stages'], catalog, env.full_world_graph, env.sim)
++        scheduler = HouseholdScheduler(ledger, CASE['human_stage_order'], catalog)
++        for block in scheduler.blocks:
++            block_metadata[block['block_id']] = {'stage': block['stage_id'], 'proposition': block['proposition_index'],
++                'agent': 1, 'object_names': block['object_names'], 'primitive_count': len(block['actions'])}
+         scheduler_events = []
+         idle_commitment = 'idle_control' if CASE['idle_control'] else None
+         last_scheduler_decision_signature = None
+@@ -384,10 +413,10 @@
+                 jobs[pending[0]]['skill_tuple'][0] if 0 in pending else None,
+                 jobs[pending[0]]['expected_object_handle'] if 0 in pending else None)
+             human_claims = {agents[1]['held_object_handle']}-{None}
+-            if scheduler.active is not None: human_claims.add(catalog[scheduler.active]['object_handle'])
++            if scheduler.active is not None: human_claims.add(scheduler.blocks[scheduler.active]['object_handle'])
+             return {'t': ticks, 'agents': agents, 'objects': objects, 'native_goal_flags': flags,
+                     'current_claim_handles_for_audit_only': {'robot': sorted(robot_claims), 'human': sorted(human_claims)},
+-                    'human_active_block_for_audit_only': None if scheduler.active is None else catalog[scheduler.active]['block_id'],
++                    'human_active_block_for_audit_only': None if scheduler.active is None else scheduler.blocks[scheduler.active]['block_id'],
+                     'official_metrics': scalars(), 'pending_job_ids': {str(uid): job for uid, job in pending.items()},
+                     'proposition_first_satisfied_at': [int(value) for value in tracker['proposition_satisfied_at']],
+                     'current_proposition_satisfied': [bool(p.is_satisfied) for p in tracker['state_sequence'][-1]]
+@@ -408,6 +437,9 @@
+             value = env.sim.agents_mgr[uid].grasp_mgr.snap_idx
+             return None if value is None else env.sim.get_rigid_object_manager().get_object_handle_by_id(int(value))
+ 
++        def observe_grippers():
++            ledger.observe(ticks, {uid: held_handle(uid) for uid in (0, 1)}, jobs, pending)
++
+         def current_robot_claims():
+             return observed_robot_claims(held_handle(0),
+                 jobs[pending[0]]['skill_tuple'][0] if 0 in pending else None,
+@@ -422,18 +454,18 @@
+                     target_position=[float(x) for x in get_obj_from_handle(env.sim, block['target_handle']).translation])
+                 blocks.append(row)
+             human_claims = {held_handle(1)}-{None}
+-            if scheduler.active is not None: human_claims.add(catalog[scheduler.active]['object_handle'])
++            if scheduler.active is not None: human_claims.add(scheduler.blocks[scheduler.active]['object_handle'])
+             return {'t': ticks, 'blocks': blocks,
+                 'claims': {'robot_object_handles': sorted(current_robot_claims()), 'human_object_handles': sorted(human_claims)},
+                 'agents': [{'uid': row['uid'], 'position': row['base_position'], 'held_object_id': row['held_object_id']}
+                            for row in state['agents']],
+-                'human_active_block_id': None if scheduler.active is None else catalog[scheduler.active]['block_id']}
++                'human_active_block_id': None if scheduler.active is None else scheduler.blocks[scheduler.active]['block_id']}
+ 
+         def latch():
+             nonlocal first_success_snapshot, latch_jobs, latched_human_block
+             nonlocal frozen_robot_release_id, frozen_robot_release_handle, frozen_robot_release_name
+             previous = life.first_success_tick
+-            life.observe(ticks, bool(metrics()['task_state_success']))
++            life.observe(ticks, ledger.complete() and bool(metrics()['task_state_success']))
+             if previous is None and life.first_success_tick is not None:
+                 latch_jobs = list(pending.values()); first_success_snapshot = snapshot()
+                 latched_human_block = human_block_active
+@@ -504,7 +536,7 @@
+                     signature = (tuple(complete), tuple(sorted(claims)), selected,
+                                  tuple(sorted(scheduler.attempts.items())), held_handle(1))
+                     if selected is not None:
+-                        block = catalog[selected]; human_block_active = block['block_id']
++                        block = scheduler.blocks[selected]; human_block_active = block['block_id']
+                         scheduler_events.append({'kind': 'human_block_selected', 't': ticks,
+                             'block_id': block['block_id'], 'attempt': scheduler.attempts[block['block_id']],
+                             'current_goal_complete': complete, 'current_robot_claim_handles': sorted(claims),
+@@ -518,7 +550,7 @@
+                 entry = scheduler.entry()
+                 if entry is None: return
+             else: return
+-            action = catalog[scheduler.active]['actions'][entry['primitive_index']]
++            action = scheduler.blocks[scheduler.active]['actions'][entry['primitive_index']]
+             assign(1, action[0], action[1], entry)
+ 
+         def strict_stop():
+@@ -545,12 +577,9 @@
+             awaiting_robot_release = False
+             reason = life.stop(ticks, {uid: jobs[j]['started_at'] for uid, j in pending.items()}, released,
+                                bool(metrics()['task_state_success']), acknowledged, native_terminated)
+-            if (reason is None and idle_commitment and not pending and scheduler.active is None
+-                    and released and acknowledged and life.first_success_tick is None):
+-                flags = state['native_goal_flags']
+-                if (all(flags[i]['raw_satisfied'] is True and flags[i]['satisfied'] for i in HUMAN_GOALS)
+-                        and any(not flags[i]['satisfied'] or flags[i]['raw_satisfied'] is False for i in ROBOT_GOALS)):
+-                    reason = idle_commitment + '_human_work_complete'
++            if (reason is None and idle_commitment and ticks >= 120 and not pending and scheduler.active is None
++                    and released and acknowledged and not scheduler.available() and life.first_success_tick is None):
++                reason = idle_commitment + '_human_quiescent'
+             if reason:
+                 goals = current_goal_status(state['native_goal_flags'])
+                 if reason == 'drained_success' and not goals['raw_available']:
+@@ -562,10 +591,11 @@
+             return reason
+ 
+         with contextlib.redirect_stdout(sys.stderr):
++            observe_grippers()
+             initial = snapshot(); assert initial['official_metrics']['num_steps'] == 0
+             initial_obs = public_observation()
+             latch()
+-        emit({**ROLE_AUDIT, 'ready': True, 'obs': initial_obs, 'initial_metrics': initial['official_metrics'],
++        emit({**ROLE_AUDIT, 'stage_status_for_audit_only': ledger.rows, 'ready': True, 'obs': initial_obs, 'initial_metrics': initial['official_metrics'],
+               'initial_native_audit': initial, 'human_plan_for_audit_only': queues[1],
+               'resolver_barrier_propositions_for_audit_only': barriers,
+               'balanced_assignment_for_audit_only': assignment_audit,
+@@ -631,11 +661,17 @@
+                         human_order_for_audit_only=args.human_order,
+                         human_scheduler_direction=scheduler.direction,
+                         human_scheduler_attempt_counts=scheduler.attempts,
+-                        human_scheduler_active_block=None if scheduler.active is None else catalog[scheduler.active]['block_id'],
++                        human_scheduler_active_block=None if scheduler.active is None else scheduler.blocks[scheduler.active]['block_id'],
+                         human_scheduler_blocked_reason=scheduler.blocked,
+                         original_agent_queues_for_audit_only=queues, full_current_planner_view_for_audit_only=planner_view(),
+                         old_human_queue_metadata_is_original_reference_only=True,
+                         observation_scope_for_audit_only='full_world_graph')
++                    result.update(stage_status_for_audit_only=ledger.rows, stage_release_events=ledger.events,
++                        stage_complete=ledger.complete(),
++                        collaboration_success=collection_success and ledger.complete(),
++                        physical_final_success=bool(native_success and all_terminal_acks(jobs.values()) and not pending
++                            and result['all_released'] and result['current_goal_status']['tracked_all_true']
++                            and result['current_goal_status']['raw_all_true']))
+                     if frames:
+                         import imageio
+                         imageio.mimsave(Path(args.out)/'replay.mp4', frames, fps=20)
+@@ -671,7 +707,9 @@
+                         latch(); next_human()
+                         actions = {uid: tuple(jobs[j]['skill_tuple']) for uid, j in pending.items()}
+                         executor.last_high_level_actions = dict(actions)
++                        observe_grippers()
+                         low, replies = executor.process_high_level_actions(actions, env.get_observations()) if actions else ({}, {})
++                        observe_grippers()
+                         for uid, text in replies.items():
+                             if not text or uid not in pending:
+                                 continue
+@@ -711,6 +749,7 @@
+                         obs, _, native_done, _ = env.step(low); env.batch = env.parse_observations(obs)
+                         ticks += 1; native_terminated = bool(np.asarray(native_done).any())
+                         assert int(metrics()['num_steps']) == ticks
++                        observe_grippers()
+                         tick_trace.append(snapshot())
+                         if ticks % 8 == 0:
+                             images = camera_images(env.batch)
+@@ -740,7 +779,7 @@
+                         'collection_success_after': collection_success, 'stop_reason': stop_reason,
+                         'awaiting_same_held_robot_release_for_audit_only': awaiting_robot_release}
+                     robot_events.append(event)
+-                    response = {'obs': public_observation(), 'event': event, 'done': done,
++                    response = {'stage_status_for_audit_only': ledger.rows, 'obs': public_observation(), 'event': event, 'done': done,
+                                 'idle_commitment_for_audit_only': idle_commitment,
+                                 'robot_done': robot_done, 'native_terminated': native_terminated,
+                                 'collection_success': collection_success, 'stop_reason': stop_reason,

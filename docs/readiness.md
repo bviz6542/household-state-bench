@@ -1,0 +1,45 @@
+# Readiness and release gates
+
+The repository is a benchmark **research preview**, not a newly validated native
+evaluation release. This status is intentional and machine-readable in the
+refined blueprints (`native_ready: false`, `seed: null`).
+
+## Implemented and checked on CPU
+
+- Five refined task/asset definitions with the pinned final-state protocol.
+- Exact public/private projection boundaries and complete action menus.
+- Blueprint compilation, consistency validation, and portable packaging.
+- Asset source/hash/rights inventory; unchanged source runtime provenance.
+
+CPU validation cannot establish geometric feasibility or task success.
+
+## Required before a refined native evaluation
+
+1. Bind the new objects to actual native instance handles and metadata categories.
+2. Author full initial poses and exact support/receptacle bindings. Check COM,
+   collision bounds, released support, and non-overlap without silently resizing
+   or replacing an object to obtain success.
+3. Check every relevant destination, robot/human approach, navigation, grasp and
+   release. Initial-support labels alone are insufficient.
+4. Check real packing geometry, non-overlap, current native `is_inside`, exact
+   contents, and the carried-bin relation. A closed bag scan is never a container.
+5. Execute and preserve a successful new native reference. The privileged
+   reference's access to the private human plan must be disclosed.
+6. Freeze the authored episode dataset, source and asset hashes, model revision,
+   decoding settings, initial/camera pairing, budgets and fresh seeds before a
+   model evaluation. Require actual owned-process exit before a subsequent job.
+
+No seed is assigned by this preview. Do not replay consumed historical evaluation
+seeds as development attempts or inherit historical scores into the refined suite.
+
+## Evaluation reporting
+
+Report current physical-goal success, actual ACK/identity/grasp/release evidence,
+termination reason, and native elapsed ticks. Keep successful, failed,
+unsupported, and infrastructure-interrupted attempts distinct. Compare completion
+time only for matched successful pairs; deadline ticks are not successful
+completion times. Include ties and negative help.
+
+This repository does not establish generalization to unseen homes, tasks or real
+humans, a visual contribution, RL gains, contact dynamics, or superiority over
+Habitat 3.0/PARTNR. No new training is part of repository creation.

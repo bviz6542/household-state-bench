@@ -1,0 +1,410 @@
+[
+  {
+    "id": "9501",
+    "slug": "family-trip-distinct-bags",
+    "title": "가족 여행 준비 · 네 종류 가방과 두 열린 준비함",
+    "ultimate_ko": "활동·세면 물품을 두 열린 함에 정확히 나누고, 일반 배낭·캐리어·음식 가방·세면 가방을 출발 점검대에 모은다.",
+    "ultimate_en": "Pack the activity and personal-care kits into the two open bins and stage the four distinct closed travel bags on the departure-check table.",
+    "context_ko": "배낭·캐리어·음식 가방·세면 가방은 실제로 다른 일반 물체다. 이 과제에서 내용물을 담는 PACK 목적 용기는 파란·주황 열린 강체 함뿐이며, 닫힌 가방 내부나 내용물 숨김은 사용하지 않는다. 모든 일반 물체의 공개 MOVE/PACK 후보는 원래 프로토콜대로 유지한다.",
+    "items": [
+      "notebooks",
+      "crayons",
+      "game",
+      "conditioner_tube",
+      "boxed_cleanser",
+      "boxed_moisturizer",
+      "backpack",
+      "suitcase",
+      "lunch_cooler",
+      "toiletry_bag"
+    ],
+    "bins": [
+      {
+        "id": "bin_1",
+        "members": [
+          "notebooks",
+          "crayons",
+          "game"
+        ],
+        "target": "bench_51"
+      },
+      {
+        "id": "bin_2",
+        "members": [
+          "conditioner_tube",
+          "boxed_cleanser",
+          "boxed_moisturizer"
+        ],
+        "target": "table_30"
+      }
+    ],
+    "loose": [
+      [
+        "backpack",
+        "table_32"
+      ],
+      [
+        "suitcase",
+        "table_32"
+      ],
+      [
+        "lunch_cooler",
+        "table_32"
+      ],
+      [
+        "toiletry_bag",
+        "table_32"
+      ]
+    ],
+    "human": [
+      "PACK notebooks bin_1",
+      "MOVE lunch_cooler table_32",
+      "PACK conditioner_tube bin_2",
+      "MOVE toiletry_bag table_32"
+    ],
+    "initial_supports": {
+      "notebooks": "chest_of_drawers_61",
+      "crayons": "table_13",
+      "game": "stand_55",
+      "conditioner_tube": "washer_dryer_12",
+      "boxed_cleanser": "table_37",
+      "boxed_moisturizer": "table_37",
+      "backpack": "table_22",
+      "suitcase": "bench_49",
+      "lunch_cooler": "counter_19",
+      "toiletry_bag": "bench_48",
+      "bin_1": "table_10",
+      "bin_2": "table_32"
+    }
+  },
+  {
+    "id": "9502",
+    "slug": "two-person-dinner-state",
+    "title": "두 사람 저녁상 · 식기와 서빙·정리함",
+    "ultimate_ko": "두 사람의 접시·숟가락과 준비된 음식 용기를 식탁에 놓고 서빙·정리 용품을 서로 다른 열린 함에 정리한다.",
+    "ultimate_en": "Set two places with real plates and spoons, a prepared casserole and bread; complete the separate serving and cleanup kits.",
+    "context_ko": "이미 준비된 음식과 식기의 최종 배치를 평가한다. 로컬 저녁 시연에서 검증한 접시·숟가락·빵 에셋을 재사용하되 세척·손질·조리·전달 순서를 성공 전제에 넣지 않는다. 캐서롤은 원본 프로토콜 에셋의 실제 이름을 유지한다.",
+    "items": [
+      "casserole",
+      "plate_1",
+      "plate_2",
+      "spoon_1",
+      "spoon_2",
+      "bread",
+      "bowl",
+      "mill",
+      "soap",
+      "sponges"
+    ],
+    "bins": [
+      {
+        "id": "bin_1",
+        "members": [
+          "bowl",
+          "mill"
+        ],
+        "target": "table_30"
+      },
+      {
+        "id": "bin_2",
+        "members": [
+          "soap",
+          "sponges"
+        ],
+        "target": "bench_48"
+      }
+    ],
+    "loose": [
+      [
+        "casserole",
+        "table_32"
+      ],
+      [
+        "plate_1",
+        "table_32"
+      ],
+      [
+        "plate_2",
+        "table_32"
+      ],
+      [
+        "spoon_1",
+        "table_32"
+      ],
+      [
+        "spoon_2",
+        "table_32"
+      ],
+      [
+        "bread",
+        "table_32"
+      ]
+    ],
+    "human": [
+      "MOVE plate_1 table_32",
+      "PACK mill bin_1",
+      "MOVE spoon_1 table_32",
+      "PACK sponges bin_2"
+    ],
+    "initial_supports": {
+      "casserole": "counter_19",
+      "plate_1": "counter_53",
+      "plate_2": "counter_19",
+      "spoon_1": "counter_53",
+      "spoon_2": "counter_19",
+      "bread": "shelves_26",
+      "bowl": "counter_19",
+      "mill": "counter_53",
+      "soap": "bench_48",
+      "sponges": "table_37",
+      "bin_1": "table_10",
+      "bin_2": "table_32"
+    }
+  },
+  {
+    "id": "9503",
+    "slug": "guest-stay-care-kits",
+    "title": "손님 숙박: 욕실·침실 용품을 나눠 준비",
+    "ultimate_ko": "손님용 욕실과 침실을 준비하면서 세면용품과 화장대 제품을 서로 다른 운반함으로 정리한다.",
+    "ultimate_en": "Prepare the guest wash area and bedroom using separate wash and skincare kits, with loose bedside supplies in place and figurines stored away.",
+    "context_ko": "실제 포장 제품 이름과 용도를 유지한다. 세면용 머그와 비누는 욕실 운반함, 두 화장품 상자는 침실 운반함에 담는다. 피규어는 원래 보관 위치에 남긴다. 기존 정확한 제품명·원자 목표를 유지한다. 세면·피부관리 동작 자체는 평가하지 않는다.",
+    "items": [
+      "soap",
+      "rinse",
+      "cream",
+      "serum",
+      "basket",
+      "sponges",
+      "glass",
+      "notebooks",
+      "panda",
+      "orange"
+    ],
+    "bins": [
+      {
+        "id": "bin_1",
+        "members": [
+          "soap",
+          "rinse"
+        ],
+        "target": "bench_48"
+      },
+      {
+        "id": "bin_2",
+        "members": [
+          "cream",
+          "serum"
+        ],
+        "target": "table_22"
+      }
+    ],
+    "loose": [
+      [
+        "basket",
+        "table_37"
+      ],
+      [
+        "sponges",
+        "counter_19"
+      ],
+      [
+        "glass",
+        "table_13"
+      ],
+      [
+        "notebooks",
+        "table_13"
+      ],
+      [
+        "panda",
+        "stand_55"
+      ],
+      [
+        "orange",
+        "chest_of_drawers_61"
+      ]
+    ],
+    "human": [
+      "PACK soap bin_1",
+      "MOVE basket table_37",
+      "PACK cream bin_2",
+      "MOVE glass table_13"
+    ],
+    "initial_supports": {
+      "soap": "chair_17",
+      "rinse": "washer_dryer_12",
+      "cream": "chair_20",
+      "serum": "chair_20",
+      "basket": "cabinet_39",
+      "sponges": "cabinet_39",
+      "glass": "couch_18",
+      "notebooks": "chest_of_drawers_61",
+      "panda": "stand_55",
+      "orange": "chest_of_drawers_61",
+      "bin_1": "table_10",
+      "bin_2": "table_32"
+    }
+  },
+  {
+    "id": "9504",
+    "slug": "drawing-session-and-return-kit",
+    "title": "그림 활동: 사용할 도구를 모으고 안 쓸 물건은 따로 정리",
+    "ultimate_ko": "그림 활동에 필요한 도구와 관찰 모형을 준비하고 쓰지 않는 놀이·사무용품을 정리한다.",
+    "ultimate_en": "Set up a drawing session with a packed drawing kit and the panda model on display; separately pack unused play items and restore the other supplies.",
+    "context_ko": "판다만 관찰 자리에 놓고 주황 피규어와 게임기는 따로 보관한다. 책·노트·크레용은 열린 운반함에 넣으며 실제 그림 그리기 동작은 요구하지 않는다. 기존 어린이 만들기 책을 일반 요리·독서 책으로 바꾸지 않는다. 실제 그림 그리기를 성공 조건으로 추가하지 않는다.",
+    "items": [
+      "book",
+      "crayons",
+      "notebooks",
+      "panda",
+      "orange",
+      "game",
+      "frame",
+      "tray",
+      "sponges",
+      "ink"
+    ],
+    "bins": [
+      {
+        "id": "bin_1",
+        "members": [
+          "book",
+          "crayons",
+          "notebooks"
+        ],
+        "target": "table_32"
+      },
+      {
+        "id": "bin_2",
+        "members": [
+          "orange",
+          "game"
+        ],
+        "target": "chest_of_drawers_61"
+      }
+    ],
+    "loose": [
+      [
+        "panda",
+        "table_46"
+      ],
+      [
+        "frame",
+        "shelves_26"
+      ],
+      [
+        "tray",
+        "table_10"
+      ],
+      [
+        "sponges",
+        "bench_48"
+      ],
+      [
+        "ink",
+        "stand_55"
+      ]
+    ],
+    "human": [
+      "PACK crayons bin_1",
+      "MOVE panda table_46",
+      "PACK game bin_2",
+      "MOVE frame shelves_26"
+    ],
+    "initial_supports": {
+      "book": "chair_33",
+      "crayons": "table_50",
+      "notebooks": "chest_of_drawers_61",
+      "panda": "stand_55",
+      "orange": "chest_of_drawers_61",
+      "game": "table_13",
+      "frame": "table_50",
+      "tray": "bench_44",
+      "sponges": "cabinet_39",
+      "ink": "couch_18",
+      "bin_1": "table_10",
+      "bin_2": "table_32"
+    }
+  },
+  {
+    "id": "9505",
+    "slug": "real-device-workspace-state",
+    "title": "재택 작업 공간 이전 · 실제 기기와 예비품·놀이함",
+    "ultimate_ko": "실제 노트북·모니터·키보드·마우스·도킹 허브를 식탁 작업 공간에 모으고 예비품과 놀이용품을 각각 정리한다.",
+    "ultimate_en": "Arrange the actual laptop, monitor, keyboard, mouse and docking hub on the shared work table; pack spare equipment and unused play items separately.",
+    "context_ko": "노트북·모니터 받침대를 실제 기기로 대체한다. table_32는 기존 높이의 식탁이며 이번 과제의 작업대로 사용한다. 새 책상·의자·열림 노트북은 추가 평가 물체로 넣지 않는다. 저장·닫기·설치·전원·배선·타이핑 확인은 새 명령이나 완료 전제가 아니다.",
+    "items": [
+      "laptop",
+      "monitor",
+      "keyboard",
+      "mouse",
+      "dock",
+      "drive",
+      "ink",
+      "cable",
+      "game",
+      "crayons"
+    ],
+    "bins": [
+      {
+        "id": "bin_1",
+        "members": [
+          "drive",
+          "ink",
+          "cable"
+        ],
+        "target": "table_30"
+      },
+      {
+        "id": "bin_2",
+        "members": [
+          "game",
+          "crayons"
+        ],
+        "target": "chest_of_drawers_61"
+      }
+    ],
+    "loose": [
+      [
+        "laptop",
+        "table_32"
+      ],
+      [
+        "monitor",
+        "table_32"
+      ],
+      [
+        "keyboard",
+        "table_32"
+      ],
+      [
+        "mouse",
+        "table_32"
+      ],
+      [
+        "dock",
+        "table_32"
+      ]
+    ],
+    "human": [
+      "MOVE keyboard table_32",
+      "PACK ink bin_1",
+      "MOVE mouse table_32",
+      "PACK game bin_2"
+    ],
+    "initial_supports": {
+      "laptop": "table_22",
+      "monitor": "stand_55",
+      "keyboard": "chest_of_drawers_61",
+      "mouse": "table_13",
+      "dock": "shelves_26",
+      "drive": "table_30",
+      "ink": "chest_of_drawers_61",
+      "cable": "table_22",
+      "game": "table_13",
+      "crayons": "table_50",
+      "bin_1": "table_10",
+      "bin_2": "table_32"
+    }
+  }
+]

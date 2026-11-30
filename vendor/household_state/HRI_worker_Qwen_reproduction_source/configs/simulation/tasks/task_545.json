@@ -1,0 +1,341 @@
+{
+  "episode_id": "545",
+  "scene_id": "102817140",
+  "scene_dataset_config": "data/hssd-hab/hssd-hab-partnr.scene_dataset_config.json",
+  "additional_obj_config_paths": [
+    "data/objects/ycb/configs/",
+    "data/objects_ovmm/train_val/amazon_berkeley/configs",
+    "data/objects_ovmm/train_val/google_scanned/configs",
+    "data/objects_ovmm/train_val/hssd/configs"
+  ],
+  "start_position": [
+    0,
+    0,
+    0
+  ],
+  "start_rotation": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "info": {
+    "object_labels": {},
+    "is_train_mini": false,
+    "initial_state": [
+      {
+        "number": 1,
+        "object_classes": [
+          "handbag"
+        ],
+        "furniture_names": [
+          "bench_2"
+        ],
+        "allowed_regions": [
+          "bedroom_0"
+        ]
+      },
+      {
+        "number": 1,
+        "object_classes": [
+          "backpack"
+        ],
+        "furniture_names": [
+          "table_8"
+        ],
+        "allowed_regions": [
+          "living_room_0"
+        ]
+      },
+      {
+        "name": "common sense",
+        "excluded_object_classes": [
+          "handbag",
+          "backpack"
+        ],
+        "exclude_existing_objects": true,
+        "number": "5",
+        "common_sense_object_classes": true,
+        "location": "on",
+        "furniture_names": []
+      },
+      {
+        "template_task_number": 3
+      }
+    ],
+    "task_gen": "rearrange"
+  },
+  "ao_states": {},
+  "rigid_objs": [
+    [
+      "B00DUGZFLK.object_config.json",
+      [
+        [
+          -0.96859,
+          0.0,
+          0.24868,
+          -1.66067
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.59091
+        ],
+        [
+          -0.24868,
+          0.0,
+          -0.96859,
+          3.02075
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    [
+      "Olive_Kids_Dinosaur_Land_Lunch_Box.object_config.json",
+      [
+        [
+          -0.26665,
+          0.0,
+          0.96379,
+          -1.13654
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.62097
+        ],
+        [
+          -0.96379,
+          0.0,
+          -0.26665,
+          -0.77671
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    [
+      "B07FFSKHK4.object_config.json",
+      [
+        [
+          0.82534,
+          0.0,
+          -0.56464,
+          -13.62978
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.60333
+        ],
+        [
+          0.56464,
+          0.0,
+          0.82534,
+          -6.98088
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    [
+      "d208c35b9cb8ceb97ca64e297651f8c24c50b97a.object_config.json",
+      [
+        [
+          -0.57532,
+          0.0,
+          -0.81793,
+          -3.10797
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.9033
+        ],
+        [
+          0.81793,
+          0.0,
+          -0.57532,
+          5.02632
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    [
+      "14e43de7e803f8d42e974f35cef746dcb7b57ed9.object_config.json",
+      [
+        [
+          -0.03169,
+          0.0,
+          0.9995,
+          -4.74438
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.63836
+        ],
+        [
+          -0.9995,
+          0.0,
+          -0.03169,
+          -1.63045
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    [
+      "cd31b4fdd82a4e828ef8d81df613750a7891b2c6.object_config.json",
+      [
+        [
+          -0.78157,
+          0.0,
+          -0.62382,
+          -12.01682
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.56143
+        ],
+        [
+          0.62382,
+          0.0,
+          -0.78157,
+          5.85723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    [
+      "TOP_TEN_HI.object_config.json",
+      [
+        [
+          -0.70471,
+          0.0,
+          -0.70949,
+          -5.80965
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.99899
+        ],
+        [
+          0.70949,
+          0.0,
+          -0.70471,
+          0.73316
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ]
+  ],
+  "targets": {},
+  "markers": [],
+  "target_receptacles": [],
+  "goal_receptacles": [],
+  "name_to_receptacle": {
+    "B00DUGZFLK_:0000": "d97263f23707276962a32f4bebc880c741b15f42_:0001|receptacle_mesh_d97263f23707276962a32f4bebc880c741b15f42.0000",
+    "Olive_Kids_Dinosaur_Land_Lunch_Box_:0000": "d886d10e71a0365a725abcf139142223409f7b4f_:0000|receptacle_mesh_d886d10e71a0365a725abcf139142223409f7b4f.0000",
+    "B07FFSKHK4_:0000": "3f7e151179b654ffc659bc49f5f4c16cb1142a15_:0001|receptacle_mesh_3f7e151179b654ffc659bc49f5f4c16cb1142a15.0004",
+    "d208c35b9cb8ceb97ca64e297651f8c24c50b97a_:0000": "cd95f463e8f80aed4f5671bac25e2679cc21600f_:0000|receptacle_mesh_cd95f463e8f80aed4f5671bac25e2679cc21600f.0008",
+    "14e43de7e803f8d42e974f35cef746dcb7b57ed9_:0000": "8ac28a1a29cb5d49f55dd27dbd06d7f3749db356_:0000|receptacle_mesh_8ac28a1a29cb5d49f55dd27dbd06d7f3749db356.0000",
+    "cd31b4fdd82a4e828ef8d81df613750a7891b2c6_:0000": "3346a053b16ea56b11251b933e6fbc3e54749d10_:0000|receptacle_mesh_3346a053b16ea56b11251b933e6fbc3e54749d10.0000",
+    "TOP_TEN_HI_:0000": "61d4155613cdff2e36558a2c210452232eea676f_:0000|Dresser0017_receptacle_mesh.0000"
+  },
+  "instruction": "Move the handbag to the living room table, and put the backpack on the bedroom bench.",
+  "evaluation_propositions": [
+    {
+      "function_name": "is_on_top",
+      "args": {
+        "object_handles": [
+          "B00DUGZFLK_:0000"
+        ],
+        "receptacle_handles": [
+          "0239c03b6896e4e4fad328885cf078995c913046_:0000",
+          "925f48efff312862677c9517a8ec0faba4909570_part_1_:0000",
+          "d886d10e71a0365a725abcf139142223409f7b4f_:0000",
+          "d886d10e71a0365a725abcf139142223409f7b4f_:0001"
+        ],
+        "number": 1,
+        "is_same_receptacle": false
+      }
+    },
+    {
+      "function_name": "is_on_top",
+      "args": {
+        "object_handles": [
+          "Olive_Kids_Dinosaur_Land_Lunch_Box_:0000"
+        ],
+        "receptacle_handles": [
+          "c0b50a7f924f4738899cebd17412dc364bcfaf3e_:0000",
+          "d97263f23707276962a32f4bebc880c741b15f42_:0001"
+        ],
+        "number": 1,
+        "is_same_receptacle": false
+      }
+    }
+  ],
+  "evaluation_proposition_dependencies": [],
+  "evaluation_constraints": [
+    {
+      "type": "TemporalConstraint",
+      "args": {
+        "dag_edges": [],
+        "n_propositions": 2
+      }
+    },
+    {
+      "type": "TerminalSatisfactionConstraint",
+      "args": {
+        "proposition_indices": [
+          0,
+          1
+        ],
+        "n_propositions": null
+      }
+    }
+  ],
+  "object_states": {}
+}

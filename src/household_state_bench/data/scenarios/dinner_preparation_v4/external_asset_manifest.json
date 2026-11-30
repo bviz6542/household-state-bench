@@ -1,0 +1,508 @@
+{
+  "schema": "dinner_v4_external_asset_receipt_manifest_v1",
+  "status": "SOURCE_RECEIPTS_ONLY_NO_NEW_IMPORTED_MESH_COPY",
+  "source_repo": "ai-habitat/OVMM_objects",
+  "source_revision": "e69d754e7256f6f906a5d553f79ad38edc37e462",
+  "source_asset_manifest_original_project_path": "artifacts/dinner_prep_v1/assets/manifest.json",
+  "source_asset_manifest_sha256": "a1807445cf2e7ae844a43cbb52b0fb1856e667e877fada1eeb384acdce27b8b9",
+  "source_asset_root_resolution": "Bind an externally available project workspace root; original_project_relative_path is relative to it, not to this checkout.",
+  "used_template_count": 5,
+  "required_template_dependency_file_count": 17,
+  "templates": [
+    {
+      "key": "bread",
+      "template": "Bread_5",
+      "category": "bread",
+      "instance_ids": [
+        "bread_side"
+      ],
+      "config_relative_to_source_asset_root": "files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json",
+      "dependency_file_keys": [
+        "train_val/ai2thorhab/assets/collision_meshes/Bread_5.glb",
+        "train_val/ai2thorhab/assets/objects/Bread_5.glb",
+        "train_val/ai2thorhab/configs/objects/Bread_5.object_config.json"
+      ],
+      "source_family": "AI2-THOR-derived assets distributed in OVMM",
+      "recorded_terms": "Individual file license not declared in the preparation receipt; consult underlying collection terms before new redistribution",
+      "new_mesh_copied": false,
+      "new_native_validated": false
+    },
+    {
+      "key": "spoon",
+      "template": "Spoon_1",
+      "category": "spoon",
+      "instance_ids": [
+        "spoon_1",
+        "spoon_2"
+      ],
+      "config_relative_to_source_asset_root": "files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json",
+      "dependency_file_keys": [
+        "train_val/ai2thorhab/assets/collision_meshes/Spoon_1.glb",
+        "train_val/ai2thorhab/assets/objects/Spoon_1.glb",
+        "train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json"
+      ],
+      "source_family": "AI2-THOR-derived assets distributed in OVMM",
+      "recorded_terms": "Individual file license not declared in the preparation receipt; consult underlying collection terms before new redistribution",
+      "new_mesh_copied": false,
+      "new_native_validated": false
+    },
+    {
+      "key": "plate",
+      "template": "Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring",
+      "category": "plate",
+      "instance_ids": [
+        "plate_1",
+        "plate_2"
+      ],
+      "config_relative_to_source_asset_root": "files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+      "dependency_file_keys": [
+        "train_val/google_scanned/assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj",
+        "train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.mtl",
+        "train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj",
+        "train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/texture.png",
+        "train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json"
+      ],
+      "source_family": "Google Scanned Objects",
+      "recorded_terms": "GSO CC BY 4.0 source family; preserve source attribution",
+      "new_mesh_copied": false,
+      "new_native_validated": false
+    },
+    {
+      "key": "tomato",
+      "template": "Tomato_1",
+      "category": "tomato",
+      "instance_ids": [
+        "tomato_a",
+        "tomato_b"
+      ],
+      "config_relative_to_source_asset_root": "files/train_val/ai2thorhab/configs/objects/Tomato_1.object_config.json",
+      "dependency_file_keys": [
+        "train_val/ai2thorhab/assets/collision_meshes/Tomato_1.glb",
+        "train_val/ai2thorhab/assets/objects/Tomato_1.glb",
+        "train_val/ai2thorhab/configs/objects/Tomato_1.object_config.json"
+      ],
+      "source_family": "AI2-THOR-derived assets distributed in OVMM",
+      "recorded_terms": "Individual file license not declared in the preparation receipt; consult underlying collection terms before new redistribution",
+      "new_mesh_copied": false,
+      "new_native_validated": false
+    },
+    {
+      "key": "potato",
+      "template": "Potato_1",
+      "category": "potato",
+      "instance_ids": [
+        "potato"
+      ],
+      "config_relative_to_source_asset_root": "files/train_val/ai2thorhab/configs/objects/Potato_1.object_config.json",
+      "dependency_file_keys": [
+        "train_val/ai2thorhab/assets/collision_meshes/Potato_1.glb",
+        "train_val/ai2thorhab/assets/objects/Potato_1.glb",
+        "train_val/ai2thorhab/configs/objects/Potato_1.object_config.json"
+      ],
+      "source_family": "AI2-THOR-derived assets distributed in OVMM",
+      "recorded_terms": "Individual file license not declared in the preparation receipt; consult underlying collection terms before new redistribution",
+      "new_mesh_copied": false,
+      "new_native_validated": false
+    }
+  ],
+  "files": [
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/assets/collision_meshes/Bread_5.glb",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/assets/collision_meshes/Bread_5.glb",
+      "bytes": 150120,
+      "sha256": "dd103672e7c9d137f778e7c09c076af66dab7aaba1d2f68664351e907edb4feb",
+      "official_oid": "dd103672e7c9d137f778e7c09c076af66dab7aaba1d2f68664351e907edb4feb",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/collision_meshes/Bread_5.glb"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/assets/collision_meshes/Potato_1.glb",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/assets/collision_meshes/Potato_1.glb",
+      "bytes": 165680,
+      "sha256": "7cdc9b0aa81c12c1999bdbe8214d818ebc680351a4c80895b5487bdaf2b74e44",
+      "official_oid": "7cdc9b0aa81c12c1999bdbe8214d818ebc680351a4c80895b5487bdaf2b74e44",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/assets/collision_meshes/Spoon_1.glb",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/assets/collision_meshes/Spoon_1.glb",
+      "bytes": 20916,
+      "sha256": "7f3d0e215d0106c53a528a7983cac756648be32e081151c40f33cb64d4dc0489",
+      "official_oid": "7f3d0e215d0106c53a528a7983cac756648be32e081151c40f33cb64d4dc0489",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/collision_meshes/Spoon_1.glb"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/assets/collision_meshes/Tomato_1.glb",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/assets/collision_meshes/Tomato_1.glb",
+      "bytes": 117296,
+      "sha256": "822f9c8cef841f22c6801dc08972c98629e1446610f0c9f6e6c4903a372fc7f3",
+      "official_oid": "822f9c8cef841f22c6801dc08972c98629e1446610f0c9f6e6c4903a372fc7f3",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/assets/objects/Bread_5.glb",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/assets/objects/Bread_5.glb",
+      "bytes": 48980,
+      "sha256": "dc4c0a76020bb17f68108f29e2e2ea4872112014bd522ff3b0fd1a25bc0ca716",
+      "official_oid": "dc4c0a76020bb17f68108f29e2e2ea4872112014bd522ff3b0fd1a25bc0ca716",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/objects/Bread_5.glb"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/assets/objects/Potato_1.glb",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/assets/objects/Potato_1.glb",
+      "bytes": 75280,
+      "sha256": "3f9c339cb18e9283541bced0c263bc57a8eb52a6c8d8faedddb29ddaa4f49aa3",
+      "official_oid": "3f9c339cb18e9283541bced0c263bc57a8eb52a6c8d8faedddb29ddaa4f49aa3",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/assets/objects/Spoon_1.glb",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/assets/objects/Spoon_1.glb",
+      "bytes": 23404,
+      "sha256": "1e55099af4c83d00403565a8797214db6efc83e31e269294fef799e38e590207",
+      "official_oid": "1e55099af4c83d00403565a8797214db6efc83e31e269294fef799e38e590207",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/ai2thorhab/assets/objects/Spoon_1.glb"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/assets/objects/Tomato_1.glb",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/assets/objects/Tomato_1.glb",
+      "bytes": 39924,
+      "sha256": "27e5fe90ca8138bf53ab0ef02bee0965a3ce2d7fa1daeb29033b26f1611fa175",
+      "official_oid": "27e5fe90ca8138bf53ab0ef02bee0965a3ce2d7fa1daeb29033b26f1611fa175",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json",
+      "bytes": 245,
+      "sha256": "b8468a6b8771469f306986ac466b57b2670c40be520db2a067289fa94e1b73e0",
+      "official_oid": "6a60412d470c9d3551246cb852419e395604ba6e",
+      "verified_by": "official_git_blob_sha1",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/configs/objects/Potato_1.object_config.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/configs/objects/Potato_1.object_config.json",
+      "bytes": 248,
+      "sha256": "1295d9d35b3c6b536726ff500d4abb0ba791507e1d96d041a57fb2c2a54178a8",
+      "official_oid": "077ea9a9d34ecfc3c2816c7dc0a8ba34a068228d",
+      "verified_by": "official_git_blob_sha1",
+      "same_sha_existing_repository_paths": [],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json",
+      "bytes": 246,
+      "sha256": "eaf5e8381b72d5dbcef9e462e5164830b9d0d9861f1c5f7c03672005a9cc5b8b",
+      "official_oid": "fe99dbdbbe21c7a1952f17f4fdd1726ca680c61c",
+      "verified_by": "official_git_blob_sha1",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/ai2thorhab/configs/objects/Tomato_1.object_config.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/ai2thorhab/configs/objects/Tomato_1.object_config.json",
+      "bytes": 247,
+      "sha256": "c2decd8c70c0253a455c4faf936c55f078324dc2588fbff332295fe92c478dc0",
+      "official_oid": "b23b04122c8fc3b7ce00e5f967ce7f7b11590562",
+      "verified_by": "official_git_blob_sha1",
+      "same_sha_existing_repository_paths": [],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/google_scanned/assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/google_scanned/assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj",
+      "bytes": 44431,
+      "sha256": "bd5565e47d6f4472aa43545c2d879fa896fa836016a7be13a6b47850ef5e8d27",
+      "official_oid": "afaac9ffc50cbb067449fd0868d9b59cf49aedf7",
+      "verified_by": "official_git_blob_sha1",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/google_scanned/assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.mtl",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.mtl",
+      "bytes": 395,
+      "sha256": "084dae18d8c79ee451db414392e96e018a64df2baab732e5a157b6cadff1c549",
+      "official_oid": "eda09559cf2dc99c08e3aa04e5698053bd0ab390",
+      "verified_by": "official_git_blob_sha1",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.mtl"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj",
+      "bytes": 297757,
+      "sha256": "5ec42f48b0b6805d3803860b932cb8013e069fda208117c17d7f09aaeb6790d4",
+      "official_oid": "97e8080b0720239af2245dfebf575fddd64fb30b",
+      "verified_by": "official_git_blob_sha1",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/texture.png",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/texture.png",
+      "bytes": 45345,
+      "sha256": "ad7ade267cbf0f5f8e9d6db01cfa81d9d9448006744214e220fa3a6cc4f36889",
+      "official_oid": "ad7ade267cbf0f5f8e9d6db01cfa81d9d9448006744214e220fa3a6cc4f36889",
+      "verified_by": "official_lfs_sha256",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/google_scanned/assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/texture.png"
+      ],
+      "copied_here": false
+    },
+    {
+      "source_asset_root_relative_path": "files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v1/assets/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+      "bytes": 500,
+      "sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+      "official_oid": "36f1f8eb9080fd923e69289fff553ec73db8ab1b",
+      "verified_by": "official_git_blob_sha1",
+      "same_sha_existing_repository_paths": [
+        "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json"
+      ],
+      "copied_here": false
+    }
+  ],
+  "unused_source_template_not_required": "bowl: Cole_Hardware_Bowl_Scirocco_YellowBlue",
+  "procedural_visual_files": [
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/board/cutting_board.mtl",
+      "path_relative_to_historical_visual_assets": "board/cutting_board.mtl",
+      "bytes": 87,
+      "sha256": "291b801769ca046f71083d48498f35fb7b38a94f568383bb485ced4746c3284a",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/board/cutting_board.obj",
+      "path_relative_to_historical_visual_assets": "board/cutting_board.obj",
+      "bytes": 371,
+      "sha256": "ef72c551131ea3cc29c7c341298b57b7dc44671e8b5926f1f34639893ebdc468",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/board/kitchen_knife.mtl",
+      "path_relative_to_historical_visual_assets": "board/kitchen_knife.mtl",
+      "bytes": 165,
+      "sha256": "88b295bb7666af87372e9f3120a1f48c3db0c82ff91d8bf9301f94d9718581dd",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/board/kitchen_knife.obj",
+      "path_relative_to_historical_visual_assets": "board/kitchen_knife.obj",
+      "bytes": 733,
+      "sha256": "07c5cd895c3254ade52e64291c6d41aa655ddab71da850e6cd762fe7abca2b97",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/food_0.mtl",
+      "path_relative_to_historical_visual_assets": "food/food_0.mtl",
+      "bytes": 101,
+      "sha256": "086e6c66c9c43464441da1ac793d5c09e9b23d76398342bb5aad03452372f8e1",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/food_0.obj",
+      "path_relative_to_historical_visual_assets": "food/food_0.obj",
+      "bytes": 30471,
+      "sha256": "cfe1a5f9d1ebc7a0347491cbbc75c71242fd06d5727d2be52f113b3966f8e903",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/food_1.mtl",
+      "path_relative_to_historical_visual_assets": "food/food_1.mtl",
+      "bytes": 101,
+      "sha256": "3056e6b972ae25160d025865ea5dcfa3852ad11c0d5249233ccd01c566e75527",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/food_1.obj",
+      "path_relative_to_historical_visual_assets": "food/food_1.obj",
+      "bytes": 30471,
+      "sha256": "539643465768bf9e5cb7251c2074e0e6b8fbbcd1cfd5a1d1b7ae604ce41e5d83",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/food_2.mtl",
+      "path_relative_to_historical_visual_assets": "food/food_2.mtl",
+      "bytes": 101,
+      "sha256": "70b14f718bcc215735496b6a9c14d2e11acc5770084895c91c5cc62aa905a819",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/food_2.obj",
+      "path_relative_to_historical_visual_assets": "food/food_2.obj",
+      "bytes": 30471,
+      "sha256": "f5ffbaa582dca597c478554ea319e4a6acfec731ad1ff231ff7a92f1e493e05b",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/soup.mtl",
+      "path_relative_to_historical_visual_assets": "food/soup.mtl",
+      "bytes": 101,
+      "sha256": "80f9dc4bed38490425988e6f40cd949c08f40d6fc32f4eb4c8898b578785a1bd",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/soup.obj",
+      "path_relative_to_historical_visual_assets": "food/soup.obj",
+      "bytes": 30469,
+      "sha256": "4542f4788bc4ea502b91900c84370e514809f1e6cba0920d77fff2b761e839e3",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/steam_wisp_v3_0.mtl",
+      "path_relative_to_historical_visual_assets": "food/steam_wisp_v3_0.mtl",
+      "bytes": 76,
+      "sha256": "7942b080a49960df60d2ab7afec1cf25f62e5b2529372592fa7f5483ba7f636e",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/steam_wisp_v3_0.obj",
+      "path_relative_to_historical_visual_assets": "food/steam_wisp_v3_0.obj",
+      "bytes": 3412,
+      "sha256": "3eabfa4c9babcd554c3aadae3dc97d74d25de6077ddcacb9d46bd650273c7ae4",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/steam_wisp_v3_1.mtl",
+      "path_relative_to_historical_visual_assets": "food/steam_wisp_v3_1.mtl",
+      "bytes": 76,
+      "sha256": "7942b080a49960df60d2ab7afec1cf25f62e5b2529372592fa7f5483ba7f636e",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/food/steam_wisp_v3_1.obj",
+      "path_relative_to_historical_visual_assets": "food/steam_wisp_v3_1.obj",
+      "bytes": 3415,
+      "sha256": "87950086c07b86713748df376d59c75040abfba146342cec25d79dcff3897b05",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/napkin_1.mtl",
+      "path_relative_to_historical_visual_assets": "napkin_1.mtl",
+      "bytes": 101,
+      "sha256": "f66d1ef3e5626cbf1c61b91f14ba0544ddaaaa652fa177a122959d647c23d7ab",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/napkin_1.obj",
+      "path_relative_to_historical_visual_assets": "napkin_1.obj",
+      "bytes": 2039,
+      "sha256": "81bc8b8d94852cececf0fe1837146c279315a62b01fa2e36c5eabed1c73d4ea2",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/napkin_2.mtl",
+      "path_relative_to_historical_visual_assets": "napkin_2.mtl",
+      "bytes": 101,
+      "sha256": "f66d1ef3e5626cbf1c61b91f14ba0544ddaaaa652fa177a122959d647c23d7ab",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/napkin_2.obj",
+      "path_relative_to_historical_visual_assets": "napkin_2.obj",
+      "bytes": 2039,
+      "sha256": "0b2d85e5dcbba62d1a44334ae24866adadc9ebc5001024c1df06fa081ac53de8",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/pot/open_pot.mtl",
+      "path_relative_to_historical_visual_assets": "pot/open_pot.mtl",
+      "bytes": 136,
+      "sha256": "4fa52f8f44bd29a355c0be8cb3b0ef9be3f9b097b84e9e5a2538898d281c234e",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    },
+    {
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/visual_assets/pot/open_pot.obj",
+      "path_relative_to_historical_visual_assets": "pot/open_pot.obj",
+      "bytes": 17721,
+      "sha256": "9cd1b99680e3c162709b2ef03adf51f6294828bb84d0e8e3041299db29eab3fa",
+      "source_kind": "project_generated_procedural_visual",
+      "copied_here": false
+    }
+  ],
+  "procedural_visual_count": 22,
+  "procedural_generator_sources": [
+    "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals.py",
+    "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+    "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v3.py"
+  ],
+  "procedural_context": [
+    "open cooking/serving pot",
+    "two napkins",
+    "sink-side cutting board",
+    "visual knife",
+    "schematic soup surface and three colored food decorations",
+    "two narrow steam ribbons"
+  ],
+  "source_house_dependencies": {
+    "scene_id": "102817140",
+    "source_episode_id": "536",
+    "scene_family": "HSSD/PARTNR existing scene scaffold",
+    "required_external": [
+      "full house scene/collision/navmesh/metadata and real articulated fridge/cupboard/stove",
+      "Spot model and agent configuration",
+      "female_0 URDF and female_0_motion_data_smplx.pkl",
+      "compatible installed Habitat-Sim/Habitat-Lab/PARTNR environment"
+    ],
+    "native_scene_asset_bytes_included": false
+  },
+  "rights_note": "This file preserves source identity and recorded terms only. No new imported meshes, textures, source house or motion PKL are redistributed, and imported assets are not relabeled CC0."
+}

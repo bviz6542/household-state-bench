@@ -1,7 +1,7 @@
 {
   "schema": "dinner_preparation_v4_cpu_authoring_check_v1",
   "result": "PASS",
-  "scope": "JSON/source/receipt and goal-identity checks only; no new native/model execution",
+  "scope": "JSON/source/receipt checks plus separately linked twelve pure contract tests; no new native/model execution",
   "scenario_id": "dinner_preparation_v4",
   "task_instances": 11,
   "ingredients": 3,
@@ -14,5 +14,6 @@
   "new_version_native_runs": 0,
   "new_version_model_runs": 0,
   "new_version_training_runs": 0,
-  "historical_reference_is_new_validation": false
+  "historical_reference_is_new_validation": false,
+  "pure_contract_validation": "cpu_contract_validation.json"
 }

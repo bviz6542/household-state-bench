@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "dinner_preparation_v4",
   "task_version": "4",
-  "stage": "DEFINITION_ONLY",
+  "stage": "CPU_CONTRACT_TESTED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -27,7 +27,7 @@
       "evidence": [
         {
           "path": "benchmark/scenarios/dinner_preparation_v4/definition.json",
-          "sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "sha256": "b5ce90d6b2748c7a8ae5ab9cf8f2cf0c6953ac9cc26aecc0534de41599223448",
           "scope": "GOAL_SPEC_REVIEW_ONLY"
         }
       ],
@@ -41,7 +41,7 @@
       "evidence": [
         {
           "path": "benchmark/scenarios/dinner_preparation_v4/definition.json",
-          "sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "sha256": "b5ce90d6b2748c7a8ae5ab9cf8f2cf0c6953ac9cc26aecc0534de41599223448",
           "scope": "SPEC_ONLY"
         },
         {
@@ -90,18 +90,18 @@
       "evidence": [
         {
           "path": "benchmark/scenarios/dinner_preparation_v4/private/human_variations.json",
-          "sha256": "ff71dc01c48e2cece1748d2af5fd8f5c912ab0d16013b66fb79cf1e4345373f5",
+          "sha256": "1478b68198344ed22c874a4b8cb72830b5a426c03cf3613fa4f6236440a6eb57",
           "scope": "DRAFT_PRIVATE_POLICY_SPEC_ONLY"
         },
         {
           "path": "benchmark/scenarios/dinner_preparation_v4/definition.json",
-          "sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "sha256": "b5ce90d6b2748c7a8ae5ab9cf8f2cf0c6953ac9cc26aecc0534de41599223448",
           "scope": "FINITE_WORK_AND_TIMING_SPEC_ONLY"
         }
       ],
-      "note": "The three private priority drafts specify skip-achieved/claimed work, choose another available useful item, and actual WAIT only when blocked. JSON/spec review passes; no human scheduler execution, policy training or generalization is established.",
+      "note": "Three actual pure human schedulers select feasible work with missing-preferred-item fallback. CPU policy and evidence tests pass; native human execution/generalization remain pending.",
       "evidence_scope": "DRAFT_PRIVATE_POLICY_JSON_SPEC_ONLY_NOT_EXECUTED",
-      "implementation_status": "THREE_PRIORITY_DRAFTS_NOT_IMPLEMENTED_OR_EXECUTED"
+      "implementation_status": "IMPLEMENTED_CPU_TESTED_NOT_NATIVE_EXECUTED"
     },
     {
       "id": "exclusive_ownership_and_ack_gated_transitions",
@@ -117,7 +117,7 @@
       "evidence": [
         {
           "path": "benchmark/scenarios/dinner_preparation_v4/definition.json",
-          "sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "sha256": "b5ce90d6b2748c7a8ae5ab9cf8f2cf0c6953ac9cc26aecc0534de41599223448",
           "scope": "WORK_COMMIT_SPEC_ONLY"
         }
       ],
@@ -139,7 +139,7 @@
       "evidence": [
         {
           "path": "benchmark/scenarios/dinner_preparation_v4/private/human_variations.json",
-          "sha256": "ff71dc01c48e2cece1748d2af5fd8f5c912ab0d16013b66fb79cf1e4345373f5",
+          "sha256": "1478b68198344ed22c874a4b8cb72830b5a426c03cf3613fa4f6236440a6eb57",
           "scope": "PRIVATE_EXCLUSION_DECLARATIONS_ONLY"
         }
       ],
@@ -165,17 +165,17 @@
     },
     {
       "id": "pure_contract_tests",
-      "status": "PENDING",
+      "status": "PASS",
       "evidence": [
         {
-          "path": "benchmark/scenarios/dinner_preparation_v4/authoring_validation.json",
-          "sha256": "a44b000cc1bb2f45648746879c0bf72d4010d762108fff9dc53a78eac4016b5a",
-          "scope": "AUTHORING_COUNTS_AND_HISTORICAL_HASHES_ONLY"
+          "path": "benchmark/scenarios/dinner_preparation_v4/cpu_contract_validation.json",
+          "sha256": "76946f0c4c3c66a8567ee0e1768277a849935b9f3b9333786b04e9bb828c6420",
+          "scope": "PURE_CONTRACT_TESTS_ONLY_NOT_NATIVE"
         }
       ],
-      "note": "The existing authoring validation checks JSON identities/counts and historical hashes only. Add meaningful invalid transition and missing-evidence tests for the new pure workflow before passing this gate.",
-      "evidence_scope": "AUTHORING_COUNT_HASH_CHECKS_ARE_NOT_EXECUTOR_CONTRACT_TESTS",
-      "implementation_status": "V4_TRANSITION_TESTS_NOT_IMPLEMENTED"
+      "note": "Twelve CPU tests verify private available-work priorities, exclusive ownership, native ACK rejection, fresh work/cooking evidence and current terminal audit. Native adapter execution remains pending.",
+      "evidence_scope": "PURE_STATE_AND_EVIDENCE_CONTRACT_ONLY",
+      "implementation_status": "TWELVE_CPU_TESTS_PASS"
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",

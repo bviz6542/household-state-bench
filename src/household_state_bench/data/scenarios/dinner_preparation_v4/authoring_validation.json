@@ -1,0 +1,19 @@
+{
+  "schema": "dinner_preparation_v4_cpu_authoring_check_v1",
+  "result": "PASS",
+  "scope": "JSON/source/receipt checks plus separately linked twelve pure contract tests; no new native/model execution",
+  "scenario_id": "dinner_preparation_v4",
+  "task_instances": 11,
+  "ingredients": 3,
+  "final_dining_objects": 8,
+  "source_files_sha_pass": 7,
+  "exact_historical_metadata_sha_pass": 10,
+  "external_template_closure_receipts": 17,
+  "procedural_visual_receipts": 22,
+  "adaptive_private_drafts": 3,
+  "new_version_native_runs": 0,
+  "new_version_model_runs": 0,
+  "new_version_training_runs": 0,
+  "historical_reference_is_new_validation": false,
+  "pure_contract_validation": "cpu_contract_validation.json"
+}

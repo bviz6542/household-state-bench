@@ -1,0 +1,72 @@
+{
+  "schema": "dinner_preparation_v4_historical_reference_v1",
+  "status": "HISTORICAL_V3_COMPLETE_NOT_V4_VALIDATION",
+  "archive_root": "vendor/prototypes/dinner_preparation_v3",
+  "source_manifest": "vendor/prototypes/dinner_preparation_v3/SOURCE_MANIFEST.json",
+  "source_manifest_sha256": "84757ccc44873944ffc1d490895055ae05001ba91af1e27068678cb42084d6dc",
+  "exact_source_count": 7,
+  "exact_metadata_count": 10,
+  "scene_id": "102817140",
+  "source_episode_id": "536",
+  "recorded_run": {
+    "status": "complete",
+    "success": true,
+    "workflow_seconds": 88.09999999999926,
+    "same_cooking_and_serving_pot_native_id": 383,
+    "human_table_settings": [
+      "plate_2",
+      "spoon_2",
+      "napkin_1",
+      "bread_side"
+    ],
+    "dining_native_checks": {
+      "plate_1": true,
+      "plate_2": true,
+      "spoon_1": true,
+      "spoon_2": true,
+      "napkin_1": true,
+      "napkin_2": true,
+      "bread_side": true,
+      "meal_pot": true
+    },
+    "both_hands_free": true,
+    "source_containers_closed": {
+      "fridge": true,
+      "storage": true
+    }
+  },
+  "external_movie": {
+    "original_project_relative_path": "artifacts/dinner_prep_v3/run02/dinner_reference.mp4",
+    "sha256": "65301175a659fa6143e83f2000763a7f56fbd96115a5fe7ebabaa85237d53582",
+    "bytes": 13775338,
+    "fps": 10.0,
+    "decoded_frames": 911,
+    "duration_seconds": 91.1,
+    "simulation_frames": 881,
+    "explicit_final_hold_frames": 30,
+    "cuts": 0,
+    "archived_here": false
+  },
+  "actual_run_overrides": {
+    "ingredient_ids": [
+      "tomato_a",
+      "tomato_b",
+      "potato"
+    ],
+    "wash_seconds": 5,
+    "chop_seconds": 4,
+    "cook_seconds": 8
+  },
+  "class_defaults_not_actual_run": {
+    "ingredients": [
+      "potato",
+      "tomato",
+      "egg"
+    ],
+    "wash_seconds": 8,
+    "chop_seconds": 6,
+    "cook_seconds": 20
+  },
+  "new_version_native_validation": false,
+  "new_version_model_runs": 0
+}

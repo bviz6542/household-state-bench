@@ -1,0 +1,16 @@
+{
+  "schema": "dinner_v4_cpu_contract_receipt_v1",
+  "status": "PASS",
+  "scope": "Pure semantic executor and missing/invalid native-evidence rejection only; not Habitat execution",
+  "command": "PYTHONPATH=src python -m unittest discover -s tests -q",
+  "whole_repository_tests": 148,
+  "dinner_workflow_tests": 12,
+  "source_sha256": {
+    "src/household_state_bench/dinner_workflow.py": "164fa721ef35ffc6dbea848a740219fa31754af35ed23dec0b655972de9754f8",
+    "tests/test_dinner_workflow.py": "8dea22c4010175603ef264d93c62c715d8affea259ca74d9d22697a0d668dba3"
+  },
+  "native_runs": 0,
+  "model_requests": 0,
+  "training_steps": 0,
+  "recording_regression_tests": 1
+}

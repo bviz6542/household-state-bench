@@ -1,0 +1,90 @@
+"""One isolated dinner v4 native reference on authorized Pro6000 physical GPU0."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+UUID = 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('repo', 'runtime', 'assets', 'out'):
+        parser.add_argument('--' + name, required=True)
+    parser.add_argument('--seed', type=int, required=True)
+    parser.add_argument('--private-policy', default='private_dinner_priority_01',
+                        choices=['private_dinner_priority_01', 'private_dinner_priority_02', 'private_dinner_priority_03'])
+    parser.add_argument('--seconds', type=float, default=400.)
+    parser.add_argument('--wash-seconds', type=float, default=5.)
+    parser.add_argument('--chop-seconds', type=float, default=4.)
+    parser.add_argument('--cook-seconds', type=float, default=8.)
+    parser.add_argument('--setup-only', action='store_true')
+    args = parser.parse_args()
+    if not all(math.isfinite(x) and x > 0 for x in (args.seconds,args.wash_seconds,args.chop_seconds,args.cook_seconds)):
+        raise ValueError('Use finite positive native-time limits and authored durations')
+    if os.name != 'posix' or os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
+        raise RuntimeError('Native runs require the authorized Linux server and physical GPU0')
+    import fcntl
+    repo, out = Path(args.repo).resolve(), Path(args.out).resolve()
+    if not out.is_relative_to(repo / 'outputs') or out.exists():
+        raise ValueError('Choose a fresh output under this repository outputs/')
+    records = repo / 'outputs/operator_records'
+    records.mkdir(parents=True, exist_ok=True)
+    # No waiting GPU job competes with the ready model pilot; caller can retry
+    # a fresh launch after the current owner has completed.
+    lock = (records / 'pro6000_gpu0.lock').open('a+')
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise RuntimeError('A coordinated GPU0 group already owns the kernel lock')
+    gpu = subprocess.check_output(['nvidia-smi', '-i', '0', '--query-gpu=uuid,memory.free',
+                                   '--format=csv,noheader,nounits'], text=True)
+    uuid, free = [x.strip() for x in gpu.strip().split(',')]
+    if uuid != UUID or int(free) < 4096:
+        raise RuntimeError('Pro6000 GPU0 identity/free-memory check failed')
+    out.mkdir(parents=True, exist_ok=False)
+    seeds = records / 'dinner_seeds'; seeds.mkdir(exist_ok=True)
+    with (seeds / (str(args.seed) + '.json')).open('x') as stream:
+        json.dump(dict(seed=args.seed, pid=os.getpid(), output=str(out), scenario='dinner_preparation_v4'), stream)
+    owner = dict(status='DINNER_NATIVE_REFERENCE', pid=os.getpid(), output=str(out), physical_gpu=0,
+                 lock=str(records / 'pro6000_gpu0.lock'), source=str(Path(__file__).resolve()))
+    (records / 'gpu0_current_owner.json').write_text(json.dumps(owner, indent=2))
+    source_paths = [Path(__file__).resolve()]
+    source_paths += sorted((repo / 'src/household_state_bench').glob('*dinner*.py'))
+    source_paths += [repo / 'src/household_state_bench/family_visualization.py']
+    source_paths += sorted((repo / 'benchmark/scenarios/dinner_preparation_v4').rglob('*.json'))
+    source_paths += sorted((repo / 'vendor/prototypes/dinner_preparation_v3').rglob('*.py'))
+    source_paths += [repo / 'vendor/prototypes/dinner_preparation_v3/SOURCE_MANIFEST.json']
+    snapshot = out / 'source_snapshot'; snapshot.mkdir()
+    hashes = {}
+    for path in source_paths:
+        relative = path.relative_to(repo)
+        destination = snapshot / relative; destination.parent.mkdir(parents=True, exist_ok=True)
+        data = path.read_bytes(); destination.write_bytes(data)
+        hashes[str(relative)] = hashlib.sha256(data).hexdigest()
+    freeze = dict(status='FROZEN_BEFORE_NATIVE_IMPORT', scenario='dinner_preparation_v4', seed=args.seed,
+        private_policy=args.private_policy, model_requests=0, training_steps=0, physical_gpu=0, gpu_uuid=uuid,
+        source_sha256=hashes, runtime=json.loads(Path(args.runtime).read_text()),
+        asset_manifest_sha256=hashlib.sha256((Path(args.assets) / 'manifest.json').read_bytes()).hexdigest(),
+        timings=dict(wash=args.wash_seconds, chop=args.chop_seconds, cook=args.cook_seconds, control_dt=.1),
+        setup_only=args.setup_only, pid=os.getpid(), implementation='scripted_kinematic_native_reference')
+    (out / 'execution_freeze.json').write_text(json.dumps(freeze, indent=2))
+    sys.path.insert(0, str(repo / 'src'))
+    try:
+        from household_state_bench.native_dinner_reference import run
+        run(args)
+    except BaseException as error:
+        (out / 'failure.json').write_text(json.dumps(dict(error=repr(error), pid=os.getpid()), indent=2))
+        raise
+    finally:
+        owner.update(status='DINNER_REFERENCE_CHILD_EXIT', pid=None, last_pid=os.getpid())
+        (records / 'gpu0_current_owner.json').write_text(json.dumps(owner, indent=2))
+        lock.close()
+
+
+if __name__ == '__main__':
+    main()

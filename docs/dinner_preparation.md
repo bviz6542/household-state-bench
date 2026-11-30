@@ -1,11 +1,13 @@
-# 저녁상 준비 v4 — 검토용 정의
+# 저녁상 준비 v4 — CPU 실행 계약 검증
 
 **사람이 토마토 2개와 감자 1개를 씻고 썰어 가스레인지 위 냄비에 요리하는 동안,
 로봇이 재료·식기 준비를 보조한다. 완성된 같은 냄비와 빵·접시 2개·숟가락 2개·냅킨 2개를
 주 식탁에 놓아 두 사람의 저녁상을 완성한다.**
 
 이는 [새 시나리오 정의](../benchmark/scenarios/dinner_preparation_v4/definition.json)다.
-현재 상태는 **DEFINITION_ONLY**이며, 기존 9502 정의나 CLI를 대체·등록하지 않았다.
+현재 상태는 **CPU_CONTRACT_TESTED**이며, 기존 9502 정의나 CLI를 대체·등록하지 않았다.
+새 의미 상태기계와 인간 정책 세 개를 구현하고 CPU 검사 12개를 통과했다.
+별도 native 실행기·세 시점 영상 기록·독립 디코딩 검사 코드도 작성했지만 새 v4 native 실행은 아직 0회다.
 과거 v3의 실제 성공 시연을 보존하지만, 새 Pro 환경의 v4 실행·모델 평가가 끝났다는 뜻은 아니다.
 
 ## 물건과 작업 흐름
@@ -43,9 +45,10 @@
 
 ## 사람 행동과 관측 경계
 
-[비공개 우선순위 초안 세 개](../benchmark/scenarios/dinner_preparation_v4/private/human_variations.json)는
+[비공개 우선순위 세 개](../benchmark/scenarios/dinner_preparation_v4/private/human_variations.json)는
 가능한 재료를 하나씩 마무리하기, 도착한 재료 세척을 먼저 모으기, 재료 손질과 상차림을
-균형 있게 하기다. 모두 **작성한 규칙일 뿐 아직 실행·학습·평가한 정책이 아니다**.
+균형 있게 하기다. [의미 상태기계](../src/household_state_bench/dinner_workflow.py)에서
+실제로 다른 가능한 작업을 선택하며 CPU 검사를 통과했다. **Habitat 실행·정책 학습·일반화 평가는 아직 아니다**.
 
 선호하는 재료가 아직 없으면 다른 가능한 유용한 일을 고른다. 이미 끝났거나 다른 주체가
 들고 있거나 맡은 물건은 건너뛴다. 가능한 일이 없을 때만 실제 대기를 기록한다.
@@ -84,10 +87,28 @@
 체크리스트는 [공통 과제 템플릿](templates/task_checklist.json)의 `checks`와
 `PENDING/PASS/FAIL/BLOCKED/NOT_APPLICABLE` 상태를 사용한다. 현재 `PASS`는 목표 정의 검토,
 선언한 물체/영수증 개수, 비공개 정책 JSON 초안과 과거 자료의 바이트 보존 범위에 한정한다.
-새 native·모션·3뷰·전이 계약 테스트·모델 실행은 `PENDING`이며, 전체 단계는 `DEFINITION_ONLY`다.
+새 native·모션·3뷰·모델 실행은 `PENDING`이며, 전체 단계는 `CPU_CONTRACT_TESTED`다.
+전이 계약은 별도 [CPU 검사 영수증](../benchmark/scenarios/dinner_preparation_v4/cpu_contract_validation.json) 범위에서만 `PASS`다.
 
 이 버전에서 새 native 실행, Qwen 실행과 학습은 모두 **0회**다.
 
 `python scripts/validate_dinner_draft.py`로 선언한 물체·최종 목표·비공개 초안과
-보존한 과거 파일의 해시를 확인할 수 있다. 이 명령은 외부 에셋을 설치하거나
+보존한 과거 파일과 검증한 새 상태기계·테스트의 해시를 확인할 수 있다. 이 명령은 외부 에셋을 설치하거나
 시뮬레이터·모델을 실행하지 않는다.
+
+## 분리된 새 실행 경로
+
+`scripts/run_dinner_reference.py`는 새 출력·명시적 seed·정책·작성 시간을 고정하고,
+Pro6000 GPU0 UUID와 공통 kernel flock을 확인한다. 기존 설치/공식 데이터는 수정하지 않고
+해시를 검증한 과거 helper를 자식 프로세스 안에서만 불러온다. 새 어댑터는 로봇이 재료를
+조리대에 **실제로 해제**하고, 사람이 각 재료를 집어 작업하는 방식이다.
+
+세척·손질은 매 tick 실제 소유권/정지 자세 증거가 필요하다. 시간만으로 완료되지 않으며,
+같은 재료의 해제·지지 및 세척 상태를 확인한 후 완료 ACK를 보낸다. 조리는 같은 냄비의
+가스레인지 지지와 세 재료 소속 증거가 있는 시간만 누적한다. 최종 성공은 현재 여덟 물체 지지,
+빈손·닫힌 문·소유권과 같은 냄비 ID를 다시 관측해야 한다.
+
+`scripts/audit_dinner_reference.py --out <새 실행 폴더>`는 전체 mp4를 디코딩하고
+tick0부터의 프레임 수·세 카메라 metadata·명시적 마지막 화면 30프레임·원본 소스·종료 상태를 검사한다.
+이 검사 코드를 작성했다는 사실은 실제 영상이 통과했다는 뜻이 아니다. 먼저 새 reference를
+실행·검사한 뒤 모델 프로토콜을 붙인다. 가족 여행 Qwen 평가가 GPU0을 사용하는 동안에는 실행하지 않는다.

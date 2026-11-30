@@ -1,7 +1,7 @@
 {
   "schema": "dinner_preparation_v4_private_adaptive_priorities_v1",
   "scenario_id": "dinner_preparation_v4",
-  "status": "DRAFT_NOT_EXECUTED",
+  "status": "IMPLEMENTED_CPU_CONTRACT_TESTED_NOT_NATIVE_EXECUTED",
   "policy_count": 3,
   "native_runs": 0,
   "model_runs": 0,
@@ -115,5 +115,7 @@
       "during_cooking": "Choose any feasible unclaimed setting; skip those already placed or owned.",
       "executed": false
     }
-  ]
+  ],
+  "implementation": "src/household_state_bench/dinner_workflow.py",
+  "cpu_tests": "tests/test_dinner_workflow.py"
 }

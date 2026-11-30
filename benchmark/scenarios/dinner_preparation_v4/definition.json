@@ -3,9 +3,9 @@
   "scenario_id": "dinner_preparation_v4",
   "case_id": "9502",
   "title_ko": "저녁상 준비: 재료 손질과 같은 냄비 운반",
-  "status": "DEFINITION_ONLY",
+  "status": "CPU_CONTRACT_TESTED",
   "native_ready": false,
-  "runtime_implemented_for_this_version": false,
+  "runtime_implemented_for_this_version": true,
   "seed": null,
   "historical_prototype": "historical_reference.json",
   "supersedes_scope": "Proposed semantic dinner workflow; retained older 9502 final-state snapshot and historical v3 run are not modified.",
@@ -296,5 +296,13 @@
     "historical_source_inventory": "historical_reference.json",
     "private_human_variations": "private/human_variations.json",
     "future_visualization": "Reuse common three-view recording and model/viewer privacy rules; no model adapter registered here."
+  },
+  "implementation_evidence": {
+    "pure_workflow": "src/household_state_bench/dinner_workflow.py",
+    "cpu_tests": "tests/test_dinner_workflow.py",
+    "native_adapter": "src/household_state_bench/native_dinner_reference.py",
+    "native_adapter_status": "SOURCE_IMPLEMENTED_NOT_NATIVE_EXECUTED",
+    "launcher": "scripts/run_dinner_reference.py",
+    "independent_auditor": "scripts/audit_dinner_reference.py"
   }
 }

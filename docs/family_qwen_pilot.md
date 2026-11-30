@@ -73,3 +73,30 @@ actions. `native_and_io_wall_seconds` is total episode wall minus reported reque
 latency; it includes initialization, rendering and I/O, not pure simulator compute.
 Three pilots are a PoC batch, not a generalization claim. There is no optimizer,
 SFT or RL, and no automatic repeat after the third episode.
+
+## Explicit existing-runtime alternative
+
+The default remains `runtime_mode: "isolated"` and retains its original isolated
+runtime checks. A separately frozen `existing_cpu_verified` config may use the
+already installed `/home/users/junwoojung/hri-proactive-poc-20261126/.venv/bin/python`
+after its independent CPU contract passes. This is a new v3 pilot configuration,
+output and unused seeds; first stop the owned dependency-only v2 watcher without
+touching its preparers or any other process. Do not launch two controllers.
+
+Set `runtime_verification` to the actual CPU receipt with observed interpreter
+identity and pin its exact `runtime_verification_sha256`. The alternative checks
+the unchanged original receipt, actual `sys.executable` and `sys.prefix`, local
+model config SHA/architecture, three real CPU-preprocessed image grids, all-meta
+model construction, CUDA never initialized, and zero installation/download or
+existing-environment changes. It preserves `.venv/bin/python` as an absolute
+launch path rather than resolving the symlink into the base Conda environment.
+No environment is modified or installed by selecting this mode.
+
+The actual CPU probe passed on Torch 2.7.1+cu128 / Transformers 5.5.4. It reported
+missing optional fast linear-attention/causal-convolution kernels and used the
+official Torch fallback. Its diagnostic `pip check` found unrelated NumPy and
+packaging constraints; that global dependency check was not claimed to pass.
+CPU contract success does not establish GPU weight loading or generation: the
+owned real server must still load, report the pinned model/GPU/frozen health,
+and complete actual inference. The download, reference, GPU lock, source freeze,
+episode bounds and owned-process cleanup gates are unchanged.

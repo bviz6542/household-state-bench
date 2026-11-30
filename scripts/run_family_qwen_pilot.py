@@ -20,6 +20,7 @@ MODEL = 'Qwen/Qwen3.8-27B'
 REVISION = '1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0'
 UUID = 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
 POLICIES = ['private_priority_01', 'private_priority_02', 'private_priority_03']
+EXISTING_PYTHON = '/home/users/junwoojung/hri-proactive-poc-20261126/.venv/bin/python'
 
 
 def require(ok, message):
@@ -56,6 +57,32 @@ def process(pid):
     except (OSError, ValueError, TypeError): return None
 
 
+def wait_child_identity(child, command, timeout_seconds=10., poll_seconds=.01):
+    """Capture the owned child only after exec, retaining its first start tick.
+
+    /proc/cmdline can be empty between Popen's fork and exec. Never freeze that
+    transient argv as the identity and never accept a changed PID/start tick.
+    Require two consecutive exact-command observations before returning.
+    """
+    expected=[str(value)for value in command]
+    require(expected and all(expected),'Owned child requires a nonempty exact launch command')
+    deadline=time.monotonic()+float(timeout_seconds)
+    first_tick=None; exact_observations=0
+    while True:
+        require(child.poll() is None,'Owned child exited before its executed identity was captured')
+        identity=process(child.pid)
+        if identity is not None:
+            require(identity.get('pid')==child.pid and type(identity.get('start_tick'))is int,
+                    'Owned-child PID/start-tick record is invalid')
+            if first_tick is None:first_tick=identity['start_tick']
+            require(identity['start_tick']==first_tick,'Owned-child start tick changed during exec observation')
+            exact_observations=exact_observations+1 if identity.get('argv')==expected else 0
+            if exact_observations>=2:return identity
+        else:exact_observations=0
+        require(time.monotonic()<deadline,'Timed out waiting for owned child to exec the exact launch command')
+        time.sleep(poll_seconds)
+
+
 def stop_owned(child, identity):
     if child is None or child.poll() is not None: return
     require(process(child.pid) == identity, 'Owned-child PID/start-tick/argv changed; refusing any signal')
@@ -79,14 +106,67 @@ def reference_gate(config):
             and video[0].get('evidence',{}).get('decoded') is True, 'A complete independently decoded reference PASS is required')
 
 
+def existing_runtime_gate(config, runtime):
+    """Explicit alternative: pinned, CPU-only existing-environment contract.
+
+    This does not claim GPU kernel/generation compatibility. Preserve the venv
+    launch path rather than resolving its Python symlink to a base interpreter.
+    """
+    expected=config.get('runtime_verification_sha256','')
+    require(len(expected)==64 and all(c in '0123456789abcdef'for c in expected),
+            'Existing-runtime mode requires the reviewed CPU receipt SHA')
+    require(sha(config['runtime_verification'])==expected,'Pinned existing-runtime receipt SHA changed')
+    require(runtime.get('schema')=='qwen27b_existing_runtime_cpu_contract_v1' and runtime.get('status')=='PASS',
+            'Existing runtime lacks the explicit successful CPU model contract')
+    require(runtime.get('CUDA_VISIBLE_DEVICES')=='' and runtime.get('model_weights_loaded') is False
+            and runtime.get('gpu_context_requested') is False and runtime.get('cuda_initialized_after') is False
+            and runtime.get('installation_changes')==0 and runtime.get('network_downloads')==0
+            and runtime.get('previous_environments_changed') is False,'Existing runtime probe must be CPU-only and make no environment changes')
+    python=os.path.abspath(runtime.get('interpreter',''))
+    identity=runtime.get('interpreter_identity',{})
+    require(python==EXISTING_PYTHON and Path(python).is_file()
+            and identity.get('sys_executable')==python and identity.get('launch_python_abspath')==python
+            and identity.get('sys_prefix')==EXISTING_PYTHON.rsplit('/bin/python',1)[0]
+            and identity.get('CUDA_VISIBLE_DEVICES')=='','Existing venv interpreter/prefix does not match the actual CPU probe')
+    require(Path(runtime.get('model_root','')).resolve()==Path(config['model_root']).resolve(),
+            'Existing runtime was probed against a different local model')
+    stages={row.get('name'):row for row in runtime.get('stages',[])}
+    imports=stages.get('CPU_IMPORTS_PASS',{}); cfg=stages.get('LOCAL_CONFIG_PASS',{})
+    images=stages.get('THREE_IMAGE_PREPROCESS_PASS',{}); meta=stages.get('META_MODEL_CONSTRUCTION_PASS',{})
+    require(imports.get('cuda_initialized') is False and imports.get('torch')=='2.7.1+cu128'
+            and imports.get('transformers')=='5.5.4' and imports.get('torch_cuda_build')=='12.8',
+            'Existing runtime core imports differ from the reviewed CPU contract')
+    require(cfg.get('model_type')=='qwen3_5' and cfg.get('architectures')==['Qwen3_5ForConditionalGeneration']
+            and cfg.get('config_sha256')==sha(Path(config['model_root'])/'config.json'),
+            'Existing runtime local model architecture/config changed')
+    require(images.get('image_groups')==3 and images.get('image_token_id')==248056
+            and len(images.get('image_grid_thw',[]))==3
+            and images.get('tensor_devices') and set(images['tensor_devices'].values())=={'cpu'},
+            'Existing runtime did not preprocess exactly three actual images on CPU')
+    require(meta.get('model_class')=='Qwen3_5ForConditionalGeneration'
+            and meta.get('parameter_devices')==['meta'] and meta.get('buffer_devices')==['meta']
+            and meta.get('parameters')==27356728560,'Existing runtime lacks the exact empty-meta model construction')
+    original=runtime.get('original_cpu_probe',{})
+    require(Path(original.get('path','')).is_file() and sha(original['path'])==original.get('sha256'),
+            'Original immutable CPU probe receipt changed')
+    return python
+
+
 def wait_dependencies(config, out):
+    mode=config.get('runtime_mode','isolated')
+    require(mode in ('isolated','existing_cpu_verified'),'Unknown model runtime mode')
     deadline=time.monotonic()+config['readiness_timeout_seconds']
     while True:
         reference_gate(config)
         download, runtime=read(config['download_verification']), read(config['runtime_verification'])
-        if download.get('status')=='DOWNLOAD_VERIFIED' and runtime.get('status')=='ISOLATED_RUNTIME_CPU_IMPORT_PASS': return download,runtime
+        if mode=='existing_cpu_verified':
+            existing_runtime_gate(config,runtime)
+            if download.get('status')=='DOWNLOAD_VERIFIED':return download,runtime
+        elif download.get('status')=='DOWNLOAD_VERIFIED' and runtime.get('status')=='ISOLATED_RUNTIME_CPU_IMPORT_PASS': return download,runtime
         stages={}
         for name,key in (('download','download_verification'),('runtime','runtime_verification')):
+            if name=='runtime' and mode=='existing_cpu_verified':
+                stages[name]='EXISTING_RUNTIME_CPU_CONTRACT_PASS';continue
             progress=read(Path(config[key]).parent/'progress.json'); stage=progress.get('stage',progress.get('status','WAITING'))
             require(str(stage).lower()!='failed', name+' preparation failed; preserve its receipt/logs')
             if progress.get('pid') and process(progress['pid']) is None:
@@ -112,11 +192,14 @@ def bridge_download(config, download, runtime, out):
     require(sha(root/'config.json')==config_row['sha256'], 'Model config SHA changed after download verification')
     shards=set(read(root/'model.safetensors.index.json')['weight_map'].values())
     require(len(shards)==download.get('weight_shards')==18 and shards<=set(names), 'Pinned 18-shard index is incomplete')
-    require(runtime.get('GPU_used') is False and runtime.get('model_loaded') is False
-            and runtime.get('previous_environments_changed') is False and runtime['metadata']['cuda_initialized'] is False,
-            'Runtime receipt must describe an isolated CPU-only import check')
-    python=Path(runtime['python']).resolve(); isolated=(BASE/'external/runtime_envs/qwen27b_pro6000_v1').resolve()
-    require(python.is_relative_to(isolated) and python.is_file(), 'Model server interpreter is not the verified new isolated runtime')
+    if config.get('runtime_mode','isolated')=='existing_cpu_verified':
+        python=existing_runtime_gate(config,runtime)
+    else:
+        require(runtime.get('GPU_used') is False and runtime.get('model_loaded') is False
+                and runtime.get('previous_environments_changed') is False and runtime['metadata']['cuda_initialized'] is False,
+                'Runtime receipt must describe an isolated CPU-only import check')
+        python=Path(runtime['python']).resolve(); isolated=(BASE/'external/runtime_envs/qwen27b_pro6000_v1').resolve()
+        require(python.is_relative_to(isolated) and python.is_file(), 'Model server interpreter is not the verified new isolated runtime')
     provenance=dict(repo_id=MODEL,revision=REVISION,status='DOWNLOAD_VERIFIED',model_root=str(root),
         original_receipt=str(Path(config['download_verification']).resolve()), original_receipt_sha256=sha(config['download_verification']),
         config_sha256=config_row['sha256'], files=rows, file_count=len(rows), total_bytes=download['total_bytes'])
@@ -196,7 +279,7 @@ def run_locked(config,out,server_python):
                  '--port',str(config['port']),'--startup-record',str(out/'server_startup.json')]
         with (out/'server.log').open('xb') as log:
             server=subprocess.Popen(command,env=server_env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-        server_id=process(server.pid); require(server_id is not None,'Server child exited before identity capture')
+        server_id=wait_child_identity(server,command)
         write_new(out/'server_process.json',dict(server_id,tag=config['tag'])); update_owner('MODEL_LOADING')
         deadline=time.monotonic()+config['server_startup_timeout_seconds']; health={}
         while health.get('status')!='MODEL_READY':
@@ -225,7 +308,7 @@ def run_locked(config,out,server_python):
             started=time.monotonic()
             with (out/('episode_'+str(index+1)+'.log')).open('xb') as log:
                 native=subprocess.Popen(command,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-            native_id=process(native.pid); require(native_id is not None,'Native child exited before identity capture')
+            native_id=wait_child_identity(native,command)
             write_new(out/('episode_'+str(index+1)+'_process.json'),dict(native_id,tag=config['tag'])); update_owner('RUNNING_'+policy)
             native.wait(timeout=config['episode_wall_timeout_seconds'])
             result=read(episode/'result.json'); cleanup=read(episode/'owned_cleanup.json'); wall=time.monotonic()-started

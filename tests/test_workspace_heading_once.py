@@ -1,6 +1,7 @@
 """Synthetic matrices/call budgets only. No native SDK import or FK proof."""
 import ast
 import copy
+from contextlib import ExitStack
 import importlib.util
 import json
 import math
@@ -31,8 +32,10 @@ class Matrix:
 
 class HeadingOnceTests(unittest.TestCase):
     def setUp(self):
+        contexts=ExitStack()
+        self.addCleanup(contexts.close)
         mn=SimpleNamespace(Matrix4=Matrix,Vector3=lambda *v:np.asarray(v[0]if len(v)==1 else v,dtype=float),Rad=float)
-        self.enterContext(patch.dict(sys.modules,{'magnum':mn}))
+        contexts.enter_context(patch.dict(sys.modules,{'magnum':mn}))
         self.a=np.asarray([1.,.2,2.]);B=Matrix.from_(Matrix.rotation_y(.9).rotation(),self.a+[0,.9,0])
         C=Matrix.from_(np.asarray([[0.,1.,0.],[-1.,0.,0.],[0.,0.,1.]]),np.zeros(3))@Matrix.rotation_y(-math.pi/2)
         F=Matrix.from_(Matrix.rotation_y(.3).rotation(),self.a+[.04,.85,-.04])
@@ -61,9 +64,9 @@ class HeadingOnceTests(unittest.TestCase):
         self.env=SimpleNamespace(sim=SimpleNamespace(get_world_time=lambda:0.,pathfinder=SimpleNamespace(snap_point=lambda p:np.asarray(p)),
             habitat_config=SimpleNamespace(agents_order=['r','h'],agents={'h':SimpleNamespace(articulated_agent_urdf='CPU_ONLY')})))
         self.h,self.static=h,static;self.center=self.a+np.asarray([0,.6,-.5]);self.targets=[self.center+[-.1,0,0],self.center+[.1,0,0]]
-        self.enterContext(patch.object(pose,'_measure_hands',lambda human:self.targets))
-        self.enterContext(patch.object(pose,'set_human_work_pose',lambda *a,**k:static))
-        self.enterContext(patch.object(pose,'_arm_slices',lambda *a:([[0],[1]],{'joint_slices':[[],[]]})))
+        contexts.enter_context(patch.object(pose,'_measure_hands',lambda human:self.targets))
+        contexts.enter_context(patch.object(pose,'set_human_work_pose',lambda *a,**k:static))
+        contexts.enter_context(patch.object(pose,'_arm_slices',lambda *a:([[0],[1]],{'joint_slices':[[],[]]})))
         self.logs=[]
 
     def emit(self,r):self.logs.append(copy.deepcopy(r))

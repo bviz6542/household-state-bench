@@ -6,8 +6,8 @@
   "files": [
     {
       "path": "assets/ATTRIBUTION.md",
-      "sha256": "711b0f9f8e6463707f25c44e680ce8c28e780841fb76470dbd69d4ea2134391b",
-      "size_bytes": 4359,
+      "sha256": "d5a150c9340c5b864845d80cde2212283f7befc34ea49e502b1f53ce81a0e593",
+      "size_bytes": 5270,
       "kind": "metadata"
     },
     {
@@ -813,14 +813,346 @@
       "sha256": "05586f3544d13488820439b5d23ec9ff02b284d47415254ad1d16e36ff4a3a6b",
       "size_bytes": 4126,
       "kind": "metadata"
+    },
+    {
+      "path": "assets/home_exercise_v1.json",
+      "sha256": "fdf0da2653593e85ca236717ebbf8cbdccb8b541f3c5dac051187e95dffecb57",
+      "size_bytes": 7522,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/motions/barbell_deadlift_positions.npz",
+      "sha256": "e33ff74a85830b93988446937391e1fc4edddd1e2c82f63efada82736ef722e3",
+      "size_bytes": 57208,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/barbell/barbell.object_config.json",
+      "sha256": "46b5a90b754b3c4565235de75bcf0197cc6836520037920c6ee172f3e85eee79",
+      "size_bytes": 280,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/barbell/mesh.glb",
+      "sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+      "size_bytes": 27984,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/yoga_block/yoga_block.glb",
+      "sha256": "df1c308bd314497840e45690080545f9baadf17fe81d0eef926a61bf29d13893",
+      "size_bytes": 170184,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/yoga_block/yoga_block.object_config.json",
+      "sha256": "29a2de8c4f6e2c4fd060e25713150d69f015110981adb78db4ff088ab3eaa1c8",
+      "size_bytes": 276,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/yoga_mat/yoga_mat_flat.glb",
+      "sha256": "10dc0ae19846b10bafad65633a6c7e72b585c898a87287feb48478e4bdf33674",
+      "size_bytes": 11724,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/yoga_mat/yoga_mat_flat.object_config.json",
+      "sha256": "9ad991e81309d0463c25b673f7db08ea869c9b6ae98b7e54fbcc936d2aec750a",
+      "size_bytes": 281,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/author_definition.py",
+      "sha256": "fd11c4dae19362bbab284a7b8e385ceec34770f3ce8fee8bfcb0b5fc7d02bf81",
+      "size_bytes": 18374,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell.json",
+      "sha256": "0ecc920c2a22a02d43cc1793f02c01c04b9448c1275bc704bcdf8a2aa268e6ac",
+      "size_bytes": 1107,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/stage_resources.py",
+      "sha256": "64b73c7c8f67ec272ea6de9b06f2de15c6a7502965ef661f7e86cb78de0f85a5",
+      "size_bytes": 10527,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_block.json",
+      "sha256": "aa40dc7438e5cbf5da62b62526ecfa9166116470032065e06be89f012801d29e",
+      "size_bytes": 1160,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_mat.json",
+      "sha256": "87993a1e2ce2ed8d03e206f351d6c67c8c9fa23a90987f41f4adf198b2c2e231",
+      "size_bytes": 1156,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell/build_barbell_asset_v1.py",
+      "sha256": "7a88750f17d75eb8101afd4fa9166c08deb80221dc7ea2c6ef8723dc26d8abd6",
+      "size_bytes": 9988,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell/geometry_spec.json",
+      "sha256": "2ee9887666d235617bb3012342451f4bc65de8da3dcf1086e5e27e4b9629a9c5",
+      "size_bytes": 3366,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell/LICENSE.txt",
+      "sha256": "82e6281ef5629e052e6e85cde5042bd1f6904596fbf1ddb416d400ad93bfa4f3",
+      "size_bytes": 281,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell/original_receipt.json",
+      "sha256": "6903a7325f55092e55557f9d2712c87f3c7c85088fd618c18d478a5b3cdf433d",
+      "size_bytes": 1405,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/motion_original/build_barbell_deadlift_motion_v1.py",
+      "sha256": "e1f8e6e1305498511bee717923986d73b1929dd840112fb8627bb2bb8ce03950",
+      "size_bytes": 14599,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/motion_original/historical_CPU_audit.json",
+      "sha256": "669b88cb48437e488c17e8f58c64496e0462d404e3b15acf2ffe11226b3291b7",
+      "size_bytes": 2780,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/motion_original/manifest.json",
+      "sha256": "c4363340c8549d5a94fbbc0d88fe11c96b23d1476c658c333959b480d4e191d7",
+      "size_bytes": 5218,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_block/build_yoga_block.py",
+      "sha256": "e65e1a4bb66bb83f999f1426af81ec3a987ded7ef27e6060cef7da70fffe7614",
+      "size_bytes": 6141,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_block/LICENSE.txt",
+      "sha256": "5c24e8a6e8d46922837625f16351702204274195c9fdd520f5e4f86cd0e8926b",
+      "size_bytes": 235,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_block/original_receipt.json",
+      "sha256": "0a6f67e571a03cf7384a9d249617b62feb708a571163f28ffec686a6dde74a26",
+      "size_bytes": 1601,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_mat/LICENSE.txt",
+      "sha256": "5e936a55ccbea50f86ba205b06f37835f515ab102ec779d186d8ac7af890c53e",
+      "size_bytes": 209,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_mat/original_receipt.json",
+      "sha256": "51779dceb2c03cd76e14cf7b38c6af732aeac456f939f0fafbec7fe06a8d458f",
+      "size_bytes": 979,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/after_work_hygiene_v1.json",
+      "sha256": "c75274cfe1417afdf82c040d72bea802fa7416c389615a9637bcfa55adfb19c4",
+      "size_bytes": 11327,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/LICENSE.txt",
+      "sha256": "f8f2c9a6aeff65785e3c6008c8976da6786b4d3ca8a8b5c8b5aee0514c0e031e",
+      "size_bytes": 186,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/basin_fixture/basin_fixture.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/basin_fixture/mesh.glb",
+      "sha256": "970e39167653f645b0edf8b92fb1006e940056d6b0b2fe62d34c6e5409e46b3e",
+      "size_bytes": 8336,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/brush_rest/brush_rest.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/brush_rest/mesh.glb",
+      "sha256": "36b6284bfd5128b68405660039df624984c047d4ab52ed0b4b278d9d2e2eb569",
+      "size_bytes": 4336,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/face_cleanser/face_cleanser.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/face_cleanser/mesh.glb",
+      "sha256": "cfcc09361767525b5a5ec13bd03922643e68060c643d332d74bdc3b6d9dd812b",
+      "size_bytes": 4344,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/faucet_fixture/faucet_fixture.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/faucet_fixture/mesh.glb",
+      "sha256": "ce37600b3019272c9595fa4999a8e1a6b8cea86dc5458cf22c7e8aed925b4f30",
+      "size_bytes": 4344,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/mirror_fixture/mesh.glb",
+      "sha256": "1025c634cd0d91ed9f4a536469e3dbf2b70d02a9930cc372d7e322238bfb2a70",
+      "size_bytes": 2972,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/mirror_fixture/mirror_fixture.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/moisturizer/mesh.glb",
+      "sha256": "0c185659c74900eb3935c0fd5ca2e20ea038dbe7e4d08f3634f31806ff963a6a",
+      "size_bytes": 4356,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/moisturizer/moisturizer.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/toothbrush/mesh.glb",
+      "sha256": "316f1452681fc7b5f169769ee65a09ed381ba969b18aa11c1bd249984422eab7",
+      "size_bytes": 15148,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/toothbrush/toothbrush.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/toothpaste/mesh.glb",
+      "sha256": "13c4052811df49bf24c209900efe1848f950563b8643436ce658e323a6ff9579",
+      "size_bytes": 4304,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/toothpaste/toothpaste.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/mesh.glb",
+      "sha256": "7eac6434ed3a18438ca2cd85a53c1e351a2bf7b8735d7354e19d61ad05321e69",
+      "size_bytes": 7144,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/towel_receiver_fixture.object_config.json",
+      "sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+      "size_bytes": 283,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/sources/after_work_hygiene_v1/provenance.json",
+      "sha256": "fac88631b5f14ebe32a8977b266e9683a6cdb6730508b1d0481fcb56a5588e13",
+      "size_bytes": 2612,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/workspace_relocation_v2.json",
+      "sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+      "size_bytes": 8887,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/payloads/workspace_relocation_v2/objects/laptop_open/laptop_open.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "size_bytes": 227,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/workspace_relocation_v2/objects/laptop_open/mesh.glb",
+      "sha256": "3e7cfa3f8fdc9050fc08838aeffc0c443de7bf9e2afb53abb9c4d7aee3e8eb66",
+      "size_bytes": 2207976,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/sources/workspace_relocation_v2/laptop_open.json",
+      "sha256": "003a71bd74c732496f6122aef835256c770997669fb7e206bb59a3dc2c554547",
+      "size_bytes": 3153,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/workspace_relocation_v2/laptop_open_source_page.html",
+      "sha256": "e335729a24f4b2786d7c05b0708bbe26980318c653f4c7ab54d2aae52e1f2112",
+      "size_bytes": 54056,
+      "kind": "metadata"
     }
   ],
-  "external_files": [],
+  "external_files": [
+    {
+      "path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.object_config.json",
+      "sha256": "04ef569eeb6793839ccda4e9447fe8d53563baf5a5a1acda6c84edbbf68f7504",
+      "size_bytes": 325,
+      "kind": "payload",
+      "role": "after_work_hygiene_rinse_cup",
+      "license": "Original upstream asset-specific terms; not relicensed by repository"
+    },
+    {
+      "path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+      "sha256": "734c2b1c4952678e1d2a1f2c8517b66405fb8984704490637db256f77ededbfb",
+      "size_bytes": 13380,
+      "kind": "payload",
+      "role": "after_work_hygiene_rinse_cup",
+      "license": "Original upstream asset-specific terms; not relicensed by repository"
+    },
+    {
+      "path": "data/hri-household-state/assets/files/train_val/hssd/assets/collision_meshes/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+      "sha256": "36b8595e99cda517e1bc056e0b8aa377d77416aab185675c530bf7f42bbf964b",
+      "size_bytes": 43432,
+      "kind": "payload",
+      "role": "after_work_hygiene_rinse_cup",
+      "license": "Original upstream asset-specific terms; not relicensed by repository"
+    }
+  ],
   "upstream_inventory": "assets/upstream_files.json",
   "native_geometry_verified": false,
-  "payload_file_count": 74,
-  "payload_bytes": 137227767,
+  "payload_file_count": 101,
+  "payload_bytes": 139761738,
   "local_payload_included": true,
-  "local_payload_file_count": 74,
-  "upstream_dependencies_complete": false
+  "local_payload_file_count": 101,
+  "upstream_dependencies_complete": false,
+  "additional_workflow_inventory_scope": "Three task-owned workflows with native_ready false; external cup is optional only when verifying local included payloads, mandatory for hygiene runtime."
 }

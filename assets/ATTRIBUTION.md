@@ -35,3 +35,10 @@ All sixteen portable source records in `sources/family_travel_packing_v2/` retai
 ## Static context for the family scripted reference
 
 `family_reference_context_v1.json` adds two existing Innerscene CC0 models: the LINEA 140 walnut desk as a finished-bag support (`ready_table`) and the mesh task chair (`packing_chair`). Exact original-scale mesh and candidate configuration bytes are preserved. Original source URLs, CC0/copyright declarations, record hashes and saved source pages are in `sources/family_reference_context_v1/`. These are two static context props, outside the sixteen movable family task items. Their new family-scene placement, COM frame, supports and seated-body fit remain native-untested.
+
+
+## Additional workflow resources
+
+Home exercise retains the original2.2m procedural barbell, yoga block and flat mat (CC0 geometry), with unchanged authored positional motion under its separately recorded project-internal provenance. Geometry CC0 does not relicense motion. The existing GSO hand towel remains CC-BY4.0.
+
+After-work hygiene adds nine original CC0 rigid tool/fixture meshes. The existing towel and external HSSD rinse-cup render/config/collision keep their original asset-specific terms; cup binaries are not republished here. Workspace adds the original CC0 open laptop and reuses existing device/desk/chair bytes. Per-resource source hashes, scale and rights records are in assets/home_exercise_v1.json, assets/after_work_hygiene_v1.json and assets/workspace_relocation_v2.json. No native fit or physical-contact claim follows from these licenses.

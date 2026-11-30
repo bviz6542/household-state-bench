@@ -28,5 +28,29 @@
       "source": "benchmark/definitions/designs.json#9505",
       "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"
     }
-  ]
+  ],
+  "additional_workflow_scenarios": [
+    {
+      "scenario_id": "home_exercise_v1",
+      "authoritative_definition": "home_exercise_v1/definition.json",
+      "case_id": null,
+      "status": "CPU_CONTRACT_TESTED_NATIVE_PENDING",
+      "native_ready": false
+    },
+    {
+      "scenario_id": "after_work_hygiene_v1",
+      "authoritative_definition": "after_work_hygiene_v1/definition.json",
+      "case_id": null,
+      "status": "CPU_CONTRACT_TESTED_NATIVE_PENDING",
+      "native_ready": false
+    },
+    {
+      "scenario_id": "workspace_relocation_v2",
+      "authoritative_definition": "workspace_relocation_v2/definition.json",
+      "case_id": null,
+      "status": "CPU_CONTRACT_TESTED_NATIVE_PENDING",
+      "native_ready": false
+    }
+  ],
+  "additional_scenario_scope": "These explicit versioned workflows preserve their own goals. Historical9503/9504/9505 are not silently reassigned; see task-specific scripts/docs. No completed model benchmark is claimed."
 }

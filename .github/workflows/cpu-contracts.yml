@@ -42,6 +42,6 @@ jobs:
       - name: Native survey worker source-only boundaries
         run: python scripts/test_native_scene_survey.py
       - name: Validate the unfrozen geometry survey draft
-        run: hsb native validate --plan benchmark/native_authoring/authoring_plan_after_reference_context.json
+        run: hsb native validate --plan benchmark/native_authoring/authoring_plan_after_three_task_resources_v1.json
       - name: Initial placement source-only boundaries
         run: python scripts/test_native_placement_probe.py

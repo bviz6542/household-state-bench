@@ -1,0 +1,137 @@
+{
+  "reviewed_git_HEAD": "aeaf119f2ceb8399f4ae4b56af531cd022ad3068",
+  "tracked_tree_clean": true,
+  "reviewed_utc": "2026-11-30T21:25:28.499189+00:00",
+  "shared_file_delta": {
+    "path": "src/household_state_bench/family_visualization.py",
+    "previous_sha256": "07da6376314c41f4aaea994b124e12519cc5b4b93c82b15727eaead055ded986",
+    "current_sha256": "4bfa8fe09ca033270c49c2656d2bc99192cb5763144b47ce11540c0c884c33ec",
+    "integration_commit": "a10281c",
+    "changed_functions": [
+      "_inference_protocol_path",
+      "export_model_input_sample"
+    ],
+    "module_nonfunction_AST_unchanged": true,
+    "generic_entrypoints_AST_unchanged": [
+      "capture_native_views",
+      "make_model_inputs",
+      "caption_bird_identities",
+      "compose_frame"
+    ],
+    "generic_static_reachable_local_functions": {
+      "capture_native_views": [
+        "_horizontal",
+        "_matrix_rows",
+        "_plus",
+        "_point",
+        "_render",
+        "camera_candidates",
+        "capture_native_views",
+        "project_world",
+        "select_camera"
+      ],
+      "make_model_inputs": [
+        "_frames",
+        "_point",
+        "_public",
+        "make_model_inputs"
+      ],
+      "caption_bird_identities": [
+        "_font",
+        "_frames",
+        "caption_bird_identities",
+        "place_local_label"
+      ],
+      "compose_frame": [
+        "_elide",
+        "_fit",
+        "_font",
+        "_frames",
+        "_point",
+        "_public",
+        "_wrap",
+        "compose_frame",
+        "frame_layout",
+        "place_local_label"
+      ]
+    },
+    "changed_function_reachable_from_generic_entrypoints": false
+  },
+  "call_boundary": {
+    "exercise": "exercise_recording.export_input uses its supplied home_exercise protocol and generic helpers.",
+    "workspace": "workspace_inputs.export_input reads workspace_relocation_v2/inference_protocol.json and generic helpers.",
+    "hygiene": "hygiene_protocol.export_inputs uses its task-owned prompt/catalog and generic helpers.",
+    "family_exporter_or_protocol_loader_called_by_reviewed_task_paths": false,
+    "family_v3_privileged_diagnostic_path_entered": false,
+    "proof_scope": "Static direct-import/call-boundary review; no runtime execution or behavior/performance measurement."
+  },
+  "independent_subreview": {
+    "agent": "exercise_input_gate_review",
+    "status": "NO_BLOCKER",
+    "scope": "Task-owned exporter/camera call boundary, source/search only."
+  },
+  "no_execution": {
+    "author_tests_repeated": 0,
+    "task_imports": 0,
+    "old_actual_audits_repeated": 0,
+    "native_or_simulator": 0,
+    "model_or_training": 0,
+    "SSH": 0,
+    "GPU": 0,
+    "signals": 0,
+    "source_edits": 0,
+    "layout_or_seed_freeze": 0
+  },
+  "blockers": [],
+  "launch_authorized_by_this_review": false,
+  "native_ready": false,
+  "remaining_limits": [
+    "This overlay carries forward the parent review scope and limitations; it does not revalidate task execution or any native frame binding.",
+    "Family-specific v3/diagnostic behavior itself is outside this task-call-boundary overlay.",
+    "Fresh exact source/assets/runtime/layout/unused-seed controls, owner coordination and ROOT manual authorization remain required before a native attempt."
+  ],
+  "schema": "hygiene_component_shared_visualization_overlay_review_v1",
+  "status": "PASS",
+  "scope": "hygiene_component_shared_visualization_call_boundary_only",
+  "parent_reviews": [
+    {
+      "path": "build/hygiene_component_independent_source_review_v2.json",
+      "sha256": "38e79b9689283b0519d24e45832a15efa8485a8c2c31d848d905f0c9e3a8499f",
+      "status": "PASS",
+      "preserved_unmodified": true
+    }
+  ],
+  "prior_reviewed_component_files_sha256": {
+    "assets/after_work_hygiene_v1.json": "10febf59da4a06f30bdff10ec95414e0c382a2f6f90c6fe73c577ed2999ee1eb",
+    "benchmark/scenarios/after_work_hygiene_v1/checklist.json": "7bfc45c1a3ea6c97c0009a4b69aac59ade8ebd9cb1caf28d812f37dc99ee4254",
+    "benchmark/scenarios/after_work_hygiene_v1/cpu_validation.json": "bcf95f6e0d55c9d45d7e125bd898933309d38eec892b61a833f15d9da1a60e89",
+    "benchmark/scenarios/after_work_hygiene_v1/definition.json": "857b8006452ff4944cc3b35de726a38dacb06d76a6b01e71a19a89b56d5f5505",
+    "benchmark/scenarios/after_work_hygiene_v1/inference_protocol.json": "2e9c721fea798e5de397d457434c62a9f215a76a7cdc78d9954cb4479537ca0c",
+    "benchmark/scenarios/after_work_hygiene_v1/layout_candidate.json": "bad52e5ac007186230a12c83f12633603229deef99d3a52631b9a78595f3a617",
+    "benchmark/scenarios/after_work_hygiene_v1/private/adaptive_human_policies.json": "265caeefaec18ba4b1fb9aa2897405d7978cafd9e042a7f01963ce7887038ef8",
+    "docs/after_work_hygiene.md": "54e219811806e3b39d6e4993465cbcf29c6eeae4001da4f9844f1740c7fe4c3f",
+    "scripts/run_hygiene_asset_build.py": "e89c6965df9d6b7bd3a21e7ded6d4f292d1aea090f5a1665a213f9fe25c8794a",
+    "scripts/run_hygiene_probe.py": "53ddc714f6cbc6f53ae243568304d7d4c7f5b0ce52aef8dc8dbc12f137826a65",
+    "src/household_state_bench/data/scenarios/after_work_hygiene_v1/checklist.json": "7bfc45c1a3ea6c97c0009a4b69aac59ade8ebd9cb1caf28d812f37dc99ee4254",
+    "src/household_state_bench/data/scenarios/after_work_hygiene_v1/cpu_validation.json": "bcf95f6e0d55c9d45d7e125bd898933309d38eec892b61a833f15d9da1a60e89",
+    "src/household_state_bench/data/scenarios/after_work_hygiene_v1/definition.json": "857b8006452ff4944cc3b35de726a38dacb06d76a6b01e71a19a89b56d5f5505",
+    "src/household_state_bench/data/scenarios/after_work_hygiene_v1/inference_protocol.json": "2e9c721fea798e5de397d457434c62a9f215a76a7cdc78d9954cb4479537ca0c",
+    "src/household_state_bench/data/scenarios/after_work_hygiene_v1/layout_candidate.json": "bad52e5ac007186230a12c83f12633603229deef99d3a52631b9a78595f3a617",
+    "src/household_state_bench/data/scenarios/after_work_hygiene_v1/private/adaptive_human_policies.json": "265caeefaec18ba4b1fb9aa2897405d7978cafd9e042a7f01963ce7887038ef8",
+    "src/household_state_bench/hygiene_assets.py": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39",
+    "src/household_state_bench/hygiene_gestures.py": "88138bd6268e760cfaaf762278e5f5b33f751e82d2db1d216cde4907e0b6a5ad",
+    "src/household_state_bench/hygiene_native_world.py": "06c2b167e32c92350914fbd6e2cc099c2eab76a1e25c3da9b6137f66af5046e3",
+    "src/household_state_bench/hygiene_plan.py": "22c79ceaca82dff0601f5f37c6dba29c845f325914d04ad3cacb6060feb1d108",
+    "src/household_state_bench/hygiene_protocol.py": "70d654176ec82065384930734435674fa5c74a9b63d1f06515c124c392580070",
+    "src/household_state_bench/hygiene_workflow.py": "f2d2dd7242b0b73f8a950697b2d630bd5ea6f4f80c68298d539a6743950f5566",
+    "tests/test_hygiene_authoring.py": "2963f71faad30e45cc7ab8e808e83878fa9f55c0f57a0c4ff4749af3cc822b3f",
+    "tests/test_hygiene_native_guards.py": "b357dd4337af46fb8e48d38c23bdce72cd5360bcf0935a2e65d606730c47d27f",
+    "tests/test_hygiene_workflow.py": "c31f1eba6f8565d55c9c0d6edeecea4637295593cf088bb0d192d8b0e8bdea6c"
+  },
+  "prior_reviewed_component_file_count": 25,
+  "prior_reviewed_component_bytes_unchanged": true,
+  "shared_helper_source_sha256": {
+    "src/household_state_bench/family_visualization.py": "4bfa8fe09ca033270c49c2656d2bc99192cb5763144b47ce11540c0c884c33ec"
+  },
+  "full_hygiene_reference_reviewed": false
+}

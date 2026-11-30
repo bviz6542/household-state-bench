@@ -1,0 +1,130 @@
+{
+  "reviewed_git_HEAD": "aeaf119f2ceb8399f4ae4b56af531cd022ad3068",
+  "tracked_tree_clean": true,
+  "reviewed_utc": "2026-11-30T21:25:28.499189+00:00",
+  "shared_file_delta": {
+    "path": "src/household_state_bench/family_visualization.py",
+    "previous_sha256": "07da6376314c41f4aaea994b124e12519cc5b4b93c82b15727eaead055ded986",
+    "current_sha256": "4bfa8fe09ca033270c49c2656d2bc99192cb5763144b47ce11540c0c884c33ec",
+    "integration_commit": "a10281c",
+    "changed_functions": [
+      "_inference_protocol_path",
+      "export_model_input_sample"
+    ],
+    "module_nonfunction_AST_unchanged": true,
+    "generic_entrypoints_AST_unchanged": [
+      "capture_native_views",
+      "make_model_inputs",
+      "caption_bird_identities",
+      "compose_frame"
+    ],
+    "generic_static_reachable_local_functions": {
+      "capture_native_views": [
+        "_horizontal",
+        "_matrix_rows",
+        "_plus",
+        "_point",
+        "_render",
+        "camera_candidates",
+        "capture_native_views",
+        "project_world",
+        "select_camera"
+      ],
+      "make_model_inputs": [
+        "_frames",
+        "_point",
+        "_public",
+        "make_model_inputs"
+      ],
+      "caption_bird_identities": [
+        "_font",
+        "_frames",
+        "caption_bird_identities",
+        "place_local_label"
+      ],
+      "compose_frame": [
+        "_elide",
+        "_fit",
+        "_font",
+        "_frames",
+        "_point",
+        "_public",
+        "_wrap",
+        "compose_frame",
+        "frame_layout",
+        "place_local_label"
+      ]
+    },
+    "changed_function_reachable_from_generic_entrypoints": false
+  },
+  "call_boundary": {
+    "exercise": "exercise_recording.export_input uses its supplied home_exercise protocol and generic helpers.",
+    "workspace": "workspace_inputs.export_input reads workspace_relocation_v2/inference_protocol.json and generic helpers.",
+    "hygiene": "hygiene_protocol.export_inputs uses its task-owned prompt/catalog and generic helpers.",
+    "family_exporter_or_protocol_loader_called_by_reviewed_task_paths": false,
+    "family_v3_privileged_diagnostic_path_entered": false,
+    "proof_scope": "Static direct-import/call-boundary review; no runtime execution or behavior/performance measurement."
+  },
+  "independent_subreview": {
+    "agent": "exercise_input_gate_review",
+    "status": "NO_BLOCKER",
+    "scope": "Task-owned exporter/camera call boundary, source/search only."
+  },
+  "no_execution": {
+    "author_tests_repeated": 0,
+    "task_imports": 0,
+    "old_actual_audits_repeated": 0,
+    "native_or_simulator": 0,
+    "model_or_training": 0,
+    "SSH": 0,
+    "GPU": 0,
+    "signals": 0,
+    "source_edits": 0,
+    "layout_or_seed_freeze": 0
+  },
+  "blockers": [],
+  "launch_authorized_by_this_review": false,
+  "native_ready": false,
+  "remaining_limits": [
+    "This overlay carries forward the parent review scope and limitations; it does not revalidate task execution or any native frame binding.",
+    "Family-specific v3/diagnostic behavior itself is outside this task-call-boundary overlay.",
+    "Fresh exact source/assets/runtime/layout/unused-seed controls, owner coordination and ROOT manual authorization remain required before a native attempt."
+  ],
+  "schema": "exercise_reference_independent_source_review_v3",
+  "status": "PASS",
+  "scope": "exercise_full_source_review_with_shared_visualization_integration_overlay",
+  "review_mode": "shared_one_file_integration_delta_only_parent_full_review_preserved",
+  "parent_reviews": [
+    {
+      "path": "build/exercise_reference_independent_source_review_v2.json",
+      "sha256": "9214a99be4951e91e64f647c9337371b5ed4ee7b3e221266cf4366d79d75fa6d",
+      "status": "PASS",
+      "preserved_unmodified": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_exercise_reference.py": "3cb8f454ff8946f6e800caa44a95ebdb05030a0fcc69bd28da233b8b9128beb9",
+    "src/household_state_bench/exercise_execution.py": "dd180ed84675b08c9d69ed9ed9bd248fc95db40f2ef97af07882f250063f9182",
+    "src/household_state_bench/exercise_motion.py": "27210d9fad2bfd078844f51c0c92286bfe177595b12066aea7131b7b88b4ab52",
+    "src/household_state_bench/exercise_native_reference.py": "8d2c40e3a15124bfb1ca5aeba87fb3d27175eab6e3aa23a10e962a937e22abd8",
+    "src/household_state_bench/exercise_native_world.py": "e19814ba4a5a452f12c2f607027407d74940c94df8a416adb0adc91ec90a4014",
+    "src/household_state_bench/exercise_recording.py": "2e11eb8013de361a39b3bd3b5c64fde41e166944b164df8f34de15d2411d4a37",
+    "src/household_state_bench/exercise_workflow.py": "22e711dfa4f4c046e449bbadc31d15e7e20d9df525b48f4a2acf534e6bbefe0c",
+    "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+    "src/household_state_bench/family_visualization.py": "4bfa8fe09ca033270c49c2656d2bc99192cb5763144b47ce11540c0c884c33ec",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "tests/test_exercise_execution.py": "2a7375a091b182e6b9ddbfff71f90dd89ff4535bda9b4c167998be176c6d3a81",
+    "tests/test_exercise_motion.py": "ab36255d0551afbdce8840a762908d00302593a44b8fe2871bb087db40982d66",
+    "tests/test_exercise_native_adapter.py": "16e44cc48b24e3433f5c8180ca35c9ee27b422de4677acc193db413916affc30",
+    "tests/test_exercise_template_probe.py": "90bd6c834e40aca382c3611edf92393cabae6ccb4e488c23405856ff09f4b55a",
+    "tests/test_exercise_workflow.py": "303c6f0ddb09013d7d0d89439a84a480aac8e17d043c60dfd187869d6e2b93a7"
+  },
+  "source_pin_count": 16,
+  "source_pin_differences_from_parent": [
+    "src/household_state_bench/family_visualization.py"
+  ],
+  "unchanged_source_pin_count": 15,
+  "inherited_review_scope": "All non-delta findings, resolutions, candidate/source review scope and limitations of the linked v2 review remain unchanged. This is not a new full task audit.",
+  "Python_pin_count": 16
+}

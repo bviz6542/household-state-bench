@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "scope": "ROOT independent targeted source review of COMP001–004 and exact six-file packaging; not full reference/native result",
+  "reviewed_at_utc": "2026-11-30T20:46:31.358613+00:00",
+  "reviewed_commit": "1eeedbb4c51657e15169f2d53a0128379908984c",
+  "supersedes_for_component_only": "hygiene_component_independent_source_review_v1.json",
+  "previous_findings_closed": [
+    "COMP001 actual owned Gym close in finally even if grasp/log fail; final component PASS written only after clean closure",
+    "COMP002 recomputed recorded hand path >.005m and native actual target errors; tighter pump solve tolerance",
+    "COMP003 finite/shape/numeric before-after pose restore receipt",
+    "COMP004 pre-Env runtime role resolves to pinned current path, external bytes, actual config-relative render/collision identity",
+    "PACKAGING exact six JSON resource copies"
+  ],
+  "reviewed_files": [
+    {
+      "path": "assets/after_work_hygiene_v1.json",
+      "sha256": "10febf59da4a06f30bdff10ec95414e0c382a2f6f90c6fe73c577ed2999ee1eb",
+      "bytes": 10874
+    },
+    {
+      "path": "benchmark/scenarios/after_work_hygiene_v1/checklist.json",
+      "sha256": "7bfc45c1a3ea6c97c0009a4b69aac59ade8ebd9cb1caf28d812f37dc99ee4254",
+      "bytes": 5212
+    },
+    {
+      "path": "benchmark/scenarios/after_work_hygiene_v1/cpu_validation.json",
+      "sha256": "bcf95f6e0d55c9d45d7e125bd898933309d38eec892b61a833f15d9da1a60e89",
+      "bytes": 2257
+    },
+    {
+      "path": "benchmark/scenarios/after_work_hygiene_v1/definition.json",
+      "sha256": "857b8006452ff4944cc3b35de726a38dacb06d76a6b01e71a19a89b56d5f5505",
+      "bytes": 17689
+    },
+    {
+      "path": "benchmark/scenarios/after_work_hygiene_v1/inference_protocol.json",
+      "sha256": "2e9c721fea798e5de397d457434c62a9f215a76a7cdc78d9954cb4479537ca0c",
+      "bytes": 8009
+    },
+    {
+      "path": "benchmark/scenarios/after_work_hygiene_v1/layout_candidate.json",
+      "sha256": "bad52e5ac007186230a12c83f12633603229deef99d3a52631b9a78595f3a617",
+      "bytes": 3768
+    },
+    {
+      "path": "benchmark/scenarios/after_work_hygiene_v1/private/adaptive_human_policies.json",
+      "sha256": "265caeefaec18ba4b1fb9aa2897405d7978cafd9e042a7f01963ce7887038ef8",
+      "bytes": 1729
+    },
+    {
+      "path": "docs/after_work_hygiene.md",
+      "sha256": "54e219811806e3b39d6e4993465cbcf29c6eeae4001da4f9844f1740c7fe4c3f",
+      "bytes": 6137
+    },
+    {
+      "path": "scripts/run_hygiene_asset_build.py",
+      "sha256": "e89c6965df9d6b7bd3a21e7ded6d4f292d1aea090f5a1665a213f9fe25c8794a",
+      "bytes": 851
+    },
+    {
+      "path": "scripts/run_hygiene_probe.py",
+      "sha256": "53ddc714f6cbc6f53ae243568304d7d4c7f5b0ce52aef8dc8dbc12f137826a65",
+      "bytes": 4173
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/after_work_hygiene_v1/checklist.json",
+      "sha256": "7bfc45c1a3ea6c97c0009a4b69aac59ade8ebd9cb1caf28d812f37dc99ee4254",
+      "bytes": 5212
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/after_work_hygiene_v1/cpu_validation.json",
+      "sha256": "bcf95f6e0d55c9d45d7e125bd898933309d38eec892b61a833f15d9da1a60e89",
+      "bytes": 2257
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/after_work_hygiene_v1/definition.json",
+      "sha256": "857b8006452ff4944cc3b35de726a38dacb06d76a6b01e71a19a89b56d5f5505",
+      "bytes": 17689
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/after_work_hygiene_v1/inference_protocol.json",
+      "sha256": "2e9c721fea798e5de397d457434c62a9f215a76a7cdc78d9954cb4479537ca0c",
+      "bytes": 8009
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/after_work_hygiene_v1/layout_candidate.json",
+      "sha256": "bad52e5ac007186230a12c83f12633603229deef99d3a52631b9a78595f3a617",
+      "bytes": 3768
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/after_work_hygiene_v1/private/adaptive_human_policies.json",
+      "sha256": "265caeefaec18ba4b1fb9aa2897405d7978cafd9e042a7f01963ce7887038ef8",
+      "bytes": 1729
+    },
+    {
+      "path": "src/household_state_bench/hygiene_assets.py",
+      "sha256": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39",
+      "bytes": 6534
+    },
+    {
+      "path": "src/household_state_bench/hygiene_gestures.py",
+      "sha256": "88138bd6268e760cfaaf762278e5f5b33f751e82d2db1d216cde4907e0b6a5ad",
+      "bytes": 10723
+    },
+    {
+      "path": "src/household_state_bench/hygiene_native_world.py",
+      "sha256": "06c2b167e32c92350914fbd6e2cc099c2eab76a1e25c3da9b6137f66af5046e3",
+      "bytes": 15961
+    },
+    {
+      "path": "src/household_state_bench/hygiene_plan.py",
+      "sha256": "22c79ceaca82dff0601f5f37c6dba29c845f325914d04ad3cacb6060feb1d108",
+      "bytes": 6173
+    },
+    {
+      "path": "src/household_state_bench/hygiene_protocol.py",
+      "sha256": "70d654176ec82065384930734435674fa5c74a9b63d1f06515c124c392580070",
+      "bytes": 5911
+    },
+    {
+      "path": "src/household_state_bench/hygiene_workflow.py",
+      "sha256": "f2d2dd7242b0b73f8a950697b2d630bd5ea6f4f80c68298d539a6743950f5566",
+      "bytes": 14066
+    },
+    {
+      "path": "tests/test_hygiene_authoring.py",
+      "sha256": "2963f71faad30e45cc7ab8e808e83878fa9f55c0f57a0c4ff4749af3cc822b3f",
+      "bytes": 7348
+    },
+    {
+      "path": "tests/test_hygiene_native_guards.py",
+      "sha256": "b357dd4337af46fb8e48d38c23bdce72cd5360bcf0935a2e65d606730c47d27f",
+      "bytes": 4402
+    },
+    {
+      "path": "tests/test_hygiene_workflow.py",
+      "sha256": "c31f1eba6f8565d55c9c0d6edeecea4637295593cf088bb0d192d8b0e8bdea6c",
+      "bytes": 7703
+    }
+  ],
+  "packaged_pairs": [
+    "checklist.json",
+    "cpu_validation.json",
+    "definition.json",
+    "inference_protocol.json",
+    "layout_candidate.json",
+    "private/adaptive_human_policies.json"
+  ],
+  "author_affected_CPU_checks_reported": {
+    "workflow": 13,
+    "authoring": 6,
+    "native_guards": 9
+  },
+  "tests_repeated_by_reviewer": 0,
+  "native_runs": 0,
+  "model_runs": 0,
+  "not_reviewed": [
+    "untracked hygiene_reference.py/full scheduler and future full-reference entry point",
+    "new native layout/camera/body/tool-tip fit; these remain unexecuted and PENDING"
+  ],
+  "launch_authorized_by_this_review": false,
+  "next_gate": "ROOT reviews exact layout candidate and fresh source/assets/runtime/seed plan, coordinates sharedGPU0 window; component PASS is not full task completion."
+}

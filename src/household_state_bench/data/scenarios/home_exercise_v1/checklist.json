@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "home_exercise_v1",
   "task_version": "1.0-draft",
-  "stage": "DEFINITION_ONLY",
+  "stage": "CPU_CONTRACT_TESTED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -47,9 +47,12 @@
     },
     {
       "id": "native_scale_orientation_collision_and_support",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Check actual native loading, support and non-overlap; CPU bounds alone are insufficient."
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/evidence/three_task_source_v1/origin_result.json",
+        "docs/evidence/three_task_source_v1/origin_template_frame_diagnostics.json"
+      ],
+      "note": "One native Env loaded barbell, then the strict equal-node frame guard stopped. Structural/drawable binding unresolved; remaining3templates unattempted. No geometry or task failure claimed."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
@@ -107,15 +110,17 @@
     },
     {
       "id": "pure_contract_tests",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Verify meaningful invalid transitions and evidence gates without claiming native execution."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/three_task_source_v1/exercise_reference_independent_source_review_v3.json"
+      ],
+      "note": "CPU contracts and independent source review only; no actual exercise reference."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
       "status": "PENDING",
       "evidence": [],
-      "note": "Link successful real native reference, raw frames, physical acknowledgements and current terminal-state evidence before native_ready."
+      "note": "No exercise work/transport/reference/video has run. The origin diagnostic is not a task rollout."
     },
     {
       "id": "model_evaluation_protocol_and_results",

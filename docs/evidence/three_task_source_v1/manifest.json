@@ -1,0 +1,69 @@
+{
+  "scope": "CPU source reviews plus one actual origin-frame diagnostic; no new full-task native reference or model result",
+  "new_task_native_ready": false,
+  "origin_archive_sha256": "0206f610cbbbdfca8c56dc3247f268575a4c79853ee54ebb6a58256335972799",
+  "origin_archive_bytes": 7586716,
+  "origin_payload_files": 35,
+  "origin_status": "DIAGNOSTIC_ERROR",
+  "consumed_seed": 104700000,
+  "environment_initializations": 1,
+  "accepted_template_frames": 0,
+  "unattempted_remaining_templates": 3,
+  "explicit_steps": 0,
+  "motor_commands": 0,
+  "model_calls": 0,
+  "owned_pid_absent": 3720642,
+  "OS_exit_code": "NOT_OBSERVED_BY_LAUNCHER_PARENT",
+  "files": [
+    {
+      "path": "exercise_origin_template_actual_consistency_v1.json",
+      "sha256": "38fb69f1f47ad774ba0a70cb7867a77c90a8e276762217aae1df332a1537f949",
+      "bytes": 8531
+    },
+    {
+      "path": "exercise_reference_independent_source_review_v3.json",
+      "sha256": "5b16bc82a850807ebc53fac6831b25eead49d3a6408d69ecf70081b1684e372f",
+      "bytes": 6073
+    },
+    {
+      "path": "hygiene_component_independent_source_review_v2.json",
+      "sha256": "38e79b9689283b0519d24e45832a15efa8485a8c2c31d848d905f0c9e3a8499f",
+      "bytes": 6644
+    },
+    {
+      "path": "hygiene_component_shared_visualization_overlay_review_v1.json",
+      "sha256": "321ba2824e7bd458e5c28f1bb7cb3b877ca42c81a3c809b36af1671b878f2feb",
+      "bytes": 7299
+    },
+    {
+      "path": "origin_owned_exit.json",
+      "sha256": "2285abb4f9f3ad97f6aad0504cc9e7df0f3c5396450e4dad0c48444d4397ba82",
+      "bytes": 637
+    },
+    {
+      "path": "origin_prospective_plan.json",
+      "sha256": "2a5f014c63f03423e06583b3700b3a782636cc24a01da5c1d61377163814b8a5",
+      "bytes": 5609
+    },
+    {
+      "path": "origin_result.json",
+      "sha256": "9eeee922078235c855aa9c92e303eb7d93b33d5bbba802a7494a71a7fe408658",
+      "bytes": 1173
+    },
+    {
+      "path": "origin_template_frame_diagnostics.json",
+      "sha256": "3ebe84d26462939b59feec31dce8e28b42c537d228c71795a7998a8396ed5b58",
+      "bytes": 6745
+    },
+    {
+      "path": "workspace_reference_independent_source_review_v3.json",
+      "sha256": "72f4d9f9dcb01f72939d93ae25299bee8b0798f1423ad79b59db4d6051ae1e22",
+      "bytes": 6446
+    },
+    {
+      "path": "three_task_registry_assets_independent_review_v1.json",
+      "sha256": "d4f3890aa174f23cea5b631ecc6e4514b1d1be2d19de4ffa54d6efa5de1a0ffc",
+      "bytes": 14467
+    }
+  ]
+}

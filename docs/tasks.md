@@ -1,5 +1,20 @@
 # Household task definitions
 
+## Three additional workflow implementations
+
+| Scenario | Household outcome | Actual readiness |
+| --- | --- | --- |
+| [Home exercise](home_exercise.md) | Human deadlifts the retained2.2mbarbell, then stretches/wipes; partners prepare and clear released props. | CPU source reviewed. First native origin import stopped at a frame-calibration guard; layout/work/video pending. |
+| [After-work personal care](after_work_hygiene.md) | Human brushes teeth, washes/dries face and moisturizes; robot supplies and returns tools. | CPU component source reviewed; tool-frame binding and full native workflow/video pending. |
+| [Workspace relocation](workspace_relocation.md) | Free the shared table, move devices, prepare/work at the dedicated desk and physically clear the cable. | Full source/candidate reviewed; actual native setup/work/video pending. |
+
+Definitions live under the corresponding versioned scenario IDs. Their task-owned
+reference scripts have fresh-seed and GPU-owner gates. The historical final-state
+cases remain available separately; a source implementation is not a successful
+Habitat run. Source reviews and the preserved first diagnostic are in
+[`docs/evidence/three_task_source_v1`](evidence/three_task_source_v1/manifest.json).
+
+
 **Current 9501 is the [four-bag family packing workflow](family_travel_packing.md).**
 Its authoritative version is `benchmark/scenarios/family_travel_packing_v2/definition.json`.
 9502–9505 keep the historical descriptions below pending the same goal/resource review.

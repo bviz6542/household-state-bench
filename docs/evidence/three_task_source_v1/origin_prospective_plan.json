@@ -1,0 +1,129 @@
+{
+  "kind": "exercise_origin_template_frames_v1",
+  "created_unix": 1796072485.5415497,
+  "template_order": [
+    "barbell",
+    "yoga_block",
+    "yoga_mat",
+    "hand_towel"
+  ],
+  "source_episode_id": "9502",
+  "seed": 104700000,
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "output": "/home/users/junwoojung/household-state-bench/outputs/exercise_template_origin_v1",
+  "source_files": [
+    {
+      "path": "assets/home_exercise_v1.json",
+      "sha256": "fdf0da2653593e85ca236717ebbf8cbdccb8b541f3c5dac051187e95dffecb57"
+    },
+    {
+      "path": "assets/payloads/family_travel_packing_v2/objects/hand_towel/hand_towel.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "assets/payloads/family_travel_packing_v2/objects/hand_towel/mesh.glb",
+      "sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/barbell/barbell.object_config.json",
+      "sha256": "46b5a90b754b3c4565235de75bcf0197cc6836520037920c6ee172f3e85eee79"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/barbell/mesh.glb",
+      "sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/yoga_block/yoga_block.glb",
+      "sha256": "df1c308bd314497840e45690080545f9baadf17fe81d0eef926a61bf29d13893"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/yoga_block/yoga_block.object_config.json",
+      "sha256": "29a2de8c4f6e2c4fd060e25713150d69f015110981adb78db4ff088ab3eaa1c8"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/yoga_mat/yoga_mat_flat.glb",
+      "sha256": "10dc0ae19846b10bafad65633a6c7e72b585c898a87287feb48478e4bdf33674"
+    },
+    {
+      "path": "assets/payloads/home_exercise_v1/objects/yoga_mat/yoga_mat_flat.object_config.json",
+      "sha256": "9ad991e81309d0463c25b673f7db08ea869c9b6ae98b7e54fbcc936d2aec750a"
+    },
+    {
+      "path": "assets/sources/family_travel_packing_v2/hand_towel.json",
+      "sha256": "94131cab13c9140c7fb5d94e976a878ea86c528cae261b86359de57938023b61"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell.json",
+      "sha256": "0ecc920c2a22a02d43cc1793f02c01c04b9448c1275bc704bcdf8a2aa268e6ac"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_block.json",
+      "sha256": "aa40dc7438e5cbf5da62b62526ecfa9166116470032065e06be89f012801d29e"
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_mat.json",
+      "sha256": "87993a1e2ce2ed8d03e206f351d6c67c8c9fa23a90987f41f4adf198b2c2e231"
+    },
+    {
+      "path": "scripts/probe_exercise_template_frames.py",
+      "sha256": "5adbfa19a7191c3576cfb54303cf733551ab816b11da686604284016edfa8330"
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+    },
+    {
+      "path": "src/household_state_bench/exercise_motion.py",
+      "sha256": "27210d9fad2bfd078844f51c0c92286bfe177595b12066aea7131b7b88b4ab52"
+    },
+    {
+      "path": "src/household_state_bench/exercise_native_world.py",
+      "sha256": "e19814ba4a5a452f12c2f607027407d74940c94df8a416adb0adc91ec90a4014"
+    },
+    {
+      "path": "src/household_state_bench/exercise_recording.py",
+      "sha256": "2e11eb8013de361a39b3bd3b5c64fde41e166944b164df8f34de15d2411d4a37"
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125"
+    }
+  ],
+  "external_files": [
+    {
+      "role": "dataset",
+      "path": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/scenarios/household-state/episodes.json.gz",
+      "sha256": "5d1216ab9551febd8a4b8b4f423c34434afaea95b97acac3470374232eac0f25"
+    },
+    {
+      "role": "humanoid_urdf",
+      "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/humanoids/humanoid_data/female_0/female_0.urdf",
+      "sha256": "beefa71417e13eadf0e93a9689581d7ffec37586d062bb8118fda6f840f8c536"
+    },
+    {
+      "role": "humanoid_motion",
+      "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/humanoids/humanoid_data/female_0/female_0_motion_data_smplx.pkl",
+      "sha256": "601b8b210e00c73bf26e6ec9d5e2573d2e8b1f815a2e2e172fc1ae53262c69d8"
+    },
+    {
+      "role": "scene_config",
+      "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/hssd-hab-partnr.scene_dataset_config.json",
+      "sha256": "84d753a577914f7ead6ca522d6b40a198b99d8928b75d174ba3d45328b591199"
+    }
+  ],
+  "runtime": {
+    "path": "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_initial_placement_v1/runtime_paths.json",
+    "sha256": "f17be7614a1e984bfdf961f27addf3678a6a811c2f5a0d15e3b5ca18c06bc81b"
+  },
+  "independent_review": {
+    "path": "outputs/operator_records/exercise_origin_template_v1/independent_source_review.json",
+    "sha256": "e902a3aac8050533aee138cad32904bb21d0b043c04d14ccf664aa5e43910039"
+  },
+  "seed_inventory": {
+    "path": "outputs/operator_records/exercise_origin_template_v1/seed_inventory.json",
+    "sha256": "1b72a764ce966448afad30b197ee9cdf307c22bcaada6ff8290413535da1519e"
+  },
+  "scope": "Default-origin sequential4template import/frame read/remove only; no pose/step/motor/model; not an exercise/layout reference",
+  "automatic_retry": false
+}

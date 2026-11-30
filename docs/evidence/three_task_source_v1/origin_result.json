@@ -1,0 +1,29 @@
+{
+  "status": "DIAGNOSTIC_ERROR",
+  "pid": 3720642,
+  "started_unix": 1796072906.940662,
+  "seed": 104700000,
+  "plan_sha256": "2a5f014c63f03423e06583b3700b3a782636cc24a01da5c1d61377163814b8a5",
+  "templates": {},
+  "initialization": {
+    "scene_config_binding": {
+      "source_episode_field": "data/hssd-hab/hssd-hab-partnr.scene_dataset_config.json",
+      "actual_resolved_path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/hssd-hab-partnr.scene_dataset_config.json",
+      "sha256": "84d753a577914f7ead6ca522d6b40a198b99d8928b75d174ba3d45328b591199"
+    },
+    "native_imports_started": true,
+    "environment_constructor_calls": 1,
+    "environment_constructor_returned": true,
+    "interface_constructor_calls": 1,
+    "interface_reset_completed": true
+  },
+  "explicit_steps": 0,
+  "grasp_or_motor_commands": 0,
+  "model_calls": 0,
+  "task_layout_validated": false,
+  "native_ready": false,
+  "native_world_before": 0.0,
+  "error": "RuntimeError('Multiple native mesh-node frames need explicit calibration: barbell')",
+  "owned_environment_closed": true,
+  "finished_unix": 1796072912.7933767
+}

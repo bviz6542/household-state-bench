@@ -1,5 +1,6 @@
 """New origin-v2 CPU gates and fail-closed scheduling; no native imports."""
 import ast
+from contextlib import ExitStack
 import gzip
 import importlib.util
 import json
@@ -52,8 +53,12 @@ class ProbeV2Tests(unittest.TestCase):
         self.save('proof/launch.json', dict(CPU_FIXTURE_ONLY=True))
         # Only this preflight fixture substitutes expected raw-document hashes.
         # It never calls the SDK verifier or creates a FRAME_BOUND capability.
-        self.enterContext(patch.object(PROBE, 'METADATA_SHA', PROBE.sha(self.repo / 'proof/metadata.json')))
-        self.enterContext(patch.object(PROBE, 'PARENT_LAUNCH_SHA', PROBE.sha(self.repo / 'proof/launch.json')))
+        # TestCase.enterContext was added in Python 3.11; the CI matrix also
+        # supports 3.10. Keep identical patch lifetime with the older API.
+        patches = ExitStack()
+        self.addCleanup(patches.close)
+        patches.enter_context(patch.object(PROBE, 'METADATA_SHA', PROBE.sha(self.repo / 'proof/metadata.json')))
+        patches.enter_context(patch.object(PROBE, 'PARENT_LAUNCH_SHA', PROBE.sha(self.repo / 'proof/launch.json')))
         sources = [dict(path=n, sha256=PROBE.sha(self.repo / n)) for n in names]
         self.save('review.json', dict(status='PASS', scope=PROBE.REVIEW_SCOPE,
             source_sha256={r['path']: r['sha256'] for r in sources if r['path'].endswith('.py')}))

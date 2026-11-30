@@ -55,11 +55,17 @@ work completion. Its result never reports a household workflow as complete.
 
 ## Evidence still required
 
-The 12 pure workflow tests and five new asset/source/launch-boundary tests pass.
+The 13 pure workflow tests and five new asset/source/launch-boundary tests pass.
 An initial two fixture tests hit the managed Windows temporary-directory ACL;
 workspace-owned fixture directories fixed that test setup issue. No native
 attempt was involved. Source grammar parses as Python 3.9; that is not a native
 import or compatibility proof.
+
+The static prompt includes the complete known support-ID catalog. Bird input
+labels include those fixed region identities at their actual native anchors;
+they do not encode readiness, private preferences or recommended actions.
+The hygiene exporter additionally excludes semantic `inside` membership fields
+accepted by some other task's generic caption schema.
 
 Native layout, scale/import frames, reach, grasp, body/hand trajectories,
 tool-tip alignment, supports and visibility remain **PENDING**. Motion uses

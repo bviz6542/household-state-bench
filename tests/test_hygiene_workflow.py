@@ -1,7 +1,7 @@
 import json
 import unittest
 from household_state_bench.hygiene_workflow import HygieneWorkflow, ContractError, ITEMS, MAP
-from household_state_bench.hygiene_protocol import parse_action, prompt, public_catalog
+from household_state_bench.hygiene_protocol import parse_action, prompt, public_catalog, SUPPORT_CATALOG, export_inputs
 
 
 def measurement(flow, actor, item, **fields):
@@ -59,6 +59,10 @@ class HygieneTests(unittest.TestCase):
         e=measurement(self.f,'robot','toothbrush',grasp_verified=True);e['native_id']=999
         with self.assertRaises(ContractError):self.f.ack_grasp('robot','toothbrush',e)
         self.assertIsNone(self.f.hands['robot'])
+        zero=HygieneWorkflow(dict(zip(ITEMS,range(6))))
+        zero.begin_transport('robot','SUPPLY_ITEM','toothbrush')
+        e=measurement(zero,'robot','toothbrush',grasp_verified=True);e['native_id']=False
+        with self.assertRaises(ContractError):zero.ack_grasp('robot','toothbrush',e)
     def test_wrong_support_release_does_not_move_item(self):
         self.f.begin_transport('robot','SUPPLY_ITEM','toothbrush')
         self.f.ack_grasp('robot','toothbrush',measurement(self.f,'robot','toothbrush',grasp_verified=True))
@@ -106,6 +110,10 @@ class HygieneTests(unittest.TestCase):
         for forbidden in ('oral_first_if_available','face_chain_preferred','completed_count','GT','selected_policy'):
             self.assertNotIn(forbidden,text)
         self.assertEqual(len(public_catalog()),6)
+        for region in SUPPORT_CATALOG:self.assertIn(region,text)
+    def test_hygiene_membership_cannot_leak_through_generic_caption_whitelist(self):
+        with self.assertRaisesRegex(ValueError,'membership'):
+            export_inputs('not_created',{},dict(current_objects=[dict(id='face_towel',inside='private_goal')]))
     def test_static_parser_no_repair_or_private_mask(self):
         self.assertEqual(parse_action('RETURN_ITEM face_towel'),('RETURN_ITEM','face_towel'))
         for bad in ('SUPPLY_ITEM unknown','WAIT\nSUPPLY_ITEM toothpaste','think: WAIT','SUPPLY_ITEM toothpaste extra'):

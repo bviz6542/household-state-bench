@@ -5,6 +5,21 @@ from pathlib import Path
 from .hygiene_workflow import ITEMS, MAP, WORKS
 
 GRAMMAR = ('SUPPLY_ITEM <item_id>', 'RETURN_ITEM <item_id>', 'WAIT')
+SUPPORT_CATALOG = {
+ 'care_storage_oral_shelf':'Open bathroom bench oral-tool source region',
+ 'care_storage_face_shelf':'Open bathroom bench face-cleanser source region',
+ 'basin_cup_home':'Original/final cup resting region beside basin',
+ 'bedroom_linen_home':'Clean towel source on open bedroom table',
+ 'bedroom_care_home':'Moisturizer original/final home on open bedroom table',
+ 'brush_rest_home':'Supported brush rest region on fixed brush_rest fixture',
+ 'oral_prep_stage':'Released toothpaste preparation region on basin worktop',
+ 'rinse_cup_stage':'Human-reachable rinse-cup work region',
+ 'cleanser_stage':'Human-reachable supported cleanser region',
+ 'clean_towel_stage':'Human-reachable unused-towel work region',
+ 'used_towel_stage':'Released used-towel work region; may share physical position with clean stage',
+ 'moisturizer_stage':'Human-reachable supported moisturizer region',
+ 'used_towel_receiver':'Final released used-towel region in fixed receiver fixture',
+}
 
 
 def public_catalog():
@@ -24,7 +39,8 @@ def prompt():
                'Finish all four works and final supports, both actors empty handed, with no pending work. '
                'Choose one action from current images and actual feedback. There may be several useful alternatives. '
                'These are authored gesture-level care actions, not fluid/contact/medical simulation.\n')
-    return mission + json.dumps(dict(object_support_map=public_catalog(), item_ids=ITEMS, full_static_grammar=GRAMMAR),
+    return mission + json.dumps(dict(object_support_map=public_catalog(), support_catalog=SUPPORT_CATALOG,
+                                    item_ids=ITEMS, full_static_grammar=GRAMMAR),
                                 indent=2) + '\nReturn exactly one action line.'
 
 
@@ -43,14 +59,19 @@ def export_inputs(out, views, current, *, condition='identity_captioned', font_p
     from .family_visualization import make_model_inputs, caption_bird_identities
     if condition not in ('identity_captioned', 'raw_vision', 'current_caption'):
         raise ValueError('Unknown observation condition')
+    for row in current.get('current_objects',[]):
+        if set(row)-{'id','position','support','held_by','current_action'}:
+            raise ValueError('Hygiene public objects exclude private/membership/name fields')
     # Generic whitelist rejects nested private policy/GT/flags. Free-text truth remains the adapter's responsibility.
     clean = make_model_inputs(views, current)
     out = Path(out); out.mkdir(parents=True, exist_ok=False)
     raw = clean['views']; files = {}
     for name in ('bird', 'human', 'robot'):
         path = out/(name+'.png'); raw[name].save(path); files[name] = path.name
+    label_records=[]
     if condition != 'raw_vision':
-        labelled, label_records = caption_bird_identities(views, object_ids=ITEMS+('human','robot'), font_path=font_path)
+        labelled, label_records = caption_bird_identities(views,
+            object_ids=ITEMS+tuple(SUPPORT_CATALOG)+('human','robot'), font_path=font_path)
         labelled.save(out/'model_bird.png'); files['bird'] = 'model_bird.png'
     text = prompt()
     if condition == 'current_caption':
@@ -62,7 +83,7 @@ def export_inputs(out, views, current, *, condition='identity_captioned', font_p
     metadata = dict(scenario_id='after_work_hygiene_v1', image_order=['bird','human','robot'],
                     model_images=[files[k] for k in ('bird','human','robot')], condition=condition,
                     tick=current['tick'], native_time_seconds=current['native_time_seconds'],
-                    cameras=views.get('cameras',{}), hashes=hashes, model_request_sent=False,
+                    cameras=views.get('cameras',{}), hashes=hashes, identity_label_records=label_records, model_request_sent=False,
                     contains_private_future=False, viewer_overlay_is_model_input=False,
                     limitation='Identity projection alone is not an occlusion/visibility proof.')
     (out/'metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

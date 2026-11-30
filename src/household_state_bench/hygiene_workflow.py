@@ -63,7 +63,8 @@ class HygieneWorkflow:
     def _physical(self, actor, item, evidence):
         require(actor in self.hands and item in ITEMS, 'Unknown actor/item')
         require(evidence.get('measurement_source') == 'native_adapter', 'Native measurement attestation required')
-        require(evidence.get('actor') == actor and evidence.get('native_id') == self.ids[item], 'Actor/native-ID mismatch')
+        require(evidence.get('actor') == actor and type(evidence.get('native_id')) is int and
+                evidence['native_id'] == self.ids[item], 'Actor/native-ID mismatch')
         require(evidence.get('same_id_verified') is True, 'Same-ID verification missing')
 
     def return_target(self, item):
@@ -155,7 +156,8 @@ class HygieneWorkflow:
                     'Wrong tool/hand state')
             if not grasped:
                 require(self.support[item] == MAP[item][1], 'Supported dispenser moved')
-            require(evidence.get('native_id') == self.ids[item], 'Gesture tool native ID mismatch')
+            require(type(evidence.get('native_id')) is int and evidence['native_id'] == self.ids[item],
+                    'Gesture tool native ID mismatch')
         else:
             require(self.hands['human'] is None, 'Hands must be free for face rub')
             required = 'cleanser_dispense' if phase == 'face_rub' else 'moisturizer_dispense'

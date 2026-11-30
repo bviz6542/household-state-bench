@@ -109,6 +109,10 @@ class HygieneWorld:
         if hashlib.sha256(mesh.read_bytes()).hexdigest()!=row['mesh_sha256']:raise RuntimeError('Mesh SHA mismatch: '+key)
         if row.get('config_sha256') and hashlib.sha256(cfg.read_bytes()).hexdigest()!=row['config_sha256']:
             raise RuntimeError('Config SHA mismatch: '+key)
+        if row.get('collision_mesh'):
+            collision=root/row['collision_mesh']
+            if hashlib.sha256(collision.read_bytes()).hexdigest()!=row['collision_sha256']:
+                raise RuntimeError('Collision SHA mismatch: '+key)
         manager=self.sim.get_object_template_manager();ids=manager.load_configs(str(cfg))
         if len(ids)!=1:raise RuntimeError('Exactly one native object template required: '+key)
         attr=manager.get_template_by_id(ids[0]);attr.compute_COM_from_shape=False;attr.com=self.mn.Vector3(0,0,0);attr.margin=.001
@@ -172,6 +176,7 @@ class HygieneWorld:
             a=self.actor(uid);yaw=float(a.base_rot)
             return dict(position=list(a.base_pos),forward=[math.cos(yaw),0,-math.sin(yaw)])
         labels=[dict(key=k,label=k,world_point=list(v.translation)) for k,v in self.items.items()]
+        labels += [dict(key=k,label=k,world_point=v['anchor'].tolist()) for k,v in self.region.items()]
         labels += [dict(key=k,label=k,world_point=list(self.actor(i).base_pos)) for i,k in ((0,'robot'),(1,'human'))]
         center=self.work_center
         views=self.capture(self.sim,robot=actor(0),human=actor(1),

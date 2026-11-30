@@ -1,16 +1,28 @@
 {
-  "kind": "workspace_cpu_source_readiness_v2",
-  "status": "CPU_FULL_SOURCE_CANDIDATE_READY_PENDING_INDEPENDENT_REVIEW",
-  "created_utc": "2026-11-30T21:12:31.532684+00:00",
+  "kind": "workspace_pose_gate_instrumentation_cpu_readiness_v1",
+  "status": "CPU_DIAGNOSTIC_SUCCESSOR_READY_PENDING_INDEPENDENT_REVIEW",
+  "created_utc": "2026-11-30T22:15:10.014995+00:00",
   "stage": "CPU_CONTRACT_TESTED",
   "native_ready": false,
   "tests": {
-    "workflow": 16,
-    "inputs_source_assets_clock_evidence_cleanup_and_packaging": 10,
-    "transport_numeric_candidate_and_review_gates": 6,
-    "passed_total": 32,
-    "command": "PYTHONPATH=src python -m unittest discover -s tests -p test_workspace_*.py -v",
-    "scope": "CPU/synthetic numeric FK and source grammar only; no actual native/model proof."
+    "diagnostic_successor_boundary_checks": 8,
+    "new_test_command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_pose_diagnostics.py -v",
+    "scope": "Synthetic CPU gate/capture/recording behavior only; no Habitat environment or loaded-class binding proof.",
+    "previous_32_contract_tests": {
+      "status": "PREVIOUSLY_PASS_AT_d2f8f9d_NOT_RERUN_FOR_THIS_SUCCESSOR",
+      "count": 32
+    },
+    "focused_existing_checks": {
+      "planned": [
+        "native39 grammar/no top-level native imports",
+        "partial-init close/error preservation",
+        "six scenario JSON package byte equality"
+      ],
+      "status": "PASS",
+      "passed": 3,
+      "command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_inputs.py -k new_native_sources -k scenario_packaged -k partial_native -v"
+    },
+    "passed_current_focused_total": 11
   },
   "asset_inventory_sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
   "new_original_mesh_bytes": 2207976,
@@ -34,7 +46,7 @@
     },
     {
       "path": "src/household_state_bench/workspace_native.py",
-      "sha256": "5878f9c588dda05115510743d1a351050d100b247aefb95031b6c43e491534e2"
+      "sha256": "de8df1e1335cc553012a1960532402b3f35ffbbc47750672cb40ecadfa590fce"
     },
     {
       "path": "src/household_state_bench/workspace_pose.py",
@@ -59,13 +71,17 @@
     {
       "path": "tests/test_workspace_workflow.py",
       "sha256": "b398b0aa8d283778c5823c8b993d055fe5506cab81620c7878b86c01a9d03561"
+    },
+    {
+      "path": "tests/test_workspace_pose_diagnostics.py",
+      "sha256": "72dfdfcc5237275096b7341ab7a3c7bf5cf748d6d3428a9c76c8aa0fa20c96fc"
     }
   ],
   "unrun": [
-    "Independent full source+prospective candidate review",
-    "Actual native initialization/layout/reachable upright human-facing five-work poses",
-    "Actual bounded robot/human grasp/carry/release/support and full workflow",
-    "Uncut native video encode/decode/visual QA and external ownedPID exit",
+    "Independent review of this exact new instrumentation source",
+    "Fresh globally inventoried and separately frozen diagnostic native attempt",
+    "Actual logged gate locals/current heading/root-offset comparison and marked camera capture",
+    "Complete successful five-pose prerequisite and full reference",
     "Qwen/VLM/model/training"
   ],
   "launch_gate": "ROOT independent review + fresh global unused seed receipt + serial Pro6000GPU0 owner/flock. No automatic execution.",
@@ -73,7 +89,7 @@
     "historical_workspace_runner_sha256": "a997d1ece75d74bfa21757534e72eee57430fc118f0108217e96d74ca0fbb680",
     "historical_two_hand_helper_sha256": "ff923504cdc2f96baa3d8954cae516116a32512456f3159d1c66443588dcdbbf"
   },
-  "source_edits_scope": "Only task-owned workspace namespace/assets/docs/scripts/tests; common family files, globalmanifest/index and vendor unchanged.",
+  "source_edits_scope": "Only task-owned workspace_native.py, narrow diagnostic CPU tests and this readiness authoring/packaged pair; layout/thresholds/actions/timing/FSM/public inputs/shared family/vendor unchanged.",
   "new_native_or_model_runs": 0,
   "transport_reach_implementation": "IMPLEMENTED_SOURCE: native scalar-arm/fixed-root-human FK; bounded reach/carry/retract; <=.08 actual grip/root gates; no postrelease pose correction +9support rays. Independent source/candidate and actual native fit remain PENDING.",
   "timing_fix": "Work/WAIT uses actual get_world_time after-before, not nominal dt. Raw attempted clocks saved on failure.",
@@ -81,5 +97,22 @@
   "motion_commit_boundary": "Actual per-work baseline+joint/link matrices; >=3samples and >=.005 joint-component AND >=.005 native-link rotation change required in typed same-ID native ACK. A timer/static pose/bareTrue cannot commit.",
   "candidate_id": "workspace_fixed_front_yaw_free_v1",
   "definition_sha256": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
-  "scenario_packaging": "All6 authoring JSON files copied byte-exact under data/scenarios/workspace_relocation_v2; no globalindex/CLI/manifest changes."
+  "scenario_packaging": "All6 authoring JSON files copied byte-exact under data/scenarios/workspace_relocation_v2; no globalindex/CLI/manifest changes.",
+  "diagnostic_successor": {
+    "predecessor_commit": "d2f8f9df2ac8d73e813b08c9159ca1cfce576841",
+    "predecessor_native_sha256": "5878f9c588dda05115510743d1a351050d100b247aefb95031b6c43e491534e2",
+    "predecessor_attempt": {
+      "seed": 104720000,
+      "status": "ROOT_REPORTED_ERROR_AT_FIRST_FACING_UPRIGHT_GATE; RAW_PRESERVED_EXTERNALLY",
+      "replay_forbidden": true
+    },
+    "policy": "Persist actual locals before exact unchanged three-way .2/.8/.95 gate; base-transformation +X comparison is diagnostic only, not an alternative acceptance path.",
+    "output": "pose_gate_samples.json on every reached facing gate; separate camera error and one marked paused failure snapshot +raw3 PNGs, record/export_sample false; no model input.",
+    "frozen_candidate_unchanged": "workspace_fixed_front_yaw_free_v1",
+    "native_geometry_pass_claimed": false,
+    "new_seed_or_plan_frozen": false,
+    "actual_installed_humanoid_source_note": "ROOT collected source-only Pro kinematic_humanoid14403bb5... and controller ea9b9982..., matching earlier captures. This successor does not claim actual loaded-class binding or prior failed gate values.",
+    "new_native_sha256": "de8df1e1335cc553012a1960532402b3f35ffbbc47750672cb40ecadfa590fce",
+    "diagnostic_test_sha256": "72dfdfcc5237275096b7341ab7a3c7bf5cf748d6d3428a9c76c8aa0fa20c96fc"
+  }
 }

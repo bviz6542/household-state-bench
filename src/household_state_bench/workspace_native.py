@@ -48,6 +48,7 @@ class WorkspaceWorld:
         self.work_motion = None
         self.work_motion_links=[];self.work_actual_motion=None
         self.diagnostic_pose_kind=None
+        self.pose_gate_records=[];self.pose_gate_capture_active=False
         self.capture_views, self.compose = capture_native_views, compose_frame
         self.merge_pose, self.measure_hands = _merge_pose, _measure_hands
         self.flow = WorkspaceWorkflow(private_policy)
@@ -450,11 +451,13 @@ class WorkspaceWorld:
             export_input(self.repo,self.out/'model_input_samples'/snapshot,views,current,
                          provenance=dict(camera_metadata=views['cameras'],ack_record_path='events.json'))
         viewer=dict(current)
-        viewer['captions']=['HYPOTHETICAL POSE CHECK / NO WORK COMMIT'if self.diagnostic_pose_kind else 'Free shared table and resume at dedicated desk.',
+        viewer['captions']=['HYPOTHETICAL DIAGNOSTIC / NO WORK COMMIT'if self.pose_gate_capture_active else
+                            'HYPOTHETICAL POSE CHECK / NO WORK COMMIT'if self.diagnostic_pose_kind else 'Free shared table and resume at dedicated desk.',
                             'Standing work is an authored kinematic abstraction.',
                             'VIEWER ONLY: '+str(len(self.flow.completed_work))+'/5 work ACKs; cable '+str(self.observation()['supports']['usb_cable'])]
         image=self.compose(views,viewer,dict(both_hands_free=self.observation()['both_hands_free']),
-                           size=(1600,1200),font_path=self.font,title='Workspace hypothetical pose probe | SCRIPTED REFERENCE'if self.diagnostic_pose_kind else 'Workspace relocation | SCRIPTED REFERENCE')
+                            size=(1600,1200),font_path=self.font,title='Workspace HYPOTHETICAL DIAGNOSTIC | NO WORK COMMIT'if self.pose_gate_capture_active else
+                            'Workspace hypothetical pose probe | SCRIPTED REFERENCE'if self.diagnostic_pose_kind else 'Workspace relocation | SCRIPTED REFERENCE')
         if record:
             raw_rows=[]
             if not final_hold:
@@ -656,8 +659,8 @@ class WorkspaceWorld:
             front_cosine=float(self.np.dot(front,to_person/norm))if norm>1e-6 else -1.
             yaw=float(self.actor(1).base_rot);body_forward=self.np.asarray([math.cos(yaw),0,-math.sin(yaw)])
             body_target_cosine=float(self.np.dot(body_forward,-to_person/norm))if norm>1e-6 else -1.
-            if front_cosine<.2 or body_target_cosine<.8 or float(up[1])<.95:
-                raise RuntimeError('Human/device work facing or upright gate failed; no angle/layout correction')
+            self.check_pose_facing_gate(kind,hypothetical,center,targets,key,obj,to_person,norm,
+                front,up,front_cosine,yaw,body_forward,body_target_cosine)
             errors = self.hand_distances()
             # A small visible wrist/finger work cycle, explicitly authored, not
             # an assertion that software or physical connectors were operated.
@@ -682,6 +685,97 @@ class WorkspaceWorld:
                 'native_method': self.pose.method, 'hypothetical_setup_probe': hypothetical})
             if max(errors+endpoint_errors) > .12:
                 raise RuntimeError('Actual human hands cannot reach declared workspace target: ' + kind)
+
+    def check_pose_facing_gate(self,kind,hypothetical,center,targets,key,obj,to_person,norm,
+                               front,up,front_cosine,yaw,body_forward,body_target_cosine):
+        """Persist the current locals, then retain the original three-way gate.
+
+        Stable-base +X is a diagnostic comparison only. It never substitutes
+        for the original base_rot getter in the decision or corrects a pose.
+        """
+        record=dict(kind=kind,hypothetical=bool(hypothetical),tick=self.tick,
+            item=key,native_id=int(obj.object_id),center_target=list(center),
+            hand_targets=[list(x)for x in targets],to_person=list(to_person),norm=float(norm),
+            device_front_world=list(front),device_up_world=list(up),
+            device_front_cosine_to_human=float(front_cosine),base_rot_getter=float(yaw),
+            getter_body_forward_world=list(body_forward),human_forward_cosine_to_target=float(body_target_cosine),
+            device_up_world_y=float(up[1]),thresholds=dict(front=.2,body=.8,up=.95),
+            disjuncts=dict(front=bool(front_cosine<.2),body=bool(body_target_cosine<.8),up=bool(float(up[1])<.95)),
+            diagnostic_measurement_errors={},diagnostic_capture=dict(status='NOT_ATTEMPTED'))
+        record['original_gate_rejected']=any(record['disjuncts'].values())
+        human=self.actor(1)
+        def measure(name,read):
+            try:record[name]=read()
+            except Exception as error:record['diagnostic_measurement_errors'][name]=repr(error)
+        measure('native_time_seconds',lambda:float(self.sim.get_world_time()))
+        measure('actual_EE_world',lambda:[list(x)for x in self.measure_hands(human)])
+        measure('actual_EE_target_errors_m',lambda:[float(self.np.linalg.norm(self.np.asarray(a)-b))
+            for a,b in zip(record['actual_EE_world'],targets)])
+        measure('human_base_pos',lambda:list(human.base_pos))
+        measure('human_root_native_id',lambda:int(human.sim_obj.object_id))
+        measure('human_root_transform',lambda:self.np.asarray(human.sim_obj.transformation).tolist())
+        measure('human_root_rotation_xyzw',lambda:list(human.sim_obj.rotation.vector)+[float(human.sim_obj.rotation.scalar)])
+        measure('human_base_transform',lambda:self.np.asarray(human.base_transformation).tolist())
+        measure('human_offset_transform',lambda:self.np.asarray(human.offset_transform).tolist())
+        measure('human_offset_transform_base',lambda:self.np.asarray(human.offset_transform_base).tolist())
+        measure('human_offset_rot',lambda:float(human.offset_rot))
+        measure('pose_shared_base_transform',lambda:self.np.asarray(self.pose.base).tolist())
+        measure('pose_shared_offset_transform',lambda:self.np.asarray(self.pose.offset).tolist())
+        measure('device_transform',lambda:self.np.asarray(obj.transformation).tolist())
+        measure('device_rotation_xyzw',lambda:list(obj.rotation.vector)+[float(obj.rotation.scalar)])
+        def base_forward_comparison():
+            raw=self.np.asarray(human.base_transformation.transform_vector(self.mn.Vector3(1,0,0)),dtype=float)
+            planar=raw.copy();planar[1]=0.;length=float(self.np.linalg.norm(planar))
+            forward=planar/length if length>1e-12 else None
+            return dict(axis_local=[1,0,0],raw_world=raw.tolist(),planar_norm=length,
+                normalized_planar_world=forward.tolist()if forward is not None else None,
+                cosine_to_target=float(self.np.dot(forward,-to_person/norm))if forward is not None and norm>1e-6 else None,
+                used_for_gate=False)
+        measure('stable_base_forward_comparison',base_forward_comparison)
+        self.pose_gate_records.append(record)
+        self.persist_pose_gate_records()
+        if front_cosine<.2 or body_target_cosine<.8 or float(up[1])<.95:
+            self.capture_failed_pose_gate(record)
+            raise RuntimeError('Human/device work facing or upright gate failed; no angle/layout correction')
+
+    def persist_pose_gate_records(self):
+        # An I/O failure must not turn the original pose gate into another
+        # exception or suppress it. The operator log remains a fallback record.
+        try:self.write('pose_gate_samples.json',self.pose_gate_records)
+        except Exception as error:
+            print('WORKSPACE_POSE_GATE_PERSIST_ERROR '+repr(error),flush=True)
+            print('WORKSPACE_POSE_GATE_RAW '+json.dumps(self.pose_gate_records,default=str),flush=True)
+
+    def capture_failed_pose_gate(self,record):
+        """One marked paused capture; ordinary camera errors never mask the gate."""
+        if record['diagnostic_capture']['status']!='NOT_ATTEMPTED':return
+        tag='diagnostic_pose_gate_%04d_%s'%(len(self.pose_gate_records)-1,record['kind'])
+        capture=record['diagnostic_capture']=dict(status='ATTEMPTED',snapshot=tag,
+            record=False,export_sample=False,model_input=False,hypothetical_diagnostic=True)
+        previous_kind=self.diagnostic_pose_kind;previous_active=self.pose_gate_capture_active
+        try:
+            capture['native_time_before']=float(self.sim.get_world_time())
+            capture['tick_before']=self.tick;capture['video_frames_before']=self.frames
+            self.diagnostic_pose_kind=record['kind'];self.pose_gate_capture_active=True
+            self.render(tag,record=False,export_sample=False)
+            capture['status']='CAPTURED'
+        except Exception as error:
+            capture.update(status='CAMERA_ERROR',error=repr(error))
+        finally:
+            self.diagnostic_pose_kind=previous_kind;self.pose_gate_capture_active=previous_active
+            try:
+                capture['native_time_after']=float(self.sim.get_world_time())
+                capture['tick_after']=self.tick;capture['video_frames_after']=self.frames
+                capture['native_time_unchanged']=capture.get('native_time_before')==capture['native_time_after']
+                capture['control_and_frames_unchanged']=capture.get('tick_before')==self.tick and capture.get('video_frames_before')==self.frames
+            except Exception as error:capture['post_capture_measurement_error']=repr(error)
+            capture['existing_images']=[]
+            for suffix in ('','_raw_bird','_raw_human','_raw_robot'):
+                path=self.out/'snapshots'/(tag+suffix+'.png')
+                try:
+                    if path.is_file():capture['existing_images'].append(dict(path=path.relative_to(self.out).as_posix(),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+                except Exception as error:capture.setdefault('image_inventory_errors',[]).append(repr(error))
+            self.persist_pose_gate_records()
 
     def hand_distances(self):
             return [float(self.np.linalg.norm(a - t)) for a, t in zip(self.measure_hands(self.actor(1)), self.work_targets)]

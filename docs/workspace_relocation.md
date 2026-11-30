@@ -9,6 +9,11 @@ earlier agreement. The historical9505 final-position placeholder is preserved.
 The implementation is **CPU_CONTRACT_TESTED**. Its new native layout, work
 cycle, complete reference and model evaluation have **not run**. Historical
 workspace evidence does not pass this version's checklist.
+The layout/hypothetical working-pose probe is source-reviewable. Full reference
+execution is currently blocked before Env creation: bounded actual robot/human
+EE approach, grasp-distance and held-object release-distance checks are still
+being integrated. The historical force-snap/destination pose setters alone do
+not establish those transport capabilities.
 
 ## Goal and choices
 
@@ -52,6 +57,12 @@ the model output.
 Completion checks the **current** four released supports, all five work ACKs,
 old-table task occupancy cleared, both grasp managers empty and zero pending
 claims/work/jobs. A past success flag is insufficient.
+
+Transport is an explicit kinematic reference: the named actor follows a native
+navmesh path, force-grasps the actual object, carries the same native ID,
+desnaps it and assigns the declared destination pose. Native released support
+and gripper-empty evidence are then required. The authored pose assignment is
+not a dynamic native `Place` skill or contact-based placement validation.
 
 ## Original resources and native representation
 
@@ -103,6 +114,12 @@ metadata links all three raw PNG hashes, camera matrices, native tick/time and
 action ACK record. Native human work joint/hand samples are retained separately.
 No VLM or learning is run by this reference.
 
+Every control step records `get_world_time()` before and after the explicit
+physics step. Work and WAIT intervals use this **measured difference**, never
+the requested `.1s` as elapsed time. Nonpositive or unexpectedly large clock
+jumps fail closed. Dispatch must not secretly advance the clock. Movie FPS,
+nominal control requests, actual native intervals and wall time stay distinct.
+
 CPU checks:
 
 ```shell
@@ -122,8 +139,9 @@ CUDA_VISIBLE_DEVICES=0 <native-python> scripts/run_workspace_reference.py \
   --seed-inventory-sha256 <exactSHA> --setup-only
 ```
 
-A complete reference uses a separately frozen fresh seed/output and omits
-`--setup-only`. There is no automatic transition from probe to full execution.
+A complete reference will require implemented/reviewed bounded transport reach,
+then a separately frozen fresh seed/output. Currently omitting `--setup-only`
+fails before Env creation. There is no automatic probe-to-full transition.
 Failures and consumed attempts remain preserved. A saved-evidence check is
 available through `scripts/run_workspace_audit.py`; it cannot replace external
 PID exit proof, independent review or actual video decode/visual inspection.

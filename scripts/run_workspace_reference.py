@@ -44,6 +44,8 @@ def main():
     p.add_argument('--private-policy',choices=['prepare_first','available_peripheral','transport_when_free'],default='prepare_first')
     p.add_argument('--setup-only',action='store_true');p.add_argument('--max-seconds',type=float,default=180.)
     args=p.parse_args();repo=Path(args.repo).resolve();out=Path(args.out).resolve()
+    if not args.setup_only:
+        raise RuntimeError('Full reference blocked: actual bounded transport EE reach/grasp/release is pending review')
     if args.seed<0 or not 0<args.max_seconds<=600:raise ValueError('Invalid bounded run settings')
     if out.exists():raise FileExistsError('Preserve prior output; never replay a consumed attempt')
     seed_gate(args.seed_inventory,args.seed_inventory_sha256,args.seed,repo)

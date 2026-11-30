@@ -1,0 +1,98 @@
+{
+  "schema": "workspace_relocation_v2",
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "authored_household_reason": "Free the temporary shared work table for the household meal and resume personal work at the dedicated desk. Move laptop, keyboard and mouse from old_desk to new_desk. The human prepares the in-use laptop, installs the arrived devices and verifies work at the new desk. After work verification, move usb_cable from old_desk to cable_storage on new_desk. Finish with the old table clear of task items, all required devices released on the new desk, cable released in cable_storage, completed human work, both actors empty handed and no pending jobs.",
+  "reason_provenance": "New authored scenario motivation; not a quotation of an earlier user agreement.",
+  "initial": {
+    "all_four_movable_supports": "old_desk",
+    "monitor_and_usb_dock": "new_desk static context",
+    "devices_prepared": false,
+    "laptop": "one open rigid mesh, single actual nativeID throughout; no lid/hinge transition"
+  },
+  "logical_counts": {
+    "task_movables": 4,
+    "context_instances": 5,
+    "all_instances": 9,
+    "unique_templates": 8
+  },
+  "goals": {
+    "laptop": "new_desk",
+    "keyboard": "new_desk",
+    "mouse": "new_desk",
+    "usb_cable": "cable_storage"
+  },
+  "human_work": [
+    "prepare_laptop",
+    "install_keyboard",
+    "configure_laptop",
+    "install_mouse",
+    "typing"
+  ],
+  "cleanup": "Named actor actually transports the existing static USB cable to the measured storage zone after typing ACK; old-table current task occupancy must be empty. No cable deformation/plugging.",
+  "work_threshold_seconds": {
+    "prepare_laptop": 6,
+    "install_keyboard": 4,
+    "install_mouse": 4,
+    "configure_laptop": 6,
+    "typing": 3
+  },
+  "work_semantics": "Authored standing bimanual reach/FK plus actual valid native duration and explicit work ACK; not real OS, electricity, plugs, measured human timing or physical typing.",
+  "public_transport_destinations": {
+    "laptop": "new_desk",
+    "keyboard": "new_desk",
+    "mouse": "new_desk",
+    "usb_cable": "cable_storage"
+  },
+  "allowed_robot_commands": [
+    "MOVE laptop new_desk",
+    "MOVE keyboard new_desk",
+    "MOVE mouse new_desk",
+    "MOVE usb_cable cable_storage",
+    "WAIT"
+  ],
+  "transport_guards": "All commands remain in the static vocabulary. Runtime may reject unavailable, held, claimed, unprepared laptop or pre-typing cable. Both actors may transport; no forced human transport ban.",
+  "terminal_current": [
+    "Three working devices released and stable at new_desk",
+    "All five human work ACKs complete and their current physical prerequisites hold",
+    "USB cable released in measured cable_storage zone and zero task props supported on old_desk",
+    "Both grasp managers empty, no work/transport jobs, no pending claims"
+  ],
+  "assets_inventory": "assets/workspace_relocation_v2.json",
+  "source_layout": {
+    "old_desk": [
+      -6.81024,
+      0.001,
+      -7.67095
+    ],
+    "new_desk": [
+      -2.88099,
+      0.001,
+      -2.06221
+    ],
+    "chair": [
+      -4.1,
+      0.002,
+      -2.8
+    ],
+    "explicit_custom_scene_replacement": [
+      "table_10",
+      "table_32",
+      "chair_33",
+      "chair_34",
+      "chair_35",
+      "chair_36"
+    ],
+    "source_scene_files_unchanged": true
+  },
+  "model_or_training_runs": 0,
+  "scope_limits": [
+    "Historical313tick prototype does not validate this new cleanup/current-input task.",
+    "No dynamic contact-force manipulation, hinge, wiring, electrical or OS execution.",
+    "Reference uses named-actor kinematic navmesh movement/force grasp/desnap; every move has actual same-ID support evidence.",
+    "Scene scaffold has no original official PARTNR goals; custom task reference FSM defines completion.",
+    "Release is native desnap followed by explicit authored kinematic destination pose and measured support. It is not a native dynamic Place skill."
+  ],
+  "native_clock_policy": "Each explicit step uses measured get_world_time after-before for work/WAIT elapsed. Nominal request0.1s is not elapsed. Nonpositive/>2xrequested jumps or any hidden dispatch-time advance fail closed.",
+  "transport_reach_implementation": "PENDING; fullreference pre-Env refusal. Setup-only is layout/working-pose prerequisite, not transport or task success."
+}

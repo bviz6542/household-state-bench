@@ -90,6 +90,9 @@
     "Historical313tick prototype does not validate this new cleanup/current-input task.",
     "No dynamic contact-force manipulation, hinge, wiring, electrical or OS execution.",
     "Reference uses named-actor kinematic navmesh movement/force grasp/desnap; every move has actual same-ID support evidence.",
-    "Scene scaffold has no original official PARTNR goals; custom task reference FSM defines completion."
-  ]
+    "Scene scaffold has no original official PARTNR goals; custom task reference FSM defines completion.",
+    "Release is native desnap followed by explicit authored kinematic destination pose and measured support. It is not a native dynamic Place skill."
+  ],
+  "native_clock_policy": "Each explicit step uses measured get_world_time after-before for work/WAIT elapsed. Nominal request0.1s is not elapsed. Nonpositive/>2xrequested jumps or any hidden dispatch-time advance fail closed.",
+  "transport_reach_implementation": "PENDING; fullreference pre-Env refusal. Setup-only is layout/working-pose prerequisite, not transport or task success."
 }

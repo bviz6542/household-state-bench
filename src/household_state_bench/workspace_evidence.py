@@ -3,6 +3,7 @@ from pathlib import Path
 from collections import Counter
 import hashlib
 import json
+import math
 
 from .workspace_workflow import ITEMS, WORK_ITEM, DESTINATIONS
 
@@ -27,9 +28,23 @@ def audit_reference(folder):
     commits=[r for r in workflow if r.get('event')=='work_commit_ACK']
     require(Counter(r['kind']for r in commits)==Counter(WORK_ITEM.keys()),'Five explicit work ACKs required')
     require(all(r['native_id']==ids[r['item']]and r['success']is True and r['elapsed']+1e-6>=r['duration']for r in commits),'Invalid work evidence')
+    starts=[r for r in workflow if r.get('event')=='work_start']
+    require(Counter(r['kind']for r in starts)==Counter(WORK_ITEM.keys()),'Five work-start clock records required')
+    start_by_kind={r['kind']:r for r in starts}
+    require(all(r['kind']in start_by_kind and
+                abs(r['native_time_seconds']-start_by_kind[r['kind']]['native_time_seconds']-r['elapsed'])<1e-6
+                and result['native_start_seconds']<=start_by_kind[r['kind']]['native_time_seconds']<r['native_time_seconds']
+                <=result['native_time_seconds']+1e-6 for r in commits),'Work duration differs from actual start/commit clock')
     samples=load('native_work_samples.json')
     require(bool(samples)and all(max(r['hand_errors_m'])<=.12 for r in samples),'Actual per-tick hand-reach records missing/invalid')
     require(len({tuple(r['joints'])for r in samples})>1,'No actual joint work variation saved')
+    steps=load('native_step_clock.json')
+    require(len(steps)==result['tick'],'Actual native-step clock receipts missing')
+    require(all(type(s.get('actual_seconds'))in (int,float)and math.isfinite(s['actual_seconds'])and
+                s['actual_seconds']>0 and abs(s['after_seconds']-s['before_seconds']-s['actual_seconds'])<1e-8
+                for s in steps),'Native elapsed time differs from measured timestamps')
+    require(abs(sum(s['actual_seconds']for s in steps)-(result['native_time_seconds']-result['native_start_seconds']))<1e-6,
+            'Actual native interval sum differs from final clock')
     records=[json.loads(s)for s in (folder/'frame_metadata.jsonl').read_text().splitlines()if s]
     require(len(records)==result['tick']+1+20==result['video_frames'],'Uncut tick0/every tick/finalhold frame arithmetic differs')
     require([r['tick']for r in records if not r['final_hold']]==list(range(result['tick']+1)),'Native ticks skipped/reordered')

@@ -1,0 +1,15 @@
+{
+  "schema": "workspace_standing_native_work_v2",
+  "standing_not_seated": true,
+  "source": "workspace_pose.py: adapted original two-arm native reach/FK routines; preserved source SHA in module",
+  "work_targets": "Declared measured device positions at old/new desk, bimanual actual error<=.12m during valid work",
+  "steps": [
+    "Actual named actor approaches via native navmesh",
+    "Native two-hand pose fitted at fixed target; no source target search",
+    "Both hand errors measured each tick",
+    "Only maintained released support/ownership/reach/native elapsed plus explicit ACK commits",
+    "Restore prior pose on completion/failure"
+  ],
+  "native_pose_verified_for_this_task": false,
+  "physical_keyboard_or_OS_execution": false
+}

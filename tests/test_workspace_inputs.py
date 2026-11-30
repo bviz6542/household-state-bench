@@ -104,13 +104,19 @@ class WorkspaceInputTests(unittest.TestCase):
             obs=dict(native_ids=ids,held_by=dict.fromkeys(ITEMS,None),stable=dict.fromkeys(ITEMS,True),
                      supports=dict(DESTINATIONS),both_hands_free=True)
             result=dict(status='COMPLETE',success=True,model_calls=0,optimizer_steps=0,observation=obs,
-                        state=dict(claims={},work=None),current_native_ids_unchanged=True,tick=1,video_frames=22)
+                        state=dict(claims={},work=None),current_native_ids_unchanged=True,tick=1,video_frames=22,
+                        native_time_seconds=.096,native_start_seconds=0.)
             put('result.json',result)
             put('events.json',[dict(type=kind,item=k,native_id=ids[k],success=True)
                                for kind in ('grasp_ACK','release_ACK')for k in ITEMS])
-            put('private_workflow_events.json',[dict(event='work_commit_ACK',kind=k,item=v,native_id=ids[v],
-                success=True,elapsed=1.,duration=1.)for k,v in WORK_ITEM.items()])
+            workflow=[]
+            for i,(k,v)in enumerate(WORK_ITEM.items()):
+                workflow += [dict(event='work_start',kind=k,native_time_seconds=i*.01),
+                             dict(event='work_commit_ACK',kind=k,item=v,native_id=ids[v],
+                                  success=True,elapsed=.01,duration=.01,native_time_seconds=(i+1)*.01)]
+            put('private_workflow_events.json',workflow)
             put('native_work_samples.json',[dict(hand_errors_m=[.01,.01],joints=[n])for n in (0,1)])
+            put('native_step_clock.json',[dict(tick=1,before_seconds=0.,after_seconds=.096,actual_seconds=.096,requested_seconds=.1)])
             for name in ('initial_layout_audit.json','final_layout_audit.json'):put(name,dict(conservative_visual_AABB_overlaps=[]))
             put('owned_cleanup.json',dict(owned_environment_closed=True))
             rows=[]
@@ -121,6 +127,9 @@ class WorkspaceInputTests(unittest.TestCase):
             records += [dict(tick=1,final_hold=True,same_tick_native_time=True,raw_images=rows)for _ in range(20)]
             (root/'frame_metadata.jsonl').write_text('\n'.join(map(json.dumps,records)))
             self.assertFalse(audit_reference(root)['failures'])
+            workflow[1]['elapsed']=.02;put('private_workflow_events.json',workflow)
+            self.assertIn('Work duration differs from actual start/commit clock',audit_reference(root)['failures'])
+            workflow[1]['elapsed']=.01;put('private_workflow_events.json',workflow)
             # A saved successful label must not hide missing physical cleanup.
             result['observation']['supports']['usb_cable']='old_desk';put('result.json',result)
             self.assertIn('Current release/support including cable storage failed',audit_reference(root)['failures'])
@@ -136,6 +145,7 @@ class WorkspaceInputTests(unittest.TestCase):
             world.events=[];world.work_samples=[];world.flow=WorkspaceWorkflow()
             world.error='original placement failure';world.last_placed={};world.tick=0;world.frames=0;world.jobs={}
             world.pose_records=[];world.walk_samples=[]
+            world.native_steps=[];world.world_start=0.
             world.sim=SimpleNamespace(get_world_time=lambda:0.)
             world.env=SimpleNamespace(env=SimpleNamespace(close=lambda:closed.append('owned')))
             world.observation=Mock(side_effect=ValueError('partial placement has no observation'))
@@ -146,6 +156,33 @@ class WorkspaceInputTests(unittest.TestCase):
             self.assertFalse(result['success'])
             self.assertIn('partial placement',result['partial_observation_error'])
             self.assertEqual(result['error'],'original placement failure')
+
+    def test_native_measured_delta_not_requested_dt_drives_work_clock(self):
+        from household_state_bench.workspace_native import WorkspaceWorld,measured_native_delta
+        from household_state_bench.workspace_workflow import WorkspaceWorkflow
+        sim=SimpleNamespace(clock=.25)
+        sim.get_world_time=lambda:sim.clock
+        def step(requested):sim.clock+=.096
+        sim.step_physics=step
+        world=WorkspaceWorld.__new__(WorkspaceWorld);world.sim=sim;world.dt=.1;world.tick=0;world.native_steps=[]
+        elapsed=world.step_native(.25)
+        self.assertAlmostEqual(elapsed,.096)
+        self.assertEqual(world.native_steps[0]['requested_seconds'],.1)
+        self.assertAlmostEqual(world.native_steps[0]['actual_seconds'],.096)
+        for after in (.25,.2,float('nan'),.6):
+            with self.assertRaises((RuntimeError,ValueError)):measured_native_delta(.25,after,.1)
+        with self.assertRaises(RuntimeError):world.step_native(.1)
+        sim.step_physics=lambda requested:None
+        with self.assertRaises(RuntimeError):world.step_native(sim.clock)
+        self.assertEqual(world.native_steps[-1]['actual_seconds'],0.)
+        self.assertEqual(world.native_steps[-1]['status'],'CLOCK_VALIDATION_PENDING')
+
+    def test_scenario_packaged_copies_are_exactly_synchronized(self):
+        source=REPO/'benchmark/scenarios/workspace_relocation_v2'
+        package=REPO/'src/household_state_bench/data/scenarios/workspace_relocation_v2'
+        paths=list(source.rglob('*.json'))
+        self.assertEqual(len(paths),6)
+        for path in paths:self.assertEqual(path.read_bytes(),(package/path.relative_to(source)).read_bytes())
 
 
 if __name__=='__main__':unittest.main()

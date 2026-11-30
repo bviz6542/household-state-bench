@@ -1,0 +1,71 @@
+{
+  "kind": "workspace_cpu_source_readiness_v2",
+  "status": "CPU_LAYOUT_POSE_SOURCE_READY_TRANSPORT_REACH_PENDING",
+  "created_utc": "2026-11-30T20:24:56.863796+00:00",
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "tests": {
+    "workflow": 15,
+    "inputs_source_assets_seed_and_saved_evidence": 10,
+    "passed_total": 25,
+    "command": "PYTHONPATH=src python -m unittest discover -s tests -p test_workspace_*.py -v",
+    "execution_note": "15FSM+10input/source/asset/seed/evidence/cleanup/native-clock/package tests PASS. After preserving invalid clock receipts, the two affected clock/grammar checks also PASS. No native/model run; grammar is not Native3.9 runtime proof."
+  },
+  "asset_inventory_sha256": "2f8fb7f6594fb11e3501f0ad523b56c98cb4e4c1956b31e94ac47c1acde95ac8",
+  "new_original_mesh_bytes": 2207976,
+  "reused_desk_chair_mesh_config_exact": true,
+  "new_source_sha256": [
+    {
+      "path": "scripts/run_workspace_audit.py",
+      "sha256": "363ffa95d27b2d72cb9400a8c018ff624a8e4e84c587bc4e889c38f0d4a7a78e"
+    },
+    {
+      "path": "scripts/run_workspace_reference.py",
+      "sha256": "2d065d13f6084daef2098570c876dd2076140c1dd7fe49aa03508de0e472caf3"
+    },
+    {
+      "path": "src/household_state_bench/workspace_evidence.py",
+      "sha256": "3eec94407a1a33c895d27eeca2fa5738e67bc6c4ac8aefdac7318659de160ea5"
+    },
+    {
+      "path": "src/household_state_bench/workspace_inputs.py",
+      "sha256": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b"
+    },
+    {
+      "path": "src/household_state_bench/workspace_native.py",
+      "sha256": "279794f9538e176d46823f7f4e4e7f85c43e8960e1d4f3a84856496070c7a069"
+    },
+    {
+      "path": "src/household_state_bench/workspace_pose.py",
+      "sha256": "33c75cb3088fdbf2676117215e676a288ec14ef0ebddf8864cf3a01885139c70"
+    },
+    {
+      "path": "src/household_state_bench/workspace_workflow.py",
+      "sha256": "61b9e0dfd9cde7a1172f06fa86ff3c1b5ba53dc2b3668c5356da0206cb4094ff"
+    },
+    {
+      "path": "tests/test_workspace_inputs.py",
+      "sha256": "34c9ef5a944d8e4589b619f64f606e07904539838c29ae22fd1dbe6f195e83a9"
+    },
+    {
+      "path": "tests/test_workspace_workflow.py",
+      "sha256": "194b6dee5139ae8531aedc8c89385c053a1866f429b286759af11ac6b0b8b019"
+    }
+  ],
+  "unrun": [
+    "actual new native initialization/layout/support/pose",
+    "complete native reference and physical cable cleanup",
+    "native movie decode/visual QA and external ownedPID exit",
+    "Qwen/VLM/model/training"
+  ],
+  "launch_gate": "ROOT independent review + fresh global unused seed receipt + serial Pro6000GPU0 owner/flock. No automatic execution.",
+  "source_provenance": {
+    "historical_workspace_runner_sha256": "a997d1ece75d74bfa21757534e72eee57430fc118f0108217e96d74ca0fbb680",
+    "historical_two_hand_helper_sha256": "ff923504cdc2f96baa3d8954cae516116a32512456f3159d1c66443588dcdbbf"
+  },
+  "source_edits_scope": "Only task-owned workspace namespace/assets/docs/scripts/tests; common family files, globalmanifest/index and vendor unchanged.",
+  "new_native_or_model_runs": 0,
+  "transport_reach_implementation": "PENDING: full reference and transport dispatch fail closed; setup-only scope is layout+hypothetical human pose.",
+  "timing_fix": "Work/WAIT uses actual get_world_time after-before, not nominal dt. Raw attempted clocks saved on failure.",
+  "placement_boundary": "Legacy desnap+authored pose assignment is kinematic, not dynamic native Place; bounded EE approach/release integration remains required."
+}

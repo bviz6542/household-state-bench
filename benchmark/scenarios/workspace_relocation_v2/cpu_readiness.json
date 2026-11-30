@@ -1,15 +1,15 @@
 {
   "kind": "workspace_cpu_source_readiness_v2",
-  "status": "CPU_SOURCE_READY_FOR_INDEPENDENT_REVIEW",
+  "status": "CPU_LAYOUT_POSE_SOURCE_READY_TRANSPORT_REACH_PENDING",
   "created_utc": "2026-11-30T20:24:56.863796+00:00",
   "stage": "CPU_CONTRACT_TESTED",
   "native_ready": false,
   "tests": {
     "workflow": 15,
-    "inputs_source_assets_seed_and_saved_evidence": 8,
-    "passed_total": 23,
+    "inputs_source_assets_seed_and_saved_evidence": 10,
+    "passed_total": 25,
     "command": "PYTHONPATH=src python -m unittest discover -s tests -p test_workspace_*.py -v",
-    "execution_note": "15workflow tests PASS;8input/source/asset/seed/evidence/partial-initialization cleanup tests PASS. Native3.9grammar only. Windows sandbox tempfile ACL failures were resolved in test harness by inherited-ACL workspace temporary directories; no native/model run."
+    "execution_note": "15FSM+10input/source/asset/seed/evidence/cleanup/native-clock/package tests PASS. After preserving invalid clock receipts, the two affected clock/grammar checks also PASS. No native/model run; grammar is not Native3.9 runtime proof."
   },
   "asset_inventory_sha256": "2f8fb7f6594fb11e3501f0ad523b56c98cb4e4c1956b31e94ac47c1acde95ac8",
   "new_original_mesh_bytes": 2207976,
@@ -21,11 +21,11 @@
     },
     {
       "path": "scripts/run_workspace_reference.py",
-      "sha256": "cb87127a22ca9d9916668ce8daea07547c4fd0f2018db8509104d0ab2e7d2644"
+      "sha256": "2d065d13f6084daef2098570c876dd2076140c1dd7fe49aa03508de0e472caf3"
     },
     {
       "path": "src/household_state_bench/workspace_evidence.py",
-      "sha256": "1c5ef026d84a29414c37b6fcda6bfaa1c9b045e269a6cef024e8a81ec5a0b192"
+      "sha256": "3eec94407a1a33c895d27eeca2fa5738e67bc6c4ac8aefdac7318659de160ea5"
     },
     {
       "path": "src/household_state_bench/workspace_inputs.py",
@@ -33,7 +33,7 @@
     },
     {
       "path": "src/household_state_bench/workspace_native.py",
-      "sha256": "fd361cee95ee8af07021a161f759f8c0f07da9ef048e3057b4c62bb01079cb56"
+      "sha256": "279794f9538e176d46823f7f4e4e7f85c43e8960e1d4f3a84856496070c7a069"
     },
     {
       "path": "src/household_state_bench/workspace_pose.py",
@@ -45,7 +45,7 @@
     },
     {
       "path": "tests/test_workspace_inputs.py",
-      "sha256": "74c1f1533cf0a3b5dee160064b08c2694d6c6cb81ca39722edefad83b7a998fd"
+      "sha256": "34c9ef5a944d8e4589b619f64f606e07904539838c29ae22fd1dbe6f195e83a9"
     },
     {
       "path": "tests/test_workspace_workflow.py",
@@ -64,5 +64,8 @@
     "historical_two_hand_helper_sha256": "ff923504cdc2f96baa3d8954cae516116a32512456f3159d1c66443588dcdbbf"
   },
   "source_edits_scope": "Only task-owned workspace namespace/assets/docs/scripts/tests; common family files, globalmanifest/index and vendor unchanged.",
-  "new_native_or_model_runs": 0
+  "new_native_or_model_runs": 0,
+  "transport_reach_implementation": "PENDING: full reference and transport dispatch fail closed; setup-only scope is layout+hypothetical human pose.",
+  "timing_fix": "Work/WAIT uses actual get_world_time after-before, not nominal dt. Raw attempted clocks saved on failure.",
+  "placement_boundary": "Legacy desnap+authored pose assignment is kinematic, not dynamic native Place; bounded EE approach/release integration remains required."
 }

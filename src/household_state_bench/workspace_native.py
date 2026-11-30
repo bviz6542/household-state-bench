@@ -12,6 +12,21 @@ from pathlib import Path
 import shutil
 
 
+def measured_native_delta(before,after,requested):
+    """Validate actual simulator seconds; the requested step is not elapsed time.
+
+    The bounded 2x gate permits native fixed-step quantization, while rejecting
+    a clock jump. It does not replace recording the exact measured interval.
+    """
+    if any(isinstance(v,bool)or not isinstance(v,(int,float))or not math.isfinite(v)
+           for v in (before,after,requested))or requested<=0:
+        raise ValueError('Finite actual native timestamps and positive request required')
+    elapsed=after-before
+    if elapsed<=0 or elapsed>requested*2+1e-8:
+        raise RuntimeError('Native clock did not advance within the declared bounded interval')
+    return elapsed
+
+
 class WorkspaceWorld:
     def __init__(self, repo, runtime_path, out, seed, private_policy='prepare_first', max_seconds=180):
         import numpy as np
@@ -28,6 +43,7 @@ class WorkspaceWorld:
         self.tick, self.dt, self.frames, self.max_seconds = 0, .1, 0, float(max_seconds)
         self.jobs, self.events, self.pose_records, self.visualizers, self.walk_samples = {}, [], [], {}, []
         self.work_samples=[]
+        self.native_steps=[]
         self.pose, self.work_targets, self.error, self.writer = None, None, None, None
         self.work_motion = None
         self.capture_views, self.compose = capture_native_views, compose_frame
@@ -36,6 +52,7 @@ class WorkspaceWorld:
         self.inventory = json.loads((self.repo/'assets/workspace_relocation_v2.json').read_text())
         self.asset_rows = {r['id']:r for r in self.inventory['assets']}
         source_paths = ['src/household_state_bench/workspace_native.py',
+                        'src/household_state_bench/__init__.py',
                         'src/household_state_bench/workspace_pose.py',
                         'src/household_state_bench/workspace_workflow.py',
                         'src/household_state_bench/workspace_inputs.py',
@@ -89,6 +106,8 @@ class WorkspaceWorld:
         self.env,_,self.episode=initialize_native_scene(self.runtime,dataset,episode_id,int(seed),self.out,
                                                        initialization_audit=self.init_audit)
         self.sim=self.env.sim;self.rom=self.sim.get_rigid_object_manager()
+        self.world_start=float(self.sim.get_world_time())
+        self.flow.time=self.world_start
         from habitat_llm.agent.env.evaluation.predicate_wrappers import SimBasedPredicates
         self.predicate=SimBasedPredicates
         self.walk=controller(self.env,1)
@@ -235,7 +254,25 @@ class WorkspaceWorld:
                 joints[start:start+4]=q/norm
         self.pose.joints=joints.tolist();self.pose.apply()
 
+    def step_native(self,before_commands=None):
+        before=float(self.sim.get_world_time())
+        if before_commands is not None and abs(before-before_commands)>1e-8:
+            self.native_steps.append(dict(status='UNEXPECTED_COMMAND_CLOCK_ADVANCE',before_commands=before_commands,
+                                          before_step=before,requested_seconds=self.dt))
+            raise RuntimeError('Kinematic dispatch advanced native time before the explicit step')
+        self.sim.step_physics(self.dt)
+        after=float(self.sim.get_world_time())
+        receipt=dict(attempt_index=len(self.native_steps)+1,before_seconds=before,after_seconds=after,
+                     requested_seconds=self.dt,actual_seconds=after-before,status='CLOCK_VALIDATION_PENDING')
+        self.native_steps.append(receipt)
+        # Preserve the attempted interval even when validation raises.
+        elapsed=measured_native_delta(before,after,self.dt)
+        self.tick+=1
+        receipt.update(tick=self.tick,status='VALID')
+        return elapsed
+
     def start_transport(self,uid,key):
+        raise NotImplementedError('Bounded actual EE reach/grasp/release is required before transport execution')
         if uid in self.jobs or self.grasp(uid).is_grasped:raise RuntimeError('Actor busy')
         actor='human'if uid else 'robot';self.flow.claim(actor,key,self.observation())
         self.jobs[uid]=dict(type='transport',key=key,phase='approach',points=self.route(uid,self.items[key].translation),held=False)
@@ -263,7 +300,8 @@ class WorkspaceWorld:
         p=self.place_item(key,station);obs=self.observation()
         self.flow.ack_release(actor,key,int(obj.object_id),obs)
         self.event('release_ACK',actor=actor,item=key,native_id=int(obj.object_id),success=True,
-                   support=obs['supports'][key],position=p.tolist(),grasp_manager_empty=not gm.is_grasped)
+                   support=obs['supports'][key],position=p.tolist(),grasp_manager_empty=not gm.is_grasped,
+                   placement_method='Authored kinematic pose after actual desnap; not a native dynamic Place action')
         return True
 
     def schedule(self):
@@ -358,15 +396,17 @@ class WorkspaceWorld:
         return result
 
     def run(self):
+        raise NotImplementedError('Full reference transport reach is pending; setup-only has a separate prerequisite scope')
         import imageio.v2 as imageio
         self.writer=imageio.get_writer(str(self.out/'workspace_reference.mp4'),fps=10,codec='libx264',quality=7,macro_block_size=1)
         self.render('initial',export_sample=True)
-        while float(self.sim.get_world_time())<self.max_seconds and not self.flow.complete(self.observation()):
+        while float(self.sim.get_world_time())-self.world_start<self.max_seconds and not self.flow.complete(self.observation()):
+            before_commands=float(self.sim.get_world_time())
             self.schedule()
             for uid,job in list(self.jobs.items()):
                 if self.advance_job(uid,job):del self.jobs[uid]
             idle_before_step=[uid for uid in (0,1)if uid not in self.jobs and not(uid==1 and self.flow.work)]
-            self.sim.step_physics(self.dt);self.tick+=1
+            actual_delta=self.step_native(before_commands)
             if self.pose:
                 self.apply_work_motion()
                 self.work_samples.append(dict(tick=self.tick,native_time_seconds=float(self.sim.get_world_time()),
@@ -374,7 +414,7 @@ class WorkspaceWorld:
                     joints=list(self.actor(1).sim_obj.joint_positions),hand_errors_m=self.hand_distances(),
                     actual_hands=[x.tolist()for x in self.measure_hands(self.actor(1))]))
             active=self.flow.work['kind']if self.flow.work else None
-            due=self.flow.advance(self.dt,self.observation())
+            due=self.flow.advance(actual_delta,self.observation())
             if active and self.flow.work is None:raise RuntimeError('Native work invalidated; failure preserved')
             sample=None
             if due:
@@ -383,7 +423,7 @@ class WorkspaceWorld:
                 self.flow.commit_work(self.observation(),True);self.release_pose();sample='commit_'+active
             for uid in idle_before_step:
                 self.event('observed_WAIT',actor='human'if uid else 'robot',native_ticks=1,
-                           interval_seconds=self.dt,reason='No active native job throughout this interval')
+                           interval_seconds=actual_delta,reason='No active native job throughout this interval')
             self.render(sample,export_sample=bool(sample))
             if self.tick%10==0:self.write('progress.json',dict(tick=self.tick,native_time_seconds=float(self.sim.get_world_time()),
                 state=self.flow.snapshot(),robot_action=self.current_action(0),human_action=self.current_action(1)))
@@ -401,6 +441,7 @@ class WorkspaceWorld:
             self.write('events.json',self.events)
             self.write('private_workflow_events.json',self.flow.events)
             self.write('native_work_samples.json',self.work_samples)
+            self.write('native_step_clock.json',self.native_steps)
             obs,observation_error=None,None
             if hasattr(self,'last_placed'):
                 try:obs=self.observation()
@@ -409,6 +450,7 @@ class WorkspaceWorld:
                 error=self.error,partial_observation_error=observation_error,
                 success=bool(obs and self.flow.complete(obs)and not self.jobs),tick=self.tick,
                 native_time_seconds=float(self.sim.get_world_time())if hasattr(self,'sim')else None,video_frames=self.frames,
+                native_start_seconds=getattr(self,'world_start',None),
                 state=self.flow.snapshot(),observation=obs,objects=self.object_audit()if obs else {},
                 human_poses=self.pose_records,native_walk_samples=self.walk_samples,model_calls=0,optimizer_steps=0,
                 current_native_ids_unchanged=bool(obs and obs['native_ids']==self.initial_ids),

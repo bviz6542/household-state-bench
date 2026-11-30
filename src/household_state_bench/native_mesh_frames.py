@@ -79,16 +79,20 @@ _LIVE_SEAL=object()
 _VERIFIED_TOKENS=weakref.WeakSet()
 _LIVE_FRAME_RESULTS={}
 OBJECT_FIELDS=('object_id','transformation','root_scene_node','visual_scene_nodes')
+OBJECT_CLASS_NAMES=('ManagedRigidObject','ManagedBulletRigidObject')
 
 
 class _VerifiedDescriptorBinding:
     """In-process production capability; document/CPU checks cannot mint it."""
-    __slots__=('_records','class_module','_proof_links','_seal','_modules','node_class','node_descriptors','object_class','object_descriptors','__weakref__')
-    def __init__(self,records,class_module,*,_seal=None,proof_links=None,modules=None,node_class=None,node_descriptors=None,object_class=None,object_descriptors=None):
+    __slots__=('_records','class_module','_proof_links','_seal','_modules','node_class','node_descriptors','object_class','object_descriptors','object_classes','object_contracts','object_mros','__weakref__')
+    def __init__(self,records,class_module,*,_seal=None,proof_links=None,modules=None,node_class=None,node_descriptors=None,object_class=None,object_descriptors=None,object_classes=None,object_contracts=None,object_mros=None):
         if _seal is not _LIVE_SEAL:raise ValueError('Only the actual loaded-SDK verifier can create live authority')
         values=dict(_records=copy.deepcopy(records),class_module=class_module,_proof_links=copy.deepcopy(proof_links or {}),
             _seal=_seal,_modules=tuple(modules or ()),node_class=node_class,node_descriptors=MappingProxyType(dict(node_descriptors or {})),
-            object_class=object_class,object_descriptors=MappingProxyType(dict(object_descriptors or {})))
+            object_class=object_class,object_descriptors=MappingProxyType(dict(object_descriptors or {})),
+            object_classes=MappingProxyType(dict(object_classes or {})),
+            object_contracts=MappingProxyType({cls:MappingProxyType(dict(values)) for cls,values in (object_contracts or {}).items()}),
+            object_mros=MappingProxyType(dict(object_mros or {})))
         for key,value in values.items():object.__setattr__(self,key,value)
     def __setattr__(self,name,value):raise TypeError('SDK binding capability is immutable')
     @property
@@ -135,6 +139,35 @@ def _native_getter(descriptor):
     return getter is not None and not inspect.isfunction(getter) and not hasattr(getter,'__code__')
 
 
+def _snapshot_object_exports(module,class_module):
+    """Exact native exports/MRO/descriptors, not a namespace subclass rule.
+
+    This internal snapshot alone never creates a production capability; the
+    caller must already have checked the actual loaded native module files.
+    """
+    classes={name:inspect.getattr_static(module,name) for name in OBJECT_CLASS_NAMES}
+    if any(not isinstance(cls,type) or inspect.getattr_static(cls,'__module__',None)!=class_module for cls in classes.values()):
+        raise ValueError('Actual checked native rigid-object class exports required')
+    base,bullet=[classes[name] for name in OBJECT_CLASS_NAMES]
+    if base is bullet or base not in bullet.__mro__[1:]:raise ValueError('ManagedBulletRigidObject MRO must contain the exact checked ManagedRigidObject')
+    contracts={cls:_descriptor_snapshot(cls,OBJECT_FIELDS) for cls in classes.values()}
+    for name,cls in classes.items():
+        # A Python descriptor object must not pass merely because the object
+        # itself lacks __code__; its __get__ implementation must be native too.
+        if not all(_native_getter(value) and hasattr(value,'__get__')
+                and not inspect.isfunction(inspect.getattr_static(type(value),'__get__',None))
+                and not hasattr(inspect.getattr_static(type(value),'__get__',None),'__code__') for value in contracts[cls].values()):
+            raise ValueError('Actual native object descriptor getters required: '+name)
+    return classes,contracts,{cls:tuple(cls.__mro__) for cls in classes.values()}
+
+
+def _object_contracts_unchanged(module,classes,contracts,mros):
+    if set(classes)!=set(OBJECT_CLASS_NAMES):return False
+    for name,cls in classes.items():
+        if inspect.getattr_static(module,name,None) is not cls or tuple(cls.__mro__)!=mros.get(cls) or not _descriptors_unchanged(cls,contracts[cls]):return False
+    return classes['ManagedRigidObject'] in classes['ManagedBulletRigidObject'].__mro__[1:]
+
+
 def verify_loaded_descriptor_binding(metadata,launch):
     """Production-only current SDK class/descriptor capability, before Env.
 
@@ -154,16 +187,13 @@ def verify_loaded_descriptor_binding(metadata,launch):
         signature=type(value).__module__+'.'+type(value).__qualname__
         if signature!=saved.get('descriptor_type') or getattr(value,'__doc__',None)!=saved.get('docstring') or inspect.isdatadescriptor(value)!=saved.get('data_descriptor') or inspect.ismethoddescriptor(value)!=saved.get('method_descriptor') or not hasattr(value,'__get__') or not _native_getter(value):
             raise ValueError('Current SceneNode descriptor contract differs: '+name)
-    object_class=inspect.getattr_static(modules[2],'ManagedRigidObject')
-    if not isinstance(object_class,type) or inspect.getattr_static(object_class,'__module__',None)!=metadata['scene_node_class_module']:
-        raise ValueError('Actual native ManagedRigidObject export required')
-    object_descriptors=_descriptor_snapshot(object_class,OBJECT_FIELDS)
-    if not all(_native_getter(value) and hasattr(value,'__get__') for value in object_descriptors.values()):
-        raise ValueError('Actual native object descriptor getters required')
+    object_classes,object_contracts,object_mros=_snapshot_object_exports(modules[2],metadata['scene_node_class_module'])
+    object_class=object_classes['ManagedRigidObject'];object_descriptors=object_contracts[object_class]
     token=_VerifiedDescriptorBinding(checked['records'],metadata['scene_node_class_module'],_seal=_LIVE_SEAL,
         proof_links=dict(preflight_pid=metadata['pid'],source_sha256=metadata['source_sha256'],review_sha256=launch['review_sha256'],
             actual_parent_returncode=launch['actual_returncode'],owned_pid_absent=launch['owned_pid_absent']),
-        modules=modules,node_class=node_class,node_descriptors=node_descriptors,object_class=object_class,object_descriptors=object_descriptors)
+        modules=modules,node_class=node_class,node_descriptors=node_descriptors,object_class=object_class,object_descriptors=object_descriptors,
+        object_classes=object_classes,object_contracts=object_contracts,object_mros=object_mros)
     _VERIFIED_TOKENS.add(token)
     return token
 
@@ -173,15 +203,20 @@ def _live_authority(binding):
     try:
         if any(sys.modules.get(name) is not module for name,module in zip(MODULES,binding._modules)):return False
         if inspect.getattr_static(binding._modules[1],'SceneNode',None) is not binding.node_class or inspect.getattr_static(binding._modules[2],'SceneNode',None) is not binding.node_class:return False
-        if inspect.getattr_static(binding._modules[2],'ManagedRigidObject',None) is not binding.object_class:return False
-        return _descriptors_unchanged(binding.node_class,binding.node_descriptors) and _descriptors_unchanged(binding.object_class,binding.object_descriptors)
+        return (_descriptors_unchanged(binding.node_class,binding.node_descriptors)
+            and _object_contracts_unchanged(binding._modules[2],binding.object_classes,binding.object_contracts,binding.object_mros))
     except (AttributeError,TypeError,ValueError):return False
 
 
 def _read_descriptor(instance,name,binding,*,object_field=False):
-    cls=binding.object_class if object_field else binding.node_class
-    if type(instance) is not cls:raise ValueError('Live object/node is not the exact verified native class')
-    descriptors=binding.object_descriptors if object_field else binding.node_descriptors
+    if object_field:
+        cls=type(instance)
+        if cls not in binding.object_contracts:raise ValueError('Live object is not one of the exact checked native rigid-object classes')
+        descriptors=binding.object_contracts[cls]
+    else:
+        cls=binding.node_class
+        if type(instance) is not cls:raise ValueError('Live object/node is not the exact verified native class')
+        descriptors=binding.node_descriptors
     return descriptors[name].__get__(instance,cls)
 
 

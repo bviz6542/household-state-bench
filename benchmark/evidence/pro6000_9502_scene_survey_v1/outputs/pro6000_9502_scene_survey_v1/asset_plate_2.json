@@ -1,0 +1,149 @@
+{
+  "logical_object_id": "plate_2",
+  "asset_binding_id": "local_dinner__plate",
+  "status": "ORIGIN_TEMPLATE_INSPECTION_COMPLETE",
+  "template_source": {
+    "root_namespace": "repository",
+    "path": "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+    "sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec"
+  },
+  "source_config": {
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "requires_lighting": false,
+    "up": [
+      0,
+      0,
+      -1
+    ],
+    "mass": 5,
+    "collision_asset": "../assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj",
+    "front": [
+      0,
+      1,
+      0
+    ],
+    "rotation": [
+      -0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "margin": 0,
+    "render_asset": "../assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj",
+    "join_collision_meshes": false
+  },
+  "source_config_sha256_before": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+  "instantiation_attempts": 1,
+  "scope": "DEFAULT_ORIGIN_INSTANCE_BOUNDING_BOX_ONLY",
+  "task_initial_or_final_position_tested": false,
+  "actual_grasp_or_release_tested": false,
+  "placement_or_inside_tested": false,
+  "temporary_native_id": 372,
+  "temporary_native_handle": "Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring_:0000",
+  "attributes_exposed": {
+    "handle": "/home/users/junwoojung/household-state-bench/assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "com": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "com_is_set": {
+      "available": false,
+      "reason": "'habitat_sim._ext.habitat_sim_bindings.ObjectAttrib' object has no attribute 'com_is_set'"
+    },
+    "render_asset_handle": "configs/../assets/objects/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/meshes/model.obj",
+    "collision_asset_handle": "configs/../assets/collision_meshes/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring/model.obj",
+    "orient_up": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "orient_front": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "margin": 0.0
+  },
+  "object_exposed": {
+    "transformation": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -2.995133399963379e-06,
+        -0.01661299727857113,
+        -1.500546932220459e-05,
+        1.0
+      ]
+    ],
+    "translation": [
+      -2.995133399963379e-06,
+      -0.01661299727857113,
+      -1.500546932220459e-05
+    ],
+    "aabb": {
+      "min": [
+        -0.13724598288536072,
+        -0.016649046912789345,
+        -0.13698698580265045
+      ],
+      "max": [
+        0.13724598288536072,
+        0.016649046912789345,
+        0.13698698580265045
+      ]
+    },
+    "collision_shape_aabb": {
+      "min": [
+        -0.13861697912216187,
+        -0.018478715792298317,
+        -0.13861697912216187
+      ],
+      "max": [
+        0.13861697912216187,
+        0.01847868226468563,
+        0.13861697912216187
+      ]
+    }
+  },
+  "visual_node_cumulative_bb": {
+    "min": [
+      -0.13724598288536072,
+      -0.016649046912789345,
+      -0.13698698580265045
+    ],
+    "max": [
+      0.13724598288536072,
+      0.016649046912789345,
+      0.13698698580265045
+    ]
+  },
+  "native_aabb_semantics": "ManagedRigidObject.aabb as exposed by the installed API; a missing separate collision_shape_aabb is recorded unavailable, not inferred",
+  "temporary_object_removed": true,
+  "source_config_sha256_after": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec"
+}

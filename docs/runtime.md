@@ -112,8 +112,12 @@ full-task adapter is still needed to bind the new data paths, packaged font, out
 directory, matched references, process ownership and a single physical GPU0.
 Never patch the immutable source snapshot in place.
 
-For this research workspace all actual model/native work must stay on NHN
-physical GPU0 and run sequentially (one model and one native environment).
+For this research workspace actual model/native work must use the host explicitly
+authorized by the user, physical GPU0, sequentially (one model and one native
+environment). The user authorized Pro6000 as the temporary execution host on
+2026-12-01. The frozen UUID, existing-job checks and admission limit still apply;
+unrelated projects and other GPUs remain untouched. NHN is currently an
+asset-source host for this work, not an additional compute worker.
 Keep model/system Python and native Python isolated. No setup/import command
 in this repository starts another native job, retries a consumed seed, reloads
 a teacher model, or installs a CUDA environment automatically.

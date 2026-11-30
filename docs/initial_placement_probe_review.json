@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "PASS_INITIAL_PLACEMENT_PROBE_SOURCE_AND_DRAFT_REVIEW",
+  "remaining_findings": [],
+  "review_scope": "Independent final source/test reading, AST grammar inspection and actual current DRAFT/source/evidence SHA and pose arithmetic links; author8tests/native/model not repeated",
+  "reviewed_files": [
+    {
+      "path": "src/household_state_bench/native_placement_probe.py",
+      "sha256": "615bcbbd83d16380e996a94bc2ca97e73f8932bab9f9c77bc1405795cbe86bca",
+      "size_bytes": 13080,
+      "python39_grammar_only": "PASS_CPU_PARSER_NOT_ACTUAL_NATIVE_BINDING"
+    },
+    {
+      "path": "scripts/native_placement_probe.py",
+      "sha256": "7d2aa273842c3a05637bf472364697ab9ef4a573c398518ca127574c7fbd2bf7",
+      "size_bytes": 22444,
+      "python39_grammar_only": "PASS_CPU_PARSER_NOT_ACTUAL_NATIVE_BINDING"
+    },
+    {
+      "path": "scripts/launch_native_placement_probe.py",
+      "sha256": "c3b0dee004bc1f3bc7ff8f12060c1b954072aeb7a91c8476beb01d986e202b38",
+      "size_bytes": 5479,
+      "python39_grammar_only": "PASS_CPU_PARSER_NOT_ACTUAL_NATIVE_BINDING"
+    },
+    {
+      "path": "scripts/test_native_placement_probe.py",
+      "sha256": "4843cb7466fb9272d441239cd3ff1031c4c2a20bce077a95a161fd9c38661b0b",
+      "size_bytes": 5688,
+      "python39_grammar_only": "PASS_CPU_PARSER_NOT_ACTUAL_NATIVE_BINDING"
+    }
+  ],
+  "actual_draft_path": "benchmark\\native_authoring\\initial_placement_plan.json",
+  "actual_draft_sha256": "e0a600269fc5b30a74686ed0dbd762d4491a6b7c58c4225d00aef15babcff063",
+  "candidate_review_reused": {
+    "path": "docs/initial_placement_candidate_review.json",
+    "sha256": "d611855dd78e9872ffba8cd565a1f8b33f4fcc9808bc8a7d8d2939ed83238d0f"
+  },
+  "actual_survey_audit_reused": {
+    "path": "build/pro6000_actual_survey_v1/independent_actual_audit.json",
+    "sha256": "31ac76a94f7ad65ccb0f36f140530378e67adb6e58d523d0d85d48adaf303ed5"
+  },
+  "snap_source_only_proof": {
+    "path": "benchmark\\evidence\\pro6000_9502_scene_survey_v1\\snap_down_api.json",
+    "sha256": "a7cc7db4c2d8afb0f518d1ac9b9cbc7dbb081a1addd203600df576f9200fb06d",
+    "module_sha256": "5f86bde17c1f43f704110dc7ca2d49075e3ff14258138cba2aa48c63d0cee61b",
+    "function_text_sha256": "9682c7857cd20cf4149bc02028dac3ad695fdfda94109c7d9657f7e59f3affcb",
+    "actual_snap_calls_in_proof": 0
+  },
+  "checks_passed": 42,
+  "checks_total": 42,
+  "actual_native_initial_placement_executed": false,
+  "new_execution_frozen": false,
+  "new_seed_reserved_by_review": false,
+  "native_ready": false,
+  "source_review_checks": [
+    "All24 unique imported/helper/base/source/generator pins and five actual survey evidence links match current raw bytes.",
+    "Exact reviewed candidate12poses and7receptacles preserved; fresh live receptacle parent/transform gates and origin local visual/collision boxes checked before pose use.",
+    "Each instance createdonce; KINEMATIC before one declared quaternion/translation; actual pose verified; no hidden scale/COM/mesh change.",
+    "Installed snap module/source/signature linked to actual source-only Native3.9 proof and checked before oneEnv; exact original function called once with None dbv/ignore and .01 penetration tolerance.",
+    "Passive same-code frame observer preserves locals/line/return and restores trace; snap_call_attempts distinct from actual trace.calls; firstfalse or trace/integrity failure stops without fallback.",
+    "ROOT explicitly authorized nine fixed short support rays per attempted object(max108) and one final read-only contact scan; these are diagnostic queries, not dynamics steps or model actions.",
+    "Pair penetration uses actual native contact distances, not AABB intersection as a collision verdict; actual supports use fixed nearest-ray evidence without StateWorld/Engine.",
+    "Allcreatedinstancesincludingfailed/unsnapped kept until ownedenvironmentclose; failure/partial/rawmanifest persisted; currentworldclock must remain unchanged.",
+    "Stage launcher usesfresh output/record/log, exactstage/plan/runtime/seedinventory/source pins, currentGPU0UUID/admission and newworker marker guard; no other-process signals/retries.",
+    "No StateWorld/StateEngine, environment step, human dispatch, model generation, gradient or optimizer call in reviewed source."
+  ],
+  "limitations": [
+    "This is an initial manual12-object placement geometry prerequisite on a newly emptied environment; it does not validate an authored12-object episode/reset binding, current15taskgoals, reach/grasp/release, PACK/inside/carry, a successful reference or policy efficiency.",
+    "The9ray support/contact diagnostic is not claimed to reproduce a full native final-state evaluation or visual-mesh/force-contact truth.",
+    "Actual source-onlysnap proof establishes saved source/path/signature consistency with no snap execution; the upcoming single native call remains an unexecuted capability test until ROOT launches and preserves actual results.",
+    "ROOT must freeze a separately unused seed and current runtime/actualAPI proof before launch; old survey104500000 and previoussource/results remain immutable.",
+    "Final worker7d2aa273 supersedes earlier unlaunched counter-only fb912d source; olddraft hadstale pins and is preserved separately, no nativeattemptwasrun onthatdraft."
+  ]
+}

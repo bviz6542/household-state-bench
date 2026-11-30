@@ -35,5 +35,6 @@ Thumbs.db
 *.npy
 *.log
 !assets/payloads/**
+!benchmark/evidence/**/*.log
 # Kept under benchmark definitions only after explicit native authoring.
 episodes.json.gz

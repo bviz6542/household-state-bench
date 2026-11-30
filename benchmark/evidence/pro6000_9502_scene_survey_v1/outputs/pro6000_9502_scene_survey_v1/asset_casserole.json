@@ -1,0 +1,136 @@
+{
+  "logical_object_id": "casserole",
+  "asset_binding_id": "upstream_214f1f476b131b11636fd17e6f8e8d8ec86e2c59",
+  "status": "ORIGIN_TEMPLATE_INSPECTION_COMPLETE",
+  "template_source": {
+    "root_namespace": "upstream_handoff",
+    "path": "data/hri-household-themed/assets/files/train_val/hssd/configs/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.object_config.json",
+    "sha256": "8e96421570deec60de9c6b3581076a049d75733cfd782fde7b6d0219a3545866"
+  },
+  "source_config": {
+    "render_asset": "../../assets/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "front": [
+      0,
+      0,
+      -1
+    ],
+    "requires_lighting": true,
+    "collision_asset": "../../assets/collision_meshes/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+    "join_collision_meshes": false
+  },
+  "source_config_sha256_before": "8e96421570deec60de9c6b3581076a049d75733cfd782fde7b6d0219a3545866",
+  "instantiation_attempts": 1,
+  "scope": "DEFAULT_ORIGIN_INSTANCE_BOUNDING_BOX_ONLY",
+  "task_initial_or_final_position_tested": false,
+  "actual_grasp_or_release_tested": false,
+  "placement_or_inside_tested": false,
+  "temporary_native_id": 372,
+  "temporary_native_handle": "214f1f476b131b11636fd17e6f8e8d8ec86e2c59_:0000",
+  "attributes_exposed": {
+    "handle": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/data/hri-household-themed/assets/files/train_val/hssd/configs/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.object_config.json",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "com": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "com_is_set": {
+      "available": false,
+      "reason": "'habitat_sim._ext.habitat_sim_bindings.ObjectAttrib' object has no attribute 'com_is_set'"
+    },
+    "render_asset_handle": "objects/../../assets/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+    "collision_asset_handle": "objects/../../assets/collision_meshes/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.glb",
+    "orient_up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "orient_front": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "margin": 0.04
+  },
+  "object_exposed": {
+    "transformation": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0005081892013549805,
+        0.06919470429420471,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      0.0005081892013549805,
+      0.06919470429420471,
+      0.0
+    ],
+    "aabb": {
+      "min": [
+        -0.13854408264160156,
+        -0.06814603507518768,
+        -0.10754948854446411
+      ],
+      "max": [
+        0.13854408264160156,
+        0.06814603507518768,
+        0.10754948854446411
+      ]
+    },
+    "collision_shape_aabb": {
+      "min": [
+        -0.1820032000541687,
+        -0.10969973355531693,
+        -0.1500519961118698
+      ],
+      "max": [
+        0.18098682165145874,
+        0.1086512878537178,
+        0.1500519961118698
+      ]
+    }
+  },
+  "visual_node_cumulative_bb": {
+    "min": [
+      -0.13854408264160156,
+      -0.06814603507518768,
+      -0.10754948854446411
+    ],
+    "max": [
+      0.13854408264160156,
+      0.06814603507518768,
+      0.10754948854446411
+    ]
+  },
+  "native_aabb_semantics": "ManagedRigidObject.aabb as exposed by the installed API; a missing separate collision_shape_aabb is recorded unavailable, not inferred",
+  "temporary_object_removed": true,
+  "source_config_sha256_after": "8e96421570deec60de9c6b3581076a049d75733cfd782fde7b6d0219a3545866"
+}

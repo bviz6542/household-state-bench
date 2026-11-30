@@ -11,6 +11,9 @@ class NativePython39Grammar(unittest.TestCase):
             "src/household_state_bench/__init__.py", "src/household_state_bench/suite.py",
             "src/household_state_bench/compiler.py", "src/household_state_bench/native_authoring.py",
             "src/household_state_bench/native_runtime_adapter.py",
+            "scripts/launch_native_placement_probe.py", "scripts/native_placement_probe.py",
+            "src/household_state_bench/native_placement_probe.py",
+            "src/household_state_bench/placement_authoring.py",
         ]
         for relative in sources:
             with self.subTest(source=relative):

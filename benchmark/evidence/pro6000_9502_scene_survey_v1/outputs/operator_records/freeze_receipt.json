@@ -1,0 +1,18 @@
+{
+  "status": "FROZEN_SINGLE_ATTEMPT_ON_USER_AUTHORIZED_PRO6000",
+  "seed": 104500000,
+  "plan_sha256": "d40eded28405801774d7d204986403b1161581986b534b46cec4c15fa650457d",
+  "physical_gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "frozen_at_unix": 1796056059.3947966,
+  "source_commit": "9bf7b013c8fe9d4ff603797051d1d3a79a3fc000",
+  "validation": {
+    "status": "PLAN_VALID",
+    "stage": "SCENE_ASSET_GEOMETRY_SURVEY",
+    "frozen": true,
+    "target_case_id": "9502",
+    "requested_objects": 12,
+    "new_task_objects_placed": 0,
+    "native_ready": false,
+    "simulator_started_by_validation": false
+  }
+}

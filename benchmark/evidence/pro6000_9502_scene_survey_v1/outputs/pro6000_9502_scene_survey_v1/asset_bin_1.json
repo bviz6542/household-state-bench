@@ -1,0 +1,150 @@
+{
+  "logical_object_id": "bin_1",
+  "asset_binding_id": "HriStateBlueBin",
+  "status": "ORIGIN_TEMPLATE_INSPECTION_COMPLETE",
+  "template_source": {
+    "root_namespace": "upstream_handoff",
+    "path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.object_config.json",
+    "sha256": "2036d558480917a22c760cf11927533af457a31d5d5ae44d0f27a35c4878cda2"
+  },
+  "source_config": {
+    "render_asset": "HriStateBlueBin.glb",
+    "collision_asset": "HriStateBlueBin.glb",
+    "join_collision_meshes": false,
+    "COM": [
+      0,
+      0,
+      0
+    ],
+    "mass": 1.2,
+    "friction_coefficient": 0.8,
+    "restitution_coefficient": 0,
+    "margin": 0.002,
+    "requires_lighting": true,
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "front": [
+      0,
+      0,
+      -1
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "source_config_sha256_before": "2036d558480917a22c760cf11927533af457a31d5d5ae44d0f27a35c4878cda2",
+  "instantiation_attempts": 1,
+  "scope": "DEFAULT_ORIGIN_INSTANCE_BOUNDING_BOX_ONLY",
+  "task_initial_or_final_position_tested": false,
+  "actual_grasp_or_release_tested": false,
+  "placement_or_inside_tested": false,
+  "temporary_native_id": 372,
+  "temporary_native_handle": "HriStateBlueBin_:0000",
+  "attributes_exposed": {
+    "handle": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/data/hri-household-state/assets/files/state_bins/HriStateBlueBin.object_config.json",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "com": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "com_is_set": {
+      "available": false,
+      "reason": "'habitat_sim._ext.habitat_sim_bindings.ObjectAttrib' object has no attribute 'com_is_set'"
+    },
+    "render_asset_handle": "state_bins/HriStateBlueBin.glb",
+    "collision_asset_handle": "state_bins/HriStateBlueBin.glb",
+    "orient_up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "orient_front": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "margin": 0.002
+  },
+  "object_exposed": {
+    "transformation": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "aabb": {
+      "min": [
+        -0.44999998807907104,
+        -0.1899999976158142,
+        -0.1599999964237213
+      ],
+      "max": [
+        0.44999998807907104,
+        0.1899999976158142,
+        0.1599999964237213
+      ]
+    },
+    "collision_shape_aabb": {
+      "min": [
+        -0.4519999921321869,
+        -0.19200000166893005,
+        -0.16200000047683716
+      ],
+      "max": [
+        0.4519999921321869,
+        0.19200000166893005,
+        0.16200000047683716
+      ]
+    }
+  },
+  "visual_node_cumulative_bb": {
+    "min": [
+      -0.44999998807907104,
+      -0.1899999976158142,
+      -0.1599999964237213
+    ],
+    "max": [
+      0.44999998807907104,
+      0.1899999976158142,
+      0.1599999964237213
+    ]
+  },
+  "native_aabb_semantics": "ManagedRigidObject.aabb as exposed by the installed API; a missing separate collision_shape_aabb is recorded unavailable, not inferred",
+  "temporary_object_removed": true,
+  "source_config_sha256_after": "2036d558480917a22c760cf11927533af457a31d5d5ae44d0f27a35c4878cda2"
+}

@@ -1,0 +1,149 @@
+{
+  "logical_object_id": "sponges",
+  "asset_binding_id": "upstream_Big_O_Sponges_Assorted_Cellulose_12_pack",
+  "status": "ORIGIN_TEMPLATE_INSPECTION_COMPLETE",
+  "template_source": {
+    "root_namespace": "upstream_handoff",
+    "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Big_O_Sponges_Assorted_Cellulose_12_pack.object_config.json",
+    "sha256": "da3948ab5f6fe6f597a5d44a9a1967fe30b3925a82f69c6e0e478713b188a796"
+  },
+  "source_config": {
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "requires_lighting": false,
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "mass": 5,
+    "collision_asset": "../../../../../../hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Big_O_Sponges_Assorted_Cellulose_12_pack/model.obj",
+    "front": [
+      0,
+      -1,
+      0
+    ],
+    "rotation": [
+      -0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "margin": 0,
+    "render_asset": "../../../../../../hri-long/assets/files/train_val/google_scanned/assets/objects/Big_O_Sponges_Assorted_Cellulose_12_pack/meshes/model.obj",
+    "join_collision_meshes": false
+  },
+  "source_config_sha256_before": "da3948ab5f6fe6f597a5d44a9a1967fe30b3925a82f69c6e0e478713b188a796",
+  "instantiation_attempts": 1,
+  "scope": "DEFAULT_ORIGIN_INSTANCE_BOUNDING_BOX_ONLY",
+  "task_initial_or_final_position_tested": false,
+  "actual_grasp_or_release_tested": false,
+  "placement_or_inside_tested": false,
+  "temporary_native_id": 372,
+  "temporary_native_handle": "Big_O_Sponges_Assorted_Cellulose_12_pack_:0000",
+  "attributes_exposed": {
+    "handle": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/data/hri-household-themed/assets/files/themed/google_scanned/configs/Big_O_Sponges_Assorted_Cellulose_12_pack.object_config.json",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "com": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "com_is_set": {
+      "available": false,
+      "reason": "'habitat_sim._ext.habitat_sim_bindings.ObjectAttrib' object has no attribute 'com_is_set'"
+    },
+    "render_asset_handle": "configs/../../../../../../hri-long/assets/files/train_val/google_scanned/assets/objects/Big_O_Sponges_Assorted_Cellulose_12_pack/meshes/model.obj",
+    "collision_asset_handle": "configs/../../../../../../hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Big_O_Sponges_Assorted_Cellulose_12_pack/model.obj",
+    "orient_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "orient_front": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "margin": 0.0
+  },
+  "object_exposed": {
+    "transformation": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -1.6499310731887817e-05,
+        0.00935099832713604,
+        5.000084638595581e-05,
+        1.0
+      ]
+    ],
+    "translation": [
+      -1.6499310731887817e-05,
+      0.00935099832713604,
+      5.000084638595581e-05
+    ],
+    "aabb": {
+      "min": [
+        -0.03507549688220024,
+        -0.009377021342515945,
+        -0.06287699192762375
+      ],
+      "max": [
+        0.03507549688220024,
+        0.009377021342515945,
+        0.06287699192762375
+      ]
+    },
+    "collision_shape_aabb": {
+      "min": [
+        -0.03633899614214897,
+        -0.01017492450773716,
+        -0.06395658850669861
+      ],
+      "max": [
+        0.03633899614214897,
+        0.010174892842769623,
+        0.06395658850669861
+      ]
+    }
+  },
+  "visual_node_cumulative_bb": {
+    "min": [
+      -0.03507549688220024,
+      -0.009377021342515945,
+      -0.06287699192762375
+    ],
+    "max": [
+      0.03507549688220024,
+      0.009377021342515945,
+      0.06287699192762375
+    ]
+  },
+  "native_aabb_semantics": "ManagedRigidObject.aabb as exposed by the installed API; a missing separate collision_shape_aabb is recorded unavailable, not inferred",
+  "temporary_object_removed": true,
+  "source_config_sha256_after": "da3948ab5f6fe6f597a5d44a9a1967fe30b3925a82f69c6e0e478713b188a796"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "PASS_INITIAL_CANDIDATE_SOURCE_AND_DATA_REVIEW",
+  "remaining_findings": [],
+  "candidate_path": "benchmark\\native_authoring\\placement_9502_candidate.json",
+  "candidate_sha256": "71465d77aaa352ce3470d479b91917a14331d3b4b956714505f61dbe66e68530",
+  "authoring_source_sha256": "29b138d03cf5395b1f8626c7f743c3574e29ad1ed7c5e75ec1b8bc19fa860657",
+  "author_test_source_sha256": "961da1ae7c4ceb634290c6a25cf7c2d1cbe1df96a4ead14d47e6d35b3f5d8c9e",
+  "review_scope": "Independent source/test reading and arithmetic using the actual preserved native matrices, boxes and candidate12poses; author8tests/native/model not repeated",
+  "source_survey_full_audit_reused": "build/pro6000_actual_survey_v1/independent_actual_audit.json",
+  "source_survey_full_audit_sha256": "31ac76a94f7ad65ccb0f36f140530378e67adb6e58d523d0d85d48adaf303ed5",
+  "checks_passed": 131,
+  "checks_total": 131,
+  "raw_evidence_links_checked": 5,
+  "requested_poses": 12,
+  "selected_receptacles": 7,
+  "furniture_column_translation_checks": 19,
+  "pre_snap_clearance_range_m": [
+    0.010000000000000009,
+    0.010000000000000009
+  ],
+  "within_lane_gap_range_m": [
+    0.020000000000000018,
+    0.020000000000000018
+  ],
+  "native_ready": false,
+  "new_seed_reserved": false,
+  "independent_native_or_model_execution": false,
+  "author_tests_repeated": false,
+  "reviewed_boundaries": [
+    "Original12objects/15goals/human4 unchanged; supports preserved and identity root quaternions retain native template orientation/COM/scale.",
+    "Actual numeric visual+collision native box union, saved column-matrix transform convention, local-frame footprint and explicit clearance/gaps independently calculated.",
+    "Seven exact declared receptacles, one pre-snap pose per object, no runtime height/surface/asset/seed fallback.",
+    "Counter53 top uses localZ mapped to worldY; bread .0001 selected from static recorded geometry before placement outcomes.",
+    "AABB/footprint checks are conservative authoring diagnostics only, not an added official support predicate."
+  ],
+  "limitations": [
+    "This candidate does not establish released support/nonoverlap, reach/grasp/release, nativeinside/carry, actual episode/reset binding or a successful reference.",
+    "Some receptacle bounds have vertical extent; their world maxY is a pre-snap clearance envelope, not an asserted flat contact plane.",
+    "Installed native API, actual COM/body-coordinate interpretation and exact snap signature must be bound by ROOT before a separately frozen one-attempt native probe."
+  ]
+}

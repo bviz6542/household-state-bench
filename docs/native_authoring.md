@@ -30,8 +30,8 @@ does not by itself establish its native vertical axis.
 ## 2. Bind an existing isolated native environment
 
 Copy `scripts/native_paths.example.json` to a new local runtime-path file and
-replace every placeholder with verified absolute paths on the authorized NHN
-host. The source dataset provides the same house/agent scaffold; it is not run
+replace every placeholder with verified absolute paths on the user-authorized
+Linux host (currently Pro6000). The source dataset provides the same house/agent scaffold; it is not run
 as an old benchmark episode. Source assets, metadata and the installed Habitat
 environment must already be present. Nothing is downloaded or installed by
 this milestone's commands.
@@ -111,3 +111,16 @@ grasp/release, real inside/carry and reference checks can advance readiness.
 
 See [release gates](readiness.md). Source-only tests and an origin-bounds survey
 cannot substitute for those task-level checks.
+
+## Actual first survey
+
+The preserved Pro6000 run completed one environment initialization and twelve
+sequential, single-attempt template inspections, with 19 furniture bindings and
+37 receptacles recorded. Native time stayed at 0.0 and the environment closed;
+the owned process exited. Source/data hashes and all 32 evidence payloads were
+checked on the PC. This is actual Native3.9/scene/asset-origin evidence, not a
+12-object task reset, initial-placement result, reference or model score.
+
+See `benchmark/evidence/pro6000_9502_scene_survey_v1/` and the
+[initial-placement proposal](native_initial_placement.md) for the next bounded
+step. The original survey source and consumed seed must not be rerun.

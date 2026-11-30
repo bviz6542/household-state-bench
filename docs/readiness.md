@@ -13,8 +13,10 @@ refined blueprints (`native_ready: false`, `seed: null`).
 - Actual source mesh vertex decoding for 39 asset bindings and source support
   metadata; a separate 9502 geometry-survey plan and guarded native worker.
 
-See [native authoring](native_authoring.md) for the new toolchain. It remains
-unfrozen and has not performed a new native survey or reserved an episode seed.
+See [native authoring](native_authoring.md) for the toolchain. The first separate
+authoring survey has now run on Pro6000 with preserved raw evidence, cleanup and
+process-exit proof. It does not author new task poses or make a task native-ready.
+Its authoring seed is consumed; no benchmark evaluation seed is assigned.
 
 CPU validation cannot establish geometric feasibility or task success.
 

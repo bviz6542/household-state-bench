@@ -9,6 +9,12 @@ CPU validation tools are implemented. The refined assets have **not** yet passed
 new Habitat placement, reachability, packing, and reference-rollout checks.
 There is no new benchmark score or leaderboard in this repository.
 
+The first actual Pro6000 scene/asset survey has completed: one environment,
+twelve sequential template inspections, 19 furniture bindings and 37
+receptacles, with raw evidence and external exit proof preserved. Initial
+placement is a separate [bounded prerequisite](docs/native_initial_placement.md);
+this survey is not a task/reference rollout or model result.
+
 [한국어 안내](README.ko.md) · [Tasks](docs/tasks.md) ·
 [Protocol](docs/protocol.md) · [Assets](docs/assets.md) ·
 [Native runtime](docs/runtime.md) · [Readiness](docs/readiness.md)

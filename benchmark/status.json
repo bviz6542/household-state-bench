@@ -3,7 +3,13 @@
   "suite_id": "household_state_protocol_refinement_v1",
   "repository_version": "0.1.0.dev0",
   "release_stage": "research_preview",
-  "refined_cases": ["9501", "9502", "9503", "9504", "9505"],
+  "refined_cases": [
+    "9501",
+    "9502",
+    "9503",
+    "9504",
+    "9505"
+  ],
   "native_ready": false,
   "native_episode_dataset_generated": false,
   "new_seeds_assigned": false,
@@ -12,14 +18,33 @@
   "new_training_for_repository_creation": 0,
   "historical_results_inherited": false,
   "native_authoring": {
-    "stage": "CPU_ASSET_GEOMETRY_AND_SURVEY_TOOLS",
+    "stage": "ACTUAL_SCENE_ASSET_SURVEY_COMPLETE_INITIAL_PLACEMENT_PREPARED",
     "first_target_case": "9502",
     "CPU_asset_templates_inspected": 39,
     "source_support_aliases": 23,
     "source_support_meshes_available": 20,
-    "new_native_geometry_survey_performed": false,
-    "execution_plan_frozen": false,
-    "fresh_seed_reserved": false
+    "new_native_geometry_survey_performed": true,
+    "execution_plan_frozen": true,
+    "fresh_seed_reserved": false,
+    "actual_survey": {
+      "host": "pro6000",
+      "physical_gpu_index": 0,
+      "seed_consumed": 104500000,
+      "source_commit": "9bf7b013c8fe9d4ff603797051d1d3a79a3fc000",
+      "environment_initializations": 1,
+      "sequential_template_inspections": 12,
+      "furniture_locations": 19,
+      "receptacles": 37,
+      "native_time_before_after": [
+        0.0,
+        0.0
+      ],
+      "model_or_motor_calls": 0,
+      "owned_environment_closed": true,
+      "owned_pid_absent": 3500535,
+      "evidence": "benchmark/evidence/pro6000_9502_scene_survey_v1",
+      "not_a_task_or_reference_success": true
+    }
   },
   "pending": [
     "Native instance and pose authoring",
@@ -27,5 +52,6 @@
     "Real bin containment, exact contents and carry validation",
     "New successful privileged reference",
     "Frozen model evaluation with paired initial state and fresh seeds"
-  ]
+  ],
+  "seed_scope": "Full benchmark task/evaluation episodes only; authoring surveys are recorded separately"
 }

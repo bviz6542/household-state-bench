@@ -15,7 +15,9 @@ conceal an unintended modification of imported code.
 Native authoring is a separate step from CPU schema validation. Preserve failed
 geometry and infrastructure attempts, use a new declared run/seed when warranted,
 and never reuse a consumed evaluation seed to tune a policy. Do not label an
-unrun check as passed. Runtime and model computation for this project currently
-uses the authorized NHN physical GPU0 only, one native/model pair at a time.
+unrun check as passed. Use the execution host explicitly authorized by the user
+and bind its physical GPU0 UUID in the frozen plan, one native/model pair at a
+time. The current temporary execution host is Pro6000; the earlier NHN-only
+restriction was superseded for this work. Preserve all unrelated jobs and GPUs.
 
 See `docs/readiness.md` for the gates required before new refined-suite results.

@@ -1,0 +1,136 @@
+{
+  "logical_object_id": "bread",
+  "asset_binding_id": "local_dinner__bread",
+  "status": "ORIGIN_TEMPLATE_INSPECTION_COMPLETE",
+  "template_source": {
+    "root_namespace": "repository",
+    "path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json",
+    "sha256": "b8468a6b8771469f306986ac466b57b2670c40be520db2a067289fa94e1b73e0"
+  },
+  "source_config": {
+    "render_asset": "../../assets/objects/Bread_5.glb",
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "front": [
+      0,
+      0,
+      -1
+    ],
+    "requires_lighting": true,
+    "semantic_id": 5,
+    "collision_asset": "../../assets/collision_meshes/Bread_5.glb"
+  },
+  "source_config_sha256_before": "b8468a6b8771469f306986ac466b57b2670c40be520db2a067289fa94e1b73e0",
+  "instantiation_attempts": 1,
+  "scope": "DEFAULT_ORIGIN_INSTANCE_BOUNDING_BOX_ONLY",
+  "task_initial_or_final_position_tested": false,
+  "actual_grasp_or_release_tested": false,
+  "placement_or_inside_tested": false,
+  "temporary_native_id": 372,
+  "temporary_native_handle": "Bread_5_:0000",
+  "attributes_exposed": {
+    "handle": "/home/users/junwoojung/household-state-bench/assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "com": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "com_is_set": {
+      "available": false,
+      "reason": "'habitat_sim._ext.habitat_sim_bindings.ObjectAttrib' object has no attribute 'com_is_set'"
+    },
+    "render_asset_handle": "objects/../../assets/objects/Bread_5.glb",
+    "collision_asset_handle": "objects/../../assets/collision_meshes/Bread_5.glb",
+    "orient_up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "orient_front": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "margin": 0.04
+  },
+  "object_exposed": {
+    "transformation": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        3.35201621055603e-05,
+        -0.0018706247210502625,
+        -0.0003542006015777588,
+        1.0
+      ]
+    ],
+    "translation": [
+      3.35201621055603e-05,
+      -0.0018706247210502625,
+      -0.0003542006015777588
+    ],
+    "aabb": {
+      "min": [
+        -0.06736097484827042,
+        -0.07710664719343185,
+        -0.1635895073413849
+      ],
+      "max": [
+        0.06736097484827042,
+        0.07710664719343185,
+        0.1635895073413849
+      ]
+    },
+    "collision_shape_aabb": {
+      "min": [
+        -0.11077282577753067,
+        -0.1188327744603157,
+        -0.20518478751182556
+      ],
+      "max": [
+        0.11069077998399734,
+        0.12025562673807144,
+        0.2058921754360199
+      ]
+    }
+  },
+  "visual_node_cumulative_bb": {
+    "min": [
+      -0.06736097484827042,
+      -0.07710664719343185,
+      -0.1635895073413849
+    ],
+    "max": [
+      0.06736097484827042,
+      0.07710664719343185,
+      0.1635895073413849
+    ]
+  },
+  "native_aabb_semantics": "ManagedRigidObject.aabb as exposed by the installed API; a missing separate collision_shape_aabb is recorded unavailable, not inferred",
+  "temporary_object_removed": true,
+  "source_config_sha256_after": "b8468a6b8771469f306986ac466b57b2670c40be520db2a067289fa94e1b73e0"
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "PASS_ACTUAL_SURVEY_EVIDENCE_CONSISTENT",
+  "failures": [],
+  "scope": "Independent CPU inspection of preserved native survey raw evidence; no simulator/model/author-test/export rerun",
+  "transport_receipt_reused": {
+    "status": "PC_CRC_ALL_SHA_PASS",
+    "archive_sha256": "5a7fac07f42f4c34ac360d123400455da019792e14b7c412603a5285fa837778",
+    "payload_files": 32
+  },
+  "archive_crc_recomputed": false,
+  "evidence_payload_files_checked": 32,
+  "raw_manifest_files_checked": 18,
+  "source_lock_files_checked": 20,
+  "plan_sha256": "d40eded28405801774d7d204986403b1161581986b534b46cec4c15fa650457d",
+  "seed_consumed": 104500000,
+  "owned_pid_absent": 3500535,
+  "physical_gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "actual_native_environment_initializations": 1,
+  "sequential_template_inspections": 12,
+  "declared_furniture_locations": 19,
+  "recorded_receptacles": 37,
+  "input_receipt_rows": 133,
+  "native_world_time_before_after": [
+    0.0,
+    0.0
+  ],
+  "controlled_calls": {
+    "environment_steps": 0,
+    "motor_commands": 0,
+    "snap_down": 0,
+    "state_world_or_state_engine": 0,
+    "model_generations": 0,
+    "optimizer_steps": 0
+  },
+  "new_task_objects_placed": 0,
+  "new_task_native_ready": false,
+  "actual_fulltask_success_or_reference": false,
+  "raw_geometry_sha256": "19ae188cdc9b42cce0e9fb8c1a53f626e484cf205b0eaa293529ab3e90508dba",
+  "raw_manifest_sha256": "7259d8d4d57521f2028b4954c8a4a6eab10359642f913c113eef5022a47e07e9",
+  "owned_exit_sha256": "7b997a8f5afdd5c7052c9c0c274c923422c0cd8cc82e65f8613dd0e8ba189fa1",
+  "checks_passed": 273,
+  "checks_total": 273,
+  "limitations": [
+    "Native properties and boxes were read as saved, not recomputed by another simulator.",
+    "Temporary native IDs/handles can be reused after removal;12 successful sequential inspections are not12 simultaneous task instances.",
+    "COM values and separate collision boxes are recorded numeric; com_is_set remains explicitly unavailable on this installed API.",
+    "World matrices are recorded numeric column vectors; this audit does not independently reproduce native transforms/contact/reach.",
+    "Controlled zero calls refer to worker calls; constructor/reset internals are not asserted to perform zero operations.",
+    "All12 released task placements, support/nonoverlap, grasp/release, nativeinside/carry and new paired reference remain unvalidated.",
+    "Separate furniture collision_shape_aabb is explicitly unavailable for stand_55, chest_of_drawers_61 and counter_53; do not substitute visual AABB as collision proof."
+  ],
+  "native_numeric_geometry_summary": {
+    "movable_visual_and_separate_collision_boxes": 12,
+    "furniture_visual_boxes": 19,
+    "furniture_separate_collision_boxes_available": 16,
+    "furniture_separate_collision_boxes_unavailable": [
+      "stand_55",
+      "chest_of_drawers_61",
+      "counter_53"
+    ],
+    "unavailable_collision_geometry_inferred": false
+  },
+  "audit_assumption_correction": {
+    "prior_note": "independent_actual_audit.strict_collision_assumption_v1.json",
+    "prior_note_sha256": "37b123a691510286ec0063e7ca798c615a575c548c566d0599df652cee958fb2",
+    "reason": "Initial auditor required a separate collision_shape_aabb on every furniture type; installed articulated objects explicitly lack this property. The reviewed source permits explicit unavailable fields, so these three cases are valid recorded limitations, not survey failures.",
+    "data_or_runtime_modified": false,
+    "checks_repeated": "Only the three availability cases were reassessed; prior SHA/source/physics-scope checks were reused."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "OWNED_SURVEY_PID_ABSENT",
+  "pid": 3500535,
+  "observed_at_unix": 1796056165.788969,
+  "expected_command": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "-u",
+    "/home/users/junwoojung/household-state-bench/scripts/native_scene_survey.py",
+    "--plan",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/frozen_survey_plan.json",
+    "--plan-sha256",
+    "d40eded28405801774d7d204986403b1161581986b534b46cec4c15fa650457d",
+    "--paths",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/native_paths.json",
+    "--out",
+    "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_scene_survey_v1"
+  ],
+  "proc_exists": false,
+  "signals_sent": 0,
+  "worker_source_sha256": "78012c5e9614809fc98425f2dfa4adf5f08e2bc8eee1ad6ffe765672a46db444"
+}

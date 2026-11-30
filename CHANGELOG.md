@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — actual Pro6000 survey and initial-placement prerequisite
+
+- Preserve actual first-survey evidence, external owned-process exit, and
+  independent consistency review; task evaluation remains pending.
+- Derive twelve explicit initial poses from actual native bounds and fixed
+  receptacles, with one declared clearance and no alternative-pose retry.
+- Add a separately frozen initial-placement probe with one unchanged snap per
+  object, passive native failure traces and bounded support/contact queries.
+- Pro6000 physical GPU0 is the user-authorized temporary execution host. Source
+  assets and standard humanoid motion already present there are reused.
+
 ## Unreleased — native authoring milestone
 
 - Decode source render/collision vertices for 39 templates and retain 23 source

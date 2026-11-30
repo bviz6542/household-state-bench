@@ -1,0 +1,1566 @@
+{
+  "schema_version": 1,
+  "kind": "household_state_bench.initial_placement_candidate",
+  "status": "CANDIDATE_REQUIRES_INDEPENDENT_REVIEW_AND_SINGLE_ATTEMPT_FREEZE",
+  "case_id": "9502",
+  "target_blueprint_sha256": "186849ec656c1cfaf824cf59101c08f1f3769f6b0fec57bbb9a64f8fedd342a9",
+  "native_ready": false,
+  "seed": null,
+  "survey_plan_sha256": "d40eded28405801774d7d204986403b1161581986b534b46cec4c15fa650457d",
+  "survey_seed_already_consumed": 104500000,
+  "survey_evidence": {
+    "native_geometry": {
+      "path": "benchmark/evidence/pro6000_9502_scene_survey_v1/outputs/pro6000_9502_scene_survey_v1/native_geometry.json",
+      "sha256": "19ae188cdc9b42cce0e9fb8c1a53f626e484cf205b0eaa293529ab3e90508dba"
+    },
+    "raw_manifest": {
+      "path": "benchmark/evidence/pro6000_9502_scene_survey_v1/outputs/pro6000_9502_scene_survey_v1/raw_manifest.json",
+      "sha256": "7259d8d4d57521f2028b4954c8a4a6eab10359642f913c113eef5022a47e07e9"
+    },
+    "completed_receipt": {
+      "path": "benchmark/evidence/pro6000_9502_scene_survey_v1/outputs/operator_records/completed_survey_receipt.json",
+      "sha256": "2fba1383bd1663cbb8b4948b4055230c24225bb0a1348ec44f97c6e17bcc167a"
+    },
+    "owned_exit": {
+      "path": "benchmark/evidence/pro6000_9502_scene_survey_v1/outputs/operator_records/owned_exit.json",
+      "sha256": "7b997a8f5afdd5c7052c9c0c274c923422c0cd8cc82e65f8613dd0e8ba189fa1"
+    },
+    "frozen_survey_plan": {
+      "path": "benchmark/evidence/pro6000_9502_scene_survey_v1/outputs/operator_records/frozen_survey_plan.json",
+      "sha256": "d40eded28405801774d7d204986403b1161581986b534b46cec4c15fa650457d"
+    }
+  },
+  "placements": [
+    {
+      "object_id": "casserole",
+      "support_id": "counter_19",
+      "receptacle_name": "59d4630af6aee8b19660537466b52f2c26a74c19_:0000|receptacle_mesh_59d4630af6aee8b19660537466b52f2c26a74c19.0000",
+      "position": [
+        -12.447891354560848,
+        1.0181269997190283,
+        -2.6353851410213283
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "plate_1",
+      "support_id": "counter_53",
+      "receptacle_name": "465c339f405bf0f55e0c316820958dee1126dabd_:0000|kitchen_island_cabinet0007_top_receptacle_mesh.0000",
+      "position": [
+        -9.630140557714427,
+        0.9279062782933656,
+        -2.0198625098976417
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "plate_2",
+      "support_id": "counter_19",
+      "receptacle_name": "59d4630af6aee8b19660537466b52f2c26a74c19_:0000|receptacle_mesh_59d4630af6aee8b19660537466b52f2c26a74c19.0000",
+      "position": [
+        -12.448399543762203,
+        0.9269059819560097,
+        -2.3267161657872966
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "spoon_1",
+      "support_id": "counter_53",
+      "receptacle_name": "465c339f405bf0f55e0c316820958dee1126dabd_:0000|kitchen_island_cabinet0007_top_receptacle_mesh.0000",
+      "position": [
+        -9.63014285249325,
+        0.9584456624051276,
+        -1.7173934011968894
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "spoon_2",
+      "support_id": "counter_19",
+      "receptacle_name": "59d4630af6aee8b19660537466b52f2c26a74c19_:0000|receptacle_mesh_59d4630af6aee8b19660537466b52f2c26a74c19.0000",
+      "position": [
+        -12.448401838541027,
+        0.9574453660677718,
+        -2.0242470570865443
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "bread",
+      "support_id": "shelves_26",
+      "receptacle_name": "7b395deb580a75ca10a361d25b5e10b1bab8464b_:0000|receptacle_mesh_7b395deb580a75ca10a361d25b5e10b1bab8464b.0001",
+      "position": [
+        -0.2519664594546298,
+        1.0276920369267464,
+        -3.364755897173285
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "bowl",
+      "support_id": "counter_19",
+      "receptacle_name": "59d4630af6aee8b19660537466b52f2c26a74c19_:0000|receptacle_mesh_59d4630af6aee8b19660537466b52f2c26a74c19.0000",
+      "position": [
+        -12.448399540036913,
+        0.9404629969428824,
+        -1.8019181739750674
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "mill",
+      "support_id": "counter_53",
+      "receptacle_name": "465c339f405bf0f55e0c316820958dee1126dabd_:0000|kitchen_island_cabinet0007_top_receptacle_mesh.0000",
+      "position": [
+        -9.630182526834929,
+        1.0297032163997832,
+        -1.4864598947080894
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "soap",
+      "support_id": "bench_48",
+      "receptacle_name": "d97263f23707276962a32f4bebc880c741b15f42_:0000|receptacle_mesh_d97263f23707276962a32f4bebc880c741b15f42.0000",
+      "position": [
+        -11.635749124904066,
+        0.5465858938183124,
+        -8.125759854714733
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "sponges",
+      "support_id": "table_37",
+      "receptacle_name": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000|receptacle_mesh_9579bcb2634795d7cd256d9c9a7819513f7727e6.0000",
+      "position": [
+        -10.515589714050293,
+        0.832975778952241,
+        -8.745079033076763
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "bin_1",
+      "support_id": "table_10",
+      "receptacle_name": "0239c03b6896e4e4fad328885cf078995c913046_:0000|receptacle_mesh_0239c03b6896e4e4fad328885cf078995c913046.0000",
+      "position": [
+        -2.8809894344360885,
+        0.5443592448784378,
+        -2.062209403420866
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "object_id": "bin_2",
+      "support_id": "table_32",
+      "receptacle_name": "925f48efff312862677c9517a8ec0faba4909570_part_1_:0000|receptacle_mesh_925f48efff312862677c9517a8ec0faba4909570_part_1.0000",
+      "position": [
+        -6.810239791870117,
+        0.964000473022461,
+        -7.670949459075928
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "placement_evidence": [
+    {
+      "object_id": "casserole",
+      "asset_binding_id": "upstream_214f1f476b131b11636fd17e6f8e8d8ec86e2c59",
+      "source_template_sha256": "8e96421570deec60de9c6b3581076a049d75733cfd782fde7b6d0219a3545866",
+      "actual_visual_aabb": {
+        "min": [
+          -0.13854408264160156,
+          -0.06814603507518768,
+          -0.10754948854446411
+        ],
+        "max": [
+          0.13854408264160156,
+          0.06814603507518768,
+          0.10754948854446411
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.1820032000541687,
+          -0.10969973355531693,
+          -0.1500519961118698
+        ],
+        "max": [
+          0.18098682165145874,
+          0.1086512878537178,
+          0.1500519961118698
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.1820032000541687,
+          -0.10969973355531693,
+          -0.1500519961118698
+        ],
+        "max": [
+          0.18098682165145874,
+          0.1086512878537178,
+          0.1500519961118698
+        ]
+      },
+      "source_default_native_translation": [
+        0.0005081892013549805,
+        0.06919470429420471,
+        0.0
+      ],
+      "slot_index": 0,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.9084272661637114,
+      "receptacle_world_bounds_max_y": 0.8984272661637114,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "plate_1",
+      "asset_binding_id": "local_dinner__plate",
+      "source_template_sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+      "actual_visual_aabb": {
+        "min": [
+          -0.13724598288536072,
+          -0.016649046912789345,
+          -0.13698698580265045
+        ],
+        "max": [
+          0.13724598288536072,
+          0.016649046912789345,
+          0.13698698580265045
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.13861697912216187,
+          -0.018478715792298317,
+          -0.13861697912216187
+        ],
+        "max": [
+          0.13861697912216187,
+          0.01847868226468563,
+          0.13861697912216187
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.13861697912216187,
+          -0.018478715792298317,
+          -0.13861697912216187
+        ],
+        "max": [
+          0.13861697912216187,
+          0.01847868226468563,
+          0.13861697912216187
+        ]
+      },
+      "source_default_native_translation": [
+        -2.995133399963379e-06,
+        -0.01661299727857113,
+        -1.500546932220459e-05
+      ],
+      "slot_index": 0,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.9094275625010673,
+      "receptacle_world_bounds_max_y": 0.8994275625010673,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "plate_2",
+      "asset_binding_id": "local_dinner__plate",
+      "source_template_sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+      "actual_visual_aabb": {
+        "min": [
+          -0.13724598288536072,
+          -0.016649046912789345,
+          -0.13698698580265045
+        ],
+        "max": [
+          0.13724598288536072,
+          0.016649046912789345,
+          0.13698698580265045
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.13861697912216187,
+          -0.018478715792298317,
+          -0.13861697912216187
+        ],
+        "max": [
+          0.13861697912216187,
+          0.01847868226468563,
+          0.13861697912216187
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.13861697912216187,
+          -0.018478715792298317,
+          -0.13861697912216187
+        ],
+        "max": [
+          0.13861697912216187,
+          0.01847868226468563,
+          0.13861697912216187
+        ]
+      },
+      "source_default_native_translation": [
+        -2.995133399963379e-06,
+        -0.01661299727857113,
+        -1.500546932220459e-05
+      ],
+      "slot_index": 1,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.9084272661637114,
+      "receptacle_world_bounds_max_y": 0.8984272661637114,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "spoon_1",
+      "asset_binding_id": "local_dinner__spoon",
+      "source_template_sha256": "eaf5e8381b72d5dbcef9e462e5164830b9d0d9861f1c5f7c03672005a9cc5b8b",
+      "actual_visual_aabb": {
+        "min": [
+          -0.020754646509885788,
+          -0.008238870650529861,
+          -0.1031937450170517
+        ],
+        "max": [
+          0.020754646509885788,
+          0.008238870650529861,
+          0.1031937450170517
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.06118215620517731,
+          -0.049018099904060364,
+          -0.1438521295785904
+        ],
+        "max": [
+          0.06118674576282501,
+          0.04930657148361206,
+          0.14359669387340546
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.06118215620517731,
+          -0.049018099904060364,
+          -0.1438521295785904
+        ],
+        "max": [
+          0.06118674576282501,
+          0.04930657148361206,
+          0.14359669387340546
+        ]
+      },
+      "source_default_native_translation": [
+        5.8457255363464355e-05,
+        0.008683130145072937,
+        -0.015726879239082336
+      ],
+      "slot_index": 1,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.9094275625010673,
+      "receptacle_world_bounds_max_y": 0.8994275625010673,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "spoon_2",
+      "asset_binding_id": "local_dinner__spoon",
+      "source_template_sha256": "eaf5e8381b72d5dbcef9e462e5164830b9d0d9861f1c5f7c03672005a9cc5b8b",
+      "actual_visual_aabb": {
+        "min": [
+          -0.020754646509885788,
+          -0.008238870650529861,
+          -0.1031937450170517
+        ],
+        "max": [
+          0.020754646509885788,
+          0.008238870650529861,
+          0.1031937450170517
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.06118215620517731,
+          -0.049018099904060364,
+          -0.1438521295785904
+        ],
+        "max": [
+          0.06118674576282501,
+          0.04930657148361206,
+          0.14359669387340546
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.06118215620517731,
+          -0.049018099904060364,
+          -0.1438521295785904
+        ],
+        "max": [
+          0.06118674576282501,
+          0.04930657148361206,
+          0.14359669387340546
+        ]
+      },
+      "source_default_native_translation": [
+        5.8457255363464355e-05,
+        0.008683130145072937,
+        -0.015726879239082336
+      ],
+      "slot_index": 2,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.9084272661637114,
+      "receptacle_world_bounds_max_y": 0.8984272661637114,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "bread",
+      "asset_binding_id": "local_dinner__bread",
+      "source_template_sha256": "b8468a6b8771469f306986ac466b57b2670c40be520db2a067289fa94e1b73e0",
+      "actual_visual_aabb": {
+        "min": [
+          -0.06736097484827042,
+          -0.07710664719343185,
+          -0.1635895073413849
+        ],
+        "max": [
+          0.06736097484827042,
+          0.07710664719343185,
+          0.1635895073413849
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.11077282577753067,
+          -0.1188327744603157,
+          -0.20518478751182556
+        ],
+        "max": [
+          0.11069077998399734,
+          0.12025562673807144,
+          0.2058921754360199
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.11077282577753067,
+          -0.1188327744603157,
+          -0.20518478751182556
+        ],
+        "max": [
+          0.11069077998399734,
+          0.12025562673807144,
+          0.2058921754360199
+        ]
+      },
+      "source_default_native_translation": [
+        3.35201621055603e-05,
+        -0.0018706247210502625,
+        -0.0003542006015777588
+      ],
+      "slot_index": 0,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.9088592624664307,
+      "receptacle_world_bounds_max_y": 0.8988592624664307,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "bowl",
+      "asset_binding_id": "upstream_Cole_Hardware_Bowl_Scirocco_YellowBlue",
+      "source_template_sha256": "07a7387a4631e19463af94b12066c0321d50cc638eee7ee93dd0f950d8642a0a",
+      "actual_visual_aabb": {
+        "min": [
+          -0.05674399808049202,
+          -0.03093251958489418,
+          -0.05744900181889534
+        ],
+        "max": [
+          0.05674399808049202,
+          0.03093251958489418,
+          0.05744900181889534
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.05739729851484299,
+          -0.03203573077917099,
+          -0.05873218923807144
+        ],
+        "max": [
+          0.05739729106426239,
+          0.0320357084274292,
+          0.058396004140377045
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.05739729851484299,
+          -0.03203573077917099,
+          -0.05873218923807144
+        ],
+        "max": [
+          0.05739729106426239,
+          0.0320357084274292,
+          0.058396004140377045
+        ]
+      },
+      "source_default_native_translation": [
+        -1.599639654159546e-05,
+        0.030905496329069138,
+        1.0985881090164185e-05
+      ],
+      "slot_index": 3,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.9084272661637114,
+      "receptacle_world_bounds_max_y": 0.8984272661637114,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "mill",
+      "asset_binding_id": "upstream_eee3b2d1fa82d72e09107a69f66e366363c58619",
+      "source_template_sha256": "2a7bbecac9387f6cb6d3fb244a430f58d3290cd783a620ba7a530fc9dfd4b265",
+      "actual_visual_aabb": {
+        "min": [
+          -0.02697589434683323,
+          -0.07983776926994324,
+          -0.0267801433801651
+        ],
+        "max": [
+          0.02697589434683323,
+          0.07983776926994324,
+          0.0267801433801651
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.06737642735242844,
+          -0.12027565389871597,
+          -0.06733681261539459
+        ],
+        "max": [
+          0.06746036559343338,
+          0.1205793097615242,
+          0.06749998033046722
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.06737642735242844,
+          -0.12027565389871597,
+          -0.06733681261539459
+        ],
+        "max": [
+          0.06746036559343338,
+          0.1205793097615242,
+          0.06749998033046722
+        ]
+      },
+      "source_default_native_translation": [
+        -4.1970983147621155e-05,
+        0.07983769476413727,
+        -8.158013224601746e-05
+      ],
+      "slot_index": 2,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.9094275625010673,
+      "receptacle_world_bounds_max_y": 0.8994275625010673,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "soap",
+      "asset_binding_id": "upstream_B07FFSKHK4",
+      "source_template_sha256": "9de6c3d370ecda1bdda9e0fd742612fc853302f86febc64cb91cd2b74930d0c9",
+      "actual_visual_aabb": {
+        "min": [
+          -0.05100000649690628,
+          -0.07599999010562897,
+          -0.05199999362230301
+        ],
+        "max": [
+          0.05100000649690628,
+          0.07599999010562897,
+          0.05199999362230301
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.09221869707107544,
+          -0.11658748239278793,
+          -0.09221869707107544
+        ],
+        "max": [
+          0.09221869707107544,
+          0.11658700555562973,
+          0.09221869707107544
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.09221869707107544,
+          -0.11658748239278793,
+          -0.09221869707107544
+        ],
+        "max": [
+          0.09221869707107544,
+          0.11658700555562973,
+          0.09221869707107544
+        ]
+      },
+      "source_default_native_translation": [
+        0.0,
+        0.07599999010562897,
+        0.0
+      ],
+      "slot_index": 0,
+      "slot_lane_world_axis": "Z",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.4299984114255244,
+      "receptacle_world_bounds_max_y": 0.4199984114255244,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "sponges",
+      "asset_binding_id": "upstream_Big_O_Sponges_Assorted_Cellulose_12_pack",
+      "source_template_sha256": "da3948ab5f6fe6f597a5d44a9a1967fe30b3925a82f69c6e0e478713b188a796",
+      "actual_visual_aabb": {
+        "min": [
+          -0.03507549688220024,
+          -0.009377021342515945,
+          -0.06287699192762375
+        ],
+        "max": [
+          0.03507549688220024,
+          0.009377021342515945,
+          0.06287699192762375
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.03633899614214897,
+          -0.01017492450773716,
+          -0.06395658850669861
+        ],
+        "max": [
+          0.03633899614214897,
+          0.010174892842769623,
+          0.06395658850669861
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.03633899614214897,
+          -0.01017492450773716,
+          -0.06395658850669861
+        ],
+        "max": [
+          0.03633899614214897,
+          0.010174892842769623,
+          0.06395658850669861
+        ]
+      },
+      "source_default_native_translation": [
+        -1.6499310731887817e-05,
+        0.00935099832713604,
+        5.000084638595581e-05
+      ],
+      "slot_index": 0,
+      "slot_lane_world_axis": "X",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.8228008544445038,
+      "receptacle_world_bounds_max_y": 0.8128008544445038,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "bin_1",
+      "asset_binding_id": "HriStateBlueBin",
+      "source_template_sha256": "2036d558480917a22c760cf11927533af457a31d5d5ae44d0f27a35c4878cda2",
+      "actual_visual_aabb": {
+        "min": [
+          -0.44999998807907104,
+          -0.1899999976158142,
+          -0.1599999964237213
+        ],
+        "max": [
+          0.44999998807907104,
+          0.1899999976158142,
+          0.1599999964237213
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.4519999921321869,
+          -0.19200000166893005,
+          -0.16200000047683716
+        ],
+        "max": [
+          0.4519999921321869,
+          0.19200000166893005,
+          0.16200000047683716
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.4519999921321869,
+          -0.19200000166893005,
+          -0.16200000047683716
+        ],
+        "max": [
+          0.4519999921321869,
+          0.19200000166893005,
+          0.16200000047683716
+        ]
+      },
+      "source_default_native_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slot_index": 0,
+      "slot_lane_world_axis": "X",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.35235924320950773,
+      "receptacle_world_bounds_max_y": 0.3423592432095077,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    },
+    {
+      "object_id": "bin_2",
+      "asset_binding_id": "HriStateOrangeBin",
+      "source_template_sha256": "6de30e90cbdba0799e487b8a74d9bace2e9f85d7dbac7cfa961608c4d9b198f7",
+      "actual_visual_aabb": {
+        "min": [
+          -0.23000000417232513,
+          -0.1899999976158142,
+          -0.1599999964237213
+        ],
+        "max": [
+          0.23000000417232513,
+          0.1899999976158142,
+          0.1599999964237213
+        ]
+      },
+      "actual_collision_aabb": {
+        "min": [
+          -0.23200000822544098,
+          -0.19200000166893005,
+          -0.16200000047683716
+        ],
+        "max": [
+          0.23200000822544098,
+          0.19200000166893005,
+          0.16200000047683716
+        ]
+      },
+      "conservative_union_aabb": {
+        "min": [
+          -0.23200000822544098,
+          -0.19200000166893005,
+          -0.16200000047683716
+        ],
+        "max": [
+          0.23200000822544098,
+          0.19200000166893005,
+          0.16200000047683716
+        ]
+      },
+      "source_default_native_translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slot_index": 0,
+      "slot_lane_world_axis": "X",
+      "initial_root_y_formula": "receptacle_world_bounds_max_y - union_native_local_min_y + 0.01",
+      "pre_snap_union_bottom_world_y": 0.7720004713535309,
+      "receptacle_world_bounds_max_y": 0.7620004713535309,
+      "clearance_m": 0.01,
+      "conservative_2d_footprint_diagnostic_pass": true,
+      "actual_released_support_or_inside_proven": false
+    }
+  ],
+  "selected_receptacles": [
+    {
+      "support_id": "counter_19",
+      "furniture_handle": "59d4630af6aee8b19660537466b52f2c26a74c19_:0000",
+      "receptacle_name": "59d4630af6aee8b19660537466b52f2c26a74c19_:0000|receptacle_mesh_59d4630af6aee8b19660537466b52f2c26a74c19.0000",
+      "survey_support_object_ids": [
+        94
+      ],
+      "support_ids_are_evidence_only_resolve_fresh_at_probe": true,
+      "source_serialized_global_transform_columns": [
+        [
+          1.9605539591793786e-07,
+          0.0,
+          -1.0964211225509644,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999998211860657,
+          0.0,
+          0.0
+        ],
+        [
+          0.9999997615814209,
+          0.0,
+          1.7881390590446244e-07,
+          0.0
+        ],
+        [
+          -12.448399543762207,
+          1.1920928955078125e-07,
+          -2.264479637145996,
+          1.0
+        ]
+      ],
+      "global_transform_row_major": [
+        [
+          1.9605539591793786e-07,
+          0.0,
+          0.9999997615814209,
+          -12.448399543762207
+        ],
+        [
+          0.0,
+          0.9999998211860657,
+          0.0,
+          1.1920928955078125e-07
+        ],
+        [
+          -1.0964211225509644,
+          0.0,
+          1.7881390590446244e-07,
+          -2.264479637145996
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_local_bounds": {
+        "min": [
+          -0.4999391436576843,
+          0.8976523280143738,
+          -0.2930249869823456
+        ],
+        "max": [
+          0.4999391734600067,
+          0.8984273076057434,
+          0.2930249869823456
+        ]
+      },
+      "world_bounds_envelope": {
+        "min": [
+          -12.741424558897718,
+          0.8976522867109189,
+          -2.8126235593151603
+        ],
+        "max": [
+          -12.15537452862669,
+          0.8984272661637114,
+          -1.7163357476527277
+        ]
+      },
+      "normal_local_axis": 1,
+      "object_order": [
+        "casserole",
+        "plate_2",
+        "spoon_2",
+        "bowl"
+      ],
+      "slot_gap_m": 0.02,
+      "diagnostic_edge_m": 0.01,
+      "fixed_one_lane_required_length_m": 1.0419149672985077
+    },
+    {
+      "support_id": "counter_53",
+      "furniture_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "receptacle_name": "465c339f405bf0f55e0c316820958dee1126dabd_:0000|kitchen_island_cabinet0007_top_receptacle_mesh.0000",
+      "survey_support_object_ids": [
+        251,
+        252
+      ],
+      "support_ids_are_evidence_only_resolve_fresh_at_probe": true,
+      "source_serialized_global_transform_columns": [
+        [
+          1.0728836059570312e-06,
+          5.960464477539063e-08,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.384185791015625e-07,
+          -1.1324882507324219e-06,
+          0.0
+        ],
+        [
+          -2.980232238769531e-07,
+          1.0,
+          -1.1920928955078125e-07,
+          0.0
+        ],
+        [
+          -9.63014030456543,
+          1.1920928955078125e-07,
+          -1.788719654083252,
+          1.0
+        ]
+      ],
+      "global_transform_row_major": [
+        [
+          1.0728836059570312e-06,
+          1.0,
+          -2.980232238769531e-07,
+          -9.63014030456543
+        ],
+        [
+          5.960464477539063e-08,
+          2.384185791015625e-07,
+          1.0,
+          1.1920928955078125e-07
+        ],
+        [
+          1.0,
+          -1.1324882507324219e-06,
+          -1.1920928955078125e-07,
+          -1.788719654083252
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_local_bounds": {
+        "min": [
+          -0.7478896379470825,
+          -0.43613600730895996,
+          0.8994272947311401
+        ],
+        "max": [
+          0.7478897571563721,
+          0.43613603711128235,
+          0.8994272947311401
+        ]
+      },
+      "world_bounds_envelope": {
+        "min": [
+          -10.066277382323143,
+          0.8994272653798063,
+          -2.536609893169361
+        ],
+        "max": [
+          -9.19400373310571,
+          0.8994275625010673,
+          -1.0408295102280647
+        ]
+      },
+      "normal_local_axis": 2,
+      "object_order": [
+        "plate_1",
+        "spoon_1",
+        "mill"
+      ],
+      "slot_gap_m": 0.02,
+      "diagnostic_edge_m": 0.01,
+      "fixed_one_lane_required_length_m": 0.7395195746421814
+    },
+    {
+      "support_id": "shelves_26",
+      "furniture_handle": "7b395deb580a75ca10a361d25b5e10b1bab8464b_:0000",
+      "receptacle_name": "7b395deb580a75ca10a361d25b5e10b1bab8464b_:0000|receptacle_mesh_7b395deb580a75ca10a361d25b5e10b1bab8464b.0001",
+      "survey_support_object_ids": [
+        109
+      ],
+      "support_ids_are_evidence_only_resolve_fresh_at_probe": true,
+      "source_serialized_global_transform_columns": [
+        [
+          1.7881393432617188e-07,
+          0.0,
+          0.9999999403953552,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.9999999403953552,
+          0.0,
+          1.7881393432617188e-07,
+          0.0
+        ],
+        [
+          -0.2532550096511841,
+          2.384185791015625e-07,
+          -3.2098095417022705,
+          1.0
+        ]
+      ],
+      "global_transform_row_major": [
+        [
+          1.7881393432617188e-07,
+          0.0,
+          -0.9999999403953552,
+          -0.2532550096511841
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2.384185791015625e-07
+        ],
+        [
+          0.9999999403953552,
+          0.0,
+          1.7881393432617188e-07,
+          -3.2098095417022705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_local_bounds": {
+        "min": [
+          -0.38327252864837646,
+          0.8988590240478516,
+          -0.18312858045101166
+        ],
+        "max": [
+          0.07408718764781952,
+          0.8988590240478516,
+          0.18063347041606903
+        ]
+      },
+      "world_bounds_envelope": {
+        "min": [
+          -0.43388853783512804,
+          0.8988592624664307,
+          -3.593082080251766
+        ],
+        "max": [
+          -0.0701264268676649,
+          0.8988592624664307,
+          -3.13572232617061
+        ]
+      },
+      "normal_local_axis": 1,
+      "object_order": [
+        "bread"
+      ],
+      "slot_gap_m": 0.02,
+      "diagnostic_edge_m": 0.01,
+      "fixed_one_lane_required_length_m": 0.41107696294784546
+    },
+    {
+      "support_id": "bench_48",
+      "furniture_handle": "d97263f23707276962a32f4bebc880c741b15f42_:0000",
+      "receptacle_name": "d97263f23707276962a32f4bebc880c741b15f42_:0000|receptacle_mesh_d97263f23707276962a32f4bebc880c741b15f42.0000",
+      "survey_support_object_ids": [
+        151
+      ],
+      "support_ids_are_evidence_only_resolve_fresh_at_probe": true,
+      "source_serialized_global_transform_columns": [
+        [
+          0.6879806518554688,
+          0.0,
+          -0.7257290482521057,
+          0.0
+        ],
+        [
+          0.0,
+          0.8267390131950378,
+          0.0,
+          0.0
+        ],
+        [
+          0.7257289290428162,
+          0.0,
+          0.6879805326461792,
+          0.0
+        ],
+        [
+          -11.635749816894531,
+          4.917383193969727e-07,
+          -8.12575912475586,
+          1.0
+        ]
+      ],
+      "global_transform_row_major": [
+        [
+          0.6879806518554688,
+          0.0,
+          0.7257289290428162,
+          -11.635749816894531
+        ],
+        [
+          0.0,
+          0.8267390131950378,
+          0.0,
+          4.917383193969727e-07
+        ],
+        [
+          -0.7257290482521057,
+          0.0,
+          0.6879805326461792,
+          -8.12575912475586
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_local_bounds": {
+        "min": [
+          -0.2497148960828781,
+          0.4613824486732483,
+          -0.1712981015443802
+        ],
+        "max": [
+          0.24971690773963928,
+          0.5080175399780273,
+          0.1712981015443802
+        ]
+      },
+      "world_bounds_envelope": {
+        "min": [
+          -11.931864821660522,
+          0.3814433620599509,
+          -8.424835697683989
+        ],
+        "max": [
+          -11.33963342814761,
+          0.4199984114255244,
+          -7.826684011745477
+        ]
+      },
+      "normal_local_axis": 1,
+      "object_order": [
+        "soap"
+      ],
+      "slot_gap_m": 0.02,
+      "diagnostic_edge_m": 0.01,
+      "fixed_one_lane_required_length_m": 0.18443739414215088
+    },
+    {
+      "support_id": "table_37",
+      "furniture_handle": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000",
+      "receptacle_name": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000|receptacle_mesh_9579bcb2634795d7cd256d9c9a7819513f7727e6.0000",
+      "survey_support_object_ids": [
+        132
+      ],
+      "support_ids_are_evidence_only_resolve_fresh_at_probe": true,
+      "source_serialized_global_transform_columns": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -10.515589714050293,
+          5.066394805908203e-07,
+          -8.745079040527344,
+          1.0
+        ]
+      ],
+      "global_transform_row_major": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          -10.515589714050293
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          5.066394805908203e-07
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -8.745079040527344
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_local_bounds": {
+        "min": [
+          -0.6845000386238098,
+          0.8127936720848083,
+          -0.21460001170635223
+        ],
+        "max": [
+          0.6845000386238098,
+          0.8128003478050232,
+          0.21459999680519104
+        ]
+      },
+      "world_bounds_envelope": {
+        "min": [
+          -11.200089752674103,
+          0.8127941787242889,
+          -8.959679037332535
+        ],
+        "max": [
+          -9.831089675426483,
+          0.8128008544445038,
+          -8.530479028820992
+        ]
+      },
+      "normal_local_axis": 1,
+      "object_order": [
+        "sponges"
+      ],
+      "slot_gap_m": 0.02,
+      "diagnostic_edge_m": 0.01,
+      "fixed_one_lane_required_length_m": 0.07267799228429794
+    },
+    {
+      "support_id": "table_10",
+      "furniture_handle": "0239c03b6896e4e4fad328885cf078995c913046_:0000",
+      "receptacle_name": "0239c03b6896e4e4fad328885cf078995c913046_:0000|receptacle_mesh_0239c03b6896e4e4fad328885cf078995c913046.0000",
+      "survey_support_object_ids": [
+        142
+      ],
+      "support_ids_are_evidence_only_resolve_fresh_at_probe": true,
+      "source_serialized_global_transform_columns": [
+        [
+          1.5330381393432617,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999998211860657,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.8503942489624023,
+          0.0
+        ],
+        [
+          -2.8809900283813477,
+          1.1920928955078125e-07,
+          -2.0622098445892334,
+          1.0
+        ]
+      ],
+      "global_transform_row_major": [
+        [
+          1.5330381393432617,
+          0.0,
+          0.0,
+          -2.8809900283813477
+        ],
+        [
+          0.0,
+          0.9999998211860657,
+          0.0,
+          1.1920928955078125e-07
+        ],
+        [
+          0.0,
+          0.0,
+          1.8503942489624023,
+          -2.0622098445892334
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_local_bounds": {
+        "min": [
+          -0.45023196935653687,
+          0.3423566520214081,
+          -0.2747429311275482
+        ],
+        "max": [
+          0.45023274421691895,
+          0.34235918521881104,
+          0.2747434079647064
+        ]
+      },
+      "world_bounds_envelope": {
+        "min": [
+          -3.5712128089565454,
+          0.34235671001255774,
+          -2.570592584290722
+        ],
+        "max": [
+          -2.1907660599156316,
+          0.3423592432095077,
+          -1.5538262225510096
+        ]
+      },
+      "normal_local_axis": 1,
+      "object_order": [
+        "bin_1"
+      ],
+      "slot_gap_m": 0.02,
+      "diagnostic_edge_m": 0.01,
+      "fixed_one_lane_required_length_m": 0.9039999842643738
+    },
+    {
+      "support_id": "table_32",
+      "furniture_handle": "925f48efff312862677c9517a8ec0faba4909570_part_1_:0000",
+      "receptacle_name": "925f48efff312862677c9517a8ec0faba4909570_part_1_:0000|receptacle_mesh_925f48efff312862677c9517a8ec0faba4909570_part_1.0000",
+      "survey_support_object_ids": [
+        32
+      ],
+      "support_ids_are_evidence_only_resolve_fresh_at_probe": true,
+      "source_serialized_global_transform_columns": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -6.810239791870117,
+          4.470348358154297e-07,
+          -7.670949459075928,
+          1.0
+        ]
+      ],
+      "global_transform_row_major": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -6.810239791870117
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          4.470348358154297e-07
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -7.670949459075928
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_local_bounds": {
+        "min": [
+          -0.8113999962806702,
+          0.7620000243186951,
+          -0.45580002665519714
+        ],
+        "max": [
+          0.8113999962806702,
+          0.7620000243186951,
+          0.45580002665519714
+        ]
+      },
+      "world_bounds_envelope": {
+        "min": [
+          -7.621639788150787,
+          0.7620004713535309,
+          -8.126749485731125
+        ],
+        "max": [
+          -5.998839795589447,
+          0.7620004713535309,
+          -7.215149432420731
+        ]
+      },
+      "normal_local_axis": 1,
+      "object_order": [
+        "bin_2"
+      ],
+      "slot_gap_m": 0.02,
+      "diagnostic_edge_m": 0.01,
+      "fixed_one_lane_required_length_m": 0.46400001645088196
+    }
+  ],
+  "matrix_serialization_evidence": {
+    "source": "Magnum Matrix4 iterable columns",
+    "decode": "transpose once to row-major before multiplication",
+    "furniture_matrices_checked_against_separate_translation": 19,
+    "nonzero_translation_disambiguation_checks": 19,
+    "movable_default_root_matrices_checked": 12,
+    "default_root_rotations_identity": true,
+    "visual_node_bb_matches_recorded_object_local_aabb": true
+  },
+  "planned_probe": {
+    "environment_initializations": 1,
+    "object_instantiations": 12,
+    "declared_world_pose_assignments_per_object": 1,
+    "snap_down_calls_per_object": 1,
+    "snap_down_max_collision_depth": 0.01,
+    "snap_down_dbv": null,
+    "snap_down_ignore_obj_ids": null,
+    "stop_on_first_false_or_integrity_failure": true,
+    "alternate_poses_surfaces_templates_or_seeds": 0,
+    "environment_steps": 0,
+    "motor_commands": 0,
+    "model_generations": 0,
+    "optimizer_steps": 0,
+    "automatic_retries": 0
+  },
+  "post_snap_support_reach_inside_or_task_success_claimed": false,
+  "geometry_scale_COM_and_native_on_predicate_unchanged": true,
+  "limits": [
+    "Only one explicit initial pose per object; this is not a post-snap result or full task episode",
+    "Receptacle bounds and collision AABB fit are conservative authoring diagnostics, not extra official on predicates",
+    "The recorded bench receptacle has vertical extent; its envelope top is a safe pre-snap height, not an asserted flat contact plane",
+    "Fresh native IDs, exact receptacle and origin AABBs must be checked in the new probe before this pose is used",
+    "The original native snap_down alone determines its one attempted support placement; no correction or alternative is allowed"
+  ],
+  "source_survey_evidence_archive_sha256": "5a7fac07f42f4c34ac360d123400455da019792e14b7c412603a5285fa837778",
+  "source_survey_archive_transport_and_full_audit_reused_not_repeated": true,
+  "authoring_source_sha256": "29b138d03cf5395b1f8626c7f743c3574e29ad1ed7c5e75ec1b8bc19fa860657"
+}

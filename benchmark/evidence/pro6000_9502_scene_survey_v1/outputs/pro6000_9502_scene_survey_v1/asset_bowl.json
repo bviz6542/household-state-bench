@@ -1,0 +1,149 @@
+{
+  "logical_object_id": "bowl",
+  "asset_binding_id": "upstream_Cole_Hardware_Bowl_Scirocco_YellowBlue",
+  "status": "ORIGIN_TEMPLATE_INSPECTION_COMPLETE",
+  "template_source": {
+    "root_namespace": "upstream_handoff",
+    "path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Cole_Hardware_Bowl_Scirocco_YellowBlue.object_config.json",
+    "sha256": "07a7387a4631e19463af94b12066c0321d50cc638eee7ee93dd0f950d8642a0a"
+  },
+  "source_config": {
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "requires_lighting": false,
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "mass": 5,
+    "collision_asset": "../../../../../../hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Cole_Hardware_Bowl_Scirocco_YellowBlue/model.obj",
+    "front": [
+      0,
+      -1,
+      0
+    ],
+    "rotation": [
+      -0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "margin": 0,
+    "render_asset": "../../../../../../hri-long/assets/files/train_val/google_scanned/assets/objects/Cole_Hardware_Bowl_Scirocco_YellowBlue/meshes/model.obj",
+    "join_collision_meshes": false
+  },
+  "source_config_sha256_before": "07a7387a4631e19463af94b12066c0321d50cc638eee7ee93dd0f950d8642a0a",
+  "instantiation_attempts": 1,
+  "scope": "DEFAULT_ORIGIN_INSTANCE_BOUNDING_BOX_ONLY",
+  "task_initial_or_final_position_tested": false,
+  "actual_grasp_or_release_tested": false,
+  "placement_or_inside_tested": false,
+  "temporary_native_id": 372,
+  "temporary_native_handle": "Cole_Hardware_Bowl_Scirocco_YellowBlue_:0000",
+  "attributes_exposed": {
+    "handle": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/data/hri-household-themed/assets/files/themed/google_scanned/configs/Cole_Hardware_Bowl_Scirocco_YellowBlue.object_config.json",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "com": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "com_is_set": {
+      "available": false,
+      "reason": "'habitat_sim._ext.habitat_sim_bindings.ObjectAttrib' object has no attribute 'com_is_set'"
+    },
+    "render_asset_handle": "configs/../../../../../../hri-long/assets/files/train_val/google_scanned/assets/objects/Cole_Hardware_Bowl_Scirocco_YellowBlue/meshes/model.obj",
+    "collision_asset_handle": "configs/../../../../../../hri-long/assets/files/train_val/google_scanned/assets/collision_meshes/Cole_Hardware_Bowl_Scirocco_YellowBlue/model.obj",
+    "orient_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "orient_front": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "margin": 0.0
+  },
+  "object_exposed": {
+    "transformation": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -1.599639654159546e-05,
+        0.030905496329069138,
+        1.0985881090164185e-05,
+        1.0
+      ]
+    ],
+    "translation": [
+      -1.599639654159546e-05,
+      0.030905496329069138,
+      1.0985881090164185e-05
+    ],
+    "aabb": {
+      "min": [
+        -0.05674399808049202,
+        -0.03093251958489418,
+        -0.05744900181889534
+      ],
+      "max": [
+        0.05674399808049202,
+        0.03093251958489418,
+        0.05744900181889534
+      ]
+    },
+    "collision_shape_aabb": {
+      "min": [
+        -0.05739729851484299,
+        -0.03203573077917099,
+        -0.05873218923807144
+      ],
+      "max": [
+        0.05739729106426239,
+        0.0320357084274292,
+        0.058396004140377045
+      ]
+    }
+  },
+  "visual_node_cumulative_bb": {
+    "min": [
+      -0.05674399808049202,
+      -0.03093251958489418,
+      -0.05744900181889534
+    ],
+    "max": [
+      0.05674399808049202,
+      0.03093251958489418,
+      0.05744900181889534
+    ]
+  },
+  "native_aabb_semantics": "ManagedRigidObject.aabb as exposed by the installed API; a missing separate collision_shape_aabb is recorded unavailable, not inferred",
+  "temporary_object_removed": true,
+  "source_config_sha256_after": "07a7387a4631e19463af94b12066c0321d50cc638eee7ee93dd0f950d8642a0a"
+}

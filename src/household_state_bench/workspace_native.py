@@ -694,11 +694,11 @@ class WorkspaceWorld:
         for the original base_rot getter in the decision or corrects a pose.
         """
         record=dict(kind=kind,hypothetical=bool(hypothetical),tick=self.tick,
-            item=key,native_id=int(obj.object_id),center_target=list(center),
-            hand_targets=[list(x)for x in targets],to_person=list(to_person),norm=float(norm),
-            device_front_world=list(front),device_up_world=list(up),
+            item=key,native_id=int(obj.object_id),center_target=[float(v)for v in center],
+            hand_targets=[[float(v)for v in x]for x in targets],to_person=[float(v)for v in to_person],norm=float(norm),
+            device_front_world=[float(v)for v in front],device_up_world=[float(v)for v in up],
             device_front_cosine_to_human=float(front_cosine),base_rot_getter=float(yaw),
-            getter_body_forward_world=list(body_forward),human_forward_cosine_to_target=float(body_target_cosine),
+            getter_body_forward_world=[float(v)for v in body_forward],human_forward_cosine_to_target=float(body_target_cosine),
             device_up_world_y=float(up[1]),thresholds=dict(front=.2,body=.8,up=.95),
             disjuncts=dict(front=bool(front_cosine<.2),body=bool(body_target_cosine<.8),up=bool(float(up[1])<.95)),
             diagnostic_measurement_errors={},diagnostic_capture=dict(status='NOT_ATTEMPTED'))
@@ -708,13 +708,13 @@ class WorkspaceWorld:
             try:record[name]=read()
             except Exception as error:record['diagnostic_measurement_errors'][name]=repr(error)
         measure('native_time_seconds',lambda:float(self.sim.get_world_time()))
-        measure('actual_EE_world',lambda:[list(x)for x in self.measure_hands(human)])
+        measure('actual_EE_world',lambda:[[float(v)for v in x]for x in self.measure_hands(human)])
         measure('actual_EE_target_errors_m',lambda:[float(self.np.linalg.norm(self.np.asarray(a)-b))
             for a,b in zip(record['actual_EE_world'],targets)])
-        measure('human_base_pos',lambda:list(human.base_pos))
+        measure('human_base_pos',lambda:[float(v)for v in human.base_pos])
         measure('human_root_native_id',lambda:int(human.sim_obj.object_id))
         measure('human_root_transform',lambda:self.np.asarray(human.sim_obj.transformation).tolist())
-        measure('human_root_rotation_xyzw',lambda:list(human.sim_obj.rotation.vector)+[float(human.sim_obj.rotation.scalar)])
+        measure('human_root_rotation_xyzw',lambda:[float(v)for v in human.sim_obj.rotation.vector]+[float(human.sim_obj.rotation.scalar)])
         measure('human_base_transform',lambda:self.np.asarray(human.base_transformation).tolist())
         measure('human_offset_transform',lambda:self.np.asarray(human.offset_transform).tolist())
         measure('human_offset_transform_base',lambda:self.np.asarray(human.offset_transform_base).tolist())
@@ -722,7 +722,7 @@ class WorkspaceWorld:
         measure('pose_shared_base_transform',lambda:self.np.asarray(self.pose.base).tolist())
         measure('pose_shared_offset_transform',lambda:self.np.asarray(self.pose.offset).tolist())
         measure('device_transform',lambda:self.np.asarray(obj.transformation).tolist())
-        measure('device_rotation_xyzw',lambda:list(obj.rotation.vector)+[float(obj.rotation.scalar)])
+        measure('device_rotation_xyzw',lambda:[float(v)for v in obj.rotation.vector]+[float(obj.rotation.scalar)])
         def base_forward_comparison():
             raw=self.np.asarray(human.base_transformation.transform_vector(self.mn.Vector3(1,0,0)),dtype=float)
             planar=raw.copy();planar[1]=0.;length=float(self.np.linalg.norm(planar))

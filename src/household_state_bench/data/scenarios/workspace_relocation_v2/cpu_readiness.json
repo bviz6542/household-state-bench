@@ -5,7 +5,7 @@
   "stage": "CPU_CONTRACT_TESTED",
   "native_ready": false,
   "tests": {
-    "diagnostic_successor_boundary_checks": 8,
+    "diagnostic_successor_boundary_checks": 9,
     "new_test_command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_pose_diagnostics.py -v",
     "scope": "Synthetic CPU gate/capture/recording behavior only; no Habitat environment or loaded-class binding proof.",
     "previous_32_contract_tests": {
@@ -18,11 +18,11 @@
         "partial-init close/error preservation",
         "six scenario JSON package byte equality"
       ],
-      "status": "PASS",
+      "status": "PREVIOUSLY_PASS_AT_ec543db_NOT_RERUN_FOR_FLOAT32_ONLY_FIX",
       "passed": 3,
       "command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_inputs.py -k new_native_sources -k scenario_packaged -k partial_native -v"
     },
-    "passed_current_focused_total": 11
+    "passed_current_focused_total": 9
   },
   "asset_inventory_sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
   "new_original_mesh_bytes": 2207976,
@@ -46,7 +46,7 @@
     },
     {
       "path": "src/household_state_bench/workspace_native.py",
-      "sha256": "de8df1e1335cc553012a1960532402b3f35ffbbc47750672cb40ecadfa590fce"
+      "sha256": "a3fe567c8cb69cb81c1f8d4afba3a5320a2fa0d6a8fae49958fa6a818067c407"
     },
     {
       "path": "src/household_state_bench/workspace_pose.py",
@@ -74,7 +74,7 @@
     },
     {
       "path": "tests/test_workspace_pose_diagnostics.py",
-      "sha256": "72dfdfcc5237275096b7341ab7a3c7bf5cf748d6d3428a9c76c8aa0fa20c96fc"
+      "sha256": "5f0066dd4609beb4eaa03738b331dae956295e5db57107b2fe254f0dc2cd5fba"
     }
   ],
   "unrun": [
@@ -112,7 +112,8 @@
     "native_geometry_pass_claimed": false,
     "new_seed_or_plan_frozen": false,
     "actual_installed_humanoid_source_note": "ROOT collected source-only Pro kinematic_humanoid14403bb5... and controller ea9b9982..., matching earlier captures. This successor does not claim actual loaded-class binding or prior failed gate values.",
-    "new_native_sha256": "de8df1e1335cc553012a1960532402b3f35ffbbc47750672cb40ecadfa590fce",
-    "diagnostic_test_sha256": "72dfdfcc5237275096b7341ab7a3c7bf5cf748d6d3428a9c76c8aa0fa20c96fc"
+    "new_native_sha256": "a3fe567c8cb69cb81c1f8d4afba3a5320a2fa0d6a8fae49958fa6a818067c407",
+    "diagnostic_test_sha256": "5f0066dd4609beb4eaa03738b331dae956295e5db57107b2fe254f0dc2cd5fba",
+    "float32_review_finding_fix": "Raw vector components are converted to builtin float before JSON default=str; finite float32 regression checks actual parsed numbers. Gate thresholds/actions/camera behavior unchanged."
   }
 }

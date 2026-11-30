@@ -158,5 +158,23 @@ class WorkspacePoseDiagnosticTests(unittest.TestCase):
         self.assertIn('HYPOTHETICAL DIAGNOSTIC / NO WORK COMMIT',source)
         self.assertIn('self.render(tag,record=False,export_sample=False)',source)
 
+    def test_float32_raw_vectors_are_finite_json_numbers_not_default_str_strings(self):
+        with temporary_directory()as out:
+            world,human,calls,check=self.fixture(out)
+            vector=lambda values:np.asarray(values,dtype=np.float32)
+            human.base_pos=vector([-1.,0.,0.]);human.sim_obj.rotation.vector=vector([0.,0.,0.])
+            world.measure_hands=lambda actor:[vector([-.1,1.,0.]),vector([.1,1.,0.])]
+            item=SimpleNamespace(object_id=31,transformation=Matrix(),rotation=human.sim_obj.rotation)
+            world.check_pose_facing_gate('prepare_laptop',True,vector([0.,0.,0.]),
+                [vector([-.1,1.,0.]),vector([.1,1.,0.])],'laptop',item,vector([-1.,0.,0.]),1.,
+                vector([0.,0.,1.]),vector([0.,1.,0.]),1.,math.pi,vector([-1.,0.,0.]),1.)
+            row=json.loads((out/'pose_gate_samples.json').read_text())[0]
+            for field in ('center_target','to_person','device_front_world','device_up_world',
+                          'getter_body_forward_world','human_base_pos','human_root_rotation_xyzw','device_rotation_xyzw'):
+                self.assertTrue(all(type(v)is float and math.isfinite(v)for v in row[field]),field)
+            for field in ('hand_targets','actual_EE_world'):
+                self.assertTrue(all(type(v)is float and math.isfinite(v)for vector_ in row[field]for v in vector_),field)
+            json.dumps(row,allow_nan=False)
+
 
 if __name__=='__main__':unittest.main()

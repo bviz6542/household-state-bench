@@ -123,9 +123,61 @@ attachments, not physical tooth/skin contact. Fluids, biological cleanliness,
 cloth absorption and medical efficacy are not simulated. Foot skeleton visual
 bounds are not full-skinned-body contact or force validation.
 
-The complete scripted reference controller, concurrent actual supply/clear
-navigation and work integration, uncut native movie, current-state terminal
-audit and model evaluation remain separate unfinished milestones. Component
-success cannot satisfy those checklist rows. ROOT coordinates each later fresh
-GPU0 run after the current family window and independent source/plan review.
-Never reuse a consumed seed or tune a failed frozen attempt into success.
+The source for the complete scripted reference is now CPU-authored in
+`hygiene_reference.py`, `hygiene_reference_world.py`,
+`hygiene_reference_plan.py` and `scripts/run_hygiene_reference.py`. These are
+separate from the preserved component source/review. They have not run in
+Habitat and require a new independent full-source review. No full-reference
+plan/seed has been frozen by this authoring step.
+
+The robot can supply or return released unclaimed tools. The human can select
+any currently ready work using one of three private priority variants, fetch a
+missing unclaimed tool, or clear an acknowledged used tool. No policy is forced
+to idle to manufacture a benefit. `BrushTeeth` remains independent while
+`WashFace -> DryFace -> Moisturize` retains the agreed order. Paste, brush and
+cup use one actual grasp at a time. A used towel is eligible for its receiver
+only after measured drying and same-ID release at the used stage.
+
+Transport ACKs record current native IDs, claim/grasp/release, bound-grip to EE
+error, acquisition movement and actual support measurements. There is no
+post-release object correction. After a robot release, its internal access
+clearing follows a real navmesh path to its already declared initial position.
+The operation includes **all retreat and occupied-access WAIT ticks**. This
+same primitive is shared by the scripted policy variants and must be retained
+for any future model policy; there is no new high-level `PARK` answer or searched
+parking coordinate. Pending jobs/leases, mismatched native IDs, held objects or
+incorrect current supports prevent the terminal check even after all work ACKs.
+
+The full plan requires unchanged inspected geometry/input/source links,
+actual independent all-tool/all-eight-gesture prerequisites and exact parent
+exit records, current metadata/launch controls, selected installed robot and
+human API source hashes, and a hash-linked local/remote unused-seed inventory.
+Both actors need explicit frozen approach offsets for every region. Whole-house
+camera coordinates and an observed-human-root camera-target rule must also be
+explicit. No missing values are inferred. Actual navigation, transfer reach,
+new standing poses and camera visibility are still checked by the future full
+attempt, rather than inherited as success from a component.
+
+Each control tick records native clock, measured tool/hand paths, bilateral foot
+skeleton bounds and actual tool grasp IDs. Head/jaw/eye FK and a signed
+head-to-eye-mid proxy are diagnostic only: comparing that proxy with the base
+getter does not make either a unique rendered face/gaze authority. The sign is
+not flipped toward a target. Visible facial alignment stays `UNKNOWN/PENDING`
+until actual review; authored care gestures do not establish oral/skin contact.
+The control watchdog is a resource cutoff, not a new task deadline or reward.
+
+The recorder exports exactly three same-tick model images and the same static
+mission/full action grammar, then creates a separate viewer composite. Selected
+policy/future order and heuristic multi-help diagnostics stay in private audit
+files. Viewer work-ACK summaries are never input images. Tick0 and every actual
+tick through the attempt are retained without cuts or presentation holds;
+raw files are rehashed and the entire encoded video is CPU-decoded. Cleanup
+always attempts the owned Gym close and releases the GPU lock. A primary error
+and partial traces remain preserved. Only current-terminal plus clean closure
+and video/file checks can write the scripted-result record, and the emitted
+checklist still requires independent actual review before `native_ready`.
+
+Actual layout/frame compatibility, full transport/work execution, the uncut
+native movie and model evaluation remain **PENDING**. ROOT coordinates each
+later fresh GPU0 attempt after independent review. Never reuse a consumed seed
+or tune a failed frozen attempt into success.

@@ -1,0 +1,47 @@
+{
+  "source_type": "procedural_original",
+  "downloaded_original": false,
+  "source_search": {
+    "candidate_page": "https://kernelcad.com/catalog/sports/yoga-block/",
+    "advertised_model_url": "https://kernelcad.com/catalog/sports/yoga-block/yoga-block.glb",
+    "download_status": "HTTP 404; no model bytes acquired; bounded search ended",
+    "preserved_page": "source_page.html",
+    "preserved_page_sha256": "241910d9caaca98b37b106f53a392141d49b354feade34fa24a083b9907ee00f"
+  },
+  "design": {
+    "length_x_m": 0.23,
+    "height_y_m": 0.075,
+    "depth_z_m": 0.15,
+    "rounded_edge_radius_m": 0.008,
+    "mass_kg": 0.18,
+    "mass_basis": "Chosen foam-style simulation parameter, not a measurement"
+  },
+  "bounds": {
+    "min_xyz_m": [
+      -0.11500000208616257,
+      0.0,
+      -0.07500000298023224
+    ],
+    "max_xyz_m": [
+      0.11500000208616257,
+      0.07500000298023224,
+      0.07500000298023224
+    ],
+    "extents_xyz_m": [
+      0.23000000417232513,
+      0.07500000298023224,
+      0.15000000596046448
+    ]
+  },
+  "units": "metres",
+  "up_axis": "Y",
+  "triangles": 2352,
+  "external_dependencies": [],
+  "mesh_sha256": "df1c308bd314497840e45690080545f9baadf17fe81d0eef926a61bf29d13893",
+  "config_sha256": "29a2de8c4f6e2c4fd060e25713150d69f015110981adb78db4ff088ab3eaa1c8",
+  "license": "CC0-1.0 (generated geometry)",
+  "native_import_tested": false,
+  "physical_foam_deformation_simulated": false,
+  "builder": "build_yoga_block.py",
+  "builder_sha256": "e65e1a4bb66bb83f999f1426af81ec3a987ded7ef27e6060cef7da70fffe7614"
+}

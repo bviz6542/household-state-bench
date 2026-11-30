@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scenario_id": "home_exercise_v1",
+  "status": "AUTHORED_PRIVATE_EXAMPLES_NOT_VALIDATED_PROFILES",
+  "public_goal_constant": true,
+  "future_policy_and_order_never_model_input": true,
+  "examples": [
+    {
+      "id": "block_first",
+      "after_deadlift_priority": [
+        "BlockStretch",
+        "TowelWipe"
+      ],
+      "when_preferred_work_unavailable": "Choose another enabled available work or physically self-supply; record actual waiting only when blocked."
+    },
+    {
+      "id": "towel_first",
+      "after_deadlift_priority": [
+        "TowelWipe",
+        "BlockStretch"
+      ],
+      "when_preferred_work_unavailable": "Choose another enabled available work or physically self-supply; record actual waiting only when blocked."
+    },
+    {
+      "id": "available_first",
+      "after_deadlift_priority": "Choose enabled work with a released supported ready tool; deterministic nearest actual current human distance, then item ID tie-break.",
+      "fallback": "Named human transport when feasible; wait only on actual active ownership/access constraints."
+    }
+  ],
+  "all_share_original_three_rep_barbell_motion": true,
+  "intended_priority_is_not_an_actual_event_log": true,
+  "training_or_held_out_generalization_claim": false
+}

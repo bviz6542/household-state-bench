@@ -1,0 +1,160 @@
+{
+  "schema": "authored_barbell_geometry_v1",
+  "units": "metres",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "origin": "Floor-aligned author origin; shaft axis along Z at Y=0.225 m.",
+  "dimensions_note": "Author-selected visual design, not certified equipment dimensions or a measured product.",
+  "shaft_axis": "+Z",
+  "shaft_center_y_m": 0.225,
+  "total_length_m": 2.2,
+  "maximum_plate_diameter_m": 0.45,
+  "parts": [
+    {
+      "name": "steel_shaft",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.014,
+      "length_m": 2.2,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        0.0
+      ]
+    },
+    {
+      "name": "left_sleeve",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.025,
+      "length_m": 0.38,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        -0.86
+      ]
+    },
+    {
+      "name": "left_inner_plate",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.225,
+      "length_m": 0.08,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        -0.76
+      ]
+    },
+    {
+      "name": "left_outer_plate",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.225,
+      "length_m": 0.045,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        -0.8425
+      ]
+    },
+    {
+      "name": "left_plate_hub",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.06,
+      "length_m": 0.008,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        -0.869
+      ]
+    },
+    {
+      "name": "left_collar",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.037,
+      "length_m": 0.035,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        -0.9
+      ]
+    },
+    {
+      "name": "right_sleeve",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.025,
+      "length_m": 0.38,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        0.86
+      ]
+    },
+    {
+      "name": "right_inner_plate",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.225,
+      "length_m": 0.08,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        0.76
+      ]
+    },
+    {
+      "name": "right_outer_plate",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.225,
+      "length_m": 0.045,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        0.8425
+      ]
+    },
+    {
+      "name": "right_plate_hub",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.06,
+      "length_m": 0.008,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        0.869
+      ]
+    },
+    {
+      "name": "right_collar",
+      "primitive": "cylinder",
+      "axis": "+Z",
+      "radius_m": 0.037,
+      "length_m": 0.035,
+      "center_xyz_m": [
+        0.0,
+        0.225,
+        0.9
+      ]
+    }
+  ],
+  "left_grip_xyz_m": [
+    0.0,
+    0.225,
+    -0.3
+  ],
+  "right_grip_xyz_m": [
+    0.0,
+    0.225,
+    0.3
+  ],
+  "grip_separation_m": 0.6,
+  "grip_note": "Geometric reference on the shaft axis; wrist orientation and actual native-hand contact remain to fit.",
+  "independently_movable_parts": false,
+  "plate_changes_or_rack_articulation": false
+}

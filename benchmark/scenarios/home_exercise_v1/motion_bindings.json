@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "scenario_id": "home_exercise_v1",
+  "status": "RESOURCES_INCLUDED_NATIVE_RETARGET_PENDING",
+  "barbell": {
+    "path": "assets/payloads/home_exercise_v1/motions/barbell_deadlift_positions.npz",
+    "sha256": "e33ff74a85830b93988446937391e1fc4edddd1e2c82f63efada82736ef722e3",
+    "size_bytes": 57208,
+    "type": "PROJECT_AUTHORED_KINEMATIC_REFERENCE_NOT_MOCAP",
+    "frames": 505,
+    "fps": 30,
+    "duration_seconds": 16.8,
+    "repetitions": 3,
+    "license": "LicenseRef-Project-Authored-Internal",
+    "license_note": "Existing project-authored data retained in the same private research project. No separate motion-data public-release license was declared in the original resource; do not infer CC0 from the barbell mesh license.",
+    "source_axes": {
+      "up": "+Y",
+      "forward": "+X",
+      "bar_shaft": "+/-Z"
+    },
+    "native_retargeting_validated": false,
+    "original_data_regenerated_or_numerically_reaudited": false,
+    "native_control_sampling_proposal": {
+      "hz": 10,
+      "source_frame_indices": "0..504 step3",
+      "samples": 169,
+      "duration_s": 16.8,
+      "note": "Uniform native control samples of the unchanged 30Hz source. Preserve every actual control tick in the uncut movie; record threshold crossing at its actual native tick."
+    },
+    "preflight_source_frames": [
+      0,
+      78,
+      132,
+      186,
+      432,
+      504
+    ],
+    "native_frame_and_COM_mapping": null,
+    "actual_joint_link_and_hand_anchors": null,
+    "actual_hand_foot_pose_deviations": null,
+    "actual_grasp_release_and_departure_evidence": null,
+    "required_native_gates": [
+      "unchanged2.2m template import/frame",
+      "actual rig link lengths and hand/palm anchors",
+      "six fixed pose samples/feet/support/hand fit",
+      "floor pauses remain held",
+      "explicit release plus actual departure",
+      "released barbell swept transport clearance"
+    ]
+  },
+  "other_work": {
+    "BlockStretch": {
+      "type": "NEW_AUTHORED_KINEMATIC_GESTURE",
+      "status": "NATIVE_UNVALIDATED",
+      "actual_movement_and_supported_tool_required": true
+    },
+    "TowelWipe": {
+      "type": "NEW_AUTHORED_KINEMATIC_GESTURE",
+      "status": "NATIVE_UNVALIDATED",
+      "same_ID_grasp_face_path_release_required": true
+    },
+    "walking": {
+      "type": "Existing external humanoid motion/controller",
+      "native_resource_sha256": "601b8b210e00c73bf26e6ec9d5e2573d2e8b1f815a2e2e172fc1ae53262c69d8",
+      "resource_note": "Use the exact verified Pro inventory; do not rely on this prose as a file binding."
+    }
+  },
+  "native_exercise_executed": false,
+  "retargeting_validated": false
+}

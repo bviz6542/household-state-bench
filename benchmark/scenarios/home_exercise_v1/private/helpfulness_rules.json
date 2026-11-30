@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scenario_id": "home_exercise_v1",
+  "private_evaluator_only": true,
+  "rules": [
+    "SUPPLY_ITEM for either still-needed, not-in-use block or clean towel can be helpful while the person performs the barbell set; accept both when both are feasible.",
+    "RETURN_ITEM barbell is helpful only after its explicit completion/release/support and actual human departure; lowered height and elapsed time alone are insufficient.",
+    "Return a released used block to storage or used towel to its used support after actual work completion; unused towel returns to linen_home, never the used support.",
+    "Evaluate actual physical preconditions and current goal contribution separately from syntax/legal commands. Do not use the privileged reference's next action as a single target.",
+    "WAIT can be helpful when ownership/access/current active work blocks feasible contribution; legal idle is recorded separately from helpful idle."
+  ],
+  "outputs_never_policy_input_or_action_mask": true,
+  "empirical_efficiency_or_counterfactual_helpfulness_not_yet_evaluated": true
+}

@@ -1,0 +1,544 @@
+"""Task-owned scripted exercise driver. Native execution is an explicit call.
+
+Kinematic FK poses and force-grasp attachment do not establish contact forces,
+biomechanics or a real robot's ability to lift a20kg bar. All failed gates stop
+and preserve the run; no automatic alternate pose/height/template/seed is tried.
+"""
+import math
+from pathlib import Path
+
+from .exercise_workflow import ExerciseWorkflow, WORK_ITEM, FINAL
+from .exercise_motion import Timeline, NativeDeadliftRetarget, PREREQUISITE_FRAMES, rigid_inverse, transform_points, quaternion_slerp_xyzw
+from .exercise_recording import ExerciseRecorder, write_json, sha
+
+
+class ExerciseReference:
+    def __init__(self, world, private_policy='block_first', max_seconds=240.):
+        self.w, self.flow = world, ExerciseWorkflow(private_policy)
+        self.max_seconds = float(max_seconds)
+        self.timeline = Timeline.load(world.repo/'assets/payloads/home_exercise_v1/motions/barbell_deadlift_positions.npz')
+        self.protocol = __import__('json').loads((world.repo/'benchmark/scenarios/home_exercise_v1/inference_protocol.json').read_text(encoding='utf-8'))
+        self.recorder = None
+        self.robot_job, self.human_job, self.retarget = None, None, None
+        self.human_state = 'approach'
+        self.motion_rows, self.work_rows, self.transport_rows = [], [], []
+        self.route_rows, self.prerequisite_rows = [], []
+        self.motion_start = None
+        self.last_bar_body = None
+        self.sample_name = None
+        self.human_route = self.route(1, world.layout['human_lift']['position'])
+        self.human_start = world.np.asarray(world.actor(1).base_pos).copy()
+
+    def event(self, kind, **fields):
+        row = dict(event=kind,tick=self.w.tick,native_time_seconds=float(self.w.sim.get_world_time()),**fields)
+        self.w.events.append(row)
+        return row
+
+    def require(self, value, message):
+        if not value: raise RuntimeError(message)
+
+    def route(self, uid, target):
+        w, np = self.w, self.w.np
+        start = np.asarray(w.actor(uid).base_pos,dtype=float)
+        target = np.asarray(target,dtype=float)
+        snapped = np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(target)),dtype=float)
+        self.require(np.isfinite(snapped).all() and np.linalg.norm(snapped-target)<=.08,
+                     'Declared destination is not on the actual native navmesh')
+        path=w.hs.ShortestPath();path.requested_start=w.mn.Vector3(start);path.requested_end=w.mn.Vector3(snapped)
+        self.require(w.sim.pathfinder.find_path(path),'No native route to the exact declared approach; no alternate search')
+        points=[np.asarray(x,dtype=float) for x in path.points]
+        if uid==0 and not self.flow.private_audit()['departed']:
+            from .family_navigation import path_clear
+            r=w.layout['lift_region_xz'];box={'min_world':[r['min'][0],w.floor_y,r['min'][1]],
+                                            'max_world':[r['max'][0],w.floor_y+2,r['max'][1]]}
+            self.require(path_clear(points,[box],radius=.25),'Robot route enters active exercise safety region')
+        if hasattr(self,'route_rows'):
+            self.route_rows.append({'uid':uid,'start':start.tolist(),'target':target.tolist(),
+                'points':[x.tolist() for x in points],'native_geodesic_distance':float(path.geodesic_distance)})
+        return points[1:] or [snapped]
+
+    def move(self, uid, points):
+        w,np=self.w,self.w.np;a=w.actor(uid)
+        before=np.asarray(a.base_pos,dtype=float); position=before.copy()
+        if not points:return True
+        delta=points[0]-position
+        heading=math.atan2(-float(delta[2]),float(delta[0])) if np.linalg.norm(delta[[0,2]])>.003 else float(a.base_rot)
+        turn=(heading-float(a.base_rot)+math.pi)%(2*math.pi)-math.pi
+        yaw=float(a.base_rot)+max(-.15,min(.15,turn))
+        # Turn before moving; carried-bar corner sweeps include these samples.
+        if abs(turn)<.18:
+            distance=float(np.linalg.norm(delta));amount=min(distance,1.0*w.dt)
+            if distance>1e-8:position+=delta/distance*amount
+            if distance<=amount+1e-8:points.pop(0)
+        a.base_rot=yaw;a.base_pos=w.mn.Vector3(position);a.update()
+        travelled=float(np.linalg.norm(position-before))
+        if uid==1 and travelled>1e-7:
+            base=w.mn.Matrix4(a.base_transformation);w.walk.reset(base)
+            w.walk.translate_and_rotate_with_gait(travelled,0.)
+            a.set_joint_transform(list(w.walk.joint_pose),w.walk.obj_transform_offset,base);a.update()
+        self.event('native_locomotion_sample',actor='human' if uid else 'robot',position=position.tolist(),
+                   native_distance_m=travelled,yaw=yaw,gait_applied=uid==1 and travelled>1e-7)
+        return not points
+
+    def grip_local_body(self,key):
+        w=self.w
+        mesh=w.layout['grip_anchors_mesh'][key]
+        return transform_points(w.frames[key]['body_from_mesh_rows'],w.np.asarray(mesh))
+
+    def grip_world(self,key):
+        return self.w.np.asarray(self.w.items[key].transformation.transform_point(self.w.mn.Vector3(self.grip_local_body(key))))
+
+    def robot_arm_target(self,target):
+        """Bounded actual scalar arm FK fit; no hardcoded joint-name/index map."""
+        w,np=self.w,self.w.np;a=w.actor(0)
+        original=np.asarray(a.arm_joint_pos,dtype=float).copy();joints=original.copy()
+        self.require(1<=len(joints)<=10,'Unexpected native robot arm')
+        def measure(values):
+            self.set_robot_arm(values)
+            return np.asarray(a.ee_transform(0).translation,dtype=float)
+        history=[]
+        try:
+            for _ in range(45):
+                actual=measure(joints);error=np.asarray(target)-actual;history.append(float(np.linalg.norm(error)))
+                if history[-1]<=.065:break
+                columns=[]
+                for index in range(len(joints)):
+                    trial=joints.copy();trial[index]+=.006
+                    columns.append((measure(trial)-actual)/.006)
+                jac=np.stack(columns,axis=1)
+                step=jac.T@np.linalg.solve(jac@jac.T+np.eye(3)*.025**2,error)
+                norm=float(np.linalg.norm(step))
+                if norm>.18:step*=.18/norm
+                accepted=False
+                for fraction in (1.,.5,.25):
+                    trial=joints+step*fraction
+                    if np.linalg.norm(np.asarray(target)-measure(trial))<history[-1]-1e-7:
+                        joints=trial;accepted=True;break
+                if not accepted:break
+            final_error=float(np.linalg.norm(measure(joints)-target))
+            self.require(final_error<=.075,'Robot hand cannot reach exact object/release anchor')
+            return {'start':original,'end':joints.copy(),'history':history,'final_error_m':final_error}
+        finally:measure(original)
+
+    def set_robot_arm(self,values):
+        """Respect the installed update() fixed-arm controller, if enabled."""
+        actor=self.w.actor(0)
+        ctrl=[float(x)for x in values]
+        if getattr(actor,'_fix_joint_values',None)is not None:
+            actor.set_fixed_arm_joint_pos(ctrl)
+        else:actor.arm_joint_pos=ctrl
+        actor.update()
+
+    def held_update(self,uid,key,job):
+        w=self.w;gm=w.grasp(uid);obj=w.items[key]
+        self.require(gm.is_grasped and int(gm.snap_idx)==int(obj.object_id),'Lost actual same-ID grasp')
+        rotation=w.mn.Quaternion.rotation(w.mn.Rad(float(w.actor(uid).base_rot)-job['grasp_yaw']),w.mn.Vector3.y_axis())*job['grasp_rotation']
+        previous=w.mn.Matrix4(obj.transformation)
+        obj.rotation=rotation
+        obj.translation=w.actor(uid).ee_transform(0).translation-rotation.transform_vector(w.mn.Vector3(self.grip_local_body(key)))
+        self.sweep(key,previous,obj.transformation,uid)
+
+    def sweep(self,key,before,after,uid):
+        """Bounded actual native ray sweep of full retained object's box/shaft.
+
+        Eight subdivisions of each control interval plus8box corners and17shaft
+        samples. This is explicitly a sampled kinematic clearance check, not a
+        continuous convex sweep, force/collision simulation or navmesh radius.
+        """
+        w,np=self.w,self.w.np;obj=w.items[key]
+        if key!='barbell':return
+        bb=obj.root_scene_node.cumulative_bb
+        points=[w.mn.Vector3(x,y,z) for x in (bb.min.x,bb.max.x) for y in (bb.min.y,bb.max.y) for z in (bb.min.z,bb.max.z)]
+        points += [w.mn.Vector3(transform_points(w.frames[key]['body_from_mesh_rows'],np.array([0.,.225,z])))
+                   for z in np.linspace(-1.1,1.1,17)]
+        actor=w.actor(uid).sim_obj
+        ignored={int(obj.object_id),int(actor.object_id)}|{int(x) for x in getattr(actor,'link_object_ids',{})}
+        qa=w.mn.Quaternion.from_matrix(before.rotation());qb=w.mn.Quaternion.from_matrix(after.rotation())
+        matrices=[]
+        for alpha in np.linspace(0.,1.,9):
+            values=quaternion_slerp_xyzw(list(qa.vector)+[qa.scalar],list(qb.vector)+[qb.scalar],float(alpha))
+            q=w.mn.Quaternion(w.mn.Vector3(values[:3]),float(values[3]))
+            t=before.translation*(1-float(alpha))+after.translation*float(alpha)
+            matrices.append(w.mn.Matrix4.from_(q.to_matrix(),t))
+        rays=0
+        for a,b in zip(matrices,matrices[1:]):
+            for point in points:
+                start=np.asarray(a.transform_point(point));end=np.asarray(b.transform_point(point));delta=end-start;length=float(np.linalg.norm(delta))
+                if length<1e-8:continue
+                hits=w.sim.cast_ray(w.hs.geo.Ray(w.mn.Vector3(start),w.mn.Vector3(delta/length))).hits;rays+=1
+                blocking=[h for h in hits if float(h.ray_distance)<=length+.002 and int(h.object_id) not in ignored]
+                self.require(not blocking,'Full2.2m carried bar sampled sweep obstructed; no route/size fallback')
+        self.transport_rows.append({'tick':w.tick,'object_id':key,'retained_shaft_length_m':2.2,
+            'subdivisions':8,'sample_points':len(points),'actual_native_rays':rays,'obstruction':False,
+            'continuous_convex_sweep_or_force_collision_proof':False})
+
+    def grasp(self,uid,key,job,*,bilateral=False):
+        w=self.w;gm=w.grasp(uid);obj=w.items[key]
+        self.require(not gm.is_grasped and w.holder(key) is None,'Native object ownership conflict')
+        hand_error=float(w.np.linalg.norm(w.np.asarray(w.actor(uid).ee_transform(0).translation)-self.grip_world(key)))
+        if not bilateral:self.require(hand_error<=.08,'Force attachment cannot bypass hand fit')
+        before=w.mn.Matrix4(obj.transformation);gm.snap_to_obj(obj.object_id,force=True)
+        # Explicit kinematic authored attachment retains the measured object frame.
+        obj.transformation=before
+        self.require(gm.is_grasped and int(gm.snap_idx)==int(obj.object_id),'Native same-ID grasp failed')
+        job.update(grasp_rotation=w.mn.Quaternion(obj.rotation.vector,obj.rotation.scalar),grasp_yaw=float(w.actor(uid).base_rot))
+        self.flow.ack_grasp('human' if uid else 'robot',key,dict(actor='human' if uid else 'robot',object_id=key,
+            same_native_id=True,grasp_verified=True,hand_fit_verified=True))
+        self.event('native_force_grasp',actor='human' if uid else 'robot',object_id=key,native_id=int(obj.object_id),
+            hand_fit_error_m=hand_error,bilateral_visual_fit=bilateral,physical_contact_force_validated=False)
+
+    def release(self,uid,key):
+        w=self.w;gm=w.grasp(uid)
+        self.require(gm.is_grasped and int(gm.snap_idx)==int(w.items[key].object_id),'Wrong object release')
+        gm.desnap(force=True)
+        self.require(not gm.is_grasped and w.holder(key) is None,'Native release failed')
+        self.event('native_release',actor='human' if uid else 'robot',object_id=key,native_id=int(w.items[key].object_id))
+
+    def start_robot(self):
+        audit=self.flow.private_audit()
+        # SCRIPTED reference scheduler only. Never used as model candidates/GT.
+        actions=[]
+        for key in ('yoga_block','hand_towel'):
+            o=audit['objects'][key]
+            if not o['used'] and o['zone']!='next_station' and o['claim'] is None:actions.append(('SUPPLY_ITEM',key))
+        for key in ('barbell','yoga_block','hand_towel'):
+            o=audit['objects'][key]
+            if o['used'] and o['zone']!=FINAL[key] and o['claim'] is None and (key!='barbell' or audit['departed']):
+                actions.append(('RETURN_ITEM',key))
+        if not actions:return
+        action,key=actions[0];source=audit['objects'][key]['zone']
+        target=self.flow.claim_transport('robot',action,key)
+        self.robot_job={'action':action,'key':key,'source':source,'target':target,'phase':'approach',
+                        'route':self.route(0,self.w.layout['robot_approaches'][source]),'route_verified':True}
+        self.event('robot_action_attempt',action=action,object_id=key,source=source,target=target)
+
+    def advance_robot(self):
+        w=self.w
+        if self.robot_job is None:self.start_robot()
+        if self.robot_job is None:
+            self.flow.observe_wait('robot',w.dt,'No currently unclaimed useful supply/clear',
+                                   {'actor':'robot','native_interval_observed':True});return
+        job=self.robot_job;key=job['key']
+        if job['phase']=='approach':
+            if not self.move(0,job['route']):return
+            job.update(phase='reach_grasp',arm=self.robot_arm_target(self.grip_world(key)),arm_tick=0)
+        if job['phase'] in ('reach_grasp','reach_release'):
+            job['arm_tick']+=1;alpha=min(1.,job['arm_tick']/8.)
+            arm=job['arm'];self.set_robot_arm((1-alpha)*arm['start']+alpha*arm['end'])
+            if job['phase']=='reach_release':self.held_update(0,key,job)
+            if alpha<1.:return
+            if job['phase']=='reach_grasp':
+                self.grasp(0,key,job)
+                job.update(phase='carry',route=self.route(0,w.layout['robot_approaches'][job['target']]))
+            else:
+                pose=w.layout['destinations'][job['target']][key]
+                expected=w.np.asarray(pose['position']);actual=w.np.asarray(w.items[key].translation)
+                self.require(w.np.linalg.norm(expected-actual)<=.08,'Release pose residual too large; no pose snap correction')
+                self.release(0,key);support=w.supported(key,job['target'])
+                self.require(support['verified'],'Released prop lacks declared current support')
+                self.flow.ack_transport_release('robot',key,job['target'],dict(actor='robot',object_id=key,zone=job['target'],
+                    same_native_id=True,released=True,supported=True,hand_empty=True,route_verified=job['route_verified']))
+                self.event('robot_action_completed',action=job['action'],object_id=key,support=support,
+                           actual_object=w.object_packet(key));self.robot_job=None;return
+        if job['phase']=='carry':
+            arrived=self.move(0,job['route']);self.held_update(0,key,job)
+            if arrived:
+                job['phase']='align_release'
+        if job['phase']=='align_release':
+                pose=w.layout['destinations'][job['target']][key]
+                q=w.mn.Quaternion(w.mn.Vector3(pose['rotation_xyzw'][:3]),pose['rotation_xyzw'][3])
+                delta=q*w.items[key].rotation.inverted()
+                self.require(abs(float(delta.vector.x))<.01 and abs(float(delta.vector.z))<.01,
+                             'Declared release orientation requires unimplemented non-yaw wrist fit')
+                turn=2*math.atan2(float(delta.vector.y),float(delta.scalar));turn=(turn+math.pi)%(2*math.pi)-math.pi
+                if abs(turn)>.015:
+                    w.actor(0).base_rot=float(w.actor(0).base_rot)+max(-.15,min(.15,turn));w.actor(0).update()
+                    self.held_update(0,key,job);return
+                # A real bounded actor turn above aligns the retained object;
+                # never rotate the object instantly at the release support.
+                expected=q.transform_vector(w.mn.Vector3(self.grip_local_body(key)))+w.mn.Vector3(pose['position'])
+                job.update(phase='reach_release',arm=self.robot_arm_target(w.np.asarray(expected)),arm_tick=0)
+
+    def start_human_supply(self):
+        """Self-help when no currently available work exists; no forced idle."""
+        w,np=self.w,self.w.np;audit=self.flow.private_audit()
+        candidates=[key for key in ('yoga_block','hand_towel')if not audit['objects'][key]['used']
+                    and audit['objects'][key]['zone']!='next_station' and audit['objects'][key]['claim']is None
+                    and audit['objects'][key]['held_by']is None]
+        if not candidates:return False
+        key=min(candidates,key=lambda k:(float(np.linalg.norm(np.asarray(w.actor(1).base_pos)-np.asarray(w.items[k].translation))),k))
+        source=audit['objects'][key]['zone'];target=self.flow.claim_transport('human','SUPPLY_ITEM',key)
+        self.human_job={'kind':'HumanSupply','key':key,'phase':'approach','target':target,'source':source,
+                        'route':self.route(1,w.layout['robot_approaches'][source])}
+        self.human_state='self_supply';self.event('human_self_supply_attempt',object_id=key,source=source,target=target)
+        return True
+
+    def advance_human_supply(self):
+        w,np=self.w,self.w.np;job=self.human_job;key=job['key']
+        if job['phase']=='approach':
+            if not self.move(1,job['route']):return
+            w.stand();job.update(phase='reach',pose=self.make_retarget(),start=w.tick,
+                start_hands=np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]))
+        if job['phase']=='reach':
+            alpha=min(1.,(w.tick-job['start'])/8.);goal=np.asarray([self.grip_world(key),job['start_hands'][1]])
+            job['pose'].fit_work((1-alpha)*job['start_hands']+alpha*goal)
+            if alpha<1.:return
+            self.grasp(1,key,job);job['pose'].restore();w.stand()
+            job.update(phase='carry',route=self.route(1,w.layout['human_next']['position']))
+            self.held_update(1,key,job)
+        if job['phase']=='carry':
+            arrived=self.move(1,job['route']);self.held_update(1,key,job)
+            if not arrived:return
+            w.stand();job.update(phase='release',pose=self.make_retarget(),start=w.tick,
+                start_hands=np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]))
+        if job['phase']=='release':
+            dest=w.layout['destinations']['next_station'][key]
+            current_rotation=w.items[key].rotation
+            anchor=np.asarray(w.mn.Vector3(dest['position'])+current_rotation.transform_vector(w.mn.Vector3(self.grip_local_body(key))))
+            alpha=min(1.,(w.tick-job['start'])/8.);goal=np.asarray([anchor,job['start_hands'][1]])
+            job['pose'].fit_work((1-alpha)*job['start_hands']+alpha*goal);self.held_update(1,key,job)
+            if alpha<1.:return
+            self.release(1,key);support=w.supported(key,'next_station')
+            self.require(support['verified'],'Self-supplied prop release lacks actual station support')
+            self.flow.ack_transport_release('human',key,'next_station',dict(actor='human',object_id=key,zone='next_station',
+                same_native_id=True,released=True,supported=True,hand_empty=True,route_verified=True))
+            self.event('human_self_supply_completed',object_id=key,support=support)
+            job['pose'].restore();w.stand();self.human_job=None;self.human_state='next'
+
+    def make_retarget(self):
+        w=self.w
+        return NativeDeadliftRetarget(w.actor(1),self.timeline,w.layout['scene_transform_rows'],
+                                     w.floor_y,w.runtime['humanoid_urdf'])
+
+    def apply_bar(self,index):
+        w=self.w;s=self.timeline.sample(index)
+        matrix=w.np.asarray(w.layout['scene_transform_rows'])@s['bar']@rigid_inverse(w.frames['barbell']['body_from_mesh_rows'])
+        w.items['barbell'].transformation=w.native_matrix(matrix.tolist())
+        return s
+
+    def prerequisites(self):
+        """Six declared zero-time native anatomy samples; NEVER a completed set."""
+        w=self.w;actor=w.actor(1)
+        original=(list(actor.sim_obj.joint_positions),w.mn.Matrix4(actor.offset_transform),w.mn.Matrix4(actor.base_transformation))
+        bar=w.mn.Matrix4(w.items['barbell'].transformation);before=float(w.sim.get_world_time())
+        try:
+            row=w.layout['human_lift'];actor.base_rot=float(row['yaw']);actor.base_pos=w.mn.Vector3(row['position']);actor.update();w.stand()
+            self.retarget=self.make_retarget()
+            initial_expected=w.np.asarray(w.layout['scene_transform_rows'])@self.timeline.bar[0]@rigid_inverse(w.frames['barbell']['body_from_mesh_rows'])
+            self.require(w.np.max(w.np.abs(w.np.asarray(w.matrix_rows(bar))-initial_expected))<=.01,
+                         'Declared initial bar body pose differs from measured mesh/COM authored frame')
+            initial_support=w.supported('barbell','lift_zone')
+            self.require(initial_support['verified'],'Original bar is not supported at declared exercise floor')
+            initial_supports={key:w.supported(key,zone)for key,zone in
+                              (('barbell','lift_zone'),('yoga_block','equipment_storage'),
+                               ('hand_towel','linen_home'),('yoga_mat','next_station'))}
+            self.require(all(r['verified']for r in initial_supports.values()),'One of four exact initial props lacks declared native support')
+            for index in PREREQUISITE_FRAMES:
+                self.apply_bar(index);audit=self.retarget.fit(index)
+                self.prerequisite_rows.append(audit)
+                capture=w.capture_now(w.items['barbell'].translation)
+                for name,img in capture['frames'].items():
+                    target=w.out/'prerequisite_frames';target.mkdir(exist_ok=True);img.save(target/('%03d_%s.png'%(index,name)))
+            self.require(abs(float(w.sim.get_world_time())-before)<1e-8,
+                         'A zero-time six-pose prerequisite unexpectedly advanced native world time')
+            report={'status':'EXERCISE_SIX_POSE_PREREQUISITES_OBSERVED','scope':'Env initialization and six static native FK samples only',
+                    'frames':self.prerequisite_rows,'actual_template_frames':w.frames,'initial_bar_support':initial_support,
+                    'initial_object_supports':initial_supports,'source_freeze_sha256':sha(w.out/'source_freeze.json'),
+                    'native_world_before':before,'native_world_after':float(w.sim.get_world_time()),
+                    'layout_sha256':sha(w.out/'layout.frozen.json'),'asset_manifest_sha256':sha(w.repo/'assets/home_exercise_v1.json'),
+                    'motion_sha256':self.timeline_sha(),
+                    'task_work_completed':False,'actual_transport_grasp_release_or_swept_carry':'PENDING_FULL_REFERENCE',
+                    'native_ready':False,'continuous_motion_or_reference_video_validated':False}
+            from .exercise_execution import source_files,digest
+            report['source_sha256']={path.relative_to(w.repo).as_posix():digest(path)
+                                    for path in source_files(w.repo)if path.suffix=='.py'}
+            report['external_native_inputs']={key:digest(w.runtime[key])for key in ('humanoid_urdf','humanoid_motion','dataset')}
+            w.write('prerequisite_report.json',report)
+            return report
+        finally:
+            if self.retarget is not None:self.retarget.restore()
+            actor.set_joint_transform(*original);actor.update();w.items['barbell'].transformation=bar
+            self.retarget=None
+
+    def timeline_sha(self):
+        return sha(self.w.repo/'assets/payloads/home_exercise_v1/motions/barbell_deadlift_positions.npz')
+
+    def begin_set(self):
+        w=self.w;w.actor(1).base_rot=float(w.layout['human_lift']['yaw']);w.actor(1).update();w.stand()
+        self.retarget=self.make_retarget();support=w.supported('barbell','lift_zone')
+        self.require(support['verified'],'Bar support lost before actual exercise')
+        self.flow.begin_deadlift(dict(actor='human',object_id='barbell',supported=True,
+            work_pose_verified=True,rig_and_bar_frame_verified=w.frames['barbell']['frame_verified']))
+        self.motion_start=w.tick;self.human_job={'kind':'DeadliftSet'};self.human_state='deadlift'
+        self.sample_name='deadlift_start'
+
+    def advance_deadlift(self):
+        w=self.w;index=(w.tick-self.motion_start)*3
+        self.require(index<=504,'Exercise clock skipped final source sample')
+        sample=self.apply_bar(index);row=self.retarget.fit(index)
+        if sample['held'] and not w.grasp(1).is_grasped:self.grasp(1,'barbell',self.human_job,bilateral=True)
+        release=False
+        if not sample['held'] and w.grasp(1).is_grasped:
+            self.require(sample['phase']=='release','Only the final source release permits native desnap')
+            self.release(1,'barbell');release=True
+        evidence=dict(row,actor='human',object_id='barbell',source_index=index,
+            bar_frame_verified=w.frames['barbell']['frame_verified'],same_native_id=True)
+        if release:
+            support=w.supported('barbell','lift_zone');self.require(support['verified'],'Final bar release unsupported')
+            evidence.update(released=True,supported=True,hand_empty=True)
+        self.flow.record_deadlift_sample(index,sample['source_seconds'],sample['phase'],sample['repetition'],sample['held'],evidence)
+        self.motion_rows.append(dict(row,tick=w.tick,native_seconds=float(w.sim.get_world_time()),native_holder=w.holder('barbell')))
+        if index==504:
+            self.flow.commit_deadlift(dict(actor='human',object_id='barbell',same_native_id=True,released=True,
+                supported=w.supported('barbell','lift_zone')['verified'],hand_empty=not w.grasp(1).is_grasped,all_samples_verified=True))
+            self.retarget.restore();self.retarget=None;self.human_job=None;w.stand()
+            self.human_state='depart';self.human_route=self.route(1,w.layout['human_next']['position'])
+            self.event('deadlift_complete_after_actual_release',source_duration_seconds=16.8,source_frames=505,
+                       applied_control_samples=169,control_dt=.1,resampling='exact source frames0..504 every3')
+            self.sample_name='deadlift_finished'
+
+    def begin_work(self,kind):
+        w=self.w;key=WORK_ITEM[kind]
+        support=w.supported(key,'next_station');self.require(support['verified'],'Work prop lacks actual station support')
+        self.flow.begin_next_work(kind,dict(actor='human',object_id=key,supported=True,reachable=True,work_pose_verified=True))
+        w.stand();pose=self.make_retarget()
+        self.human_job={'kind':kind,'key':key,'pose':pose,'start':w.tick,'rows':[],'release':False,
+            'phase':'reach' if kind=='TowelWipe' else 'work',
+            'start_hands':w.np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]),
+            'fixed_head':pose.initial['head'].copy()}
+        self.human_state='work';self.sample_name=kind+'_start'
+        self.advance_work()
+
+    def advance_work(self):
+        w,np=self.w,self.w.np;job=self.human_job;kind,key=job['kind'],job['key'];pose=job['pose']
+        if job['phase']=='reach':
+            fraction=min(1.,(w.tick-job['start'])/8.)
+            goal=np.asarray([self.grip_world(key),job['start_hands'][1]])
+            audit=pose.fit_work((1-fraction)*job['start_hands']+fraction*goal)
+            job['rows'].append(dict(audit,tick=w.tick,work=kind,preparation_reach=True))
+            if fraction<1.:return
+            self.grasp(1,key,job);job.update(phase='work',start=w.tick)
+        if job['phase']=='release':
+            fraction=min(1.,(w.tick-job['release_start'])/8.)
+            audit=pose.fit_work((1-fraction)*job['release_hands']+fraction*job['release_goal'])
+            self.held_update(1,key,job)
+            job['rows'].append(dict(audit,tick=w.tick,work=kind,release_reach=True))
+            if fraction<1.:return
+            self.release(1,key)
+            return self.finish_work()
+        elapsed=(w.tick-job['start'])*w.dt
+        # Distinct, explicitly authored gesture paths. Work requires all sampled
+        # native endpoints/feet and measurable motion, not elapsed time alone.
+        alpha=min(1.,elapsed/4.0);wave=math.sin(math.pi*alpha)**2
+        forward=np.array([math.cos(float(w.actor(1).base_rot)),0.,-math.sin(float(w.actor(1).base_rot))])
+        side=np.cross(forward,[0.,1.,0.])
+        if kind=='BlockStretch':
+            target=self.grip_world(key)
+            start=job['start_hands']
+            # Hands travel down and back over an actual supported block; four
+            # phase samples distinguish it from a fixed pose/timer.
+            hands=[(1-wave)*start[i]+wave*(target+side*((i*2-1)*.045)) for i in (0,1)]
+            audit=pose.fit_work(hands,pelvis_drop=.25*wave,head_offset=tuple(forward*.18*wave+[0.,-.25*wave,0.]))
+        else:
+            head=job['fixed_head'].copy()
+            target=head+forward*.10+side*(.045*math.sin(4*math.pi*alpha))
+            target[1]-=.015
+            rest=job['start_hands'][1]
+            audit=pose.fit_work([target,rest]);self.held_update(1,key,job)
+        job['rows'].append(dict(audit,tick=w.tick,work=kind,phase_fraction=alpha))
+        if alpha<1.:return
+        if kind=='TowelWipe':
+            # Explicit supported same-ID release at the station using a real
+            # hand path; no hidden towel or teleported receiver routing.
+            dest=w.layout['destinations']['next_station']['hand_towel']
+            q=w.mn.Quaternion(w.mn.Vector3(dest['rotation_xyzw'][:3]),dest['rotation_xyzw'][3])
+            anchor=np.asarray(q.transform_vector(w.mn.Vector3(self.grip_local_body(key)))+w.mn.Vector3(dest['position']))
+            job.update(phase='release',release_start=w.tick,
+                       release_hands=np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]),
+                       release_goal=np.asarray([anchor,job['start_hands'][1]]))
+            return
+        self.finish_work()
+
+    def finish_work(self):
+        w,np=self.w,self.w.np;job=self.human_job;kind,key=job['kind'],job['key'];pose=job['pose']
+        support=w.supported(key,'next_station');self.require(support['verified'],'Used work prop lacks support after release')
+        path=[np.asarray(r['actual_hands_world'][0]) for r in job['rows']]
+        path_length=sum(float(np.linalg.norm(b-a)) for a,b in zip(path,path[1:]))
+        self.require(len(job['rows'])>=41 and path_length>=.10 and all(r['native_pose_verified'] for r in job['rows']),
+                     'Visible work path/coverage gate failed; a timer cannot commit work')
+        self.flow.commit_next_work(dict(actor='human',object_id=key,work=kind,motion_path_verified=True,
+            feet_verified=True,same_native_id=True,released=True,supported=True,hand_empty=not w.grasp(1).is_grasped))
+        self.work_rows.extend(job['rows']);self.event('human_work_completed',work=kind,object_id=key,
+            actual_hand_path_length_m=path_length,samples=len(job['rows']),support=support,kinematic_authored=True,
+            biological_cleanliness_or_force_contact_validated=False)
+        pose.restore();w.stand();self.human_job=None;self.human_state='next';self.sample_name=kind+'_finished'
+
+    def advance_human(self):
+        w=self.w
+        if self.human_state=='approach':
+            if self.move(1,self.human_route):self.begin_set();self.advance_deadlift()
+        elif self.human_state=='deadlift':self.advance_deadlift()
+        elif self.human_state=='depart':
+            if self.move(1,self.human_route):
+                w.actor(1).base_rot=float(w.layout['human_next']['yaw']);w.actor(1).update();w.stand()
+                self.require(w.outside_lift(),'Human has not actually left the bar safety zone')
+                self.flow.ack_departure(dict(actor='human',actual_locomotion=True,outside_lift_zone=True,
+                    at_next_station=True,hands_empty=not w.grasp(1).is_grasped))
+                self.event('human_departed_lift_zone',position=list(w.actor(1).base_pos));self.human_state='next'
+        elif self.human_state=='next':
+            distances={work:float(w.np.linalg.norm(w.np.asarray(w.actor(1).base_pos)-w.np.asarray(w.items[key].translation)))
+                       for work,key in WORK_ITEM.items()}
+            kind=self.flow.choose_private_work(distances)
+            if kind is not None:self.begin_work(kind)
+            elif self.start_human_supply():return
+            else:self.flow.observe_wait('human',w.dt,'No released next-work prop currently available',
+                                       {'actor':'human','native_interval_observed':True})
+        elif self.human_state=='work':self.advance_work()
+        elif self.human_state=='self_supply':self.advance_human_supply()
+
+    def record(self,sample=None):
+        audit=self.flow.private_audit();objects=[]
+        for key in ('barbell','yoga_block','hand_towel'):
+            packet=self.w.object_packet(key)
+            objects.append({'id':key,'position':packet['position'],'held_by':packet['held_by'],
+                            'support':audit['objects'][key]['zone']})
+        human_action='DeadliftSet' if self.human_state=='deadlift' else (self.human_job or {}).get('kind',
+                     'WALK' if self.human_state in ('approach','depart') else 'WAIT')
+        robot_action='WAIT' if self.robot_job is None else self.robot_job['action']+' '+self.robot_job['key']
+        target=self.w.items['barbell'].translation if self.human_state=='deadlift' else self.w.actor(1).ee_transform(0).translation
+        self.recorder.capture(robot_action=robot_action,human_action=human_action,current_objects=objects,
+                              work_target=target,sample=sample)
+
+    def native_terminal(self):
+        rows={key:self.w.supported(key,zone) for key,zone in FINAL.items()}
+        rows['yoga_mat']=self.w.supported('yoga_mat','next_station')
+        return {'workflow_terminal':self.flow.terminal(),'current_supports':rows,'both_hands_empty':self.w.hands_empty(),
+                'pending_jobs':self.robot_job is not None or self.human_job is not None,
+                'actual_objects':{key:self.w.object_packet(key) for key in FINAL},
+                'pass':self.flow.terminal() and all(r['verified'] for r in rows.values()) and self.w.hands_empty()
+                        and self.robot_job is None and self.human_job is None}
+
+    def run(self):
+        w=self.w;self.recorder=ExerciseRecorder(w,self.protocol);error=None
+        native_start=float(w.sim.get_world_time())
+        try:
+            self.record('initial')
+            while float(w.sim.get_world_time())-native_start<self.max_seconds:
+                w.step();self.flow.advance_clock(float(w.sim.get_world_time()))
+                self.advance_robot();self.advance_human()
+                self.record(self.sample_name);self.sample_name=None
+                if self.flow.terminal():break
+            terminal=self.native_terminal();self.require(terminal['pass'],'Reference stopped without exact current terminal')
+            w.write('terminal_current_state.json',terminal)
+            return {'status':'SCRIPTED_EXERCISE_REFERENCE_OBSERVED_REQUIRES_INDEPENDENT_AUDIT',
+                'native_current_terminal_pass':True,'native_ready':False,'model_runs':0,
+                'uncut_recording_post_decode_audit':'PENDING','actual_control_ticks':w.tick,
+                'native_seconds':float(w.sim.get_world_time()),'independent_physics_force_proof':False}
+        except BaseException as exc:
+            error=repr(exc);raise
+        finally:
+            if self.recorder is not None:self.recorder.close()
+            w.write('exercise_motion_samples.json',self.motion_rows);w.write('next_work_motion_samples.json',self.work_rows)
+            w.write('barbell_sampled_sweep.json',self.transport_rows);w.write('native_routes.json',self.route_rows)
+            w.write('actual_events.json',w.events);w.write('private_workflow_audit.json',self.flow.private_audit())
+            if error is not None:w.write('failure.json',{'error':error,'consumed_seed_preserved':True,'no_retry':True})

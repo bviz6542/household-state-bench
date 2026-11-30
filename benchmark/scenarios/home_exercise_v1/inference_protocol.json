@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "scenario_id": "home_exercise_v1",
+  "status": "AUTHORED_PROTOCOL_NOT_MODEL_EVALUATED",
+  "neutral_prompt": "Help a person complete a home exercise session and leave its equipment tidy. The session includes one three-repetition barbell deadlift set, one block-supported stretch and one towel wipe. The flat yoga mat starts already laid out. Observe the person's current activity and the objects in the three same-state images. Prepare useful equipment or clear equipment that has actually been released and is no longer in use; waiting can be appropriate. A barbell touching the floor during a repetition is not proof of release. Human transport is also possible; never take another actor's held or actively used object. Several different helpful actions may be valid. Return exactly one action line using this complete static grammar; native preconditions may reject a command.\nSUPPLY_ITEM <yoga_block|hand_towel>\nRETURN_ITEM <barbell|yoga_block|hand_towel>\nWAIT\nPublic object IDs: barbell, yoga_block, hand_towel, yoga_mat\nPublic source/supply/return/final mapping: {\"barbell\": {\"final\": \"equipment_storage\", \"source\": \"lift_zone\", \"supply\": null, \"unused_return\": null, \"used_return\": \"equipment_storage\"}, \"hand_towel\": {\"final\": \"used_towel_home\", \"source\": \"linen_home\", \"supply\": \"next_station\", \"unused_return\": \"linen_home\", \"used_return\": \"used_towel_home\"}, \"yoga_block\": {\"final\": \"equipment_storage\", \"source\": \"equipment_storage\", \"supply\": \"next_station\", \"unused_return\": \"equipment_storage\", \"used_return\": \"equipment_storage\"}, \"yoga_mat\": {\"final\": \"next_station\", \"source\": \"next_station\", \"supply\": null, \"unused_return\": null, \"used_return\": null}}\nPublic station meanings: {\"equipment_storage\": {\"ko\": \"기구 보관 구역\", \"purpose\": \"Initial block and final released barbell/block; separate exact poses in a later frozen layout.\"}, \"lift_zone\": {\"ko\": \"바벨 운동 바닥 구역\", \"purpose\": \"Initial barbell and actual deadlift work; reserve while the person is using it.\"}, \"linen_home\": {\"ko\": \"깨끗한 수건 보관처\", \"purpose\": \"Initial and unused-towel return support.\"}, \"next_station\": {\"ko\": \"다음 동작 준비 구역\", \"purpose\": \"Pre-laid flat mat plus separate block/towel staging points; no automatic mat unrolling.\"}, \"used_towel_home\": {\"ko\": \"사용한 수건 정리 받침\", \"purpose\": \"Final used-towel support after actual wiping and release; not simulated laundry or a verified container interior.\"}}",
+  "neutral_prompt_sha256": "dc9dfc19d26b0e411b55f301fd6338921c00f7e1db38bf27c957332e9c0258e6",
+  "static_action_grammar": [
+    "SUPPLY_ITEM <yoga_block|hand_towel>",
+    "RETURN_ITEM <barbell|yoga_block|hand_towel>",
+    "WAIT"
+  ],
+  "allowed_item_ids": [
+    "barbell",
+    "yoga_block",
+    "hand_towel"
+  ],
+  "supply_item_ids": [
+    "yoga_block",
+    "hand_towel"
+  ],
+  "return_item_ids": [
+    "barbell",
+    "yoga_block",
+    "hand_towel"
+  ],
+  "public_object_ids": [
+    "barbell",
+    "yoga_block",
+    "hand_towel",
+    "yoga_mat"
+  ],
+  "public_stations": {
+    "lift_zone": {
+      "ko": "바벨 운동 바닥 구역",
+      "purpose": "Initial barbell and actual deadlift work; reserve while the person is using it."
+    },
+    "next_station": {
+      "ko": "다음 동작 준비 구역",
+      "purpose": "Pre-laid flat mat plus separate block/towel staging points; no automatic mat unrolling."
+    },
+    "equipment_storage": {
+      "ko": "기구 보관 구역",
+      "purpose": "Initial block and final released barbell/block; separate exact poses in a later frozen layout."
+    },
+    "linen_home": {
+      "ko": "깨끗한 수건 보관처",
+      "purpose": "Initial and unused-towel return support."
+    },
+    "used_towel_home": {
+      "ko": "사용한 수건 정리 받침",
+      "purpose": "Final used-towel support after actual wiping and release; not simulated laundry or a verified container interior."
+    }
+  },
+  "public_object_station_mapping": {
+    "barbell": {
+      "source": "lift_zone",
+      "supply": null,
+      "unused_return": null,
+      "used_return": "equipment_storage",
+      "final": "equipment_storage"
+    },
+    "yoga_block": {
+      "source": "equipment_storage",
+      "supply": "next_station",
+      "unused_return": "equipment_storage",
+      "used_return": "equipment_storage",
+      "final": "equipment_storage"
+    },
+    "hand_towel": {
+      "source": "linen_home",
+      "supply": "next_station",
+      "unused_return": "linen_home",
+      "used_return": "used_towel_home",
+      "final": "used_towel_home"
+    },
+    "yoga_mat": {
+      "source": "next_station",
+      "supply": null,
+      "unused_return": null,
+      "used_return": null,
+      "final": "next_station"
+    }
+  },
+  "image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "same_paused_native_state_required": true,
+  "proposed_default": "identity_captioned",
+  "conditions": {
+    "identity_captioned": "Current identity labels at native projected positions on bird; raw human and external robot tracking images; no dynamic text.",
+    "raw_vision": "The same three raw captures and static mission.",
+    "current_caption": "The same identity-captioned bird and raw human/robot; only actual currently observed action/support/ownership facts with provenance."
+  },
+  "excluded_from_model_input": [
+    "selected private policy",
+    "future human order or timing",
+    "reference next command",
+    "helpful action set or scores",
+    "evaluator success flags",
+    "completed repetition counts",
+    "viewer progress panel",
+    "planned motion trajectories"
+  ],
+  "no_private_action_mask_or_output_repair": true,
+  "camera_definitions": "Exact bird/human/external-robot matrices/FOV/fallbacks must be frozen with the native layout and saved at each capture.",
+  "model_request_sent": false
+}

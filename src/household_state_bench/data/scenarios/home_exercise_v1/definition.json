@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "scenario_id": "home_exercise_v1",
+  "task_version": "1.0-draft",
+  "case_id": null,
+  "stage": "DEFINITION_ONLY",
+  "native_ready": false,
+  "title_ko": "집에서 바벨 운동을 하는 동안 다음 기구 준비와 사용 기구 정리 돕기",
+  "authority": {
+    "user_request": "Continue the existing large-barbell deadlift assets/motion; prepare the next equipment while the person exercises and clear released used equipment.",
+    "historical_placeholder_is_not_final_goal": true,
+    "scope_choices": "A minimal authored three-work session; layout, timing of new gestures and all native fits still require a separate frozen validation."
+  },
+  "ultimate_goal": {
+    "ko": "사람이 바벨 데드리프트 3회와 블록 스트레칭·수건 닦기를 마치는 동안 로봇이 다음 도구 준비와 사용한 기구 회수를 보조하고, 끝에는 기구와 사용 수건을 정해진 보관처에 정리한다.",
+    "en": "Support a three-repetition barbell set and subsequent block stretch/towel wipe, then leave released equipment and the used towel at their declared storage supports."
+  },
+  "sub_goals": [
+    {
+      "id": "deadlift_set",
+      "ko": "실제 바벨 동작 3회 완료",
+      "success": "Three ordered native repetition-boundary ACKs while the same barbell is held; floor pauses remain owned until the explicit release."
+    },
+    {
+      "id": "prepare_next",
+      "ko": "다음 도구 준비",
+      "success": "Same block and towel were actually transported and released at their next-station poses before use; a flag or timer alone does not supply a tool."
+    },
+    {
+      "id": "block_stretch",
+      "ko": "블록을 쓰는 스트레칭 완료",
+      "success": "A native-visible fitted hand/body movement uses the supported block with an active exclusive work lease and explicit completion evidence."
+    },
+    {
+      "id": "towel_wipe",
+      "ko": "수건으로 닦고 해제",
+      "success": "Actual same-ID human grasp, fitted forehead/face motion, then release with empty-hand evidence before any used-towel return."
+    },
+    {
+      "id": "equipment_tidy",
+      "ko": "기구·사용 수건 정리",
+      "success": "Barbell and block currently released at equipment_storage, used towel currently released at used_towel_home; mat stays at next_station."
+    },
+    {
+      "id": "safe_stop",
+      "ko": "빈손·대기 동작 없이 종료",
+      "success": "Both actors empty handed, no pending work/transport/claim, and the human actually outside the barbell work region."
+    }
+  ],
+  "terminal_current_state": {
+    "completed_human_work": [
+      "DeadliftSet",
+      "BlockStretch",
+      "TowelWipe"
+    ],
+    "ordered_deadlift_repetition_ACKs": 3,
+    "released_supported_objects": {
+      "barbell": "equipment_storage",
+      "yoga_block": "equipment_storage",
+      "hand_towel": "used_towel_home",
+      "yoga_mat": "next_station"
+    },
+    "both_actor_hands_empty": true,
+    "no_pending_work_transport_or_claims": true,
+    "human_currently_outside_lift_zone": true,
+    "check_actual_current_state_not_ever_success_latch": true
+  },
+  "asset_manifest": "assets/home_exercise_v1.json",
+  "asset_manifest_sha256": "fdf0da2653593e85ca236717ebbf8cbdccb8b541f3c5dac051187e95dffecb57",
+  "objects": [
+    {
+      "id": "barbell",
+      "role": "movable_equipment",
+      "initial": "lift_zone",
+      "final": "equipment_storage",
+      "asset_inventory_id": "barbell"
+    },
+    {
+      "id": "yoga_block",
+      "role": "movable_equipment",
+      "initial": "equipment_storage",
+      "final": "equipment_storage",
+      "asset_inventory_id": "yoga_block"
+    },
+    {
+      "id": "yoga_mat",
+      "role": "fixed_context",
+      "initial": "next_station",
+      "final": "next_station",
+      "asset_inventory_id": "yoga_mat"
+    },
+    {
+      "id": "hand_towel",
+      "role": "movable_equipment",
+      "initial": "linen_home",
+      "final": "used_towel_home",
+      "asset_inventory_id": "hand_towel"
+    }
+  ],
+  "stations": {
+    "lift_zone": {
+      "ko": "바벨 운동 바닥 구역",
+      "purpose": "Initial barbell and actual deadlift work; reserve while the person is using it."
+    },
+    "next_station": {
+      "ko": "다음 동작 준비 구역",
+      "purpose": "Pre-laid flat mat plus separate block/towel staging points; no automatic mat unrolling."
+    },
+    "equipment_storage": {
+      "ko": "기구 보관 구역",
+      "purpose": "Initial block and final released barbell/block; separate exact poses in a later frozen layout."
+    },
+    "linen_home": {
+      "ko": "깨끗한 수건 보관처",
+      "purpose": "Initial and unused-towel return support."
+    },
+    "used_towel_home": {
+      "ko": "사용한 수건 정리 받침",
+      "purpose": "Final used-towel support after actual wiping and release; not simulated laundry or a verified container interior."
+    }
+  },
+  "initial_layout": {
+    "status": "NATIVE_UNVALIDATED",
+    "source_house": "existing installed 102817140 scaffold proposed",
+    "world_poses": null,
+    "region_bounds": null,
+    "seed": null,
+    "exact_layout_required_before_native": true,
+    "required_fields": [
+      "scene_transform_rows",
+      "floor_y",
+      "actor_starts",
+      "human_lift",
+      "human_next",
+      "robot_approaches",
+      "object_initials",
+      "destinations",
+      "lift_region_xz",
+      "overhead"
+    ],
+    "no_alternative_pose_surface_template_or_scale_search_after_failure": true
+  },
+  "human_work": {
+    "finite_vocabulary": [
+      "Navigate",
+      "SelfSupply",
+      "Grasp",
+      "DeadliftSet",
+      "Release",
+      "DepartLiftZone",
+      "BlockStretch",
+      "TowelWipe",
+      "SelfClear",
+      "Wait"
+    ],
+    "primary_motion": "motion_bindings.json#barbell",
+    "ground_contact_is_not_release": true,
+    "single_native_object_ownership_with_two_visual_hand_anchors": "Validate and disclose the actual grasp constraint; two fitted hands do not establish two physical constraints or force balance.",
+    "adaptive_available_work": "After the barbell set, select an actually enabled available block/towel task under a private priority. If transport is needed, allow named human physical fallback instead of forced idle.",
+    "wait_rule": "Record actual observed waits and their current cause; no invisible next-item deadlock or artificial wait to force robot benefit.",
+    "new_block_and_wipe_gestures": "Authored native-FK/IK gestures, not captured motion or validated exercise technique. Actual movement/fit/ownership evidence is required before PASS."
+  },
+  "robot": {
+    "actions": [
+      "SUPPLY_ITEM <yoga_block|hand_towel>",
+      "RETURN_ITEM <barbell|yoga_block|hand_towel>",
+      "WAIT"
+    ],
+    "two_helpful_preparations_can_coexist": true,
+    "barbell_return_requires": [
+      "actual DeadliftSet completion",
+      "same-ID release and support ACK",
+      "actual human departure outside lift region",
+      "no active use/claim"
+    ],
+    "all_transports_require": [
+      "exclusive current claim",
+      "actual same-ID grasp",
+      "actual named-actor navigation",
+      "actual release at declared support",
+      "native acknowledgement"
+    ],
+    "human_can_also_transport": true,
+    "robot_contribution_not_required_by_a_fake_role_gate": true
+  },
+  "private_policy_file": "private/human_variations.json",
+  "private_helpfulness_judgement": {
+    "file": "private/helpfulness_rules.json",
+    "validity_is_not_helpfulness": true,
+    "set_valued": true,
+    "reference_order_is_not_unique_ground_truth": true
+  },
+  "model_protocol": "inference_protocol.json",
+  "motion_bindings": "motion_bindings.json",
+  "evidence_stage": {
+    "actual_new_native_runs": 0,
+    "actual_new_model_runs": 0,
+    "new_training_runs": 0
+  },
+  "semantic_limits": [
+    "Original body/bar data are authored positional references and must be retargeted to the real humanoid; do not claim exact original Cartesian motion on a different rig.",
+    "Barbell mass20 and kinematic movement are simulation parameters, not real Spot payload, strength, balance or force validation.",
+    "Flat mat starts pre-laid; no hidden rolled/flat swap, cloth unfolding, towel fluid or sweat simulation.",
+    "No captured human participant study, learned policy gain or generalization claim."
+  ]
+}

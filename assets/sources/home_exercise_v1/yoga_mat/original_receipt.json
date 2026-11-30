@@ -1,0 +1,36 @@
+{
+  "key": "yoga_mat_flat",
+  "source_type": "procedural_original",
+  "third_party_source_url": null,
+  "method": "rounded rectangle",
+  "unrolled_size_m": {
+    "length": 1.8,
+    "width": 0.6,
+    "thickness": 0.006
+  },
+  "units": "metres",
+  "up_axis": "Y",
+  "bounds": {
+    "min_xyz_m": [
+      -0.30000001192092896,
+      0.0,
+      -0.8999999761581421
+    ],
+    "max_xyz_m": [
+      0.30000001192092896,
+      0.006000000052154064,
+      0.8999999761581421
+    ],
+    "extents_xyz_m": [
+      0.6000000238418579,
+      0.006000000052154064,
+      1.7999999523162842
+    ]
+  },
+  "mesh_sha256": "10dc0ae19846b10bafad65633a6c7e72b585c898a87287feb48478e4bdf33674",
+  "config_sha256": "9ad991e81309d0463c25b673f7db08ea869c9b6ae98b7e54fbcc936d2aec750a",
+  "preview_sha256": "02c83c7c6c062823e1d9f3a7d70fdb1f37595cd82a0d8f94aea2fb4a86276be3",
+  "native_spawn_tested": false,
+  "generator": "prepare_cpu_assets.py",
+  "license": "CC0-1.0"
+}

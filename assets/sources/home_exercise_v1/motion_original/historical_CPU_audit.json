@@ -1,0 +1,101 @@
+{
+  "schema": "barbell_deadlift_independent_cpu_audit_v1",
+  "result": "PASS",
+  "motion_sha256": "e33ff74a85830b93988446937391e1fc4edddd1e2c82f63efada82736ef722e3",
+  "prior_motion_sha256": "d8c87084ddcbe000f9f2dab68385e2f46bfe7c65b4fb04113f1ae1cf494823f6",
+  "asset_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+  "joint_names_equal": true,
+  "timestamps_exactly_equal": true,
+  "retained_joint_count": 17,
+  "retained_joint_names": [
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "left_hip",
+    "left_knee",
+    "left_ankle",
+    "left_heel",
+    "left_toe",
+    "right_hip",
+    "right_knee",
+    "right_ankle",
+    "right_heel",
+    "right_toe",
+    "left_shoulder",
+    "right_shoulder"
+  ],
+  "retained_non_arm_positions_exactly_equal": true,
+  "retained_max_difference_m": 0.0,
+  "frame_count": 505,
+  "duration_seconds": 16.8,
+  "asset_local_grips_match_npz_targets_max_error_m": 0.0,
+  "held_hands_to_grip_max_error_m": 2.7755575615628914e-17,
+  "held_grip_separation_m": 0.6,
+  "fixed_foot_drift_m": 0.0,
+  "repetition_count": 3,
+  "cycles": [
+    {
+      "rep": 1,
+      "start_s": 2.8,
+      "last_sample_s": 6.566666666666666,
+      "phase_order": [
+        "lift",
+        "standing_hold",
+        "lower",
+        "floor_hold"
+      ],
+      "floor_pause_samples": 12,
+      "floor_pause_held": true
+    },
+    {
+      "rep": 2,
+      "start_s": 6.6,
+      "last_sample_s": 10.366666666666667,
+      "phase_order": [
+        "lift",
+        "standing_hold",
+        "lower",
+        "floor_hold"
+      ],
+      "floor_pause_samples": 12,
+      "floor_pause_held": true
+    },
+    {
+      "rep": 3,
+      "start_s": 10.4,
+      "last_sample_s": 14.166666666666666,
+      "phase_order": [
+        "lift",
+        "standing_hold",
+        "lower",
+        "floor_hold"
+      ],
+      "floor_pause_samples": 12,
+      "floor_pause_held": true
+    }
+  ],
+  "hold_transitions": [
+    {
+      "time_seconds": 2.533333333333333,
+      "phase": "grip",
+      "held": true
+    },
+    {
+      "time_seconds": 14.466666666666667,
+      "phase": "release",
+      "held": false
+    }
+  ],
+  "lowered_floor_pause_does_not_release": true,
+  "mesh_floor_min_y_m": 0.0,
+  "minimum_transformed_mesh_floor_y_m": 0.0,
+  "all_positions_finite": true,
+  "native_execution": false,
+  "GPU_runs": 0,
+  "physical_skin_grip_or_body_collision_validated": false,
+  "scope": "Independent CPU numerical resource audit. Grip markers lie on the shaft axis; not a physical skin, biomechanical, contact-force, or native-model validation.",
+  "release_precedes_stand_after_release": true,
+  "robot_retrieval_execution_or_gating_tested": false
+}

@@ -1,0 +1,206 @@
+{
+  "schema": "authored_barbell_deadlift_reference_v1",
+  "authored_kinematic": true,
+  "captured_mocap": false,
+  "native_exercise_executed": false,
+  "retargeting_complete": false,
+  "new_GPU_runs": 0,
+  "repetition_count": 3,
+  "duration_seconds": 16.8,
+  "fps": 30,
+  "frame_count": 505,
+  "units": "metres, seconds, radians",
+  "axes": {
+    "up": "+Y",
+    "forward": "+X",
+    "shaft": "+/-Z"
+  },
+  "body_path": "Pelvis, torso, hips, knees, ankles, feet, shoulders and timeline preserved from kettlebell reference; elbows/hands refitted.",
+  "grip": {
+    "x_world_m": 0.075,
+    "height_above_asset_base_m": 0.225,
+    "z_local_m": [
+      -0.3,
+      0.3
+    ],
+    "separation_m": 0.6,
+    "mesh_local_points_m": [
+      [
+        0,
+        0.225,
+        -0.3
+      ],
+      [
+        0,
+        0.225,
+        0.3
+      ]
+    ],
+    "native_alignment_verified": false
+  },
+  "checks": {
+    "all_positions_finite": true,
+    "all_IK_targets_reachable": true,
+    "max_link_length_error_m": 2.7755575615628914e-16,
+    "fixed_foot_drift_m": 0.0,
+    "held_hand_to_authored_bar_grip_error_m": 2.7755575615628914e-17,
+    "bar_base_y_range_m": [
+      0.0,
+      0.537610310541774
+    ],
+    "prior_non_arm_joint_max_difference_m": 0.0,
+    "prior_position_resource_sha256": "d8c87084ddcbe000f9f2dab68385e2f46bfe7c65b4fb04113f1ae1cf494823f6",
+    "body_mesh_collision_or_anatomy_validated": false,
+    "native_handle_alignment_validated": false
+  },
+  "segments": [
+    {
+      "phase": "standing",
+      "duration_seconds": 0.6,
+      "body_fraction_start": 1,
+      "body_fraction_end": 1,
+      "rep": 0
+    },
+    {
+      "phase": "bend_to_bar",
+      "duration_seconds": 1.6,
+      "body_fraction_start": 1,
+      "body_fraction_end": 0,
+      "rep": 0
+    },
+    {
+      "phase": "grip",
+      "duration_seconds": 0.6,
+      "body_fraction_start": 0,
+      "body_fraction_end": 0,
+      "rep": 0
+    },
+    {
+      "phase": "lift",
+      "duration_seconds": 1.5,
+      "body_fraction_start": 0,
+      "body_fraction_end": 1,
+      "rep": 1
+    },
+    {
+      "phase": "standing_hold",
+      "duration_seconds": 0.4,
+      "body_fraction_start": 1,
+      "body_fraction_end": 1,
+      "rep": 1
+    },
+    {
+      "phase": "lower",
+      "duration_seconds": 1.5,
+      "body_fraction_start": 1,
+      "body_fraction_end": 0,
+      "rep": 1
+    },
+    {
+      "phase": "floor_hold",
+      "duration_seconds": 0.4,
+      "body_fraction_start": 0,
+      "body_fraction_end": 0,
+      "rep": 1
+    },
+    {
+      "phase": "lift",
+      "duration_seconds": 1.5,
+      "body_fraction_start": 0,
+      "body_fraction_end": 1,
+      "rep": 2
+    },
+    {
+      "phase": "standing_hold",
+      "duration_seconds": 0.4,
+      "body_fraction_start": 1,
+      "body_fraction_end": 1,
+      "rep": 2
+    },
+    {
+      "phase": "lower",
+      "duration_seconds": 1.5,
+      "body_fraction_start": 1,
+      "body_fraction_end": 0,
+      "rep": 2
+    },
+    {
+      "phase": "floor_hold",
+      "duration_seconds": 0.4,
+      "body_fraction_start": 0,
+      "body_fraction_end": 0,
+      "rep": 2
+    },
+    {
+      "phase": "lift",
+      "duration_seconds": 1.5,
+      "body_fraction_start": 0,
+      "body_fraction_end": 1,
+      "rep": 3
+    },
+    {
+      "phase": "standing_hold",
+      "duration_seconds": 0.4,
+      "body_fraction_start": 1,
+      "body_fraction_end": 1,
+      "rep": 3
+    },
+    {
+      "phase": "lower",
+      "duration_seconds": 1.5,
+      "body_fraction_start": 1,
+      "body_fraction_end": 0,
+      "rep": 3
+    },
+    {
+      "phase": "floor_hold",
+      "duration_seconds": 0.4,
+      "body_fraction_start": 0,
+      "body_fraction_end": 0,
+      "rep": 3
+    },
+    {
+      "phase": "release",
+      "duration_seconds": 0.5,
+      "body_fraction_start": 0,
+      "body_fraction_end": 0,
+      "rep": 0
+    },
+    {
+      "phase": "stand_after_release",
+      "duration_seconds": 1.6,
+      "body_fraction_start": 0,
+      "body_fraction_end": 1,
+      "rep": 0
+    },
+    {
+      "phase": "finished",
+      "duration_seconds": 0.5,
+      "body_fraction_start": 1,
+      "body_fraction_end": 1,
+      "rep": 0
+    }
+  ],
+  "resources": {
+    "positions": {
+      "path": "barbell_deadlift_positions.npz",
+      "sha256": "e33ff74a85830b93988446937391e1fc4edddd1e2c82f63efada82736ef722e3"
+    },
+    "preview": {
+      "path": "barbell_deadlift_preview.mp4",
+      "sha256": "0566119de670a97d231d1d80cfd8cd4352b9660951ab670e4bc37aa4350f78d0",
+      "fps": 10,
+      "frames": 169
+    }
+  },
+  "generator": {
+    "path": "../tools/build_barbell_deadlift_motion_v1.py",
+    "sha256": "e1f8e6e1305498511bee717923986d73b1929dd840112fb8627bb2bb8ce03950",
+    "path_base": "directory containing this manifest in the packaged bundle"
+  },
+  "limitations": [
+    "Authored motion, not biomechanical validation or captured mocap.",
+    "Mesh and positional IK do not establish physical grip, balance, force, load or real robot carrying.",
+    "Habitat humanoid integration remains."
+  ]
+}

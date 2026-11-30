@@ -1,0 +1,55 @@
+{
+  "schema": "authored_barbell_asset_receipt_v1",
+  "source_type": "procedural_original",
+  "source_url": null,
+  "license": "CC0-1.0",
+  "mesh": "objects/barbell/mesh.glb",
+  "mesh_bytes": 27984,
+  "mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+  "config": "objects/barbell/barbell.object_config.json",
+  "config_sha256": "46b5a90b754b3c4565235de75bcf0197cc6836520037920c6ee172f3e85eee79",
+  "bounds_xyz_m": [
+    [
+      -0.22499999403953552,
+      0.0,
+      -1.100000023841858
+    ],
+    [
+      0.22499999403953552,
+      0.44999998807907104,
+      1.100000023841858
+    ]
+  ],
+  "extents_xyz_m": [
+    0.44999998807907104,
+    0.44999998807907104,
+    2.200000047683716
+  ],
+  "all_geometry_finite": true,
+  "component_count": 11,
+  "triangle_count": 2816,
+  "all_components_watertight": true,
+  "expected_bounds_match": true,
+  "floor_min_y_m": 0.0,
+  "grip_anchors_local_m": [
+    [
+      0.0,
+      0.225,
+      -0.3
+    ],
+    [
+      0.0,
+      0.225,
+      0.3
+    ]
+  ],
+  "grip_on_shaft_axis": true,
+  "grip_separation_m": 0.6,
+  "native_import_verified": false,
+  "native_hand_fit_verified": false,
+  "native_exercise_executed": false,
+  "configured_mass_kg": 20,
+  "mass_note": "Author-selected simulation placeholder, not physical load validation.",
+  "generation_device": "CPU",
+  "gpu_runs": 0
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "scenario_id": "home_exercise_v1",
+  "status": "EXISTING_RESOURCE_BYTES_STAGED_NATIVE_FIT_PENDING",
+  "logical_movable_objects": 3,
+  "logical_fixed_context_objects": 1,
+  "unique_meshes": 4,
+  "new_meshes_copied": 3,
+  "shared_meshes_reused": 1,
+  "assets": [
+    {
+      "id": "barbell",
+      "key": "barbell",
+      "label_ko": "바벨",
+      "kind": "movable_equipment",
+      "mesh": "assets/payloads/home_exercise_v1/objects/barbell/mesh.glb",
+      "object_config": "assets/payloads/home_exercise_v1/objects/barbell/barbell.object_config.json",
+      "source_record": "assets/sources/home_exercise_v1/barbell.json",
+      "mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+      "mesh_bytes": 27984,
+      "config_sha256": "46b5a90b754b3c4565235de75bcf0197cc6836520037920c6ee172f3e85eee79",
+      "config_bytes": 280,
+      "extents_xyz_m": [
+        0.44999998807907104,
+        0.44999998807907104,
+        2.200000047683716
+      ],
+      "extents_basis": "prepared CPU mesh axes; not native body frame",
+      "license": "CC0-1.0",
+      "initial_station": "lift_zone",
+      "final_station": "equipment_storage",
+      "native_validated_for_this_scenario": false
+    },
+    {
+      "id": "yoga_block",
+      "key": "yoga_block",
+      "label_ko": "요가 블록",
+      "kind": "movable_equipment",
+      "mesh": "assets/payloads/home_exercise_v1/objects/yoga_block/yoga_block.glb",
+      "object_config": "assets/payloads/home_exercise_v1/objects/yoga_block/yoga_block.object_config.json",
+      "source_record": "assets/sources/home_exercise_v1/yoga_block.json",
+      "mesh_sha256": "df1c308bd314497840e45690080545f9baadf17fe81d0eef926a61bf29d13893",
+      "mesh_bytes": 170184,
+      "config_sha256": "29a2de8c4f6e2c4fd060e25713150d69f015110981adb78db4ff088ab3eaa1c8",
+      "config_bytes": 276,
+      "extents_xyz_m": [
+        0.23000000417232513,
+        0.07500000298023224,
+        0.15000000596046448
+      ],
+      "extents_basis": "prepared CPU mesh axes; not native body frame",
+      "license": "CC0-1.0",
+      "initial_station": "equipment_storage",
+      "final_station": "equipment_storage",
+      "native_validated_for_this_scenario": false
+    },
+    {
+      "id": "yoga_mat",
+      "key": "yoga_mat",
+      "label_ko": "펼친 요가 매트",
+      "kind": "fixed_context",
+      "mesh": "assets/payloads/home_exercise_v1/objects/yoga_mat/yoga_mat_flat.glb",
+      "object_config": "assets/payloads/home_exercise_v1/objects/yoga_mat/yoga_mat_flat.object_config.json",
+      "source_record": "assets/sources/home_exercise_v1/yoga_mat.json",
+      "mesh_sha256": "10dc0ae19846b10bafad65633a6c7e72b585c898a87287feb48478e4bdf33674",
+      "mesh_bytes": 11724,
+      "config_sha256": "9ad991e81309d0463c25b673f7db08ea869c9b6ae98b7e54fbcc936d2aec750a",
+      "config_bytes": 281,
+      "extents_xyz_m": [
+        0.6000000238418579,
+        0.006000000052154064,
+        1.7999999523162842
+      ],
+      "extents_basis": "prepared CPU mesh axes; not native body frame",
+      "license": "CC0-1.0",
+      "initial_station": "next_station",
+      "final_station": "next_station",
+      "native_validated_for_this_scenario": false
+    },
+    {
+      "id": "hand_towel",
+      "key": "hand_towel",
+      "mesh": "assets/payloads/family_travel_packing_v2/objects/hand_towel/mesh.glb",
+      "object_config": "assets/payloads/family_travel_packing_v2/objects/hand_towel/hand_towel.object_config.json",
+      "source_record": "assets/sources/family_travel_packing_v2/hand_towel.json",
+      "mesh_sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131",
+      "mesh_bytes": 7722840,
+      "config_sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "config_bytes": 245,
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "attribution": "GoogleResearch / Google Scanned Objects",
+        "evidence": "assets/sources/family_travel_packing_v2/evidence/hand_towel_metadata.pbtxt"
+      },
+      "label_ko": "운동용 손수건",
+      "kind": "movable_equipment",
+      "extents_xyz_m": [
+        0.18188200145959854,
+        0.051164998885724344,
+        0.21248900145292282
+      ],
+      "extents_basis": "prepared CPU mesh axes; not native body frame",
+      "initial_station": "linen_home",
+      "final_station": "used_towel_home",
+      "shared_resource_reused_without_duplicate_mesh": true,
+      "cloth_or_real_wiping_physics": false,
+      "native_validated_for_this_scenario": false
+    }
+  ],
+  "motion": {
+    "path": "assets/payloads/home_exercise_v1/motions/barbell_deadlift_positions.npz",
+    "sha256": "e33ff74a85830b93988446937391e1fc4edddd1e2c82f63efada82736ef722e3",
+    "size_bytes": 57208,
+    "type": "PROJECT_AUTHORED_KINEMATIC_REFERENCE_NOT_MOCAP",
+    "frames": 505,
+    "fps": 30,
+    "duration_seconds": 16.8,
+    "repetitions": 3,
+    "license": "LicenseRef-Project-Authored-Internal",
+    "license_note": "Existing project-authored data retained in the same private research project. No separate motion-data public-release license was declared in the original resource; do not infer CC0 from the barbell mesh license.",
+    "source_axes": {
+      "up": "+Y",
+      "forward": "+X",
+      "bar_shaft": "+/-Z"
+    },
+    "native_retargeting_validated": false,
+    "original_data_regenerated_or_numerically_reaudited": false
+  },
+  "preserved_source_records": [
+    {
+      "path": "assets/sources/home_exercise_v1/motion_original/manifest.json",
+      "sha256": "c4363340c8549d5a94fbbc0d88fe11c96b23d1476c658c333959b480d4e191d7",
+      "size_bytes": 5218
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/motion_original/historical_CPU_audit.json",
+      "sha256": "669b88cb48437e488c17e8f58c64496e0462d404e3b15acf2ffe11226b3291b7",
+      "size_bytes": 2780
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell/geometry_spec.json",
+      "sha256": "2ee9887666d235617bb3012342451f4bc65de8da3dcf1086e5e27e4b9629a9c5",
+      "size_bytes": 3366
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell/original_receipt.json",
+      "sha256": "6903a7325f55092e55557f9d2712c87f3c7c85088fd618c18d478a5b3cdf433d",
+      "size_bytes": 1405
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/barbell/build_barbell_asset_v1.py",
+      "sha256": "7a88750f17d75eb8101afd4fa9166c08deb80221dc7ea2c6ef8723dc26d8abd6",
+      "size_bytes": 9988
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/motion_original/build_barbell_deadlift_motion_v1.py",
+      "sha256": "e1f8e6e1305498511bee717923986d73b1929dd840112fb8627bb2bb8ce03950",
+      "size_bytes": 14599
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_block/original_receipt.json",
+      "sha256": "0a6f67e571a03cf7384a9d249617b62feb708a571163f28ffec686a6dde74a26",
+      "size_bytes": 1601
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_block/build_yoga_block.py",
+      "sha256": "e65e1a4bb66bb83f999f1426af81ec3a987ded7ef27e6060cef7da70fffe7614",
+      "size_bytes": 6141
+    },
+    {
+      "path": "assets/sources/home_exercise_v1/yoga_mat/original_receipt.json",
+      "sha256": "51779dceb2c03cd76e14cf7b38c6af732aeac456f939f0fafbec7fe06a8d458f",
+      "size_bytes": 979
+    }
+  ],
+  "new_native_model_or_training_runs": 0,
+  "resource_identity_is_not_native_support_or_reference_evidence": true
+}

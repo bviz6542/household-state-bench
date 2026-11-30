@@ -56,7 +56,7 @@ work completion. Its result never reports a household workflow as complete.
 ## Evidence still required
 
 The workflow, asset/source/launch-boundary and measurement/cleanup guards have
-CPU-double coverage. New frame/status/SDK checks add 14 focused CPU cases;
+CPU-double coverage. New frame/status/SDK checks add 17 focused CPU cases;
 three hygiene-wrapper and five affected launch/grammar checks also pass.
 An initial two fixture tests hit the managed Windows temporary-directory ACL;
 workspace-owned fixture directories fixed that test setup issue. No native
@@ -105,6 +105,16 @@ actual Native3.9 preflight proved five installed descriptors exist; it did not
 observe a live hygiene node, validate an anchor or authorize a gesture. New
 native template measurements and independent source/plan review remain pending.
 Physical contact and loaded collision-buffer identity are separate limits.
+
+CPU/injected document and geometry evaluation is diagnostic-only: even matching
+all bounds cannot create `FRAME_BOUND` or actionable markers. The production
+capability binds the actual checked SDK `SceneNode`/`ManagedRigidObject` classes
+and their descriptor objects, reads exact native instances through those
+descriptors and rechecks their identities before use. Spoofing a Python class's
+module string, constructing a records token or replaying parsed JSON is
+insufficient. Saved JSON remains evidence, not an in-process motion capability.
+This boundary does not claim protection against arbitrary trusted Python code
+rewriting process/module memory.
 
 Native layout, scale/import frames, reach, grasp, body/hand trajectories,
 tool-tip alignment, supports and visibility remain **PENDING**. Motion uses

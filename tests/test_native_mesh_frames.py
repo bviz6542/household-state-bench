@@ -38,9 +38,6 @@ class Node:
         self.cumulative_bb=cumulative or mesh;self.parent=parent;self.type='EMPTY_OR_OBJECT';self.id=0
 
 
-def binding():return frames._VerifiedDescriptorBinding({'CPU_DOUBLE':True},frames.MODULES[2])
-
-
 def descriptor_documents(files=None):
     docs={k:dict(available=True,docstring='') for k in frames.FIELDS}
     docs['mesh_bb']['docstring']='The axis aligned bounding box of the mesh drawables attached to this node.'
@@ -67,21 +64,46 @@ class MeshFrames(unittest.TestCase):
         structural=Node(multiply(body,root_map),empty_range(),parent=root)
         render=Node(multiply(body,m),box_range(rawbounds['bounds_min'],rawbounds['bounds_max']),parent=structural)
         return SimpleNamespace(object_id=77,transformation=Matrix(body),root_scene_node=root,visual_scene_nodes=[root,structural,render])
-    def measure(self,obj=None,proof=True,anchors=None):
+    def measure(self,obj=None,anchors=None):
         return frames.measure_native_mesh_frame(obj or self.obj(),self.raw,anchors=anchors,
-            template_attributes={'scale':[1,1,1]},descriptor_binding=binding() if proof else None)
+            template_attributes={'scale':[1,1,1]})
     def test_structural_prefix_retained_without_all_node_equality_or_rotation_guess(self):
         result=self.measure(anchors={'tip':[0,.025,.049]})
-        self.assertEqual(result['status'],'FRAME_BOUND');self.assertTrue(result['anchor_ready'])
+        self.assertEqual(result['status'],'UNIQUE_BOUNDS_CONSISTENT_CANDIDATE');self.assertTrue(result['candidate_anchor_ready'])
+        self.assertFalse(result['FRAME_BOUND']);self.assertFalse(result['native_authority']);self.assertFalse(result['anchor_ready'])
         self.assertEqual(result['structural_node_indices'],[0,1]);self.assertEqual(result['geometry_node_indices'],[2])
         self.assertEqual(len(result['candidates']),2)
         expected=transform([0,.025,.049],rotation(math.pi/2,(.3,-.1,.2)))
-        for a,b in zip(frames.bound_anchor(result,'tip'),expected):self.assertAlmostEqual(a,b)
+        for a,b in zip(result['candidate_anchors']['tip']['measured_body_point_m'],expected):self.assertAlmostEqual(a,b)
+        with self.assertRaisesRegex(ValueError,'FRAME_BOUND'):frames.bound_anchor(result,'tip')
         self.assertFalse(result['physical_contact_validated'])
     def test_unique_bounds_without_actual_sdk_proof_is_not_actionable(self):
-        result=self.measure(proof=False,anchors={'tip':[0,.025,0]})
+        result=self.measure(anchors={'tip':[0,.025,0]})
         self.assertEqual(result['status'],'UNIQUE_BOUNDS_CONSISTENT_CANDIDATE');self.assertFalse(result['FRAME_BOUND'])
         with self.assertRaisesRegex(ValueError,'FRAME_BOUND'):frames.bound_anchor(result,'tip')
+    def test_sdk_namespace_fake_and_injected_tokens_cannot_mint_authority(self):
+        obj=self.obj();self.assertEqual(type(obj.visual_scene_nodes[-1]).__module__,frames.MODULES[2])
+        result=self.measure(obj,anchors={'tip':[0,.025,0]})
+        self.assertTrue(result['candidate_consistency_verified']);self.assertFalse(frames.is_live_frame_binding(result))
+        with self.assertRaises(ValueError):frames._VerifiedDescriptorBinding({'CPU_DOUBLE':True},frames.MODULES[2])
+        caller_constructed=frames._VerifiedDescriptorBinding({'CPU_DOUBLE':True},frames.MODULES[2],_seal=frames._LIVE_SEAL)
+        with self.assertRaises(TypeError):caller_constructed.node_class=Node
+        for injected in ({'records':{}},SimpleNamespace(records={},class_module=frames.MODULES[2]),object.__new__(frames._VerifiedDescriptorBinding),caller_constructed):
+            result=frames.measure_native_mesh_frame(obj,self.raw,template_attributes={'scale':[1,1,1]},descriptor_binding=injected)
+            self.assertEqual(result['status'],'API_METADATA_UNSUPPORTED');self.assertFalse(result['FRAME_BOUND'])
+        forged=dict(status='FRAME_BOUND',FRAME_BOUND=True,anchor_ready=True,anchors={'tip':dict(inside_native_visual_aabb=True,measured_body_point_m=[0,0,0])})
+        with self.assertRaises(ValueError):frames.bound_anchor(forged,'tip')
+        forged_typed=dict.__new__(frames._LiveFrameBinding);forged_typed.update(forged)
+        with self.assertRaises(TypeError):forged_typed._live_sdk_binding=caller_constructed
+        self.assertIs(frames.weakref.ref(forged_typed)(),forged_typed)
+        with self.assertRaises(ValueError):frames.bound_anchor(forged_typed,'tip')
+    def test_parsed_observation_cannot_promote_even_with_injected_live_flags(self):
+        observation=frames.collect_native_mesh_observation(self.obj())
+        observation.update(collection_mode='LIVE_SDK_CLASS_DESCRIPTOR_BOUND',native_authority=True,FRAME_BOUND=True)
+        result=frames.evaluate_native_mesh_observation(observation,self.raw,anchors={'tip':[0,.025,0]},template_attributes={'scale':[1,1,1]})
+        self.assertTrue(result['candidate_consistency_verified']);self.assertTrue(result['candidate_anchor_ready'])
+        self.assertFalse(result['FRAME_BOUND']);self.assertFalse(result['anchor_ready']);self.assertFalse(result['native_authority'])
+        with self.assertRaises(TypeError):frames.evaluate_native_mesh_observation(observation,self.raw,descriptor_binding=object())
     def test_missing_live_mesh_range_and_root_metadata_are_api_failures(self):
         obj=self.obj();del obj.visual_scene_nodes[1].mesh_bb
         self.assertEqual(self.measure(obj)['status'],'API_METADATA_UNSUPPORTED')
@@ -125,8 +147,9 @@ class MeshFrames(unittest.TestCase):
     def test_measured_nonidentity_root_body_map_is_used(self):
         root_map=rotation(.2,(.15,.02,-.1));m=multiply(root_map,rotation(math.pi/2,(.3,-.1,.2)))
         result=self.measure(self.obj(m,root_map),anchors={'grip':[0,.025,0]})
-        self.assertEqual(result['status'],'FRAME_BOUND')
-        for a,b in zip(frames.bound_anchor(result,'grip'),transform([0,.025,0],m)):self.assertAlmostEqual(a,b)
+        self.assertEqual(result['status'],'UNIQUE_BOUNDS_CONSISTENT_CANDIDATE')
+        self.assertTrue(result['candidate_consistency_verified'])
+        for a,b in zip(result['candidate_anchors']['grip']['measured_body_point_m'],transform([0,.025,0],m)):self.assertAlmostEqual(a,b)
         self.assertNotEqual(result['body_from_root_rows'],identity())
     def test_unsupported_source_and_invalid_anchor_do_not_enable_action(self):
         raw=self.raw;n=struct.unpack_from('<I',raw,12)[0];doc=json.loads(raw[20:20+n]);doc['nodes'][0]['translation']=[.1,0,0]
@@ -134,7 +157,7 @@ class MeshFrames(unittest.TestCase):
         self.raw=struct.pack('<4sII',b'glTF',2,20+len(text)+len(tail))+struct.pack('<II',len(text),0x4e4f534a)+text+tail
         result=self.measure();self.assertEqual(result['status'],'API_METADATA_UNSUPPORTED')
         self.raw=raw;result=self.measure(anchors={'tip':[0,1,0]})
-        self.assertEqual(result['status'],'FRAME_BOUND');self.assertFalse(result['anchor_ready'])
+        self.assertEqual(result['status'],'UNIQUE_BOUNDS_CONSISTENT_CANDIDATE');self.assertFalse(result['candidate_anchor_ready'])
         with self.assertRaises(ValueError):frames.bound_anchor(result,'tip')
     def test_static_python39_source_no_native_imports(self):
         path=Path(frames.__file__);tree=ast.parse(path.read_text(),feature_version=(3,9))
@@ -145,6 +168,19 @@ class MeshFrames(unittest.TestCase):
 
 
 class DescriptorProof(unittest.TestCase):
+    def test_required_descriptor_replacement_breaks_identity_contract(self):
+        class CpuClass:
+            @property
+            def mesh_bb(self):return 'CPU_DOUBLE'
+            cumulative_bb=mesh_bb;parent=mesh_bb;type=mesh_bb
+            def absolute_transformation(self):return 'CPU_DOUBLE'
+        CpuClass.__module__=frames.MODULES[2]
+        snapshot=frames._descriptor_snapshot(CpuClass,frames.FIELDS)
+        self.assertTrue(frames._descriptors_unchanged(CpuClass,snapshot))
+        self.assertFalse(frames._native_getter(snapshot['mesh_bb']))
+        CpuClass.mesh_bb=property(lambda self:'REPLACED_BUT_FILE_BYTES_UNCHANGED')
+        self.assertFalse(frames._descriptors_unchanged(CpuClass,snapshot))
+        self.assertFalse(frames._live_authority(SimpleNamespace(node_class=CpuClass,node_descriptors=snapshot)))
     def test_parent_actual_exit_pid_source_and_descriptor_links_are_mandatory(self):
         metadata,launch=descriptor_documents();self.assertTrue(frames.validate_descriptor_documents(metadata,launch))
         for key,value in [('actual_returncode',1),('owned_pid_absent',False),('pid',42),('source_sha256','b'*64),('review_sha256','c'*64)]:
@@ -160,17 +196,17 @@ class DescriptorProof(unittest.TestCase):
                 path=folder/str(i);path.write_bytes(('CPU_MODULE_'+name).encode());module=ModuleType(name);module.__file__=str(path)
                 files[name]=dict(available=True,path=str(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest());cache[name]=module
             cache['habitat_sim'].__version__='0.3.3';metadata,launch=descriptor_documents(files)
-            proof=frames.verify_loaded_descriptor_binding(metadata,launch,module_cache=cache,runtime_version=(3,9))
-            self.assertEqual(set(proof.records),set(frames.MODULES))
-            self.assertEqual(proof.proof_links['actual_parent_returncode'],0)
-            with self.assertRaisesRegex(ValueError,'native3.9'):frames.verify_loaded_descriptor_binding(metadata,launch,module_cache=cache,runtime_version=(3,12))
+            proof=frames.check_loaded_descriptor_inputs(metadata,launch,module_cache=cache,runtime_version=(3,9))
+            self.assertEqual(set(proof['records']),set(frames.MODULES));self.assertFalse(proof['native_authority'])
+            self.assertFalse(frames._live_authority(proof))
+            with self.assertRaisesRegex(ValueError,'native3.9'):frames.check_loaded_descriptor_inputs(metadata,launch,module_cache=cache,runtime_version=(3,12))
             cache['habitat_sim'].__version__='CHANGED'
-            with self.assertRaisesRegex(ValueError,'version changed'):frames.verify_loaded_descriptor_binding(metadata,launch,module_cache=cache,runtime_version=(3,9))
+            with self.assertRaisesRegex(ValueError,'version changed'):frames.check_loaded_descriptor_inputs(metadata,launch,module_cache=cache,runtime_version=(3,9))
             cache['habitat_sim'].__version__='0.3.3';cache[frames.MODULES[-1]].__file__=str(folder/'wrong-path')
-            with self.assertRaisesRegex(ValueError,'path changed'):frames.verify_loaded_descriptor_binding(metadata,launch,module_cache=cache,runtime_version=(3,9))
+            with self.assertRaisesRegex(ValueError,'path changed'):frames.check_loaded_descriptor_inputs(metadata,launch,module_cache=cache,runtime_version=(3,9))
             cache[frames.MODULES[-1]].__file__=str(path)
             path.write_bytes(b'changed')
-            with self.assertRaisesRegex(ValueError,'bytes changed'):frames.verify_loaded_descriptor_binding(metadata,launch,module_cache=cache,runtime_version=(3,9))
+            with self.assertRaisesRegex(ValueError,'bytes changed'):frames.check_loaded_descriptor_inputs(metadata,launch,module_cache=cache,runtime_version=(3,9))
         finally:shutil.rmtree(folder)
 
 

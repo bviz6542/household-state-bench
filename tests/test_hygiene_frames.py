@@ -13,13 +13,13 @@ class HygieneFrameWrapperTests(unittest.TestCase):
     def test_frame_without_validated_authored_marker_refuses_tool(self):
         raw=dict(status='FRAME_BOUND',FRAME_BOUND=True,anchor_ready=False,anchor_errors=['tip outside'])
         with patch('household_state_bench.hygiene_frames.measure_native_mesh_frame',return_value=raw):
-            with self.assertRaisesRegex(FrameBindingError,'tip outside'):
+            with self.assertRaises(FrameBindingError):
                 measure_native_frame(object(),b'CPU_DOUBLE',anchors={'tip':[0,1,0]})
-    def test_valid_frame_or_markerless_fixture_does_not_fabricate_new_status(self):
+    def test_injected_frame_flags_or_markerless_fixture_cannot_fabricate_live_authority(self):
         for anchors,ready in [({'tip':[0,0,0]},True),({'tip':None},False)]:
             raw=dict(status='FRAME_BOUND',FRAME_BOUND=True,anchor_ready=ready)
             with patch('household_state_bench.hygiene_frames.measure_native_mesh_frame',return_value=raw):
-                self.assertIs(measure_native_frame(object(),b'CPU_DOUBLE',anchors=anchors),raw)
+                with self.assertRaises(FrameBindingError):measure_native_frame(object(),b'CPU_DOUBLE',anchors=anchors)
 
 
 if __name__=='__main__':unittest.main()

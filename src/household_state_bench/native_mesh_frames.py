@@ -6,12 +6,15 @@ nodes are retained; no index, expected rotation or minimum-error tie break is
 used. This is visual-frame/AABB evidence, not physical contact/collision proof.
 """
 import hashlib
+import copy
 import inspect
 import json
 import math
 from pathlib import Path
 import struct
 import sys
+import weakref
+from types import MappingProxyType
 
 from .geometry_inspection import bounds, identity, inspect_mesh, multiply, transform, trs_matrix
 
@@ -72,21 +75,38 @@ def validate_descriptor_documents(metadata,launch):
     return True
 
 
+_LIVE_SEAL=object()
+_VERIFIED_TOKENS=weakref.WeakSet()
+_LIVE_FRAME_RESULTS={}
+OBJECT_FIELDS=('object_id','transformation','root_scene_node','visual_scene_nodes')
+
+
 class _VerifiedDescriptorBinding:
-    def __init__(self,records,class_module,proof_links=None):
-        self.records=records;self.class_module=class_module;self.proof_links=proof_links or {}
+    """In-process production capability; document/CPU checks cannot mint it."""
+    __slots__=('_records','class_module','_proof_links','_seal','_modules','node_class','node_descriptors','object_class','object_descriptors','__weakref__')
+    def __init__(self,records,class_module,*,_seal=None,proof_links=None,modules=None,node_class=None,node_descriptors=None,object_class=None,object_descriptors=None):
+        if _seal is not _LIVE_SEAL:raise ValueError('Only the actual loaded-SDK verifier can create live authority')
+        values=dict(_records=copy.deepcopy(records),class_module=class_module,_proof_links=copy.deepcopy(proof_links or {}),
+            _seal=_seal,_modules=tuple(modules or ()),node_class=node_class,node_descriptors=MappingProxyType(dict(node_descriptors or {})),
+            object_class=object_class,object_descriptors=MappingProxyType(dict(object_descriptors or {})))
+        for key,value in values.items():object.__setattr__(self,key,value)
+    def __setattr__(self,name,value):raise TypeError('SDK binding capability is immutable')
+    @property
+    def records(self):return copy.deepcopy(self._records)
+    @property
+    def proof_links(self):return copy.deepcopy(self._proof_links)
 
 
-def verify_loaded_descriptor_binding(metadata,launch,*,module_cache=None,runtime_version=None):
-    """Hash the exact three current SDK files once, after imports but before Env.
+def check_loaded_descriptor_inputs(metadata,launch,*,module_cache,runtime_version):
+    """Diagnostic-only document/file checks, with explicit CPU fixture inputs.
 
-    Optional module/version injection is for CPU doubles only. Production callers
-    use the actual sys.modules and interpreter. No SDK/model import is performed.
+    A successful check has no native authority and returns no live capability.
+    This function does not import an SDK or create a class/node/environment.
     """
     validate_descriptor_documents(metadata,launch)
-    if tuple(sys.version_info[:2] if runtime_version is None else runtime_version)!=(3,9):
+    if tuple(runtime_version)!=(3,9):
         raise ValueError('Live SDK check requires the native3.9 interpreter')
-    cache=sys.modules if module_cache is None else module_cache;records={}
+    cache=module_cache;records={}
     for name in MODULES:
         if name not in cache:raise ValueError('Expected SDK module is not actually loaded: '+name)
         actual=inspect.getattr_static(cache[name],'__file__',None);expected=metadata['module_files'][name]
@@ -97,9 +117,72 @@ def verify_loaded_descriptor_binding(metadata,launch,*,module_cache=None,runtime
         records[name]=dict(path=str(Path(actual).resolve()),sha256=digest,bytes=Path(actual).stat().st_size)
     if inspect.getattr_static(cache['habitat_sim'],'__version__',None)!=metadata['module_version']:
         raise ValueError('Loaded SDK version changed')
-    return _VerifiedDescriptorBinding(records,metadata['scene_node_class_module'],dict(
-        preflight_pid=metadata['pid'],source_sha256=metadata['source_sha256'],review_sha256=launch['review_sha256'],
-        actual_parent_returncode=launch['actual_returncode'],owned_pid_absent=launch['owned_pid_absent']))
+    return dict(status='DESCRIPTOR_INPUTS_MATCHED_DIAGNOSTIC_ONLY',native_authority=False,records=records)
+
+
+def _descriptor_snapshot(cls,names):return {name:inspect.getattr_static(cls,name) for name in names}
+
+
+def _descriptors_unchanged(cls,snapshot):
+    return all(inspect.getattr_static(cls,name,None) is descriptor for name,descriptor in snapshot.items())
+
+
+def _native_getter(descriptor):
+    # Native pybind properties expose C-backed getters, not arbitrary Python
+    # functions with a forged SDK __module__ string. This is not a sandbox
+    # against arbitrary Python memory/module mutation by trusted source code.
+    getter=descriptor.fget if isinstance(descriptor,property) else descriptor
+    return getter is not None and not inspect.isfunction(getter) and not hasattr(getter,'__code__')
+
+
+def verify_loaded_descriptor_binding(metadata,launch):
+    """Production-only current SDK class/descriptor capability, before Env.
+
+    There are deliberately no injected module/runtime arguments. CPU callers use
+    check_loaded_descriptor_inputs, which can never mint FRAME_BOUND authority.
+    """
+    checked=check_loaded_descriptor_inputs(metadata,launch,module_cache=sys.modules,runtime_version=sys.version_info[:2])
+    modules=tuple(sys.modules[name] for name in MODULES)
+    node_class=inspect.getattr_static(modules[1],'SceneNode')
+    if not isinstance(node_class,type) or node_class is not inspect.getattr_static(modules[2],'SceneNode'):
+        raise ValueError('Current scene and native-extension SceneNode exports differ')
+    if inspect.getattr_static(node_class,'__module__',None)!=metadata['scene_node_class_module']:
+        raise ValueError('Current SceneNode class origin differs')
+    node_descriptors=_descriptor_snapshot(node_class,FIELDS)
+    for name,value in node_descriptors.items():
+        saved=metadata['descriptor_availability'][name]
+        signature=type(value).__module__+'.'+type(value).__qualname__
+        if signature!=saved.get('descriptor_type') or getattr(value,'__doc__',None)!=saved.get('docstring') or inspect.isdatadescriptor(value)!=saved.get('data_descriptor') or inspect.ismethoddescriptor(value)!=saved.get('method_descriptor') or not hasattr(value,'__get__') or not _native_getter(value):
+            raise ValueError('Current SceneNode descriptor contract differs: '+name)
+    object_class=inspect.getattr_static(modules[2],'ManagedRigidObject')
+    if not isinstance(object_class,type) or inspect.getattr_static(object_class,'__module__',None)!=metadata['scene_node_class_module']:
+        raise ValueError('Actual native ManagedRigidObject export required')
+    object_descriptors=_descriptor_snapshot(object_class,OBJECT_FIELDS)
+    if not all(_native_getter(value) and hasattr(value,'__get__') for value in object_descriptors.values()):
+        raise ValueError('Actual native object descriptor getters required')
+    token=_VerifiedDescriptorBinding(checked['records'],metadata['scene_node_class_module'],_seal=_LIVE_SEAL,
+        proof_links=dict(preflight_pid=metadata['pid'],source_sha256=metadata['source_sha256'],review_sha256=launch['review_sha256'],
+            actual_parent_returncode=launch['actual_returncode'],owned_pid_absent=launch['owned_pid_absent']),
+        modules=modules,node_class=node_class,node_descriptors=node_descriptors,object_class=object_class,object_descriptors=object_descriptors)
+    _VERIFIED_TOKENS.add(token)
+    return token
+
+
+def _live_authority(binding):
+    if type(binding) is not _VerifiedDescriptorBinding or binding not in _VERIFIED_TOKENS or getattr(binding,'_seal',None) is not _LIVE_SEAL or tuple(sys.version_info[:2])!=(3,9):return False
+    try:
+        if any(sys.modules.get(name) is not module for name,module in zip(MODULES,binding._modules)):return False
+        if inspect.getattr_static(binding._modules[1],'SceneNode',None) is not binding.node_class or inspect.getattr_static(binding._modules[2],'SceneNode',None) is not binding.node_class:return False
+        if inspect.getattr_static(binding._modules[2],'ManagedRigidObject',None) is not binding.object_class:return False
+        return _descriptors_unchanged(binding.node_class,binding.node_descriptors) and _descriptors_unchanged(binding.object_class,binding.object_descriptors)
+    except (AttributeError,TypeError,ValueError):return False
+
+
+def _read_descriptor(instance,name,binding,*,object_field=False):
+    cls=binding.object_class if object_field else binding.node_class
+    if type(instance) is not cls:raise ValueError('Live object/node is not the exact verified native class')
+    descriptors=binding.object_descriptors if object_field else binding.node_descriptors
+    return descriptors[name].__get__(instance,cls)
 
 
 def native_rows(matrix):
@@ -163,25 +246,27 @@ def _read_range(value):
     return _json_safe(out)
 
 
-def _absolute(node):
-    value=node.absolute_transformation
+def _absolute(node,binding=None):
+    value=node.absolute_transformation if binding is None else _read_descriptor(node,'absolute_transformation',binding)
     return native_rows(value() if callable(value) else value)
 
 
-def _node_metadata(node,root):
+def _node_metadata(node,root,binding=None):
     row=dict(python_identity=id(node),python_type=type(node).__module__+'.'+type(node).__qualname__)
     try:
-        parent=node.parent;row['parent']=dict(available=True,python_identity=id(parent) if parent is not None else None,
+        parent=node.parent if binding is None else _read_descriptor(node,'parent',binding)
+        row['parent']=dict(available=True,python_identity=id(parent) if parent is not None else None,
             python_type=type(parent).__module__+'.'+type(parent).__qualname__ if parent is not None else None)
     except (AttributeError,TypeError,ValueError,RuntimeError) as error:row['parent']=dict(available=False,error=repr(error))
     for key in ('id','type'):
         try:
-            value=getattr(node,key);row[key]=dict(available=True,value=int(value) if isinstance(value,int) else str(value))
+            value=_read_descriptor(node,key,binding) if binding is not None and key in FIELDS else getattr(node,key)
+            row[key]=dict(available=True,value=int(value) if isinstance(value,int) else str(value))
         except (AttributeError,TypeError,ValueError,RuntimeError) as error:row[key]=dict(available=False,error=repr(error))
     for key in ('mesh_bb','cumulative_bb'):
-        try:row[key]=_read_range(getattr(node,key))
+        try:row[key]=_read_range(getattr(node,key) if binding is None else _read_descriptor(node,key,binding))
         except (AttributeError,TypeError,ValueError,RuntimeError) as error:row[key]=dict(available=False,error=repr(error))
-    try:row['world_rows']=_absolute(node)
+    try:row['world_rows']=_absolute(node,binding)
     except (AttributeError,TypeError,ValueError,RuntimeError) as error:row['world_error']=repr(error)
     # Python wrapper identity is deliberately required. Native IDs/repr strings
     # are recorded for diagnosis, never substituted as an ownership shortcut.
@@ -190,7 +275,7 @@ def _node_metadata(node,root):
         for unused in range(128):
             if current is root:row['parent_chain_reaches_object_root']=True;break
             if id(current) in seen:raise ValueError('Cyclic native parent chain')
-            seen.add(id(current));parent=current.parent
+            seen.add(id(current));parent=current.parent if binding is None else _read_descriptor(current,'parent',binding)
             chain.append(dict(python_identity=id(current),parent_python_identity=id(parent) if parent is not None else None))
             if parent is None:raise ValueError('Native visual node is not below object root')
             current=parent
@@ -201,17 +286,31 @@ def _node_metadata(node,root):
     return row
 
 
-def collect_native_mesh_observation(obj):
-    """Only read one live object's SDK-owned node list; no pose writes or steps."""
-    d=dict(node_ownership_source='obj.visual_scene_nodes',root_source='obj.root_scene_node',nodes=[],collection_errors=[])
+def collect_native_mesh_observation(obj,*,descriptor_binding=None):
+    """Read-only capture, with explicit diagnostic versus actual live authority.
+
+    The diagnostic path accepts CPU doubles but never produces live authority.
+    The production path reads verified descriptors from exact actual SDK classes.
+    """
+    live=descriptor_binding is not None
+    d=dict(node_ownership_source='obj.visual_scene_nodes',root_source='obj.root_scene_node',nodes=[],collection_errors=[],
+        collection_mode='UNVERIFIED_DIAGNOSTIC_ONLY')
     try:
-        if type(obj.object_id) is not int:raise ValueError('Actual native integer object ID required')
-        d['native_object_id']=obj.object_id;d['object_python_type']=type(obj).__module__+'.'+type(obj).__qualname__
-        d['body_world_rows']=native_rows(obj.transformation)
-        root=obj.root_scene_node;d['root']=_node_metadata(root,root)
-        nodes=list(obj.visual_scene_nodes);d['native_visual_node_count']=len(nodes)
+        if live and not _live_authority(descriptor_binding):raise ValueError('Actual current SDK class/descriptor capability required')
+        def field(name):return _read_descriptor(obj,name,descriptor_binding,object_field=True) if live else getattr(obj,name)
+        native_id=field('object_id')
+        if type(native_id) is not int:raise ValueError('Actual native integer object ID required')
+        d['native_object_id']=native_id;d['object_python_type']=type(obj).__module__+'.'+type(obj).__qualname__
+        d['body_world_rows']=native_rows(field('transformation'))
+        root=field('root_scene_node');d['root']=_node_metadata(root,root,descriptor_binding)
+        nodes=list(field('visual_scene_nodes'));d['native_visual_node_count']=len(nodes)
         for i,node in enumerate(nodes):
-            row=_node_metadata(node,root);row['index']=i;d['nodes'].append(row)
+            if live and type(node) is not descriptor_binding.node_class:raise ValueError('SDK visual list contains an unverified node class')
+            row=_node_metadata(node,root,descriptor_binding);row['index']=i;d['nodes'].append(row)
+        if live:
+            if type(root) is not descriptor_binding.node_class or not _live_authority(descriptor_binding):raise ValueError('Actual native class/descriptor contract changed during collection')
+            d['collection_mode']='LIVE_SDK_CLASS_DESCRIPTOR_BOUND'
+            d['live_descriptor_python_identities']={name:id(value) for name,value in descriptor_binding.node_descriptors.items()}
     except (AttributeError,TypeError,ValueError,RuntimeError) as error:d['collection_errors'].append(repr(error))
     return _json_safe(d)
 
@@ -245,11 +344,15 @@ def _bounds_error(actual,expected):
     return max(abs(actual[k][i]-expected[n][i]) for k,n in (('bounds_min','min'),('bounds_max','max')) for i in range(3))
 
 
-def evaluate_native_mesh_observation(observation,mesh_bytes,*,anchors=None,template_attributes=None,descriptor_binding=None):
-    """Retain all candidates; a unique AABB match alone remains non-actionable."""
+def evaluate_native_mesh_observation(observation,mesh_bytes,*,anchors=None,template_attributes=None):
+    """Pure diagnostic geometry evaluation: it can never mint native authority.
+
+    Even a parsed observation claiming a live collection remains candidate-only.
+    Only measure_native_mesh_frame's actual live class/descriptor path promotes.
+    """
     d=dict(status='RAW_ONLY',FRAME_BOUND=False,anchor_ready=False,observation=observation,
            source_mesh_sha256=hashlib.sha256(mesh_bytes).hexdigest(),template_attributes=template_attributes or {},
-           candidates=[],rejected_candidates=[],physical_contact_validated=False,anchors={},
+           candidates=[],rejected_candidates=[],physical_contact_validated=False,anchors={},native_authority=False,
            matrix_tolerance=MATRIX_TOLERANCE,bounds_tolerance_m=BOUNDS_TOLERANCE_M)
     try:
         source,frames=_source_geometry(mesh_bytes);d['source_node_local_frames']=frames
@@ -296,17 +399,9 @@ def evaluate_native_mesh_observation(observation,mesh_bytes,*,anchors=None,templ
         if len(matches)>1:d['status']='AMBIGUOUS_NATIVE_M';return _json_safe(d)
         d['status']='UNIQUE_BOUNDS_CONSISTENT_CANDIDATE';chosen=matches[0]['body_from_authored_mesh_rows']
         d['candidate_body_from_authored_mesh_rows']=chosen
-        if descriptor_binding is None:
-            d['frame_gate_failure']='API_METADATA_UNSUPPORTED';d['failure']='No actual current SDK/parent-exit binding proof';return _json_safe(d)
-        if not isinstance(descriptor_binding,_VerifiedDescriptorBinding):raise ValueError('Verified current SDK descriptor binding required')
-        d['selected_sdk_module_files']=descriptor_binding.records
-        d['actual_descriptor_parent_link']=descriptor_binding.proof_links
-        if not root.get('python_type','').startswith(descriptor_binding.class_module+'.') or root.get('type',{}).get('available') is not True:
-            raise ValueError('Actual object root type differs from the verified SDK SceneNode binding')
+        if root.get('type',{}).get('available') is not True:raise ValueError('Object root type metadata unavailable')
         rows=observation['nodes'];render=[]
         for row in rows:
-            if not row.get('python_type','').startswith(descriptor_binding.class_module+'.'):
-                raise ValueError('Live node class differs from verified installed SceneNode module')
             role=row.get('mesh_bb',{}).get('classification')
             if role=='GEOMETRY_BEARING':render.append(row)
             elif role!='STRUCTURAL_EMPTY':raise ValueError('Actual own mesh_bb role is missing or ambiguous')
@@ -320,31 +415,61 @@ def evaluate_native_mesh_observation(observation,mesh_bytes,*,anchors=None,templ
         d['aggregate_own_mesh_bounds_in_root']=aggregate;d['aggregate_vs_root_max_error_m']=_bounds_error(aggregate,root_box)
         if d['aggregate_vs_root_max_error_m']>BOUNDS_TOLERANCE_M:
             d['status']='UNSUPPORTED_DRAWABLE_FRAME_BINDING';d['failure']='Actual own-drawable aggregate bounds contradict actual root bounds';return _json_safe(d)
-        d.update(status='FRAME_BOUND',FRAME_BOUND=True,body_from_authored_mesh_rows=chosen,
-            scope='Unique measured rigid map + actual SDK-owned drawable/root AABB consistency, not contact or collision-buffer proof')
+        d.update(candidate_consistency_verified=True,
+            scope='Diagnostic candidate geometry/AABB consistency only; not native FRAME_BOUND or an action target')
+        d['candidate_anchors']={}
         anchor_errors=[]
         for name,point in (anchors or {}).items():
             if point is None:continue
-            row=dict(authored_mesh_point_m=point,inside_native_visual_aabb=False);d['anchors'][name]=row
+            row=dict(authored_mesh_point_m=point,inside_native_visual_aabb=False);d['candidate_anchors'][name]=row
             if not isinstance(point,(list,tuple)) or len(point)!=3 or any(type(x) not in (int,float) or not math.isfinite(x) for x in point):
                 anchor_errors.append('Finite authored xyz anchor required: '+name);continue
             q=transform(point,chosen);qroot=transform(q,root_from_body)
             row.update(measured_body_point_m=q,measured_root_point_m=qroot,inside_native_visual_aabb=all(root_box['min'][i]-BOUNDS_TOLERANCE_M<=qroot[i]<=root_box['max'][i]+BOUNDS_TOLERANCE_M for i in range(3)))
             if not row['inside_native_visual_aabb']:anchor_errors.append('Authored anchor outside actual native visual AABB: '+name)
-        d['anchor_errors']=anchor_errors;d['anchor_ready']=bool(d['anchors']) and not anchor_errors
+        d['candidate_anchor_errors']=anchor_errors;d['candidate_anchor_ready']=bool(d['candidate_anchors']) and not anchor_errors
         return _json_safe(d)
     except (AttributeError,KeyError,TypeError,ValueError,RuntimeError,IndexError,struct.error) as error:
         d.update(status='API_METADATA_UNSUPPORTED',FRAME_BOUND=False,anchor_ready=False,failure=repr(error));return _json_safe(d)
 
 
+class _LiveFrameBinding(dict):
+    __slots__=('_live_sdk_binding','_accepted_anchors','__weakref__')
+    def __init__(self,data,binding,*,_seal=None):
+        if _seal is not _LIVE_SEAL or not _live_authority(binding):raise ValueError('Actual live SDK collection authority required')
+        super().__init__(data);object.__setattr__(self,'_live_sdk_binding',binding)
+        accepted={name:tuple(row['measured_body_point_m']) for name,row in data.get('anchors',{}).items()} if data.get('anchor_ready') is True else {}
+        object.__setattr__(self,'_accepted_anchors',MappingProxyType(accepted))
+    def __setattr__(self,name,value):raise TypeError('Live frame capability fields are immutable')
+
+
+def is_live_frame_binding(value):
+    saved=_LIVE_FRAME_RESULTS.get(id(value))
+    return type(value) is _LiveFrameBinding and saved is not None and saved() is value and _live_authority(getattr(value,'_live_sdk_binding',None))
+
+
 def measure_native_mesh_frame(obj,mesh_bytes,*,anchors=None,template_attributes=None,descriptor_binding=None):
-    return evaluate_native_mesh_observation(collect_native_mesh_observation(obj),mesh_bytes,anchors=anchors,
-        template_attributes=template_attributes,descriptor_binding=descriptor_binding)
+    observation=collect_native_mesh_observation(obj,descriptor_binding=descriptor_binding)
+    result=evaluate_native_mesh_observation(observation,mesh_bytes,anchors=anchors,template_attributes=template_attributes)
+    if descriptor_binding is None:
+        result['frame_gate_failure']='API_METADATA_UNSUPPORTED';return result
+    if not _live_authority(descriptor_binding) or observation.get('collection_mode')!='LIVE_SDK_CLASS_DESCRIPTOR_BOUND' or observation.get('collection_errors'):
+        result.update(status='API_METADATA_UNSUPPORTED',failure='Actual live class/descriptor collection authority unavailable');return result
+    if result.get('candidate_consistency_verified') is not True:return result
+    result.update(status='FRAME_BOUND',FRAME_BOUND=True,native_authority=True,
+        body_from_authored_mesh_rows=result['candidate_body_from_authored_mesh_rows'],
+        anchors=result['candidate_anchors'],anchor_errors=result['candidate_anchor_errors'],anchor_ready=result['candidate_anchor_ready'],
+        selected_sdk_module_files=descriptor_binding.records,actual_descriptor_parent_link=descriptor_binding.proof_links,
+        scope='Actual live native class/descriptor collection plus unique visual/root AABB binding; not contact/collision-buffer proof')
+    accepted=_LiveFrameBinding(result,descriptor_binding,_seal=_LIVE_SEAL)
+    key=id(accepted)
+    _LIVE_FRAME_RESULTS[key]=weakref.ref(accepted,lambda ref,registry=_LIVE_FRAME_RESULTS,key=key:registry.pop(key,None))
+    return accepted
 
 
 def bound_anchor(binding,name):
-    if binding.get('status')!='FRAME_BOUND' or binding.get('FRAME_BOUND') is not True or binding.get('anchor_ready') is not True:
+    if not is_live_frame_binding(binding) or binding.get('status')!='FRAME_BOUND' or binding.get('FRAME_BOUND') is not True or binding.get('anchor_ready') is not True:
         raise ValueError('Actual FRAME_BOUND and validated anchors required before tool motion')
     row=binding['anchors'][name]
     if row.get('inside_native_visual_aabb') is not True:raise ValueError('Anchor is outside accepted native visual bounds')
-    return list(row['measured_body_point_m'])
+    return list(binding._accepted_anchors[name])

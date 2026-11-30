@@ -34,6 +34,33 @@ def add_public_region_anchors(capture, world):
     return result
 
 
+def export_decision_input(sample, capture, current, world, *, condition, protocol_version,
+                          frame_provenance=None, font_path=None):
+    """Export the real input and keep diagnostic provenance in a sidecar.
+
+    The exporter receives only its existing camera/source/ACK provenance keys.
+    Full native-assistance provenance is saved after that validation succeeds,
+    before any caller can send an HTTP request. It is not model prompt content.
+    """
+    from pathlib import Path
+    from .family_visualization import export_model_input_sample
+    prepared=dict(current)
+    assistance=None
+    if condition=='native_state_diagnostic':
+        from .family_observable_state import native_current_state_facts
+        assistance=native_current_state_facts(world)
+        prepared['current_objects']=assistance['current_objects']
+        prepared['captions']=list(current.get('captions',[]))+[
+            'PRIVILEGED CURRENT-STATE DIAGNOSTIC: native measurements, not vision predictions; no future human plan.']
+    receipt=export_model_input_sample(sample,capture,prepared,condition=condition,font_path=font_path,
+        protocol_version=protocol_version,frame_provenance=frame_provenance)
+    if assistance is not None:
+        with (Path(sample)/'native_state_provenance.json').open('x',encoding='utf-8')as stream:
+            json.dump(assistance['provenance'],stream,indent=2,ensure_ascii=False,allow_nan=False)
+            stream.write('\n')
+    return receipt
+
+
 class FamilyQwenEvaluation(FamilyReference):
     def __init__(self, world, client, private_policy, max_seconds, *, condition='identity_captioned',
                  max_decisions=64, wait_seconds=1.):
@@ -73,7 +100,6 @@ class FamilyQwenEvaluation(FamilyReference):
                               'Closed-bag contents are a semantic packing abstraction.'],current_objects=[])
 
     def decide_robot(self):
-        from .family_visualization import export_model_input_sample
         w=self.w
         if len(self.decisions)>=self.max_decisions:raise DecisionLimitReached('Declared model decision budget exhausted')
         analysis=self.immediate_help_context()
@@ -83,14 +109,8 @@ class FamilyQwenEvaluation(FamilyReference):
         current=self.public_current()
         provenance={'source_run_id':w.out.name,'source_frame_id':w.frames,
                     'camera_metadata':capture['cameras'],'ack_record_path':'robot_feedback.json'}
-        if self.condition=='native_state_diagnostic':
-            from .family_observable_state import native_current_state_facts
-            assistance=native_current_state_facts(w)
-            current['current_objects']=assistance['current_objects']
-            current['captions'].append('PRIVILEGED CURRENT-STATE DIAGNOSTIC: object positions, tagged support and actual grasp ownership are native measurements, not vision predictions. No future human plan is supplied.')
-            provenance['state_assistance']=assistance['provenance']
-        export_model_input_sample(sample,capture,current,condition=self.condition,font_path=w.font,protocol_version=self.protocol_version,
-            frame_provenance=provenance)
+        export_decision_input(sample,capture,current,w,condition=self.condition,font_path=w.font,
+            protocol_version=self.protocol_version,frame_provenance=provenance)
         self.request_attempts+=1
         record=self.client.choose(sample,self.feedback,self.protocol)
         self.require(float(w.sim.get_world_time())==before,'Native clock advanced during paused inference')

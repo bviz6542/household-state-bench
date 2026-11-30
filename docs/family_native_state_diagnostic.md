@@ -1,6 +1,7 @@
 # Current-state diagnostic after the first Qwen pilot
 
-**Prepared, not yet run.** The image-based pilot completed 192 calls and 0/3 tasks.
+**The corrected diagnostic v2 is executing; no completed task outcome is registered yet.**
+The image-based pilot completed 192 calls and 0/3 tasks.
 This next condition tests whether clearer current state helps recover from the
 observed incompatible input queues. It is a **privileged diagnostic**, not a
 visual-caption baseline, learned policy, reward improvement or generalization result.
@@ -21,10 +22,10 @@ omitted without listing their hidden IDs, count or reason. The complete static
 action grammar remains available; no hidden-state action mask is added.
 
 The declared configuration is
-`configs/family_qwen_state_diagnostic_v1.example.json`: same checkpoint and actual
+`configs/family_qwen_state_diagnostic_v2.example.json`: same checkpoint and actual
 GPU-tested runtime, same three authored human policies, 64 choices / 500 native
-seconds, fresh seeds 104610041–104610043, separate output
-`outputs/family_qwen27b_state_diagnostic_v1`. The controller pins 20 execution/input
+seconds, fresh seeds 104610051–104610053, separate output
+`outputs/family_qwen27b_state_diagnostic_v2`. The controller pins 20 execution/input
 files, including the new helper and both v3 protocol copies. No optimizer is used.
 
 Launch only on Pro6000 GPU0 through the common controller/lock after other owned
@@ -39,3 +40,15 @@ saved v4 pilot. Inspect initial raw-image/layout hashes for correspondence;
 fresh seeds and three examples do not establish a statistical effect. Report
 privileged assistance separately in every result table and retain the original
 image-only outcomes. This document is not a result receipt.
+
+The [v1 infrastructure attempt](evidence/family_state_diagnostic_v1_infrastructure/summary.json)
+stopped before inference, with **zero model calls**, because the native adapter passed an
+unrecognized assistance-provenance field to the strict sample exporter. Its
+source, seed104610041, model startup and owned cleanup are preserved; the other
+two planned seeds were not launched. This is not a diagnostic task failure.
+The corrected adapter keeps the provenance whitelist unchanged and writes
+`native_state_provenance.json` separately after successful input export and
+before HTTP inference. Three CPU integration tests exercise the real V3 exporter,
+native-world double and request builder together, including continued rejection
+of unknown provenance. V2 is a separate run with fresh seeds; no failed output
+directory or input sample is overwritten.

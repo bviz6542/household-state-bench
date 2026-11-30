@@ -90,7 +90,7 @@ ACK assistance, not pure RGB-only perception tests. Supplying a later bag's
 item may be useful staging; only the actual blocked queue and subsequent trace
 justify an observed recovery-failure description.
 
-## Actual launch, results pending
+## Actual launch and completed result
 
 The separate controller started on Pro6000 GPU0 after the diagnostic's parent
 and server exited and its kernel lock was released. Its owned model server
@@ -99,6 +99,8 @@ exported request were inspected: v4 `identity_captioned`, three image groups,
 both public rules present, no native-state text, `privileged_current_state=false`.
 The [original launch manifest](evidence/family_public_rules_v1_launch/launch_evidence_manifest.json)
 binds eight copied config/source/startup/input metadata files. PNGs and raw
-requests remain external. This is launch evidence, **not a completed task
-outcome**. Preserve the source snapshot and wait for the bounded three-case
-batch's actual summary before comparing results.
+requests remain external. These files establish launch rather than task success.
+The batch subsequently completed 192 actual calls and 0/3 tasks, with
+WAIT60/55/54 and rejections1/7/8, no invalid output. See the
+[separate result and limitations](family_public_rules_v1_results.md).
+Original launch and authoring snapshots remain unchanged.

@@ -32,8 +32,9 @@ The [primary scripted reference](docs/family_native_reference.md) completed all
 remains `native_ready=false`. The [image-based Qwen pilot](docs/family_qwen_pilot_v4_results.md)
 completed 192 calls and 0/3 tasks; a separate [privileged current-state diagnostic](docs/family_native_state_diagnostic_v2_results.md)
 also completed 192 calls and 0/3 tasks. No training occurred. A new
-[public-mechanics control](docs/family_public_mechanics_audit.md) tests two omitted
-global rules; running experiments are not completed results.
+[public-mechanics control](docs/family_public_rules_v1_results.md) also completed
+192 calls and 0/3 tasks. Together these are 576 evaluation calls, zero training;
+they are small diagnostic pilots, not general benchmark estimates.
 The experimental [Qwen adapter](docs/family_qwen_evaluation.md) and
 [three-pilot controller](docs/family_qwen_pilot.md) are source-available; actual
 the model download/runtime gates have passed and actual GPU inference is established. The earlier two-bin case and

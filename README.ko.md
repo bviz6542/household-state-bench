@@ -13,8 +13,9 @@
 일반 모델 릴리스는 `native_ready=false`다. [이미지 기반 Qwen pilot](docs/family_qwen_pilot_v4_results.md)은
 192회 추론·성공 0/3, 별도 [현재 native 상태 보조 진단](docs/family_native_state_diagnostic_v2_results.md)도
 192회·성공 0/3으로 끝났다. 두 조건의 합계 384회는 평가 호출이며 학습은 0회다.
-공통 규칙 누락을 확인해 [두 규칙만 공개하는 별도 대조실험](docs/family_public_mechanics_audit.md)을
-시작했다. 진행 중인 실행은 완료 결과로 세지 않는다.
+공통 규칙 누락을 확인해 [두 규칙만 공개한 별도 대조실험](docs/family_public_rules_v1_results.md)도
+192회·성공 0/3으로 완료했다. 세 조건 합계 576회 평가이며 학습은 0회다.
+작은 진단 실험으로 일반적인 벤치마크 성능을 추정할 수는 없다.
 [Qwen 평가 adapter](docs/family_qwen_evaluation.md)와 [세 정책 pilot controller](docs/family_qwen_pilot.md)는
 실험용 source와 검증된 모델·runtime을 사용하며 실제 GPU 추론이 확인됐다.
 과거 고정 순서 8개는 현재 실행 정책과 구분해 보존한다. 나머지 네 과제의 정의는 기존 상태로 보존한다.

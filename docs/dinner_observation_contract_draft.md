@@ -2,15 +2,19 @@
 
 **먼저 같은 냄비의 내용물이 조리 중과 완료 후 다르게 보이게 하고, 그 차이가 실제 입력 화면에서 읽히는지 확인한다.**
 그 다음에 Dinner Qwen 입력 프로토콜을 고정한다. 이 문서의 실행/입력 계약은 아직 제안이며,
-아래 CPU helper만 구현했다. 실제 native 실행기에 연결하지 않았다.
+아래 CPU helper를 구현하고 실제 이벤트 경계에 연결하는 소스를 준비했다.
+연결된 새 소스의 첫 native 검증 `dinner_v4_meal_cue_run04`를 시작했다
+(seed104620007, GPU0, native 90초 한도). 초기 장면과 실제 tick 진행을
+확인했으며 전체 완료·조리 전후 화면 가독성 검사는 아직 보류다.
 목표·11개 물체·토마토 두 개와 감자·5/4/8초·최종 여덟 식탁 물체는 바꾸지 않는다.
 새 deadline이나 수용량 제약도 추가하지 않는다. `native_ready=false`를 유지하며,
-이 문서 작성 중 추가 native 실행·모델 요청·학습은 모두 0회다. 기존 저녁상 Qwen 실행도 아직 0회다.
+기존 검증 run03 이후 추가 native 시도는 위 한 번이며 저녁상 모델 요청·학습은 0회다.
 
 ## 현재 실행에서 무엇이 빠졌는가
 
-[실행기](../src/household_state_bench/native_dinner_reference.py)의 `on_event`, 243–248행은
-`cooking_started`와 `meal_ready` 모두 `pot_food.set_filled(True, hot=True)`를 호출한다.
+검증된 run03의 동결된 `on_event`는 `cooking_started`와 `meal_ready` 모두
+`pot_food.set_filled(True, hot=True)`를 호출했다. 원본 source snapshot과
+[실행 freeze](evidence/dinner_v4_camera_run03/execution_freeze.json)는 보존한다.
 [기존 시각 helper](../vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v3.py)의
 `set_stage`, 106–115행도 `cooking`, `ready`, `served`를 같은 표현으로 연결한다.
 따라서 내부 `meal_ready`가 바뀌어도 화면의 음식 표현에는 완료를 구분하는 변화가 없다.
@@ -76,7 +80,11 @@ bird에서는 냄비가 매우 작고 후드의 가림이 있으며 robot 화면
 가짜 native 객체·행렬로 실행해 초기화 callback과 김 유지도 확인했다. 이는 native API·가림·실제 렌더링 검증이 아니다.
 audit의 단계/좌표는 **runner 전용이며 모델 입력이 아니다**.
 상태는 `UNVALIDATED_REQUIRES_NATIVE_RAW_THREE_VIEW_AND_ENCODED_REVIEW`다.
-기존 native 실행기·recorder·과제 정의·공통 코드·과거 증거는 수정하지 않았고 새 native/model 실행은 없다.
+CPU 검토 후 native 실행기에 `cooking_started → cooking`, `meal_ready → ready`,
+냄비의 성공적인 식탁 운반 ACK `transport_finished → served` 연결 소스를 준비했다.
+실제 ACK에 앞서 조리 완료를 표시하는 새 timer나 강제 성공 처리는 넣지 않았다.
+recorder·과제 정의·공통 코드·과거 증거는 보존했다. 새 연결의 native 시도는 위 run04이고
+아직 완주/가독성 검증 결과로 세지 않는다. 새 모델 실행은 없다.
 
 **필수 가독성 확인:** 전후 동일 카메라의 raw/encoded 프레임에서 변화가 구분되어야 한다.
 현재 human 작업 화면만으로 충분하다고 가정하지 않는다. 필요하면 task별 고정 bird 구도를

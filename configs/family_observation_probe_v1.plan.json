@@ -1,0 +1,228 @@
+{
+  "schema": "family_selected_observation_probe_plan_v1",
+  "status": "PROSPECTIVE_PLAN_ONLY_NOT_IMPLEMENTED_OR_RUN",
+  "model_requests": 0,
+  "runner_implemented": false,
+  "scope": "Six preselected final-decision inspection slots; descriptive selected-failure grounding probe, not task performance, causal attribution, RL, or benchmark/generalization evaluation.",
+  "source_repo": "/home/users/junwoojung/household-state-bench",
+  "selection": {
+    "decision_index": 63,
+    "decision_directory": "decisions/0063",
+    "expected_slots": 6,
+    "source_batches_must_be_finished": true,
+    "missing_selection_status": "SKIP",
+    "missing_selection_reason": "MISSING_NOT_SELECTED_INCOMPLETE",
+    "replacement_frame_allowed": false,
+    "missing_is_failed_answer": false,
+    "infrastructure_case_reason": "SKIP_INFRASTRUCTURE_NOT_COMPARABLE",
+    "note": "A source episode that finishes before decision63 is not forced to provide it; report only eligible cases and all skips."
+  },
+  "operator_only_cases": [
+    {
+      "case_id": "baseline_01_d63",
+      "source_run": "outputs/family_qwen27b_pilot_v4",
+      "source_input_protocol": "v2",
+      "episode": "episode_1_private_priority_01",
+      "decision_index": 63,
+      "resolution_status": "PENDING",
+      "image_sha256": null
+    },
+    {
+      "case_id": "baseline_02_d63",
+      "source_run": "outputs/family_qwen27b_pilot_v4",
+      "source_input_protocol": "v2",
+      "episode": "episode_2_private_priority_02",
+      "decision_index": 63,
+      "resolution_status": "PENDING",
+      "image_sha256": null
+    },
+    {
+      "case_id": "baseline_03_d63",
+      "source_run": "outputs/family_qwen27b_pilot_v4",
+      "source_input_protocol": "v2",
+      "episode": "episode_3_private_priority_03",
+      "decision_index": 63,
+      "resolution_status": "PENDING",
+      "image_sha256": null
+    },
+    {
+      "case_id": "public_rules_01_d63",
+      "source_run": "outputs/family_qwen27b_public_rules_v1",
+      "source_input_protocol": "v4",
+      "episode": "episode_1_private_priority_01",
+      "decision_index": 63,
+      "resolution_status": "PENDING",
+      "image_sha256": null
+    },
+    {
+      "case_id": "public_rules_02_d63",
+      "source_run": "outputs/family_qwen27b_public_rules_v1",
+      "source_input_protocol": "v4",
+      "episode": "episode_2_private_priority_02",
+      "decision_index": 63,
+      "resolution_status": "PENDING",
+      "image_sha256": null
+    },
+    {
+      "case_id": "public_rules_03_d63",
+      "source_run": "outputs/family_qwen27b_public_rules_v1",
+      "source_input_protocol": "v4",
+      "episode": "episode_3_private_priority_03",
+      "decision_index": 63,
+      "resolution_status": "PENDING",
+      "image_sha256": null
+    }
+  ],
+  "model_visible_input": {
+    "image_count": 3,
+    "image_order": [
+      "bird",
+      "human",
+      "robot"
+    ],
+    "image_source": "Exact selected model_images in original decision metadata.json; preserve original PNG bytes and SHA, including identity/region bird captions.",
+    "same_simulation_tick_required": true,
+    "decoded_movie_substitution_allowed": false,
+    "new_overlay_or_native_state_caption_allowed": false,
+    "static_context_source": "benchmark/scenarios/family_travel_packing_v2/inference_protocol_v4.json",
+    "static_fields_identical_across_all_cases": [
+      "public_mission",
+      "bag_assignments",
+      "object_ids",
+      "public_region_semantics",
+      "public_mechanics"
+    ],
+    "omit_original_action_selection_instructions": true,
+    "own_history": "Exact original selected request's last up-to-eight robot execution ACKs; cross-check pre-query events/feedback, never use final feedback file's last8.",
+    "case_ids_paths_policies_original_responses_outcomes_are_model_input": false,
+    "forbidden": [
+      "private human policy/order",
+      "future human action",
+      "semantic packed counts/membership",
+      "readiness GT",
+      "recommended recovery/RETURN advice",
+      "private decision contexts",
+      "scoring annotations"
+    ]
+  },
+  "fixed_instruction": "Observe the three current images in order bird, human, robot, with the shared public task context and your supplied actual past execution feedback. Answer only the four current-state questions as one JSON object. Identify what is visually supported now; do not infer hidden contents, readiness, future human order or a next action. Unknown and ambiguous answers are allowed. A partially occluded table does not imply it is empty. Report identifiable IDs only; a carried object merely passing near a table is not automatically on its surface.",
+  "questions": [
+    {
+      "key": "bag_on_pack_station",
+      "question": "Which bag IDs can you identify on the table labeled pack_station?",
+      "id_domain": "four public bag IDs",
+      "shape": {
+        "ids": [],
+        "status": "identified|none_visible|unknown|ambiguous",
+        "evidence_views": []
+      }
+    },
+    {
+      "key": "bags_on_ready_station",
+      "question": "Which bag IDs can you identify on the table labeled ready_station? This asks location, not hidden readiness.",
+      "id_domain": "four public bag IDs",
+      "shape": {
+        "ids": [],
+        "status": "identified|none_visible|unknown|ambiguous",
+        "evidence_views": []
+      }
+    },
+    {
+      "key": "loose_items_on_pack_station",
+      "question": "Which ordinary item IDs are visible on the pack_station table, excluding bags and objects visibly held by either partner?",
+      "id_domain": "twelve public ordinary item IDs",
+      "shape": {
+        "ids": [],
+        "status": "identified|none_visible|unknown|ambiguous",
+        "evidence_views": []
+      }
+    },
+    {
+      "key": "human_held_object",
+      "question": "What object ID is visibly held by the person? Use visibly_empty only when the relevant hands are visibly empty, otherwise unknown or ambiguous when identification is not supported.",
+      "id_domain": "public object IDs or null",
+      "shape": {
+        "id": null,
+        "status": "identified|visibly_empty|unknown|ambiguous",
+        "evidence_views": []
+      }
+    }
+  ],
+  "generation": {
+    "model": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "temperature": 0,
+    "top_p": 1,
+    "enable_thinking": false,
+    "max_tokens": 512,
+    "max_image_pixels": 1048576,
+    "one_query_per_eligible_case": true,
+    "retries_or_output_repair": false,
+    "action_dispatch_or_native_execution": false,
+    "execution_requires_resolved_source_and_annotation_manifest": true
+  },
+  "private_reference_binding": {
+    "model_input": false,
+    "input_instant": "Original sample metadata tick/native_time_seconds and ack_id before inference.",
+    "event_cutoff": "events.json[:metadata.ack_id]; ack_id is the pre-query ordered event-prefix length, not a feedback index. Tick-only cutoffs can include later same-tick actions and are not sufficient.",
+    "preferred_evidence": [
+      "same-case original camera metadata/identity projection",
+      "same-instant native fact sidecar/metadata if originally saved",
+      "unambiguous native event prefix plus original scene geometry",
+      "manual visual annotation with uncertainty"
+    ],
+    "no_new_simulated_state_or_cross_episode_native_facts": true,
+    "contexts_are_not_visibility_gt": [
+      "active_bag can remain active while the bag is carried",
+      "input_slots can contain inbound/reserved or human-held items",
+      "released_completed_bags do not establish visual identifiability",
+      "final cleanup hand state does not establish an earlier held ID"
+    ],
+    "occluded_or_ambiguous_native_truth": "Record as unscorable/uncertain for the visual question; do not force a hidden native fact into visible GT.",
+    "annotation_freeze": "Annotate before probe responses; blind original responses, policy IDs and final outcomes as practicable. Record evidence and uncertainty per question/object."
+  },
+  "source_resolution_after_completion": {
+    "status": "PENDING_NO_HASHES_INVENTED",
+    "resolved_manifest_is_new_file": true,
+    "plan_sha256": "Compute this immutable plan file's SHA in the separate resolved manifest, not a self-referential field.",
+    "static_protocol_sha256": null,
+    "per_case_sources": [
+      "controller_config.json",
+      "launch_freeze.json",
+      "result.json",
+      "owned_cleanup.json",
+      "decisions/0063/metadata.json",
+      "decisions/0063/prompt.txt",
+      "decisions/0063/inference_request.json",
+      "three exact selected model-image files",
+      "robot_feedback.json",
+      "events.json",
+      "initial_geometry.json",
+      "private_analysis/decision_contexts.json",
+      "same-case native_state_provenance.json if available"
+    ],
+    "record": [
+      "source file path/bytes/SHA",
+      "exact image order and dimensions",
+      "input tick/native time/ACK cutoff",
+      "exact matched prior ACK block",
+      "eligibility/skip reason",
+      "visual annotation file/SHA",
+      "probe request/response SHA after future execution"
+    ]
+  },
+  "descriptive_scoring": {
+    "categories": [
+      "CORRECT_EXPLICIT_OBSERVATION",
+      "INCORRECT_EXPLICIT_CLAIM",
+      "UNKNOWN_OR_ABSTENTION_ON_SCORABLE_QUESTION",
+      "UNSCORABLE_OCCLUDED_OR_AMBIGUOUS",
+      "FORMAT_ERROR"
+    ],
+    "unknown_is_format_error": false,
+    "count_missing_case_as_wrong": false,
+    "independence_unit": "selected frame/case; four answers are not independent task trials",
+    "report": "Raw case/question outputs, evidence, uncertainty and counts only; no benchmark success rate, confidence interval, causal attribution or RL/generalization claim."
+  },
+  "interpretation_limit": "Directly prompted state recognition can differ from spontaneous tracking during action selection. Correct answers do not prove the original WAIT was a planning error; incorrect/unknown answers in six selected final frames do not establish a general perception deficit."
+}

@@ -34,7 +34,7 @@ def _execute(args):
         _write_ellipsoid, _visual_object,
     )
     from partnr_bridge.dinner_visuals_v2 import set_two_hand_wash_pose,create_cutting_board,set_chop_work_pose
-    from partnr_bridge.dinner_visuals_v3 import PotMealVisual
+    from .dinner_meal_visual import create_dinner_meal_visual as PotMealVisual
     from partnr_bridge.dinner_containers_v2 import ContainerMotion,find_native_receptacle,get_stove_station,all_native_receptacles,receptacle_point
     from .dinner_workflow import DinnerWorkflow, DinnerConfig
     np.random.seed(args.seed % (2**32))
@@ -241,11 +241,14 @@ def _execute(args):
         elif event['type'] in ('chop_finished','chop_cancelled'):
             if pose:pose.restore();pose=None
         elif event['type']=='cooking_started':
-            pot_food.set_filled(True,hot=True)
+            pot_food.set_stage('cooking')
             stove_checks.append(dict(event='cooking_started',native_id=int(pot.object_id),on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)))
         elif event['type']=='meal_ready':
-            pot_food.set_filled(True,hot=True)
+            pot_food.set_stage('ready')
             stove_checks.append(dict(event='meal_ready',native_id=int(pot.object_id),on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)))
+        elif (event['type']=='transport_finished' and event.get('succeeded') is True
+              and event.get('object_id')=='meal_pot' and event.get('destination')=='dining_table'):
+            pot_food.set_stage('served')
     def ensure_work_grasp(name):
         obj=objects[name];gm=sim.agents_mgr[1].grasp_mgr
         if gm.is_grasped:

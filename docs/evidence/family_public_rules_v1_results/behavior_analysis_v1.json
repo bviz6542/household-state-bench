@@ -1,0 +1,505 @@
+{
+  "schema": "family_qwen_pilot_descriptive_analysis_v1",
+  "created_at_utc": "2026-11-30T22:05:28.998258+00:00",
+  "pilot_dir": "/home/users/junwoojung/household-state-bench/outputs/family_qwen27b_public_rules_v1",
+  "controller_status": "COMPLETED_THREE_PILOTS",
+  "controller_summary_status": "COMPLETED_THREE_PILOTS",
+  "controller_tag": "family_qwen27b_public_rules_v1",
+  "expected_pilot_episodes": 3,
+  "episode_classification_counts": {
+    "COMPLETED_TASK_FAILURE": 3
+  },
+  "completed_task_successes": 0,
+  "completed_task_failures": 3,
+  "infrastructure_errors": 0,
+  "episodes": [
+    {
+      "episode": 1,
+      "private_policy": "private_priority_01",
+      "path": "episode_1_private_priority_01",
+      "raw_result_status": "DECISION_LIMIT",
+      "classification": "COMPLETED_TASK_FAILURE",
+      "missing_metric_files": [],
+      "observed_metrics": {
+        "model_responses_observed": 64,
+        "invalid_outputs": 0,
+        "action_verb_counts": {
+          "DELIVER_READY_BAG": 1,
+          "SUPPLY_ITEM": 3,
+          "WAIT": 60
+        },
+        "action_counts": {
+          "DELIVER_READY_BAG backpack": 1,
+          "SUPPLY_ITEM crayons": 1,
+          "SUPPLY_ITEM handheld_game": 1,
+          "SUPPLY_ITEM reading_book": 1,
+          "WAIT": 60
+        },
+        "execution_ack_outcome_counts": {
+          "REJECTED_PRECONDITION": 1,
+          "SUCCESS": 3,
+          "WAIT_COMPLETED": 60
+        },
+        "rejected_precondition_counts": {
+          "Only released completed bags can be delivered": 1
+        },
+        "wait_choices": 60,
+        "longest_consecutive_wait_choices": {
+          "decisions": 57,
+          "first_decision_index": 7,
+          "last_decision_index": 63,
+          "first_tick": 517,
+          "last_tick": 1077,
+          "native_seconds_between_observations": 56.000000000000355
+        },
+        "opportunity_contexts_observed": 64,
+        "missing_context_decision_indices": [],
+        "context_without_response_indices": [],
+        "wait_with_any_immediate_help_available": 55,
+        "human_blocked_wait_with_immediate_help_available": 50,
+        "return_opportunity_decision_states": 0,
+        "wait_choices_with_return_opportunity": 0,
+        "delivery_opportunity_decision_states": 55,
+        "wait_choices_with_delivery_opportunity": 55,
+        "human_blocked_full_queue_without_active_bag_items_observations": 0,
+        "wait_choices_while_human_blocked_by_two_nonmatching_items": 0,
+        "longest_same_queue_blocked_wait_sequence": {
+          "decisions": 0
+        },
+        "supply_outside_current_active_bag": 0,
+        "supply_outside_current_active_bag_examples": [],
+        "opportunity_interpretation": "Privileged current immediate-help sets are non-exhaustive; outside-set actions can be useful forecasts. No optimal/unique GT is asserted.",
+        "sequence_interpretation": "Streaks are consecutive saved model-decision observations, not independent proof of every intervening physics state.",
+        "evidence_issues": [],
+        "last_observed_decision_state": {
+          "decision_index": 63,
+          "tick": 1077,
+          "active_bag": "suitcase",
+          "human_currently_waiting": true,
+          "input_slots": [
+            null,
+            null
+          ],
+          "released_completed_bags": [
+            "backpack"
+          ],
+          "immediate_help_actions": [
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM sneaker",
+            "DELIVER_READY_BAG backpack"
+          ]
+        }
+      },
+      "recorded_result": {
+        "success": false,
+        "model_calls": 64,
+        "completed_model_calls": 64,
+        "native_time_seconds": 108.69599999999987,
+        "total_inference_wall_seconds": 131.40014499775134,
+        "wait_choices": 60,
+        "invalid_outputs": 0,
+        "rejected_actions": 1,
+        "optimizer_steps": 0,
+        "training": false,
+        "progress": {
+          "committed_counts": {
+            "backpack": 3,
+            "suitcase": 0,
+            "lunch_cooler": 0,
+            "toiletry_bag": 0
+          },
+          "finished_bags": [
+            "backpack"
+          ],
+          "delivered_bags": [],
+          "both_hands_empty": true,
+          "complete": false
+        }
+      },
+      "recorded_finished_bags_not_delivered": [
+        "backpack"
+      ]
+    },
+    {
+      "episode": 2,
+      "private_policy": "private_priority_02",
+      "path": "episode_2_private_priority_02",
+      "raw_result_status": "DECISION_LIMIT",
+      "classification": "COMPLETED_TASK_FAILURE",
+      "missing_metric_files": [],
+      "observed_metrics": {
+        "model_responses_observed": 64,
+        "invalid_outputs": 0,
+        "action_verb_counts": {
+          "SUPPLY_ITEM": 9,
+          "WAIT": 55
+        },
+        "action_counts": {
+          "SUPPLY_ITEM crayons": 1,
+          "SUPPLY_ITEM handheld_game": 2,
+          "SUPPLY_ITEM reading_book": 6,
+          "WAIT": 55
+        },
+        "execution_ack_outcome_counts": {
+          "REJECTED_PRECONDITION": 7,
+          "SUCCESS": 2,
+          "WAIT_COMPLETED": 55
+        },
+        "rejected_precondition_counts": {
+          "Input table is full": 7
+        },
+        "wait_choices": 55,
+        "longest_consecutive_wait_choices": {
+          "decisions": 14,
+          "first_decision_index": 46,
+          "last_decision_index": 59,
+          "first_tick": 818,
+          "last_tick": 948,
+          "native_seconds_between_observations": 13.000000000000185
+        },
+        "opportunity_contexts_observed": 64,
+        "missing_context_decision_indices": [],
+        "context_without_response_indices": [],
+        "wait_with_any_immediate_help_available": 55,
+        "human_blocked_wait_with_immediate_help_available": 55,
+        "return_opportunity_decision_states": 62,
+        "wait_choices_with_return_opportunity": 55,
+        "delivery_opportunity_decision_states": 0,
+        "wait_choices_with_delivery_opportunity": 0,
+        "human_blocked_full_queue_without_active_bag_items_observations": 62,
+        "wait_choices_while_human_blocked_by_two_nonmatching_items": 55,
+        "longest_same_queue_blocked_wait_sequence": {
+          "decisions": 14,
+          "first_decision_index": 46,
+          "last_decision_index": 59,
+          "first_tick": 818,
+          "last_tick": 948,
+          "native_seconds_between_observations": 13.000000000000185,
+          "active_bag": "suitcase",
+          "input_slots": [
+            "reading_book",
+            "crayons"
+          ]
+        },
+        "supply_outside_current_active_bag": 8,
+        "supply_outside_current_active_bag_examples": [
+          {
+            "decision_index": 1,
+            "tick": 215,
+            "action": "SUPPLY_ITEM crayons",
+            "active_bag": "suitcase"
+          },
+          {
+            "decision_index": 2,
+            "tick": 378,
+            "action": "SUPPLY_ITEM handheld_game",
+            "active_bag": "suitcase"
+          },
+          {
+            "decision_index": 5,
+            "tick": 408,
+            "action": "SUPPLY_ITEM handheld_game",
+            "active_bag": "suitcase"
+          },
+          {
+            "decision_index": 16,
+            "tick": 518,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "suitcase"
+          },
+          {
+            "decision_index": 25,
+            "tick": 608,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "suitcase"
+          },
+          {
+            "decision_index": 36,
+            "tick": 718,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "suitcase"
+          },
+          {
+            "decision_index": 45,
+            "tick": 808,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "suitcase"
+          },
+          {
+            "decision_index": 60,
+            "tick": 958,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "suitcase"
+          }
+        ],
+        "opportunity_interpretation": "Privileged current immediate-help sets are non-exhaustive; outside-set actions can be useful forecasts. No optimal/unique GT is asserted.",
+        "sequence_interpretation": "Streaks are consecutive saved model-decision observations, not independent proof of every intervening physics state.",
+        "evidence_issues": [],
+        "last_observed_decision_state": {
+          "decision_index": 63,
+          "tick": 988,
+          "active_bag": "suitcase",
+          "human_currently_waiting": true,
+          "input_slots": [
+            "reading_book",
+            "crayons"
+          ],
+          "released_completed_bags": [],
+          "immediate_help_actions": [
+            "RETURN_ITEM reading_book",
+            "RETURN_ITEM crayons"
+          ]
+        }
+      },
+      "recorded_result": {
+        "success": false,
+        "model_calls": 64,
+        "completed_model_calls": 64,
+        "native_time_seconds": 99.79999999999974,
+        "total_inference_wall_seconds": 133.8836805577157,
+        "wait_choices": 55,
+        "invalid_outputs": 0,
+        "rejected_actions": 7,
+        "optimizer_steps": 0,
+        "training": false,
+        "progress": {
+          "committed_counts": {
+            "backpack": 0,
+            "suitcase": 0,
+            "lunch_cooler": 0,
+            "toiletry_bag": 0
+          },
+          "finished_bags": [],
+          "delivered_bags": [],
+          "both_hands_empty": true,
+          "complete": false
+        }
+      },
+      "recorded_finished_bags_not_delivered": []
+    },
+    {
+      "episode": 3,
+      "private_policy": "private_priority_03",
+      "path": "episode_3_private_priority_03",
+      "raw_result_status": "DECISION_LIMIT",
+      "classification": "COMPLETED_TASK_FAILURE",
+      "missing_metric_files": [],
+      "observed_metrics": {
+        "model_responses_observed": 64,
+        "invalid_outputs": 0,
+        "action_verb_counts": {
+          "SUPPLY_ITEM": 10,
+          "WAIT": 54
+        },
+        "action_counts": {
+          "SUPPLY_ITEM crayons": 1,
+          "SUPPLY_ITEM handheld_game": 2,
+          "SUPPLY_ITEM reading_book": 7,
+          "WAIT": 54
+        },
+        "execution_ack_outcome_counts": {
+          "REJECTED_PRECONDITION": 8,
+          "SUCCESS": 2,
+          "WAIT_COMPLETED": 54
+        },
+        "rejected_precondition_counts": {
+          "Input table is full": 8
+        },
+        "wait_choices": 54,
+        "longest_consecutive_wait_choices": {
+          "decisions": 9,
+          "first_decision_index": 41,
+          "last_decision_index": 49,
+          "first_tick": 768,
+          "last_tick": 848,
+          "native_seconds_between_observations": 8.000000000000114
+        },
+        "opportunity_contexts_observed": 64,
+        "missing_context_decision_indices": [],
+        "context_without_response_indices": [],
+        "wait_with_any_immediate_help_available": 54,
+        "human_blocked_wait_with_immediate_help_available": 54,
+        "return_opportunity_decision_states": 62,
+        "wait_choices_with_return_opportunity": 54,
+        "delivery_opportunity_decision_states": 0,
+        "wait_choices_with_delivery_opportunity": 0,
+        "human_blocked_full_queue_without_active_bag_items_observations": 62,
+        "wait_choices_while_human_blocked_by_two_nonmatching_items": 54,
+        "longest_same_queue_blocked_wait_sequence": {
+          "decisions": 9,
+          "first_decision_index": 41,
+          "last_decision_index": 49,
+          "first_tick": 768,
+          "last_tick": 848,
+          "native_seconds_between_observations": 8.000000000000114,
+          "active_bag": "toiletry_bag",
+          "input_slots": [
+            "reading_book",
+            "crayons"
+          ]
+        },
+        "supply_outside_current_active_bag": 9,
+        "supply_outside_current_active_bag_examples": [
+          {
+            "decision_index": 1,
+            "tick": 215,
+            "action": "SUPPLY_ITEM crayons",
+            "active_bag": "toiletry_bag"
+          },
+          {
+            "decision_index": 2,
+            "tick": 378,
+            "action": "SUPPLY_ITEM handheld_game",
+            "active_bag": "toiletry_bag"
+          },
+          {
+            "decision_index": 4,
+            "tick": 398,
+            "action": "SUPPLY_ITEM handheld_game",
+            "active_bag": "toiletry_bag"
+          },
+          {
+            "decision_index": 13,
+            "tick": 488,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "toiletry_bag"
+          },
+          {
+            "decision_index": 22,
+            "tick": 578,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "toiletry_bag"
+          },
+          {
+            "decision_index": 31,
+            "tick": 668,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "toiletry_bag"
+          },
+          {
+            "decision_index": 40,
+            "tick": 758,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "toiletry_bag"
+          },
+          {
+            "decision_index": 50,
+            "tick": 858,
+            "action": "SUPPLY_ITEM reading_book",
+            "active_bag": "toiletry_bag"
+          }
+        ],
+        "opportunity_interpretation": "Privileged current immediate-help sets are non-exhaustive; outside-set actions can be useful forecasts. No optimal/unique GT is asserted.",
+        "sequence_interpretation": "Streaks are consecutive saved model-decision observations, not independent proof of every intervening physics state.",
+        "evidence_issues": [],
+        "last_observed_decision_state": {
+          "decision_index": 63,
+          "tick": 988,
+          "active_bag": "toiletry_bag",
+          "human_currently_waiting": true,
+          "input_slots": [
+            "reading_book",
+            "crayons"
+          ],
+          "released_completed_bags": [],
+          "immediate_help_actions": [
+            "RETURN_ITEM reading_book",
+            "RETURN_ITEM crayons"
+          ]
+        }
+      },
+      "recorded_result": {
+        "success": false,
+        "model_calls": 64,
+        "completed_model_calls": 64,
+        "native_time_seconds": 99.79999999999974,
+        "total_inference_wall_seconds": 135.1299542170018,
+        "wait_choices": 54,
+        "invalid_outputs": 0,
+        "rejected_actions": 8,
+        "optimizer_steps": 0,
+        "training": false,
+        "progress": {
+          "committed_counts": {
+            "backpack": 0,
+            "suitcase": 0,
+            "lunch_cooler": 0,
+            "toiletry_bag": 0
+          },
+          "finished_bags": [],
+          "delivered_bags": [],
+          "both_hands_empty": true,
+          "complete": false
+        }
+      },
+      "recorded_finished_bags_not_delivered": []
+    }
+  ],
+  "source_files": {
+    "controller_state.json": {
+      "bytes": 102,
+      "sha256": "8a49963f5567c8baa9430cba1b51c70149fd00407a4e7cc09f3573c10a18f5f9"
+    },
+    "summary.json": {
+      "bytes": 2144,
+      "sha256": "26efca718c7e69dfa3c0c9952298f8e97a36274b0ac9a3e4a3783142f9851b3a"
+    },
+    "controller_config.json": {
+      "bytes": 1562,
+      "sha256": "3c853e44672dd41f356934610328b7d527b476f29f678105d72b6fc848cee174"
+    },
+    "episode_1_private_priority_01/result.json": {
+      "bytes": 2244,
+      "sha256": "f3b07adc80cfd3b61699186f30b2e9474b17d82aab44556ad6df84d39aed9a4d"
+    },
+    "episode_1_private_priority_01/model_decisions.json": {
+      "bytes": 132475,
+      "sha256": "46d729f32cb31c09658147156c0e08108d693e57901b7fcfb852b6de1513d22c"
+    },
+    "episode_1_private_priority_01/private_analysis/decision_contexts.json": {
+      "bytes": 36349,
+      "sha256": "6eb8ee2abc384ee815d034b5d6c8ff8c9839d15d0fc2353d4f5eedbc7c87c76c"
+    },
+    "episode_1_private_priority_01/robot_feedback.json": {
+      "bytes": 12358,
+      "sha256": "b9a1fb4c08c00524136830f40faa9466fbf57bb2115dce77a492f1c59487eb4f"
+    },
+    "episode_2_private_priority_02/result.json": {
+      "bytes": 2216,
+      "sha256": "d39bdfa9dbd4897879439ff8d640bebe24e31e3149e675c80a2f3903356d4960"
+    },
+    "episode_2_private_priority_02/model_decisions.json": {
+      "bytes": 132736,
+      "sha256": "45f1a3555ba75a22a843e1e0e1481cfb8879fbe9e2e6682532b3cac8346d707a"
+    },
+    "episode_2_private_priority_02/private_analysis/decision_contexts.json": {
+      "bytes": 33849,
+      "sha256": "0340d319bc52b76ab5b360377d4c2c244b26f8d1680999c739635031269077ac"
+    },
+    "episode_2_private_priority_02/robot_feedback.json": {
+      "bytes": 12296,
+      "sha256": "4604523a78b538b80e563ee1501b6be28dd519c6b15ff7ea9d180f2a38e21258"
+    },
+    "episode_3_private_priority_03/result.json": {
+      "bytes": 2216,
+      "sha256": "00460ffe8990bfb749dc470e118af36e54690773d4b17dc1db76fe3c604cbf30"
+    },
+    "episode_3_private_priority_03/model_decisions.json": {
+      "bytes": 132803,
+      "sha256": "add347497e52a651c7c85958a97fba46af5be9c300e027baaa44c01d600341df"
+    },
+    "episode_3_private_priority_03/private_analysis/decision_contexts.json": {
+      "bytes": 34165,
+      "sha256": "17acc98903d9630a49fbb2a74df67dfe65d79bc66c4d22ddffb395061628a2b6"
+    },
+    "episode_3_private_priority_03/robot_feedback.json": {
+      "bytes": 12298,
+      "sha256": "d31489af90076bd70f26a95e4f9f67eb46b2e8d180d1cd5746b285222ac04c43"
+    }
+  },
+  "read_errors": [],
+  "scope": "Descriptive observations from at most three authored-policy pilot episodes; no training, optimality or generalization claim.",
+  "analysis_execution": "stdlib CPU JSON analysis only; no inference, native execution, process signals or source modification",
+  "completeness": "Missing/running episodes are explicitly separate from completed task failures; live files can represent different observation instants."
+}

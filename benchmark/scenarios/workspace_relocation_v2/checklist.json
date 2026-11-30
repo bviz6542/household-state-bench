@@ -57,9 +57,10 @@
       "id": "layout_reach_grasp_release_and_navigation",
       "status": "BLOCKED",
       "evidence": [
-        "docs/evidence/workspace_setup_v1/manifest.json"
+        "docs/evidence/workspace_setup_v1/manifest.json",
+        "docs/evidence/workspace_pose_gate_v1/manifest.json"
       ],
-      "note": "First setup-only seed104720000 stopped at prepare_laptop facing/up OR gate. Exact failed comparison was not saved. No complete pose or transport proof, no automatic rotation/height/layout correction; original attempt preserved."
+      "note": "Original setup104720000 and separate unchanged-gate diagnostic104720001 remain ERROR. New diagnostic measured body cosine .753857<.8, front/up pass and paused hand errors1.5/6.7mm. This is not full pose/transport/foot proof. Baseline heading comparison1 must not rescue the gate."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
@@ -128,9 +129,10 @@
       "id": "complete_native_reference_and_final_current_state_audit",
       "status": "BLOCKED",
       "evidence": [
-        "docs/evidence/workspace_setup_v1/manifest.json"
+        "docs/evidence/workspace_setup_v1/manifest.json",
+        "docs/evidence/workspace_pose_gate_v1/manifest.json"
       ],
-      "note": "Source independently reviewed. One actual setup Env initialized, then first hypothetical pose gate failed at tick0. Full transport/work/cleanup reference and uncut video have not run. Same seed/attempt must not repeat."
+      "note": "Two actual setup/diagnostic Envs returned, but zero work ACKs/full references/videos. First work-pose facing gate blocked both; preserve consumed seeds/raw. A new paused alignment method cannot run as a full reference until bounded transitions/feet and full flow are validated."
     },
     {
       "id": "model_evaluation_protocol_and_results",
@@ -140,10 +142,11 @@
     }
   ],
   "latest_native_attempt": {
-    "seed": 104720000,
-    "scope": "setup-only",
+    "seed": 104720001,
+    "scope": "paused unchanged-predicate diagnostic",
     "status": "ERROR",
     "native_ready": false,
-    "evidence": "docs/evidence/workspace_setup_v1/manifest.json"
+    "evidence": "docs/evidence/workspace_pose_gate_v1/manifest.json",
+    "prior_failed_seed": 104720000
   }
 }

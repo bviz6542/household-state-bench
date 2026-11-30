@@ -1,0 +1,76 @@
+{
+  "created_unix": 1796078094.3900995,
+  "parent_pid": 3787211,
+  "plan_sha256": "12d42152e98cd50c1e100ab397014b5970dcf8de951f1fd9d9a116f63e0fb3d8",
+  "operator_review_sha256": "3c4ba7db538fcf37d8b0720d1e4e7e7c7cc8f0a706d08bcb46d8e850faf785bf",
+  "resource_gate": {
+    "owner": {
+      "status": "RELEASED",
+      "tag": "family_observation_probe_v1",
+      "pid": null,
+      "parent": null,
+      "server": null,
+      "native": null,
+      "last_parent": {
+        "pid": 3782145,
+        "start_tick": 55337520,
+        "argv": [
+          "/usr/bin/python3",
+          "/home/users/junwoojung/household-state-bench/scripts/run_family_observation_probe.py",
+          "--config",
+          "/home/users/junwoojung/household-state-bench/outputs/operator_records/family_observation_probe_v1_config.json"
+        ]
+      },
+      "output": "/home/users/junwoojung/household-state-bench/outputs/family_observation_probe_v1"
+    },
+    "matching_owned_jobs": [],
+    "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+    "free_MiB": 89790,
+    "kernel_lock": "parent holds shared EX|NB for group lifetime; child inherits FD and also holds task-local lock",
+    "signals": 0
+  },
+  "command": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "-B",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-pose-gate-v1/scripts/run_workspace_reference.py",
+    "--repo",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-pose-gate-v1",
+    "--runtime",
+    "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_initial_placement_v1/runtime_paths.json",
+    "--out",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1",
+    "--seed",
+    "104720001",
+    "--seed-inventory",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-pose-gate-v1/outputs/operator_records/workspace_pose_gate_v1/seed_inventory.json",
+    "--seed-inventory-sha256",
+    "10b139760b5af2a95d20784ade4ac1e070d8d0f057c0741532b18289bd645213",
+    "--source-review",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_pose_gate_v1/independent_source_review.json",
+    "--source-review-sha256",
+    "a2788c036e4b51a7fd75cff72234d0716942e1274ffe992a9413a1aab50cd5b2",
+    "--private-policy",
+    "prepare_first",
+    "--max-seconds",
+    "180",
+    "--setup-only"
+  ],
+  "native_environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/lib",
+    "PYTHONNOUSERSITE": "1",
+    "EGL": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+    "removed": [
+      "PYTHONPATH",
+      "PYTHONHOME",
+      "PYTHONUSERBASE",
+      "PYTHONOPTIMIZE"
+    ]
+  },
+  "actual_returncode": 1,
+  "pid": 3787219,
+  "child_started_unix": 1796078094.3910828,
+  "shared_lock_inherited_by_native": true,
+  "finished_unix": 1796078102.949204,
+  "owned_pid_absent": true
+}

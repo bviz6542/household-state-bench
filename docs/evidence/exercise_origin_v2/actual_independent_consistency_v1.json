@@ -1,0 +1,133 @@
+{
+  "schema": "exercise_origin_v2_actual_independent_consistency_v1",
+  "status": "EVIDENCE_CONSISTENT_UNSUPPORTED_FRAME_BINDING",
+  "actual_result_status": "UNSUPPORTED_FRAME_BINDING",
+  "reviewed_utc": "2026-11-30T23:19:05.994544+00:00",
+  "scope": "New62-file attempt control/source/runtime-type/readonly-attribute/cleanup consistency only; no old mesh computation, source-review or SDK/native rerun.",
+  "seed": 104700001,
+  "seed_consumed": true,
+  "parent_pid": 3815155,
+  "native_pid": 3815156,
+  "plan_sha256": "2f3db1d839bd5ea2f51d3ed523344d87718f676aa70787f9f52372af649b70fa",
+  "operator_sha256": "c9fc453c4041139a72b6531cc3020ffc15c7ad9f092771411741e7cefa0ae582",
+  "confirmed_observation": {
+    "native_environment_constructor_calls": 1,
+    "constructor_returned": true,
+    "reset_completed": true,
+    "descriptor_binding_factory_returned": true,
+    "attempted_templates": [
+      "barbell"
+    ],
+    "native_object_id": 372,
+    "imported_template_removed_recorded": true,
+    "later_templates_NOT_ATTEMPTED": [
+      "yoga_block",
+      "yoga_mat",
+      "hand_towel"
+    ],
+    "readonly_template_attributes_before_after_equal": true,
+    "explicit_steps": 0,
+    "grasp_or_motor_commands": 0,
+    "pose_COM_scale_or_motion_type_edits": 0,
+    "model_calls": 0,
+    "native_world_before": 0.0,
+    "native_world_after": 0.0,
+    "owned_environment_closed": true
+  },
+  "compatibility_rejection": {
+    "actual_object_class": {
+      "module": "habitat_sim._ext.habitat_sim_bindings",
+      "qualname": "ManagedBulletRigidObject",
+      "mro": [
+        "habitat_sim._ext.habitat_sim_bindings.ManagedBulletRigidObject",
+        "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject",
+        "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_RigidBaseWrapper",
+        "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_PhysicsObjectWrapper",
+        "pybind11_builtins.pybind11_object",
+        "builtins.object"
+      ]
+    },
+    "both_base_and_concrete_classes_present_in_recorded_loaded_extension_exports": true,
+    "collection_errors": [
+      "ValueError('Live object/node is not the exact verified native class')"
+    ],
+    "measurement_status": "API_METADATA_UNSUPPORTED",
+    "outer_diagnostic_status": "UNSUPPORTED_FRAME_BINDING",
+    "native_nodes_collected": 0,
+    "body_root_native_M_or_native_bounds_measured": false,
+    "native_geometric_candidate_comparisons_performed": false,
+    "FRAME_BOUND": false,
+    "anchor_ready": false,
+    "interpretation": "The actual concrete Bullet class is a recorded native subclass of the verified base, while the preserved BBC production collector only accepts the exact base. The saved error and empty collection identify that compatibility guard as the stop boundary before native geometry evidence. This is not a no-bounds-match or impossible-geometry finding."
+  },
+  "source_and_proof_links": {
+    "executed_script_sha256": "c2caa9157cd559aad8bd346e04b1cdbaf5d11657c06172b90b102710491898ff",
+    "exact_five_captured_Python_files_match_plan": true,
+    "recorded_loaded_repository_module_files_match_plan": true,
+    "common_frame_sha256": "bbc6c31b35e3647fa64daf772cfc6f5e2493d618f3561413eac186f4a871ad38",
+    "descriptor_metadata_sha256": "2df58b6957c9fe7f1a2670cd39256ab25900b781ef54ae0f3c2fb45b070c5f61",
+    "descriptor_parent_launch_sha256": "7c1c84f7081027e29d07d3739b789b0856c7c224fb361b89fb296571f9e99a21",
+    "frozen_plan_review_sha256": "20a8d8a94e5bc23b4f2991df89510f0dc84edc289ec44e6bce30f7982f3db7a8",
+    "physical_GPU0_frozen_UUID": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+    "current_GPU_UUID_guard_is_source_and_frozen_plan_link_not_new_remeasurement": true
+  },
+  "process_and_cleanup": {
+    "actual_native_returncode": 0,
+    "normal_negative_observation_exit_not_task_or_frame_PASS": true,
+    "native_PID_absent_recorded": true,
+    "parent_PID_absent_recorded": true,
+    "global_flock_recorded_at_exit_check": "AVAILABLE",
+    "observed_unix": 1796080463.8968384,
+    "child_global_lock_owner_parent_no_separate_OFD": true,
+    "signals": 0
+  },
+  "transport": {
+    "receipt_path": "build/exercise_origin_v2_operator_v1/actual_PC_verification.json",
+    "receipt_sha256": "9be52f5cfaeb95a20603dea338b3dc1a520cdc11adb6cd9be2ad7b2578158552",
+    "archive_sha256": "de149911a36df4d9f9a5e8fab61f8f2509709c38efb046fcfcbb9466452c583b",
+    "archive_bytes": 8075748,
+    "payload_files": 62,
+    "ROOT_full_CRC_allSHA_receipt_reused": true,
+    "whole_archive_audit_not_repeated": true
+  },
+  "checked_new_file_sha256": {
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/plan.json": "2f3db1d839bd5ea2f51d3ed523344d87718f676aa70787f9f52372af649b70fa",
+    "outputs/operator_records/exercise_origin_v2/prospective_plan.json": "2f3db1d839bd5ea2f51d3ed523344d87718f676aa70787f9f52372af649b70fa",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/result.json": "62b45048f96f2b457bc46ac56849086b34b5f25dafe348e2a650b8a9f99d777a",
+    "outputs/operator_records/exercise_origin_v2/launch.json": "d6ad938764aad1c057626b6304e0aa3398737289ef6e44694f869a9f380b0311",
+    "outputs/operator_records/exercise_origin_v2/owned_exit.json": "2e2628b5269d5482f805243e05fc3bd56d963d852a005f1a4008267fc2a30702",
+    "outputs/operator_records/exercise_origin_v2/parent_native_exit_observation.json": "26a9a6ec39c36528bfd539623e11ffd41d2282322fa3293392a9410d976fe0f3",
+    "outputs/operator_records/exercise_origin_v2/manual_invocation.json": "9e9b08b3a4ac87ca1d4b74627fb98c2d7d75300b076c7eca5718766873ec58d6",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/runtime_paths.json": "0639faa6041bd70aeed122e122029f3f97ea9a5ee7c1947ae4b596a94d54af34",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/metadata.json": "2df58b6957c9fe7f1a2670cd39256ab25900b781ef54ae0f3c2fb45b070c5f61",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/parent_launch.json": "7c1c84f7081027e29d07d3739b789b0856c7c224fb361b89fb296571f9e99a21",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/source_snapshot/scripts/probe_exercise_template_frames_v2.py": "c2caa9157cd559aad8bd346e04b1cdbaf5d11657c06172b90b102710491898ff",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/source_snapshot/src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/source_snapshot/src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/source_snapshot/src/household_state_bench/native_mesh_frames.py": "bbc6c31b35e3647fa64daf772cfc6f5e2493d618f3561413eac186f4a871ad38",
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v2/source_snapshot/src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125"
+  },
+  "limits": [
+    "Process returncode0 means the bounded diagnostic procedure ended normally. It does not turn UNSUPPORTED_FRAME_BINDING into task, frame, geometry or exercise-readiness PASS.",
+    "Source-node local frames and authored mesh bounds in the raw report are decoded source metadata, not measurements of actual native body/root/node transforms or M. No R90 or prior-seed calibration is imported into this attempt.",
+    "Only one original template was imported/removed; no evidence about the three unattempted templates can be inferred.",
+    "The subclass MRO/export observation supports a narrow compatibility issue; it does not itself prove that an expanded allowlist or any future descriptor access is safe/correct. Such new code and a fresh plan/seed need separate review.",
+    "The original mesh/config/scale/COM/read-only attribute records are unchanged, but no actual pose-support/reach/grasp/anchor/layout/contact or model result was validated.",
+    "No consumed seed replay or retry is authorized. The original BBC source and this negative raw attempt remain preserved."
+  ],
+  "independent_classification_subreview": {
+    "agent": "exercise_input_gate_review",
+    "status": "SAME_COMPATIBILITY_NOT_GEOMETRY_CLASSIFICATION",
+    "scope": "New result JSON only; no computations/tests/SDK/native/SSH/files."
+  },
+  "reviewer_activity": {
+    "new_raw_metadata_and_selected_source_SHA_checks_only": true,
+    "old35_68_67_actual_or_metadata_audits_repeated": 0,
+    "author12_317_tests_or_source_reviews_repeated": 0,
+    "actual_SDK_native_model_GPU_SSH_runs": 0,
+    "source_or_raw_edits": 0
+  },
+  "findings": [],
+  "native_ready": false,
+  "next_native_attempt_authorized": false
+}

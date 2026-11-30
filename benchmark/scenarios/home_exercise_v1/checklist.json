@@ -50,9 +50,11 @@
       "status": "BLOCKED",
       "evidence": [
         "docs/evidence/three_task_source_v1/origin_result.json",
-        "docs/evidence/three_task_source_v1/origin_template_frame_diagnostics.json"
+        "docs/evidence/three_task_source_v1/origin_template_frame_diagnostics.json",
+        "docs/evidence/exercise_origin_v2/result.json",
+        "docs/evidence/exercise_origin_v2/actual_independent_consistency_v1.json"
       ],
-      "note": "One native Env loaded barbell, then the strict equal-node frame guard stopped. Structural/drawable binding unresolved; remaining3templates unattempted. No geometry or task failure claimed."
+      "note": "Two distinct consumed native attempts preserved. Latest native Bullet object was rejected by exact-base SDK guard before node/body/M/bounds collection; not geometry impossible. Remaining three templates NOT_ATTEMPTED, FRAME_BOUND and anchor readiness false."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
@@ -128,5 +130,12 @@
       "evidence": [],
       "note": "Separate reference from model results; do not claim training, reward learning or held-out generalization without evidence."
     }
-  ]
+  ],
+  "latest_native_prerequisite_attempt": {
+    "seed": 104700001,
+    "status": "UNSUPPORTED_FRAME_BINDING",
+    "native_ready": false,
+    "model_calls": 0,
+    "reference_video_complete": false
+  }
 }

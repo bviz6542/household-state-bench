@@ -1,0 +1,177 @@
+{
+  "schema": "workspace_pose_gate_actual_independent_consistency_v1",
+  "status": "EVIDENCE_CONSISTENT_ERROR",
+  "task_status": "ERROR",
+  "reviewed_utc": "2026-11-30T22:41:21.562707+00:00",
+  "scope": "New104720001 actual diagnostic raw consistency, stored-vector arithmetic and four image SHA links only; no previous failed-run/source/test audit repeated.",
+  "seed": 104720001,
+  "seed_consumed": true,
+  "parent_pid": 3787211,
+  "native_pid": 3787219,
+  "plan_sha256": "12d42152e98cd50c1e100ab397014b5970dcf8de951f1fd9d9a116f63e0fb3d8",
+  "operator_sha256": "ad1c225c4876b04febc8dffe7ae92bb2ba8444f373579c2d5285f97953936a9b",
+  "prior_control_review_hash_links": {
+    "frozen_plan_review": "3c4ba7db538fcf37d8b0720d1e4e7e7c7cc8f0a706d08bcb46d8e850faf785bf",
+    "operator_source_review": "c44a7eee548ff0104c5e9e8d8a269ed857634cf44c9960ee1c36628872e0ad0a",
+    "workspace_source_review_v5": "a2788c036e4b51a7fd75cff72234d0716942e1274ffe992a9413a1aab50cd5b2"
+  },
+  "transport": {
+    "receipt_path": "build/workspace_pose_gate_operator_v1/actual_PC_verification.json",
+    "receipt_sha256": "a9590076a8c51dc10c512964e83f7c1c845a9e5575193e3e24fec3943e73bd18",
+    "archive_sha256": "f9645feb895e656bced623288023db36d82fedb6327cf474ac642da26cf2c7b1",
+    "archive_bytes": 2766934,
+    "payload_files": 67,
+    "ROOT_full_CRC_allSHA_verification_reused": true,
+    "whole_archive_CRC_or_manifest_reaudit_performed": false
+  },
+  "confirmed_observation": {
+    "native_environment_constructor_calls": 1,
+    "constructor_returned": true,
+    "interface_reset_completed": true,
+    "new_seed_consumed_after_actual_initialization": true,
+    "hypothetical_pose_gate_rows": 1,
+    "kind": "prepare_laptop",
+    "tick": 0,
+    "native_time_seconds": 0.0,
+    "simulation_step_records": 0,
+    "video_frames": 0,
+    "model_calls": 0,
+    "optimizer_steps": 0,
+    "completed_work_ACKs": 0,
+    "new_native_source_snapshot_review17_hash_links_match": true,
+    "result_error_preserved": "RuntimeError('Human/device work facing or upright gate failed; no angle/layout correction')"
+  },
+  "primary_gate_arithmetic": {
+    "norm_m": 0.4750000953674318,
+    "device_front_dot": 1.0,
+    "device_up_y": 1.0,
+    "base_rot_getter_radians": 0.8539122780177255,
+    "recomputed_getter_body_forward_world": [
+      0.6570388847507643,
+      0.0,
+      -0.7538566865959815
+    ],
+    "body_cosine_toward_target": 0.7538566865959815,
+    "thresholds": {
+      "front": 0.2,
+      "body": 0.8,
+      "up": 0.95
+    },
+    "recomputed_strict_less_disjuncts": {
+      "front": false,
+      "body": true,
+      "up": false
+    },
+    "rejection": "BODY_COSINE_ONLY",
+    "stored_scalar_and_vector_max_error": 0.0
+  },
+  "additional_stored_measurements": {
+    "actual_EE_target_errors_m_recomputed": [
+      0.0014551473933288967,
+      0.006708216653472038
+    ],
+    "these_errors_do_not_acknowledge_work_or_override_prior_body_gate": true,
+    "base_transform_plusX_comparison_cosine_recomputed": 0.999999999999996,
+    "comparison_used_for_gate": false,
+    "comparison_does_not_change_original_ERROR": true
+  },
+  "diagnostic_capture": {
+    "status": "CAPTURED",
+    "viewer_plus_raw_three_PNGs": [
+      {
+        "path": "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/snapshots/diagnostic_pose_gate_0000_prepare_laptop.png",
+        "sha256": "8f5b063561d0bfcea2d940a096675138ad8ece7281e0137fef78dfd3396295e8",
+        "bytes": 860278,
+        "dimensions": [
+          1600,
+          1200
+        ]
+      },
+      {
+        "path": "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/snapshots/diagnostic_pose_gate_0000_prepare_laptop_raw_bird.png",
+        "sha256": "625ed11b0594afccf472217f89950a21c218a99a03b623c36c961541bff1e3b3",
+        "bytes": 635930,
+        "dimensions": [
+          1200,
+          900
+        ]
+      },
+      {
+        "path": "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/snapshots/diagnostic_pose_gate_0000_prepare_laptop_raw_human.png",
+        "sha256": "99aa68a72febb59e655bc82b023bcb24478c78c069399d4cf67a08222089f75b",
+        "bytes": 294848,
+        "dimensions": [
+          776,
+          400
+        ]
+      },
+      {
+        "path": "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/snapshots/diagnostic_pose_gate_0000_prepare_laptop_raw_robot.png",
+        "sha256": "83bec50a1a47edcb97aa4d323cd7f44ec716bb19d034a165dcd85c7ac7b00b3a",
+        "bytes": 249481,
+        "dimensions": [
+          776,
+          400
+        ]
+      }
+    ],
+    "capture_native_time_tick_and_frame_counts_unchanged": true,
+    "record": false,
+    "export_sample": false,
+    "model_input": false,
+    "model_input_sample_directory_absent": true,
+    "frame_metadata_bytes": 0,
+    "PNG_headers_and_dimensions_read_without_full_image_decode": true
+  },
+  "termination": {
+    "actual_native_returncode": 1,
+    "owned_environment_closed_recorded": true,
+    "native_PID_absent_recorded": true,
+    "parent_PID_absent_recorded": true,
+    "shared_global_flock_observation": "AVAILABLE",
+    "exit_observed_unix": 1796078183.2943382,
+    "no_process_signals_recorded": true,
+    "this_reviewer_did_not_poll_remote_processes": true
+  },
+  "checked_new_raw_file_sha256": {
+    "outputs/operator_records/workspace_pose_gate_v1/prospective_plan.json": "12d42152e98cd50c1e100ab397014b5970dcf8de951f1fd9d9a116f63e0fb3d8",
+    "outputs/operator_records/workspace_pose_gate_v1/launch.json": "3d95685170cdff7bb7b3ea6de36b122e6c4f958a886c8ca0e8076692a03a2400",
+    "outputs/operator_records/workspace_pose_gate_v1/owned_exit.json": "235851f6b6d34df0c0e2bde680e87d32cc3c96267850488788f08dd4bd4faee6",
+    "outputs/operator_records/workspace_pose_gate_v1/parent_native_exit_observation.json": "1cf75912f19ea87ba6a74f5039595e918e0537c4d70266d22484182962ffca5f",
+    "outputs/operator_records/workspace_pose_gate_v1/manual_invocation.json": "85ab650a8b9aec2839c3ffe8886a4b1a790fb6593843af2c80802983fd245504",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/result.json": "135b613d5c447cf30192b62e12874c074506a2bfe754792aafad520d054ecb08",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/failure.json": "246bc55197c8470fc6d5e50d67560965a79e05c38f0bbc9b26d283d20a34820a",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/owned_cleanup.json": "36699c51c2c28d9150c271668606e1a24f5602dd4104bc2c574c3f421affb4b3",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/pose_gate_samples.json": "378055579a62e1c0bc7c51562bd96e93096511918c74b7b54685539943bc988e",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/run_config.json": "7a2b4daaf40863dc4044e9eeeb6a5678ffd28a8419a4e5a2e6c4bd9532a0f699",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/execution_freeze.json": "b5564e368618d06cc0ab849dae8c9a18c8a550eae136b234eab33a95f823d312",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/initial_geometry.json": "706190763b0230714bc9c3bceb65b44f53f705efdc93c8ec80faa457a3c60548",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/events.json": "370b868d0278fc5097ee883b4083f0308e60e5f4f8ac2d7d1cf9dec2a7a308a4",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/native_step_clock.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/native_work_samples.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "task_worktrees/workspace-pose-gate-v1/outputs/workspace_pose_gate_diagnostic_v1/private_workflow_events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "limits": [
+    "The task remains ERROR, not PASS. Captured diagnostic images and arithmetic consistency do not validate a five-pose setup, full household reference, physical ergonomics or work completion.",
+    "The near1 base-transform comparison and smaller getter-based cosine are stored measurement differences; this note does not establish a heading-code bug, authorize an alternate acceptance path or recommend a pose correction.",
+    "New seed104720001 is not claimed to be an exact replay of consumed104720000, and no comparison audit of that old run was performed.",
+    "The image SHA/header checks establish file linkage, not visual camera quality, visibility or semantic correctness; no full image/video decode was performed.",
+    "Step/model/work counts are raw record/source-contract observations, not global interception of every native import-side effect. Actual constructor/reset did occur despite world time0.",
+    "Cleanup and external parent/native absence are corroborating recorded evidence; full final-human-pose restoration was not independently measured by this note."
+  ],
+  "reviewer_activity": {
+    "new_arithmetic_read_only_checks": true,
+    "author_tests_or_source_audits_repeated": 0,
+    "old_actual_audits_repeated": 0,
+    "native_model_GPU_SSH_runs": 0,
+    "source_or_raw_file_edits": 0
+  },
+  "independent_math_subreview": {
+    "agent": "exercise_input_gate_review",
+    "status": "ARITHMETIC_CONSISTENT_BODY_ONLY_REJECTION",
+    "scope": "New saved row only; stdlib read/math, no tests/native/SSH."
+  },
+  "failures": [],
+  "native_ready": false,
+  "next_native_attempt_authorized": false
+}

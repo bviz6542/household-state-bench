@@ -1,0 +1,114 @@
+{
+  "schema": "exercise_origin_v2_independent_frozen_plan_review_v1",
+  "status": "PASS",
+  "scope": "Exact prospective origin-v2 plan/observer-parent/source/proof/seed linkage only; no native or old evidence audit execution.",
+  "reviewed_utc": "2026-11-30T23:07:24.606316+00:00",
+  "plan_sha256": "2f3db1d839bd5ea2f51d3ed523344d87718f676aa70787f9f52372af649b70fa",
+  "operator_sha256": "c9fc453c4041139a72b6531cc3020ffc15c7ad9f092771411741e7cefa0ae582",
+  "plan_path": "build/exercise_origin_v2_operator_v1/frozen_controls_snapshot/outputs/operator_records/exercise_origin_v2/prospective_plan.json",
+  "parent_source_review": {
+    "path": "build/exercise_origin_v2_operator_v1/independent_parent_source_review_v1.json",
+    "sha256": "5487c8ca5bb14ce451737714c4f34f55c9680fbafd4a28b95e20c14d61854a1f",
+    "status": "PASS",
+    "not_reexecuted": true
+  },
+  "child_source_review": {
+    "path": "build/exercise_origin_v2_operator_v1/frozen_controls_snapshot/task_worktrees/exercise-reference/outputs/operator_records/exercise_origin_v2/independent_source_review.json",
+    "sha256": "26d89394f1ddc241298db7dc4b5682b17054cd8c2770064ccfd29081985b2df9",
+    "status": "PASS",
+    "Python_pin_count": 5,
+    "not_reexecuted": true
+  },
+  "checks": {
+    "plan_protocol_order_stop_policy_9502_and_original_template_scope_match": true,
+    "isolated_task_root_matches_reviewed_allowed_suffix": true,
+    "shared_control_root_fixed_to_actual_global_project": true,
+    "child_direct_global_flock_owner_parent_no_separate_OFD_lock": true,
+    "exact_source26_and_packet32_hash_links_match": true,
+    "five_Python_map_matches_review_and_current_source": true,
+    "common_mesh_bbc6_pin_unchanged": true,
+    "runtime_f17_and_four_external_role_hashes_match": true,
+    "metadata2df_parent7c_exact_raw_hash_links_match": true,
+    "new104700001_absent_consumed_protected_and_old104700000_consumed": true,
+    "local_compact953b_remote4759_error0_hash_links_match": true,
+    "CPU_freeze_readonly_preflight_reports_no_native_imports_Popen_Env_or_reservation": true
+  },
+  "descriptor_proof_hash_links_only": {
+    "metadata": {
+      "path": "build/exercise_origin_v2_operator_v1/frozen_controls_snapshot/task_worktrees/exercise-reference/outputs/operator_records/exercise_origin_v2/metadata.json",
+      "sha256": "2df58b6957c9fe7f1a2670cd39256ab25900b781ef54ae0f3c2fb45b070c5f61",
+      "old_metadata_semantic_audit_not_repeated": true
+    },
+    "parent_launch": {
+      "path": "build/exercise_origin_v2_operator_v1/frozen_controls_snapshot/task_worktrees/exercise-reference/outputs/operator_records/exercise_origin_v2/parent_launch.json",
+      "sha256": "7c1c84f7081027e29d07d3739b789b0856c7c224fb361b89fb296571f9e99a21",
+      "old_metadata_semantic_audit_not_repeated": true
+    }
+  },
+  "frozen_controls_sha256": {
+    "prospective_plan.json": "2f3db1d839bd5ea2f51d3ed523344d87718f676aa70787f9f52372af649b70fa",
+    "manual_parent.py": "c9fc453c4041139a72b6531cc3020ffc15c7ad9f092771411741e7cefa0ae582",
+    "packet_manifest.json": "6402d3bd7a89629199aaba8d0ea87f467109e6867495ed4070b1959a69f955c2",
+    "operator_contract.json": "0bd18d43a8d63fb52be4128a5d0856a7fb032928685612683eabbc20cc1b2754",
+    "seed_inventory.json": "e002fcd84518a543646464c26b828f648019988d00e1abe04ef2c11993ddee01",
+    "local_seed_inventory.json": "953b2513a4f3fa25d5a3fd4c694caa6e878783729a83ecf5f58497fb394025c1",
+    "remote_seed_inventory.json": "3a3f12e4887882fec8c3f648648ba457d20698bac613ffc2599465497d681e03",
+    "cpu_freeze_receipt.json": "f104c92d31cb8bbd4e2845b3599f64a39c6787a01e970377d167ef26496168f1",
+    "deployment_receipt.json": "3dffad9ffb3fda0a69edd753805e58665a5b27d2e8b6d81b3234d74060508ed6"
+  },
+  "seed_evidence": {
+    "candidate": 104700001,
+    "local_candidate_references": 5,
+    "remote_json_files": 4759,
+    "remote_read_errors": 0,
+    "remote_candidate_hits": [
+      {
+        "path": "outputs/operator_records/exercise_origin_v2/operator_contract.json",
+        "mode": "SOURCE_SEED_KEYS",
+        "query_or_proposal_excluded": true
+      },
+      {
+        "path": "task_worktrees/exercise-reference/outputs/operator_records/exercise_origin_v2/operator_contract.json",
+        "mode": "SOURCE_SEED_KEYS",
+        "query_or_proposal_excluded": true
+      }
+    ],
+    "compact_full_pointer_capture": {
+      "path": "household-state-bench/build/exercise_origin_v2_operator_v1/local_seed_inventory.json",
+      "sha256": "ff8931e8239335dfdfff6f6dc7c8daad1c7c50a8c630db759fc9267076a11be8",
+      "bytes": 20009737,
+      "seed_occurrence_count": 45102,
+      "full_occurrences_json_pointer": "/seed_occurrences",
+      "scope": "All noncandidate repeated pointers remain only in the preserved full capture; per-file raw hashes, deduplicated sets and every candidate reference are retained here."
+    },
+    "full_capture_raw_SHA_checked_without_pointer_rescan": true,
+    "readable_owned_scope_only_not_universal_census": true,
+    "inventory_is_not_reservation_or_consumption": true
+  },
+  "transport": {
+    "path": "build/exercise_origin_v2_operator_v1/frozen_controls_PC_verification.json",
+    "receipt_sha256": "bf44a32d9ce00919fd70577b7a908e44dc37311b465f45d89dd919fd6cdcf912",
+    "archive_sha256": "dd24ddb6dcf59fa317d64f30283732c9835a64dcf45c381f210ec7b87cd323ed",
+    "archive_bytes": 571697,
+    "payload_files": 21,
+    "ROOT_full_CRC_allSHA_receipt_reused": true,
+    "archive_CRC_extraction_not_repeated": true
+  },
+  "limits": [
+    "This is one fresh bounded default-origin template diagnostic plan, not exercise-layout/motion/model/anchor readiness.",
+    "Old metadata semantic audits, old actual35/68/67-file attempts, author12 and other317 tests were not repeated; previous raw controls are hash-linked only.",
+    "The parent is an observer: child owns the shared EX|NB lock through native imports and Env cleanup, while parent waits and preserves actual child returncode/owned-PID absence. A parent returncode is not native success.",
+    "Actual current GPU0 UUID/free memory, prior owned-PID absence and shared lock admission are child/ROOT launch-time checks, not measured here.",
+    "New104700001 is not an exact replay or repair of consumed104700000. Source, original mesh/config/COM/scale and stop-first-failure controls remain frozen; no retries or alternate-template search are authorized."
+  ],
+  "activity": {
+    "author_tests_or_source_reviews_repeated": 0,
+    "old_actual_or_metadata_audits_repeated": 0,
+    "actual_SDK_native_model_GPU_SSH_or_parent_execution": 0,
+    "source_or_plan_edits": 0,
+    "seed_reservations": 0
+  },
+  "findings": [],
+  "native_ready": false,
+  "execution_authority": "ROOT only after separate actual resource/owner checks; no automatic invocation."
+}

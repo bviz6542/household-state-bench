@@ -1,0 +1,235 @@
+{
+  "status": "ERROR",
+  "error": "RuntimeError('Human/device work facing or upright gate failed; no angle/layout correction')",
+  "partial_observation_error": null,
+  "success": false,
+  "tick": 0,
+  "native_time_seconds": 0.0,
+  "video_frames": 0,
+  "native_start_seconds": 0.0,
+  "state": {
+    "completed_work": [],
+    "work": null,
+    "claims": {},
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "native_time": 0.0
+  },
+  "observation": {
+    "supports": {
+      "laptop": "old_desk",
+      "keyboard": "old_desk",
+      "mouse": "old_desk",
+      "usb_cable": "old_desk"
+    },
+    "held_by": {
+      "laptop": null,
+      "keyboard": null,
+      "mouse": null,
+      "usb_cable": null
+    },
+    "stable": {
+      "laptop": true,
+      "keyboard": true,
+      "mouse": true,
+      "usb_cable": true
+    },
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "human_hands_free": true,
+    "both_hands_free": true,
+    "human_reach_valid": false
+  },
+  "objects": {
+    "laptop": {
+      "native_id": 375,
+      "handle": "workspace_v2_laptop_:0000",
+      "position": [
+        -7.100240230560303,
+        0.7633000016212463,
+        -7.570950031280518
+      ],
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -7.100240230560303
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7633000016212463
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -7.570950031280518
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "holder": null,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "old_support": true,
+      "new_support": false
+    },
+    "keyboard": {
+      "native_id": 376,
+      "handle": "workspace_v2_keyboard_:0000",
+      "position": [
+        -6.660240173339844,
+        0.7633000016212463,
+        -7.8909502029418945
+      ],
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -6.660240173339844
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7633000016212463
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -7.8909502029418945
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "holder": null,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "old_support": true,
+      "new_support": false
+    },
+    "mouse": {
+      "native_id": 377,
+      "handle": "workspace_v2_mouse_:0000",
+      "position": [
+        -6.3002400398254395,
+        0.7633000016212463,
+        -7.8909502029418945
+      ],
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -6.3002400398254395
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7633000016212463
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -7.8909502029418945
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "holder": null,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "old_support": true,
+      "new_support": false
+    },
+    "usb_cable": {
+      "native_id": 378,
+      "handle": "workspace_v2_usb_cable_:0000",
+      "position": [
+        -6.330239772796631,
+        0.7633000016212463,
+        -7.500949859619141
+      ],
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -6.330239772796631
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7633000016212463
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -7.500949859619141
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "holder": null,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "old_support": true,
+      "new_support": false
+    }
+  },
+  "human_poses": [],
+  "native_walk_samples": [],
+  "model_calls": 0,
+  "optimizer_steps": 0,
+  "current_native_ids_unchanged": true,
+  "physical_hinge_OS_electricity_plug_simulated": false
+}

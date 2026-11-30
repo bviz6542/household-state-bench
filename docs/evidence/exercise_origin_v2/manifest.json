@@ -1,0 +1,56 @@
+{
+  "scope": "One native original-template observation stopped before native geometry collection; negative result retained",
+  "seed": 104700001,
+  "seed_consumed": true,
+  "status": "UNSUPPORTED_FRAME_BINDING",
+  "native_Env_initializations": 1,
+  "model_or_motor_or_step_calls": 0,
+  "FRAME_BOUND": false,
+  "anchor_ready": false,
+  "archive_sha256": "de149911a36df4d9f9a5e8fab61f8f2509709c38efb046fcfcbb9466452c583b",
+  "archive_payload_files": 62,
+  "archive_bytes": 8075748,
+  "files": [
+    {
+      "path": "result.json",
+      "bytes": 28010,
+      "sha256": "62b45048f96f2b457bc46ac56849086b34b5f25dafe348e2a650b8a9f99d777a"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 7248,
+      "sha256": "2f3db1d839bd5ea2f51d3ed523344d87718f676aa70787f9f52372af649b70fa"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 1276,
+      "sha256": "d6ad938764aad1c057626b6304e0aa3398737289ef6e44694f869a9f380b0311"
+    },
+    {
+      "path": "owned_exit.json",
+      "bytes": 138,
+      "sha256": "2e2628b5269d5482f805243e05fc3bd56d963d852a005f1a4008267fc2a30702"
+    },
+    {
+      "path": "parent_native_exit_observation.json",
+      "bytes": 231,
+      "sha256": "26a9a6ec39c36528bfd539623e11ffd41d2282322fa3293392a9410d976fe0f3"
+    },
+    {
+      "path": "independent_frozen_plan_review_v1.json",
+      "bytes": 6735,
+      "sha256": "20a8d8a94e5bc23b4f2991df89510f0dc84edc289ec44e6bce30f7982f3db7a8"
+    },
+    {
+      "path": "PC_transport_verification.json",
+      "bytes": 347,
+      "sha256": "9be52f5cfaeb95a20603dea338b3dc1a520cdc11adb6cd9be2ad7b2578158552"
+    },
+    {
+      "path": "actual_independent_consistency_v1.json",
+      "bytes": 8804,
+      "sha256": "1d15fc0133098972fac611e01aa74f94208d6c1daf277c678be0f2f426c0db54"
+    }
+  ],
+  "interpretation": "Actual native Bullet subclass rejected by exact-base guard before node/body/bounds read; not geometry impossibility. OS rc0 is completed negative diagnostic, not PASS."
+}

@@ -1,0 +1,27 @@
+{
+  "parent_pid": 3815155,
+  "created_unix": 1796080212.9594047,
+  "command": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "-B",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/scripts/probe_exercise_template_frames_v2.py",
+    "--repo",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference",
+    "--plan",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/outputs/operator_records/exercise_origin_v2/prospective_plan.json",
+    "--plan-sha256",
+    "2f3db1d839bd5ea2f51d3ed523344d87718f676aa70787f9f52372af649b70fa"
+  ],
+  "plan_sha256": "2f3db1d839bd5ea2f51d3ed523344d87718f676aa70787f9f52372af649b70fa",
+  "operator_sha256": "c9fc453c4041139a72b6531cc3020ffc15c7ad9f092771411741e7cefa0ae582",
+  "operator_review_sha256": "20a8d8a94e5bc23b4f2991df89510f0dc84edc289ec44e6bce30f7982f3db7a8",
+  "actual_returncode": 0,
+  "global_lock_owner": "child acquires shared EX|NB before native imports and holds until Env cleanup",
+  "parent_has_no_separate_global_lock": true,
+  "retries": 0,
+  "signals": 0,
+  "native_pid": 3815156,
+  "child_started_unix": 1796080212.960106,
+  "finished_unix": 1796080219.0469081,
+  "native_pid_absent": true
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "native_mesh_frame_source_author_readiness",
+  "version": 2,
+  "status": "CPU_SOURCE_READY_INDEPENDENT_REVIEW_PENDING",
+  "repository": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\washing-reference",
+  "commit": "b998f63f7c387a7e94e8756e185aff0843643764",
+  "source_sha256": {
+    "src/household_state_bench/native_mesh_frames.py": "bbc6c31b35e3647fa64daf772cfc6f5e2493d618f3561413eac186f4a871ad38",
+    "src/household_state_bench/hygiene_frames.py": "df7433875a3915bc0bdab120d95e5f67336e359d0e52d3b1364606e14fc0f8e9",
+    "src/household_state_bench/hygiene_native_world.py": "dc76ac64444b397671e1f37f863701a661abd34c2a522f76899db8770f7a0743",
+    "src/household_state_bench/hygiene_gestures.py": "6ff51ffa06e6f40346e70a074c8b20cdf7abc7154c310093b6d139af163a9660",
+    "src/household_state_bench/hygiene_plan.py": "7d6592b666eee89ff70e4ee71ac432dc356be0283f6c8c5db4f2cd56412448cc",
+    "tests/test_native_mesh_frames.py": "ace76a8b7ba3de0abe6027cf4f30bd47afa64db34b61ffa0f9d323dc86d19ae9",
+    "tests/test_hygiene_frames.py": "b7fc8d8ae2befaca106fb31c27c36b7a2676ded4c0242f5c875f2492350b4abd",
+    "tests/test_hygiene_authoring.py": "0d2a63072046b877f33eecc6ecbbd295427caba685b50b86ea17a3ba8e83d4c4",
+    "docs/after_work_hygiene.md": "50461859baba3fe2417f37ac895ba8e2931ff5df63ecc55dd72877750a318575"
+  },
+  "supersedes": {
+    "commit": "4d6ac831ec6ff14f3d97d58d5c97ef4069abc90c",
+    "author_readiness_sha256": "65c3a30e16e79cd78a7ca70247c5046be4b518fd1686ef332d65dc0f4e734ad5",
+    "independent_review_sha256": "d8d1bdc6eff3442ff80f2f2cf55102cacf241dd15230b478986d9545d9c3c29b",
+    "finding": "LIVE_SDK_CLASS_DESCRIPTOR_AUTHORITY_NOT_BOUND",
+    "original_commit_and_review_preserved": true
+  },
+  "cpu_checks": {
+    "common_geometry_status_descriptor_checks": 17,
+    "hygiene_authority_wrapper_checks": 3,
+    "all_passed": true,
+    "final_targeted_authority_and_AST_rechecks": 3,
+    "prior_unchanged_plan_checks_not_repeated": 5,
+    "actual_sdk_imports": 0,
+    "native_or_model_execution": 0,
+    "successful_native_FRAME_BOUND_results": 0
+  },
+  "resolution": [
+    "Production verifier has no module-cache/runtime injection arguments. Separate injected document/file checker always reports native_authority false.",
+    "Actual current SDK scene and extension exports must point to the identical SceneNode class; five actual descriptors must match saved type/doc/property semantics and be native-backed getters.",
+    "Actual extension ManagedRigidObject class and its four source/root/body/node-list descriptors are captured; collector uses exact native object/node classes and descriptor.__get__, not namespace strings.",
+    "Immutable capability snapshots are minted/registered only by the production current-SDK verifier. Direct tokens, uninitialized objects, caller-constructed records and changed descriptor identities have no authority.",
+    "Pure geometry/parsed observation evaluation remains candidate-only, including diagnostic markers. It cannot emit FRAME_BOUND or anchor_ready true.",
+    "Production measurement alone can promote after a live verified collection, geometric consistency and rechecked descriptor identity. The in-process result is registered; JSON/dict copies and typed-but-unregistered results cannot supply motion anchors.",
+    "Hygiene wrapper requires that in-process live frame capability; bound_anchor checks it again and reads immutable accepted-marker coordinates."
+  ],
+  "new_negative_boundaries": [
+    "Normal Python Node with a forged SDK __module__ cannot acquire native FRAME_BOUND.",
+    "Required descriptor identity replacement invalidates the snapshot; Python getter is not a native getter.",
+    "Injected/test/constructor tokens and parsed observations with forged live flags cannot mint native authority.",
+    "A forged FRAME_BOUND dict, typed unregistered result or JSON replay cannot supply an actionable marker."
+  ],
+  "proof_scope": {
+    "actual_metadata_rechecked_this_revision": false,
+    "old_native_preflight_or_experiment_repeated": false,
+    "real_native_class_or_descriptor_execution": false,
+    "successful_production_capability_unobserved": true,
+    "actual_ManagedRigidObject_export_and_native_getters_pending": true,
+    "not_protection_against_arbitrary_trusted_Python_memory_or_module_rewriting": true
+  },
+  "unchanged": {
+    "hygiene_world_and_plan_source": true,
+    "family_dinner_camera_vendor_SDK": true,
+    "assets_and_geometry": true,
+    "failed_raw_and_consumed_seeds": true
+  },
+  "native_ready": false,
+  "pushed": false
+}

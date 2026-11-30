@@ -48,14 +48,18 @@
     {
       "id": "native_scale_orientation_collision_and_support",
       "status": "PENDING",
-      "evidence": [],
-      "note": "Check actual native loading, support and non-overlap; CPU bounds alone are insufficient."
+      "evidence": [
+        "docs/evidence/workspace_setup_v1/manifest.json"
+      ],
+      "note": "Actual initial loading and four old-desk supports recorded with conservative visual overlap list empty. First human pose gate then failed. Final layout/transport/support/contact compatibility still pending; this partial check is not native-layout validation."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Include seated human work pose, staged/finished prop reach and robot transport clearances."
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/evidence/workspace_setup_v1/manifest.json"
+      ],
+      "note": "First setup-only seed104720000 stopped at prepare_laptop facing/up OR gate. Exact failed comparison was not saved. No complete pose or transport proof, no automatic rotation/height/layout correction; original attempt preserved."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
@@ -123,8 +127,10 @@
     {
       "id": "complete_native_reference_and_final_current_state_audit",
       "status": "BLOCKED",
-      "evidence": [],
-      "note": "Bounded transport/work-motion source implemented and CPU-tested; independent full source+prospective-candidate review, actual layout/reach/reference/uncut-media and external exit evidence still required. Native0."
+      "evidence": [
+        "docs/evidence/workspace_setup_v1/manifest.json"
+      ],
+      "note": "Source independently reviewed. One actual setup Env initialized, then first hypothetical pose gate failed at tick0. Full transport/work/cleanup reference and uncut video have not run. Same seed/attempt must not repeat."
     },
     {
       "id": "model_evaluation_protocol_and_results",
@@ -132,5 +138,12 @@
       "evidence": [],
       "note": "Task-specific static protocol exists; model execution remains NOT RUN."
     }
-  ]
+  ],
+  "latest_native_attempt": {
+    "seed": 104720000,
+    "scope": "setup-only",
+    "status": "ERROR",
+    "native_ready": false,
+    "evidence": "docs/evidence/workspace_setup_v1/manifest.json"
+  }
 }

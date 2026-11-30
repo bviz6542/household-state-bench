@@ -1,0 +1,130 @@
+{
+  "kind": "exercise_origin_template_probe_v2_independent_source_review",
+  "status": "PASS",
+  "scope": "exercise_origin_template_frames_v2_source_and_input_gates",
+  "reviewed_utc": "2026-11-30T22:28:35.437052+00:00",
+  "reviewer": "benchmark_runtime (not author)",
+  "canonical_git_HEAD": "60a99f691b1ecf224bb7dc1335374fabefdc866c",
+  "source_sha256": {
+    "scripts/probe_exercise_template_frames_v2.py": "c2caa9157cd559aad8bd346e04b1cdbaf5d11657c06172b90b102710491898ff",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/native_mesh_frames.py": "bbc6c31b35e3647fa64daf772cfc6f5e2493d618f3561413eac186f4a871ad38",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9"
+  },
+  "exact_five_Python_source_map": true,
+  "findings": [],
+  "checks": [
+    {
+      "id": "EXACT_PRE_ENV_SOURCE_AND_INPUT_GATES",
+      "status": "PASS",
+      "evidence": "Lines72-159: exact raw plan SHA; exact five .py closure and safe resolved pins; original four-template inventory/mesh/config/source records; render/collision dependencies equal pinned mesh; fixed metadata+parent-launch raw SHA; exact independent PASS scope/map; four original external roles/runtime/scene binding; fresh local+remote seed evidence."
+    },
+    {
+      "id": "FRESH_OUTPUT_NATIVE_GPU_AND_LOCK",
+      "status": "PASS",
+      "evidence": "Fresh output under repo/outputs and exact shared-root/exercise-reference binding. Explicit int seed and permanent consumed104700000 block. Native3.9/interpreter path, GPU0 and no Python overlay. Shared nonblocking flock, repeated controls, previous owner PID absence, UUID/free>=4096MiB, exclusive seed reservation before SDK import. External owned exit proof is ROOT-owned."
+    },
+    {
+      "id": "EXECUTED_REPOSITORY_CLOSURE",
+      "status": "PASS",
+      "evidence": "Only probe, package init, native_mesh_frames, geometry_inspection and native_runtime_adapter. Inert package init; loaded __file__/SHA checked for four imported repository modules. create_executor defaultsFalse so no Planner/StateEngine. Installed Habitat/PARTNR/native libraries and scene assets remain external dependencies."
+    },
+    {
+      "id": "SDK_CLASS_AND_LIVE_CAPABILITY",
+      "status": "PASS",
+      "evidence": "SDK exported ManagedObject class/module/MRO map is saved before verifier; each actual imported object class map is saved before classifier. The verified descriptor binding is passed to the common collector, anchors=None. Acceptance requires registered live capability and exact FRAME_BOUND/native_authority True. Anchor_ready must be literallyFalse. Dict/type-name flags alone confer no capability."
+    },
+    {
+      "id": "NO_POSE_COM_MOTOR_OR_STEP",
+      "status": "PASS",
+      "evidence": "Original template attributes read before/after, one object imported then removed. No pose/COM/scale/motion_type setter, snap, grasp, animation, task action or world step in the new probe. Shared initializer explicitly constructs/reset an Env. Actual world before/after equality is enforced; no claim of no initialization."
+    },
+    {
+      "id": "FOUR_ORDER_STOP_AND_RAW_PRESERVATION",
+      "status": "PASS",
+      "evidence": "Fixed barbell/block/mat/towel. First actual class partial saved before measurement; current result/attributes/removal written in finally. First unsupported stops, later rows NOT_ATTEMPTED. Observation or anchor-authority exception removes current object and propagates through main DIAGNOSTIC_ERROR. No alternate class/template/pose/tolerance/seed or retry."
+    },
+    {
+      "id": "NUMERIC_JSON",
+      "status": "PASS",
+      "evidence": "Vector metadata converted with builtin float; common geometry collector supplies numeric lists. Strict allow_nan=False serializer has no default=str. Selected independent np.float32 vector round-trip remained finite numbers. Unsupported scalar/nonfinite/foreign metadata fails closed as DIAGNOSTIC_ERROR rather than stringified coordinates or authority."
+    },
+    {
+      "id": "OWNED_ENV_CLEANUP_AND_RETURN_SCOPE",
+      "status": "PASS",
+      "evidence": "Current object removal in finally; main records clock and env.env.close in nested finally, then result/EXITING before lock release. Initializer owns Gym wrapper for partial-interface cleanup. DIAGNOSTIC_ERROR is nonzero; unsupported negative may return0, with result status authoritative. Cleanup/constructor errors and actual PID exit need separate evidence."
+    },
+    {
+      "id": "PYTHON39_GRAMMAR",
+      "status": "PASS",
+      "evidence": "Independently parsed exact five source bytes with ast feature_version(3,9); source grammar only, not actual Native3.9 or SDK compatibility."
+    },
+    {
+      "id": "NO_READINESS_OVERCLAIM",
+      "status": "PASS",
+      "evidence": "Docs/readiness retain native_readyFalse and launch_authorizedFalse; candidate104700001 unreserved. FRAME_BOUND only live visual/root AABB mapping, not anchors/contact/collision-buffer/reach/layout/exercise/model result. Existing5adb/v1/104700000 and fixed2df58/7c1c proof preserved; no old audit rerun."
+    }
+  ],
+  "author_readiness": {
+    "path": "build/exercise_origin_template_probe_v2_author_readiness.json",
+    "sha256": "ea087e6cc2e65419b0b793787d73ce88c9a1be9c16e95881fd42968b4cbc25a0",
+    "author_12_tests_reused_as_reported_not_repeated": true
+  },
+  "additional_read_sources": {
+    "tests/test_exercise_template_probe_v2.py": "d5676ae9734b2666e98a01568af83c48242eea987641c95374188155527e20fb",
+    "docs/exercise_template_frames_v2.md": "db345b539dc01a0350c4856765d971919df5cdf1861230df3472a54f72e6c4ee"
+  },
+  "common_helper_review_reused": {
+    "path": "build/native_mesh_frame_source_v1/independent_source_review_v2.json",
+    "sha256": "ec87e7ad3499c0c18da99d5fbb7b8b175d852d59022971f4c12865c9217ece77",
+    "status": "PASS",
+    "unchanged_native_mesh_frames_sha256": "bbc6c31b35e3647fa64daf772cfc6f5e2493d618f3561413eac186f4a871ad38",
+    "scope": "Existing live-class/descriptor and frame collector review reused, without rerunning old metadata/SDK/native audit."
+  },
+  "selected_new_CPU_checks": {
+    "path": "build/exercise_origin_template_probe_v2_independent_boundaries.json",
+    "sha256": "c7d8da4ff29bceaedbf6e5b30bb0ffdeb84d705e51d7060b11eb3f3a8e5f6de2",
+    "status": "PASS",
+    "count": 3,
+    "checks": [
+      {
+        "id": "FLOAT32_VECTOR_METADATA_STRICT_NUMERIC_JSON",
+        "status": "PASS",
+        "scope": "CPU metadata only; no SDK property is read."
+      },
+      {
+        "id": "ANCHORS_NONE_BLOCKS_UNEXPECTED_ANCHOR_AUTHORITY",
+        "status": "PASS",
+        "scope": "Synthetic caller dispatch only; fake is_live=True is not production authority. First imported object removed, later three not attempted, offending raw preserved."
+      },
+      {
+        "id": "SECOND_TEMPLATE_EXCEPTION_PRESERVES_PREFIX_CLASS_AND_CLEANUP",
+        "status": "PASS",
+        "scope": "CPU native-manager doubles only; exactly two imports/removals, original classifier exception retained, mat/towel untouched."
+      }
+    ],
+    "SDK_imports": 0,
+    "Env_or_native_calls": 0,
+    "synthetic_stub_scope": "Caller JSON/anchor/scheduling only. A fake is_live=True is not a production token or SDK-binding proof."
+  },
+  "interpretation_limits": [
+    "PASS covers the exact source+input-gate contract only, for a separately reviewed ROOT prospective plan. No freeze, seed inventory approval or launch authorization.",
+    "No Habitat object imported in this review. Actual SDK class/descriptor compatibility and native visual/root frame consistency may still be unsupported on the first actual template.",
+    "The five Python map is executed repository source only. Existing installed Habitat/PARTNR/native dependencies and house/navmesh/material/humanoid/robot assets are external.",
+    "Persistence requires writable storage and successful JSON I/O. Process/SDK/cleanup failures may leave partial-only evidence; retain log/actual returncode/external owned-PID absence and do not infer Env0 from missing files.",
+    "Class/MRO strings are diagnostics; only current live SDK binding plus common geometry checks can grant FRAME_BOUND. Anchors=None remains no anchor authority."
+  ],
+  "actions": {
+    "source_edits": 0,
+    "author_12_tests_repeated": 0,
+    "old_v1_or_metadata_audits_repeated": 0,
+    "SDK_or_native_imports": 0,
+    "SSH": 0,
+    "Env_or_Simulator": 0,
+    "model_or_optimization": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0,
+    "new_selected_CPU_boundaries": 3
+  }
+}

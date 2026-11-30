@@ -1,0 +1,276 @@
+{
+  "kind": "workspace_setup_actual_independent_consistency_note",
+  "version": 1,
+  "status": "EVIDENCE_CONSISTENT_ERROR",
+  "consistency": "PASS",
+  "task_status": "ERROR",
+  "task_success": false,
+  "scope": "First actual one-shot setup-only attempt; raw result/layout/API/source/cleanup/exit consistency. Not a task success or full reference audit.",
+  "archive": {
+    "path": "build/workspace_setup_operator_v1/actual_v1.zip",
+    "sha256": "3054675ba2f327279181e3ecb2eb8d6122fbb6cf26c235508d169e1268c1cb15",
+    "bytes": 524184,
+    "payload_files": 68,
+    "transport_receipt_path": "build/workspace_setup_operator_v1/actual_PC_verification.json",
+    "transport_crc_allSHA_reused_not_repeated": true
+  },
+  "operator_sha256": "436672e9623384057ae8fec5f83836454c120c30522edc748177001c71974258",
+  "plan_sha256": "3c3320c31dc0aa911d7fdc527d4304b56a9889980cbe1612ffa6dd4c2aec3e61",
+  "parent_pid": 3765675,
+  "native_pid": 3765678,
+  "seed": 104720000,
+  "checks": {
+    "transport_receipt_68_exactarchive": true,
+    "manifest_68_safe_unique_paths": true,
+    "operator_exactreviewedbytes": true,
+    "plan_exactreviewedbytes": true,
+    "finalreview_exactbytes": true,
+    "17_frozen_source_snapshots_unchanged": true,
+    "20_captured_source_snapshots_match_runconfig_deployment": true,
+    "source_and_contract_receipt_links": true,
+    "fixed_manual_command_used_once_asrecorded": true,
+    "parent_native_pid_chain": true,
+    "actual_error_and_returncode": true,
+    "actual_env_init_returned_once": true,
+    "actual_scene_config_pin": true,
+    "4_installed_and_loaded_API_links": true,
+    "runtime_and_3input_links": true,
+    "global_local_seed_chain": true,
+    "4_same_initial_current_ids": true,
+    "4_initial_old_desk_currentstable": true,
+    "conservative_visual_overlap_empty": true,
+    "control_tick_world_time_and_work0": true,
+    "3_route_audit_events_no_elapsed_execution": true,
+    "no_model_or_training": true,
+    "pose_and_frame_outputs_absent": true,
+    "cleanup_and_actual_owned_exit": true,
+    "signals0": true,
+    "resource_gpu0_gate_and_lifetime_links": true
+  },
+  "check_count": 26,
+  "failures": [],
+  "confirmed_observation": {
+    "native_environment_constructor_calls": 1,
+    "constructor_returned": true,
+    "current_native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "current_support_all_four": "old_desk",
+    "same_initial_current_objects": true,
+    "visual_AABB_overlap_pairs": [],
+    "failure_stage": "First hypothetical prepare_laptop make_pose; frozen workspace_native.py lines 482-485, 659-660.",
+    "error": "RuntimeError('Human/device work facing or upright gate failed; no angle/layout correction')",
+    "native_control_ticks": 0,
+    "native_world_time_seconds": 0.0,
+    "route_audit_event_count": 3,
+    "work_ACK_count": 0,
+    "model_calls": 0,
+    "optimizer_steps": 0,
+    "video_frames": 0,
+    "actual_child_returncode": 1,
+    "owned_environment_closed": true,
+    "parent_and_native_absent_at_saved_observation": true,
+    "shared_flock_available_at_saved_observation": true
+  },
+  "limits": [
+    "The OR gate contains device-front cosine <.2, human-facing cosine <.8, and device-up world-Y <.95. Its measured values are only appended after the raise, so none is saved for the failed pose. The exact failed comparison and geometric/rotation cause remain UNKNOWN.",
+    "The first failure prevents the other four hypothetical poses and prevents setup_probe.json, camera snapshots and any full task rollout. No successful hand/work pose, transport/grasp/release or work completion is established.",
+    "Source snapshots match all 17 frozen source pins and all 20 recorded source/deployment hashes. This is captured-byte linkage; no separate post-run remote filesystem rehash or independent native execution was performed.",
+    "events.json contains three tick-zero fixed_front_route audit entries, not zero log events. They are route/geometry checks, not elapsed navigation motor execution or task work ACKs.",
+    "The setup_probe finally branch restores the human in source, but the measured human_restore_max_error record is after the failing branch and is absent. Environment cleanup is recorded true; exact human restoration is not independently measured here.",
+    "Stable support and empty conservative visual AABB overlap are kinematic setup evidence, not force/contact validation. No full scene collision/ergonomic guarantee follows.",
+    "The global seed record labels reservation as pre-Popen, while actual returned Env initialization and the local PID ledger establish that seed 104720000 was consumed. Preserve it; do not retry this case/seed.",
+    "PID absence and shared flock availability are verified in the preserved actual observation; this review did not open SSH or issue live process/lock probes."
+  ],
+  "source_snapshot_checks": [
+    {
+      "path": "src/household_state_bench/workspace_native.py",
+      "actual_sha256": "5878f9c588dda05115510743d1a351050d100b247aefb95031b6c43e491534e2",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "actual_sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/workspace_pose.py",
+      "actual_sha256": "33c75cb3088fdbf2676117215e676a288ec14ef0ebddf8864cf3a01885139c70",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/workspace_workflow.py",
+      "actual_sha256": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/workspace_inputs.py",
+      "actual_sha256": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/workspace_evidence.py",
+      "actual_sha256": "54ec42a487115516d23a6a38a4bde5233239609718b19e1e683b1aa20fdc8910",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/workspace_transport.py",
+      "actual_sha256": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "actual_sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "scripts/run_workspace_reference.py",
+      "actual_sha256": "311d722be021a47ece3676bb21fd45b78822f228d465dcf7461728233c7145d8",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "scripts/run_workspace_audit.py",
+      "actual_sha256": "363ffa95d27b2d72cb9400a8c018ff624a8e4e84c587bc4e889c38f0d4a7a78e",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "actual_sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/family_visualization.py",
+      "actual_sha256": "4bfa8fe09ca033270c49c2656d2bc99192cb5763144b47ce11540c0c884c33ec",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "src/household_state_bench/family_navigation.py",
+      "actual_sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "actual_sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "benchmark/definitions/private_tasks.json",
+      "actual_sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "assets/workspace_relocation_v2.json",
+      "actual_sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "benchmark/scenarios/workspace_relocation_v2/definition.json",
+      "actual_sha256": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json",
+      "actual_sha256": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json",
+      "actual_sha256": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+      "run_config_match": true,
+      "deployment_match": true
+    },
+    {
+      "path": "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json",
+      "actual_sha256": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+      "run_config_match": true,
+      "deployment_match": true
+    }
+  ],
+  "raw_links": [
+    {
+      "path": "outputs/operator_records/workspace_setup_v1/prospective_plan.json",
+      "sha256": "3c3320c31dc0aa911d7fdc527d4304b56a9889980cbe1612ffa6dd4c2aec3e61"
+    },
+    {
+      "path": "outputs/operator_records/workspace_setup_v1/launch.json",
+      "sha256": "79063e5a611fd03df16eff6067b7533c0801d5254aefa9315242a2964548dc18"
+    },
+    {
+      "path": "outputs/operator_records/workspace_setup_v1/owned_exit.json",
+      "sha256": "d7b67617edf6715070115e7d73adee76eead5c1a11b48fc4b2366a750d797898"
+    },
+    {
+      "path": "outputs/operator_records/workspace_setup_v1/parent_and_native_exit_observation.json",
+      "sha256": "f1585639f14517d645410f0fbecf2847ce78faca78aa7db657a1353fe62153eb"
+    },
+    {
+      "path": "outputs/operator_records/workspace_setup_v1/manual_invocation.json",
+      "sha256": "1b4305da7e8a974b78f9d0a37515c3200f87f2c567acc752e4378862f0e64779"
+    },
+    {
+      "path": "outputs/operator_records/workspace_setup_v1/independent_frozen_plan_review_v1.json",
+      "sha256": "f3891d068feb460ff139a9989225bcde8cb6f4c4d19d510a26ae5b0096481f29"
+    },
+    {
+      "path": "task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1/result.json",
+      "sha256": "135b613d5c447cf30192b62e12874c074506a2bfe754792aafad520d054ecb08"
+    },
+    {
+      "path": "task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1/failure.json",
+      "sha256": "643986d0e21415e9059c53cfe3d63c0a88797804e11fd88d5e92cb04b4ebeebc"
+    },
+    {
+      "path": "task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1/initial_geometry.json",
+      "sha256": "706190763b0230714bc9c3bceb65b44f53f705efdc93c8ec80faa457a3c60548"
+    },
+    {
+      "path": "task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1/initial_layout_audit.json",
+      "sha256": "6d7e7bc97f3101460f43bf0ac72f522aca2a593ce7c183d882ae472e7fc6b17d"
+    },
+    {
+      "path": "task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1/owned_cleanup.json",
+      "sha256": "719d9c3acbd83af5de492ceaf3fc7d51f8a486cbc913b58de9af025bee70ea28"
+    },
+    {
+      "path": "task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1/events.json",
+      "sha256": "3c5af4035b1ff860b84d15a0a4704ddf7f4ffa57d09d56dd7409afe9cbb27c96"
+    },
+    {
+      "path": "task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1/installed_native_API_checks.json",
+      "sha256": "cf4fe5f1d2c41d56a414e0d98134fb7971448f05a64bea549981a6c52bcd37c3"
+    },
+    {
+      "path": "task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1/loaded_native_API_bindings.json",
+      "sha256": "684831b149641237d181bce818db142612f519fcb536831708954553b7833deb"
+    }
+  ],
+  "review_actions": {
+    "new_source_edits": 0,
+    "new_native_or_model_runs": 0,
+    "SSH": 0,
+    "repeated_experiments": 0,
+    "CRC_all68SHA_replay": 0,
+    "new_frameworks": 0
+  }
+}

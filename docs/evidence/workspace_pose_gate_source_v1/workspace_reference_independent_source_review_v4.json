@@ -1,0 +1,201 @@
+{
+  "schema": "workspace_reference_independent_source_review_v4",
+  "status": "CHANGES_REQUESTED",
+  "scope": "workspace_full_reference_source_and_candidate",
+  "review_mode": "Targeted paused-pose diagnostic successor and shared family protocol-v4 call-boundary delta; parent full review retained.",
+  "reviewed_utc": "2026-11-30T22:20:56.277538+00:00",
+  "reviewed_git_HEAD": "97d3be49147333d5b547d385857ecc1ee92d333f",
+  "source_sha256": {
+    "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+    "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+    "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+    "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+    "scripts/run_workspace_reference.py": "311d722be021a47ece3676bb21fd45b78822f228d465dcf7461728233c7145d8",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/family_visualization.py": "405cfd7e0a290862a86da0780d84cf334fd012aecaf9cd86ba7719097814b0e6",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+    "src/household_state_bench/workspace_native.py": "de8df1e1335cc553012a1960532402b3f35ffbbc47750672cb40ecadfa590fce",
+    "src/household_state_bench/workspace_pose.py": "33c75cb3088fdbf2676117215e676a288ec14ef0ebddf8864cf3a01885139c70",
+    "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+    "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+  },
+  "FULL_REVIEW_SOURCES_coverage": {
+    "required_paths": 17,
+    "actual_pins": 17,
+    "all_required_paths_present": true,
+    "exact_required_path_set": true
+  },
+  "parent_reviews": [
+    {
+      "path": "build/workspace_reference_independent_source_review_v3.json",
+      "sha256": "72f4d9f9dcb01f72939d93ae25299bee8b0798f1423ad79b59db4d6051ae1e22",
+      "status": "PASS",
+      "preserved_unmodified": true
+    }
+  ],
+  "source_pin_differences_from_parent": [
+    "src/household_state_bench/family_visualization.py",
+    "src/household_state_bench/workspace_native.py"
+  ],
+  "additional_reviewed_source_sha256": {
+    "tests/test_workspace_pose_diagnostics.py": "72dfdfcc5237275096b7341ab7a3c7bf5cf748d6d3428a9c76c8aa0fa20c96fc",
+    "benchmark/scenarios/workspace_relocation_v2/cpu_readiness.json": "645009b86990e11e6d4ad5bda29de0b22fc7297483313308a0e8486e3982fb4a"
+  },
+  "instrumentation_source_observations": {
+    "changed_existing_methods": [
+      "__init__",
+      "make_pose",
+      "render"
+    ],
+    "new_methods": [
+      "capture_failed_pose_gate",
+      "check_pose_facing_gate",
+      "persist_pose_gate_records"
+    ],
+    "all_other_existing_methods_AST_unchanged": true,
+    "make_pose_AST_identical_after_restoring_original_if_in_place_of_new_instrumentation_call": true,
+    "original_thresholds": [
+      0.2,
+      0.8,
+      0.95
+    ],
+    "original_three_disjuncts_and_RuntimeError_AST_unchanged": true,
+    "layout_candidate_and_other_15_required_pins_unchanged": true,
+    "stable_base_plusX_comparison_used_for_gate": false,
+    "failed_snapshot_render_arguments": {
+      "record": false,
+      "export_sample": false
+    },
+    "failed_snapshot_only_viewer_and_raw_three_PNGs": true,
+    "model_input_export_on_failure": false,
+    "camera_exceptions_preserve_original_gate_and_restore_diagnostic_flags": true,
+    "ordinary_JSON_storage_error_uses_operator_log_fallback": true
+  },
+  "findings": [
+    {
+      "id": "FLOAT32_RAW_VECTOR_JSON_TYPE_EROSION",
+      "severity": "REQUIRED_DIAGNOSTIC_EVIDENCE_FIX_BEFORE_FREEZE",
+      "file": "src/household_state_bench/workspace_native.py",
+      "lines": [
+        696,
+        713
+      ],
+      "observation": "Core diagnostic vectors use list(numpy_array) rather than builtin-float conversion. WorkspaceWorld.write uses json.dumps(default=str), so numpy.float32 components serialize as JSON strings. The current test fixture uses float64 and does not cover that boundary.",
+      "independent_CPU_reproduction": {
+        "dtype": "numpy.float32",
+        "device_front_world_saved": [
+          "0.0",
+          "0.0",
+          "1.0"
+        ],
+        "to_person_saved": [
+          "-1.0",
+          "0.0",
+          "0.0"
+        ],
+        "center_target_saved": [
+          "0.0",
+          "0.0",
+          "0.0"
+        ],
+        "hand_targets_saved": [
+          [
+            "0.0",
+            "0.0",
+            "0.0"
+          ],
+          [
+            "1.0",
+            "1.0",
+            "1.0"
+          ]
+        ],
+        "component_JSON_types": [
+          "str",
+          "str",
+          "str"
+        ],
+        "primary_cosine_JSON_type": "float",
+        "original_gate_rejected": true,
+        "original_RuntimeError_preserved": true
+      },
+      "impact": "The actual acceptance calculation is unchanged, but raw geometric measurements lose numeric JSON types and cannot directly support typed downstream vector arithmetic. This is an instrumentation contract issue, not evidence of a new task/native failure.",
+      "required_change": "Explicitly convert recorded vector components (including optional EE vectors as applicable) to builtin floats without changing the original gate, thresholds, poses or layout. Add one finite-float32 numeric-JSON regression for the recorded vectors and preserve this review."
+    }
+  ],
+  "shared_visualization_delta": {
+    "path": "src/household_state_bench/family_visualization.py",
+    "previous_sha256": "4bfa8fe09ca033270c49c2656d2bc99192cb5763144b47ce11540c0c884c33ec",
+    "current_sha256": "405cfd7e0a290862a86da0780d84cf334fd012aecaf9cd86ba7719097814b0e6",
+    "changed_functions": [
+      "_inference_protocol_path",
+      "export_model_input_sample"
+    ],
+    "generic_capture_inputs_composition_identity_caption_and_reachable_bounded_camera_helpers_unchanged": true,
+    "reviewed_task_calls_family_exporter_or_protocol_loader": false,
+    "subreview": "exercise_input_gate_review source-only: no shared call-boundary blocker."
+  },
+  "independent_CPU_checks": {
+    "selected_tests_run": 3,
+    "selected_tests": [
+      "test_camera_error_is_separate_and_never_masks_original_gate_or_flags",
+      "test_persistence_error_falls_back_to_operator_log_and_preserves_gate_exception",
+      "test_stable_base_heading_is_recorded_but_cannot_rescue_failed_original_heading"
+    ],
+    "selected_status": "PASS",
+    "additional_float32_counterexample_executed": 1,
+    "float32_counterexample_status": "REPRODUCED",
+    "full_author_8_or_32_or_old_207_suite_repeated": false,
+    "actual_SDK_or_model_imports": []
+  },
+  "prior_failed_attempt_hash_link_only": {
+    "path": "build/workspace_setup_operator_v1/actual_independent_consistency_v1.json",
+    "sha256": "81fc14a693ae3b7828ba9d10c15ea737cb844d92bc575b42714795f09fc19872",
+    "status": "EVIDENCE_CONSISTENT_ERROR",
+    "seed": 104720000,
+    "not_reaudited_or_replayed": true,
+    "new_diagnostics_do_not_invent_old_unrecorded_locals": true
+  },
+  "repository_hygiene": {
+    "whole_tree_clean": false,
+    "outside_runtime_17_pin_uncommitted_paths": [
+      "benchmark/scenarios/workspace_relocation_v2/checklist.json",
+      "src/household_state_bench/data/scenarios/workspace_relocation_v2/checklist.json",
+      "docs/evidence/workspace_setup_v1/"
+    ],
+    "target_source_17_current_hashes_verified": true
+  },
+  "validation": {
+    "Python39_AST_paths": [
+      "scripts/run_workspace_reference.py",
+      "src/household_state_bench/__init__.py",
+      "src/household_state_bench/family_visualization.py",
+      "src/household_state_bench/native_family_pose.py",
+      "src/household_state_bench/native_runtime_adapter.py",
+      "src/household_state_bench/workspace_inputs.py",
+      "src/household_state_bench/workspace_native.py",
+      "src/household_state_bench/workspace_pose.py",
+      "src/household_state_bench/workspace_transport.py",
+      "src/household_state_bench/workspace_workflow.py",
+      "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "tests/test_workspace_pose_diagnostics.py"
+    ],
+    "author_reported_diagnostic_8_plus_related_3_CPU_checks": "Not rerun as full suites",
+    "old_actual_audits_repeated": 0,
+    "source_edits": 0,
+    "new_native_or_model_or_SSH_runs": 0,
+    "new_seed_or_plan_freeze": 0
+  },
+  "native_ready": false,
+  "launch_authorized_by_this_review": false,
+  "remaining_limits": [
+    "This source/instrumentation review is not a successful five-pose setup or full-reference/native result.",
+    "The failed104720000 attempt remains consumed and unchanged; any next diagnostic needs a fresh global seed receipt, exact reviewed source/runtime/plan and ROOT-owned serial GPU0 window.",
+    "Actual heading/frame values and camera images for the successor remain unobserved; no correction or success is inferred from the diagnostic comparison."
+  ]
+}

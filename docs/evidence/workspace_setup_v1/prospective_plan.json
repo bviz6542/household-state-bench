@@ -1,0 +1,118 @@
+{
+  "kind": "workspace_setup_only_v1",
+  "created_unix": 1796075826.2299907,
+  "seed": 104720000,
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1",
+  "controls": {
+    "source_sha256": {
+      "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+      "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+      "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+      "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+      "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+      "scripts/run_workspace_reference.py": "311d722be021a47ece3676bb21fd45b78822f228d465dcf7461728233c7145d8",
+      "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "src/household_state_bench/family_visualization.py": "4bfa8fe09ca033270c49c2656d2bc99192cb5763144b47ce11540c0c884c33ec",
+      "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+      "src/household_state_bench/workspace_native.py": "5878f9c588dda05115510743d1a351050d100b247aefb95031b6c43e491534e2",
+      "src/household_state_bench/workspace_pose.py": "33c75cb3088fdbf2676117215e676a288ec14ef0ebddf8864cf3a01885139c70",
+      "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+      "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+      "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+    },
+    "deployment_manifest_sha256": "21a4b3a65b5b2c0e017d80aebf9796090f5b9a165a30e05149800d40c3ef60dc",
+    "operator_contract_sha256": "bd373e038744be3991e02d717673e385acdcabc38312ef40eb95f1c59dfbd330",
+    "external": [
+      {
+        "role": "dataset",
+        "path": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/scenarios/household-state/episodes.json.gz",
+        "sha256": "5d1216ab9551febd8a4b8b4f423c34434afaea95b97acac3470374232eac0f25"
+      },
+      {
+        "role": "scene_dataset_config",
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/hssd-hab-partnr.scene_dataset_config.json",
+        "sha256": "84d753a577914f7ead6ca522d6b40a198b99d8928b75d174ba3d45328b591199"
+      },
+      {
+        "role": "humanoid_urdf",
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/humanoids/humanoid_data/female_0/female_0.urdf",
+        "sha256": "beefa71417e13eadf0e93a9689581d7ffec37586d062bb8118fda6f840f8c536"
+      },
+      {
+        "role": "humanoid_motion",
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/humanoids/humanoid_data/female_0/female_0_motion_data_smplx.pkl",
+        "sha256": "601b8b210e00c73bf26e6ec9d5e2573d2e8b1f815a2e2e172fc1ae53262c69d8"
+      },
+      {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/mobile_manipulator.py",
+        "sha256": "46601ffce891818acface219bb34b14477cc1a1480db3709d3626ad54b76aa29"
+      },
+      {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/robots/spot_robot.py",
+        "sha256": "b598110a269842c359660c827b0db3c9b23b6b07a3eeb82db0db6ca152b66e09"
+      },
+      {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/manipulator.py",
+        "sha256": "5412ce3085393a50e90ff39bc892283de1594e47705e1cbe052c6f6d7cb1e43d"
+      },
+      {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/articulated_agent_base.py",
+        "sha256": "3486a286f4a3719b48c4f207d55553471a5e31229eb688ca485f2a14ebfde156"
+      }
+    ],
+    "runtime_sha256": "f17be7614a1e984bfdf961f27addf3678a6a811c2f5a0d15e3b5ca18c06bc81b",
+    "seed_inventory_sha256": "4744eb9a793e8978ed2b3a9f68ff3556da2679070046b35c040da11afc9272db",
+    "command": [
+      "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+      "-B",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-reference/scripts/run_workspace_reference.py",
+      "--repo",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-reference",
+      "--runtime",
+      "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_initial_placement_v1/runtime_paths.json",
+      "--out",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-reference/outputs/workspace_setup_probe_v1",
+      "--seed",
+      "104720000",
+      "--seed-inventory",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-reference/outputs/operator_records/workspace_setup_v1/seed_inventory.json",
+      "--seed-inventory-sha256",
+      "4744eb9a793e8978ed2b3a9f68ff3556da2679070046b35c040da11afc9272db",
+      "--source-review",
+      "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_setup_v1/independent_source_review.json",
+      "--source-review-sha256",
+      "72f4d9f9dcb01f72939d93ae25299bee8b0798f1423ad79b59db4d6051ae1e22",
+      "--private-policy",
+      "prepare_first",
+      "--max-seconds",
+      "180",
+      "--setup-only"
+    ],
+    "source_review_sha256": "72f4d9f9dcb01f72939d93ae25299bee8b0798f1423ad79b59db4d6051ae1e22",
+    "operator_source_sha256": "436672e9623384057ae8fec5f83836454c120c30522edc748177001c71974258"
+  },
+  "scope": "One Env/layout and five hypothetical pose checks; full task/model/training0",
+  "task_source_root": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-reference",
+  "shared_group_lock": "/home/users/junwoojung/household-state-bench/outputs/operator_records/pro6000_gpu0.lock",
+  "shared_seed_reservation": "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_seeds/104720000.json",
+  "isolation": "60 exact reviewed/deployment files copied into task-only root; no shared task source overwritten",
+  "native_environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/lib",
+    "PYTHONNOUSERSITE": "1",
+    "EGL": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+    "removed": [
+      "PYTHONPATH",
+      "PYTHONHOME",
+      "PYTHONUSERBASE",
+      "PYTHONOPTIMIZE"
+    ]
+  },
+  "no_retries": true,
+  "no_other_process_signals": true
+}

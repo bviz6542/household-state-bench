@@ -1,0 +1,230 @@
+{
+  "schema": "native_mesh_frame_independent_source_review_v1",
+  "status": "CHANGES_REQUESTED",
+  "reviewed_utc": "2026-11-30T21:58:59.905729+00:00",
+  "reviewed_repository": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\washing-reference",
+  "reviewed_commit": "4d6ac831ec6ff14f3d97d58d5c97ef4069abc90c",
+  "scope": "Exact nine-file source/AST review of the new shared native-frame mapper and hygiene integration; no actual SDK or prior experiment audit executed.",
+  "author_readiness": {
+    "path": "build/native_mesh_frame_source_v1/author_readiness.json",
+    "sha256": "65c3a30e16e79cd78a7ca70247c5046be4b518fd1686ef332d65dc0f4e734ad5"
+  },
+  "source_sha256": {
+    "src/household_state_bench/native_mesh_frames.py": "7855f02405ce28061a2189a7c759b412cda8b02af452fe9d37a29d01804c2bdb",
+    "src/household_state_bench/hygiene_frames.py": "95cf3b0e651ec27a52dac8783475008162c8fcd06295819e862e5df2abf174a6",
+    "src/household_state_bench/hygiene_native_world.py": "dc76ac64444b397671e1f37f863701a661abd34c2a522f76899db8770f7a0743",
+    "src/household_state_bench/hygiene_gestures.py": "6ff51ffa06e6f40346e70a074c8b20cdf7abc7154c310093b6d139af163a9660",
+    "src/household_state_bench/hygiene_plan.py": "7d6592b666eee89ff70e4ee71ac432dc356be0283f6c8c5db4f2cd56412448cc",
+    "tests/test_native_mesh_frames.py": "1d0a7919b70f6d96642209aef223bde3cba8f6ea4cfbd97a99bab44ed6f83a5e",
+    "tests/test_hygiene_frames.py": "92fa3c91982862687db6512b6f11f64cb5827c3904024460f262fc782f257253",
+    "tests/test_hygiene_authoring.py": "0d2a63072046b877f33eecc6ecbbd295427caba685b50b86ea17a3ba8e83d4c4",
+    "docs/after_work_hygiene.md": "4068deba7c0b8914e587ee8a26a6b03e801cea9bf624c80c17bd5b09753b759c"
+  },
+  "exact_nine_pins_match": true,
+  "targeted_nine_sources_unchanged_from_commit": true,
+  "worktree_clean_claim": false,
+  "excluded_untracked_scope": [
+    "scripts/run_hygiene_reference.py",
+    "src/household_state_bench/hygiene_reference.py",
+    "src/household_state_bench/hygiene_reference_plan.py",
+    "tests/test_hygiene_reference.py",
+    "src/household_state_bench/data/scenarios/dinner_preparation_v4/"
+  ],
+  "design_review_link": {
+    "path": "build/hygiene_frame_candidate_selection_design_independent_review_v2.json",
+    "sha256": "50cfeafabb2aa1b93213584f0e16217057be4792c762909e20a7baf56bb4242f"
+  },
+  "actual_descriptor_control_links_only": {
+    "metadata": {
+      "path": "build/native_scene_node_binding_preflight_v1/actual_snapshot/metadata.json",
+      "sha256": "2df58b6957c9fe7f1a2670cd39256ab25900b781ef54ae0f3c2fb45b070c5f61"
+    },
+    "parent_launch": {
+      "path": "build/native_scene_node_binding_preflight_v1/actual_snapshot/launch.json",
+      "sha256": "7c1c84f7081027e29d07d3739b789b0856c7c224fb361b89fb296571f9e99a21"
+    },
+    "no_metadata_program_or_old_actual_audit_rerun": true
+  },
+  "findings": [
+    {
+      "id": "LIVE_SDK_CLASS_DESCRIPTOR_AUTHORITY_NOT_BOUND",
+      "severity": "BLOCKER_BEFORE_NATIVE_FRAME_PROOF",
+      "file": "src/household_state_bench/native_mesh_frames.py",
+      "locations": [
+        "_VerifiedDescriptorBinding",
+        "verify_loaded_descriptor_binding",
+        "collect_native_mesh_observation",
+        "evaluate_native_mesh_observation:299-309"
+      ],
+      "observation": "The verified-binding factory checks loaded module file paths/hashes/version but never binds the actual loaded SceneNode class or five current descriptors. A directly constructible _VerifiedDescriptorBinding plus serialized python_type namespace prefixes is sufficient for FRAME_BOUND; neither the live object/node types nor descriptor identity/semantics are attested against that current loaded class.",
+      "source_only_counterexample": "tests/test_native_mesh_frames.py defines a normal Python Node with __module__ set to the SDK namespace and binding() directly returns _VerifiedDescriptorBinding({CPU_DOUBLE: True}, MODULES[2]). Its positive measure path expects FRAME_BOUND and anchor_ready without an actual loaded SDK. This is useful hypothetical algorithm coverage, but the same accepted proof grade has no production-only live-class/collection boundary.",
+      "impact": "Injected observation/token data, or a replaced exposed class/descriptor while module files remain unchanged, can obtain a native-proof grade. This review does not claim an actual native observation was forged or a native run failed.",
+      "required_resolution": "Bind the production proof to the actual SceneNode class/descriptors obtained from the checked loaded SDK exports, verify the live collected root/nodes against that class and descriptor contract, and distinguish CPU/injected document evaluation from native authority so it cannot independently mint FRAME_BOUND. A namespace string or caller-constructed records token is not sufficient. Keep the fix narrow; no claim of protection against arbitrary code execution is required.",
+      "meaningful_negative_contracts_required": [
+        "A fake Python node with the same __module__ string must not receive native FRAME_BOUND authority.",
+        "Replacing a required current class descriptor while module file hashes remain unchanged must reject or remain non-native candidate-only.",
+        "An injected/test token or parsed observation must not bypass the production live-class/collection gate."
+      ],
+      "adversarial_execution_performed": false
+    }
+  ],
+  "positive_source_observations": [
+    "All measured matrices and supporting indices are retained; fixed-tolerance proper-rigid validation, no config-axis rotation inference, and explicit zero/multiple/contradictory outcomes follow the reviewed design.",
+    "Under the declared root-local bounds convention, B=world_from_body,R=world_from_root,W=world_from_node gives root_from_body=R^-1 B and M=B^-1 W; source/own-bound mapping is R^-1 W. No additional algebraic conversion error was found.",
+    "Metadata/source/frame failures are classified API_METADATA_UNSUPPORTED; unique AABB candidates without a supplied proof remain non-actionable. The hygiene wrapper rejects candidate-only or invalid-marker results.",
+    "Source GLB admissibility is restricted to unchanged, static, scale-one, identity-node geometry. All decoded selected source positions are evaluated; nonrigid/rejected nodes and missing own-range/type/parent data are not silently skipped.",
+    "The plan pins metadata and actual parent-launch raw files; source/review/PID/actual returncode/exit/LD/interpreter fields are checked. The hygiene world rechecks raw document pins and loaded SDK file identities before Env construction.",
+    "Marker use in gestures is routed through the accepted frame/anchor gate rather than raw authored local coordinates."
+  ],
+  "operator_gates_still_required": [
+    "A later independently reviewed frozen plan must bind the exact actual metadata2df58b... and parent-launch7c1c84... bytes; parsed self-declarations are not independent parent authority.",
+    "Actual root-local range convention, wrapper parent identity, empty-range behavior and own-drawable geometry remain unobserved for hygiene assets. Unsupported/API failure must not be relabelled impossible geometry.",
+    "No new native plan, seed reservation, launch or geometry/pose repair follows from this source review."
+  ],
+  "validation": {
+    "Python39_AST_files": [
+      "src/household_state_bench/native_mesh_frames.py",
+      "src/household_state_bench/hygiene_frames.py",
+      "src/household_state_bench/hygiene_native_world.py",
+      "src/household_state_bench/hygiene_gestures.py",
+      "src/household_state_bench/hygiene_plan.py",
+      "tests/test_native_mesh_frames.py",
+      "tests/test_hygiene_frames.py",
+      "tests/test_hygiene_authoring.py"
+    ],
+    "Python39_AST_count": 8,
+    "author_reported_CPU_checks": 22,
+    "author_tests_independently_repeated": 0,
+    "new_adversarial_tests_executed": 0,
+    "adversarial_source_path_reviewed": true,
+    "actual_task_or_SDK_imports": 0,
+    "model_native_GPU_SSH_runs": 0,
+    "source_edits": 0,
+    "old_actual_audits_repeated": 0
+  },
+  "source_line_references": {
+    "src/household_state_bench/native_mesh_frames.py": {
+      "_sha": [
+        26,
+        30
+      ],
+      "validate_descriptor_documents": [
+        33,
+        72
+      ],
+      "_VerifiedDescriptorBinding": [
+        75,
+        77
+      ],
+      "verify_loaded_descriptor_binding": [
+        80,
+        102
+      ],
+      "native_rows": [
+        105,
+        107
+      ],
+      "rigid_inverse": [
+        110,
+        125
+      ],
+      "_difference": [
+        128,
+        128
+      ],
+      "_json_safe": [
+        131,
+        135
+      ],
+      "_read_range": [
+        138,
+        163
+      ],
+      "_absolute": [
+        166,
+        168
+      ],
+      "_node_metadata": [
+        171,
+        201
+      ],
+      "collect_native_mesh_observation": [
+        204,
+        216
+      ],
+      "_source_geometry": [
+        219,
+        238
+      ],
+      "_corners": [
+        241,
+        241
+      ],
+      "_bounds_error": [
+        244,
+        245
+      ],
+      "evaluate_native_mesh_observation": [
+        248,
+        337
+      ],
+      "measure_native_mesh_frame": [
+        340,
+        342
+      ],
+      "bound_anchor": [
+        345,
+        350
+      ]
+    },
+    "tests/test_native_mesh_frames.py": {
+      "Matrix": [
+        20,
+        22
+      ],
+      "rotation": [
+        25,
+        27
+      ],
+      "box_range": [
+        30,
+        30
+      ],
+      "empty_range": [
+        31,
+        31
+      ],
+      "Node": [
+        34,
+        38
+      ],
+      "binding": [
+        41,
+        41
+      ],
+      "descriptor_documents": [
+        44,
+        57
+      ],
+      "MeshFrames": [
+        60,
+        144
+      ],
+      "DescriptorProof": [
+        147,
+        174
+      ]
+    }
+  },
+  "independent_subreview": {
+    "agent": "exercise_input_gate_review",
+    "status": "SAME_AUTHORITY_FINDING_NO_ADDITIONAL_ALGEBRAIC_BUG",
+    "mode": "source-only; no imports/tests/files/native/SSH"
+  },
+  "native_ready": false,
+  "launch_authorized_by_this_review": false,
+  "limits": [
+    "This report evaluates source contracts, not actual native frame, drawable ownership, geometric feasibility, contact, reach, gesture, collision-buffer or workflow readiness.",
+    "Approximate own/root AABB disagreement may conservatively reject a valid asset or hierarchy; it is not proof of geometric impossibility."
+  ]
+}

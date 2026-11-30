@@ -522,11 +522,12 @@ class ExerciseReference:
         elif self.human_state=='self_supply':self.advance_human_supply()
 
     def record(self,sample=None):
-        audit=self.flow.private_audit();objects=[]
+        objects=[]
         for key in ('barbell','yoga_block','hand_towel'):
             packet=self.w.object_packet(key)
-            objects.append({'id':key,'position':packet['position'],'held_by':packet['held_by'],
-                            'support':audit['objects'][key]['zone']})
+            # A semantic FSM zone is the last acknowledged release, not a
+            # current native support measurement (especially while carried).
+            objects.append({'id':key,'position':packet['position'],'held_by':packet['held_by']})
         human_action='DeadliftSet' if self.human_state=='deadlift' else (self.human_job or {}).get('kind',
                      'WALK' if self.human_state in ('approach','depart') else 'WAIT')
         robot_action='WAIT' if self.robot_job is None else self.robot_job['action']+' '+self.robot_job['key']

@@ -108,6 +108,17 @@ class ProbeInputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Fresh output'):
             self.check()
 
+    def test_shared_saved_link_retarget_is_not_reauthorized_by_identical_bytes(self):
+        from unittest.mock import patch
+        original = self.repo / 'external/rig.urdf'
+        new = self.save('external/replacement.urdf', original.read_bytes())
+        resolve = Path.resolve
+        def retarget(path, *args, **kwargs):
+            return resolve(new, *args, **kwargs) if path == original else resolve(path, *args, **kwargs)
+        with patch.object(Path, 'resolve', retarget):
+            with self.assertRaisesRegex(ValueError, 'canonical path'):
+                self.check()
+
 
 if __name__ == '__main__':
     unittest.main()

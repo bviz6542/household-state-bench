@@ -71,15 +71,21 @@ def preflight(repo, plan_path, plan_sha):
                 'assets/home_exercise_v1.json'}
     if not required.issubset({r['path'] for r in files}):
         raise ValueError('Missing explicit probe source closure')
+    if (len(p['external_files']) != 4 or
+            {r['role'] for r in p['external_files']} != {'dataset', 'humanoid_urdf', 'humanoid_motion', 'scene_config'}):
+        raise ValueError('Exactly four distinct native input roles required')
     for row in p['external_files']:
+        saved = Path(row['path'])
+        if not saved.is_absolute() or saved != saved.resolve():
+            raise ValueError('Saved external target must remain its absolute canonical path')
         if sha(row['path']) != row['sha256']:
             raise ValueError('External input changed: ' + row['role'])
-    if {r['role'] for r in p['external_files']} != {'dataset', 'humanoid_urdf', 'humanoid_motion', 'scene_config'}:
-        raise ValueError('Exact native input closure required')
     if sha(p['runtime']['path']) != p['runtime']['sha256']:
         raise ValueError('Runtime paths changed')
     runtime = read(p['runtime']['path'])
-    expected = {r['role']: str(Path(r['path']).resolve()) for r in p['external_files']}
+    # Never re-resolve the saved target into a new authority: a shared symlink
+    # retarget must fail even when the new file contains identical bytes.
+    expected = {r['role']: str(Path(r['path'])) for r in p['external_files']}
     if any(str(Path(runtime[k]).resolve()) != expected[k]
            for k in ('dataset', 'humanoid_urdf', 'humanoid_motion')):
         raise ValueError('Runtime/pinned input binding differs')

@@ -1,0 +1,67 @@
+{
+  "schema": "dinner_v3_run02_descriptive_verification_v1",
+  "created_at_utc": "2026-11-29T09:04:34.622896+00:00",
+  "scope": "Downloaded run02 JSON plus matching local source; no native execution, GPU/network calls, or video decoding.",
+  "overall_pass": true,
+  "flags": {
+    "seven_sources_and_runner_snapshot_match": true,
+    "recorded_scripted_run_complete": true,
+    "initial_ten_objects_inside": true,
+    "ten_exclusive_open_pick_close_cycles": true,
+    "native_ownership_ledger_empty": true,
+    "three_washes_chops_handoffs": true,
+    "same_pot_cooked_on_stove_carried_by_spot_to_table": true,
+    "human_sets_table_after_processing": true,
+    "all_twenty_transports_acknowledged": true,
+    "eight_native_table_checks_and_closed_containers": true,
+    "recorded_continuous_one_timespeed_911_frames": true
+  },
+  "observations": {
+    "simulation_seconds": 88.09999999999926,
+    "same_pot_native_id": 383,
+    "pot_spot_grasp_tick": 552,
+    "pot_table_release_tick": 617,
+    "human_table_settings": [
+      "plate_2",
+      "spoon_2",
+      "napkin_1",
+      "bread_side"
+    ],
+    "container_cycles": 10,
+    "container_cycles_by_actor": {
+      "0": 6,
+      "1": 4
+    },
+    "container_errors": [],
+    "remaining_container_owners": {},
+    "ownership_errors": [],
+    "remaining_native_ownership": {},
+    "initial_inside_count": 10,
+    "table_predicate_count": 8,
+    "simulation_frames": 881,
+    "final_hold_frames": 30,
+    "total_frames": 911,
+    "events_equal_run01": true
+  },
+  "source_sha256": {
+    "tools/run_dinner_native_v3.py": "ac44e648888cd8e60687c78441908cc29032603c2ac5d3b13c7491da795b25d1",
+    "hri_poc/dinner_workflow_v3.py": "a1781cac5f32e98a2de4528d23a02d347267dbf0fcb827c7e677d2779c1e9903",
+    "partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+    "partnr_bridge/dinner_visuals_v2.py": "ff923504cdc2f96baa3d8954cae516116a32512456f3159d1c66443588dcdbbf",
+    "partnr_bridge/dinner_visuals_v3.py": "02b7f06d9d5fab12ad784fed7bfc41c8b6abd32b4b63c7836cb26c45ccc4e8f3",
+    "partnr_bridge/dinner_containers_v2.py": "2a00a0c9785aff681b5589ad28d7743d18fef67353a2c6fb937cfdeb129143a6",
+    "partnr_bridge/dinner_native_setup.py": "6951b00df493b011f3d11a28cd48fb7239f8ffa2ef423389f900de9840095ec7"
+  },
+  "input_sha256": {
+    "result.json": "693052cb85636ed7035bd92042a6e1398cde406168b66f08ab758c86a6615d65",
+    "events.json": "11bc25f51a503280e5faf7e4379da67e1568157e4d8a49b0118bca042ac069ec",
+    "run_config.json": "7e79378b69e0eac8e60fb5ba3a7132d3690a8f03d0880defcc2d09cd7f9a45d3",
+    "initial_interiors.json": "be3c4cd78ce438de382069e6a4198c6e2e3449b435ec01c6992764aa823bab93",
+    "run_dinner_native_v3_source.py": "ac44e648888cd8e60687c78441908cc29032603c2ac5d3b13c7491da795b25d1"
+  },
+  "limitations": [
+    "Scripted kinematic reference, not VLM/RL; forced grasp ownership and custom timed processing.",
+    "Event-ledger/recorded native-predicate verification, not an independent simulator replay or contact/water/cutting validation.",
+    "Continuous-video frame counts and 1x metadata checked; actual full video decode and visual QA are separate."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "dinner_preparation_v4_motion_bindings_v1",
+  "status": "HISTORICAL_STATIC_POSE_HELPERS_NEW_NATIVE_VALIDATION_PENDING",
+  "historical_pose_modes": {
+    "two_hand_sink_work_pose": 3,
+    "left_food_right_knife_static_pose": 3
+  },
+  "historical_sources": "historical_reference.json",
+  "bindings": [
+    {
+      "work": "WASH",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "set_two_hand_wash_pose",
+        "_merge_pose",
+        "_refine_native_hands",
+        "TwoHandWorkPose.apply"
+      ],
+      "behavior": "Static native-FK fitted arms; real food follows two-hand midpoint below sink rim; native owner maintained separately.",
+      "new_motion_capture": false,
+      "water_or_force_simulated": false
+    },
+    {
+      "work": "CHOP",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "create_cutting_board",
+        "set_chop_work_pose",
+        "TwoHandWorkPose.apply"
+      ],
+      "behavior": "Static left-food/right-knife pose, knife visually attached to right-hand position; ingredient stays above board; no knife swing or cut mesh.",
+      "board_size_width_depth_thickness_m": [
+        0.42,
+        0.28,
+        0.018
+      ],
+      "new_motion_capture": false,
+      "cutting_physics": false
+    },
+    {
+      "work": "COOK_AND_SERVE",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v3.py",
+      "symbols": [
+        "PotMealVisual",
+        "_write_wisp",
+        "_wisp_motion"
+      ],
+      "behavior": "Same pot receives procedural filling and two narrow irregular drift ribbons; opacity requested but renderer blending unverified.",
+      "visual_only": true
+    },
+    {
+      "work": "OPEN_PICK_CLOSE",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_containers_v2.py",
+      "symbols": [
+        "ContainerMotion",
+        "find_native_receptacle",
+        "get_stove_station"
+      ],
+      "behavior": "Bounded existing articulated hinge/drawer qpositions, exclusive container use and same-ID native grasp/release.",
+      "door_contact_force_simulated": false
+    }
+  ],
+  "external_motion_dependency": {
+    "controller": "HumanoidRearrangeController",
+    "urdf": "data/humanoids/humanoid_data/female_0/female_0.urdf",
+    "motion_data": "data/humanoids/humanoid_data/female_0/female_0_motion_data_smplx.pkl",
+    "path_base": "External compatible PARTNR working directory",
+    "copied_here": false,
+    "motion_file_sha256": null,
+    "motion_revision": null,
+    "scope": "Historical controller path only; no recorded file hash or reusable standalone new wash/chop mocap clip."
+  },
+  "historical_native_evidence": "vendor/prototypes/dinner_preparation_v3/evidence/run02/result.json#human_poses",
+  "new_native_pose_or_execution_validated": false,
+  "new_version_motion_registered": false,
+  "porting_checks": [
+    "Record current source house furniture, interior shelf, sink rim, board/stove/table support and physical floor frames.",
+    "Fit both native hand targets/food midpoint and correct sink depth; retain true object ownership and release.",
+    "Fit board/knife static pose and food lower bound without interpreting it as cutting dynamics.",
+    "Keep authored object rotation before any force snap; do not inherit a gripper orientation as the pot carry rotation.",
+    "Retain full uncut current three-view recording and explicit final hold with actual tick/ACK provenance."
+  ],
+  "paths_relative_to": "Repository root for archived source/data paths; scenario directory for historical_reference.json"
+}

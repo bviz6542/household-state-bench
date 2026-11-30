@@ -1,0 +1,24 @@
+{
+  "mode": "custom_fsm_scripted_kinematic_native_reference",
+  "seed": 2026112901,
+  "ingredients": [
+    "tomato_a",
+    "tomato_b",
+    "potato"
+  ],
+  "side": "bread",
+  "wash_seconds": 5,
+  "chop_seconds": 4,
+  "cook_seconds": 8,
+  "control_dt_seconds": 0.1,
+  "source_sha256": {
+    "tools/run_dinner_native_v3.py": "ac44e648888cd8e60687c78441908cc29032603c2ac5d3b13c7491da795b25d1",
+    "hri_poc/dinner_workflow_v3.py": "a1781cac5f32e98a2de4528d23a02d347267dbf0fcb827c7e677d2779c1e9903",
+    "partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+    "partnr_bridge/dinner_visuals_v2.py": "ff923504cdc2f96baa3d8954cae516116a32512456f3159d1c66443588dcdbbf",
+    "partnr_bridge/dinner_visuals_v3.py": "02b7f06d9d5fab12ad784fed7bfc41c8b6abd32b4b63c7836cb26c45ccc4e8f3",
+    "partnr_bridge/dinner_containers_v2.py": "2a00a0c9785aff681b5589ad28d7743d18fef67353a2c6fb937cfdeb129143a6",
+    "partnr_bridge/dinner_native_setup.py": "6951b00df493b011f3d11a28cd48fb7239f8ffa2ef423389f900de9840095ec7"
+  },
+  "asset_manifest_sha256": "a1807445cf2e7ae844a43cbb52b0fb1856e667e877fada1eeb384acdce27b8b9"
+}

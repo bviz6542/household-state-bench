@@ -1,0 +1,97 @@
+{
+  "schema": "dinner_full_original_media_verification_v1",
+  "created_at_utc": "2026-11-29T09:04:03.555147+00:00",
+  "stage": "complete",
+  "run_root": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\dinner_prep_v3\\run02",
+  "video": {
+    "path": "dinner_reference.mp4",
+    "bytes": 13775338,
+    "sha256": "65301175a659fa6143e83f2000763a7f56fbd96115a5fe7ebabaa85237d53582",
+    "duration_seconds": 91.1,
+    "width": 1920,
+    "height": 1080,
+    "fps": 10.0,
+    "decoded_frames": 911
+  },
+  "simulation": {
+    "workflow_time_seconds": 88.09999999999926,
+    "expected_simulation_frames": 881,
+    "original_final_hold_frames": 30,
+    "expected_total_frames": 911,
+    "result_frames": 911
+  },
+  "inputs": {
+    "dinner_reference.mp4": {
+      "bytes": 13775338,
+      "sha256": "65301175a659fa6143e83f2000763a7f56fbd96115a5fe7ebabaa85237d53582"
+    },
+    "events.json": {
+      "bytes": 87723,
+      "sha256": "11bc25f51a503280e5faf7e4379da67e1568157e4d8a49b0118bca042ac069ec"
+    },
+    "result.json": {
+      "bytes": 58032,
+      "sha256": "693052cb85636ed7035bd92042a6e1398cde406168b66f08ab758c86a6615d65"
+    }
+  },
+  "checks": {
+    "full_cpu_decode": true,
+    "expected_frame_count": true,
+    "result_frame_count": true,
+    "fps_10": true,
+    "resolution_1920x1080": true,
+    "duration_matches_decoded_frames": true,
+    "inputs_unchanged": true
+  },
+  "decode": {
+    "cpu_only": true,
+    "exit_code": 0,
+    "progress": {
+      "frame": "911",
+      "fps": "693.98",
+      "stream_0_0_q": "-0.0",
+      "bitrate": "N/A",
+      "total_size": "N/A",
+      "out_time_us": "91100000",
+      "out_time_ms": "91100000",
+      "out_time": "00:01:31.100000",
+      "dup_frames": "0",
+      "drop_frames": "0",
+      "speed": "69.4x",
+      "progress": "end"
+    },
+    "stderr": "",
+    "command": [
+      "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\dinner_prep_v1\\media\\ffmpeg-win-x86_64-v7.1.exe",
+      "-hide_banner",
+      "-v",
+      "error",
+      "-xerror",
+      "-hwaccel",
+      "none",
+      "-threads",
+      "2",
+      "-i",
+      "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\dinner_prep_v3\\run02\\dinner_reference.mp4",
+      "-map",
+      "0:v:0",
+      "-an",
+      "-sn",
+      "-dn",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-f",
+      "null",
+      "-"
+    ]
+  },
+  "provenance": {
+    "original_video_unmodified": true,
+    "video_cuts": 0,
+    "reencoded": false,
+    "new_video_created": false,
+    "native_or_model_rerun": false,
+    "visual_scene_review": "Performed separately by root; this manifest verifies the original media file and its frame count"
+  }
+}

@@ -31,6 +31,8 @@ jobs:
         run: hsb build --legacy --out outputs/ci-blueprint
       - name: Included asset integrity
         run: hsb assets verify
+      - name: Dinner draft and historical source integrity
+        run: python scripts/validate_dinner_draft.py
       - name: Preserved runtime integrity
         run: python scripts/runtime_preflight.py
       - name: Runtime tool boundaries

@@ -1,0 +1,182 @@
+{
+  "schema": "dinner_preparation_v3_historical_archive_v1",
+  "status": "HISTORICAL_COMPLETE_NOT_NEW_V4_VALIDATION",
+  "source_count": 7,
+  "exact_evidence_file_count": 10,
+  "source_scene_id": "102817140",
+  "source_episode_id": "536",
+  "bootstrap_episode_id": "dinner_bootstrap_536",
+  "bootstrap_scope": "New one-Bread_5 initializer only; its bootstrap evaluator is not the dinner success rule.",
+  "source_asset_manifest_sha256": "a1807445cf2e7ae844a43cbb52b0fb1856e667e877fada1eeb384acdce27b8b9",
+  "recorded_run": {
+    "status": "complete",
+    "success": true,
+    "workflow_seconds": 88.09999999999926,
+    "same_cooking_and_serving_pot_native_id": 383,
+    "human_table_settings": [
+      "plate_2",
+      "spoon_2",
+      "napkin_1",
+      "bread_side"
+    ],
+    "dining_native_checks": {
+      "plate_1": true,
+      "plate_2": true,
+      "spoon_1": true,
+      "spoon_2": true,
+      "napkin_1": true,
+      "napkin_2": true,
+      "bread_side": true,
+      "meal_pot": true
+    },
+    "both_hands_free": true,
+    "source_containers_closed": {
+      "fridge": true,
+      "storage": true
+    }
+  },
+  "external_video": {
+    "original_project_relative_path": "artifacts/dinner_prep_v3/run02/dinner_reference.mp4",
+    "sha256": "65301175a659fa6143e83f2000763a7f56fbd96115a5fe7ebabaa85237d53582",
+    "bytes": 13775338,
+    "fps": 10.0,
+    "decoded_frames": 911,
+    "duration_seconds": 91.1,
+    "simulation_frames": 881,
+    "explicit_final_hold_frames": 30,
+    "cuts": 0,
+    "archived_here": false
+  },
+  "files": [
+    {
+      "path": "source/tools/run_dinner_native_v3.py",
+      "original_project_relative_path": "tools/run_dinner_native_v3.py",
+      "bytes": 39443,
+      "sha256": "ac44e648888cd8e60687c78441908cc29032603c2ac5d3b13c7491da795b25d1",
+      "role": "exact_historical_source"
+    },
+    {
+      "path": "source/hri_poc/dinner_workflow_v3.py",
+      "original_project_relative_path": "hri_poc/dinner_workflow_v3.py",
+      "bytes": 18579,
+      "sha256": "a1781cac5f32e98a2de4528d23a02d347267dbf0fcb827c7e677d2779c1e9903",
+      "role": "exact_historical_source"
+    },
+    {
+      "path": "source/partnr_bridge/dinner_visuals.py",
+      "original_project_relative_path": "partnr_bridge/dinner_visuals.py",
+      "bytes": 19659,
+      "sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "role": "exact_historical_source"
+    },
+    {
+      "path": "source/partnr_bridge/dinner_visuals_v2.py",
+      "original_project_relative_path": "partnr_bridge/dinner_visuals_v2.py",
+      "bytes": 23885,
+      "sha256": "ff923504cdc2f96baa3d8954cae516116a32512456f3159d1c66443588dcdbbf",
+      "role": "exact_historical_source"
+    },
+    {
+      "path": "source/partnr_bridge/dinner_visuals_v3.py",
+      "original_project_relative_path": "partnr_bridge/dinner_visuals_v3.py",
+      "bytes": 7553,
+      "sha256": "02b7f06d9d5fab12ad784fed7bfc41c8b6abd32b4b63c7836cb26c45ccc4e8f3",
+      "role": "exact_historical_source"
+    },
+    {
+      "path": "source/partnr_bridge/dinner_containers_v2.py",
+      "original_project_relative_path": "partnr_bridge/dinner_containers_v2.py",
+      "bytes": 14172,
+      "sha256": "2a00a0c9785aff681b5589ad28d7743d18fef67353a2c6fb937cfdeb129143a6",
+      "role": "exact_historical_source"
+    },
+    {
+      "path": "source/partnr_bridge/dinner_native_setup.py",
+      "original_project_relative_path": "partnr_bridge/dinner_native_setup.py",
+      "bytes": 8037,
+      "sha256": "6951b00df493b011f3d11a28cd48fb7239f8ffa2ef423389f900de9840095ec7",
+      "role": "exact_historical_source"
+    },
+    {
+      "path": "evidence/run02/run_config.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/run_config.json",
+      "bytes": 1146,
+      "sha256": "7e79378b69e0eac8e60fb5ba3a7132d3690a8f03d0880defcc2d09cd7f9a45d3",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/result.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/result.json",
+      "bytes": 58032,
+      "sha256": "693052cb85636ed7035bd92042a6e1398cde406168b66f08ab758c86a6615d65",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/events.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/events.json",
+      "bytes": 87723,
+      "sha256": "11bc25f51a503280e5faf7e4379da67e1568157e4d8a49b0118bca042ac069ec",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/initial_interiors.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/initial_interiors.json",
+      "bytes": 3408,
+      "sha256": "be3c4cd78ce438de382069e6a4198c6e2e3449b435ec01c6992764aa823bab93",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/stations.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/stations.json",
+      "bytes": 4293,
+      "sha256": "e70b81003e195d1a1e6b11509fa1516d303e28c4aa5b78281331b9982e34a96b",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/furniture.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/furniture.json",
+      "bytes": 18790,
+      "sha256": "5f675c0ff5a9874c369599929b3653878e748866b678f4e4c60f084386c1ddcf",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/verification.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/verification.json",
+      "bytes": 3233,
+      "sha256": "c572298ff70d67ad585ec4181040a887933454c9fc3794cdf1166eb6d5d06378",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/media_manifest.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/media_manifest.json",
+      "bytes": 2749,
+      "sha256": "df525963d7ee6f9374714d86e4b6ec7f87efd9ed743514599c0decb8e42b4087",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/fridge_receptacles.json",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/fridge_receptacles.json",
+      "bytes": 133,
+      "sha256": "c5c80de8f2ed4811c6427067a5c2989df7cc2585fb8170514692e4bdf379831b",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "evidence/run02/dinner_bootstrap_dataset.json.gz",
+      "original_project_relative_path": "artifacts/dinner_prep_v3/run02/dinner_bootstrap_dataset.json.gz",
+      "bytes": 826,
+      "sha256": "661b4611ecf475b13c7a72025693e3b889b01bc6fc37cf519f8c8dfa506cf6e9",
+      "role": "exact_historical_evidence"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1346,
+      "sha256": "05d45d44e033adddaa25d8d40d7c6848b752679cd513b6daee690000a451ede3",
+      "role": "archive_scope_note"
+    }
+  ],
+  "limits": [
+    "Source and metadata bytes are preserved exactly, including historical machine paths; they are not an installed current runtime.",
+    "No historical seed, native ID, pose, completion or model result is inherited by dinner_preparation_v4.",
+    "Imported source rights are not broadened by this archive. No imported model mesh or historical video is copied here."
+  ]
+}

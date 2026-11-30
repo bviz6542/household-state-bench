@@ -4,8 +4,13 @@ For corrected family case 9501, use its [per-task checklist](../benchmark/scenar
 and [motion checklist](../benchmark/scenarios/family_travel_packing_v2/checklist_motion.json).
 Its primary-policy scripted native reference completed as run08 and passed all
 ten independent checks plus actual video decode. See the [scoped result](family_native_reference.md).
-General model release stays `native_ready=false`; no Qwen or training result is
-implied. Reuse the [authoring rules](task_authoring_rules.md) and
+General model release stays `native_ready=false`. The actual
+[image-based pilot](family_qwen_pilot_v4_results.md) and separate
+[privileged current-state diagnostic](family_native_state_diagnostic_v2_results.md)
+each completed 192 calls / 0 of 3 tasks, with no training. The
+[public-mechanics control](family_public_mechanics_audit.md) is separately declared;
+it does not change those results or establish release readiness.
+Reuse the [authoring rules](task_authoring_rules.md) and
 [checklist template](templates/task_checklist.json) for further tasks.
 The final-state gates below remain relevant to the preserved historical suite.
 

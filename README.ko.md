@@ -10,9 +10,13 @@
 착석 자세 helper·도착한 물건에 적응하는 사람 정책 3종·네 가방 scripted 참조 실행 source를 구현했다.
 기본 사람 정책 1회의 [실제 참조 실행](docs/family_native_reference.md)에서 포장 12개·배송 4개를
 274.6 native초에 완료했고, 독립 감사 10개와 2,767프레임 영상 실제 디코딩을 통과했다.
-일반 모델 릴리스는 `native_ready=false`, Qwen 실행·학습 결과는 0이다.
+일반 모델 릴리스는 `native_ready=false`다. [이미지 기반 Qwen pilot](docs/family_qwen_pilot_v4_results.md)은
+192회 추론·성공 0/3, 별도 [현재 native 상태 보조 진단](docs/family_native_state_diagnostic_v2_results.md)도
+192회·성공 0/3으로 끝났다. 두 조건의 합계 384회는 평가 호출이며 학습은 0회다.
+공통 규칙 누락을 확인해 [두 규칙만 공개하는 별도 대조실험](docs/family_public_mechanics_audit.md)을
+시작했다. 진행 중인 실행은 완료 결과로 세지 않는다.
 [Qwen 평가 adapter](docs/family_qwen_evaluation.md)와 [세 정책 pilot controller](docs/family_qwen_pilot.md)는
-실험용 source가 준비됐으며 검증된 모델 다운로드·runtime gate 통과 후 실제 추론을 시작한다.
+실험용 source와 검증된 모델·runtime을 사용하며 실제 GPU 추론이 확인됐다.
 과거 고정 순서 8개는 현재 실행 정책과 구분해 보존한다. 나머지 네 과제의 정의는 기존 상태로 보존한다.
 
 [완성 가방 대기 탁자와 포장 의자](assets/family_reference_context_v1.json)도 원본 크기의
@@ -23,7 +27,7 @@
 
 **현재 버전은 연구 개발용 `0.1.0.dev0`이다.** 과제 정의와 CPU 검증 도구는
 준비됐고, 가족 여행의 기본 scripted 참조 실행을 검증했다. 다른 과제·정책·초기 위치와
-실제 모델 성과는 별도 검증이 남아 있다. 기존 시연의 성공을 새 과제의 평가 결과로 사용하지 않는다.
+일반적인 모델 성과는 별도 검증이 남아 있다. 기존 시연의 성공을 새 과제의 평가 결과로 사용하지 않는다.
 
 ## 바로 확인하기
 
@@ -70,9 +74,10 @@ Python 3.10 이상에서 CPU만으로 과제 구조를 확인하고 공개/비�
 - [새 물체의 기하 조사와 native 배치 준비](docs/native_authoring.md)
 - [영상 표시와 모델 입력 경계](docs/visualization_rules.md)
 
-현재 저녁상 과제(9502)를 첫 대상으로 실제 에셋 정점·충돌 메시 경계를 분석했고,
-빈 장면에서 지지면과 native 물체 좌표계를 조사하는 도구를 추가했다.
-아직 새 과제의 실제 배치나 성공 실행을 검증한 상태는 아니다.
+별도 [저녁상 v4](docs/dinner_preparation.md)는 기본 사람 정책으로 세 재료의 세척·손질·투입,
+같은 냄비 운반과 식탁 물체 8개 배치를 완료했다. 79.8 native초·829프레임 전체 영상과
+독립 검사 10개를 통과했다. 저녁상 모델 평가·학습은 0회이며, 조리 완료의 관측 단서와
+모델 입력·행동 계약을 준비 중이다. 이전 최종배치 버전과 구분한다.
 
 이번에 대체한 실제 모델과 출처 기록은 `assets/payloads/`에 포함한다.
 큰 장면 데이터, 기존 원본 에셋, 가중치, 실행 환경, 과거 실험 영상은 외부에서 준비한다.

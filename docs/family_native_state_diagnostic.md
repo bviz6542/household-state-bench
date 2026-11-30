@@ -1,10 +1,15 @@
 # Current-state diagnostic after the first Qwen pilot
 
-**The corrected diagnostic v2 is executing; no completed task outcome is registered yet.**
+**The corrected diagnostic v2 completed 192 actual model calls and 0/3 tasks.**
+See the [separate result and limitations](family_native_state_diagnostic_v2_results.md).
 The image-based pilot completed 192 calls and 0/3 tasks.
 This next condition tests whether clearer current state helps recover from the
 observed incompatible input queues. It is a **privileged diagnostic**, not a
 visual-caption baseline, learned policy, reward improvement or generalization result.
+
+The public prompt still omitted the two-slot reservation and one-bag-at-a-time
+mechanics. A separately versioned [public-mechanics control](family_public_mechanics_audit.md)
+addresses that information confound; current-state assistance alone does not.
 
 Use the separately named `native_state_diagnostic` condition in public protocol
 v3. V1 and v2 files, the completed v4 pilot, its raw requests and videos remain

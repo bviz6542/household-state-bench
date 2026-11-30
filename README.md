@@ -1,7 +1,7 @@
 # Household State Bench
 
 A visual human–robot collaboration benchmark under development. Task goals,
-resources and human-policy variations are being aligned before Qwen evaluation.
+resources and human-policy variations are being aligned for Qwen evaluation.
 The current family-trip definition is a four-bag packing workflow with human
 packing at the living-room table and robot assistance. The other four tasks
 retain their earlier definitions pending the same review.
@@ -29,10 +29,14 @@ this survey is not a task/reference rollout or model result.
 The [primary scripted reference](docs/family_native_reference.md) completed all
 12 packing operations and 4 deliveries in 274.6 native seconds, with a decoded
 2,767-frame video and all ten independent checks passing. General model release
-remains `native_ready=false`; no Qwen evaluation or training result is established.
+remains `native_ready=false`. The [image-based Qwen pilot](docs/family_qwen_pilot_v4_results.md)
+completed 192 calls and 0/3 tasks; a separate [privileged current-state diagnostic](docs/family_native_state_diagnostic_v2_results.md)
+also completed 192 calls and 0/3 tasks. No training occurred. A new
+[public-mechanics control](docs/family_public_mechanics_audit.md) tests two omitted
+global rules; running experiments are not completed results.
 The experimental [Qwen adapter](docs/family_qwen_evaluation.md) and
 [three-pilot controller](docs/family_qwen_pilot.md) are source-available; actual
-inference awaits the verified model download/runtime gates. The earlier two-bin case and
+the model download/runtime gates have passed and actual GPU inference is established. The earlier two-bin case and
 eight fixed human-order examples are explicitly historical.
 New tasks use the shared [authoring rules](docs/task_authoring_rules.md) and
 [checklist template](docs/templates/task_checklist.json).
@@ -73,7 +77,7 @@ human scheduler, Qwen interface, external data, and native environment requireme
 
 | Case | Theme | Refined assets and final arrangement |
 | --- | --- | --- |
-| 9501 | Family trip / 가족 여행 준비 | Human packs 12 items seated into four bags; completed bags delivered to the entrance. One primary-policy scripted reference independently validated; model trials pending. |
+| 9501 | Family trip / 가족 여행 준비 | Human packs 12 items seated into four bags; completed bags delivered to the entrance. One scripted reference validated; two distinct three-episode Qwen conditions remain unsuccessful. |
 | 9502 | Dinner table / 저녁상 준비 | A casserole, two plates, two spoons and bread; serving and cleanup items sorted into bins. |
 | 9503 | Guest stay / 손님맞이 | Preserve the original guest-stay final-state objective and assets. |
 | 9504 | Drawing / 그림 활동 준비 | Preserve the original drawing objective, including the actual activity book. |
@@ -82,6 +86,12 @@ human scheduler, Qwen interface, external data, and native environment requireme
 9501 now uses `family_travel_packing_v2`; 9502–9505 retain their earlier definitions
 pending goal/resource review. Reusing case IDs does not inherit old native
 instance handles, poses, seeds, or results.
+
+The separate [dinner v4 workflow](docs/dinner_preparation.md) now has a complete
+primary-policy scripted reference: three ingredients washed, chopped and added,
+the same pot delivered and eight dining objects supported, 79.8 native seconds,
+829 decoded frames and ten independent checks. Dinner VLM/training runs remain
+zero; observable cooking completion and the model interface are still being prepared.
 
 ## Preserved final-state contract (`--legacy`)
 

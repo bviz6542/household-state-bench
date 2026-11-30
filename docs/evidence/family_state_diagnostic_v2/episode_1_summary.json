@@ -1,0 +1,16 @@
+{
+  "policy": "private_priority_01",
+  "seed": 104610051,
+  "output": "/home/users/junwoojung/household-state-bench/outputs/family_qwen27b_state_diagnostic_v2/episode_1_private_priority_01",
+  "returncode": 0,
+  "status": "DECISION_LIMIT",
+  "success": false,
+  "episode_wall_seconds": 456.87448739493266,
+  "native_simulation_seconds": 205.0000000000067,
+  "inference_request_wall_seconds": 182.49406951561105,
+  "model_calls": 64,
+  "wait_choices": 55,
+  "invalid_outputs": 0,
+  "rejected_actions": 1,
+  "native_and_io_wall_seconds": 274.3804178793216
+}

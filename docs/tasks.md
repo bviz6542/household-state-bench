@@ -46,12 +46,19 @@ and ready-bag delivery. Supply precedes packing and complete packing precedes
 delivery, while three private bag priorities can vary. Within the active bag,
 the human chooses an appropriate already released item rather than waiting for
 a hidden fixed next item. The primary scripted native reference passed independent
-decoded audit; other policy/position variants and actual model evaluation remain pending.
-The experimental model adapter/pilot source is available.
+decoded audit. The [actual image-based model pilot](family_qwen_pilot_v4_results.md)
+and separate [privileged state diagnostic](family_native_state_diagnostic_v2_results.md)
+each completed 192 calls and 0/3 tasks. Other policy/position variants remain
+unvalidated; these small pilots are not general benchmark results or training.
 [Full goals, resource states and private-policy boundary](family_travel_packing.md).
 New tasks follow the [shared authoring rules](task_authoring_rules.md).
 
 ## 9502: dinner
+
+The list below is the preserved historical final-state case. The separate
+[dinner v4 preparation workflow](dinner_preparation.md) includes washing,
+chopping, cooking and same-pot serving, with one primary-policy scripted
+reference validated. Dinner model evaluations and training remain zero.
 
 - Loose dining items: `casserole`, `plate_1`, `plate_2`, `spoon_1`, `spoon_2`, `bread`.
 - Bin 1 exact contents: `bowl`, `mill`.
@@ -96,8 +103,8 @@ electrical installation and typing are outside this task contract.
 
 ## What a rollout will decide
 
-This section describes the retained final-state runtime. The corrected family
-workflow does not yet have a native dispatcher or model rollout.
+This section describes only the retained historical final-state runtime. The
+corrected family workflow uses its separate native dispatcher and pilot reports.
 
 At each boundary, the robot observes the current images and factual state and
 chooses one public action. It can place a loose item, pack an item, move a bin,

@@ -104,3 +104,15 @@ CPU contract success does not establish GPU weight loading or generation: the
 owned real server must still load, report the pinned model/GPU/frozen health,
 and complete actual inference. The download, reference, GPU lock, source freeze,
 episode bounds and owned-process cleanup gates are unchanged.
+
+## Explicit public-mechanics control
+
+For a new image-only information control, set `protocol_version: "v4"`,
+`condition: "identity_captioned"`, `observation_assistance: "none"`. This chooses
+the two global rules documented in [the public-mechanics audit](family_public_mechanics_audit.md).
+The controller forwards `--protocol-version v4`, freezes both source and packaged
+v4 JSON (twenty-two execution pins), and each worker snapshots the chosen version.
+No current native-state assistance is appended. V4 with another condition is
+rejected; default v2 image/caption and v3 native-state behavior is retained.
+Use a fresh config/output/seeds only after the preceding owned batch exits; no
+existing result, model request or frozen source is retroactively relabeled.

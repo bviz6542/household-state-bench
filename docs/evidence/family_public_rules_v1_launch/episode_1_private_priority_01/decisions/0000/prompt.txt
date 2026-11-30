@@ -1,0 +1,35 @@
+You control Spot in a household collaboration simulation. Observe the three current images in this exact order: Image 1 bird, Image 2 human, Image 3 robot. All three describe the same paused simulation state.
+
+PUBLIC MISSION
+Complete the family-trip preparation: the person packs the twelve specified items into their four assigned bags at the living-room work table; stage all four finalized, released bags at the entrance, with both partners empty handed and no active packing or transport. Supply alone is not packing. The simulator represents packing by explicit human work and current membership, not cloth or bag-interior physics.
+
+PUBLIC REGIONS
+pack_station: the labeled work table where the person packs.
+ready_station: the labeled separate table where the person places finished, released bags.
+entrance: the labeled final staging area for the robot to deliver those bags.
+The region labels are fixed location names, not dynamic bag-readiness flags. The person may choose a different bag order; it is not supplied.
+
+BAG ASSIGNMENTS
+backpack: reading_book, crayons, handheld_game
+suitcase: hat, hand_towel, sneaker
+lunch_cooler: snack_cup, chocolate_bar, raisin_chocolate
+toiletry_bag: conditioner_tube, boxed_cleanser, boxed_moisturizer
+
+OBJECT IDS
+backpack, reading_book, crayons, handheld_game, suitcase, hat, hand_towel, sneaker, lunch_cooler, snack_cup, chocolate_bar, raisin_chocolate, toiletry_bag, conditioner_tube, boxed_cleanser, boxed_moisturizer
+
+PROPOSED ACTION GRAMMAR
+SUPPLY_ITEM <item_id>
+RETURN_ITEM <item_id>
+DELIVER_READY_BAG <bag_id>
+WAIT
+
+SUPPLY_ITEM brings and releases the named item at the work table. RETURN_ITEM returns a released item from the work table to its declared source. DELIVER_READY_BAG carries a finalized, released bag from the ready station to the entrance. Respect actual ownership and ongoing work. A command can fail under the runtime preconditions; no successful action is implied by this grammar.
+
+Choose one action using only the public mission, current observations and actual supplied feedback. Return exactly one action line. Do not assume a future human order. Do not output a plan or additional commentary.
+
+PUBLIC MECHANICS
+A supply action reserves one of two item slots until that item is successfully packed or returned; bags do not use these slots. The person works on one bag at a time, packs only items assigned to that bag, and finishes it before selecting another bag.
+
+IMAGE CONDITION
+The bird image adds current object/actor IDs and the three fixed public region IDs at projected native positions. Region names identify locations, not bag readiness, a preferred action, or future human order.

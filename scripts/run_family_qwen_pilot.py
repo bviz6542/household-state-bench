@@ -211,7 +211,19 @@ def bridge_download(config, download, runtime, out):
     return str(python)
 
 
-def source_hashes(repo):
+def public_protocol_gate(config):
+    """Validate a declared input control without importing native/model code."""
+    condition=config['condition']
+    version=config.get('protocol_version')
+    if version is None:version='v3'if condition=='native_state_diagnostic'else'v2'
+    allowed={'v2':{'identity_captioned','current_caption'},'v3':{'native_state_diagnostic'},'v4':{'identity_captioned'}}
+    require(version in allowed and condition in allowed[version],'Unsupported pilot protocol/condition pair')
+    if version=='v4':
+        require(config.get('observation_assistance','none')=='none','V4 is an image-only static-rules control, not native state assistance')
+    return version
+
+
+def source_hashes(repo, protocol_version=None):
     modules=('family_qwen_policy','native_family_qwen','native_family_reference','native_family_world','native_family_pose',
              'family_workflow','family_visualization','family_navigation','native_runtime_adapter','family_observable_state')
     paths=[repo/'src/household_state_bench'/(name+'.py') for name in modules]
@@ -222,6 +234,9 @@ def source_hashes(repo):
             repo/'assets/family_travel_packing_v2.json',repo/'assets/family_reference_context_v1.json',
             repo/'vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py']
     paths+=[repo/'scripts'/name for name in ('serve_family_qwen.py','run_family_qwen.py','run_family_qwen_pilot.py')]
+    if protocol_version=='v4':
+        paths+=[repo/'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v4.json',
+                repo/'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v4.json']
     return {str(path.relative_to(repo)):sha(path) for path in sorted(set(paths))}
 
 
@@ -236,6 +251,7 @@ def main():
     if config['condition']=='native_state_diagnostic':
         require(config.get('observation_assistance')=='PRIVILEGED_NATIVE_CURRENT_STATE_ASSISTANCE',
                 'Native current-state assistance must be explicitly declared as a privileged diagnostic')
+    public_protocol_gate(config)
     require(Path(config['native_python']).is_file() and Path(config['runtime']).is_file(), 'Set the reviewed original native interpreter/runtime JSON')
     out=Path(config['output']).resolve(); out.mkdir(parents=True,exist_ok=False)
     write_new(out/'controller_config.json',config)
@@ -270,12 +286,14 @@ def run_locked(config,out,server_python):
                  physical_gpu=0,gpu_uuid=UUID,output=str(out),updated_at=time.time(),gpu_lock_held=True)
         publish(owner,row); publish(out/'controller_state.json',row)
     try:
-        reference_gate(config); frozen=source_hashes(BASE)
+        reference_gate(config); protocol_version=public_protocol_gate(config)
+        frozen=source_hashes(BASE,protocol_version=protocol_version)
         for seed in config['seeds']:
             require(not(BASE/'outputs/operator_records/family_seeds'/(str(seed)+'.json')).exists(),'A selected seed is already consumed')
         write_new(out/'launch_freeze.json',dict(source_sha256=frozen,reference_audit_sha256=config['reference_audit_sha256'],
             download_receipt_sha256=sha(config['download_verification']),runtime_receipt_sha256=sha(config['runtime_verification']),
-            parent=parent,tag=config['tag'],physical_gpu=0,gpu_uuid=UUID,policies=POLICIES,seeds=config['seeds']))
+            parent=parent,tag=config['tag'],physical_gpu=0,gpu_uuid=UUID,policies=POLICIES,seeds=config['seeds'],
+            public_protocol_version=protocol_version,observation_condition=config['condition']))
         update_owner('OWNED_THREE_PILOT_BATCH')
         with socket.socket() as probe: require(probe.connect_ex(('127.0.0.1',config['port']))!=0,'Port already owned; never adopt an existing server')
         server_env=os.environ.copy()
@@ -310,6 +328,7 @@ def run_locked(config,out,server_python):
             command=[config['native_python'],str(BASE/'scripts/run_family_qwen.py'),'--repo',str(BASE),'--runtime',config['runtime'],
                 '--out',str(episode),'--model-root',config['model_root'],'--reference-audit',config['reference_audit'],
                 '--port',str(config['port']),'--seed',str(seed),'--private-policy',policy,'--condition',config['condition'],
+                '--protocol-version',protocol_version,
                 '--max-decisions','64','--max-seconds','500']
             started=time.monotonic()
             with (out/('episode_'+str(index+1)+'.log')).open('xb') as log:

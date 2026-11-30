@@ -21,6 +21,8 @@ def main():
     parser.add_argument('--private-policy',default='private_priority_01',
                         choices=['private_priority_01','private_priority_02','private_priority_03'])
     parser.add_argument('--condition',default='identity_captioned',choices=['identity_captioned','raw_vision','current_caption','native_state_diagnostic'])
+    parser.add_argument('--protocol-version',choices=['v2','v3','v4'],default=None,
+                        help='Omit for V2 images/captions or V3 native-state diagnostic; V4 requires identity_captioned')
     parser.add_argument('--max-seconds',type=float,default=500.)
     parser.add_argument('--max-decisions',type=int,default=64)
     parser.add_argument('--wait-seconds',type=float,default=1.)
@@ -37,6 +39,8 @@ def main():
             or len(video)!=1 or video[0].get('evidence',{}).get('decoded')is not True):
         raise RuntimeError('A successful independently decoded native-reference audit is required')
     root=Path(args.repo).resolve();sys.path.insert(0,str(root/'src'))
+    from household_state_bench.native_family_qwen import select_public_protocol
+    protocol_version=select_public_protocol(args.condition,args.protocol_version)
     if Path(args.out).exists():raise FileExistsError('Preserve previous evaluation output; choose a fresh run')
     registry=root/'outputs/operator_records/family_seeds';registry.mkdir(parents=True,exist_ok=True)
     with (registry/(str(args.seed)+'.json')).open('x') as stream:
@@ -49,25 +53,29 @@ def main():
         client=LocalFamilyQwen(args.port,model_root=args.model_root)
         world.__init__(root,args.runtime,args.out,args.seed)
         snapshot=world.out/'source_snapshot'
-        for relative in ('scripts/run_family_qwen.py','src/household_state_bench/family_qwen_policy.py',
+        snapshot_paths=('scripts/run_family_qwen.py','src/household_state_bench/family_qwen_policy.py',
                          'src/household_state_bench/native_family_qwen.py',
                          'src/household_state_bench/family_observable_state.py',
                          'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v2.json',
                          'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v2.json',
                          'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v3.json',
-                         'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v3.json'):
+                         'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v3.json')
+        if protocol_version=='v4':
+            snapshot_paths+=('benchmark/scenarios/family_travel_packing_v2/inference_protocol_v4.json',
+                             'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v4.json')
+        for relative in snapshot_paths:
             source=root/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(source.read_bytes())
         world.write('qwen_execution_freeze.json',dict(seed=args.seed,private_policy=args.private_policy,
             physical_gpu=0,gpu_uuid=uuid,CUDA_VISIBLE_DEVICES='0',model_source=client.provenance,
             reference_audit=str(audit_path),reference_audit_sha256=hashlib.sha256(audit_path.read_bytes()).hexdigest(),
-            observation_condition=args.condition,public_protocol_version='v3' if args.condition=='native_state_diagnostic' else 'v2',max_seconds=args.max_seconds,max_decisions=args.max_decisions,
+            observation_condition=args.condition,public_protocol_version=protocol_version,max_seconds=args.max_seconds,max_decisions=args.max_decisions,
             observation_assistance='PRIVILEGED_NATIVE_CURRENT_STATE_ASSISTANCE' if args.condition=='native_state_diagnostic' else 'none',
             wait_seconds=args.wait_seconds,inference_native_time='paused',private_policy_is_model_input=False,
             frozen_before_first_physics_tick=world.tick==0 and float(world.sim.get_world_time())==0.,
             three_images='bird,human,robot',candidate_mask='complete static grammar; no private GT filtering'))
         run_qwen_evaluation(world,client,args.private_policy,args.max_seconds,
-            condition=args.condition,max_decisions=args.max_decisions,wait_seconds=args.wait_seconds)
+            condition=args.condition,protocol_version=protocol_version,max_decisions=args.max_decisions,wait_seconds=args.wait_seconds)
     except BaseException as error:
         if Path(args.out).is_dir():
             (Path(args.out)/'failure.json').write_text(json.dumps({'error':repr(error),'pid':os.getpid()},indent=2))

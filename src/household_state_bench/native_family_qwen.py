@@ -15,6 +15,16 @@ class DecisionLimitReached(RuntimeError):
     pass
 
 
+def select_public_protocol(condition, requested=None):
+    """Preserve automatic V2/V3 defaults; V4 is an explicit image-only control."""
+    version=requested if requested is not None else('v3'if condition=='native_state_diagnostic'else'v2')
+    allowed={'v2':{'identity_captioned','raw_vision','current_caption'},
+             'v3':{'native_state_diagnostic'},'v4':{'identity_captioned'}}
+    if version not in allowed or condition not in allowed[version]:
+        raise ValueError('Unsupported protocol/condition pair: '+str(version)+' / '+str(condition))
+    return version
+
+
 def add_public_region_anchors(capture, world):
     """Add only fixed public geometry anchors; never read human/FSM state."""
     from .family_visualization import project_world
@@ -63,10 +73,10 @@ def export_decision_input(sample, capture, current, world, *, condition, protoco
 
 class FamilyQwenEvaluation(FamilyReference):
     def __init__(self, world, client, private_policy, max_seconds, *, condition='identity_captioned',
-                 max_decisions=64, wait_seconds=1.):
+                 max_decisions=64, wait_seconds=1., protocol_version=None):
+        self.protocol_version=select_public_protocol(condition,protocol_version)
         super().__init__(world, private_policy, max_seconds)
         from .family_visualization import load_inference_protocol
-        self.protocol_version='v3' if condition=='native_state_diagnostic' else 'v2'
         self.client, self.protocol, self.condition = client, load_inference_protocol(version=self.protocol_version), condition
         if condition not in self.protocol['conditions']:raise ValueError('Unknown public observation condition')
         self.max_decisions, self.wait_seconds = int(max_decisions), float(wait_seconds)

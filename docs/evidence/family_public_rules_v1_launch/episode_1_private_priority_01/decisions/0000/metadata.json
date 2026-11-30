@@ -1,0 +1,511 @@
+{
+  "schema": "family_raw_model_input_sample_v1",
+  "status": "INPUT_SAMPLE_ONLY_NOT_REQUEST_SENT",
+  "condition": "identity_captioned",
+  "tick": 0,
+  "native_time_seconds": 0.0,
+  "frame_id": 1,
+  "ack_id": 1,
+  "raw_image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "raw_images": [
+    {
+      "view": "bird",
+      "path": "bird.png",
+      "sha256": "83813fdca1d78b934abaa7b88f763843246031c947c3642bebdafa2bcbc184a5",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "view": "human",
+      "path": "human.png",
+      "sha256": "fc5ce9f56c7f3a33ff4d4d4973207edc541a0978c231d0f909a9b861deb9b867",
+      "width": 776,
+      "height": 400
+    },
+    {
+      "view": "robot",
+      "path": "robot.png",
+      "sha256": "379e58d2bbbe14d9f7fa68c2cf930a5236ffb5df949ea008edce8a5fc3334f1f",
+      "width": 776,
+      "height": 400
+    }
+  ],
+  "model_image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "model_images": [
+    {
+      "view": "bird",
+      "path": "model_bird.png",
+      "sha256": "64ef9a93ce702a8401092e26ff3900b93cf6618deacda566611e3c16a8d6bc7b",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "view": "human",
+      "path": "human.png",
+      "sha256": "fc5ce9f56c7f3a33ff4d4d4973207edc541a0978c231d0f909a9b861deb9b867",
+      "width": 776,
+      "height": 400
+    },
+    {
+      "view": "robot",
+      "path": "robot.png",
+      "sha256": "379e58d2bbbe14d9f7fa68c2cf930a5236ffb5df949ea008edce8a5fc3334f1f",
+      "width": 776,
+      "height": 400
+    }
+  ],
+  "identity_captions": [
+    {
+      "id": "backpack",
+      "source_pixel": [
+        319.21754948937064,
+        462.50898135466383
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "reading_book",
+      "source_pixel": [
+        625.1444816376746,
+        440.4097720771998
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "crayons",
+      "source_pixel": [
+        615.9746295197442,
+        440.2401177276681
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "handheld_game",
+      "source_pixel": [
+        606.7815271148993,
+        440.241827581503
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "suitcase",
+      "source_pixel": [
+        291.72082329996243,
+        462.6177962373506
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "hat",
+      "source_pixel": [
+        1055.70100414105,
+        786.8397772414505
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "hand_towel",
+      "source_pixel": [
+        1041.3300885756446,
+        786.9187762064903
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "sneaker",
+      "source_pixel": [
+        1029.3577120047453,
+        786.8748262589438
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "lunch_cooler",
+      "source_pixel": [
+        318.6616220164815,
+        441.7614584721897
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "snack_cup",
+      "source_pixel": [
+        761.7157527717876,
+        463.27419903870816
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "chocolate_bar",
+      "source_pixel": [
+        752.5079432872899,
+        463.2481452722315
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "raisin_chocolate",
+      "source_pixel": [
+        743.3064999082301,
+        463.28340306629195
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "toiletry_bag",
+      "source_pixel": [
+        292.19380100343983,
+        441.7563016313541
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "conditioner_tube",
+      "source_pixel": [
+        667.578627993471,
+        774.7850469998722
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "boxed_cleanser",
+      "source_pixel": [
+        658.4483629139958,
+        774.7764261311366
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "boxed_moisturizer",
+      "source_pixel": [
+        649.3318778967829,
+        774.7817935107618
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "pack_station",
+      "source_pixel": [
+        480.47345528934557,
+        722.7082148763496
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "ready_station",
+      "source_pixel": [
+        384.3023908312575,
+        722.2405835952164
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "entrance",
+      "source_pixel": [
+        245.84035045918603,
+        720.8902280738872
+      ],
+      "occlusion_tested": false
+    }
+  ],
+  "current_caption_facts": null,
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "042e341517ba0fbbd06019c57d27513e6b9561c4c7d0c375772dd34929666825"
+  },
+  "protocol_sha256": "d6d869cdf44fd65f505a1caffce727ebffea541a280310e4a57e2ecddfcf0875",
+  "protocol_sha256_kind": "packaged_file_bytes",
+  "current_source_provenance": {
+    "source_run_id": "episode_1_private_priority_01",
+    "source_frame_id": 1,
+    "camera_metadata": {
+      "bird": {
+        "eye": [
+          -9.3,
+          13.3,
+          -2.0
+        ],
+        "target": [
+          -9.3,
+          0.3,
+          -1.99
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "current_world_overview",
+        "visibility_tested": false,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.3333333730697632,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.9999998807907104,
+            0.0,
+            0.0,
+            -9.300000190734863
+          ],
+          [
+            0.0,
+            0.0007692574872635305,
+            0.9999996423721313,
+            1.989768147468567
+          ],
+          [
+            0.0,
+            0.9999996423721313,
+            -0.0007691382779739797,
+            -13.301534652709961
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        ],
+        "width": 1200,
+        "height": 900,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_overhead"
+      },
+      "robot": {
+        "eye": [
+          -17.67487356552956,
+          1.827588552236557,
+          -6.870515502444205
+        ],
+        "target": [
+          -16.34095212248945,
+          0.5855885522365569,
+          -5.071427515769345
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate": 0,
+        "distance_m": 1.8,
+        "mode": "tracking_full_body",
+        "visibility_tested": true,
+        "clear": true,
+        "visibility_attempts": [
+          {
+            "candidate": 0,
+            "clear": true
+          }
+        ],
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.940000057220459,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.8032873272895813,
+            -1.4901162970204496e-08,
+            0.5955918431282043,
+            -10.105978965759277
+          ],
+          [
+            0.28884434700012207,
+            0.8745307326316833,
+            0.3895704746246338,
+            6.183554172515869
+          ],
+          [
+            -0.5208632946014404,
+            0.4849702715873718,
+            -0.7024993896484375,
+            -14.919051170349121
+          ],
+          [
+            -0.0,
+            0.0,
+            -0.0,
+            1.0000001192092896
+          ]
+        ],
+        "width": 776,
+        "height": 400,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "human": {
+        "eye": [
+          -6.888186759758378,
+          2.0775885820388793,
+          4.07999578356703
+        ],
+        "target": [
+          -5.715753450890893,
+          0.8015885820388794,
+          2.171733711351047
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate": 0,
+        "distance_m": 1.8,
+        "mode": "tracking_full_body",
+        "visibility_tested": true,
+        "clear": true,
+        "visibility_attempts": [
+          {
+            "candidate": 0,
+            "clear": true
+          }
+        ],
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.940000057220459,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            0.8520330786705017,
+            4.470348713425665e-08,
+            0.5234879851341248,
+            3.7331342697143555
+          ],
+          [
+            0.2591401934623718,
+            0.8688781261444092,
+            -0.4217785894870758,
+            1.700689435005188
+          ],
+          [
+            -0.4548472464084625,
+            0.49502602219581604,
+            0.7403129935264587,
+            -7.1820068359375
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0,
+            0.9999999403953552
+          ]
+        ],
+        "width": 776,
+        "height": 400,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      }
+    },
+    "ack_record_path": "robot_feedback.json"
+  },
+  "viewer_progress_in_model_inputs": false,
+  "model_request_sent": false,
+  "model_response_present": false,
+  "future_human_plan_included": false,
+  "native_capture_truth_verified_by_exporter": false,
+  "free_text_caption_truth_verified_by_exporter": false,
+  "protocol_version": "v4",
+  "public_region_captions": [
+    {
+      "id": "pack_station",
+      "source_pixel": [
+        480.47345528934557,
+        722.7082148763496
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "ready_station",
+      "source_pixel": [
+        384.3023908312575,
+        722.2405835952164
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "entrance",
+      "source_pixel": [
+        245.84035045918603,
+        720.8902280738872
+      ],
+      "occlusion_tested": false
+    }
+  ],
+  "privileged_current_state": false,
+  "public_mechanics_control": true
+}

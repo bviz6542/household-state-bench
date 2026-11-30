@@ -55,7 +55,8 @@ work completion. Its result never reports a household workflow as complete.
 
 ## Evidence still required
 
-The 13 pure workflow tests and five new asset/source/launch-boundary tests pass.
+The 13 pure workflow tests, six asset/source/launch-boundary tests, and nine
+measurement/cleanup native-guard tests pass on CPU doubles.
 An initial two fixture tests hit the managed Windows temporary-directory ACL;
 workspace-owned fixture directories fixed that test setup issue. No native
 attempt was involved. Source grammar parses as Python 3.9; that is not a native
@@ -66,6 +67,21 @@ labels include those fixed region identities at their actual native anchors;
 they do not encode readiness, private preferences or recommended actions.
 The hygiene exporter additionally excludes semantic `inside` membership fields
 accepted by some other task's generic caption schema.
+
+The probe checks the exact external dataset, scene configuration, humanoid
+URDF/motion and all render/config/collision bytes before native imports. It
+recomputes nonstatic hand paths from measured points, checks actual native
+time deltas and numerically audits pose restoration. Actual owned Gym closure
+is in a finally path even if grasp cleanup or logging fails. A final probe PASS
+is written only after clean closure/evidence; none of these CPU guards is an
+actual native result.
+
+Config-relative cup render/collision paths must resolve to the exact declared
+files, including legitimate `hri-household-state` → `hri-household-themed`
+aliases. Pre-Env receipts record those actual paths/hashes. They establish
+declared input identity, not independent proof of GPU-loaded collision buffers.
+Current support checks additionally compare the actual object's world center
+with its declared region; being somewhere on the same table is insufficient.
 
 Native layout, scale/import frames, reach, grasp, body/hand trajectories,
 tool-tip alignment, supports and visibility remain **PENDING**. Motion uses

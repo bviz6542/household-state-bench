@@ -1,7 +1,7 @@
 {
   "status": "AUTHOR_CPU_PASS_PENDING_INDEPENDENT_REVIEW",
   "workflow_tests": 13,
-  "authoring_tests": 5,
+  "authoring_tests": 6,
   "initial_fixture_permission_errors": 2,
   "fixture_issue_resolved": true,
   "source_rows": [
@@ -11,15 +11,15 @@
     },
     {
       "path": "src/household_state_bench/hygiene_gestures.py",
-      "sha256": "ac727b2acbbabb0569de0e178bdc4782169bf665410b4fd8eef090ae0218a697"
+      "sha256": "88138bd6268e760cfaaf762278e5f5b33f751e82d2db1d216cde4907e0b6a5ad"
     },
     {
       "path": "src/household_state_bench/hygiene_native_world.py",
-      "sha256": "2c3148c7bc9713e03443523d14ee6f4e28a41e6de463652b025f162b1407d2ef"
+      "sha256": "06c2b167e32c92350914fbd6e2cc099c2eab76a1e25c3da9b6137f66af5046e3"
     },
     {
       "path": "src/household_state_bench/hygiene_plan.py",
-      "sha256": "afdd9258bcca89810cf323193f0988a65726d74e1de4b7ec0dc186e7d80b46bb"
+      "sha256": "22c79ceaca82dff0601f5f37c6dba29c845f325914d04ad3cacb6060feb1d108"
     },
     {
       "path": "src/household_state_bench/hygiene_protocol.py",
@@ -35,11 +35,15 @@
     },
     {
       "path": "scripts/run_hygiene_probe.py",
-      "sha256": "784c749e8860d35ec00e47bbfa2bc2b98dcb156e57541d4a504eb73e00b4671a"
+      "sha256": "53ddc714f6cbc6f53ae243568304d7d4c7f5b0ce52aef8dc8dbc12f137826a65"
     },
     {
       "path": "tests/test_hygiene_authoring.py",
-      "sha256": "6f1d2ab7737e30d4a8970e81bb8828d68769f795bf4576bb04a979b90b9c481f"
+      "sha256": "2963f71faad30e45cc7ab8e808e83878fa9f55c0f57a0c4ff4749af3cc822b3f"
+    },
+    {
+      "path": "tests/test_hygiene_native_guards.py",
+      "sha256": "b357dd4337af46fb8e48d38c23bdce72cd5360bcf0935a2e65d606730c47d27f"
     },
     {
       "path": "tests/test_hygiene_workflow.py",
@@ -53,5 +57,8 @@
     "public_prompt",
     "membership",
     "wrong_native_id"
-  ]
+  ],
+  "native_guard_tests": 9,
+  "original_native_attempts": 0,
+  "source_status": "AUTHOR_FIXES_COMP001_004_PENDING_INDEPENDENT_RE_REVIEW"
 }

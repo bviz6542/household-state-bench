@@ -11,6 +11,15 @@ from pathlib import Path
 import shutil
 
 
+def in_declared_region(center,anchor,tolerance):
+    if type(tolerance) not in (int,float) or not math.isfinite(tolerance) or not .005<=tolerance<=.10:
+        raise ValueError('Declare a fixed 0.005..0.10 m target-region tolerance')
+    if len(center)!=3 or len(anchor)!=3 or not all(math.isfinite(float(x)) for x in list(center)+list(anchor)):
+        raise ValueError('Finite measured world center/anchor required')
+    distance=math.hypot(float(center[0])-float(anchor[0]),float(center[2])-float(anchor[2]))
+    return distance<=tolerance,distance
+
+
 class HygieneWorld:
     def __init__(self, repo, runtime_path, layout_path, out, seed, *, component=False, frozen=None):
         self.repo,self.out=Path(repo).resolve(),Path(out).resolve()
@@ -68,8 +77,7 @@ class HygieneWorld:
         for key in ITEMS:
             obj=self.spawn(key);self.items[key]=obj
             region=MAP[key][1] if component else MAP[key][0]
-            extra=np.asarray(self.layout.get('source_item_offsets_m',{}).get(key,[0,0,0]),dtype=float) if not component else np.zeros(3)
-            self.place_bottom(obj,self.region[region]['anchor']+extra)
+            self.place_bottom(obj,self.region_target(key,region))
             self.initial_supports[key]=region
         self.component=bool(component)
         self.flow=HygieneWorkflow({k:int(v.object_id) for k,v in self.items.items()})
@@ -145,7 +153,23 @@ class HygieneWorld:
         return {human.sim_obj.get_link_name(i).lower():i for i in human.sim_obj.get_link_ids()}
 
     def supported(self,key,region):
-        return bool(self.pred.is_on_top(self.sim,[self.items[key].handle],[self.region[region]['parent'].handle]).is_satisfied)
+        return self.support_evidence(key,region)['verified']
+
+    def region_target(self,key,region):
+        from .hygiene_workflow import MAP
+        extra=self.layout.get('source_item_offsets_m',{}).get(key,[0,0,0]) if region==MAP[key][0] else [0,0,0]
+        return self.region[region]['anchor']+self.np.asarray(extra,dtype=float)
+
+    def support_evidence(self,key,region):
+        obj=self.items[key];box=obj.aabb
+        center=obj.transformation.transform_point((box.min+box.max)*.5)
+        tolerance=self.layout.get('region_xy_tolerance_m',.04)
+        anchor=self.region_target(key,region)
+        within,distance=in_declared_region(list(center),anchor.tolist(),tolerance)
+        on_parent=bool(self.pred.is_on_top(self.sim,[obj.handle],[self.region[region]['parent'].handle]).is_satisfied)
+        return dict(verified=bool(on_parent and within),on_parent=on_parent,region_id=region,
+            measured_world_center=list(center),region_world_anchor=anchor.tolist(),
+            horizontal_error_m=distance,declared_tolerance_m=tolerance)
 
     def audit_layout(self):
         rows=[]
@@ -153,6 +177,7 @@ class HygieneWorld:
             region=self.initial_supports[key]
             rows.append(dict(id=key,native_id=int(obj.object_id),position=list(obj.translation),
                 declared_support=region,native_support=self.supported(key,region),
+                support_measurement=self.support_evidence(key,region),
                 bbox_min=list(obj.aabb.min),bbox_max=list(obj.aabb.max)))
         overlaps=[]
         keys=list(self.items)
@@ -200,14 +225,33 @@ class HygieneWorld:
         return self.np.asarray(transform.translation,dtype=float)
 
     def step(self):
-        self.sim.step_physics(self.dt);self.tick+=1
+        before=float(self.sim.get_world_time())
+        self.sim.step_physics(self.dt)
+        after=float(self.sim.get_world_time())
+        if abs((after-before)-self.dt)>1e-6:
+            raise RuntimeError('Actual native time delta differs from declared control dt')
+        self.tick+=1
 
     def close(self):
-        cleanup=[]
-        for uid in (0,1):
-            gm=self.grasp(uid)
-            if gm.is_grasped:
-                cleanup.append(dict(uid=uid,native_id=int(gm.snap_idx)));gm.desnap(force=True)
-        self.write('events.json',self.events)
-        self.write('cleanup_before_close.json',dict(lingering_grasps=cleanup,world_time=float(self.sim.get_world_time())))
-        self.env.close()
+        cleanup=[];errors=[];closed=False;before_time=None
+        try:
+            try:before_time=float(self.sim.get_world_time())
+            except BaseException as error:errors.append(dict(stage='time_snapshot',error=repr(error)))
+            for uid in (0,1):
+                try:
+                    gm=self.grasp(uid)
+                    if gm.is_grasped:
+                        cleanup.append(dict(uid=uid,native_id=int(gm.snap_idx)));gm.desnap(force=True)
+                except BaseException as error:errors.append(dict(stage='grasp_cleanup',uid=uid,error=repr(error)))
+        finally:
+            # EnvironmentInterface has no close(); its owned Gym wrapper does.
+            # Close is attempted even when grasp inspection or logging fails.
+            try:self.env.env.close();closed=True
+            except BaseException as error:errors.append(dict(stage='owned_gym_close',error=repr(error)))
+        receipt=dict(owned_environment_closed=closed,lingering_grasps=cleanup,world_time_before_close=before_time,
+                     errors=errors,signals_to_others=0)
+        try:self.write('events.json',self.events)
+        except BaseException as error:errors.append(dict(stage='events_write',error=repr(error)))
+        try:self.write('cleanup_before_close.json',receipt)
+        except BaseException as error:errors.append(dict(stage='cleanup_write',error=repr(error)))
+        return receipt

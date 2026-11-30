@@ -1,5 +1,6 @@
 import ast
 import hashlib
+import gzip
 import json
 from pathlib import Path
 import struct
@@ -77,6 +78,35 @@ class AuthoringTests(unittest.TestCase):
             (repo/'fresh').rmdir();seed=Path(p['seed_inventory']);data=json.loads(seed.read_bytes());data['consumed_seeds']=[999]
             seed.write_text(json.dumps(data));p['seed_inventory_sha256']=hashlib.sha256(seed.read_bytes()).hexdigest();path.write_text(json.dumps(p))
             with self.assertRaisesRegex(ValueError,'Consumed'):validate(repo,path,hashlib.sha256(path.read_bytes()).hexdigest())
+    def test_external_bytes_frozen_before_native_initialization(self):
+        with workspace_fixture() as folder:
+            repo,p=self.fixture(folder);data=repo/'native_data';data.mkdir()
+            dataset=data/'source.json.gz'
+            with gzip.open(dataset,'wt') as f:json.dump({'episodes':[{'episode_id':'9502','scene_dataset_config':'house.json'}]},f)
+            for name in ('human.urdf','motion.pkl','house.json','cup.glb','cup_collision.glb','cup.json'):
+                (data/name).write_text('CPU byte-integrity fixture, never native-loaded')
+            (data/'cup.json').write_text(json.dumps(dict(render_asset='cup.glb',collision_asset='cup_collision.glb')))
+            runtime=dict(dataset=str(dataset),humanoid_urdf=str(data/'human.urdf'),humanoid_motion=str(data/'motion.pkl'),
+                         scenes_dir=str(data),upstream_handoff_root=str(data))
+            Path(p['runtime']).write_text(json.dumps(runtime));p['runtime_sha256']=hashlib.sha256(Path(p['runtime']).read_bytes()).hexdigest()
+            Path(p['layout']).write_text(json.dumps(dict(stage='REVIEWED_LAYOUT_CANDIDATE',source_episode_id='9502')))
+            p['layout_sha256']=hashlib.sha256(Path(p['layout']).read_bytes()).hexdigest()
+            row=dict(id='rinse_cup',root='upstream_handoff',mesh='cup.glb',object_config='cup.json',collision_mesh='cup_collision.glb')
+            for key,dkey in [('mesh','mesh_sha256'),('object_config','config_sha256'),('collision_mesh','collision_sha256')]:
+                row[dkey]=hashlib.sha256((data/row[key]).read_bytes()).hexdigest()
+            manifest=repo/'assets/after_work_hygiene_v1.json';manifest.write_text(json.dumps(dict(assets=[row])))
+            p['source_sha256']['assets/after_work_hygiene_v1.json']=hashlib.sha256(manifest.read_bytes()).hexdigest()
+            p['runtime_file_sha256']={str(path.resolve()):hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in (dataset,data/'human.urdf',data/'motion.pkl',data/'house.json')}
+            path=repo/'plan.json'
+            def call():
+                path.write_text(json.dumps(p));return validate(repo,path,hashlib.sha256(path.read_bytes()).hexdigest())
+            self.assertEqual(call()['seed'],999)
+            digest=p['runtime_file_sha256'].pop(str((data/'motion.pkl').resolve()))
+            with self.assertRaisesRegex(ValueError,'motion'):call()
+            p['runtime_file_sha256'][str((data/'motion.pkl').resolve())]=digest
+            (data/'cup_collision.glb').write_text('modified collision bytes')
+            with self.assertRaisesRegex(ValueError,'asset bytes'):call()
 
 
 if __name__=='__main__':unittest.main()

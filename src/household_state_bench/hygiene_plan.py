@@ -1,5 +1,6 @@
 """Fail-closed hygiene probe freeze validation; pure file reads only."""
 import hashlib
+import gzip
 import json
 from pathlib import Path
 
@@ -16,7 +17,7 @@ REQUIRED_SOURCES=('scripts/run_hygiene_probe.py','src/household_state_bench/hygi
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def validate(repo,path,expected):
+def validate(repo,path,expected,receipts=None):
     repo,path=Path(repo).resolve(),Path(path).resolve()
     if sha(path)!=expected:raise ValueError('Plan SHA mismatch')
     p=json.loads(path.read_text(encoding='utf-8'))
@@ -42,4 +43,44 @@ def validate(repo,path,expected):
         phases=p.get('phases',[])
         if not phases or len(set(phases))!=len(phases) or not set(phases)<=set(PHASES):raise ValueError('Exact distinct component phases required')
     if Path(p['output']).exists():raise FileExistsError('Preserve prior native output')
+    runtime=json.loads(Path(p['runtime']).read_text(encoding='utf-8'))
+    external=p.get('runtime_file_sha256',{})
+    for actual,digest in external.items():
+        if sha(actual)!=digest:raise ValueError('Frozen external input bytes changed: '+actual)
+    for key in ('dataset','humanoid_urdf','humanoid_motion'):
+        actual=str(Path(runtime[key]).resolve())
+        if actual not in external or sha(actual)!=external[actual]:
+            raise ValueError('External runtime bytes not frozen: '+key)
+    with gzip.open(runtime['dataset'],'rt',encoding='utf-8') as stream:dataset=json.load(stream)
+    matches=[e for e in dataset['episodes'] if str(e.get('episode_id'))==str(layout['source_episode_id'])]
+    if len(matches)!=1:raise ValueError('Exact source scaffold episode missing')
+    scene=str((Path(runtime['scenes_dir'])/Path(matches[0]['scene_dataset_config']).name).resolve())
+    if scene not in external or sha(scene)!=external[scene]:raise ValueError('Actual scene-config bytes not frozen')
+    # Every declared mesh/config/collision is checked before native imports and
+    # EnvironmentInterface construction, including external cup payloads.
+    manifest=json.loads((repo/'assets/after_work_hygiene_v1.json').read_text(encoding='utf-8'))
+    assets=[]
+    for row in manifest['assets']:
+        base=repo if row['root']=='repository' else Path(runtime['upstream_handoff_root'])
+        for key,digest_key in (('mesh','mesh_sha256'),('object_config','config_sha256'),('collision_mesh','collision_sha256')):
+            if key not in row:continue
+            if digest_key not in row or sha(base/row[key])!=row[digest_key]:
+                raise ValueError('Pre-native asset bytes differ: '+row['id']+'/'+key)
+        cfg=(base/row['object_config']).resolve()
+        declared=json.loads(cfg.read_text(encoding='utf-8'))
+        resolved={}
+        for field,asset_key,digest_key in (('render_asset','mesh','mesh_sha256'),
+                                          ('collision_asset','collision_mesh','collision_sha256')):
+            # Most original props intentionally use the render GLB as collision.
+            selected=asset_key if asset_key in row else 'mesh'
+            selected_digest=digest_key if digest_key in row else 'mesh_sha256'
+            configured=(cfg.parent/declared[field]).resolve()
+            expected_file=(base/row[selected]).resolve()
+            if not configured.samefile(expected_file) or sha(configured)!=row[selected_digest]:
+                raise ValueError('Config-resolved asset identity mismatch: '+row['id']+'/'+field)
+            resolved[field]=dict(actual_path=str(configured),sha256=sha(configured))
+        assets.append(dict(id=row['id'],actual_config=str(cfg),config_sha256=sha(cfg),resolved=resolved))
+    if receipts is not None:
+        receipts.update(runtime_files=dict(external),actual_scene_config=scene,assets=assets,
+                        native_imports_at_receipt=0,scope='Selected hygiene inputs/config-resolved closures, not full-scene dependency closure')
     return p

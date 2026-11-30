@@ -2,6 +2,42 @@
 import math
 
 
+def validate_motion_rows(rows,tolerance):
+    """Recompute motion from recorded native points; a timer/flag cannot pass."""
+    def flat(value):
+        result=[]
+        for v in value:
+            result.extend(flat(v) if isinstance(v,(list,tuple)) else [float(v)])
+        if not all(math.isfinite(x) for x in result):raise ValueError('Nonfinite actual motion sample')
+        return result
+    if len(rows)<3:raise ValueError('At least three actual native motion samples required')
+    points=[flat(r['hands_world']) for r in rows]
+    length=sum(math.sqrt(sum((a-b)**2 for a,b in zip(p,q))) for p,q in zip(points,points[1:]))
+    if length<=.005:raise ValueError('Measured native hands are static; no work completion')
+    errors=[]
+    for row in rows:
+        a,t=flat(row['actual']),flat(row['target'])
+        if len(a)!=len(t) or len(a)%3:raise ValueError('Actual/target shape mismatch')
+        errors.extend(math.sqrt(sum((a[i+j]-t[i+j])**2 for j in range(3))) for i in range(0,len(a),3))
+    maximum=max(errors)
+    if maximum>tolerance:raise ValueError('Actual native motion exceeds declared tolerance')
+    return dict(hand_path_length_m=length,max_target_error_m=maximum,nonstatic_gate_pass=True)
+
+
+def audit_pose_restore(pose,before):
+    np=pose.world.np;after=None;differences={};error=None;restored=False
+    try:
+        pose.restore();after=pose.snapshot()
+        for key in before:
+            a,b=np.asarray(before[key]),np.asarray(after[key])
+            if a.shape!=b.shape or not np.isfinite(a).all() or not np.isfinite(b).all():
+                raise RuntimeError('Nonfinite/mismatched restore array: '+key)
+            differences[key]=float(np.max(np.abs(a-b)))
+        restored=bool(differences) and all(value<=1e-5 for value in differences.values())
+    except BaseException as failure:error=repr(failure)
+    return dict(before=before,after=after,max_abs_difference=differences,restore_verified=restored,error=error)
+
+
 class GesturePose:
     def __init__(self, world):
         self.world=world;self.human=world.actor(1)
@@ -12,6 +48,12 @@ class GesturePose:
         self.human.set_joint_transform(list(self.joints),self.offset,self.base);self.human.update()
     def restore(self):
         self.human.set_joint_transform(*self.original);self.human.update()
+
+    def snapshot(self):
+        np=self.world.np
+        return dict(joints=np.asarray(self.human.sim_obj.joint_positions).tolist(),
+                    offset=np.asarray(self.human.offset_transform).tolist(),base=np.asarray(self.human.base_transformation).tolist(),
+                    articulated_transform=np.asarray(self.human.sim_obj.transformation).tolist())
 
 
 def component_gesture(world, phase, *, samples=16, tolerance=.025):
@@ -32,10 +74,10 @@ def component_gesture(world, phase, *, samples=16, tolerance=.025):
         raise ValueError('Unknown hygiene gesture')
     gm=world.grasp(1);obj=world.items.get(tool);attachment=None
     urdf=_urdf_visual_boxes(world.runtime['humanoid_urdf'])
-    rows=[];previous=None;length=0.;original_transform=None
+    rows=[];previous=None;length=0.;original_transform=None;original_pose=pose.snapshot()
     def hand(index=0):return np.asarray(human.ee_transform(index).translation,dtype=float)
     def solve(target, measure):
-        fit=_solve_fk(pose,groups,measure,target,iterations=70,tolerance=min(.012,tolerance))
+        fit=_solve_fk(pose,groups,measure,target,iterations=70,tolerance=min(.003,tolerance/4))
         actual=np.asarray(measure(),dtype=float)
         if np.max(np.linalg.norm((actual-np.asarray(target)).reshape(-1,3),axis=1))>tolerance:
             world.events.append(dict(kind='gesture_fit_failure',phase=phase,fit=fit,target=np.asarray(target).tolist(),actual=actual.tolist()))
@@ -104,9 +146,9 @@ def component_gesture(world, phase, *, samples=16, tolerance=.025):
             world.events.append(dict(kind='component_native_release_ack',item=tool,native_id=int(obj.object_id),
                  support_verified=world.supported(tool,world.initial_supports[tool])))
             if not world.supported(tool,world.initial_supports[tool]):raise RuntimeError('Component tool not on declared actual support after release')
-        maximum=max(float(np.max(np.linalg.norm((np.asarray(x['actual'])-np.asarray(x['target'])).reshape(-1,3),axis=1))) for x in rows)
-        result=dict(phase=phase,samples=len(rows),max_target_error_m=maximum,declared_tolerance_m=tolerance,
-                    hand_path_length_m=length,trajectory_complete=True,work_pose_valid=True,rows=rows,
+        metrics=validate_motion_rows(rows,tolerance)
+        result=dict(phase=phase,samples=len(rows),declared_tolerance_m=tolerance,**metrics,
+                    trajectory_complete=True,work_pose_valid=True,rows=rows,
                     gesture_component_only=True,workflow_committed=False,
                     contact_fluid_medical_cleanliness_validated=False)
         world.write('gesture_'+phase+'.json',result)
@@ -116,4 +158,6 @@ def component_gesture(world, phase, *, samples=16, tolerance=.025):
         raise
     finally:
         # Restoring the input pose is cleanup, never a completed work/transport event.
-        pose.restore()
+        restoration=audit_pose_restore(pose,original_pose)
+        world.write('gesture_'+phase+'_restore.json',restoration)
+        if not restoration['restore_verified']:raise RuntimeError('Gesture input-pose restore numeric audit failed')

@@ -62,7 +62,7 @@ def audit_public_station_projection(stations, camera):
 
 class DinnerRecorder:
     def __init__(self, sim, objects, jobs, workflow, out, repo, *, ingredients, settings, containers,
-                 public_static_stations=None):
+                 public_static_stations=None, fixed_bird_geometry=None, stove_closeup_geometry=None):
         self.sim, self.objects, self.jobs, self.flow = sim, objects, jobs, workflow
         self.out, self.repo = Path(out), Path(repo)
         self.ingredients, self.settings, self.containers = ingredients, settings, containers
@@ -74,10 +74,130 @@ class DinnerRecorder:
         self.camera_plan = None if not self.public_stations else public_station_camera_plan(self.public_stations)
         if self.camera_plan:
             self.camera_plan['actual_fixed_bird'] = deepcopy(self.overhead)
+            if fixed_bird_geometry is not None:
+                self.camera_plan['actual_fixed_bird_scope']='LEGACY_INITIAL_CAMERA_BEFORE_OPTIONAL_FIXED_SELECTOR'
+                self.camera_plan['authoritative_optional_selection_audit']='dinner_fixed_bird_selection.json'
             with (self.out / 'dinner_bird_camera_plan.json').open('x', encoding='utf-8') as stream:
                 json.dump(self.camera_plan, stream, indent=2, allow_nan=False)
         self._previous_recorded_raw = None
         self._ready_transition_recorded = False
+        self._fixed_bird_geometry = deepcopy(fixed_bird_geometry)
+        self._fixed_bird_done = False
+        self._frozen_bird_camera = None
+        self._stove_geometry=deepcopy(stove_closeup_geometry)
+        self._stove_setup_done=False
+        self._stove_visualizer=None
+        self._stove_camera=None
+        self._frozen_stove_camera=None
+
+    def _render_stove(self,camera):
+        import magnum as mn
+        from .family_visualization import _render
+        return _render(self._stove_visualizer,camera,mn.Vector3)
+
+    def _stove_ray_hits(self,eye,target):
+        import habitat_sim as hs
+        import magnum as mn
+        delta=[target[i]-eye[i]for i in range(3)];length=math.sqrt(sum(v*v for v in delta))
+        ray=hs.geo.Ray(mn.Vector3(eye),mn.Vector3([v/length for v in delta]))
+        return [dict(object_id=int(hit.object_id),ray_distance=float(hit.ray_distance))
+                for hit in self.sim.cast_ray(ray,max_distance=length).hits]
+
+    def _ensure_stove_visualizer(self):
+        if self._stove_visualizer is None:
+            from habitat.sims.habitat_simulator.debug_visualizer import DebugVisualizer
+            self._stove_visualizer=DebugVisualizer(self.sim,resolution=(600,600))
+        # Existing owned cleanup loop closes this dedicated visualizer too.
+        self.visualizers['operator_stove_closeup']=self._stove_visualizer
+
+    def _record_stove_candidate(self,camera,image,metadata):
+        """Keep every actual candidate pixel image, including rejected views."""
+        directory=self.out/'operator_stove_candidates';directory.mkdir(exist_ok=True)
+        path=directory/('candidate_%02d.png'%camera['candidate'])
+        with path.open('xb')as stream:
+            image.save(stream,format='PNG')
+        return dict(path=str(path.relative_to(self.out)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                    bytes=path.stat().st_size,operator_only=True,model_input=False,
+                    image_is_geometry_pass_evidence=False)
+
+    def capture_operator_stove(self,capture, *, tick,native_time_seconds,frame_id):
+        """Capture separate source at THIS instant, never modify original3 keys."""
+        if self._stove_geometry is None:
+            return
+        self._ensure_stove_visualizer()
+        if not self._stove_setup_done:
+            from .dinner_stove_camera import select_stove_closeup
+            selected=select_stove_closeup(self._stove_geometry,render_candidate=self._render_stove,
+                ray_hits=self._stove_ray_hits,candidate_image_sink=self._record_stove_candidate)
+            if float(self.sim.get_world_time())!=native_time_seconds:
+                raise RuntimeError('Stove setup selection advanced native time')
+            with (self.out/'dinner_stove_closeup_selection.json').open('x',encoding='utf-8')as stream:
+                json.dump(selected['audit'],stream,indent=2,allow_nan=False)
+            self._stove_camera=deepcopy(selected['camera']);self._frozen_stove_camera=deepcopy(self._stove_camera)
+            self._stove_setup_done=True
+        if self._stove_camera is None:
+            return  # Honest NOT_SELECTED audit, no substitute source/PNG.
+        if self._stove_camera!=self._frozen_stove_camera:
+            raise RuntimeError('Fixed stove source footprint changed after setup')
+        image,camera=self._render_stove(deepcopy(self._stove_camera))
+        if float(self.sim.get_world_time())!=native_time_seconds:
+            raise RuntimeError('Stove source rendering advanced native time')
+        if camera.get('eye')!=self._stove_camera['eye']or camera.get('target')!=self._stove_camera['target']:
+            raise RuntimeError('Stove raw source actual matrix camera binding changed')
+        if (image.width,image.height)!=(600,600)or(camera.get('width'),camera.get('height'))!=(600,600):
+            raise RuntimeError('Dedicated stove source must remain600x600')
+        capture['operator_stove_closeup']=dict(image=image,camera=deepcopy(camera),tick=int(tick),
+            native_time_seconds=float(native_time_seconds),frame_id=int(frame_id),operator_only=True,model_input=False)
+
+    def _save_operator_stove(self,directory,packet, *, tick,native_time_seconds,frame_id):
+        if (packet['tick'],packet['native_time_seconds'],packet['frame_id'])!=(int(tick),float(native_time_seconds),int(frame_id)):
+            raise RuntimeError('Stove source must match the original triplet instant; never render retrospective pre-state')
+        image_path=directory/'operator_stove_closeup.png';packet['image'].save(image_path)
+        metadata=dict(tick=int(tick),native_time_seconds=float(native_time_seconds),frame_id=int(frame_id),
+            camera=packet['camera'],image_file=image_path.name,image_sha256=hashlib.sha256(image_path.read_bytes()).hexdigest(),
+            source_resolution=[600,600],native_source_view_count=4,original_triplet_image_count=3,
+            operator_only=True,model_input=False,model_request_sent=False,viewer_overlay=False,composite_created=False,
+            native_readability_status='UNVALIDATED',same_native_instant_as_triplet=True,
+            original_triplet_metadata_sha256=hashlib.sha256((directory/'metadata.json').read_bytes()).hexdigest())
+        with (directory/'operator_stove_closeup_metadata.json').open('x',encoding='utf-8')as stream:
+            json.dump(metadata,stream,indent=2,allow_nan=False)
+
+    def _setup_fixed_bird(self, capture, labels, native_time):
+        """Optional setup-only selection, before the first recorded frame."""
+        if self._fixed_bird_geometry is None or self._fixed_bird_done:
+            return
+        import habitat_sim as hs
+        import magnum as mn
+        from .family_visualization import _render
+        from .dinner_fixed_bird_camera import select_fixed_bird_camera
+        def render(camera):
+            return _render(self.visualizers['bird'], camera, mn.Vector3)
+        def ray_hits(eye,target):
+            delta=[target[i]-eye[i] for i in range(3)]
+            length=math.sqrt(sum(v*v for v in delta))
+            ray=hs.geo.Ray(mn.Vector3(eye),mn.Vector3([v/length for v in delta]))
+            return [dict(object_id=int(hit.object_id),ray_distance=float(hit.ray_distance))
+                    for hit in self.sim.cast_ray(ray,max_distance=length).hits]
+        selection=select_fixed_bird_camera(self._fixed_bird_geometry,render_candidate=render,
+            ray_hits=ray_hits,fallback_camera=self.overhead)
+        if float(self.sim.get_world_time()) != native_time:
+            raise RuntimeError('Fixed dinner camera selection advanced native time')
+        self._accept_fixed_bird_selection(capture,labels,selection)
+
+    def _accept_fixed_bird_selection(self,capture,labels,selection):
+        """Bind actual selected pixels/matrices and rebuild every bird ID anchor."""
+        from .family_visualization import project_world
+        self.overhead=deepcopy(selection['camera'])
+        if selection['image'] is not None:
+            capture['frames']['bird']=selection['image']
+            capture['cameras']['bird']=selection['metadata']
+            capture['cameras']['bird']['view_kind']='native_fixed_public_task_bird'
+            capture['projected_labels']=[dict(label,**project_world(label['world_point'],selection['metadata']))for label in labels]
+            selection['image'].save(self.out/'fixed_bird_selected_setup.png')
+        with (self.out/'dinner_fixed_bird_selection.json').open('x',encoding='utf-8')as stream:
+            json.dump(selection['audit'],stream,indent=2,allow_nan=False)
+        self._frozen_bird_camera=deepcopy(self.overhead)
+        self._fixed_bird_done=True
 
     def save_raw_triplet(self, name, raw_capture, *, tick, native_time_seconds, frame_id, qa_only=False):
         """Write exactly three uncomposited images; phase names are operator QA."""
@@ -102,6 +222,9 @@ class DinnerRecorder:
                 if self.public_stations else None)
         with (directory / 'metadata.json').open('x', encoding='utf-8') as stream:
             json.dump(metadata, stream, indent=2, allow_nan=False)
+        if raw_capture.get('operator_stove_closeup') is not None:
+            self._save_operator_stove(directory,raw_capture['operator_stove_closeup'],tick=tick,
+                                      native_time_seconds=native_time_seconds,frame_id=frame_id)
         self.samples.add(name)
         return dict(directory=str(directory.relative_to(self.out)), tick=int(tick),
                     native_time_seconds=float(native_time_seconds), frame_id=int(frame_id), sha256=hashes)
@@ -137,6 +260,10 @@ class DinnerRecorder:
                          cameras=deepcopy(capture['cameras']), projected_labels=deepcopy(capture.get('projected_labels', []))),
             tick=int(tick), time=float(native_time_seconds),
             frame_id=int(frame_id), ready=bool(ready))
+        if capture.get('operator_stove_closeup') is not None:
+            packet=capture['operator_stove_closeup']
+            self._previous_recorded_raw['capture']['operator_stove_closeup']={
+                **{key:deepcopy(value)for key,value in packet.items()if key!='image'},'image':packet['image'].copy()}
 
     def actor(self, uid):
         actor = self.sim.agents_mgr[uid].articulated_agent
@@ -242,6 +369,8 @@ class DinnerRecorder:
         from PIL import ImageDraw
         from .family_visualization import capture_native_views, compose_frame, frame_layout, _font
         before = float(self.sim.get_world_time())
+        if self._frozen_bird_camera is not None and self.overhead!=self._frozen_bird_camera:
+            raise RuntimeError('Fixed dinner bird camera changed after setup selection')
         labels = [dict(key=k, label=k, world_point=list(o.translation))
                   for k, o in self.objects.items() if float(o.translation[1]) > -20]
         working = self.flow.washing_object or self.flow.chopping_object
@@ -250,8 +379,10 @@ class DinnerRecorder:
             human_work_target=list(self.objects[working].translation) if working else None,
             visualizers=self.visualizers, occlusion_test=self.clear)
         self.visualizers = capture['visualizers']
+        self._setup_fixed_bird(capture,labels,before)
         if working:
             self.frame_current_work(capture, working)
+        self.capture_operator_stove(capture,tick=tick,native_time_seconds=before,frame_id=self.frame_id)
         if float(self.sim.get_world_time()) != before:
             raise RuntimeError('Dinner cameras advanced the native world')
         self.observe_ready_boundary(capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id,

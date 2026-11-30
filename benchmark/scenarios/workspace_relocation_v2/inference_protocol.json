@@ -40,7 +40,7 @@
     "MOVE usb_cable cable_storage",
     "WAIT"
   ],
-  "neutral_prompt": "Free the temporary shared work table for the household meal and resume personal work at the dedicated desk. Move laptop, keyboard and mouse from old_desk to new_desk. The human prepares the in-use laptop, installs the arrived devices and verifies work at the new desk. After work verification, move usb_cable from old_desk to cable_storage on new_desk. Finish with the old table clear of task items, all required devices released on the new desk, cable released in cable_storage, completed human work, both actors empty handed and no pending jobs.\nYou control the robot. Return exactly one line from this full static action grammar:\nMOVE laptop new_desk\nMOVE keyboard new_desk\nMOVE mouse new_desk\nMOVE usb_cable cable_storage\nWAIT\nThe human can also carry devices and performs preparation/setup/work. Choose using the three current images and actual action feedback. Runtime preconditions may reject a command; never assume an unshown private future sequence.",
+  "neutral_prompt": "Free the temporary shared work table for the household meal and resume personal work at the dedicated desk. Move laptop, keyboard and mouse from old_desk to new_desk. The human prepares the in-use laptop, installs the arrived devices and verifies work at the new desk. After work verification, move usb_cable from old_desk to cable_storage on new_desk. Finish with the old table clear of task items, all required devices released on the new desk, cable released in cable_storage, completed human work, both actors empty handed and no pending jobs.\nYou control the robot. Return exactly one line from this full static action grammar:\nMOVE laptop new_desk\nMOVE keyboard new_desk\nMOVE mouse new_desk\nMOVE usb_cable cable_storage\nWAIT\nThe human can also carry devices and performs preparation/setup/work. Choose using the three current images and actual action feedback. Runtime preconditions may reject a command; never assume an unshown private future sequence.\nDevice yaw is unconstrained. Human preparation/setup/typing are authored gesture-level task states, not OS operation or ergonomic alignment proof. Devices must remain upright and in front of actual human work poses; use current images and actual feedback only.",
   "private_excluded": [
     "selected human policy",
     "future or remaining human actions",
@@ -53,5 +53,6 @@
     "human": "external current human work/tracking camera",
     "robot": "external Spot tracking camera, not head RGB sensor"
   },
-  "proposed_not_model_evaluated": true
+  "proposed_not_model_evaluated": true,
+  "yaw_goal": "unconstrained; no hidden preferred orientation"
 }

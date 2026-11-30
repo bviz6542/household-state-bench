@@ -11,5 +11,13 @@
     "Restore prior pose on completion/failure"
   ],
   "native_pose_verified_for_this_task": false,
-  "physical_keyboard_or_OS_execution": false
+  "physical_keyboard_or_OS_execution": false,
+  "actual_nonstatic_commit_gate": {
+    "samples": 3,
+    "native_joint_component_change": 0.005,
+    "native_link_rotation_element_change": 0.005,
+    "both_required": true,
+    "timer_or_Boolean_ACK_alone": "REJECTED",
+    "skeletal_link_not_skinned_vertex_proof": true
+  }
 }

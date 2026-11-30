@@ -12,6 +12,35 @@ import subprocess
 import sys
 
 UUID='GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
+FULL_REVIEW_SOURCES={
+    'scripts/run_workspace_reference.py','src/household_state_bench/workspace_native.py',
+    'src/household_state_bench/workspace_transport.py','src/household_state_bench/workspace_pose.py',
+    'src/household_state_bench/workspace_workflow.py','src/household_state_bench/workspace_inputs.py',
+    'src/household_state_bench/native_runtime_adapter.py','src/household_state_bench/native_family_pose.py',
+    'src/household_state_bench/family_visualization.py','src/household_state_bench/__init__.py',
+    'vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py',
+    'assets/workspace_relocation_v2.json','benchmark/definitions/private_tasks.json',
+    'benchmark/scenarios/workspace_relocation_v2/definition.json',
+    'benchmark/scenarios/workspace_relocation_v2/inference_protocol.json',
+    'benchmark/scenarios/workspace_relocation_v2/private/human_policies.json',
+    'benchmark/scenarios/workspace_relocation_v2/motion_bindings.json'}
+
+
+def full_reference_gate(path,expected,repo):
+    if not path or not expected:raise ValueError('Independent full source+candidate review required before full Env')
+    raw=Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('Independent review SHA differs')
+    report=json.loads(raw)
+    if report.get('status')!='PASS'or report.get('scope')!='workspace_full_reference_source_and_candidate':
+        raise ValueError('A component-only review cannot authorize the full reference')
+    pins=report.get('source_sha256',{})
+    if isinstance(pins,list):pins={r['path']:r['sha256']for r in pins}
+    if not isinstance(pins,dict)or not FULL_REVIEW_SOURCES<=set(pins):raise ValueError('Independent review source closure incomplete')
+    for relative,digest in pins.items():
+        source=(Path(repo)/relative).resolve()
+        if not source.is_relative_to(Path(repo).resolve())or hashlib.sha256(source.read_bytes()).hexdigest()!=digest:
+            raise ValueError('Reviewed source/candidate changed: '+relative)
+    return report
 
 
 def seed_gate(path,expected,seed,repo):
@@ -41,11 +70,12 @@ def main():
     p.add_argument('--repo',required=True);p.add_argument('--runtime',required=True);p.add_argument('--out',required=True)
     p.add_argument('--seed',type=int,required=True);p.add_argument('--seed-inventory',required=True)
     p.add_argument('--seed-inventory-sha256',required=True)
+    p.add_argument('--source-review');p.add_argument('--source-review-sha256')
     p.add_argument('--private-policy',choices=['prepare_first','available_peripheral','transport_when_free'],default='prepare_first')
     p.add_argument('--setup-only',action='store_true');p.add_argument('--max-seconds',type=float,default=180.)
     args=p.parse_args();repo=Path(args.repo).resolve();out=Path(args.out).resolve()
     if not args.setup_only:
-        raise RuntimeError('Full reference blocked: actual bounded transport EE reach/grasp/release is pending review')
+        full_reference_gate(args.source_review,args.source_review_sha256,repo)
     if args.seed<0 or not 0<args.max_seconds<=600:raise ValueError('Invalid bounded run settings')
     if out.exists():raise FileExistsError('Preserve prior output; never replay a consumed attempt')
     seed_gate(args.seed_inventory,args.seed_inventory_sha256,args.seed,repo)
@@ -67,6 +97,7 @@ def main():
             raise RuntimeError('Previous informational GPU owner is still live; do not adopt/interrupt it')
         uuid,free=[s.strip()for s in subprocess.check_output(['nvidia-smi','-i','0','--query-gpu=uuid,memory.free','--format=csv,noheader,nounits'],text=True).strip().split(',')]
         if uuid!=UUID or int(free)<4096:raise RuntimeError('Authorized GPU0 UUID/4GiB admission failed')
+        if not args.setup_only:full_reference_gate(args.source_review,args.source_review_sha256,repo)
         seed_dir=records/'workspace_seeds';seed_dir.mkdir(exist_ok=True)
         with (seed_dir/(str(args.seed)+'.json')).open('x')as f:
             json.dump(dict(seed=args.seed,pid=os.getpid(),output=str(out),setup_only=args.setup_only,
@@ -81,7 +112,9 @@ def main():
             world.write('execution_freeze.json',dict(seed=args.seed,private_policy=args.private_policy,setup_only=args.setup_only,
                 gpu_uuid=UUID,physical_gpu=0,gpu_lock_held=True,native_python=sys.version,
                 seed_inventory_sha256=args.seed_inventory_sha256,control_dt=.1,max_seconds=args.max_seconds,
+                independent_source_review_sha256=args.source_review_sha256 if not args.setup_only else None,
                 frozen_before_first_control_tick=world.tick==0,one_laptop_native_ID=True,model_calls=0,training_steps=0))
+            if not args.setup_only:(out/'independent_source_review.json').write_bytes(Path(args.source_review).read_bytes())
             if args.setup_only:world.setup_probe()
             else:world.run()
         except BaseException as failure:

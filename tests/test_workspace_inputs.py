@@ -2,6 +2,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 import shutil
 import uuid
@@ -105,17 +106,33 @@ class WorkspaceInputTests(unittest.TestCase):
                      supports=dict(DESTINATIONS),both_hands_free=True)
             result=dict(status='COMPLETE',success=True,model_calls=0,optimizer_steps=0,observation=obs,
                         state=dict(claims={},work=None),current_native_ids_unchanged=True,tick=1,video_frames=22,
-                        native_time_seconds=.096,native_start_seconds=0.)
+                        native_time_seconds=.096,native_start_seconds=0.,human_poses=[dict(kind=k,hypothetical_setup_probe=False,
+                            hand_errors_m=[.01,.01],motion_endpoint_hand_errors_m=[.01,.01],device_front_cosine_to_human=1.,
+                            human_forward_cosine_to_target=1.,device_up_world_y=1.)for k in WORK_ITEM])
             put('result.json',result)
-            put('events.json',[dict(type=kind,item=k,native_id=ids[k],success=True)
-                               for kind in ('grasp_ACK','release_ACK')for k in ITEMS])
+            events=[dict(type=kind,item=k,native_id=ids[k],success=True,actor='robot',hand_grip_distance_m=.01,
+                         authored_pose_correction_m=0.,grasp_manager_empty=True,root_anchor_error_m=.01)
+                    for k in ITEMS for kind in ('grasp_ACK','release_ACK')]
+            events += [dict(type='native_reach_sample',item=k,phase=phase,reverse=False,delta_m=.01)
+                       for k in ITEMS for phase in('grasp','release')for _ in range(8)]
+            events += [dict(type='released_support_diagnostic',item=k,authored_pose_correction_m=0.,
+                support=dict(all_nine_verified=True,rays=[dict(verified=True,actual_hit_id=99,expected_support_id=99,
+                              object_bottom_minus_support_y_m=.002)for _ in range(9)]))for k in ITEMS]
+            identity=[[1.,0.,0.,0.],[0.,1.,0.,0.],[0.,0.,1.,0.],[0.,0.,0.,1.]]
+            events += [dict(type='work_motion_baseline',kind=k,native_joints=[0.],native_link_world_transforms={'7':identity})for k in WORK_ITEM]
+            put('events.json',events)
             workflow=[]
             for i,(k,v)in enumerate(WORK_ITEM.items()):
                 workflow += [dict(event='work_start',kind=k,native_time_seconds=i*.01),
                              dict(event='work_commit_ACK',kind=k,item=v,native_id=ids[v],
-                                  success=True,elapsed=.01,duration=.01,native_time_seconds=(i+1)*.01)]
+                                  success=True,elapsed=.01,duration=.01,native_time_seconds=(i+1)*.01,
+                                  native_motion_measurement=dict(measurement_source='native_adapter',actor='human',native_id=ids[v],samples=3,
+                                      max_joint_component_change=.02,max_native_link_rotation_change=math.sin(.02)))]
             put('private_workflow_events.json',workflow)
-            put('native_work_samples.json',[dict(hand_errors_m=[.01,.01],joints=[n])for n in (0,1)])
+            put('native_work_samples.json',[dict(kind=k,hand_errors_m=[.01,.01],joints=[angle],
+                native_link_world_transforms={'7':[[math.cos(angle),-math.sin(angle),0.,0.],
+                                                  [math.sin(angle),math.cos(angle),0.,0.],[0.,0.,1.,0.],[0.,0.,0.,1.]]})
+                for k in WORK_ITEM for angle in(0.,.01,.02)])
             put('native_step_clock.json',[dict(tick=1,before_seconds=0.,after_seconds=.096,actual_seconds=.096,requested_seconds=.1)])
             for name in ('initial_layout_audit.json','final_layout_audit.json'):put(name,dict(conservative_visual_AABB_overlaps=[]))
             put('owned_cleanup.json',dict(owned_environment_closed=True))

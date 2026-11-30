@@ -115,15 +115,16 @@
       "evidence": [
         "tests/test_workspace_workflow.py",
         "tests/test_workspace_inputs.py",
+        "tests/test_workspace_transport.py",
         "benchmark/scenarios/workspace_relocation_v2/cpu_readiness.json"
       ],
-      "note": "CPU definition/source/synthetic-contract evidence only; no new native claim."
+      "note": "32CPU tests PASS:16pureFSM,10input/time/package/evidence/cleanup,6transport numeric/candidate/guard. Native0; fakeFK is not native fit."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
       "status": "BLOCKED",
       "evidence": [],
-      "note": "Actual bounded transport EE reach/grasp/release not yet integrated; full execution blocked before Env. No native reference or video exists for this new version."
+      "note": "Bounded transport/work-motion source implemented and CPU-tested; independent full source+prospective-candidate review, actual layout/reach/reference/uncut-media and external exit evidence still required. Native0."
     },
     {
       "id": "model_evaluation_protocol_and_results",

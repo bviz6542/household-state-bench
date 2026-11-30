@@ -46,6 +46,8 @@ class WorkspaceWorld:
         self.native_steps=[]
         self.pose, self.work_targets, self.error, self.writer = None, None, None, None
         self.work_motion = None
+        self.work_motion_links=[];self.work_actual_motion=None
+        self.diagnostic_pose_kind=None
         self.capture_views, self.compose = capture_native_views, compose_frame
         self.merge_pose, self.measure_hands = _merge_pose, _measure_hands
         self.flow = WorkspaceWorkflow(private_policy)
@@ -57,6 +59,8 @@ class WorkspaceWorld:
                         'src/household_state_bench/workspace_workflow.py',
                         'src/household_state_bench/workspace_inputs.py',
                         'src/household_state_bench/workspace_evidence.py',
+                        'src/household_state_bench/workspace_transport.py',
+                        'src/household_state_bench/native_family_pose.py',
                         'scripts/run_workspace_reference.py',
                         'scripts/run_workspace_audit.py',
                         'src/household_state_bench/native_runtime_adapter.py',
@@ -89,10 +93,19 @@ class WorkspaceWorld:
             one_laptop_native_ID_entire_run=True, physical_hinge_OS_plug_simulation=False,
             attribute_policy=self.inventory['native_attribute_policy']))
         definition=json.loads((self.repo/'benchmark/scenarios/workspace_relocation_v2/definition.json').read_text())
+        self.transport_candidate=definition['prospective_layout_candidate']
+        self.grip_anchors={k:self.asset_rows['laptop_open'if k=='laptop'else k]['grip_local_m']for k in ITEMS}
         if definition['work_threshold_seconds']!=self.flow.durations:
             raise ValueError('Definition/runtime work thresholds differ')
         self.runtime = json.loads(Path(runtime_path).read_text())
         self.runtime['output'], self.runtime['object_template_dirs'] = str(self.out), []
+        api_checks=[]
+        for row in definition['installed_native_API_source_pins']:
+            p=Path(self.runtime['partnr_root'])/row['partnr_relative_path']
+            actual=hashlib.sha256(p.read_bytes()).hexdigest()
+            if actual!=row['sha256']:raise RuntimeError('Installed native API source differs: '+str(p))
+            api_checks.append(dict(path=str(p),sha256=actual))
+        self.write('installed_native_API_checks.json',api_checks)
         self.write('runtime_paths.json', self.runtime)
         self.write('runtime_input_freeze.json',dict(runtime_file_sha256=hashlib.sha256(Path(runtime_path).read_bytes()).hexdigest(),
             files=[dict(role=role,path=self.runtime[role],sha256=hashlib.sha256(Path(self.runtime[role]).read_bytes()).hexdigest())
@@ -106,6 +119,18 @@ class WorkspaceWorld:
         self.env,_,self.episode=initialize_native_scene(self.runtime,dataset,episode_id,int(seed),self.out,
                                                        initialization_audit=self.init_audit)
         self.sim=self.env.sim;self.rom=self.sim.get_rigid_object_manager()
+        import sys
+        bindings=[]
+        for row in definition['installed_native_API_source_pins']:
+            module=sys.modules.get(row['module_name'])
+            path=Path(module.__file__).resolve()if module is not None and getattr(module,'__file__',None)else None
+            if path is None or hashlib.sha256(path.read_bytes()).hexdigest()!=row['sha256']:
+                raise RuntimeError('Loaded native arm/base API binding differs: '+row['module_name'])
+            bindings.append(dict(module=row['module_name'],loaded_path=str(path),sha256=row['sha256']))
+        self.write('loaded_native_API_bindings.json',bindings)
+        self.write('native_runtime_versions.json',dict(python=sys.version,executable=sys.executable,
+            habitat_sim=getattr(self.hs,'__version__','unreported'),numpy=np.__version__,
+            torch=getattr(sys.modules.get('torch'),'__version__','unreported')))
         self.world_start=float(self.sim.get_world_time())
         self.flow.time=self.world_start
         from habitat_llm.agent.env.evaluation.predicate_wrappers import SimBasedPredicates
@@ -136,13 +161,17 @@ class WorkspaceWorld:
         self.items={k:self.spawn('laptop_open'if k=='laptop'else k,k)for k in ITEMS}
         self.initial_ids={k:int(o.object_id)for k,o in self.items.items()}
         self.flow.bind(self.initial_ids)
-        self.anchors={'old_desk':{'laptop':(-.29,.10),'keyboard':(.15,-.22),'mouse':(.51,-.22),'usb_cable':(.48,.17)},
-                      'new_desk':{'laptop':(-.29,.08),'keyboard':(.15,-.22),'mouse':(.51,-.22),'usb_cable':(.50,-.06)}}
+        self.anchors=self.transport_candidate['anchors']
+        for key,obj in self.items.items():
+            point=np.asarray(self.grip_anchors[key])
+            if np.any(point<np.asarray(obj.aabb.min)-.02)or np.any(point>np.asarray(obj.aabb.max)+.02):
+                raise RuntimeError('Declared grip anchor outside measured native body bounds: '+key)
         self.last_placed={}
         for key in ITEMS:self.place_item(key,'old_desk')
         self.context={'monitor':self.spawn('monitor','monitor'),'usb_dock':self.spawn('usb_dock','usb_dock')}
-        self.place_at(self.context['monitor'],'new_desk',(.29,.12),math.pi)
-        self.place_at(self.context['usb_dock'],'new_desk',(-.58,-.20),math.pi)
+        for key,obj in self.context.items():
+            row=self.transport_candidate['new_desk_context'][key]
+            self.place_at(obj,'new_desk',row['offset_xz_m'],row['yaw_radians'])
         settings=hs.NavMeshSettings();settings.set_defaults()
         settings.agent_radius,settings.agent_height,settings.agent_max_climb=.25,1.5,.20
         settings.include_static_objects=True
@@ -213,9 +242,22 @@ class WorkspaceWorld:
     def destination(self,key):
         p=self.centers['new_desk'].copy();p[0]+=self.anchors['new_desk'][key][0];p[2]+=self.anchors['new_desk'][key][1];p[1]=self.tops['new_desk'];return p
 
+    def destination_root(self,key):
+        p=self.destination(key)
+        p[1]=self.tops['new_desk']-float(self.items[key].collision_shape_aabb.min[1])+.002
+        return p
+
+    def face_target(self,uid,target):
+        actor=self.actor(uid);delta=self.np.asarray(target)-self.np.asarray(actor.base_pos)
+        desired=math.atan2(-float(delta[2]),float(delta[0]))
+        turn=(desired-float(actor.base_rot)+math.pi)%(2*math.pi)-math.pi
+        actor.base_rot=float(actor.base_rot)+max(-.15,min(.15,turn));actor.update()
+        return abs(turn)<=.015
+
     def object_audit(self):
         return {k:dict(native_id=int(o.object_id),handle=o.handle,position=list(o.translation),
                        transform=self.np.asarray(o.transformation).tolist(),holder=self.holder(k),
+                       rotation_xyzw=list(o.rotation.vector)+[o.rotation.scalar],
                        old_support=self.supported(o,'old_desk'),new_support=self.supported(o,'new_desk'))for k,o in self.items.items()}
 
     def layout_audit(self):
@@ -271,38 +313,93 @@ class WorkspaceWorld:
         receipt.update(tick=self.tick,status='VALID')
         return elapsed
 
+    def start_work_measurement(self,kind):
+        from .native_family_pose import _world_transform
+        human=self.actor(1)
+        matrices={link:self.np.asarray(_world_transform(human.sim_obj.get_link_scene_node(link))).copy()
+                  for link in self.work_motion_links}
+        if not matrices:raise RuntimeError('No actual native wrist/finger link to measure')
+        self.work_actual_motion=dict(kind=kind,baseline_joints=self.np.asarray(human.sim_obj.joint_positions).copy(),
+            baseline_links=matrices,samples=0,max_joint_component_change=0.,max_native_link_rotation_change=0.)
+        self.event('work_motion_baseline',kind=kind,actor='human',item=self.flow.work['item'],native_id=self.flow.work['native_id'],
+            native_joints=self.work_actual_motion['baseline_joints'].tolist(),
+            native_link_world_transforms={str(k):m.tolist()for k,m in matrices.items()})
+
+    def sample_work_measurement(self):
+        from .native_family_pose import _world_transform
+        state=self.work_actual_motion
+        if not state or not self.flow.work or state['kind']!=self.flow.work['kind']:
+            raise RuntimeError('Work motion measurement is not bound to the active phase')
+        human=self.actor(1);joints=self.np.asarray(human.sim_obj.joint_positions,dtype=float)
+        links={link:self.np.asarray(_world_transform(human.sim_obj.get_link_scene_node(link)),dtype=float)
+               for link in self.work_motion_links}
+        if not self.np.isfinite(joints).all()or any(not self.np.isfinite(x).all()for x in links.values()):
+            raise RuntimeError('Nonfinite native work joint/link measurement')
+        joint_change=float(self.np.max(self.np.abs(joints-state['baseline_joints'])))
+        link_change=max(float(self.np.max(self.np.abs(m[:3,:3]-state['baseline_links'][k][:3,:3])))for k,m in links.items())
+        state['samples']+=1;state['max_joint_component_change']=max(state['max_joint_component_change'],joint_change)
+        state['max_native_link_rotation_change']=max(state['max_native_link_rotation_change'],link_change)
+        return dict(joint_component_change_from_start=joint_change,native_link_rotation_change_from_start=link_change,
+                    native_link_world_transforms={str(k):m.tolist()for k,m in links.items()})
+
+    def native_work_ack(self):
+        state=self.work_actual_motion
+        if not state or not self.flow.work:raise RuntimeError('No active work measurement')
+        return dict(measurement_source='native_adapter',actor='human',item=self.flow.work['item'],
+            native_id=self.flow.work['native_id'],samples=state['samples'],
+            max_joint_component_change=state['max_joint_component_change'],
+            max_native_link_rotation_change=state['max_native_link_rotation_change'],
+            limit='Measured native joints+skeletal link rotation; not OS, keys, skin contact or skinned-vertex validation')
+
     def start_transport(self,uid,key):
-        raise NotImplementedError('Bounded actual EE reach/grasp/release is required before transport execution')
+        from .workspace_transport import grip_world
         if uid in self.jobs or self.grasp(uid).is_grasped:raise RuntimeError('Actor busy')
         actor='human'if uid else 'robot';self.flow.claim(actor,key,self.observation())
-        self.jobs[uid]=dict(type='transport',key=key,phase='approach',points=self.route(uid,self.items[key].translation),held=False)
-        self.event('transport_started',actor=actor,item=key,native_id=int(self.items[key].object_id))
+        self.jobs[uid]=dict(type='transport',key=key,phase='approach',points=self.route(uid,grip_world(self,key)),held=False)
+        self.event('transport_started',actor=actor,item=key,native_id=int(self.items[key].object_id),
+                   initial_rotation_xyzw=list(self.items[key].rotation.vector)+[self.items[key].rotation.scalar])
 
     def advance_job(self,uid,job):
-        arrived=self.move_along(uid,job['points']);key=job['key']
-        if job.get('held'):
-            self.items[key].translation=self.actor(uid).ee_transform().translation
-            self.items[key].rotation=self.mn.Quaternion.rotation(self.mn.Rad(float(self.actor(uid).base_rot)),self.mn.Vector3.y_axis())
-        if not arrived:return False
+        from .workspace_transport import grip_world,plan_reach,apply_reach,held_update,grasp,release_target,release
+        key=job['key']
         if job['type']=='work_approach':
+            if job['phase']=='approach_work':
+                if not self.move_along(uid,job['points']):return False
+                job['phase']='align_work'
+            if not self.face_target(uid,self.focus(job['work_kind'])):return False
             self.make_pose(job['work_kind']);self.flow.start_work(job['work_kind'],self.observation())
+            self.start_work_measurement(job['work_kind'])
             self.event('work_native_pose_started',kind=job['work_kind'],item=key,hand_errors_m=self.hand_distances())
             return True
-        actor='human'if uid else 'robot';obj=self.items[key];gm=self.grasp(uid)
         if job['phase']=='approach':
-            gm.snap_to_obj(obj.object_id,force=True)
-            actual=bool(gm.is_grasped and int(gm.snap_idx)==int(obj.object_id))
-            self.flow.ack_grasp(actor,key,int(obj.object_id),actual)
-            self.event('grasp_ACK',actor=actor,item=key,native_id=int(obj.object_id),success=actual)
-            job.update(phase='carry',held=True,points=self.route(uid,self.destination(key)));return False
-        gm.desnap(force=True)
-        station='cable_storage'if key=='usb_cable'else 'new_desk'
-        p=self.place_item(key,station);obs=self.observation()
-        self.flow.ack_release(actor,key,int(obj.object_id),obs)
-        self.event('release_ACK',actor=actor,item=key,native_id=int(obj.object_id),success=True,
-                   support=obs['supports'][key],position=p.tolist(),grasp_manager_empty=not gm.is_grasped,
-                   placement_method='Authored kinematic pose after actual desnap; not a native dynamic Place action')
-        return True
+            if not self.move_along(uid,job['points']):return False
+            job['phase']='align_grasp'
+        if job['phase']=='align_grasp':
+            if not self.face_target(uid,grip_world(self,key)):return False
+            job['reach']=plan_reach(self,uid,grip_world(self,key),item=key,phase='grasp');job['phase']='reach_grasp';return False
+        if job['phase']=='reach_grasp':
+            if not apply_reach(self,uid,job['reach']):return False
+            grasp(self,uid,key,job);job.update(phase='carry',held=True,points=self.route(uid,self.destination_root(key)))
+            return False
+        if job['phase']=='carry':
+            arrived=self.move_along(uid,job['points']);held_update(self,uid,key,job)
+            if not arrived:return False
+            job['phase']='align_release'
+        if job['phase']=='align_release':
+            aligned=self.face_target(uid,self.destination_root(key));held_update(self,uid,key,job)
+            if not aligned:return False
+            # Release reach may move the human's arm: do not restore the carry
+            # arm lock over the actual interpolated reach.
+            job.pop('carry_arm',None)
+            job['reach']=plan_reach(self,uid,release_target(self,uid,key,job),item=key,phase='release');job['phase']='reach_release';return False
+        if job['phase']=='reach_release':
+            reached=apply_reach(self,uid,job['reach']);held_update(self,uid,key,job)
+            if not reached:return False
+            release(self,uid,key,job);job['held']=False;job['phase']='retract'
+            job['reach']['index']=0;job['reach']['previous_ee']=self.np.asarray(self.actor(uid).ee_transform(0).translation).copy()
+            return False
+        if job['phase']=='retract':return apply_reach(self,uid,job['reach'],reverse=True)
+        return False
 
     def schedule(self):
         # Simultaneous choices are serialized as ordinary exclusive claims.
@@ -319,15 +416,20 @@ class WorkspaceWorld:
             if options[0]!=('WAIT',):self.start_transport(0,options[0][1])
 
     def current_action(self,uid):
+        if uid==1 and self.diagnostic_pose_kind:return 'HYPOTHETICAL_POSE_CHECK '+self.diagnostic_pose_kind
         if uid==1 and self.flow.work:return 'WORK '+self.flow.work['kind']
         job=self.jobs.get(uid)
         if not job:return 'WAIT'
         if job['type']=='work_approach':return 'NAVIGATE '+job['key']
+        if job['phase']=='retract':return 'RETRACT_HAND '+job['key']
+        if job['phase']in('reach_grasp','reach_release'):return 'REACH '+job['key']
+        if job['phase']in('align_grasp','align_release'):return 'TURN '+job['key']
         return ('CARRY 'if job.get('held')else 'APPROACH ')+job['key']
 
     def capture_now(self):
         labels=[dict(key=k,label=k,world_point=list(o.translation))for k,o in {**self.items,**self.context}.items()]
         labels += [dict(key=k,label=k,world_point=[self.centers[k][0],self.tops[k],self.centers[k][2]])for k in self.desks]
+        labels += [dict(key=k,label=k,world_point=list(self.actor(uid).base_pos))for uid,k in((0,'robot'),(1,'human'))]
         before=float(self.sim.get_world_time())
         views=self.capture_views(self.sim,robot=self.actor_packet(0),human=self.actor_packet(1),
             overhead=dict(eye=[-9.3,13.3,-2.0],target=[-9.3,.3,-1.99]),labels=labels,
@@ -348,11 +450,11 @@ class WorkspaceWorld:
             export_input(self.repo,self.out/'model_input_samples'/snapshot,views,current,
                          provenance=dict(camera_metadata=views['cameras'],ack_record_path='events.json'))
         viewer=dict(current)
-        viewer['captions']=['Free shared table and resume at dedicated desk.',
+        viewer['captions']=['HYPOTHETICAL POSE CHECK / NO WORK COMMIT'if self.diagnostic_pose_kind else 'Free shared table and resume at dedicated desk.',
                             'Standing work is an authored kinematic abstraction.',
                             'VIEWER ONLY: '+str(len(self.flow.completed_work))+'/5 work ACKs; cable '+str(self.observation()['supports']['usb_cable'])]
         image=self.compose(views,viewer,dict(both_hands_free=self.observation()['both_hands_free']),
-                           size=(1600,1200),font_path=self.font,title='Workspace relocation | SCRIPTED REFERENCE')
+                           size=(1600,1200),font_path=self.font,title='Workspace hypothetical pose probe | SCRIPTED REFERENCE'if self.diagnostic_pose_kind else 'Workspace relocation | SCRIPTED REFERENCE')
         if record:
             raw_rows=[]
             if not final_hold:
@@ -378,11 +480,13 @@ class WorkspaceWorld:
         records=[]
         try:
             for kind in ('prepare_laptop','install_keyboard','install_mouse','configure_laptop','typing'):
+                self.diagnostic_pose_kind=kind
                 human.set_joint_transform(*original);target=self.focus(kind,hypothetical=True)
                 self.set_ground(1,self.route(1,target)[-1],target);self.make_pose(kind,hypothetical=True)
                 self.render('probe_'+kind,record=False);records.append(self.pose_records[-1]);self.release_pose()
         finally:
             self.release_pose();human.set_joint_transform(*original);human.update()
+            self.diagnostic_pose_kind=None
         after=dict(time=float(self.sim.get_world_time()),objects=self.object_audit(),workflow=self.flow.snapshot())
         restore=max(float(self.np.max(self.np.abs(self.np.asarray(a)-self.np.asarray(b))))for a,b in zip(
             original,(list(human.sim_obj.joint_positions),human.offset_transform,human.base_transformation)))
@@ -396,31 +500,36 @@ class WorkspaceWorld:
         return result
 
     def run(self):
-        raise NotImplementedError('Full reference transport reach is pending; setup-only has a separate prerequisite scope')
+        from .workspace_transport import held_update
         import imageio.v2 as imageio
         self.writer=imageio.get_writer(str(self.out/'workspace_reference.mp4'),fps=10,codec='libx264',quality=7,macro_block_size=1)
         self.render('initial',export_sample=True)
-        while float(self.sim.get_world_time())-self.world_start<self.max_seconds and not self.flow.complete(self.observation()):
+        while float(self.sim.get_world_time())-self.world_start<self.max_seconds and(not self.flow.complete(self.observation())or self.jobs):
             before_commands=float(self.sim.get_world_time())
             self.schedule()
             for uid,job in list(self.jobs.items()):
                 if self.advance_job(uid,job):del self.jobs[uid]
             idle_before_step=[uid for uid in (0,1)if uid not in self.jobs and not(uid==1 and self.flow.work)]
             actual_delta=self.step_native(before_commands)
+            for uid,job in self.jobs.items():
+                if job.get('held'):held_update(self,uid,job['key'],job)
             if self.pose:
                 self.apply_work_motion()
+                measured_motion=self.sample_work_measurement()
                 self.work_samples.append(dict(tick=self.tick,native_time_seconds=float(self.sim.get_world_time()),
                     kind=self.flow.work['kind']if self.flow.work else None,
                     joints=list(self.actor(1).sim_obj.joint_positions),hand_errors_m=self.hand_distances(),
-                    actual_hands=[x.tolist()for x in self.measure_hands(self.actor(1))]))
+                    actual_hands=[x.tolist()for x in self.measure_hands(self.actor(1))],**measured_motion))
             active=self.flow.work['kind']if self.flow.work else None
             due=self.flow.advance(actual_delta,self.observation())
             if active and self.flow.work is None:raise RuntimeError('Native work invalidated; failure preserved')
             sample=None
             if due:
-                self.event('work_native_ACK',kind=active,item=self.flow.work['item'],native_id=self.flow.work['native_id'],
-                           hand_errors_m=self.hand_distances(),success=True)
-                self.flow.commit_work(self.observation(),True);self.release_pose();sample='commit_'+active
+                ack=self.native_work_ack()
+                self.flow.commit_work(self.observation(),ack)
+                self.event('work_native_ACK',kind=active,item=ack['item'],native_id=ack['native_id'],
+                           hand_errors_m=self.hand_distances(),native_motion_measurement=ack,success=True)
+                self.release_pose();sample='commit_'+active
             for uid in idle_before_step:
                 self.event('observed_WAIT',actor='human'if uid else 'robot',native_ticks=1,
                            interval_seconds=actual_delta,reason='No active native job throughout this interval')
@@ -477,28 +586,18 @@ class WorkspaceWorld:
                     return name
             return None
 
-    def route(self, uid, target):
-            target = self.np.asarray(target, dtype=float)
-            start = self.sim.pathfinder.snap_point(self.actor(uid).base_pos)
-            best = None
-            for radius in (.55, .75, .95, 1.15):
-                for angle in self.np.linspace(0, 2 * math.pi, 16, endpoint=False):
-                    p = self.sim.pathfinder.snap_point(self.mn.Vector3(float(target[0] + radius * math.cos(angle)),
-                        .18, float(target[2] + radius * math.sin(angle))))
-                    a = self.np.asarray(p, dtype=float)
-                    distance = float(self.np.linalg.norm(a[[0, 2]] - target[[0, 2]]))
-                    if not self.np.isfinite(a).all() or distance > 1.6:
-                        continue
-                    path = self.hs.ShortestPath()
-                    path.requested_start, path.requested_end = start, self.mn.Vector3(a)
-                    if self.sim.pathfinder.find_path(path):
-                        score = (distance, float(path.geodesic_distance), radius)
-                        if best is None or score < best[0]:
-                            points = [self.np.asarray(p, dtype=float) for p in path.points][1:]
-                            best = score, (points or [a])
-            if best is None:
-                raise RuntimeError('No navmesh route for actor ' + str(uid))
-            return best[1]
+    def route(self,uid,target):
+        target=self.np.asarray(target,dtype=float)
+        station=min(self.centers,key=lambda k:float(self.np.linalg.norm((target-self.centers[k])[[0,2]])))
+        desired=self.np.asarray([target[0],.18,self.centers[station][2]+self.transport_candidate['front_approach_dz_m']])
+        snapped=self.np.asarray(self.sim.pathfinder.snap_point(self.mn.Vector3(desired)),dtype=float)
+        if not self.np.isfinite(snapped).all()or self.np.linalg.norm((snapped-desired)[[0,2]])>.04:
+            raise RuntimeError('Single declared front approach is not on navmesh; no angle/radius search')
+        path=self.hs.ShortestPath();path.requested_start=self.sim.pathfinder.snap_point(self.actor(uid).base_pos);path.requested_end=self.mn.Vector3(snapped)
+        if not self.sim.pathfinder.find_path(path):raise RuntimeError('No native route to fixed front approach')
+        self.event('fixed_front_route',actor='human'if uid else 'robot',station=station,
+                   declared=desired.tolist(),actual_navmesh_point=snapped.tolist(),geodesic_distance=float(path.geodesic_distance))
+        return [self.np.asarray(q,dtype=float)for q in path.points][1:]or[snapped]
 
     def set_ground(self, uid, point, face):
             actor = self.actor(uid)
@@ -507,37 +606,24 @@ class WorkspaceWorld:
             actor.base_pos = self.mn.Vector3(point)
             actor.update()
 
-    def move_along(self, uid, points):
-            actor = self.actor(uid)
-            p = self.np.asarray(actor.base_pos, dtype=float)
-            before = p.copy()
-            budget = 1.1 * self.dt
-            yaw = float(actor.base_rot)
-            while points and budget > 0:
-                delta = points[0] - p
-                distance = float(self.np.linalg.norm(delta))
-                if self.np.linalg.norm(delta[[0, 2]]) > .001:
-                    yaw = math.atan2(-float(delta[2]), float(delta[0]))
-                if distance <= budget:
-                    p, budget = points.pop(0), budget - distance
-                else:
-                    p, budget = p + delta * budget / distance, 0
-            actor.base_rot = yaw
-            actor.base_pos = self.mn.Vector3(p)
-            actor.update()
-            travelled = float(self.np.linalg.norm(p - before))
-            if uid == 1 and travelled > 1e-6:
-                # Native mocap joint gait; base remains on the actual navmesh path.
-                base = self.mn.Matrix4(actor.base_transformation)
-                self.walk.reset(base)
-                self.walk.translate_and_rotate_with_gait(travelled, 0.)
-                actor.set_joint_transform(list(self.walk.joint_pose), self.walk.obj_transform_offset, base)
-                actor.update()
-                if len(self.walk_samples) < 12:
-                    self.walk_samples.append({'tick': self.tick, 'base_pos': list(actor.base_pos),
-                        'mocap_frame': int(self.walk.walk_mocap_frame),
-                        'joint_positions': list(actor.sim_obj.joint_positions)})
-            return not points
+    def move_along(self,uid,points):
+        actor=self.actor(uid);p=self.np.asarray(actor.base_pos,dtype=float);before=p.copy()
+        if not points:return True
+        delta=points[0]-p;distance=float(self.np.linalg.norm(delta));yaw=float(actor.base_rot)
+        if self.np.linalg.norm(delta[[0,2]])>.001:
+            desired=math.atan2(-float(delta[2]),float(delta[0]));turn=(desired-yaw+math.pi)%(2*math.pi)-math.pi
+            actor.base_rot=yaw+max(-.15,min(.15,turn));actor.update()
+            if abs(turn)>.17:return False
+        if distance<=1.1*self.dt:p=points.pop(0)
+        elif distance>1e-8:p=p+delta*(1.1*self.dt/distance)
+        actor.base_pos=self.mn.Vector3(p);actor.update();travelled=float(self.np.linalg.norm(p-before))
+        if travelled>.12:raise RuntimeError('Native base interval exceeds bounded path step')
+        if uid==1 and travelled>1e-6:
+            base=self.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.translate_and_rotate_with_gait(travelled,0.)
+            actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update()
+            if len(self.walk_samples)<12:self.walk_samples.append(dict(tick=self.tick,base_pos=list(actor.base_pos),
+                mocap_frame=int(self.walk.walk_mocap_frame),joint_positions=list(actor.sim_obj.joint_positions)))
+        return not points
 
     def focus(self, kind, hypothetical=False):
             key = 'keyboard' if kind == 'install_keyboard' else 'mouse' if kind == 'install_mouse' else 'laptop'
@@ -547,10 +633,9 @@ class WorkspaceWorld:
             else:
                 p = self.np.asarray(self.items[key].translation, dtype=float).copy()
             station = 'old_desk' if kind == 'prepare_laptop' else 'new_desk'
-            yaw_sign = 1 if station == 'old_desk' else -1
             p[1] = self.tops[station] + (.025 if key == 'laptop' else .024)
             if key == 'laptop':
-                p[2] += yaw_sign * .05
+                p[2] += .05
             return p
 
     def make_pose(self, kind, hypothetical=False):
@@ -563,23 +648,36 @@ class WorkspaceWorld:
             self.work_targets = targets
             self.pose = self.merge_pose(self.env, self.mn.Vector3(self.np.mean(targets, axis=0)),
                 [self.mn.Vector3(x) for x in targets], face_target=True)
+            key='keyboard'if kind=='install_keyboard'else 'mouse'if kind=='install_mouse'else 'laptop'
+            obj=self.items[key];to_person=self.np.asarray(self.actor(1).base_pos)-center
+            to_person[1]=0.;norm=float(self.np.linalg.norm(to_person))
+            front=self.np.asarray(obj.rotation.transform_vector(self.mn.Vector3(0,0,1)))
+            up=self.np.asarray(obj.rotation.transform_vector(self.mn.Vector3(0,1,0)))
+            front_cosine=float(self.np.dot(front,to_person/norm))if norm>1e-6 else -1.
+            yaw=float(self.actor(1).base_rot);body_forward=self.np.asarray([math.cos(yaw),0,-math.sin(yaw)])
+            body_target_cosine=float(self.np.dot(body_forward,-to_person/norm))if norm>1e-6 else -1.
+            if front_cosine<.2 or body_target_cosine<.8 or float(up[1])<.95:
+                raise RuntimeError('Human/device work facing or upright gate failed; no angle/layout correction')
             errors = self.hand_distances()
             # A small visible wrist/finger work cycle, explicitly authored, not
             # an assertion that software or physical connectors were operated.
             from .workspace_pose import _quaternion_increment
-            a=list(self.pose.joints);b=list(a);animated=[]
+            a=list(self.pose.joints);b=list(a);animated=[];self.work_motion_links=[]
             native=self.actor(1).sim_obj
             for link in native.get_link_ids():
                 name=native.get_link_name(link).lower()
                 if int(native.get_link_num_joint_pos(link))==4 and ('wrist'in name or 'index1'in name):
                     start=int(native.get_link_joint_pos_offset(link))
                     b[start:start+4]=_quaternion_increment(a[start:start+4],0,.06).tolist();animated.append(name)
+                    self.work_motion_links.append(int(link))
             if not animated:raise RuntimeError('Native work cycle lacks supported wrist/finger joints')
             self.work_motion=(a,b);self.pose.joints=b;self.pose.apply()
             endpoint_errors=self.hand_distances();self.pose.joints=a;self.pose.apply()
             self.pose_records.append({'kind': kind, 'tick': self.tick, 'hand_targets': [x.tolist() for x in targets],
                 'actual_hand_positions': [x.tolist() for x in self.measure_hands(self.actor(1))],
                 'hand_errors_m': errors, 'motion_endpoint_hand_errors_m':endpoint_errors,
+                'device_front_cosine_to_human':front_cosine,'human_forward_cosine_to_target':body_target_cosine,
+                'device_up_world_y':float(up[1]),'device_front_axis_local':[0,0,1],
                 'authored_motion_joints':animated,'motion_amplitude_rad':.06,'motion_period_seconds':.8,
                 'native_method': self.pose.method, 'hypothetical_setup_probe': hypothetical})
             if max(errors+endpoint_errors) > .12:

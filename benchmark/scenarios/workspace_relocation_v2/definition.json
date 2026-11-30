@@ -91,8 +91,133 @@
     "No dynamic contact-force manipulation, hinge, wiring, electrical or OS execution.",
     "Reference uses named-actor kinematic navmesh movement/force grasp/desnap; every move has actual same-ID support evidence.",
     "Scene scaffold has no original official PARTNR goals; custom task reference FSM defines completion.",
-    "Release is native desnap followed by explicit authored kinematic destination pose and measured support. It is not a native dynamic Place skill."
+    "Runtime transport uses bounded actual FK, measured hand proximity, same-ID retained kinematic grasp, actual desnap with zero pose correction and current support checks; not dynamic Place/contact forces."
   ],
   "native_clock_policy": "Each explicit step uses measured get_world_time after-before for work/WAIT elapsed. Nominal request0.1s is not elapsed. Nonpositive/>2xrequested jumps or any hidden dispatch-time advance fail closed.",
-  "transport_reach_implementation": "PENDING; fullreference pre-Env refusal. Setup-only is layout/working-pose prerequisite, not transport or task success."
+  "transport_reach_implementation": "Bounded nativeFK/EE interpolation, <=.08m grasp/release gates, zero postrelease pose correction + current9support rays. Independent source/candidate review and native fit PENDING.",
+  "prospective_layout_candidate": {
+    "id": "workspace_fixed_front_yaw_free_v1",
+    "status": "AUTHOR_PROSPECTIVE_NOT_NATIVE_VALIDATED",
+    "authored_before_new_native_outcomes": true,
+    "provenance": "Original CC0 metric GLB bounds and desk footprint; conservative all-yaw movable envelopes chosen analytically, not outcome-tuned. Desk centers/source scene preserved; no angle/radius or placement search. Prior c77/c211 code preserved.",
+    "front_approach_dz_m": 0.625,
+    "navmesh_snap_tolerance_m": 0.04,
+    "angle_radius_pose_search": false,
+    "goal_yaw_constraint": "none; actual initial/carried yaw recorded",
+    "anchors": {
+      "old_desk": {
+        "laptop": [
+          -0.29,
+          0.1
+        ],
+        "keyboard": [
+          0.15,
+          -0.22
+        ],
+        "mouse": [
+          0.51,
+          -0.22
+        ],
+        "usb_cable": [
+          0.48,
+          0.17
+        ]
+      },
+      "new_desk": {
+        "laptop": [
+          -0.4,
+          0.0
+        ],
+        "keyboard": [
+          0.14,
+          0.15
+        ],
+        "mouse": [
+          0.52,
+          0.23
+        ],
+        "usb_cable": [
+          0.52,
+          0.04
+        ]
+      }
+    },
+    "new_desk_context": {
+      "monitor": {
+        "offset_xz_m": [
+          0.394,
+          -0.16
+        ],
+        "yaw_radians": 0.0
+      },
+      "usb_dock": {
+        "offset_xz_m": [
+          -0.02,
+          -0.28
+        ],
+        "yaw_radians": 0.0
+      }
+    },
+    "human_work_front_axis_local": [
+      0,
+      0,
+      1
+    ],
+    "human_device_front_cosine_min": 0.2,
+    "human_body_facing_cosine_min": 0.8,
+    "device_up_cosine_min": 0.95,
+    "limits": "Footprint planning is not native support/clearance/ergonomic proof. Actual five work poses and front/upright/encoded camera checks must reject behind/upside-down use.",
+    "transport_limits": {
+      "grasp_EE_distance_m": 0.08,
+      "release_root_and_grip_distance_m": 0.08,
+      "FK_endpoint_fit_m": 0.008,
+      "minimum_interpolation_intervals": 8,
+      "maximum_EE_interval_m": 0.08,
+      "maximum_retained_object_interval_m": 0.2,
+      "postrelease_pose_correction_m": 0.0,
+      "current_support_rays": 9,
+      "support_gap_interval_m": [
+        -0.01,
+        0.03
+      ]
+    }
+  },
+  "installed_native_API_source_pins": [
+    {
+      "partnr_relative_path": "third_party/habitat-lab/habitat-lab/habitat/articulated_agents/mobile_manipulator.py",
+      "module_name": "habitat.articulated_agents.mobile_manipulator",
+      "sha256": "46601ffce891818acface219bb34b14477cc1a1480db3709d3626ad54b76aa29",
+      "source_collection": "ROOT exact installed Pro stdlib source read; no native/model collection"
+    },
+    {
+      "partnr_relative_path": "third_party/habitat-lab/habitat-lab/habitat/articulated_agents/robots/spot_robot.py",
+      "module_name": "habitat.articulated_agents.robots.spot_robot",
+      "sha256": "b598110a269842c359660c827b0db3c9b23b6b07a3eeb82db0db6ca152b66e09",
+      "source_collection": "ROOT exact installed Pro stdlib source read; no native/model collection"
+    },
+    {
+      "partnr_relative_path": "third_party/habitat-lab/habitat-lab/habitat/articulated_agents/manipulator.py",
+      "module_name": "habitat.articulated_agents.manipulator",
+      "sha256": "5412ce3085393a50e90ff39bc892283de1594e47705e1cbe052c6f6d7cb1e43d",
+      "source_collection": "ROOT exact installed Pro stdlib source read; no native/model collection"
+    },
+    {
+      "partnr_relative_path": "third_party/habitat-lab/habitat-lab/habitat/articulated_agents/articulated_agent_base.py",
+      "module_name": "habitat.articulated_agents.articulated_agent_base",
+      "sha256": "3486a286f4a3719b48c4f207d55553471a5e31229eb688ca485f2a14ebfde156",
+      "source_collection": "ROOT exact installed Pro stdlib source read; no native/model collection"
+    }
+  ],
+  "yaw_and_work_boundary": "Yaw is unconstrained. Setup/typing are authored gesture-level task states, not OS or ergonomic usability proof. Reject non-upright/device-behind-human work using native geometry and encoded camera review.",
+  "native_motion_commit_gate": {
+    "measurement_source": "native_adapter",
+    "actor": "human",
+    "same_current_native_ID": true,
+    "minimum_actual_samples": 3,
+    "minimum_joint_component_change": 0.005,
+    "minimum_native_skeleton_link_rotation_element_change": 0.005,
+    "both_required": true,
+    "baseline_and_raw_samples_saved": true,
+    "not_proof_of": "OS/physical keys/skin contact/skinned-vertex deformation"
+  }
 }

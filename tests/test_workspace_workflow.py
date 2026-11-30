@@ -12,7 +12,13 @@ def initial(flow):
 
 
 def work(flow,obs,kind):
-    flow.start_work(kind,obs);flow.advance(flow.durations[kind],obs);flow.commit_work(obs,True)
+    flow.start_work(kind,obs);flow.advance(flow.durations[kind],obs);flow.commit_work(obs,motion_ack(flow))
+
+
+def motion_ack(flow):
+    item=flow.work['item']
+    return dict(measurement_source='native_adapter',actor='human',item=item,native_id=flow.native_ids[item],
+                samples=5,max_joint_component_change=.02,max_native_link_rotation_change=.03)
 
 
 def move(flow,obs,item,actor='robot'):
@@ -36,7 +42,19 @@ class WorkspaceContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.flow.commit_work(self.obs,True)
         self.flow.advance(6,self.obs);self.assertNotIn('prepare_laptop',self.flow.completed_work)
         with self.assertRaises(ValueError):self.flow.commit_work(self.obs,False)
-        self.flow.commit_work(self.obs,True)
+        self.flow.commit_work(self.obs,motion_ack(self.flow))
+
+    def test_static_native_pose_or_bool_ACK_cannot_commit_after_timer_due(self):
+        self.flow.start_work('prepare_laptop',self.obs);self.flow.advance(6,self.obs)
+        with self.assertRaises(ValueError):self.flow.commit_work(self.obs,True)
+        for field in ('max_joint_component_change','max_native_link_rotation_change'):
+            ack=motion_ack(self.flow);ack[field]=0.
+            with self.assertRaises(ValueError):self.flow.commit_work(self.obs,ack)
+        ack=motion_ack(self.flow);ack['native_id']=True
+        with self.assertRaises(ValueError):self.flow.commit_work(self.obs,ack)
+        self.assertEqual(self.flow.completed_work,set())
+        self.assertIsNotNone(self.flow.work)
+        self.flow.commit_work(self.obs,motion_ack(self.flow))
 
     def test_invalid_reach_cancels_without_success(self):
         self.flow.start_work('prepare_laptop',self.obs);self.obs['human_reach_valid']=False

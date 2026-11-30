@@ -17,6 +17,8 @@ DURATIONS = {'prepare_laptop': 6., 'install_keyboard': 4., 'install_mouse': 4.,
 POLICIES = {'prepare_first': ('prepare_laptop', 'install_keyboard', 'configure_laptop', 'install_mouse', 'typing'),
             'available_peripheral': ('install_mouse', 'install_keyboard', 'prepare_laptop', 'configure_laptop', 'typing'),
             'transport_when_free': ('prepare_laptop', 'configure_laptop', 'install_mouse', 'install_keyboard', 'typing')}
+MIN_JOINT_COMPONENT_CHANGE=.005
+MIN_NATIVE_LINK_ROTATION_CHANGE=.005
 
 
 class WorkspaceWorkflow:
@@ -156,12 +158,24 @@ class WorkspaceWorkflow:
 
     def commit_work(self, obs, native_work_ACK):
         self.validate(obs)
-        if not self.work or not self.work['due'] or native_work_ACK is not True or not self.work_enabled(self.work['kind'], obs):
+        if not self.work or not self.work['due'] or not self.work_enabled(self.work['kind'], obs):
             raise ValueError('Due native work and explicit valid ACK required')
+        ack=native_work_ACK
+        if (not isinstance(ack,dict)or ack.get('measurement_source')!='native_adapter'
+                or ack.get('actor')!='human'or ack.get('item')!=self.work['item']
+                or type(ack.get('native_id'))is not int or ack['native_id']!=self.work['native_id']
+                or type(ack.get('samples'))is not int or ack['samples']<3):
+            raise ValueError('Typed actual same-ID human motion ACK required; Boolean/timer is insufficient')
+        for field,threshold in (('max_joint_component_change',MIN_JOINT_COMPONENT_CHANGE),
+                                ('max_native_link_rotation_change',MIN_NATIVE_LINK_ROTATION_CHANGE)):
+            value=ack.get(field)
+            if type(value)not in(int,float)or not math.isfinite(value)or value<threshold:
+                raise ValueError('Actual nonstatic native joint AND link change required')
         work = dict(self.work)
         self.completed_work.add(work['kind'])
         self.work = None
         self.emit('work_commit_ACK', **work, success=True,
+                  native_motion_measurement=deepcopy(ack),
                   abstraction='authored native pose+valid duration, not OS/plug/hinge execution')
 
     def human_choice(self, obs):

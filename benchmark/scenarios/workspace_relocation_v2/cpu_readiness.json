@@ -1,17 +1,18 @@
 {
   "kind": "workspace_cpu_source_readiness_v2",
-  "status": "CPU_LAYOUT_POSE_SOURCE_READY_TRANSPORT_REACH_PENDING",
-  "created_utc": "2026-11-30T20:24:56.863796+00:00",
+  "status": "CPU_FULL_SOURCE_CANDIDATE_READY_PENDING_INDEPENDENT_REVIEW",
+  "created_utc": "2026-11-30T21:12:31.532684+00:00",
   "stage": "CPU_CONTRACT_TESTED",
   "native_ready": false,
   "tests": {
-    "workflow": 15,
-    "inputs_source_assets_seed_and_saved_evidence": 10,
-    "passed_total": 25,
+    "workflow": 16,
+    "inputs_source_assets_clock_evidence_cleanup_and_packaging": 10,
+    "transport_numeric_candidate_and_review_gates": 6,
+    "passed_total": 32,
     "command": "PYTHONPATH=src python -m unittest discover -s tests -p test_workspace_*.py -v",
-    "execution_note": "15FSM+10input/source/asset/seed/evidence/cleanup/native-clock/package tests PASS. After preserving invalid clock receipts, the two affected clock/grammar checks also PASS. No native/model run; grammar is not Native3.9 runtime proof."
+    "scope": "CPU/synthetic numeric FK and source grammar only; no actual native/model proof."
   },
-  "asset_inventory_sha256": "2f8fb7f6594fb11e3501f0ad523b56c98cb4e4c1956b31e94ac47c1acde95ac8",
+  "asset_inventory_sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
   "new_original_mesh_bytes": 2207976,
   "reused_desk_chair_mesh_config_exact": true,
   "new_source_sha256": [
@@ -21,11 +22,11 @@
     },
     {
       "path": "scripts/run_workspace_reference.py",
-      "sha256": "2d065d13f6084daef2098570c876dd2076140c1dd7fe49aa03508de0e472caf3"
+      "sha256": "311d722be021a47ece3676bb21fd45b78822f228d465dcf7461728233c7145d8"
     },
     {
       "path": "src/household_state_bench/workspace_evidence.py",
-      "sha256": "3eec94407a1a33c895d27eeca2fa5738e67bc6c4ac8aefdac7318659de160ea5"
+      "sha256": "54ec42a487115516d23a6a38a4bde5233239609718b19e1e683b1aa20fdc8910"
     },
     {
       "path": "src/household_state_bench/workspace_inputs.py",
@@ -33,29 +34,38 @@
     },
     {
       "path": "src/household_state_bench/workspace_native.py",
-      "sha256": "279794f9538e176d46823f7f4e4e7f85c43e8960e1d4f3a84856496070c7a069"
+      "sha256": "5878f9c588dda05115510743d1a351050d100b247aefb95031b6c43e491534e2"
     },
     {
       "path": "src/household_state_bench/workspace_pose.py",
       "sha256": "33c75cb3088fdbf2676117215e676a288ec14ef0ebddf8864cf3a01885139c70"
     },
     {
+      "path": "src/household_state_bench/workspace_transport.py",
+      "sha256": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2"
+    },
+    {
       "path": "src/household_state_bench/workspace_workflow.py",
-      "sha256": "61b9e0dfd9cde7a1172f06fa86ff3c1b5ba53dc2b3668c5356da0206cb4094ff"
+      "sha256": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7"
     },
     {
       "path": "tests/test_workspace_inputs.py",
-      "sha256": "34c9ef5a944d8e4589b619f64f606e07904539838c29ae22fd1dbe6f195e83a9"
+      "sha256": "118e3ba94f8b3d5076efb96fd8dfb4155ca5a1fce1c624eb625649e41c26f460"
+    },
+    {
+      "path": "tests/test_workspace_transport.py",
+      "sha256": "528232879562692638ef8024a3d550b156f65d31314f742b9059c90e6432ee94"
     },
     {
       "path": "tests/test_workspace_workflow.py",
-      "sha256": "194b6dee5139ae8531aedc8c89385c053a1866f429b286759af11ac6b0b8b019"
+      "sha256": "b398b0aa8d283778c5823c8b993d055fe5506cab81620c7878b86c01a9d03561"
     }
   ],
   "unrun": [
-    "actual new native initialization/layout/support/pose",
-    "complete native reference and physical cable cleanup",
-    "native movie decode/visual QA and external ownedPID exit",
+    "Independent full source+prospective candidate review",
+    "Actual native initialization/layout/reachable upright human-facing five-work poses",
+    "Actual bounded robot/human grasp/carry/release/support and full workflow",
+    "Uncut native video encode/decode/visual QA and external ownedPID exit",
     "Qwen/VLM/model/training"
   ],
   "launch_gate": "ROOT independent review + fresh global unused seed receipt + serial Pro6000GPU0 owner/flock. No automatic execution.",
@@ -65,7 +75,11 @@
   },
   "source_edits_scope": "Only task-owned workspace namespace/assets/docs/scripts/tests; common family files, globalmanifest/index and vendor unchanged.",
   "new_native_or_model_runs": 0,
-  "transport_reach_implementation": "PENDING: full reference and transport dispatch fail closed; setup-only scope is layout+hypothetical human pose.",
+  "transport_reach_implementation": "IMPLEMENTED_SOURCE: native scalar-arm/fixed-root-human FK; bounded reach/carry/retract; <=.08 actual grip/root gates; no postrelease pose correction +9support rays. Independent source/candidate and actual native fit remain PENDING.",
   "timing_fix": "Work/WAIT uses actual get_world_time after-before, not nominal dt. Raw attempted clocks saved on failure.",
-  "placement_boundary": "Legacy desnap+authored pose assignment is kinematic, not dynamic native Place; bounded EE approach/release integration remains required."
+  "placement_boundary": "Zero post-desnap object pose correction; same-ID retained kinematic grip, not dynamic Place/contact forces.",
+  "motion_commit_boundary": "Actual per-work baseline+joint/link matrices; >=3samples and >=.005 joint-component AND >=.005 native-link rotation change required in typed same-ID native ACK. A timer/static pose/bareTrue cannot commit.",
+  "candidate_id": "workspace_fixed_front_yaw_free_v1",
+  "definition_sha256": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+  "scenario_packaging": "All6 authoring JSON files copied byte-exact under data/scenarios/workspace_relocation_v2; no globalindex/CLI/manifest changes."
 }

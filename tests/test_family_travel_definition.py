@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import uuid
 import unittest
 
 from household_state_bench.cli import main
@@ -140,10 +141,66 @@ class FamilyDefinitionTests(unittest.TestCase):
         self.assertEqual(task['validation_status'], 'NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY')
         self.assertFalse(task['native_ready'])
         self.assertEqual(task['evaluation_plan']['validated_complete_native_reference_runs'], 1)
-        self.assertEqual(task['evaluation_plan']['new_Qwen_runs'], 0)
+        self.assertEqual(task['evaluation_plan']['new_Qwen_runs'], 3)
+        self.assertEqual(task['evaluation_plan']['new_Qwen_model_calls'], 192)
+        self.assertEqual(task['evaluation_plan']['new_Qwen_successes'], 0)
         self.assertEqual(task['evaluation_plan']['new_training_runs'], 0)
+        self.assertEqual(task['qwen_pilot_evidence']['scope'], 'THREE_AUTHORED_EXAMPLES_NOT_GENERAL_BENCHMARK')
+        summary = scenario_directory()/task['qwen_pilot_evidence']['summary']
+        self.assertEqual(summary.read_bytes(), (ROOT/'docs/evidence/family_qwen_pilot_v4/summary.json').read_bytes())
+        self.assertEqual(hashlib.sha256(summary.read_bytes()).hexdigest(), task['qwen_pilot_evidence']['summary_sha256'])
+        report = validate_family_definition(task)
+        self.assertEqual(report['registered_qwen_pilot_evidence']['accepted_runs'], 3)
+        self.assertEqual(report['registered_Qwen_model_calls'], 192)
+        self.assertTrue(report['model_adapter_evaluated'])
+        self.assertFalse(report['models_executed'])  # This validation command makes no model request.
+        self.assertEqual(len(task['action_language']['options']), 29)
         self.assertEqual(task['work_flow']['human_semantic_action_counts'],
                          {'SelectBag':4, 'PackItem':12, 'FinishBag':4, 'conditional_Wait':True})
+
+    def test_pending_qwen_mode_can_claim_only_zero_calls_without_an_attached_result(self):
+        task = deepcopy(load_family_definition())
+        task.pop('qwen_pilot_evidence')
+        task['evaluation_plan'].update(new_Qwen_runs=0, new_Qwen_model_calls=0, new_Qwen_successes=0)
+        task['action_language'].update(status='EXPERIMENTAL_QWEN_ADAPTER_SOURCE_AVAILABLE_NOT_EVALUATED', options=None)
+        report = validate_family_definition(task)
+        self.assertFalse(report['model_adapter_evaluated'])
+        self.assertEqual(report['registered_Qwen_runs'], 0)
+        task['evaluation_plan']['new_Qwen_runs'] = 3
+        with self.assertRaises(ValueError):
+            validate_family_definition(task)
+
+    def test_baseline_counts_scope_action_catalog_and_summary_binding_fail_closed(self):
+        edits = (
+            lambda t:t['evaluation_plan'].update(new_Qwen_runs=4),
+            lambda t:t['evaluation_plan'].update(new_Qwen_model_calls=191),
+            lambda t:t['evaluation_plan'].update(new_Qwen_successes=1),
+            lambda t:t['evaluation_plan'].update(new_training_runs=1),
+            lambda t:t['evaluation_plan'].update(Qwen_evaluation_scope='GENERAL_BENCHMARK'),
+            lambda t:t['qwen_pilot_evidence'].update(summary_sha256='0'*64),
+            lambda t:t['qwen_pilot_evidence'].update(summary='../summary.json'),
+            lambda t:t['action_language']['options'].pop(),
+        )
+        for edit in edits:
+            task = deepcopy(load_family_definition())
+            edit(task)
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                validate_family_definition(task)
+        task = load_family_definition()
+        directory = ROOT/'build/family-qwen-evidence-tests'/uuid.uuid4().hex
+        directory.mkdir(parents=True)
+        changed = json.loads((scenario_directory()/task['qwen_pilot_evidence']['summary']).read_text(encoding='utf-8'))
+        changed['episodes'][0].update(success=True, model_calls=63)
+        payload = (json.dumps(changed)+'\n').encode('utf-8')
+        (directory/'qwen_pilot_v4_summary.json').write_bytes(payload)
+        with self.assertRaises(ValueError):
+            validate_family_definition(task, qwen_evidence_root=directory)
+        # Rebinding a fabricated result to its own hash cannot replace the
+        # accepted original controller summary or manufacture successes.
+        task = deepcopy(task)
+        task['qwen_pilot_evidence']['summary_sha256'] = hashlib.sha256(payload).hexdigest()
+        with self.assertRaises(ValueError):
+            validate_family_definition(task, qwen_evidence_root=directory)
 
     def test_packaged_declarations_match_checkout_including_private_catalog(self):
         packaged = ROOT/'src/household_state_bench/data/scenarios'

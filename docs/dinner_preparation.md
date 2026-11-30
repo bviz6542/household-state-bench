@@ -145,3 +145,23 @@ Pro6000 GPU0 UUID와 공통 kernel flock을 확인한다. 기존 설치/공식 �
 tick0부터의 프레임 수·세 카메라 metadata·명시적 마지막 화면 30프레임·원본 소스·종료 상태를 검사한다.
 실제 run01 영상은 이 독립 검사 **10개를 통과**했다. 다만 encoded 칼질 인간 화면의 아래쪽 잘림이 확인되어
 카메라 가독성 gate는 보류한다. 시연 성공과 카메라·모델 평가 준비를 구분하고, 수정 후 별도 seed로 검증한다.
+
+## 추가 카메라 검증과 최신 전체 영상
+
+위 run01의 원본 기록과 당시 두 번의 집계는 보존했다. 이후의 별도
+[실행 원장](evidence/dinner_v4_camera_run03/engineering_ledger.json)은 setup 1회,
+같은 기본 인간 정책의 전체 참조 실행 3회, 의도적으로 25초에서 끝낸 카메라 probe 2회를 구분한다.
+이 여섯 engineering 실행을 인간 정책 6종이나 모델 성공률로 세지 않는다.
+
+최신 run03(seed104620006)은 같은 79.8초 작업·전체 829프레임으로 다시 완료했고
+[독립 검사 10개](evidence/dinner_v4_camera_run03/independent_audit.json)를 통과했다.
+칼질 카메라는 실제 양손·음식·머리 위치를 함께 프레임에 넣고, 몸통이 재료/손을 가리는
+후보를 실제 ray 검사로 제외한다. 실제 칼질 120프레임이 새 framing/ray 조건을 만족했다.
+싱크대 자세는 기존 카메라 fallback을 유지하며 모든 프레임의 가시성·접촉을 인증하지 않는다.
+[동일 tick243의 비교](../benchmark/visualization/dinner_chop_camera_comparison.jpg)는 실제 인코딩 영상에서 가져왔다.
+
+최신 전체 영상은 외부 `outputs/dinner_v4_reference_run03/dinner_reference.mp4`이며,
+다운로드 폴더의 `hri-dinner-v4-reference-20261201-v1.mp4`와 SHA가 일치한다.
+[세 프레임 시각 검토·전달 영수증](evidence/dinner_v4_camera_run03/visual_qa_and_delivery.json)을 남겼다.
+카메라 개선은 모델 입력 프로토콜 전체의 검증이 아니므로 `native_ready=false`와 나머지
+두 인간 정책·모델 평가 보류 상태는 유지한다. 저녁상 Qwen 실행과 학습은 여전히 0회다.

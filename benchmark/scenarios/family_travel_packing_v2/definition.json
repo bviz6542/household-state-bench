@@ -272,7 +272,8 @@
     "primary_reference_report": "docs/evidence/family_reference_run08.json",
     "native_reference_instructions": "docs/family_native_reference.md",
     "experimental_qwen_evaluation": "docs/family_qwen_evaluation.md",
-    "bounded_qwen_pilot": "docs/family_qwen_pilot.md"
+    "bounded_qwen_pilot": "docs/family_qwen_pilot.md",
+    "qwen_pilot_v4_summary": "qwen_pilot_v4_summary.json"
   },
   "robot_observation_contract": {
     "public": [
@@ -302,14 +303,44 @@
     "demo_overlays_are_model_inputs": false
   },
   "action_language": {
-    "status": "EXPERIMENTAL_QWEN_ADAPTER_SOURCE_AVAILABLE_NOT_EVALUATED",
+    "status": "EVALUATED_QWEN_BASELINE_THREE_AUTHORED_EXAMPLES",
     "candidate_intents": [
       "SUPPLY_ITEM",
       "RETURN_ITEM",
       "DELIVER_READY_BAG",
       "WAIT"
     ],
-    "options": null
+    "options": [
+      "SUPPLY_ITEM reading_book",
+      "SUPPLY_ITEM crayons",
+      "SUPPLY_ITEM handheld_game",
+      "SUPPLY_ITEM hat",
+      "SUPPLY_ITEM hand_towel",
+      "SUPPLY_ITEM sneaker",
+      "SUPPLY_ITEM snack_cup",
+      "SUPPLY_ITEM chocolate_bar",
+      "SUPPLY_ITEM raisin_chocolate",
+      "SUPPLY_ITEM conditioner_tube",
+      "SUPPLY_ITEM boxed_cleanser",
+      "SUPPLY_ITEM boxed_moisturizer",
+      "RETURN_ITEM reading_book",
+      "RETURN_ITEM crayons",
+      "RETURN_ITEM handheld_game",
+      "RETURN_ITEM hat",
+      "RETURN_ITEM hand_towel",
+      "RETURN_ITEM sneaker",
+      "RETURN_ITEM snack_cup",
+      "RETURN_ITEM chocolate_bar",
+      "RETURN_ITEM raisin_chocolate",
+      "RETURN_ITEM conditioner_tube",
+      "RETURN_ITEM boxed_cleanser",
+      "RETURN_ITEM boxed_moisturizer",
+      "DELIVER_READY_BAG backpack",
+      "DELIVER_READY_BAG suitcase",
+      "DELIVER_READY_BAG lunch_cooler",
+      "DELIVER_READY_BAG toiletry_bag",
+      "WAIT"
+    ]
   },
   "evaluation_plan": {
     "task_success": "all four exact memberships committed, every bag ready and released at the entrance, both partners empty handed, no pending packing/transport",
@@ -324,19 +355,28 @@
     "unique_complementary_action_gt": false,
     "GT_is_model_input": false,
     "human_variation_native_runs": 0,
-    "new_Qwen_runs": 0,
+    "new_Qwen_runs": 3,
     "new_training_runs": 0,
     "validated_complete_native_reference_runs": 1,
-    "run_count_scope": "accepted complete validation/evaluation evidence, not engineering attempts"
+    "run_count_scope": "accepted complete validation/evaluation evidence, not engineering attempts",
+    "new_Qwen_model_calls": 192,
+    "new_Qwen_successes": 0,
+    "Qwen_evaluation_scope": "THREE_AUTHORED_EXAMPLES_NOT_GENERAL_BENCHMARK",
+    "Qwen_baseline_status": "COMPLETED_THREE_PILOTS"
   },
   "scripted_reference_available": true,
   "validation_status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
-  "implementation_scope": "scripted kinematic reference source; not a validated benchmark or model action adapter",
+  "implementation_scope": "One validated scripted primary reference plus three bounded Qwen baseline examples; not benchmark/generalization validation or training.",
   "native_reference_evidence": {
     "scope": "scripted_kinematic_native_reference",
     "private_policy": "private_priority_01",
     "audit_receipt": "primary_policy_native_audit.json",
     "audit_receipt_sha256": "b6ccf23df105980e654e4ebe917c57ba8eb9eeb60174f383ede64ea8d6a7ce86"
   },
-  "experimental_qwen_adapter_source_available": true
+  "experimental_qwen_adapter_source_available": true,
+  "qwen_pilot_evidence": {
+    "scope": "THREE_AUTHORED_EXAMPLES_NOT_GENERAL_BENCHMARK",
+    "summary": "qwen_pilot_v4_summary.json",
+    "summary_sha256": "35f460db962f30799cd199738d31e8bc9ec99146a6e138e27b227539ab26debb"
+  }
 }

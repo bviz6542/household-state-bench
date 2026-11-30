@@ -13,6 +13,9 @@ from pathlib import Path
 SCENARIO_ID = 'family_travel_packing_v2'
 REFERENCE_STATUS = 'SCRIPTED_REFERENCE_IMPLEMENTED_PENDING_NATIVE_VALIDATION'
 VALIDATED_REFERENCE_STATUS = 'NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY'
+QWEN_PILOT_STATUS = 'EVALUATED_QWEN_BASELINE_THREE_AUTHORED_EXAMPLES'
+QWEN_PILOT_SCOPE = 'THREE_AUTHORED_EXAMPLES_NOT_GENERAL_BENCHMARK'
+QWEN_PILOT_V4_SHA256 = '35f460db962f30799cd199738d31e8bc9ec99146a6e138e27b227539ab26debb'
 REFERENCE_AUDIT_CHECKS = frozenset({
     'required_saved_evidence', 'clean_complete_reference_scope', 'actual_twenty_human_work_completions',
     'conditional_wait_and_ownership_replay', 'preserved_native_identity_and_release_events',
@@ -178,7 +181,67 @@ def validate_native_reference_evidence(task: dict, evidence_root: Path | None = 
                 reference_scope=declaration['scope'], video_sha256=video['sha256'], model_evaluation_established=False)
 
 
-def validate_family_definition(task: dict | None = None, *, evidence_root: Path | None = None) -> dict:
+def validate_qwen_pilot_evidence(task: dict, evidence_root: Path | None = None) -> dict:
+    """Read the accepted original baseline summary; never run inference.
+
+    The exact v4 bytes are pinned in addition to the task's SHA binding. Further
+    experiments need separate receipts, not edits to this accepted baseline.
+    """
+    def require(ok, message):
+        if not ok:
+            raise ValueError(message)
+    plan, language = task['evaluation_plan'], task['action_language']
+    runs = plan.get('new_Qwen_runs')
+    calls = plan.get('new_Qwen_model_calls', 0)
+    successes = plan.get('new_Qwen_successes', 0)
+    require(all(type(v) is int and v >= 0 for v in (runs, calls, successes))
+            and type(plan.get('new_training_runs')) is int and plan['new_training_runs'] == 0,
+            'Qwen counters require exact nonnegative integers; no training is established')
+    declaration = task.get('qwen_pilot_evidence')
+    if runs == 0:
+        require(calls == successes == 0 and declaration is None and language['options'] is None
+                and language['status'] in {'SCRIPTED_REFERENCE_ONLY_MODEL_ADAPTER_PENDING',
+                                          'EXPERIMENTAL_QWEN_ADAPTER_SOURCE_AVAILABLE_NOT_EVALUATED'},
+                'Pending model mode cannot attach results, options or evaluated status')
+        return dict(accepted_runs=0, model_calls=0, successes=0, optimizer_steps=0,
+                    evaluated=False, evidence_status='PENDING')
+    require(runs == 3 and calls == 192 and successes == 0
+            and language['status'] == QWEN_PILOT_STATUS
+            and plan.get('Qwen_evaluation_scope') == QWEN_PILOT_SCOPE
+            and plan.get('Qwen_baseline_status') == 'COMPLETED_THREE_PILOTS',
+            'Only the accepted bounded three-run baseline is supported')
+    require(isinstance(declaration, dict) and set(declaration) == {'scope', 'summary', 'summary_sha256'}
+            and declaration['scope'] == QWEN_PILOT_SCOPE
+            and declaration['summary'] == 'qwen_pilot_v4_summary.json'
+            and declaration['summary_sha256'] == QWEN_PILOT_V4_SHA256,
+            'Exact scoped original Qwen baseline binding required')
+    path = (scenario_directory() if evidence_root is None else Path(evidence_root)) / declaration['summary']
+    payload = path.read_bytes()
+    require(hashlib.sha256(payload).hexdigest() == declaration['summary_sha256'], 'Bound Qwen baseline summary SHA mismatch')
+    summary = json.loads(payload)
+    episodes = summary.get('episodes', [])
+    require(summary.get('status') == 'COMPLETED_THREE_PILOTS' and summary.get('error') is None
+            and len(episodes) == 3 and summary.get('successful_tasks') == 0
+            and summary.get('training') is False and type(summary.get('optimizer_steps')) is int
+            and summary['optimizer_steps'] == 0, 'Baseline completion scope or zero-training proof differs')
+    require([e.get('policy') for e in episodes] == ['private_priority_01', 'private_priority_02', 'private_priority_03']
+            and [e.get('seed') for e in episodes] == [104610031, 104610032, 104610033]
+            and all(type(e.get('returncode')) is int and e['returncode'] == 0
+                    and e.get('status') == 'DECISION_LIMIT' and e.get('success') is False
+                    and type(e.get('model_calls')) is int and e['model_calls'] == 64 for e in episodes),
+            'Three zero-exit decision-limit failures with exactly 64 calls each are required')
+    bags = list(BAG_MEMBERS)
+    items = [key for members in BAG_MEMBERS.values() for key in members]
+    options = (['SUPPLY_ITEM ' + key for key in items] + ['RETURN_ITEM ' + key for key in items]
+               + ['DELIVER_READY_BAG ' + key for key in bags] + ['WAIT'])
+    require(language['options'] == options and len(options) == 29,
+            'Evaluated action possibilities must be the full unmasked static public catalog')
+    return dict(accepted_runs=3, model_calls=192, successes=0, optimizer_steps=0, evaluated=True,
+                scope=QWEN_PILOT_SCOPE, evidence_status=summary['status'], summary_sha256=declaration['summary_sha256'])
+
+
+def validate_family_definition(task: dict | None = None, *, evidence_root: Path | None = None,
+                               qwen_evidence_root: Path | None = None) -> dict:
     task = load_family_definition() if task is None else task
     def require(ok, message):
         if not ok:
@@ -251,13 +314,9 @@ def validate_family_definition(task: dict | None = None, *, evidence_root: Path 
     require(observation['image_count'] == 3 and observation['image_views'] == ['bird', 'human', 'robot']
             and observation['same_simulation_tick'] is True and observation['demo_overlays_are_model_inputs'] is False,
             'Exactly three same-tick raw views; demo overlays never become model inputs')
-    require(task['action_language']['options'] is None and task['evaluation_plan']['new_Qwen_runs'] == 0,
-            'Do not manufacture executable candidates or Qwen results')
-    require(task['action_language']['status'] in {'SCRIPTED_REFERENCE_ONLY_MODEL_ADAPTER_PENDING',
-                                                'EXPERIMENTAL_QWEN_ADAPTER_SOURCE_AVAILABLE_NOT_EVALUATED'}
-            and task['action_language']['candidate_intents'] == ['SUPPLY_ITEM', 'RETURN_ITEM', 'DELIVER_READY_BAG', 'WAIT']
-            and task['evaluation_plan']['new_training_runs'] == 0,
-            'Source reference and robot action possibilities do not establish a model adapter or evaluation')
+    qwen = validate_qwen_pilot_evidence(task, qwen_evidence_root)
+    require(task['action_language']['candidate_intents'] == ['SUPPLY_ITEM', 'RETURN_ITEM', 'DELIVER_READY_BAG', 'WAIT'],
+            'Only public supply/return/deliver/wait intents are supported')
     packing = task['packing_semantics']
     require(packing['planned_representation'] == 'explicit_timed_human_work_and_item_membership'
             and packing['physical_cloth_zipper_or_bag_interior_simulation'] is False
@@ -268,9 +327,10 @@ def validate_family_definition(task: dict | None = None, *, evidence_root: Path 
                 bags=4, content_items=12, physical_objects=16, sub_goals=5, native_ready=False,
                 runtime_implemented=True, scripted_reference_available=True, human_semantic_actions=20,
                 conditional_wait=True, input_capacity=2, pack_seconds=4.0, finish_seconds=1.2,
-                action_adapter_implemented=task.get('experimental_qwen_adapter_source_available',False), model_adapter_evaluated=False,
+                action_adapter_implemented=task.get('experimental_qwen_adapter_source_available',False), model_adapter_evaluated=qwen['evaluated'],
                 experimental_qwen_adapter_source_available=task.get('experimental_qwen_adapter_source_available',False),
-                models_executed=False, native_reference_evidence=reference)
+                models_executed=False, native_reference_evidence=reference, registered_qwen_pilot_evidence=qwen,
+                registered_Qwen_runs=qwen['accepted_runs'], registered_Qwen_model_calls=qwen['model_calls'])
 
 
 def family_public_projection(task: dict | None = None) -> dict:

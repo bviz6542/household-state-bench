@@ -20,7 +20,7 @@ def main():
     parser.add_argument('--seed',type=int,required=True)
     parser.add_argument('--private-policy',default='private_priority_01',
                         choices=['private_priority_01','private_priority_02','private_priority_03'])
-    parser.add_argument('--condition',default='identity_captioned',choices=['identity_captioned','raw_vision','current_caption'])
+    parser.add_argument('--condition',default='identity_captioned',choices=['identity_captioned','raw_vision','current_caption','native_state_diagnostic'])
     parser.add_argument('--max-seconds',type=float,default=500.)
     parser.add_argument('--max-decisions',type=int,default=64)
     parser.add_argument('--wait-seconds',type=float,default=1.)
@@ -51,14 +51,18 @@ def main():
         snapshot=world.out/'source_snapshot'
         for relative in ('scripts/run_family_qwen.py','src/household_state_bench/family_qwen_policy.py',
                          'src/household_state_bench/native_family_qwen.py',
+                         'src/household_state_bench/family_observable_state.py',
                          'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v2.json',
-                         'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v2.json'):
+                         'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v2.json',
+                         'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v3.json',
+                         'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v3.json'):
             source=root/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(source.read_bytes())
         world.write('qwen_execution_freeze.json',dict(seed=args.seed,private_policy=args.private_policy,
             physical_gpu=0,gpu_uuid=uuid,CUDA_VISIBLE_DEVICES='0',model_source=client.provenance,
             reference_audit=str(audit_path),reference_audit_sha256=hashlib.sha256(audit_path.read_bytes()).hexdigest(),
-            observation_condition=args.condition,public_protocol_version='v2',max_seconds=args.max_seconds,max_decisions=args.max_decisions,
+            observation_condition=args.condition,public_protocol_version='v3' if args.condition=='native_state_diagnostic' else 'v2',max_seconds=args.max_seconds,max_decisions=args.max_decisions,
+            observation_assistance='PRIVILEGED_NATIVE_CURRENT_STATE_ASSISTANCE' if args.condition=='native_state_diagnostic' else 'none',
             wait_seconds=args.wait_seconds,inference_native_time='paused',private_policy_is_model_input=False,
             frozen_before_first_physics_tick=world.tick==0 and float(world.sim.get_world_time())==0.,
             three_images='bird,human,robot',candidate_mask='complete static grammar; no private GT filtering'))

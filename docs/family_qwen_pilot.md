@@ -7,20 +7,24 @@ running download/isolated-runtime preparations and run exactly three episodes.
 No model/native process is started by importing the script or preparing its config.
 
 The [primary run08 reference](family_native_reference.md) is now independently
-validated. This does not register any Qwen trial: actual pilot inference still
-requires the verified model download/runtime gates and one owned controller.
+validated. The [actual v4 baseline](family_qwen_pilot_v4_results.md) subsequently
+completed three episodes and 192 model calls, with zero task successes and zero
+training. A [separate v3 current-state diagnostic](family_native_state_diagnostic.md)
+is prepared but has not run. Never restart a preserved v1–v4 output directory.
 
-The initial three model pilots use the **v2 public-input baseline**:
+The initial three model pilots used the **v2 public-input baseline**:
 `inference_protocol_v2.json` adds the static public pack-station, completed-bag
 area and entrance region labels. These describe task locations, not hidden human
-priority, future actions or oracle readiness. The controller pins the packaged
+priority, future actions or oracle readiness. That execution froze the packaged
 v2 protocol in addition to the unchanged v1 protocol (17 execution-source pins).
+New executions pin 20 files including the separate v3 diagnostic and native-state helper.
 The run08 reference, its saved v1 inputs and video remain unchanged.
 
-The earlier v1 CPU watcher was stopped while waiting for dependencies, before
-any server/native child or GPU/model call. Its `operator_stop_receipt.json` is
-preserved. This is a new input baseline with zero prior model results, not a
-restart of an evaluated episode; use the fresh `family_qwen27b_pilot_v2` output.
+The v1/v2 CPU watchers were stopped before any server/native child or model call;
+their receipts are preserved. V3 loaded the model but stopped before evaluation
+because of an exec-identity race; it was safely cleaned up and corrected in v4.
+V4 is complete. Use a new declared output, condition and unused seeds for every
+subsequent experiment; the diagnostic config is separate from that baseline.
 
 Copy `configs/family_qwen_pilot_v1.example.json` to a new reviewed operator config.
 The retained example filename now proposes the v2 tag/output; it is not the

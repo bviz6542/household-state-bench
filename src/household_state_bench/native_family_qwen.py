@@ -39,7 +39,8 @@ class FamilyQwenEvaluation(FamilyReference):
                  max_decisions=64, wait_seconds=1.):
         super().__init__(world, private_policy, max_seconds)
         from .family_visualization import load_inference_protocol
-        self.client, self.protocol, self.condition = client, load_inference_protocol(version='v2'), condition
+        self.protocol_version='v3' if condition=='native_state_diagnostic' else 'v2'
+        self.client, self.protocol, self.condition = client, load_inference_protocol(version=self.protocol_version), condition
         if condition not in self.protocol['conditions']:raise ValueError('Unknown public observation condition')
         self.max_decisions, self.wait_seconds = int(max_decisions), float(wait_seconds)
         if self.max_decisions<1 or not 0<self.wait_seconds<=10:raise ValueError('Invalid evaluation budget')
@@ -80,9 +81,16 @@ class FamilyQwenEvaluation(FamilyReference):
         before=float(w.sim.get_world_time())
         capture=add_public_region_anchors(w.capture_now(self.work_target),w)
         current=self.public_current()
-        export_model_input_sample(sample,capture,current,condition=self.condition,font_path=w.font,protocol_version='v2',
-            frame_provenance={'source_run_id':w.out.name,'source_frame_id':w.frames,
-                              'camera_metadata':capture['cameras'],'ack_record_path':'robot_feedback.json'})
+        provenance={'source_run_id':w.out.name,'source_frame_id':w.frames,
+                    'camera_metadata':capture['cameras'],'ack_record_path':'robot_feedback.json'}
+        if self.condition=='native_state_diagnostic':
+            from .family_observable_state import native_current_state_facts
+            assistance=native_current_state_facts(w)
+            current['current_objects']=assistance['current_objects']
+            current['captions'].append('PRIVILEGED CURRENT-STATE DIAGNOSTIC: object positions, tagged support and actual grasp ownership are native measurements, not vision predictions. No future human plan is supplied.')
+            provenance['state_assistance']=assistance['provenance']
+        export_model_input_sample(sample,capture,current,condition=self.condition,font_path=w.font,protocol_version=self.protocol_version,
+            frame_provenance=provenance)
         self.request_attempts+=1
         record=self.client.choose(sample,self.feedback,self.protocol)
         self.require(float(w.sim.get_world_time())==before,'Native clock advanced during paused inference')
@@ -220,7 +228,8 @@ def run_qwen_evaluation(world, client, private_policy='private_priority_01', max
                 tick=world.tick,dt=world.dt,native_time_seconds=float(world.sim.get_world_time()),frames=world.frames,
                 continuity=audit_frame_sequence(driver.frame_records)if driver.frame_records else None,
                 progress=driver.flow.current_progress(),final_native=final,
-                observation_condition=driver.condition,public_protocol_version='v2',max_decisions=driver.max_decisions,
+                observation_condition=driver.condition,public_protocol_version=driver.protocol_version,max_decisions=driver.max_decisions,
+                observation_assistance='PRIVILEGED_NATIVE_CURRENT_STATE_ASSISTANCE' if driver.condition=='native_state_diagnostic' else 'none',
                 wait_seconds=driver.wait_seconds,model_source=client.provenance,
                 pending_robot_feedback=driver.pending_feedback,
                 total_inference_wall_seconds=sum(x['wall_seconds']for x in driver.decisions),

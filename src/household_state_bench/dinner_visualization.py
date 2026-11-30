@@ -63,6 +63,7 @@ class DinnerRecorder:
         """
         import numpy as np
         import magnum as mn
+        import habitat_sim as hs
         from .family_visualization import _render, project_world
         human = self.sim.agents_mgr[1].articulated_agent
         hands = [np.asarray(human.ee_transform(h).translation, dtype=float) for h in (0, 1)]
@@ -80,23 +81,37 @@ class DinnerRecorder:
         forward = np.asarray(self.actor(1)['forward']); side = np.asarray([-forward[2], 0, forward[0]])
         attempts = []
         for distance in (1.4, 1.8, 2.2):
-            for sign in (1., -1., 0.):
+            for sign in (1., -1.):
                 # A person facing this kitchen's sink/board faces a wall. View
                 # the actual work from the open room side and above the hands.
-                eye = center - forward * distance + side * sign * distance * .45 + np.asarray([0, 1.2, 0])
+                eye = center - forward * distance * .15 + side * sign * distance + np.asarray([0, 1.4, 0])
                 clear = self.clear(eye, center, 'human')
                 attempts.append(dict(distance=distance, side=sign, clear=clear))
                 if not clear:
                     continue
+                # The center ray deliberately excludes the photographed actor.
+                # Separately reject torso/head occlusion of hands or food using
+                # actual scene rays without excluding that actor. The final
+                # 12cm permits the target prop/hand surface before its FK origin.
+                visible = True
+                for point in hands + [food]:
+                    direction = point - eye; length = float(np.linalg.norm(direction))
+                    hits = self.sim.cast_ray(hs.geo.Ray(mn.Vector3(eye), mn.Vector3(direction / length)),
+                                             max_distance=length).hits
+                    if any(float(hit.ray_distance) < length - .12 for hit in hits):
+                        visible = False; break
+                attempts[-1]['work_points_ray_clear'] = visible
+                if not visible:
+                    continue
                 camera = dict(eye=eye.tolist(), target=center.tolist(), up=[0., 1., 0.],
-                              mode='current_work_hands_head_food_v3', visibility_tested=True, clear=True)
+                              mode='current_work_hands_head_food_v4', visibility_tested=True, clear=True)
                 raw, metadata = _render(self.visualizers['human'], camera, mn.Vector3)
                 projected = [project_world(p, metadata) for p in points]
                 framed = all(p['on_screen'] and .08 * raw.width <= p['x'] <= .92 * raw.width
                              and .08 * raw.height <= p['y'] <= .92 * raw.height for p in projected)
                 attempts[-1]['framed'] = framed
                 if framed:
-                    metadata.update(work_framing_verified=True, measured_work_points=[p.tolist() for p in points],
+                    metadata.update(work_framing_verified=True, work_points_ray_clear=True, measured_work_points=[p.tolist() for p in points],
                                     work_point_order=['left_hand', 'right_hand', 'food', 'native_head'],work_camera_attempts=attempts)
                     capture['frames']['human'], capture['cameras']['human'] = raw, metadata
                     return

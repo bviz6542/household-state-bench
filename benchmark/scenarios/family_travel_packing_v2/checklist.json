@@ -53,20 +53,24 @@
     },
     {
       "id": "policy_input_boundary",
-      "status": "SOURCE_CPU_BOUNDARY_TESTED_MODEL_RUN_PENDING",
-      "requirement_ko": "로봇은 현재 영상·현재 사실·공개 목표만 보고, 미래 사람 순서와 선택된 variation ID/GT를 입력이나 캡션으로 받지 않는다."
+      "status": "SOURCE_CPU_BOUNDARY_TESTED_THREE_BASELINE_RUNS_RECORDED",
+      "requirement_ko": "로봇은 현재 영상·현재 사실·공개 목표만 보고, 미래 사람 순서와 선택된 variation ID/GT를 입력이나 캡션으로 받지 않는다.",
+      "evidence": "qwen_pilot_v4_summary.json",
+      "note": "Actual identity-captioned baseline ran; summary alone is not a full per-input privacy audit. Future human state remains excluded."
     },
     {
       "id": "action_adapter_and_failures",
-      "status": "EXPERIMENTAL_QWEN_SOURCE_AVAILABLE_MODEL_RUN_PENDING",
+      "status": "QWEN_BASELINE_THREE_DECISION_LIMIT_FAILURES_RECORDED",
       "requirement_ko": "Supply/ReturnItem/Deliver/Wait 참조 실행 source와 실패 gate는 있다. VLM용 입력·행동 adapter 및 평가는 별도다.",
-      "evidence": "src/household_state_bench/native_family_reference.py"
+      "evidence": "qwen_pilot_v4_summary.json",
+      "note": "Three zero-exit pilots, 64 calls each, zero task successes; no optimizer steps. Static29 public actions, not private-state candidates."
     },
     {
       "id": "reference_then_Qwen",
-      "status": "PRIMARY_REFERENCE_PASS_QWEN_PENDING",
+      "status": "PRIMARY_REFERENCE_PASS_THREE_QWEN_BASELINES_COMPLETED_ZERO_SUCCESSES",
       "requirement_ko": "전체 native 참조 실행과 실제 최종 상태·원본 3시점·연속 tick 기록·외부 종료 증거를 검증한 뒤 Qwen을 별도로 평가한다.",
-      "evidence": "primary_policy_native_audit.json"
+      "evidence": "qwen_pilot_v4_summary.json",
+      "note": "One accepted native reference remains separate from three authored Qwen examples; no generalization or training claim."
     }
   ],
   "native_ready": false,
@@ -76,5 +80,15 @@
   "authoring_rules": "docs/task_authoring_rules.md",
   "reusable_checklist": "docs/templates/task_checklist.json",
   "reference_audit": "primary_policy_native_audit.json",
-  "reference_scope": "one scripted primary-policy native reference; no model evaluation"
+  "reference_scope": "One scripted primary-policy native reference; separate three authored Qwen baseline episodes (192 calls, zero successes), no general benchmark claim.",
+  "new_Qwen_runs": 3,
+  "new_Qwen_model_calls": 192,
+  "new_Qwen_successes": 0,
+  "new_training_runs": 0,
+  "qwen_pilot_evidence": {
+    "scope": "THREE_AUTHORED_EXAMPLES_NOT_GENERAL_BENCHMARK",
+    "summary": "qwen_pilot_v4_summary.json",
+    "summary_sha256": "35f460db962f30799cd199738d31e8bc9ec99146a6e138e27b227539ab26debb"
+  },
+  "Qwen_evaluation_scope": "THREE_AUTHORED_EXAMPLES_NOT_GENERAL_BENCHMARK"
 }

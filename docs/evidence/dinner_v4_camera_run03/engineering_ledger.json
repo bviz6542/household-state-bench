@@ -1,0 +1,100 @@
+{
+  "schema": "dinner_native_engineering_ledger_v1",
+  "native_launches": 6,
+  "setup_only": 1,
+  "full_primary_references": 3,
+  "camera_only_bounded_probes": 2,
+  "policy_ids": [
+    "private_dinner_priority_01"
+  ],
+  "other_policies_native_runs": 0,
+  "model_requests": 0,
+  "training_steps": 0,
+  "interpretation": "Engineering execution ledger, not a success-rate or human-generalization evaluation. The two 25-second camera probes intentionally stop before task completion; all source/seed/results are preserved.",
+  "attempts": [
+    {
+      "output": "dinner_v4_setup_run01",
+      "seed": 104620001,
+      "kind": "SETUP_ONLY",
+      "task_status": "setup_only",
+      "task_success": null,
+      "full_decode_audit": null,
+      "reference_is_model_result": false,
+      "source_freeze_sha256": "cd25ed223d379065ca607c7791a89a4a650f5091f1b2823ec952a2c16a25e8a7",
+      "result_sha256": "72c8b3826ab96c029863091e5fceadcfb4f2d726c449f1b7c876dfdc68f1a129",
+      "actual_work_camera_frames": 0,
+      "work_points_framed_frames": 0,
+      "work_points_ray_clear_frames": 0
+    },
+    {
+      "output": "dinner_v4_reference_run01",
+      "seed": 104620002,
+      "kind": "FULL_SCRIPTED_PRIMARY_REFERENCE",
+      "task_status": "complete",
+      "task_success": true,
+      "full_decode_audit": "PASS",
+      "reference_is_model_result": false,
+      "source_freeze_sha256": "08c495cb0cd2489edac6c8fb5099b25be92974de79966db349f4244a17e1fa1c",
+      "result_sha256": "2d8b85375f4e93cc8c48da98621e30e82b3a67b4ae0204c9bfa3a5d1a3cd3285",
+      "actual_work_camera_frames": 270,
+      "work_points_framed_frames": 0,
+      "work_points_ray_clear_frames": 0
+    },
+    {
+      "output": "dinner_v4_reference_run02",
+      "seed": 104620003,
+      "kind": "FULL_SCRIPTED_PRIMARY_REFERENCE",
+      "task_status": "complete",
+      "task_success": true,
+      "full_decode_audit": "PASS",
+      "reference_is_model_result": false,
+      "source_freeze_sha256": "dd68d65857d61951bf61ca98783edd61c25e8c2982c2d06b0f7040739ee975f1",
+      "result_sha256": "2d8b85375f4e93cc8c48da98621e30e82b3a67b4ae0204c9bfa3a5d1a3cd3285",
+      "actual_work_camera_frames": 270,
+      "work_points_framed_frames": 0,
+      "work_points_ray_clear_frames": 0
+    },
+    {
+      "output": "dinner_camera_probe_run01",
+      "seed": 104620004,
+      "kind": "CAMERA_ONLY_25S_PROBE",
+      "task_status": "deadline",
+      "task_success": false,
+      "full_decode_audit": null,
+      "reference_is_model_result": false,
+      "source_freeze_sha256": "45db462358335383aab17aac265b4a61835eebb41b5fa98fedcc283fdfe3e875",
+      "result_sha256": "45f998688bb862a1abed654e6158358f111630cec84a37ee409f20715cbec2ba",
+      "actual_work_camera_frames": 67,
+      "work_points_framed_frames": 67,
+      "work_points_ray_clear_frames": 0
+    },
+    {
+      "output": "dinner_camera_probe_run02",
+      "seed": 104620005,
+      "kind": "CAMERA_ONLY_25S_PROBE",
+      "task_status": "deadline",
+      "task_success": false,
+      "full_decode_audit": null,
+      "reference_is_model_result": false,
+      "source_freeze_sha256": "d6ddc993a9d83f2bd8f8b0a377b5c2bab910db1011ee598e294b8a3e95477f83",
+      "result_sha256": "45f998688bb862a1abed654e6158358f111630cec84a37ee409f20715cbec2ba",
+      "actual_work_camera_frames": 67,
+      "work_points_framed_frames": 17,
+      "work_points_ray_clear_frames": 17
+    },
+    {
+      "output": "dinner_v4_reference_run03",
+      "seed": 104620006,
+      "kind": "FULL_SCRIPTED_PRIMARY_REFERENCE",
+      "task_status": "complete",
+      "task_success": true,
+      "full_decode_audit": "PASS",
+      "reference_is_model_result": false,
+      "source_freeze_sha256": "3a820c7cde8edfa3dbb55dfeee1add1ea7b0ed57bf71c960e06fc33da636f74d",
+      "result_sha256": "2d8b85375f4e93cc8c48da98621e30e82b3a67b4ae0204c9bfa3a5d1a3cd3285",
+      "actual_work_camera_frames": 270,
+      "work_points_framed_frames": 120,
+      "work_points_ray_clear_frames": 120
+    }
+  ]
+}

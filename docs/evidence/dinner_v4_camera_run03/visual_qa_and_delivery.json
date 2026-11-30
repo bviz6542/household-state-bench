@@ -1,0 +1,25 @@
+{
+  "status": "ACTUAL_ENCODED_SAMPLE_VISUAL_QA_AND_DELIVERY_PASS",
+  "source_video_sha256": "f9d8bb22c87f7eb1fd47479e3a80c0a24dfb4f07dcee35c224d9c98181831914",
+  "download_path": "C:\\Users\\mraz9\\Downloads\\hri-dinner-v4-reference-20261201-v1.mp4",
+  "download_sha256_matches": true,
+  "decoded_video_audit": "independent_audit.json",
+  "reviewed_encoded_frames": [
+    {
+      "index": 189,
+      "native_work": "two-hand tomato wash",
+      "finding": "hands and food visible at basin"
+    },
+    {
+      "index": 243,
+      "native_work": "static tomato chopping",
+      "finding": "hands, food, knife and head included; no lower-image hand crop"
+    },
+    {
+      "index": 828,
+      "native_work": "explicit final hold after completed task",
+      "finding": "reviewed final state"
+    }
+  ],
+  "scope": "Qualitative checks at three selected encoded frames only; not every-frame visibility/contact certification or model-input readiness. Other human policies remain unexecuted."
+}

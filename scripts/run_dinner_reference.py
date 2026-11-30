@@ -71,7 +71,8 @@ def main():
         source_sha256=hashes, runtime=json.loads(Path(args.runtime).read_text()),
         asset_manifest_sha256=hashlib.sha256((Path(args.assets) / 'manifest.json').read_bytes()).hexdigest(),
         timings=dict(wash=args.wash_seconds, chop=args.chop_seconds, cook=args.cook_seconds, control_dt=.1),
-        setup_only=args.setup_only, pid=os.getpid(), implementation='scripted_kinematic_native_reference')
+        setup_only=args.setup_only, max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,
+        pid=os.getpid(), implementation='scripted_kinematic_native_reference')
     (out / 'execution_freeze.json').write_text(json.dumps(freeze, indent=2))
     sys.path.insert(0, str(repo / 'src'))
     try:

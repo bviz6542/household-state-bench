@@ -213,10 +213,12 @@ def bridge_download(config, download, runtime, out):
 
 def source_hashes(repo):
     modules=('family_qwen_policy','native_family_qwen','native_family_reference','native_family_world','native_family_pose',
-             'family_workflow','family_visualization','family_navigation','native_runtime_adapter')
+             'family_workflow','family_visualization','family_navigation','native_runtime_adapter','family_observable_state')
     paths=[repo/'src/household_state_bench'/(name+'.py') for name in modules]
     paths+=[repo/'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol.json',
             repo/'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v2.json',
+            repo/'benchmark/scenarios/family_travel_packing_v2/inference_protocol_v3.json',
+            repo/'src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol_v3.json',
             repo/'assets/family_travel_packing_v2.json',repo/'assets/family_reference_context_v1.json',
             repo/'vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py']
     paths+=[repo/'scripts'/name for name in ('serve_family_qwen.py','run_family_qwen.py','run_family_qwen_pilot.py')]
@@ -229,7 +231,11 @@ def main():
     require(os.name=='posix' and Path(config['repo']).resolve()==BASE, 'Pro6000 deployed checkout only')
     reference_gate(config)
     require(len(config['seeds'])==3 and all(type(s)is int for s in config['seeds']) and len(set(config['seeds']))==3, 'Provide three confirmed-unused distinct integer seeds')
-    require(config['max_decisions']==64 and config['max_seconds']==500 and config['condition']=='identity_captioned', 'This is the frozen three-policy 64-choice/500-second pilot')
+    require(config['max_decisions']==64 and config['max_seconds']==500
+            and config['condition'] in ('identity_captioned','current_caption','native_state_diagnostic'), 'Use a declared three-policy 64-choice/500-second condition')
+    if config['condition']=='native_state_diagnostic':
+        require(config.get('observation_assistance')=='PRIVILEGED_NATIVE_CURRENT_STATE_ASSISTANCE',
+                'Native current-state assistance must be explicitly declared as a privileged diagnostic')
     require(Path(config['native_python']).is_file() and Path(config['runtime']).is_file(), 'Set the reviewed original native interpreter/runtime JSON')
     out=Path(config['output']).resolve(); out.mkdir(parents=True,exist_ok=False)
     write_new(out/'controller_config.json',config)

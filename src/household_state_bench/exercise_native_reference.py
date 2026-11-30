@@ -93,6 +93,10 @@ class ExerciseReference:
         w,np=self.w,self.w.np;a=w.actor(0)
         original=np.asarray(a.arm_joint_pos,dtype=float).copy();joints=original.copy()
         self.require(1<=len(joints)<=10,'Unexpected native robot arm')
+        lower,upper=(np.asarray(x,dtype=float) for x in a.arm_joint_limits)
+        self.require(lower.shape==joints.shape and upper.shape==joints.shape and
+                     np.isfinite(lower).all() and np.isfinite(upper).all() and np.all(lower<=upper),
+                     'Actual native scalar arm limits are missing or invalid')
         def measure(values):
             self.set_robot_arm(values)
             return np.asarray(a.ee_transform(0).translation,dtype=float)
@@ -103,27 +107,36 @@ class ExerciseReference:
                 if history[-1]<=.065:break
                 columns=[]
                 for index in range(len(joints)):
-                    trial=joints.copy();trial[index]+=.006
-                    columns.append((measure(trial)-actual)/.006)
+                    trial=joints.copy()
+                    delta=.006 if joints[index]+.006<=upper[index] else -.006
+                    trial[index]=np.clip(joints[index]+delta,lower[index],upper[index])
+                    applied=trial[index]-joints[index]
+                    columns.append((measure(trial)-actual)/applied if abs(applied)>1e-10 else np.zeros(3))
                 jac=np.stack(columns,axis=1)
                 step=jac.T@np.linalg.solve(jac@jac.T+np.eye(3)*.025**2,error)
                 norm=float(np.linalg.norm(step))
                 if norm>.18:step*=.18/norm
                 accepted=False
                 for fraction in (1.,.5,.25):
-                    trial=joints+step*fraction
+                    trial=np.clip(joints+step*fraction,lower,upper)
                     if np.linalg.norm(np.asarray(target)-measure(trial))<history[-1]-1e-7:
                         joints=trial;accepted=True;break
                 if not accepted:break
             final_error=float(np.linalg.norm(measure(joints)-target))
             self.require(final_error<=.075,'Robot hand cannot reach exact object/release anchor')
-            return {'start':original,'end':joints.copy(),'history':history,'final_error_m':final_error}
+            return {'start':original,'end':joints.copy(),'history':history,'final_error_m':final_error,
+                    'actual_lower_limits':lower.copy(),'actual_upper_limits':upper.copy()}
         finally:measure(original)
 
     def set_robot_arm(self,values):
         """Respect the installed update() fixed-arm controller, if enabled."""
         actor=self.w.actor(0)
         ctrl=[float(x)for x in values]
+        lower,upper=actor.arm_joint_limits
+        self.require(len(ctrl)==len(lower)==len(upper) and
+                     all(math.isfinite(x) and float(lo)-1e-7<=x<=float(hi)+1e-7
+                         for x,lo,hi in zip(ctrl,lower,upper)),
+                     'Native arm command exceeds actual joint limits')
         if getattr(actor,'_fix_joint_values',None)is not None:
             actor.set_fixed_arm_joint_pos(ctrl)
         else:actor.arm_joint_pos=ctrl
@@ -222,9 +235,13 @@ class ExerciseReference:
         if job['phase']=='approach':
             if not self.move(0,job['route']):return
             job.update(phase='reach_grasp',arm=self.robot_arm_target(self.grip_world(key)),arm_tick=0)
+            self.arm_fit_event(job)
         if job['phase'] in ('reach_grasp','reach_release'):
             job['arm_tick']+=1;alpha=min(1.,job['arm_tick']/8.)
             arm=job['arm'];self.set_robot_arm((1-alpha)*arm['start']+alpha*arm['end'])
+            self.event('native_robot_arm_sample',object_id=key,phase=job['phase'],fraction=alpha,
+                actual_joint_positions=[float(x)for x in w.actor(0).arm_joint_pos],
+                actual_hand_world=list(w.actor(0).ee_transform(0).translation))
             if job['phase']=='reach_release':self.held_update(0,key,job)
             if alpha<1.:return
             if job['phase']=='reach_grasp':
@@ -258,6 +275,14 @@ class ExerciseReference:
                 # never rotate the object instantly at the release support.
                 expected=q.transform_vector(w.mn.Vector3(self.grip_local_body(key)))+w.mn.Vector3(pose['position'])
                 job.update(phase='reach_release',arm=self.robot_arm_target(w.np.asarray(expected)),arm_tick=0)
+                self.arm_fit_event(job)
+
+    def arm_fit_event(self,job):
+        arm=job['arm']
+        self.event('bounded_native_arm_fit',object_id=job['key'],phase=job['phase'],
+            start=arm['start'].tolist(),end=arm['end'].tolist(),error_history_m=arm['history'],
+            final_error_m=arm['final_error_m'],actual_lower_limits=arm['actual_lower_limits'].tolist(),
+            actual_upper_limits=arm['actual_upper_limits'].tolist())
 
     def start_human_supply(self):
         """Self-help when no currently available work exists; no forced idle."""
@@ -512,10 +537,22 @@ class ExerciseReference:
     def native_terminal(self):
         rows={key:self.w.supported(key,zone) for key,zone in FINAL.items()}
         rows['yoga_mat']=self.w.supported('yoga_mat','next_station')
+        memberships={}
+        for key in (*FINAL,'yoga_mat'):
+            pose=(self.w.layout['object_initials']['yoga_mat'] if key=='yoga_mat' else
+                  self.w.layout['destinations'][FINAL[key]][key])
+            actual=self.w.np.asarray(self.w.items[key].translation,dtype=float)
+            expected=self.w.np.asarray(pose['position'],dtype=float)
+            error=float(self.w.np.linalg.norm(actual-expected))
+            memberships[key]=dict(actual_position=actual.tolist(),expected_position=expected.tolist(),
+                position_error_m=error,declared_tolerance_m=.08,verified=bool(error<=.08))
+        outside_now=bool(self.w.outside_lift())
         return {'workflow_terminal':self.flow.terminal(),'current_supports':rows,'both_hands_empty':self.w.hands_empty(),
+                'current_destination_membership':memberships,'human_currently_outside_lift_zone':outside_now,
                 'pending_jobs':self.robot_job is not None or self.human_job is not None,
                 'actual_objects':{key:self.w.object_packet(key) for key in FINAL},
                 'pass':self.flow.terminal() and all(r['verified'] for r in rows.values()) and self.w.hands_empty()
+                        and all(r['verified'] for r in memberships.values()) and outside_now
                         and self.robot_job is None and self.human_job is None}
 
     def run(self):

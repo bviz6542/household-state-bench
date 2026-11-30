@@ -85,6 +85,20 @@ class ExerciseExecutionTests(unittest.TestCase):
         Path(plan['external_native_inputs'][0]['path']).write_bytes(b'changed native rig')
         with self.assertRaises(ValueError):verify_plan(plan,REPO)
 
+    def test_unchanged_runtime_link_cannot_resolve_to_a_new_target(self):
+        from unittest.mock import patch
+        runtime,layout=self.inputs()
+        plan=freeze_plan(REPO,runtime,layout,self.directory/'out',126,'prerequisites')
+        values=json.loads(runtime.read_text())
+        original=Path(values['humanoid_urdf']);new=self.directory/'other_target.synthetic'
+        new.write_bytes(original.read_bytes())
+        resolve=Path.resolve
+        def retarget(path,*args,**kwargs):
+            return resolve(new,*args,**kwargs) if path==original else resolve(path,*args,**kwargs)
+        with patch.object(Path,'resolve',retarget):
+            with self.assertRaisesRegex(ValueError,'runtime role'):
+                verify_plan(plan,REPO)
+
     def test_authoring_and_packaged_scenario_match(self):
         author=REPO/'benchmark/scenarios/home_exercise_v1'
         packaged=REPO/'src/household_state_bench/data/scenarios/home_exercise_v1'

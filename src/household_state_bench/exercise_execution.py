@@ -60,7 +60,8 @@ def freeze_plan(repo,runtime,layout,out,seed,mode,*,prerequisite=None,owned_exit
 
 
 def verify_plan(plan,repo):
-    if plan.get('task_id')!='home_exercise_v1' or plan.get('physical_gpu')!=0 or plan.get('control_dt')!=.1:
+    if (plan.get('task_id')!='home_exercise_v1' or plan.get('physical_gpu')!=0 or plan.get('control_dt')!=.1 or
+            plan.get('gpu_uuid')!='GPU-87736b57-143b-db07-62c0-3ab60b4165d8'):
         raise ValueError('Wrong task/GPU/time protocol')
     if plan.get('mode')not in ('prerequisites','reference')or type(plan.get('seed'))is not int or plan['seed']<0:
         raise ValueError('Invalid native mode or new seed')
@@ -81,7 +82,12 @@ def verify_plan(plan,repo):
         if digest(plan[key]['path'])!=plan[key]['sha256']:raise ValueError('Frozen '+key+' changed')
     if {row.get('role')for row in plan.get('external_native_inputs',[])}!={'humanoid_urdf','humanoid_motion','dataset'}:
         raise ValueError('Missing exact native rig/motion/scaffold input pins')
+    runtime_values=json.loads(Path(plan['runtime']['path']).read_text(encoding='utf-8'))
+    if len(plan['external_native_inputs'])!=3:
+        raise ValueError('Exactly three distinct native input roles required')
     for row in plan['external_native_inputs']:
+        if Path(runtime_values[row['role']]).resolve()!=Path(row['path']):
+            raise ValueError('Current runtime role no longer resolves to its frozen native target: '+row['role'])
         if digest(row['path'])!=row['sha256']:raise ValueError('Native dependency changed: '+row['role'])
     if Path(plan['output']).exists():raise FileExistsError('Earlier run output already exists')
     if plan['mode']=='reference':

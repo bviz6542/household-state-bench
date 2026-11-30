@@ -23,6 +23,10 @@ def main():
     parser.add_argument('--chop-seconds', type=float, default=4.)
     parser.add_argument('--cook-seconds', type=float, default=8.)
     parser.add_argument('--setup-only', action='store_true')
+    parser.add_argument('--bird-camera', default='original', choices=['original', 'fixed_public_v1'],
+                        help='Optional setup-time fixed camera selected using public geometry only')
+    parser.add_argument('--stove-closeup-qa', action='store_true',
+                        help='Separate fixed stove camera for operator QA, never a model image')
     args = parser.parse_args()
     if not all(math.isfinite(x) and x > 0 for x in (args.seconds,args.wash_seconds,args.chop_seconds,args.cook_seconds)):
         raise ValueError('Use finite positive native-time limits and authored durations')
@@ -71,7 +75,8 @@ def main():
         source_sha256=hashes, runtime=json.loads(Path(args.runtime).read_text()),
         asset_manifest_sha256=hashlib.sha256((Path(args.assets) / 'manifest.json').read_bytes()).hexdigest(),
         timings=dict(wash=args.wash_seconds, chop=args.chop_seconds, cook=args.cook_seconds, control_dt=.1),
-        setup_only=args.setup_only, max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,
+        setup_only=args.setup_only, bird_camera=args.bird_camera, stove_closeup_qa=args.stove_closeup_qa,
+        max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,
         pid=os.getpid(), implementation='scripted_kinematic_native_reference')
     (out / 'execution_freeze.json').write_text(json.dumps(freeze, indent=2))
     sys.path.insert(0, str(repo / 'src'))

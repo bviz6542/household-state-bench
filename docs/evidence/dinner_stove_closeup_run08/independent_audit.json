@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checks": {
+    "result_complete": true,
+    "exact_three_prepared": true,
+    "exact_same_id_pot_membership": true,
+    "final_current_native_state": true,
+    "actual_cooking_stove_checks": true,
+    "three_same_tick_views": true,
+    "metadata_continuity": true,
+    "full_video_decode": true,
+    "frozen_sources_preserved": true,
+    "owned_native_cleanup": true
+  },
+  "check_count": 10,
+  "decoded_frames": 829,
+  "continuity": {
+    "status": "METADATA_CONTINUITY_PASS",
+    "actual_frames": 799,
+    "final_hold_frames": 30,
+    "first_tick": 0,
+    "last_tick": 798,
+    "native_start_seconds": 0.0,
+    "native_stop_seconds": 79.79999999999946,
+    "raw_capture_and_ACK_truth_verified": false
+  },
+  "scenario": "dinner_preparation_v4",
+  "seed": 104620011,
+  "native_reference_only": true,
+  "model_requests": 0,
+  "training_steps": 0,
+  "scope": "Native final evidence, stored camera/tick continuity, source hashes and full encoded frame count; not per-pixel source-to-codec equivalence or contact physics."
+}

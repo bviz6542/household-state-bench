@@ -1,0 +1,28 @@
+{
+  "seed": 104610072,
+  "private_policy": "private_priority_02",
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "CUDA_VISIBLE_DEVICES": "0",
+  "model_source": {
+    "path": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/download_provenance.json",
+    "sha256": "88379c91fb372e07f5e76649b01edba5011d3c7e68b104e5d60246956fd76227",
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "model_root": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
+  },
+  "reference_audit": "/home/users/junwoojung/household-state-bench/outputs/family_reference_run08/independent_audit.json",
+  "reference_audit_sha256": "b6ccf23df105980e654e4ebe917c57ba8eb9eeb60174f383ede64ea8d6a7ce86",
+  "observation_condition": "native_state_diagnostic",
+  "public_protocol_version": "v5",
+  "max_seconds": 500.0,
+  "max_decisions": 64,
+  "observation_assistance": "PRIVILEGED_NATIVE_CURRENT_STATE_ASSISTANCE",
+  "wait_seconds": 1.0,
+  "inference_native_time": "paused",
+  "private_policy_is_model_input": false,
+  "frozen_before_first_physics_tick": true,
+  "three_images": "bird,human,robot",
+  "candidate_mask": "complete static grammar; no private GT filtering"
+}

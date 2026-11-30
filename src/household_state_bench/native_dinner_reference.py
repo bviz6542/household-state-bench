@@ -475,11 +475,32 @@ def _execute(args):
         return True
 
     from .dinner_visualization import DinnerRecorder
+    public_stations={key:list(stations[source]) for key,source in (
+        ('fridge','fridge'),('input_counter','input_counter'),('sink','sink'),
+        ('chopping_board','chopping_board'),('stove','pot'),('cupboard','storage'),('dining_table','dining_table'))}
+    public_camera_geometry=None
+    use_fixed_bird=getattr(args,'bird_camera','original') == 'fixed_public_v1'
+    use_stove_closeup=getattr(args,'stove_closeup_qa',False)
+    if use_fixed_bird or use_stove_closeup:
+        # One actual native dining support, with all eight transformed bounds
+        # corners. Contents points use the public asset plane at setup, never a
+        # workflow readiness/progress flag or future human action.
+        transform=dining_rec.get_global_transform(sim)
+        lower,upper=dining_rec.bounds.min,dining_rec.bounds.max
+        corners=[list(transform.transform_point(mn.Vector3(x,y,z)))
+                 for x in (lower[0],upper[0]) for y in (lower[1],upper[1]) for z in (lower[2],upper[2])]
+        plane=[(0.,float(pot_food.surface_y),0.)]+[
+            (.075*math.cos(i*math.pi/4),float(pot_food.surface_y),.075*math.sin(i*math.pi/4))
+            for i in range(8)]
+        public_camera_geometry=dict(station_anchors=public_stations,
+            dining_receptacles=[dict(id=dining_rec.unique_name,world_corners=corners)],
+            pot_contents_points=[list(pot.transformation.transform_point(mn.Vector3(point))) for point in plane],
+            pot_native_id=int(pot.object_id))
     recorder= DinnerRecorder(sim, objects, jobs, workflow, out, args.repo,
         ingredients=ingredients, settings=settings, containers=containers,
-        public_static_stations={key:list(stations[source]) for key,source in (
-            ('fridge','fridge'),('input_counter','input_counter'),('sink','sink'),
-            ('chopping_board','chopping_board'),('stove','pot'),('cupboard','storage'),('dining_table','dining_table'))})
+        public_static_stations=public_stations,
+        fixed_bird_geometry=public_camera_geometry if use_fixed_bird else None,
+        stove_closeup_geometry=public_camera_geometry if use_stove_closeup else None)
     def frame(final_hold=False,record=False):
         return recorder.capture(tick=tick, final_hold=final_hold,record=record)
 

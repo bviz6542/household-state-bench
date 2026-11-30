@@ -33,7 +33,10 @@ remains `native_ready=false`. The [image-based Qwen pilot](docs/family_qwen_pilo
 completed 192 calls and 0/3 tasks; a separate [privileged current-state diagnostic](docs/family_native_state_diagnostic_v2_results.md)
 also completed 192 calls and 0/3 tasks. No training occurred. A new
 [public-mechanics control](docs/family_public_rules_v1_results.md) also completed
-192 calls and 0/3 tasks. Together these are 576 evaluation calls, zero training;
+192 calls and 0/3 tasks. The [joint rules/current-state control](docs/family_joint_information_v1_results.md)
+completed another 192 calls and 0/3 tasks; its first episode delivered two bags,
+which is partial progress, not task success. The four conditions total 768
+evaluation calls and twelve decision-limit failures, with zero training;
 they are small diagnostic pilots, not general benchmark estimates.
 Six additional [selected-frame state queries](docs/family_observation_probe_v1_results.md)
 returned responses, all rejected by the strict JSON format rule. Their raw bag
@@ -96,7 +99,12 @@ The separate [dinner v4 workflow](docs/dinner_preparation.md) now has a complete
 primary-policy scripted reference: three ingredients washed, chopped and added,
 the same pot delivered and eight dining objects supported, 79.8 native seconds,
 829 decoded frames and ten independent checks. Dinner VLM/training runs remain
-zero; observable cooking completion and the model interface are still being prepared.
+zero. The [raw cooking-cue review](docs/dinner_raw_cue_run05_observation.md)
+found insufficient visibility; a [setup-only fixed-camera search](docs/dinner_camera_selection_run06.md)
+passed no candidates. An [additional fixed stove source](docs/dinner_stove_closeup_run07_08.md)
+shows the change in operator QA, but is not in the model triplet yet.
+The separate [twelve-action model client/input contract](docs/dinner_qwen_protocol.md)
+is CPU-tested source preparation, with native model integration still pending.
 
 ## Preserved final-state contract (`--legacy`)
 

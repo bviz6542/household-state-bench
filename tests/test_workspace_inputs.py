@@ -1,0 +1,129 @@
+import ast
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import uuid
+from contextlib import contextmanager
+import unittest
+
+from PIL import Image
+from household_state_bench.workspace_inputs import export_input
+
+REPO=Path(__file__).resolve().parents[1]
+
+
+@contextmanager
+def temporary_directory():
+    # Default mkdir inherits the workspace ACL. tempfile's private Windows ACL
+    # is inaccessible to this desktop sandbox, even inside the writable tree.
+    path=REPO/'build/workspace_cpu_tests'/uuid.uuid4().hex
+    path.mkdir(parents=True)
+    try:yield path
+    finally:
+        if not path.resolve().is_relative_to((REPO/'build/workspace_cpu_tests').resolve()):
+            raise RuntimeError('Test cleanup escaped its workspace')
+        shutil.rmtree(path)
+
+
+class WorkspaceInputTests(unittest.TestCase):
+    def views(self):
+        return dict(frames={n:Image.new('RGB',(80,60),'white')for n in ('bird','human','robot')},
+                    projected_labels=[dict(key='laptop',label='future_secret_do_not_copy',current_state='READY',
+                                           on_screen=True,x=25,y=25)])
+
+    def test_own_neutral_protocol_exact_three_images_no_family_or_dynamic_secret(self):
+        with temporary_directory()as tmp:
+            out=Path(tmp)/'sample'
+            metadata=export_input(REPO,out,self.views(),dict(tick=4,native_time_seconds=.4,
+                captions=['PRIVATE_FUTURE_SECRET'],robot_action='WAIT',human_action='WORK prepare_laptop'))
+            prompt=(out/'prompt.txt').read_text()
+            self.assertEqual(metadata['image_order'],['bird','human','robot'])
+            self.assertEqual(len(metadata['model_images']),3)
+            self.assertNotIn('PRIVATE_FUTURE_SECRET',prompt)
+            self.assertNotIn('future_secret_do_not_copy',json.dumps(metadata))
+            self.assertNotIn('SUPPLY_ITEM',prompt)
+            self.assertIn('MOVE usb_cable cable_storage',prompt)
+            self.assertFalse(metadata['model_request_sent'])
+            self.assertEqual(metadata['tick'],4)
+
+    def test_raw_vision_images_identical_and_output_cannot_overwrite(self):
+        with temporary_directory()as tmp:
+            out=Path(tmp)/'sample';views=self.views();current=dict(tick=0,native_time_seconds=0.)
+            m=export_input(REPO,out,views,current,'raw_vision')
+            self.assertEqual(m['raw_images'],m['model_images'])
+            with self.assertRaises(FileExistsError):export_input(REPO,out,views,current)
+
+    def test_private_nested_field_rejected_not_sanitized_by_name(self):
+        with temporary_directory()as tmp:
+            with self.assertRaises(ValueError):
+                export_input(REPO,Path(tmp)/'sample',self.views(),dict(tick=0,native_time_seconds=0.,human_plan=['laptop']))
+
+    def test_selected_asset_bytes_and_configs_match_pinned_originals(self):
+        inventory=json.loads((REPO/'assets/workspace_relocation_v2.json').read_text())
+        self.assertEqual(inventory['logical_instances'],9)
+        self.assertEqual(len(inventory['assets']),8)
+        for row in inventory['assets']:
+            for field,digest in [('mesh','mesh_sha256'),('object_config','config_sha256'),('source_record','source_sha256')]:
+                self.assertEqual(hashlib.sha256((REPO/row[field]).read_bytes()).hexdigest(),row[digest])
+        desk=next(r for r in inventory['assets']if r['id']=='desk')
+        self.assertIn('family_reference_context_v1',desk['mesh'])
+
+    def test_new_native_sources_parse_as_native39_and_have_no_top_level_native_imports(self):
+        for path in list((REPO/'src/household_state_bench').glob('workspace_*.py'))+list((REPO/'scripts').glob('run_workspace_*.py')):
+            tree=ast.parse(path.read_text(encoding='utf-8'),feature_version=(3,9))
+            for node in tree.body:
+                if isinstance(node,ast.Import):
+                    self.assertTrue(all(n.name not in ('torch','habitat_sim','magnum')for n in node.names))
+                if isinstance(node,ast.ImportFrom):self.assertNotIn(node.module,('torch','habitat_sim','magnum'))
+
+    def test_seed_gate_rejects_wrong_sha_consumed_and_unsafe_evidence(self):
+        spec=importlib.util.spec_from_file_location('workspace_entry',REPO/'scripts/run_workspace_reference.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with temporary_directory()as tmp:
+            root=Path(tmp);p=root/'seed.json';p.write_text('{}')
+            with self.assertRaises(ValueError):module.seed_gate(p,'0'*64,1,root)
+            value=dict(kind='household_state_bench.seed_inventory',status='UNUSED_SEED_CONFIRMED',candidate_seed=1,
+                       inventory_scope='local_and_remote_owned_project_records',remote_inventory_completed=True,
+                       consumed_seeds=[1],protected_seeds=[],evidence={})
+            p.write_text(json.dumps(value))
+            with self.assertRaises(ValueError):module.seed_gate(p,hashlib.sha256(p.read_bytes()).hexdigest(),1,root)
+            value['consumed_seeds']=[];value['evidence']={k:dict(path='../outside',sha256='0'*64)for k in ('local','remote')}
+            p.write_text(json.dumps(value))
+            with self.assertRaises(ValueError):module.seed_gate(p,hashlib.sha256(p.read_bytes()).hexdigest(),1,root)
+
+    def test_evidence_checker_requires_cleanup_work_and_uncut_raw_frames(self):
+        from household_state_bench.workspace_evidence import audit_reference
+        from household_state_bench.workspace_workflow import ITEMS,WORK_ITEM,DESTINATIONS
+        with temporary_directory()as root:
+            def put(name,value):(root/name).write_text(json.dumps(value),encoding='utf-8')
+            ids=dict(zip(ITEMS,range(10,14)))
+            obs=dict(native_ids=ids,held_by=dict.fromkeys(ITEMS,None),stable=dict.fromkeys(ITEMS,True),
+                     supports=dict(DESTINATIONS),both_hands_free=True)
+            result=dict(status='COMPLETE',success=True,model_calls=0,optimizer_steps=0,observation=obs,
+                        state=dict(claims={},work=None),current_native_ids_unchanged=True,tick=1,video_frames=22)
+            put('result.json',result)
+            put('events.json',[dict(type=kind,item=k,native_id=ids[k],success=True)
+                               for kind in ('grasp_ACK','release_ACK')for k in ITEMS])
+            put('private_workflow_events.json',[dict(event='work_commit_ACK',kind=k,item=v,native_id=ids[v],
+                success=True,elapsed=1.,duration=1.)for k,v in WORK_ITEM.items()])
+            put('native_work_samples.json',[dict(hand_errors_m=[.01,.01],joints=[n])for n in (0,1)])
+            for name in ('initial_layout_audit.json','final_layout_audit.json'):put(name,dict(conservative_visual_AABB_overlaps=[]))
+            put('owned_cleanup.json',dict(owned_environment_closed=True))
+            rows=[]
+            for name in ('bird','human','robot'):
+                path=root/(name+'.png');Image.new('RGB',(4,4),'white').save(path)
+                rows.append(dict(view=name,path=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+            records=[dict(tick=t,final_hold=False,same_tick_native_time=True,raw_images=rows)for t in (0,1)]
+            records += [dict(tick=1,final_hold=True,same_tick_native_time=True,raw_images=rows)for _ in range(20)]
+            (root/'frame_metadata.jsonl').write_text('\n'.join(map(json.dumps,records)))
+            self.assertFalse(audit_reference(root)['failures'])
+            # A saved successful label must not hide missing physical cleanup.
+            result['observation']['supports']['usb_cable']='old_desk';put('result.json',result)
+            self.assertIn('Current release/support including cable storage failed',audit_reference(root)['failures'])
+            (root/'bird.png').write_bytes(b'changed')
+            self.assertIn('Raw image bytes differ',audit_reference(root)['failures'])
+
+
+if __name__=='__main__':unittest.main()

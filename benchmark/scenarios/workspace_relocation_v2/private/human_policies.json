@@ -1,0 +1,25 @@
+{
+  "schema": "workspace_private_adaptive_policies_v2",
+  "model_input": false,
+  "policies": {
+    "prepare_first": [
+      "prepare the in-use laptop",
+      "install any arrived appropriate device using private tie order",
+      "perform typing when all setup ACKs hold",
+      "transport unclaimed ready devices or cleaned-up cable when no work is currently enabled"
+    ],
+    "available_peripheral": [
+      "prefer actual arrived mouse/keyboard work when enabled",
+      "prepare laptop when no such released arrival exists",
+      "use other available work instead of waiting for hidden item"
+    ],
+    "transport_when_free": [
+      "prepare laptop",
+      "personally carry released prepared laptop if not claimed",
+      "otherwise perform any enabled arrived-device work",
+      "transport remaining ready/cleanup props when free"
+    ]
+  },
+  "invalid_or_missing_prerequisite": "Observed native WAIT/failure; intent query alone executes/logs no action.",
+  "no_future_sequence_to_model": true
+}

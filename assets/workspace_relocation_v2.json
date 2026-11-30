@@ -1,0 +1,116 @@
+{
+  "schema": "workspace_original_assets_v2",
+  "logical_instances": 9,
+  "unique_templates": 8,
+  "laptop_representation": "one open rigid laptop, same nativeID throughout; no physical lid/hinge",
+  "native_attribute_policy": {
+    "compute_COM_from_shape": false,
+    "com": [
+      0,
+      0,
+      0
+    ],
+    "margin_m": 0.001,
+    "mass": "PRESERVE_NATIVE_TEMPLATE_VALUE"
+  },
+  "assets": [
+    {
+      "id": "laptop_open",
+      "mesh": "assets/payloads/workspace_relocation_v2/objects/laptop_open/mesh.glb",
+      "object_config": "assets/payloads/workspace_relocation_v2/objects/laptop_open/laptop_open.object_config.json",
+      "source_record": "assets/sources/workspace_relocation_v2/laptop_open.json",
+      "license": "CC0-1.0",
+      "mesh_sha256": "3e7cfa3f8fdc9050fc08838aeffc0c443de7bf9e2afb53abb9c4d7aee3e8eb66",
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "source_sha256": "003a71bd74c732496f6122aef835256c770997669fb7e206bb59a3dc2c554547",
+      "instance_count": 1,
+      "scale_unchanged": true
+    },
+    {
+      "id": "keyboard",
+      "mesh": "assets/payloads/home_workspace_assets_v2/objects/keyboard/mesh.glb",
+      "object_config": "assets/payloads/home_workspace_assets_v2/objects/keyboard/keyboard.object_config.json",
+      "source_record": "assets/sources/home_workspace_assets_v2/keyboard.json",
+      "license": "CC0-1.0",
+      "mesh_sha256": "2226a060685e27e2bb4aa31dcdb9b78871d7c975ded15cd0a86df2110cb34a39",
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "source_sha256": "3a061c89dfa245f835a1344a4c2f02cd0017dc6d69188b3efe55050929857e00",
+      "instance_count": 1,
+      "scale_unchanged": true
+    },
+    {
+      "id": "mouse",
+      "mesh": "assets/payloads/home_workspace_assets_v2/objects/mouse/mesh.glb",
+      "object_config": "assets/payloads/home_workspace_assets_v2/objects/mouse/mouse.object_config.json",
+      "source_record": "assets/sources/home_workspace_assets_v2/mouse.json",
+      "license": "CC0-1.0",
+      "mesh_sha256": "f03d3331ef418d6787beb4e6d371778e6601948f6b87ceccf4a2c4bb087653bf",
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "source_sha256": "36a874ad5a8ffd741a3649b7fa8f030362e18e62c491682097cace9f41f2b1dc",
+      "instance_count": 1,
+      "scale_unchanged": true
+    },
+    {
+      "id": "monitor",
+      "mesh": "assets/payloads/home_workspace_assets_v2/objects/monitor/mesh.glb",
+      "object_config": "assets/payloads/home_workspace_assets_v2/objects/monitor/monitor.object_config.json",
+      "source_record": "assets/sources/home_workspace_assets_v2/monitor.json",
+      "license": "CC0-1.0",
+      "mesh_sha256": "e385213fd3f2fe8c0a9c2dd2238c674426baa1396110a4475c90f38009e4aa11",
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "source_sha256": "4a97df6781aff77acf823b6bb03a9a061990b29b60dcc7955c2c4eecf5ad5a5c",
+      "instance_count": 1,
+      "scale_unchanged": true
+    },
+    {
+      "id": "usb_dock",
+      "mesh": "assets/payloads/home_workspace_assets_v2/objects/usb_dock/mesh.glb",
+      "object_config": "assets/payloads/home_workspace_assets_v2/objects/usb_dock/usb_dock.object_config.json",
+      "source_record": "assets/sources/home_workspace_assets_v2/usb_dock.json",
+      "license": "CC0-1.0",
+      "mesh_sha256": "05a9086d3d0c13fdd15f5198e225786fe7fb8be6b4ff76f63e674aedeeb38c41",
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "source_sha256": "363390c897bdedd269a7b7de067900c43c50da1b72a2ecc701c0e501b85acf57",
+      "instance_count": 1,
+      "scale_unchanged": true
+    },
+    {
+      "id": "usb_cable",
+      "mesh": "assets/payloads/home_workspace_assets_v2/objects/usb_cable/mesh.glb",
+      "object_config": "assets/payloads/home_workspace_assets_v2/objects/usb_cable/usb_cable.object_config.json",
+      "source_record": "assets/sources/home_workspace_assets_v2/usb_cable.json",
+      "license": "CC0-1.0",
+      "mesh_sha256": "36afd473bff4f250c0b62958899b75fa0de0dbb0a039fb2f23a763a6c3d5f544",
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "source_sha256": "9d05a18ca8a9257fce3a106053191b207b83b6354b2ff59f3d35df8d604dfb72",
+      "instance_count": 1,
+      "scale_unchanged": true
+    },
+    {
+      "id": "desk",
+      "mesh": "assets/payloads/family_reference_context_v1/objects/ready_table/mesh.glb",
+      "object_config": "assets/payloads/family_reference_context_v1/objects/ready_table/ready_table.object_config.json",
+      "source_record": "assets/sources/family_reference_context_v1/ready_table.json",
+      "license": "CC0-1.0",
+      "mesh_sha256": "97a187bfa080fb67399ebc84e0611c79c1bee86d2152cc72d5b06bdabe956022",
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "source_sha256": "1e73282c0ef156063575f2b8f9dc218b391d2f02fffb69d078e717cb906d2f55",
+      "instance_count": 2,
+      "scale_unchanged": true
+    },
+    {
+      "id": "chair",
+      "mesh": "assets/payloads/family_reference_context_v1/objects/packing_chair/mesh.glb",
+      "object_config": "assets/payloads/family_reference_context_v1/objects/packing_chair/packing_chair.object_config.json",
+      "source_record": "assets/sources/family_reference_context_v1/packing_chair.json",
+      "license": "CC0-1.0",
+      "mesh_sha256": "f2b784dc49637022d0000bfb82c622cbccf3294ee96ed6f8d3eeab0240f64daf",
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "source_sha256": "32bba33b331e0c6f1705fdc5e686b551a090ded461de62c10b259186b561096b",
+      "instance_count": 1,
+      "scale_unchanged": true
+    }
+  ],
+  "new_downloads": 0,
+  "rights": "CC0-1.0; per-asset original source evidence and embedded GLB notices retained."
+}

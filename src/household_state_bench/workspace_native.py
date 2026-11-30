@@ -1,0 +1,569 @@
+"""Task-owned native workspace reference. Explicit run only; no top-level native imports.
+
+Navigation/standing-FK patterns preserve the historical313tick prototype, but
+this version has one continuous laptopID, task-owned ACK FSM and physical cable
+cleanup. No OS/electricity/hinge/force contact or learned human work is simulated.
+"""
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+import shutil
+
+
+class WorkspaceWorld:
+    def __init__(self, repo, runtime_path, out, seed, private_policy='prepare_first', max_seconds=180):
+        import numpy as np
+        import magnum as mn
+        import habitat_sim as hs
+        from .native_runtime_adapter import build_scene_survey_dataset, write_survey_dataset, initialize_native_scene
+        from .family_visualization import capture_native_views, compose_frame
+        from .workspace_pose import controller, _merge_pose, _measure_hands
+        from .workspace_workflow import WorkspaceWorkflow, ITEMS
+        self.np, self.mn, self.hs = np, mn, hs
+        self.repo, self.out = Path(repo).resolve(), Path(out).resolve()
+        self.out.mkdir(parents=True, exist_ok=False)
+        (self.out/'snapshots').mkdir()
+        self.tick, self.dt, self.frames, self.max_seconds = 0, .1, 0, float(max_seconds)
+        self.jobs, self.events, self.pose_records, self.visualizers, self.walk_samples = {}, [], [], {}, []
+        self.work_samples=[]
+        self.pose, self.work_targets, self.error, self.writer = None, None, None, None
+        self.work_motion = None
+        self.capture_views, self.compose = capture_native_views, compose_frame
+        self.merge_pose, self.measure_hands = _merge_pose, _measure_hands
+        self.flow = WorkspaceWorkflow(private_policy)
+        self.inventory = json.loads((self.repo/'assets/workspace_relocation_v2.json').read_text())
+        self.asset_rows = {r['id']:r for r in self.inventory['assets']}
+        source_paths = ['src/household_state_bench/workspace_native.py',
+                        'src/household_state_bench/workspace_pose.py',
+                        'src/household_state_bench/workspace_workflow.py',
+                        'src/household_state_bench/workspace_inputs.py',
+                        'src/household_state_bench/workspace_evidence.py',
+                        'scripts/run_workspace_reference.py',
+                        'scripts/run_workspace_audit.py',
+                        'src/household_state_bench/native_runtime_adapter.py',
+                        'src/household_state_bench/family_visualization.py',
+                        'src/household_state_bench/family_navigation.py',
+                        'vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py',
+                        'benchmark/definitions/private_tasks.json', 'assets/workspace_relocation_v2.json',
+                        'benchmark/scenarios/workspace_relocation_v2/definition.json',
+                        'benchmark/scenarios/workspace_relocation_v2/motion_bindings.json',
+                        'benchmark/scenarios/workspace_relocation_v2/inference_protocol.json',
+                        'benchmark/scenarios/workspace_relocation_v2/private/human_policies.json']
+        self.source_freeze = []
+        for relative in source_paths:
+            p = self.repo/relative
+            if not p.is_file():
+                raise FileNotFoundError('Required source closure missing: '+relative)
+            target = self.out/'source_snapshot'/relative
+            target.parent.mkdir(parents=True, exist_ok=True);shutil.copyfile(p, target)
+            self.source_freeze.append(dict(path=relative, sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+        asset_freeze = []
+        for row in self.inventory['assets']:
+            for field, digest_key in [('mesh','mesh_sha256'),('object_config','config_sha256'),('source_record','source_sha256')]:
+                p = self.repo/row[field]
+                actual = hashlib.sha256(p.read_bytes()).hexdigest()
+                if actual != row[digest_key]:raise RuntimeError('Pinned asset differs: '+row[field])
+                asset_freeze.append(dict(path=row[field], sha256=actual))
+        self.write('run_config.json',dict(seed=int(seed),private_policy=private_policy,
+            source_snapshot=self.source_freeze, asset_files=asset_freeze,
+            stage='NEW_SCRIPTED_KINEMATIC_WORKSPACE_REFERENCE', model_calls=0, training_steps=0,
+            one_laptop_native_ID_entire_run=True, physical_hinge_OS_plug_simulation=False,
+            attribute_policy=self.inventory['native_attribute_policy']))
+        definition=json.loads((self.repo/'benchmark/scenarios/workspace_relocation_v2/definition.json').read_text())
+        if definition['work_threshold_seconds']!=self.flow.durations:
+            raise ValueError('Definition/runtime work thresholds differ')
+        self.runtime = json.loads(Path(runtime_path).read_text())
+        self.runtime['output'], self.runtime['object_template_dirs'] = str(self.out), []
+        self.write('runtime_paths.json', self.runtime)
+        self.write('runtime_input_freeze.json',dict(runtime_file_sha256=hashlib.sha256(Path(runtime_path).read_bytes()).hexdigest(),
+            files=[dict(role=role,path=self.runtime[role],sha256=hashlib.sha256(Path(self.runtime[role]).read_bytes()).hexdigest())
+                   for role in ('dataset','humanoid_urdf','humanoid_motion')],
+            limit='Scene configuration SHA is measured by initializer. No claim of whole-scene closure rehash or model payload hash.'))
+        with gzip.open(self.runtime['dataset'],'rt') as stream:source=json.load(stream)
+        episode_id = 'survey_workspace_reference_'+str(seed)
+        scaffold=build_scene_survey_dataset(source,'9502',episode_id)
+        dataset=self.out/'scene_scaffold.json.gz';write_survey_dataset(dataset,scaffold)
+        self.init_audit={}
+        self.env,_,self.episode=initialize_native_scene(self.runtime,dataset,episode_id,int(seed),self.out,
+                                                       initialization_audit=self.init_audit)
+        self.sim=self.env.sim;self.rom=self.sim.get_rigid_object_manager()
+        from habitat_llm.agent.env.evaluation.predicate_wrappers import SimBasedPredicates
+        self.predicate=SimBasedPredicates
+        self.walk=controller(self.env,1)
+        task_doc=json.loads((self.repo/'benchmark/definitions/private_tasks.json').read_text())
+        task=next(t for t in task_doc if t['case_id']=='9502')
+        self.furniture={f['id']:f for f in task['locations']}
+        self.hidden_furniture=[]
+        for name in ('table_10','table_32','chair_33','chair_34','chair_35','chair_36'):
+            handle=self.furniture[name]['handles'][0];obj=self.rom.get_object_by_handle(handle)
+            if obj is None:raise RuntimeError('Declared replacement furniture missing: '+name)
+            self.hidden_furniture.append(dict(name=name,native_id=int(obj.object_id),before_transform=np.asarray(obj.transformation).tolist()))
+            obj.motion_type=hs.physics.MotionType.KINEMATIC;obj.collidable=False
+            obj.translation=mn.Vector3(0,-1200-len(self.hidden_furniture),0)
+        self.spawn_audit=[]
+        self.desks={k:self.spawn('desk',k)for k in ('old_desk','new_desk')}
+        self.centers={'old_desk':np.asarray([-6.81024,.001,-7.67095]),'new_desk':np.asarray([-2.88099,.001,-2.06221])}
+        if any(list(self.centers[k])!=definition['source_layout'][k]for k in self.centers):
+            raise ValueError('Definition/runtime desk layout differs')
+        self.tops={}
+        for name,obj in self.desks.items():
+            obj.translation=mn.Vector3(self.centers[name]);self.tops[name]=float(obj.translation[1]+obj.collision_shape_aabb.max[1])
+            obj.motion_type=hs.physics.MotionType.STATIC
+            if float(np.max(np.abs(np.asarray(obj.translation)-self.centers[name])))>1e-5:raise RuntimeError('Desk pose ignored')
+        self.chair=self.spawn('chair','workspace_chair');self.chair.translation=mn.Vector3(-4.10,.002,-2.80)
+        self.chair.rotation=mn.Quaternion.rotation(mn.Rad(math.pi/2),mn.Vector3.y_axis());self.chair.motion_type=hs.physics.MotionType.STATIC
+        self.items={k:self.spawn('laptop_open'if k=='laptop'else k,k)for k in ITEMS}
+        self.initial_ids={k:int(o.object_id)for k,o in self.items.items()}
+        self.flow.bind(self.initial_ids)
+        self.anchors={'old_desk':{'laptop':(-.29,.10),'keyboard':(.15,-.22),'mouse':(.51,-.22),'usb_cable':(.48,.17)},
+                      'new_desk':{'laptop':(-.29,.08),'keyboard':(.15,-.22),'mouse':(.51,-.22),'usb_cable':(.50,-.06)}}
+        self.last_placed={}
+        for key in ITEMS:self.place_item(key,'old_desk')
+        self.context={'monitor':self.spawn('monitor','monitor'),'usb_dock':self.spawn('usb_dock','usb_dock')}
+        self.place_at(self.context['monitor'],'new_desk',(.29,.12),math.pi)
+        self.place_at(self.context['usb_dock'],'new_desk',(-.58,-.20),math.pi)
+        settings=hs.NavMeshSettings();settings.set_defaults()
+        settings.agent_radius,settings.agent_height,settings.agent_max_climb=.25,1.5,.20
+        settings.include_static_objects=True
+        if not self.sim.recompute_navmesh(self.sim.pathfinder,settings):raise RuntimeError('Custom layout navmesh failed')
+        self.set_ground(1,self.route(1,self.focus('prepare_laptop'))[-1],self.focus('prepare_laptop'))
+        self.set_ground(0,self.route(0,self.items['keyboard'].translation)[-1],self.items['keyboard'].translation)
+        self.font=next((p for directory in ('/usr/share/fonts','/usr/local/share/fonts')for p in Path(directory).rglob('*')
+                       if p.suffix.lower()in('.ttf','.otf','.ttc')and any(s in p.name.lower()for s in('notosanscjk','nanumgothic','notosanskr'))),None)
+        self.metadata=(self.out/'frame_metadata.jsonl').open('x',encoding='utf-8')
+        initial=self.observation()
+        if any(initial['supports'][k]!='old_desk'or not initial['stable'][k]for k in ITEMS):raise RuntimeError('Initial released support failed')
+        self.flow.validate(initial)
+        self.initial_layout=self.layout_audit()
+        self.write('initial_layout_audit.json',self.initial_layout)
+        if self.initial_layout['conservative_visual_AABB_overlaps']:raise RuntimeError('Initial movable/context mesh AABBs overlap')
+        self.write('initial_geometry.json',dict(initialization=self.init_audit,objects=self.object_audit(),
+            spawn=self.spawn_audit,hidden_original_furniture=self.hidden_furniture,centers={k:v.tolist()for k,v in self.centers.items()},
+            tops=self.tops,source_episode_membership='empty scaffold; task-specific reference FSM, not official PARTNR scoring'))
+
+    def spawn(self,key,instance):
+        row=self.asset_rows[key];manager=self.sim.get_object_template_manager()
+        ids=manager.load_configs(str(self.repo/row['object_config']))
+        if not ids:raise RuntimeError('Missing native template '+key)
+        attr=manager.get_template_by_id(ids[0])
+        before=dict(com=list(attr.com),compute_COM_from_shape=bool(attr.compute_COM_from_shape),mass=float(attr.mass),margin=float(attr.margin))
+        # Explicit frozen policy preserves original author frame/scale. Mass is
+        # not overridden; both original and effective values are recorded.
+        attr.compute_COM_from_shape=False;attr.com=self.mn.Vector3(0,0,0);attr.margin=.001
+        template=manager.register_template(attr,'workspace_v2_'+instance)
+        obj=self.rom.add_object_by_template_id(template);obj.motion_type=self.hs.physics.MotionType.KINEMATIC
+        self.spawn_audit.append(dict(instance=instance,asset=key,native_id=int(obj.object_id),before_attributes=before,
+            after_attributes=dict(com=list(attr.com),compute_COM_from_shape=False,mass=float(attr.mass),margin=float(attr.margin)),
+            visual_aabb=[list(obj.aabb.min),list(obj.aabb.max)],collision_aabb=[list(obj.collision_shape_aabb.min),list(obj.collision_shape_aabb.max)]))
+        return obj
+
+    def place_at(self,obj,station,offset,yaw=0.):
+        q=self.mn.Quaternion.rotation(self.mn.Rad(yaw),self.mn.Vector3.y_axis())
+        obj.rotation=q
+        lo,hi=self.np.asarray(obj.collision_shape_aabb.min),self.np.asarray(obj.collision_shape_aabb.max)
+        # Author origins are bottom-centred and yaw does not change Y bounds.
+        p=self.centers[station].copy();p[0]+=offset[0];p[2]+=offset[1];p[1]=self.tops[station]-float(lo[1])+.002
+        obj.translation=self.mn.Vector3(p)
+        return p
+
+    def place_item(self,key,station):
+        physical='new_desk'if station=='cable_storage'else station
+        p=self.place_at(self.items[key],physical,self.anchors[physical][key],math.pi if physical=='new_desk'else 0.)
+        self.last_placed[key]=p.copy();return p
+
+    def supported(self,obj,station):
+        return bool(self.predicate.is_on_top(self.sim,[obj.handle],[self.desks[station].handle]).is_satisfied)
+
+    def observation(self):
+        supports,held,stable={},{},{}
+        for key,obj in self.items.items():
+            held[key]=self.holder(key)
+            support=None if held[key]else 'new_desk'if self.supported(obj,'new_desk')else 'old_desk'if self.supported(obj,'old_desk')else None
+            stable[key]=bool(held[key]is None and float(self.np.linalg.norm(self.np.asarray(obj.translation)-self.last_placed[key]))<=.10)
+            if key=='usb_cable'and support=='new_desk':
+                anchor=self.destination(key);delta=self.np.asarray(obj.translation)-anchor
+                if float(self.np.linalg.norm(delta[[0,2]]))<=.08:support='cable_storage'
+            supports[key]=support
+        reach=self.hand_distances()if self.pose else []
+        return dict(supports=supports,held_by=held,stable=stable,native_ids={k:int(o.object_id)for k,o in self.items.items()},
+            human_hands_free=not self.grasp(1).is_grasped,both_hands_free=all(not self.grasp(i).is_grasped for i in(0,1)),
+            human_reach_valid=bool(reach and max(reach)<=.12))
+
+    def destination(self,key):
+        p=self.centers['new_desk'].copy();p[0]+=self.anchors['new_desk'][key][0];p[2]+=self.anchors['new_desk'][key][1];p[1]=self.tops['new_desk'];return p
+
+    def object_audit(self):
+        return {k:dict(native_id=int(o.object_id),handle=o.handle,position=list(o.translation),
+                       transform=self.np.asarray(o.transformation).tolist(),holder=self.holder(k),
+                       old_support=self.supported(o,'old_desk'),new_support=self.supported(o,'new_desk'))for k,o in self.items.items()}
+
+    def layout_audit(self):
+        objects={**self.items,**self.context};boxes={}
+        for key,obj in objects.items():
+            points=[self.np.asarray(obj.transformation.transform_point(self.mn.Vector3(x,y,z)))
+                    for x in (obj.aabb.min[0],obj.aabb.max[0])
+                    for y in (obj.aabb.min[1],obj.aabb.max[1])for z in (obj.aabb.min[2],obj.aabb.max[2])]
+            boxes[key]=dict(min_world=self.np.min(points,axis=0).tolist(),max_world=self.np.max(points,axis=0).tolist())
+        overlaps=[];keys=list(boxes)
+        for i,a in enumerate(keys):
+            for b in keys[i+1:]:
+                extent=self.np.minimum(boxes[a]['max_world'],boxes[b]['max_world'])-self.np.maximum(boxes[a]['min_world'],boxes[b]['min_world'])
+                if self.np.all(extent>.003):overlaps.append([a,b])
+        return dict(boxes=boxes,conservative_visual_AABB_overlaps=overlaps,
+                    scope='Conservative visual geometry, not force/contact collision validation')
+
+    def apply_work_motion(self):
+        """Bounded authored hand-work interpolation; actual FK is checked after.
+
+        No keyboard/OS/connector events are simulated. Normalized native joint
+        quaternions avoid invalid linear quaternion interpolation.
+        """
+        if not self.work_motion:return
+        a,b=self.work_motion
+        alpha=.5-.5*math.cos(2*math.pi*float(self.sim.get_world_time())/.8)
+        joints=self.np.asarray(a)*(1-alpha)+self.np.asarray(b)*alpha
+        # Source skeleton stores four-value spherical joint positions. Resolve
+        # actual offsets/counts instead of assuming the whole vector is xyzw.
+        obj=self.actor(1).sim_obj
+        for link in obj.get_link_ids():
+            if int(obj.get_link_num_joint_pos(link))==4:
+                start=int(obj.get_link_joint_pos_offset(link));q=joints[start:start+4]
+                norm=float(self.np.linalg.norm(q))
+                if norm<1e-9:raise RuntimeError('Degenerate native work quaternion')
+                joints[start:start+4]=q/norm
+        self.pose.joints=joints.tolist();self.pose.apply()
+
+    def start_transport(self,uid,key):
+        if uid in self.jobs or self.grasp(uid).is_grasped:raise RuntimeError('Actor busy')
+        actor='human'if uid else 'robot';self.flow.claim(actor,key,self.observation())
+        self.jobs[uid]=dict(type='transport',key=key,phase='approach',points=self.route(uid,self.items[key].translation),held=False)
+        self.event('transport_started',actor=actor,item=key,native_id=int(self.items[key].object_id))
+
+    def advance_job(self,uid,job):
+        arrived=self.move_along(uid,job['points']);key=job['key']
+        if job.get('held'):
+            self.items[key].translation=self.actor(uid).ee_transform().translation
+            self.items[key].rotation=self.mn.Quaternion.rotation(self.mn.Rad(float(self.actor(uid).base_rot)),self.mn.Vector3.y_axis())
+        if not arrived:return False
+        if job['type']=='work_approach':
+            self.make_pose(job['work_kind']);self.flow.start_work(job['work_kind'],self.observation())
+            self.event('work_native_pose_started',kind=job['work_kind'],item=key,hand_errors_m=self.hand_distances())
+            return True
+        actor='human'if uid else 'robot';obj=self.items[key];gm=self.grasp(uid)
+        if job['phase']=='approach':
+            gm.snap_to_obj(obj.object_id,force=True)
+            actual=bool(gm.is_grasped and int(gm.snap_idx)==int(obj.object_id))
+            self.flow.ack_grasp(actor,key,int(obj.object_id),actual)
+            self.event('grasp_ACK',actor=actor,item=key,native_id=int(obj.object_id),success=actual)
+            job.update(phase='carry',held=True,points=self.route(uid,self.destination(key)));return False
+        gm.desnap(force=True)
+        station='cable_storage'if key=='usb_cable'else 'new_desk'
+        p=self.place_item(key,station);obs=self.observation()
+        self.flow.ack_release(actor,key,int(obj.object_id),obs)
+        self.event('release_ACK',actor=actor,item=key,native_id=int(obj.object_id),success=True,
+                   support=obs['supports'][key],position=p.tolist(),grasp_manager_empty=not gm.is_grasped)
+        return True
+
+    def schedule(self):
+        # Simultaneous choices are serialized as ordinary exclusive claims.
+        # The human can claim useful cleanup/transport when free; the robot is
+        # not banned from it and sees the resulting actual ownership.
+        if 1 not in self.jobs and not self.flow.work:
+            choice=self.flow.human_choice(self.observation())
+            if choice['kind']=='work':
+                self.jobs[1]=dict(type='work_approach',key=choice['item'],work_kind=choice['work_kind'],
+                    phase='approach_work',points=self.route(1,self.focus(choice['work_kind'])),held=False)
+            elif choice['kind']=='transport':self.start_transport(1,choice['item'])
+        if 0 not in self.jobs:
+            options=self.flow.help_set(self.observation())
+            if options[0]!=('WAIT',):self.start_transport(0,options[0][1])
+
+    def current_action(self,uid):
+        if uid==1 and self.flow.work:return 'WORK '+self.flow.work['kind']
+        job=self.jobs.get(uid)
+        if not job:return 'WAIT'
+        if job['type']=='work_approach':return 'NAVIGATE '+job['key']
+        return ('CARRY 'if job.get('held')else 'APPROACH ')+job['key']
+
+    def capture_now(self):
+        labels=[dict(key=k,label=k,world_point=list(o.translation))for k,o in {**self.items,**self.context}.items()]
+        labels += [dict(key=k,label=k,world_point=[self.centers[k][0],self.tops[k],self.centers[k][2]])for k in self.desks]
+        before=float(self.sim.get_world_time())
+        views=self.capture_views(self.sim,robot=self.actor_packet(0),human=self.actor_packet(1),
+            overhead=dict(eye=[-9.3,13.3,-2.0],target=[-9.3,.3,-1.99]),labels=labels,
+            human_work_target=self.np.mean(self.work_targets,axis=0).tolist()if self.work_targets else None,
+            visualizers=self.visualizers,occlusion_test=self.camera_clear,
+            resolutions={'bird':(900,1200),'robot':(400,776),'human':(400,776)})
+        self.visualizers=views['visualizers']
+        if float(self.sim.get_world_time())!=before:raise RuntimeError('Capture advanced native time')
+        return views
+
+    def render(self,snapshot=None,record=True,final_hold=False,export_sample=False):
+        from .workspace_inputs import export_input
+        views=self.capture_now()
+        current=dict(tick=int(self.tick),native_time_seconds=float(self.sim.get_world_time()),frame_id=int(self.frames),
+                     ack_id=len(self.events),robot_action=self.current_action(0),human_action=self.current_action(1),
+                     captions=[],current_objects=[],final_hold=bool(final_hold))
+        if export_sample:
+            export_input(self.repo,self.out/'model_input_samples'/snapshot,views,current,
+                         provenance=dict(camera_metadata=views['cameras'],ack_record_path='events.json'))
+        viewer=dict(current)
+        viewer['captions']=['Free shared table and resume at dedicated desk.',
+                            'Standing work is an authored kinematic abstraction.',
+                            'VIEWER ONLY: '+str(len(self.flow.completed_work))+'/5 work ACKs; cable '+str(self.observation()['supports']['usb_cable'])]
+        image=self.compose(views,viewer,dict(both_hands_free=self.observation()['both_hands_free']),
+                           size=(1600,1200),font_path=self.font,title='Workspace relocation | SCRIPTED REFERENCE')
+        if record:
+            raw_rows=[]
+            if not final_hold:
+                directory=self.out/'raw_frames'/('%06d'%self.frames);directory.mkdir(parents=True,exist_ok=False)
+                for name in ('bird','human','robot'):
+                    p=directory/(name+'.png');views['frames'][name].save(p,format='PNG')
+                    raw_rows.append(dict(view=name,path=p.relative_to(self.out).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+                self.last_raw_rows=raw_rows
+            else:raw_rows=self.last_raw_rows
+            if self.writer:self.writer.append_data(self.np.asarray(image))
+            self.metadata.write(json.dumps(dict(current,cameras=views['cameras'],raw_images=raw_rows,
+                same_tick_native_time=True,contains_demo_overlay=True,model_input=False),ensure_ascii=False)+'\n');self.metadata.flush()
+            self.frames+=1
+        if snapshot:
+            image.save(self.out/'snapshots'/(snapshot+'.png'))
+            for name,raw in views['frames'].items():raw.save(self.out/'snapshots'/(snapshot+'_raw_'+name+'.png'))
+        return image
+
+    def setup_probe(self):
+        # Hypothetical future work targets are diagnostic-only, never model inputs.
+        before=dict(time=float(self.sim.get_world_time()),objects=self.object_audit(),workflow=self.flow.snapshot())
+        human=self.actor(1);original=(list(human.sim_obj.joint_positions),self.mn.Matrix4(human.offset_transform),self.mn.Matrix4(human.base_transformation))
+        records=[]
+        try:
+            for kind in ('prepare_laptop','install_keyboard','install_mouse','configure_laptop','typing'):
+                human.set_joint_transform(*original);target=self.focus(kind,hypothetical=True)
+                self.set_ground(1,self.route(1,target)[-1],target);self.make_pose(kind,hypothetical=True)
+                self.render('probe_'+kind,record=False);records.append(self.pose_records[-1]);self.release_pose()
+        finally:
+            self.release_pose();human.set_joint_transform(*original);human.update()
+        after=dict(time=float(self.sim.get_world_time()),objects=self.object_audit(),workflow=self.flow.snapshot())
+        restore=max(float(self.np.max(self.np.abs(self.np.asarray(a)-self.np.asarray(b))))for a,b in zip(
+            original,(list(human.sim_obj.joint_positions),human.offset_transform,human.base_transformation)))
+        result=dict(status='LAYOUT_AND_HYPOTHETICAL_POSE_PREREQUISITE_PASS'if before==after and restore<=1e-5 else 'FAIL',
+            records=records,world_time_unchanged=before['time']==after['time'],objects_unchanged=before['objects']==after['objects'],
+            workflow_unchanged=before['workflow']==after['workflow'],human_restore_max_error=restore,
+            motor_commands=0,control_ticks=self.tick,scope='New layout and hypothetical standing reach only; no task work committed')
+        self.write('setup_probe.json',result)
+        if result['status']=='FAIL':raise RuntimeError('Setup probe invariance failed')
+        self.render('initial',record=False,export_sample=True)
+        return result
+
+    def run(self):
+        import imageio.v2 as imageio
+        self.writer=imageio.get_writer(str(self.out/'workspace_reference.mp4'),fps=10,codec='libx264',quality=7,macro_block_size=1)
+        self.render('initial',export_sample=True)
+        while float(self.sim.get_world_time())<self.max_seconds and not self.flow.complete(self.observation()):
+            self.schedule()
+            for uid,job in list(self.jobs.items()):
+                if self.advance_job(uid,job):del self.jobs[uid]
+            idle_before_step=[uid for uid in (0,1)if uid not in self.jobs and not(uid==1 and self.flow.work)]
+            self.sim.step_physics(self.dt);self.tick+=1
+            if self.pose:
+                self.apply_work_motion()
+                self.work_samples.append(dict(tick=self.tick,native_time_seconds=float(self.sim.get_world_time()),
+                    kind=self.flow.work['kind']if self.flow.work else None,
+                    joints=list(self.actor(1).sim_obj.joint_positions),hand_errors_m=self.hand_distances(),
+                    actual_hands=[x.tolist()for x in self.measure_hands(self.actor(1))]))
+            active=self.flow.work['kind']if self.flow.work else None
+            due=self.flow.advance(self.dt,self.observation())
+            if active and self.flow.work is None:raise RuntimeError('Native work invalidated; failure preserved')
+            sample=None
+            if due:
+                self.event('work_native_ACK',kind=active,item=self.flow.work['item'],native_id=self.flow.work['native_id'],
+                           hand_errors_m=self.hand_distances(),success=True)
+                self.flow.commit_work(self.observation(),True);self.release_pose();sample='commit_'+active
+            for uid in idle_before_step:
+                self.event('observed_WAIT',actor='human'if uid else 'robot',native_ticks=1,
+                           interval_seconds=self.dt,reason='No active native job throughout this interval')
+            self.render(sample,export_sample=bool(sample))
+            if self.tick%10==0:self.write('progress.json',dict(tick=self.tick,native_time_seconds=float(self.sim.get_world_time()),
+                state=self.flow.snapshot(),robot_action=self.current_action(0),human_action=self.current_action(1)))
+        if not self.flow.complete(self.observation())or self.jobs:raise RuntimeError('Current task deadline before full setup/cleanup')
+        final_layout=self.layout_audit();self.write('final_layout_audit.json',final_layout)
+        if final_layout['conservative_visual_AABB_overlaps']:raise RuntimeError('Final mesh AABBs overlap')
+        self.render('final',record=False,export_sample=True)
+        for _ in range(20):self.render(final_hold=True)
+
+    def close(self,setup_only=False):
+        try:
+            self.release_pose()
+            if self.writer:self.writer.close()
+            if hasattr(self,'metadata'):self.metadata.close()
+            self.write('events.json',self.events)
+            self.write('private_workflow_events.json',self.flow.events)
+            self.write('native_work_samples.json',self.work_samples)
+            obs=self.observation()if hasattr(self,'last_placed')else None
+            self.write('result.json',dict(status='ERROR'if self.error else 'SETUP_ONLY'if setup_only else 'COMPLETE',
+                error=self.error,success=bool(obs and self.flow.complete(obs)and not self.jobs),tick=self.tick,
+                native_time_seconds=float(self.sim.get_world_time()),video_frames=self.frames,
+                state=self.flow.snapshot(),observation=obs,objects=self.object_audit()if obs else {},
+                human_poses=self.pose_records,native_walk_samples=self.walk_samples,model_calls=0,optimizer_steps=0,
+                current_native_ids_unchanged=bool(obs and obs['native_ids']==self.initial_ids),
+                physical_hinge_OS_electricity_plug_simulated=False))
+        finally:
+            if hasattr(self,'env'):self.env.env.close()
+    def write(self, name, value):
+            (self.out / name).write_text(json.dumps(value, indent=2, ensure_ascii=False, default=str) + '\n', encoding='utf-8')
+
+    def event(self, kind, **fields):
+            self.events.append({'type': kind, 'tick': self.tick,
+                                'world_time': float(self.sim.get_world_time()) if hasattr(self, 'sim') else 0., **fields})
+
+    def actor(self, uid):
+            return self.sim.agents_mgr[uid].articulated_agent
+
+    def grasp(self, uid):
+            return self.sim.agents_mgr[uid].grasp_mgr
+
+    def holder(self, key):
+            obj = self.items[key]
+            for uid, name in ((0, 'robot'), (1, 'human')):
+                if self.grasp(uid).is_grasped and self.grasp(uid).snap_idx == obj.object_id:
+                    return name
+            return None
+
+    def route(self, uid, target):
+            target = self.np.asarray(target, dtype=float)
+            start = self.sim.pathfinder.snap_point(self.actor(uid).base_pos)
+            best = None
+            for radius in (.55, .75, .95, 1.15):
+                for angle in self.np.linspace(0, 2 * math.pi, 16, endpoint=False):
+                    p = self.sim.pathfinder.snap_point(self.mn.Vector3(float(target[0] + radius * math.cos(angle)),
+                        .18, float(target[2] + radius * math.sin(angle))))
+                    a = self.np.asarray(p, dtype=float)
+                    distance = float(self.np.linalg.norm(a[[0, 2]] - target[[0, 2]]))
+                    if not self.np.isfinite(a).all() or distance > 1.6:
+                        continue
+                    path = self.hs.ShortestPath()
+                    path.requested_start, path.requested_end = start, self.mn.Vector3(a)
+                    if self.sim.pathfinder.find_path(path):
+                        score = (distance, float(path.geodesic_distance), radius)
+                        if best is None or score < best[0]:
+                            points = [self.np.asarray(p, dtype=float) for p in path.points][1:]
+                            best = score, (points or [a])
+            if best is None:
+                raise RuntimeError('No navmesh route for actor ' + str(uid))
+            return best[1]
+
+    def set_ground(self, uid, point, face):
+            actor = self.actor(uid)
+            delta = self.np.asarray(face) - self.np.asarray(point)
+            actor.base_rot = math.atan2(-float(delta[2]), float(delta[0]))
+            actor.base_pos = self.mn.Vector3(point)
+            actor.update()
+
+    def move_along(self, uid, points):
+            actor = self.actor(uid)
+            p = self.np.asarray(actor.base_pos, dtype=float)
+            before = p.copy()
+            budget = 1.1 * self.dt
+            yaw = float(actor.base_rot)
+            while points and budget > 0:
+                delta = points[0] - p
+                distance = float(self.np.linalg.norm(delta))
+                if self.np.linalg.norm(delta[[0, 2]]) > .001:
+                    yaw = math.atan2(-float(delta[2]), float(delta[0]))
+                if distance <= budget:
+                    p, budget = points.pop(0), budget - distance
+                else:
+                    p, budget = p + delta * budget / distance, 0
+            actor.base_rot = yaw
+            actor.base_pos = self.mn.Vector3(p)
+            actor.update()
+            travelled = float(self.np.linalg.norm(p - before))
+            if uid == 1 and travelled > 1e-6:
+                # Native mocap joint gait; base remains on the actual navmesh path.
+                base = self.mn.Matrix4(actor.base_transformation)
+                self.walk.reset(base)
+                self.walk.translate_and_rotate_with_gait(travelled, 0.)
+                actor.set_joint_transform(list(self.walk.joint_pose), self.walk.obj_transform_offset, base)
+                actor.update()
+                if len(self.walk_samples) < 12:
+                    self.walk_samples.append({'tick': self.tick, 'base_pos': list(actor.base_pos),
+                        'mocap_frame': int(self.walk.walk_mocap_frame),
+                        'joint_positions': list(actor.sim_obj.joint_positions)})
+            return not points
+
+    def focus(self, kind, hypothetical=False):
+            key = 'keyboard' if kind == 'install_keyboard' else 'mouse' if kind == 'install_mouse' else 'laptop'
+            if hypothetical and kind != 'prepare_laptop':
+                p = self.destination(key)
+                p[1] += .003
+            else:
+                p = self.np.asarray(self.items[key].translation, dtype=float).copy()
+            station = 'old_desk' if kind == 'prepare_laptop' else 'new_desk'
+            yaw_sign = 1 if station == 'old_desk' else -1
+            p[1] = self.tops[station] + (.025 if key == 'laptop' else .024)
+            if key == 'laptop':
+                p[2] += yaw_sign * .05
+            return p
+
+    def make_pose(self, kind, hypothetical=False):
+            center = self.focus(kind, hypothetical)
+            if kind == 'install_mouse':
+                targets = [center.copy(), center + self.np.asarray([-.15, 0, 0])]
+            else:
+                span = .10 if 'laptop' in kind or kind == 'typing' else .08
+                targets = [center + self.np.asarray([-span, 0, 0]), center + self.np.asarray([span, 0, 0])]
+            self.work_targets = targets
+            self.pose = self.merge_pose(self.env, self.mn.Vector3(self.np.mean(targets, axis=0)),
+                [self.mn.Vector3(x) for x in targets], face_target=True)
+            errors = self.hand_distances()
+            # A small visible wrist/finger work cycle, explicitly authored, not
+            # an assertion that software or physical connectors were operated.
+            from .workspace_pose import _quaternion_increment
+            a=list(self.pose.joints);b=list(a);animated=[]
+            native=self.actor(1).sim_obj
+            for link in native.get_link_ids():
+                name=native.get_link_name(link).lower()
+                if int(native.get_link_num_joint_pos(link))==4 and ('wrist'in name or 'index1'in name):
+                    start=int(native.get_link_joint_pos_offset(link))
+                    b[start:start+4]=_quaternion_increment(a[start:start+4],0,.06).tolist();animated.append(name)
+            if not animated:raise RuntimeError('Native work cycle lacks supported wrist/finger joints')
+            self.work_motion=(a,b);self.pose.joints=b;self.pose.apply()
+            endpoint_errors=self.hand_distances();self.pose.joints=a;self.pose.apply()
+            self.pose_records.append({'kind': kind, 'tick': self.tick, 'hand_targets': [x.tolist() for x in targets],
+                'actual_hand_positions': [x.tolist() for x in self.measure_hands(self.actor(1))],
+                'hand_errors_m': errors, 'motion_endpoint_hand_errors_m':endpoint_errors,
+                'authored_motion_joints':animated,'motion_amplitude_rad':.06,'motion_period_seconds':.8,
+                'native_method': self.pose.method, 'hypothetical_setup_probe': hypothetical})
+            if max(errors+endpoint_errors) > .12:
+                raise RuntimeError('Actual human hands cannot reach declared workspace target: ' + kind)
+
+    def hand_distances(self):
+            return [float(self.np.linalg.norm(a - t)) for a, t in zip(self.measure_hands(self.actor(1)), self.work_targets)]
+
+    def release_pose(self):
+            if self.pose:
+                self.pose.restore()
+            self.pose, self.work_targets = None, None
+            self.work_motion = None
+
+    def actor_packet(self, uid):
+            a = self.actor(uid)
+            yaw = float(a.base_rot)
+            return {'position': list(a.base_pos), 'forward': [math.cos(yaw), 0, -math.sin(yaw)]}
+
+    def camera_clear(self, eye, target, actor_name):
+            uid = 0 if actor_name == 'robot' else 1
+            a = self.actor(uid).sim_obj
+            excluded = {int(a.object_id)} | {int(x) for x in a.link_object_ids}
+            if self.grasp(uid).is_grasped:
+                excluded.add(int(self.grasp(uid).snap_idx))
+            eye, target = self.np.asarray(eye), self.np.asarray(target)
+            for shift in ([0, 0, 0], [.08, .06, 0], [-.08, .06, 0]):
+                d = target + self.np.asarray(shift) - eye
+                length = float(self.np.linalg.norm(d))
+                hits = self.sim.cast_ray(self.hs.geo.Ray(self.mn.Vector3(eye), self.mn.Vector3(d / length)), max_distance=length).hits
+                if any(int(hit.object_id) not in excluded and float(hit.ray_distance) < length - .22 for hit in hits):
+                    return False
+            return True

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "implemented_prompt_and_export": true,
+  "dispatcher_model_loop_implemented": false,
+  "exact_image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "same_tick": true,
+  "neutral_prompt": "After arriving home the person brushes teeth, washes face, dries face and applies moisturizer. WashFace precedes DryFace, which precedes Moisturize; BrushTeeth is independent. Supply the named released tools to their listed reachable targets and return unclaimed tools using the map. Toothbrush supply must physically release the same brush onto brush_rest_home; a human may instead fetch it. The human holds only one object: paste dispensing while brush rests, release paste, use/release brush, then use/release cup. An unused towel returns to bedroom_linen_home. A used towel can go to used_towel_receiver only after actual DryFace motion and same-ID supported release at used_towel_stage; returning a towel never performs drying. Do not take held or actively reserved tools. Completed dispensing can free a released bottle while hands apply product. Finish all four works and final supports, both actors empty handed, with no pending work. Choose one action from current images and actual feedback. There may be several useful alternatives. These are authored gesture-level care actions, not fluid/contact/medical simulation.\n{\n  \"object_support_map\": [\n    {\n      \"item_id\": \"toothbrush\",\n      \"initial_source\": \"care_storage_oral_shelf\",\n      \"supply_target\": \"brush_rest_home\",\n      \"unused_return\": \"care_storage_oral_shelf\",\n      \"acknowledged_used_return\": \"brush_rest_home\",\n      \"final_support\": \"brush_rest_home\"\n    },\n    {\n      \"item_id\": \"toothpaste\",\n      \"initial_source\": \"care_storage_oral_shelf\",\n      \"supply_target\": \"oral_prep_stage\",\n      \"unused_return\": \"care_storage_oral_shelf\",\n      \"acknowledged_used_return\": \"care_storage_oral_shelf\",\n      \"final_support\": \"care_storage_oral_shelf\"\n    },\n    {\n      \"item_id\": \"rinse_cup\",\n      \"initial_source\": \"basin_cup_home\",\n      \"supply_target\": \"rinse_cup_stage\",\n      \"unused_return\": \"basin_cup_home\",\n      \"acknowledged_used_return\": \"basin_cup_home\",\n      \"final_support\": \"basin_cup_home\"\n    },\n    {\n      \"item_id\": \"face_cleanser\",\n      \"initial_source\": \"care_storage_face_shelf\",\n      \"supply_target\": \"cleanser_stage\",\n      \"unused_return\": \"care_storage_face_shelf\",\n      \"acknowledged_used_return\": \"care_storage_face_shelf\",\n      \"final_support\": \"care_storage_face_shelf\"\n    },\n    {\n      \"item_id\": \"face_towel\",\n      \"initial_source\": \"bedroom_linen_home\",\n      \"supply_target\": \"clean_towel_stage\",\n      \"unused_return\": \"bedroom_linen_home\",\n      \"acknowledged_used_return\": \"used_towel_receiver\",\n      \"final_support\": \"used_towel_receiver\"\n    },\n    {\n      \"item_id\": \"moisturizer\",\n      \"initial_source\": \"bedroom_care_home\",\n      \"supply_target\": \"moisturizer_stage\",\n      \"unused_return\": \"bedroom_care_home\",\n      \"acknowledged_used_return\": \"bedroom_care_home\",\n      \"final_support\": \"bedroom_care_home\"\n    }\n  ],\n  \"support_catalog\": {\n    \"care_storage_oral_shelf\": \"Open bathroom bench oral-tool source region\",\n    \"care_storage_face_shelf\": \"Open bathroom bench face-cleanser source region\",\n    \"basin_cup_home\": \"Original/final cup resting region beside basin\",\n    \"bedroom_linen_home\": \"Clean towel source on open bedroom table\",\n    \"bedroom_care_home\": \"Moisturizer original/final home on open bedroom table\",\n    \"brush_rest_home\": \"Supported brush rest region on fixed brush_rest fixture\",\n    \"oral_prep_stage\": \"Released toothpaste preparation region on basin worktop\",\n    \"rinse_cup_stage\": \"Human-reachable rinse-cup work region\",\n    \"cleanser_stage\": \"Human-reachable supported cleanser region\",\n    \"clean_towel_stage\": \"Human-reachable unused-towel work region\",\n    \"used_towel_stage\": \"Released used-towel work region; may share physical position with clean stage\",\n    \"moisturizer_stage\": \"Human-reachable supported moisturizer region\",\n    \"used_towel_receiver\": \"Final released used-towel region in fixed receiver fixture\"\n  },\n  \"item_ids\": [\n    \"toothbrush\",\n    \"toothpaste\",\n    \"rinse_cup\",\n    \"face_cleanser\",\n    \"face_towel\",\n    \"moisturizer\"\n  ],\n  \"full_static_grammar\": [\n    \"SUPPLY_ITEM <item_id>\",\n    \"RETURN_ITEM <item_id>\",\n    \"WAIT\"\n  ]\n}\nReturn exactly one action line.",
+  "static_catalog": [
+    {
+      "item_id": "toothbrush",
+      "initial_source": "care_storage_oral_shelf",
+      "supply_target": "brush_rest_home",
+      "unused_return": "care_storage_oral_shelf",
+      "acknowledged_used_return": "brush_rest_home",
+      "final_support": "brush_rest_home"
+    },
+    {
+      "item_id": "toothpaste",
+      "initial_source": "care_storage_oral_shelf",
+      "supply_target": "oral_prep_stage",
+      "unused_return": "care_storage_oral_shelf",
+      "acknowledged_used_return": "care_storage_oral_shelf",
+      "final_support": "care_storage_oral_shelf"
+    },
+    {
+      "item_id": "rinse_cup",
+      "initial_source": "basin_cup_home",
+      "supply_target": "rinse_cup_stage",
+      "unused_return": "basin_cup_home",
+      "acknowledged_used_return": "basin_cup_home",
+      "final_support": "basin_cup_home"
+    },
+    {
+      "item_id": "face_cleanser",
+      "initial_source": "care_storage_face_shelf",
+      "supply_target": "cleanser_stage",
+      "unused_return": "care_storage_face_shelf",
+      "acknowledged_used_return": "care_storage_face_shelf",
+      "final_support": "care_storage_face_shelf"
+    },
+    {
+      "item_id": "face_towel",
+      "initial_source": "bedroom_linen_home",
+      "supply_target": "clean_towel_stage",
+      "unused_return": "bedroom_linen_home",
+      "acknowledged_used_return": "used_towel_receiver",
+      "final_support": "used_towel_receiver"
+    },
+    {
+      "item_id": "moisturizer",
+      "initial_source": "bedroom_care_home",
+      "supply_target": "moisturizer_stage",
+      "unused_return": "bedroom_care_home",
+      "acknowledged_used_return": "bedroom_care_home",
+      "final_support": "bedroom_care_home"
+    }
+  ],
+  "grammar": [
+    "SUPPLY_ITEM <item_id>",
+    "RETURN_ITEM <item_id>",
+    "WAIT"
+  ],
+  "private_fields_forbidden": [
+    "private human variant/priority ID",
+    "future/remaining human sequence or duration",
+    "evaluator success/progress/count/ready flags",
+    "private workflow state or helpful-action GT sets",
+    "oracle recommended action",
+    "viewer progress panel",
+    "previous reference final-state screens"
+  ],
+  "no_model_request_sent": true,
+  "support_catalog": {
+    "care_storage_oral_shelf": "Open bathroom bench oral-tool source region",
+    "care_storage_face_shelf": "Open bathroom bench face-cleanser source region",
+    "basin_cup_home": "Original/final cup resting region beside basin",
+    "bedroom_linen_home": "Clean towel source on open bedroom table",
+    "bedroom_care_home": "Moisturizer original/final home on open bedroom table",
+    "brush_rest_home": "Supported brush rest region on fixed brush_rest fixture",
+    "oral_prep_stage": "Released toothpaste preparation region on basin worktop",
+    "rinse_cup_stage": "Human-reachable rinse-cup work region",
+    "cleanser_stage": "Human-reachable supported cleanser region",
+    "clean_towel_stage": "Human-reachable unused-towel work region",
+    "used_towel_stage": "Released used-towel work region; may share physical position with clean stage",
+    "moisturizer_stage": "Human-reachable supported moisturizer region",
+    "used_towel_receiver": "Final released used-towel region in fixed receiver fixture"
+  }
+}

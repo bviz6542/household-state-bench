@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "private_not_model_input": true,
+  "variants": [
+    {
+      "id": "oral_first_if_available",
+      "private_preference": [
+        "BrushTeeth",
+        "WashFace",
+        "DryFace",
+        "Moisturize"
+      ],
+      "adaptive_rule": "Prefer the ready oral block. If oral tools are not released/reachable but face work is feasible, begin WashFace instead; finish the active noninterruptible phase before reevaluating. Never wait solely for a preferred future item when another useful feasible block is ready."
+    },
+    {
+      "id": "face_chain_preferred",
+      "private_preference": [
+        "WashFace",
+        "DryFace",
+        "Moisturize",
+        "BrushTeeth"
+      ],
+      "adaptive_rule": "Prefer ready face-chain work. If towel or cream is absent, perform the ready BrushTeeth block or fetch the missing prop if safe; after each actual work completion reevaluate available released items. Keep WashFace -> DryFace -> Moisturize."
+    },
+    {
+      "id": "available_work_with_oral_before_cream_tiebreak",
+      "private_preference": [
+        "WashFace",
+        "DryFace",
+        "BrushTeeth",
+        "Moisturize"
+      ],
+      "adaptive_rule": "Select feasible work using actual available released props; prefer finishing an available face prerequisite, then oral work over moisturizer when both are ready. If no work is feasible, the human may explicitly fetch an unclaimed missing item, clear released finished props, or observe WAIT for a concrete occupied/unreachable resource."
+    }
+  ],
+  "GT_rule": "Several currently feasible supply/clear/WAIT actions may be useful; never expose this diagnostic or private selection in prompts."
+}

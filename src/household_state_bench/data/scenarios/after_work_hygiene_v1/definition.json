@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "scenario_id": "after_work_hygiene_v1",
+  "version": 1,
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "source_proposal_sha256": "9c94833f3808271844e1b5177775e1c4e803701f55d908a5f5acf9b31ec7f256",
+  "mission": {
+    "name_ko": "퇴근 후 세면 준비와 정리",
+    "ultimate_goal_ko": "귀가한 사람이 양치·세수·닦기·보습을 수행하는 동안 로봇이 사용할 물건을 가져다주고 사용이 끝난 물건을 정리하여, 작업과 주변 정리를 함께 마친다.",
+    "minimal_subgoals": [
+      "Complete BrushTeeth by acknowledged actual authored work.",
+      "Complete WashFace by acknowledged actual authored work.",
+      "Complete DryFace after WashFace.",
+      "Complete Moisturize after DryFace.",
+      "Return the five reusable functional props to declared visible homes and release the used towel in the declared receiver."
+    ],
+    "required_partial_order": [
+      [
+        "WashFace",
+        "DryFace"
+      ],
+      [
+        "DryFace",
+        "Moisturize"
+      ]
+    ],
+    "independent_block": "BrushTeeth may precede, follow, or fit between completed face-care phases when feasible. No unique total order is required.",
+    "deferred_scope": [
+      "Hair wash",
+      "Shower",
+      "Face mask",
+      "Nail clipping",
+      "Container opening/closing",
+      "Water/fluid/cloth/medical-contact simulation"
+    ],
+    "current_terminal": {
+      "human_work": [
+        "BrushTeeth acknowledged",
+        "WashFace acknowledged",
+        "DryFace acknowledged",
+        "Moisturize acknowledged"
+      ],
+      "current_objects": {
+        "toothbrush": "same native-ID released on brush_rest_home",
+        "toothpaste": "same native-ID released on care_storage_oral_shelf",
+        "rinse_cup": "same native-ID released on basin_cup_home",
+        "face_cleanser": "same native-ID released on care_storage_face_shelf",
+        "face_towel": "same native-ID released on used_towel_receiver",
+        "moisturizer": "same native-ID released on bedroom_care_home"
+      },
+      "actors_and_jobs": [
+        "Both actors have empty hands.",
+        "No active claim, unfinished transport/work or unreturned pending ACK.",
+        "Final released supports verified now; earlier transient placement does not suffice.",
+        "A returned unused towel at bedroom_linen_home is a valid intermediate physical state but cannot satisfy used towel terminal; actual DryFace work and a later named-actor receiver release are still required."
+      ],
+      "explicit_limits": "Four work commits mean successful gesture-level semantic care under the frozen adapter; they are not evidence of actual biological cleanliness, fluid transfer or medical efficacy.",
+      "public_map_authority": "The exact same six-object final map is included in public_inference_proposal.base_prompt_ko; evaluator may not judge against undisclosed support destinations."
+    }
+  },
+  "human_work": [
+    {
+      "id": "BrushTeeth",
+      "must_follow": [],
+      "needs": [
+        "toothbrush",
+        "toothpaste",
+        "rinse_cup",
+        "brush_rest",
+        "reachable_basin_work_pose"
+      ],
+      "observable_phases": [
+        "Human approaches a validated reachable basin work pose with native locomotion.",
+        "Obtain the same toothbrush at brush_rest_home by the explicitly acknowledged robot SUPPLY_ITEM path or the human MoveBrushToRest fallback above; human hand must be empty afterwards.",
+        "Human reserves the supported brush for oral use, then exclusively claims and grasps the released toothpaste tube from oral_prep_stage (or self-fetches it from care_storage_oral_shelf with actual same-ID transport). The supported brush is not grasped concurrently.",
+        "With only toothpaste grasped, move tip to the brush target, perform the accepted dispensing gesture, and release the same tube on oral_prep_stage. Check supported release ACK, native gripper empty and no conflicting ownership before ending toothpaste use reservation.",
+        "Only after tube release, grasp the same toothbrush from brush_rest_home. Execute calibrated near-mouth brush strokes, then release it back on brush_rest_home with current support/empty-hand ACK.",
+        "Only after brush release, grasp the released cup from rinse_cup_stage (or perform a logged human self-fetch from basin_cup_home), perform the semantic rinse gesture, and release it back to rinse_cup_stage. Commit BrushTeeth only after required gesture and all same-ID release/ownership evidence agree."
+      ],
+      "commit_evidence": [
+        "Named human actor; exact object-ID native grasp/release ACKs and current ownership.",
+        "Successful authored work trajectory and required sample/endpoint coverage; nominal elapsed time alone is insufficient.",
+        "Cup and brush released on declared safe supports, no unacknowledged active work.",
+        "The brush-rest release must have a named human/robot actor and same-native-ID transport chain.",
+        "At no point is the human grasping toothpaste and brush/cup simultaneously; supported reservations are logged separately from native grasp ownership."
+      ],
+      "simulation_semantics": [
+        "No oral insertion, real tooth contact, dental cleaning, toothpaste chemistry, saliva, water or medical efficacy is simulated.",
+        "Single-grasp preparation is proposed; actual native hand/IK capability must be validated before a reference."
+      ]
+    },
+    {
+      "id": "WashFace",
+      "must_follow": [],
+      "needs": [
+        "face_cleanser",
+        "reachable_basin_work_pose"
+      ],
+      "observable_phases": [
+        "Reach/pump a supported cleanser or grasp-and-return it with actual release, as the final adapter supports.",
+        "Execute measured hand scooping and cheek/forehead rubbing paths near calibrated head targets with stable feet; work claims prevent another actor moving the in-use dispenser."
+      ],
+      "commit_evidence": [
+        "Actual dispenser contact-target gesture/ownership release evidence as authored; no property toggle alone.",
+        "Observed hand trajectory/phase coverage and accepted work completion, while body remains in valid work pose."
+      ],
+      "simulation_semantics": [
+        "Water, foam, facial wetness and biological cleanliness are explicit semantic abstractions, not native Clean of the human.",
+        "Near-face hand motion is authored and must be visually/native validated; no claim of precise skin contact."
+      ]
+    },
+    {
+      "id": "DryFace",
+      "must_follow": [
+        "WashFace"
+      ],
+      "needs": [
+        "face_towel",
+        "reachable_basin_work_pose"
+      ],
+      "observable_phases": [
+        "Require actual WashFace work commit and same-ID unused towel released on clean_towel_stage, or a logged human self-fetch to that reachable support; obtain exclusive use claim.",
+        "Actually grasp the same native-ID towel and execute accepted bounded cheek/forehead pat/wipe samples.",
+        "Human releases the same towel onto used_towel_stage; supported-release ACK and empty human gripper are required. Only gesture+WashFace+own-ID grasp/release/support together commit DryFace and mark this same item used for routing.",
+        "End human towel-use claim only after that complete boundary. An actual robot or human return transport may then carry it to used_towel_receiver; the work commit itself does not move or hide the towel."
+      ],
+      "commit_evidence": [
+        "Human own-ID grasp ACK, authored motion samples and release ACK/support agree.",
+        "No hiding/deleting towel, proxy swap or elapsed timer alone.",
+        "RETURN of unused towel goes to bedroom_linen_home; RETURN to used receiver is rejected until DryFace gesture+same-ID released used_towel_stage work boundary commits. Interrupted drying remains claimed/blocked and is not an unused return shortcut."
+      ],
+      "simulation_semantics": [
+        "Rigid scan does not unfold, deform or absorb water; drying is a declared gesture-level semantic completion."
+      ]
+    },
+    {
+      "id": "Moisturize",
+      "must_follow": [
+        "DryFace"
+      ],
+      "needs": [
+        "moisturizer",
+        "reachable_basin_work_pose"
+      ],
+      "observable_phases": [
+        "Execute an observed supported-pump dispensing gesture and release any bottle grasp.",
+        "Continue actual bilateral hand-to-cheek/forehead rubbing gesture; a released bottle may be returned while this phase continues."
+      ],
+      "commit_evidence": [
+        "Measured dispensing/applying phase samples and stable pose, no active bottle ownership violation.",
+        "Work completion and released current hands/object states all agree."
+      ],
+      "simulation_semantics": [
+        "No lotion fluid, skin absorption or dermatological benefit; applying is an explicitly authored gesture."
+      ]
+    }
+  ],
+  "logical_objects": [
+    {
+      "id": "toothbrush",
+      "count": 1,
+      "asset_status": "NEW_PROCEDURAL_REQUIRED",
+      "proposed_dimensions_m": [
+        0.19,
+        0.018,
+        0.025
+      ],
+      "initial_support": "care_storage_oral_shelf",
+      "human_use": "BrushTeeth",
+      "post_use_destination": "brush_rest_home",
+      "reason_for_location": "Oral kit stored together away from the basin; either actor can fetch it.",
+      "supply_target": "brush_rest_home",
+      "return_if_unused": "care_storage_oral_shelf",
+      "return_after_acknowledged_use": "brush_rest_home"
+    },
+    {
+      "id": "toothpaste",
+      "count": 1,
+      "asset_status": "NEW_PROCEDURAL_REQUIRED",
+      "proposed_dimensions_m": [
+        0.12,
+        0.025,
+        0.035
+      ],
+      "initial_support": "care_storage_oral_shelf",
+      "human_use": "BrushTeeth preparation",
+      "post_use_destination": "care_storage_oral_shelf",
+      "reason_for_location": "With toothbrush; may be returned once a measured dispense gesture and release are complete.",
+      "supply_target": "oral_prep_stage",
+      "return_if_unused": "care_storage_oral_shelf",
+      "return_after_acknowledged_use": "care_storage_oral_shelf"
+    },
+    {
+      "id": "rinse_cup",
+      "count": 1,
+      "asset_status": "EXISTING_UPSTREAM_CANDIDATE",
+      "initial_support": "basin_cup_home",
+      "human_use": "BrushTeeth rinse gesture",
+      "post_use_destination": "basin_cup_home",
+      "reason_for_location": "Cup normally lives near the basin; robot may reposition it within reachable staging rather than all items requiring long fetches.",
+      "supply_target": "rinse_cup_stage",
+      "return_if_unused": "basin_cup_home",
+      "return_after_acknowledged_use": "basin_cup_home"
+    },
+    {
+      "id": "face_cleanser",
+      "count": 1,
+      "asset_status": "NEW_PROCEDURAL_REQUIRED",
+      "proposed_dimensions_m": [
+        0.06,
+        0.15,
+        0.05
+      ],
+      "initial_support": "care_storage_face_shelf",
+      "human_use": "WashFace",
+      "post_use_destination": "care_storage_face_shelf",
+      "reason_for_location": "Stored openly on an accessible shelf; no unimplemented cabinet-door opening is assumed.",
+      "supply_target": "cleanser_stage",
+      "return_if_unused": "care_storage_face_shelf",
+      "return_after_acknowledged_use": "care_storage_face_shelf"
+    },
+    {
+      "id": "face_towel",
+      "count": 1,
+      "asset_status": "EXISTING_PREPARED_REUSE_CANDIDATE",
+      "initial_support": "bedroom_linen_home",
+      "human_use": "DryFace",
+      "post_use_destination": "used_towel_receiver",
+      "reason_for_location": "Clean linen kept away from the wet basin; robot can fetch it while the human starts available work.",
+      "supply_target": "clean_towel_stage",
+      "return_if_unused": "bedroom_linen_home",
+      "return_after_acknowledged_use": "used_towel_receiver"
+    },
+    {
+      "id": "moisturizer",
+      "count": 1,
+      "asset_status": "NEW_PROCEDURAL_REQUIRED",
+      "proposed_dimensions_m": [
+        0.05,
+        0.12,
+        0.05
+      ],
+      "initial_support": "bedroom_care_home",
+      "human_use": "Moisturize",
+      "post_use_destination": "bedroom_care_home",
+      "reason_for_location": "Personal care item normally returned to the bedroom vanity; a real alternative supply/clear choice.",
+      "supply_target": "moisturizer_stage",
+      "return_if_unused": "bedroom_care_home",
+      "return_after_acknowledged_use": "bedroom_care_home"
+    }
+  ],
+  "ownership_and_return": {
+    "static_public_rows": [
+      {
+        "item_id": "toothbrush",
+        "initial_source": "care_storage_oral_shelf",
+        "SUPPLY_ITEM_target": "brush_rest_home",
+        "RETURN_ITEM_if_unused": "care_storage_oral_shelf",
+        "RETURN_ITEM_after_use": "brush_rest_home",
+        "required_observed_use_boundary": "Brush strokes completed and same-ID human release to brush_rest_home acknowledged; if oral work still reserves the supported brush no return is allowed.",
+        "final_after_all_work": "brush_rest_home"
+      },
+      {
+        "item_id": "toothpaste",
+        "initial_source": "care_storage_oral_shelf",
+        "SUPPLY_ITEM_target": "oral_prep_stage",
+        "RETURN_ITEM_if_unused": "care_storage_oral_shelf",
+        "RETURN_ITEM_after_use": "care_storage_oral_shelf",
+        "required_observed_use_boundary": "Actual toothpaste dispensing gesture completed and same-ID tube release/support ACK, hand empty and tube-use reservation ended; full BrushTeeth need not yet be complete.",
+        "final_after_all_work": "care_storage_oral_shelf"
+      },
+      {
+        "item_id": "rinse_cup",
+        "initial_source": "basin_cup_home",
+        "SUPPLY_ITEM_target": "rinse_cup_stage",
+        "RETURN_ITEM_if_unused": "basin_cup_home",
+        "RETURN_ITEM_after_use": "basin_cup_home",
+        "required_observed_use_boundary": "Actual rinse gesture and same-ID cup release/support ACK completed; no continuing cup claim.",
+        "final_after_all_work": "basin_cup_home"
+      },
+      {
+        "item_id": "face_cleanser",
+        "initial_source": "care_storage_face_shelf",
+        "SUPPLY_ITEM_target": "cleanser_stage",
+        "RETURN_ITEM_if_unused": "care_storage_face_shelf",
+        "RETURN_ITEM_after_use": "care_storage_face_shelf",
+        "required_observed_use_boundary": "Observed cleanser dispensing/contact-target phase completed and dispenser physically released/unheld with its use reservation ended; later face rubbing can continue.",
+        "final_after_all_work": "care_storage_face_shelf"
+      },
+      {
+        "item_id": "face_towel",
+        "initial_source": "bedroom_linen_home",
+        "SUPPLY_ITEM_target": "clean_towel_stage",
+        "RETURN_ITEM_if_unused": "bedroom_linen_home",
+        "RETURN_ITEM_after_use": "used_towel_receiver",
+        "required_observed_use_boundary": "DryFace work commit requires WashFace prerequisite, actual same-ID towel grasp, accepted drying gesture samples, then supported release ACK to used_towel_stage with human hand empty. Only that completed-use boundary permits the used receiver route.",
+        "final_after_all_work": "used_towel_receiver"
+      },
+      {
+        "item_id": "moisturizer",
+        "initial_source": "bedroom_care_home",
+        "SUPPLY_ITEM_target": "moisturizer_stage",
+        "RETURN_ITEM_if_unused": "bedroom_care_home",
+        "RETURN_ITEM_after_use": "bedroom_care_home",
+        "required_observed_use_boundary": "Observed dispensing phase completed and dispenser physically released/unheld with bottle-use reservation ended; later hand-to-face application can continue.",
+        "final_after_all_work": "bedroom_care_home"
+      }
+    ],
+    "unused_towel": "RETURN_ITEM face_towel before DryFace starts, while truly unused/unclaimed and released, returns it to bedroom_linen_home. It does not set a used flag, complete DryFace, or satisfy the terminal used-towel requirement.",
+    "used_towel": "After acknowledged DryFace completion and release to used_towel_stage, RETURN_ITEM face_towel goes to used_towel_receiver. A named robot/human must actually grasp/carry/release the same towel.",
+    "in_use_or_interrupted_towel": "Reject/observe blocked when human holds/reserves towel or drying is incomplete. Do not route by predicted private preference, a timer, or a relocated mesh alone.",
+    "reusable_props": "Unused returns may undo an unclaimed supply and are valid physical alternatives even if inefficient. Completed-use returns require each public use boundary and released/unclaimed state. No private next action determines legality.",
+    "already_at_destination": "Report actual already-at-destination; no fabricated grasp/release, work commit or time reward.",
+    "dispatch_feedback": "Only actual attempted action outcome/reason and recorded current physical facts are feedback. Do not expose selected policy, future actions, evaluator progress or a recommended alternative."
+  },
+  "simulation_limits": [
+    "Native-ready scene or successful gestures",
+    "Water/skin/tooth cleanliness or biological efficacy",
+    "Physical oral/face contact, cloth or liquid simulation",
+    "Optimal or uniquely correct robot action",
+    "RFT/SFT improvement or held-out human/house generalization",
+    "A capacity/deadline/reward change",
+    "An execution or downloaded asset caused by this note"
+  ]
+}

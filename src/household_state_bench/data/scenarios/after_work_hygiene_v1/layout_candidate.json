@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "stage": "DRAFT_LAYOUT_CANDIDATE",
+  "source_episode_id": "9502",
+  "new_custom_task": true,
+  "native_validated": false,
+  "work_furniture": "table_37",
+  "fixtures": {
+    "basin_fixture": {
+      "parent": "table_37",
+      "height_mode": "surface",
+      "offset_m": [
+        0,
+        0.002,
+        0
+      ]
+    },
+    "faucet_fixture": {
+      "parent": "table_37",
+      "height_mode": "surface",
+      "offset_m": [
+        0.12,
+        0.002,
+        -0.14
+      ]
+    },
+    "mirror_fixture": {
+      "parent": "table_37",
+      "height_mode": "surface",
+      "offset_m": [
+        0,
+        0.15,
+        -0.19
+      ]
+    },
+    "brush_rest": {
+      "parent": "table_37",
+      "height_mode": "surface",
+      "offset_m": [
+        -0.58,
+        0.002,
+        0
+      ]
+    },
+    "towel_receiver_fixture": {
+      "parent": "table_37",
+      "height_mode": "floor",
+      "offset_m": [
+        0.85,
+        0.002,
+        0.1
+      ]
+    }
+  },
+  "regions": {
+    "care_storage_oral_shelf": {
+      "parent": "bench_48",
+      "offset_m": [
+        -0.08,
+        0,
+        0
+      ]
+    },
+    "care_storage_face_shelf": {
+      "parent": "bench_48",
+      "offset_m": [
+        0.12,
+        0,
+        0
+      ]
+    },
+    "basin_cup_home": {
+      "parent": "table_37",
+      "offset_m": [
+        -0.3,
+        0,
+        -0.1
+      ]
+    },
+    "bedroom_linen_home": {
+      "parent": "table_22",
+      "offset_m": [
+        -0.11,
+        0,
+        0
+      ]
+    },
+    "bedroom_care_home": {
+      "parent": "table_22",
+      "offset_m": [
+        0.12,
+        0,
+        0
+      ]
+    },
+    "brush_rest_home": {
+      "parent": "brush_rest",
+      "offset_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oral_prep_stage": {
+      "parent": "table_37",
+      "offset_m": [
+        -0.46,
+        0,
+        0.09
+      ]
+    },
+    "rinse_cup_stage": {
+      "parent": "table_37",
+      "offset_m": [
+        -0.3,
+        0,
+        0.1
+      ]
+    },
+    "cleanser_stage": {
+      "parent": "table_37",
+      "offset_m": [
+        0.3,
+        0,
+        0.08
+      ]
+    },
+    "moisturizer_stage": {
+      "parent": "table_37",
+      "offset_m": [
+        0.4,
+        0,
+        -0.08
+      ]
+    },
+    "clean_towel_stage": {
+      "parent": "table_37",
+      "offset_m": [
+        0.55,
+        0,
+        0.02
+      ]
+    },
+    "used_towel_stage": {
+      "parent": "table_37",
+      "offset_m": [
+        0.55,
+        0,
+        0.02
+      ]
+    },
+    "used_towel_receiver": {
+      "parent": "towel_receiver_fixture",
+      "offset_m": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "source_item_offsets_m": {
+    "toothbrush": [
+      -0.05,
+      0,
+      0
+    ],
+    "toothpaste": [
+      0.05,
+      0,
+      0
+    ]
+  },
+  "human_initial_offset_m": [
+    0,
+    0,
+    0.55
+  ],
+  "robot_initial_offset_m": [
+    1.25,
+    0,
+    0.65
+  ],
+  "human_yaw_radians": 1.5707963267948966,
+  "robot_yaw_radians": 3.141592653589793,
+  "placement_rule": "One declared point/support ray per region; no success search; actor floor/navmesh mismatch rejects.",
+  "binding_revisions_from_unvalidated_proposal": [
+    "Face cleanser open shelf uses actual bathroom bench_48, not kitchen cabinet_39.",
+    "Clean linen uses reachable bedroom table_22 top candidate, not unverified1.95m dresser61 top. Logical public zone names and task reasons unchanged."
+  ],
+  "actual_prior_furniture_only": "Prior9502scene survey table37bbox1.3716x.4319m; this is not a hygiene support/reach validation."
+}

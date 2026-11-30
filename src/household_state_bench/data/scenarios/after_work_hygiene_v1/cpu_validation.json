@@ -1,0 +1,64 @@
+{
+  "status": "AUTHOR_CPU_PASS_PENDING_INDEPENDENT_REVIEW",
+  "workflow_tests": 13,
+  "authoring_tests": 6,
+  "initial_fixture_permission_errors": 2,
+  "fixture_issue_resolved": true,
+  "source_rows": [
+    {
+      "path": "src/household_state_bench/hygiene_assets.py",
+      "sha256": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_gestures.py",
+      "sha256": "88138bd6268e760cfaaf762278e5f5b33f751e82d2db1d216cde4907e0b6a5ad"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_native_world.py",
+      "sha256": "06c2b167e32c92350914fbd6e2cc099c2eab76a1e25c3da9b6137f66af5046e3"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_plan.py",
+      "sha256": "22c79ceaca82dff0601f5f37c6dba29c845f325914d04ad3cacb6060feb1d108"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_protocol.py",
+      "sha256": "70d654176ec82065384930734435674fa5c74a9b63d1f06515c124c392580070"
+    },
+    {
+      "path": "src/household_state_bench/hygiene_workflow.py",
+      "sha256": "f2d2dd7242b0b73f8a950697b2d630bd5ea6f4f80c68298d539a6743950f5566"
+    },
+    {
+      "path": "scripts/run_hygiene_asset_build.py",
+      "sha256": "e89c6965df9d6b7bd3a21e7ded6d4f292d1aea090f5a1665a213f9fe25c8794a"
+    },
+    {
+      "path": "scripts/run_hygiene_probe.py",
+      "sha256": "53ddc714f6cbc6f53ae243568304d7d4c7f5b0ce52aef8dc8dbc12f137826a65"
+    },
+    {
+      "path": "tests/test_hygiene_authoring.py",
+      "sha256": "2963f71faad30e45cc7ab8e808e83878fa9f55c0f57a0c4ff4749af3cc822b3f"
+    },
+    {
+      "path": "tests/test_hygiene_native_guards.py",
+      "sha256": "b357dd4337af46fb8e48d38c23bdce72cd5360bcf0935a2e65d606730c47d27f"
+    },
+    {
+      "path": "tests/test_hygiene_workflow.py",
+      "sha256": "c31f1eba6f8565d55c9c0d6edeecea4637295593cf088bb0d192d8b0e8bdea6c"
+    }
+  ],
+  "native_runs": 0,
+  "model_runs": 0,
+  "native_ready": false,
+  "affected_followup_tests_passed": [
+    "public_prompt",
+    "membership",
+    "wrong_native_id"
+  ],
+  "native_guard_tests": 9,
+  "original_native_attempts": 0,
+  "source_status": "AUTHOR_FIXES_COMP001_004_PENDING_INDEPENDENT_RE_REVIEW"
+}

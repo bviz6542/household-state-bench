@@ -1,0 +1,39 @@
+model {
+  file: "model.sdf"
+}
+name: "Crayola_Crayons_Washable_24_crayons"
+description: "Crayola Crayons, Washable - 24 crayons\nNontoxic. World\'s most washable. Crayola Washable Crayons are designed to easily wash off walls with just warm water and a sponge. Safety Information: ACMI - AP: Arts & Creative Materials Institute Certified. Conforms to ASTM D 4236. Meets performance standard ANSI Z356.1. All Crayola art materials are nontoxic. Made in USA."
+version: 1
+authors {
+  name: "Google"
+  email: "scanned-objects@google.com"
+}
+legal {
+  copyright: "Copyright 2020 Google LLC."
+  license: "Creative Commons Attribution 4.0 International"
+}
+annotations {
+  key: "brand"
+  value: "Crayola"
+}
+annotations {
+  key: "gtin"
+  value: "00071662069247"
+}
+annotations {
+  key: "mpn"
+  value: "71662069247"
+}
+annotations {
+  key: "sku"
+  value: "9091050_20130419_10912673"
+}
+compatibilities {
+  name: "Gazebo"
+  version {
+    major: 11
+  }
+}
+categories {
+  first: "Consumer Goods"
+}

@@ -1,5 +1,11 @@
 # Development plan
 
+Current priority is to align about five specific tasks with the user's intended
+ultimate/sub-goals, actual assets, motion requirements and private human-policy
+variations before Qwen behavior evaluation. Corrected 9501 is specified in
+`benchmark/scenarios/family_travel_packing_v2/`; the other four await review.
+The milestones below describe the retained final-state implementation.
+
 The first repository milestone is portable, reviewable task definition and source
 preservation. The next milestone is actual native authoring for the revised assets.
 

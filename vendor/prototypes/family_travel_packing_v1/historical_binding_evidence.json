@@ -1,0 +1,24 @@
+{
+  "schema": "family_travel_packing_archival_source_evidence_v1",
+  "projection_only": true,
+  "original_record": "install_logs/travel_packing_dual_view_pilot_prospective_20261129_v4.json",
+  "original_record_sha256": "dcd46d19d55a5ff3df15d50146685bada35f1f2f1ecb027dc60ddce006f58ef8",
+  "original_record_type": "Prospective single-backpack pilot plan, not a newly executed family task",
+  "scene_id": "102817140",
+  "source_sha256": {
+    "partnr_bridge/travel_packing_native_v1.py": "19e2bfcb2ae728218b186d49954d0d6d30fce1d5383abd002cd48d0004094d03",
+    "partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+    "partnr_bridge/dinner_native_setup.py": "6951b00df493b011f3d11a28cd48fb7239f8ffa2ef423389f900de9840095ec7"
+  },
+  "initial": {
+    "backpack": "table_32_bag_zone",
+    "reading_book": "table_32_input_slot0",
+    "crayons": "counter_53",
+    "handheld_game": "counter_19",
+    "entry": "bench_51"
+  },
+  "pack_seconds": 6,
+  "human_policy": "Pack released table item after real approach; otherwise supply currently unclaimed missing item; ready bag waits for robot delivery. Person retains transport capability.",
+  "packing_abstraction": "Native timed busy human pose, same-ID hide after processing and logical bag membership; no physical container interior",
+  "scope": "One backpack and three items only; no seat state or four-bag controller is established by this evidence."
+}

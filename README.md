@@ -1,8 +1,10 @@
 # Household State Bench
 
-A visual human–robot collaboration benchmark under development: five household
-scenarios, shared actions, and success defined by the **current physical final
-state**, rather than by matching a prescribed action sequence.
+A visual human–robot collaboration benchmark under development. Task goals,
+resources and human-policy variations are being aligned before Qwen evaluation.
+The current family-trip definition is a four-bag packing workflow with human
+packing at the living-room table and robot assistance. The other four tasks
+retain their earlier definitions pending the same review.
 
 **Status: `0.1.0.dev0` · research preview.** The refined task definitions and
 CPU validation tools are implemented. The refined assets have **not** yet passed
@@ -12,6 +14,13 @@ There is no new benchmark score or leaderboard in this repository.
 [한국어 안내](README.ko.md) · [Tasks](docs/tasks.md) ·
 [Protocol](docs/protocol.md) · [Assets](docs/assets.md) ·
 [Native runtime](docs/runtime.md) · [Readiness](docs/readiness.md)
+
+**Current family-trip specification:** [goals and checklist](docs/family_travel_packing.md),
+[versioned definition](benchmark/scenarios/family_travel_packing_v2/definition.json),
+[16 actual asset bindings](assets/family_travel_packing_v2.json), and
+[private human-order examples](benchmark/scenarios/family_travel_packing_v2/private/human_variations.json).
+Seated packing and four-bag native execution remain unimplemented. The earlier
+two-bin case is preserved explicitly as a historical version.
 
 Native-authoring work now includes [actual asset geometry evidence](docs/native_asset_feasibility.md)
 and a [guarded first-survey workflow](docs/native_authoring.md). These remain
@@ -25,12 +34,13 @@ Python 3.10+; this layer needs neither a GPU nor Habitat/PyTorch.
 python -m pip install -e .
 hsb validate
 hsb inspect 9501
-hsb build --out outputs/refined-v1
-hsb native validate --plan benchmark/native_authoring/authoring_plan.json
+hsb inspect 9501 --legacy
+hsb build --legacy --out outputs/historical-final-state
+hsb native validate --plan benchmark/native_authoring/authoring_plan_after_family_resources.json
 python -m unittest discover -s tests -v
 ```
 
-`build` produces task blueprints and their separate public projections. It does
+`build --legacy` produces historical task blueprints and their public projections. It does
 not generate native episodes, assign experimental seeds, initialize a simulator,
 or claim physical success. The native run command rejects unvalidated blueprints.
 See [runtime instructions](docs/runtime.md) for the preserved original worker,
@@ -40,17 +50,20 @@ human scheduler, Qwen interface, external data, and native environment requireme
 
 | Case | Theme | Refined assets and final arrangement |
 | --- | --- | --- |
-| 9501 | Family trip / 가족 여행 준비 | Four distinct closed bag props; stationery/game and care products sorted into two actual open bins. |
+| 9501 | Family trip / 가족 여행 준비 | Human packs 12 items into four designated bags at the living-room table; completed bags are staged at the entrance. Definition only. |
 | 9502 | Dinner table / 저녁상 준비 | A casserole, two plates, two spoons and bread; serving and cleanup items sorted into bins. |
 | 9503 | Guest stay / 손님맞이 | Preserve the original guest-stay final-state objective and assets. |
 | 9504 | Drawing / 그림 활동 준비 | Preserve the original drawing objective, including the actual activity book. |
 | 9505 | Workspace relocation / 재택 작업 공간 이전 | Actual laptop, monitor, keyboard, mouse and dock; spare electronics and play materials sorted into bins. |
 
-All five refined cases belong to a new suite version. Reusing case IDs links
-their themes to the source protocol; it does not inherit old native instance
-handles, poses, seeds, or results.
+9501 now uses `family_travel_packing_v2`; 9502–9505 retain their earlier definitions
+pending goal/resource review. Reusing case IDs does not inherit old native
+instance handles, poses, seeds, or results.
 
-## Fixed benchmark contract
+## Preserved final-state contract (`--legacy`)
+
+The rules below describe the pinned historical snapshot, not the corrected
+four-bag family workflow. Its compiler/data are retained for reproducibility.
 
 - **12 movable physical objects:** ten ordinary objects and two real open bins.
 - **15 current predicates:** twelve on/inside relations, two exact-content
@@ -75,6 +88,7 @@ this version. See [protocol](docs/protocol.md) for the exact boundary.
 ```text
 src/household_state_bench/  portable compiler, CLI and packaged definitions
 benchmark/definitions/    editable task designs and pinned source definitions
+benchmark/scenarios/      current versioned goals, checklists and private human declarations
 assets/                   selected model payloads, catalog, hashes and rights
 vendor/household_state/   byte-preserved source runtime and provenance
 scripts/                  source-only runtime integrity and dependency checks

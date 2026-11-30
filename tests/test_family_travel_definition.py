@@ -1,0 +1,113 @@
+"""Family goal/sequence/version boundaries; no native or model execution."""
+from contextlib import redirect_stderr, redirect_stdout
+from copy import deepcopy
+import hashlib
+import io
+import json
+from pathlib import Path
+import unittest
+
+from household_state_bench.cli import main
+from household_state_bench.family_tasks import (
+    BAG_MEMBERS, family_public_projection, load_family_definition,
+    scenario_directory, validate_family_definition, validate_current_tasks,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class FamilyDefinitionTests(unittest.TestCase):
+    def test_current_inspect_returns_four_bag_workflow_and_legacy_requires_opt_in(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(['inspect', '9501']), 0)
+        current = json.loads(output.getvalue())
+        self.assertEqual(current['scenario_id'], 'family_travel_packing_v2')
+        self.assertEqual(len(current['bags']), 4)
+        self.assertIsNone(current['options'])
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(['inspect', '9501', '--legacy']), 0)
+        legacy = json.loads(output.getvalue())
+        self.assertIn('PACK notebooks bin_1', legacy['options'])
+        self.assertEqual(legacy['definition_scope'], 'HISTORICAL_FINAL_STATE_SNAPSHOT')
+
+    def test_wrong_bag_or_premature_delivery_or_private_subgoal_is_rejected(self):
+        mutations = [
+            lambda t: t['bags'][0]['required_item_ids'].__setitem__(0, 'hat'),
+            lambda t: t['work_flow']['per_bag'].remove('all_required_items_committed'),
+            lambda t: t['work_flow'].__setitem__('supply_alone_is_not_packing', False),
+            lambda t: t['work_flow'].__setitem__('bag_order_is_globally_fixed', True),
+            lambda t: t['sub_goals'][0].update(human_plan=['SECRET_FUTURE']),
+            lambda t: t['work_flow'].update(human_plan=['SECRET_FUTURE']),
+            lambda t: t['roles']['human'].__setitem__('seated_pose_implemented', True),
+            lambda t: t['packing_semantics'].__setitem__('physical_cloth_zipper_or_bag_interior_simulation', True),
+            lambda t: t['packing_semantics'].__setitem__('visibility_change_alone_completes_goal', True),
+        ]
+        for mutate in mutations:
+            task = deepcopy(load_family_definition())
+            mutate(task)
+            with self.subTest(mutation=mutate), self.assertRaises(ValueError):
+                validate_family_definition(task)
+
+    def test_public_projection_excludes_authoring_paths_and_hidden_policy(self):
+        task = deepcopy(load_family_definition())
+        task['private_human_plan'] = ['SECRET_UNSEEN_ORDER']
+        task['roles']['human']['selected_variant_id'] = 'SECRET_SELECTED'
+        rendered = json.dumps(family_public_projection(task))
+        for secret in ('SECRET_UNSEEN_ORDER', 'SECRET_SELECTED', 'private/human_variations.json', 'motion_checklist'):
+            self.assertNotIn(secret, rendered)
+
+    def test_every_declared_object_has_exact_model_config_source_and_rights_inventory(self):
+        inventory = json.loads((ROOT/'assets/family_travel_packing_v2.json').read_text(encoding='utf-8'))
+        rows = {a['id']: a for a in inventory['assets']}
+        expected = set(BAG_MEMBERS) | {i for members in BAG_MEMBERS.values() for i in members}
+        self.assertEqual(set(rows), expected)
+        for key, row in rows.items():
+            for field, digest in (('mesh', 'mesh_sha256'), ('object_config', 'config_sha256'), ('source_record', 'source_record_sha256')):
+                path = ROOT/row[field]
+                self.assertTrue(path.is_file(), key)
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row[digest])
+            if key not in BAG_MEMBERS:
+                self.assertIn(key, BAG_MEMBERS[row['bag_assignment']])
+            self.assertFalse(row['new_four_bag_native_validated'])
+
+    def test_new_task_cannot_be_launched_or_silently_built_as_old_suite(self):
+        for args in (['run', '9501'], ['build', '--out', str(ROOT/'build/should-not-exist-family-build')]):
+            error = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(error):
+                self.assertEqual(main(args), 2)
+            self.assertTrue(error.getvalue())
+        self.assertFalse((ROOT/'build/should-not-exist-family-build').exists())
+
+    def test_active_catalog_reports_new_family_and_retained_other_definitions(self):
+        report = validate_current_tasks()
+        self.assertEqual([c['case_id'] for c in report['cases']], ['9501','9502','9503','9504','9505'])
+        self.assertEqual(report['cases'][0]['physical_objects'], 16)
+        self.assertEqual(report['cases'][0]['private_human_declarations']['policies'], 8)
+        self.assertFalse(report['native_ready'])
+        self.assertTrue(all(c['definition_status'] == 'HISTORICAL_PENDING_USER_ALIGNMENT' for c in report['cases'][1:]))
+
+    def test_packaged_declarations_match_checkout_including_private_catalog(self):
+        packaged = ROOT/'src/household_state_bench/data/scenarios'
+        self.assertEqual((ROOT/'benchmark/scenarios/index.json').read_bytes(), (packaged/'index.json').read_bytes())
+        for source in scenario_directory().rglob('*.json'):
+            self.assertEqual(source.read_bytes(), (packaged/'family_travel_packing_v2'/source.relative_to(scenario_directory())).read_bytes())
+
+    def test_actual_motion_helpers_are_archived_without_claiming_seated_execution(self):
+        source = json.loads((ROOT/'vendor/prototypes/family_travel_packing_v1/SOURCE_MANIFEST.json').read_text(encoding='utf-8'))
+        self.assertTrue(source['archival_only'])
+        self.assertFalse(source['runtime_registration'])
+        self.assertEqual(source['source_file_count'], 3)
+        for row in source['source_files']:
+            payload = (ROOT/row['path']).read_bytes()
+            self.assertEqual(len(payload), row['bytes'])
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), row['sha256'])
+        motion = json.loads((scenario_directory()/'checklist_motion.json').read_text(encoding='utf-8'))
+        self.assertFalse(motion['native_motion_ready'])
+        reach = next(row for row in motion['items'] if row['id'] == 'external_native_reach_data')
+        self.assertFalse(reach['included_in_git'])
+
+
+if __name__ == '__main__':
+    unittest.main()

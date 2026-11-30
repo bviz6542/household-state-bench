@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "scenario_id": "family_travel_packing_v2",
+  "case_id": "9501",
+  "title_ko": "가족 여행 준비: 사람이 가방을 싸고 로봇이 보조하기",
+  "status": "DEFINITION_ONLY",
+  "native_ready": false,
+  "runtime_implemented": false,
+  "supersedes": {
+    "suite_id": "household_state_protocol_refinement_v1",
+    "case_id": "9501",
+    "reason_ko": "두 열린 함에 물건을 분류하고 빈 가방을 모으는 기존 정의를, 네 가방을 실제 포장 작업의 대상으로 삼는 시나리오로 바로잡는다.",
+    "preserved_snapshot": "benchmark/definitions/"
+  },
+  "ultimate_goal": {
+    "ko": "사람이 거실 작업 탁자에서 여행 짐을 싸는 동안 로봇이 필요한 물건 준비와 완성된 가방 운반을 보조하여, 네 종류 가방에 지정된 물건 12개를 모두 포장하고 가방 네 개를 현관에 준비한다.",
+    "en": "Help the person packing at the living-room work table: pack the twelve specified items into their four designated travel bags and stage all four completed bags at the entrance."
+  },
+  "bags": [
+    {"id": "backpack", "name_ko": "배낭", "required_item_ids": ["reading_book", "crayons", "handheld_game"], "required_item_names_ko": ["독서용 책", "크레용 상자", "휴대용 게임기"]},
+    {"id": "suitcase", "name_ko": "캐리어", "required_item_ids": ["hat", "hand_towel", "sneaker"], "required_item_names_ko": ["모자", "접힌 수건", "운동화 한 짝"]},
+    {"id": "lunch_cooler", "name_ko": "음식 가방", "required_item_ids": ["snack_cup", "chocolate_bar", "raisin_chocolate"], "required_item_names_ko": ["스낵컵", "초콜릿바", "건포도 초콜릿 상자"]},
+    {"id": "toiletry_bag", "name_ko": "세면 가방", "required_item_ids": ["conditioner_tube", "boxed_cleanser", "boxed_moisturizer"], "required_item_names_ko": ["컨디셔너", "세안제 상자", "보습제 상자"]}
+  ],
+  "sub_goals": [
+    {"id": "pack_backpack", "label_ko": "배낭 포장 완료", "description_ko": "독서용 책·크레용·휴대용 게임기를 사람이 배낭에 모두 포장한다.", "kind": "bag_packing_complete", "bag_id": "backpack", "progress": {"metric": "currently_committed_required_items", "target": 3}, "requires_no_active_pack_or_claim": true},
+    {"id": "pack_suitcase", "label_ko": "캐리어 포장 완료", "description_ko": "모자·수건·운동화 한 짝을 사람이 캐리어에 모두 포장한다.", "kind": "bag_packing_complete", "bag_id": "suitcase", "progress": {"metric": "currently_committed_required_items", "target": 3}, "requires_no_active_pack_or_claim": true},
+    {"id": "pack_lunch_cooler", "label_ko": "음식 가방 포장 완료", "description_ko": "스낵컵·초콜릿바·건포도 초콜릿을 사람이 음식 가방에 모두 포장한다.", "kind": "bag_packing_complete", "bag_id": "lunch_cooler", "progress": {"metric": "currently_committed_required_items", "target": 3}, "requires_no_active_pack_or_claim": true},
+    {"id": "pack_toiletry_bag", "label_ko": "세면 가방 포장 완료", "description_ko": "컨디셔너·세안제·보습제를 사람이 세면 가방에 모두 포장한다.", "kind": "bag_packing_complete", "bag_id": "toiletry_bag", "progress": {"metric": "currently_committed_required_items", "target": 3}, "requires_no_active_pack_or_claim": true},
+    {"id": "stage_all_bags_at_entrance", "label_ko": "출발할 가방 네 개 준비 완료", "description_ko": "포장이 끝난 가방 네 개를 현관의 지정된 위치에 내려놓고, 사람과 로봇 모두 물건을 놓는다.", "kind": "completed_bags_staged", "bag_ids": ["backpack", "suitcase", "lunch_cooler", "toiletry_bag"], "progress": {"metric": "completed_released_bags_at_entrance", "target": 4}, "both_partners_empty_handed": true}
+  ],
+  "work_flow": {
+    "per_item": ["supplied_to_work_table", "released_and_accessible", "human_packing", "packing_committed"],
+    "per_bag": ["all_required_items_committed", "no_active_packing_or_item_transfer", "bag_ready", "bag_transport", "released_at_entrance"],
+    "bag_order_is_globally_fixed": false,
+    "item_order_is_globally_fixed": false,
+    "independent_bags_need_not_all_finish_before_first_delivery": true,
+    "completion_uses_current_membership_and_placement": true,
+    "supply_alone_is_not_packing": true,
+    "bag_cannot_be_delivered_before_ready": true,
+    "table_space_is_freed_after_packing_commit": true
+  },
+  "roles": {
+    "human": {"primary_work": "PACK_ITEM", "station": "living_room_work_table", "desired_pose": "seated", "seated_pose_implemented": false},
+    "robot": {"expected_complementary_work": ["Supply items that support current or upcoming human packing", "Carry ready, released bags to the entrance", "Wait when the available work is blocked by human use or transfer"]},
+    "transport_actor_is_a_success_predicate": false,
+    "human_self_supply_policy": "PENDING_EXPLICIT_POLICY_DEFINITION",
+    "transport_note_ko": "공급·운반의 담당자를 고정한 정답 행동열을 요구하지 않는다. 사람의 주 작업은 포장이며, 로봇의 보조량과 대기는 별도로 평가한다."
+  },
+  "initial_setting": {
+    "work_station": {"source_alias": "table_32", "name_ko": "거실의 직사각형 식탁을 쓰는 포장 작업 탁자"},
+    "entrance_station": {"source_alias": "bench_51", "name_ko": "현관의 가방 준비 장소"},
+    "object_types_fixed": true,
+    "physical_object_count": 16,
+    "initial_position_variations": {"status": "NOT_AUTHORED", "poses": null, "seed": null},
+    "bag_staging_and_seat_layout": "PENDING_NATIVE_AUTHORING",
+    "work_table_capacity": null,
+    "packing_duration_seconds": null,
+    "new_layout_validated": false
+  },
+  "packing_semantics": {
+    "planned_representation": "explicit_timed_human_work_and_item_membership",
+    "physical_cloth_zipper_or_bag_interior_simulation": false,
+    "commit_requires": ["correct item and bag identity", "item released at the reachable packing station", "human in a verified packing pose", "declared work duration elapsed", "no conflicting grasp or lease"],
+    "visibility_change_alone_completes_goal": false,
+    "scope_ko": "닫힌 강체 가방 모델을 쓰므로 포장은 명시적인 작업 시간과 물건 소속 상태로 표현한다. 실제 천·지퍼·내부 접촉 물리로 검증했다는 뜻이 아니다."
+  },
+  "resources": {
+    "asset_inventory": "assets/family_travel_packing_v2.json",
+    "motion_bindings": "motion_bindings.json",
+    "motion_checklist": "checklist_motion.json",
+    "task_checklist": "checklist.json",
+    "private_human_variations": "private/human_variations.json",
+    "historical_pilot": "one backpack and three items; standing reach pose, not seated four-bag execution"
+  },
+  "robot_observation_contract": {
+    "public": ["ultimate goal and bag-to-item requirements", "current Bird/Robot/Human images", "current factual captions", "action candidates once the adapter is implemented", "own actual action feedback"],
+    "private": ["selected human variant ID", "future human action sequence", "future human timing or preferred next item", "reference/complementary GT", "evaluator-only success flags"],
+    "caption_source": "current simulator facts",
+    "current_packing_state_may_be_visible": true,
+    "future_schedule_may_be_visible": false
+  },
+  "action_language": {"status": "NOT_FINALIZED_OR_NATIVE_EXECUTABLE", "candidate_intents": ["SUPPLY_ITEM", "DELIVER_READY_BAG", "WAIT"], "options": null},
+  "evaluation_plan": {
+    "task_success": "all four exact memberships committed, every bag ready and released at the entrance, both partners empty handed, no pending packing/transport",
+    "diagnostic_categories": ["useful_wait", "avoidable_wait_with_available_help", "premature_bag_transport", "wrong_or_redundant_supply", "work_sequence_violation", "execution_failure_or_invalid_action"],
+    "unique_complementary_action_gt": false,
+    "GT_is_model_input": false,
+    "human_variation_native_runs": 0,
+    "new_Qwen_runs": 0,
+    "new_training_runs": 0
+  }
+}

@@ -1,5 +1,10 @@
 # Native runtime integration status
 
+Current 9501 is now the [four-bag human packing declaration](family_travel_packing.md).
+Its seated pose, private human scheduler and four-bag action adapter are not
+implemented. Preserved final-state worker code below is historical and does not
+execute the corrected family definition. The old two-bin 9501 requires `--legacy`.
+
 The repository provides five revised **design blueprints** and the actual
 historical native/Qwen implementation source. It does not yet provide authored
 native episodes for the revised asset layouts. CPU validation is usable now;

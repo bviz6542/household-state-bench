@@ -1,14 +1,19 @@
-# Five refined household tasks
+# Household task definitions
 
-These are current final arrangements. The listed grouping is not a required
-execution sequence or actor assignment. Each case has ten ordinary objects,
-two real open bins, and fifteen final predicates. The logical initial supports
+**Current 9501 is the [four-bag family packing workflow](family_travel_packing.md).**
+Its authoritative version is `benchmark/scenarios/family_travel_packing_v2/definition.json`.
+9502–9505 keep the historical descriptions below pending the same goal/resource review.
+The historical two-bin 9501 remains available only through explicit `--legacy` inspection/build.
+
+The retained final-state cases below have the historical arrangements. Their grouping is not a required
+execution sequence or actor assignment. Retained 9502–9505 and historical 9501 each have ten ordinary objects,
+two real open bins, and fifteen final predicates; current 9501 has four bags and twelve contents. The logical initial supports
 are declared in the definitions; world poses and reachability remain to be
 authored and validated.
 
 | Case | Theme | Final arrangement |
 | --- | --- | --- |
-| 9501 | Family travel preparation · 가족 여행 준비 | Activity kit in bin 1 to `bench_51`; personal-care kit in bin 2 to `table_30`; four distinct closed bags on `table_32`. |
+| 9501 | Family travel preparation · 가족 여행 준비 | Four bags, each with its three specified items packed by the human; all completed bags released at the entrance. See current workflow definition. |
 | 9502 | Two-person dinner setup · 두 사람 저녁상 | Prepared casserole, bread, two plates and two spoons on `table_32`; serving kit in bin 1 to `table_30`; cleanup kit in bin 2 to `bench_48`. |
 | 9503 | Guest-stay preparation · 손님 숙박 준비 | Wash and skincare kits in separate bins; wash-area and bedside supplies placed; unused figurines stored away. |
 | 9504 | Drawing setup and return · 그림 활동 준비와 정리 | Drawing kit in bin 1 to `table_32`, panda on `table_46`; unused play kit in bin 2 to `chest_of_drawers_61`; other loose supplies restored. |
@@ -16,14 +21,15 @@ authored and validated.
 
 ## 9501: travel
 
-- Bin 1 exact contents: `notebooks`, `crayons`, `game`.
-- Bin 2 exact contents: `conditioner_tube`, `boxed_cleanser`, `boxed_moisturizer`.
-- Loose bags: `backpack`, `suitcase`, `lunch_cooler`, `toiletry_bag`.
+- Backpack: reading book, crayons, handheld game.
+- Suitcase: hat, hand towel, one sneaker.
+- Food bag: snack cup, chocolate bar, raisin chocolate.
+- Toiletry bag: conditioner, boxed cleanser, boxed moisturizer.
 
-The JanSport backpack, rolling suitcase, lunch cooler and toiletry pouch are
-visually distinct ordinary movable objects. Their closed meshes are not
-PACK targets. The activity and care products go into actual open bins, with
-no disappearing objects or logical bag-membership shortcut.
+Human packing happens at the living-room work table; robots assist with supply
+and ready-bag delivery. Supply precedes packing and complete packing precedes
+delivery, while independent bag orders can vary. The seated pose and full native
+adapter are pending. [Full goals, resource states and private-policy boundary](family_travel_packing.md).
 
 ## 9502: dinner
 
@@ -69,6 +75,9 @@ new desks from a separate scripted prototype. Closing/opening the laptop,
 electrical installation and typing are outside this task contract.
 
 ## What a rollout will decide
+
+This section describes the retained final-state runtime. The corrected family
+workflow does not yet have a native dispatcher or model rollout.
 
 At each boundary, the robot observes the current images and factual state and
 chooses one public action. It can place a loose item, pack an item, move a bin,

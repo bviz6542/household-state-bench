@@ -1,0 +1,54 @@
+{
+  "schema": "family_travel_packing_prototype_source_manifest_v1",
+  "archival_only": true,
+  "runtime_registration": false,
+  "new_family_task_controller": false,
+  "source_file_count": 3,
+  "source_files": [
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/travel_packing_native_v1.py",
+      "original_workspace_relative_path": "partnr_bridge/travel_packing_native_v1.py",
+      "bytes": 43195,
+      "sha256": "19e2bfcb2ae728218b186d49954d0d6d30fce1d5383abd002cd48d0004094d03",
+      "historical_plan_sha_matches": true,
+      "role": "Historical one-backpack PackingState, human approach/packing scheduler, timed native work and actual support/ownership gates."
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "original_workspace_relative_path": "partnr_bridge/dinner_visuals.py",
+      "bytes": 19659,
+      "sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "historical_plan_sha_matches": true,
+      "role": "Native HumanoidRearrangeController reuse, reach-mocap static work pose apply/restore, and same-ID item visibility helper."
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_native_setup.py",
+      "original_workspace_relative_path": "partnr_bridge/dinner_native_setup.py",
+      "bytes": 8037,
+      "sha256": "6951b00df493b011f3d11a28cd48fb7239f8ffa2ef423389f900de9840095ec7",
+      "historical_plan_sha_matches": true,
+      "role": "Direct local initializer dependency: two-agent PARTNR configuration, humanoid URDF/motion path, bootstrap and asset paths."
+    }
+  ],
+  "local_helper_dependency_closure": {
+    "entry": "source/partnr_bridge/travel_packing_native_v1.py",
+    "direct_project_imports": [
+      "source/partnr_bridge/dinner_visuals.py",
+      "source/partnr_bridge/dinner_native_setup.py"
+    ],
+    "all_direct_project_helper_imports_preserved": true,
+    "scope_note": "Only the three directly imported local prototype modules are copied. Python/Habitat/PARTNR packages, models, data and native resources remain external; this is not a standalone runnable closure."
+  },
+  "historical_binding_evidence": {
+    "path": "vendor/prototypes/family_travel_packing_v1/historical_binding_evidence.json",
+    "sha256": "56f78ac6f649aa7c758299ce0829f9dad85a9406409dd9f6b68b3c0d88fbe5b2"
+  },
+  "rights": {
+    "status": "No new license grant asserted for imported prototype source",
+    "repository_notice": "LICENSE.md",
+    "third_party_notice": "THIRD_PARTY_NOTICES.md",
+    "source_headers": "No SPDX/open-source grant in the three selected prototype headers. Preserve author terms; do not infer CC0 from asset licenses.",
+    "redistribution_note": "Private repository access does not grant public redistribution rights; source identity and private archival inclusion are not a relicensing."
+  },
+  "immutable_household_state_vendor_modified": false
+}

@@ -1,5 +1,9 @@
 # Readiness and release gates
 
+For corrected family case 9501, use its [per-task checklist](../benchmark/scenarios/family_travel_packing_v2/checklist.json)
+and [motion checklist](../benchmark/scenarios/family_travel_packing_v2/checklist_motion.json).
+The final-state gates below remain relevant to the preserved historical suite.
+
 The repository is a benchmark **research preview**, not a newly validated native
 evaluation release. This status is intentional and machine-readable in the
 refined blueprints (`native_ready: false`, `seed: null`).

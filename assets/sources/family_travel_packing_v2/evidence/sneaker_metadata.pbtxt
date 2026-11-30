@@ -1,0 +1,39 @@
+model {
+  file: "model.sdf"
+}
+name: "TOP_TEN_HI"
+description: "TOP TEN HI\nFW-HIGH TOP"
+version: 1
+authors {
+  name: "Google"
+  email: "scanned-objects@google.com"
+}
+legal {
+  copyright: "Copyright 2020 Google LLC."
+  license: "Creative Commons Attribution 4.0 International"
+}
+annotations {
+  key: "brand"
+  value: "adidas"
+}
+annotations {
+  key: "gtin"
+  value: "887373910576"
+}
+annotations {
+  key: "mpn"
+  value: "tth1"
+}
+annotations {
+  key: "sku"
+  value: "D65162"
+}
+compatibilities {
+  name: "Gazebo"
+  version {
+    major: 11
+  }
+}
+categories {
+  first: "Shoe"
+}

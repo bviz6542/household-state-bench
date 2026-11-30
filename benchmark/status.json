@@ -3,7 +3,13 @@
   "suite_id": "household_state_protocol_refinement_v1",
   "repository_version": "0.1.0.dev0",
   "release_stage": "research_preview",
-  "refined_cases": ["9501", "9502", "9503", "9504", "9505"],
+  "refined_cases": [
+    "9501",
+    "9502",
+    "9503",
+    "9504",
+    "9505"
+  ],
   "native_ready": false,
   "native_episode_dataset_generated": false,
   "new_seeds_assigned": false,
@@ -19,7 +25,8 @@
     "source_support_meshes_available": 20,
     "new_native_geometry_survey_performed": false,
     "execution_plan_frozen": false,
-    "fresh_seed_reserved": false
+    "fresh_seed_reserved": false,
+    "updated_inventory_draft": "benchmark/native_authoring/authoring_plan_after_family_resources.json"
   },
   "pending": [
     "Native instance and pose authoring",
@@ -27,5 +34,14 @@
     "Real bin containment, exact contents and carry validation",
     "New successful privileged reference",
     "Frozen model evaluation with paired initial state and fresh seeds"
-  ]
+  ],
+  "current_task_authoring": {
+    "index": "benchmark/scenarios/index.json",
+    "family_9501": "family_travel_packing_v2",
+    "definition_only": true,
+    "old_9501_superseded": true,
+    "other_four_goals_pending_user_alignment": true,
+    "human_variation_examples": 8,
+    "new_native_or_model_runs": 0
+  }
 }

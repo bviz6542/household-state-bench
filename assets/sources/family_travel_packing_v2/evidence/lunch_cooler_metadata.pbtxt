@@ -1,0 +1,34 @@
+model {
+  file: "model.sdf"
+}
+name: "Embark_Lunch_Cooler_Blue"
+description: "Embark Lunch Cooler, Blue"
+version: 1
+authors {
+  name: "Google"
+  email: "scanned-objects@google.com"
+}
+legal {
+  copyright: "Copyright 2020 Google LLC."
+  license: "Creative Commons Attribution 4.0 International"
+}
+annotations {
+  key: "brand"
+  value: "Embark"
+}
+annotations {
+  key: "gtin"
+  value: "00490690500087"
+}
+annotations {
+  key: "sku"
+  value: "00490690500087"
+}
+compatibilities {
+  name: "Gazebo"
+  version {
+    major: 11
+  }
+}
+categories {
+}

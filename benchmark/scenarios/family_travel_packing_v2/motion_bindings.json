@@ -1,0 +1,122 @@
+{
+  "schema": "family_travel_packing_v2_motion_bindings_v1",
+  "scenario_id": "family_travel_packing_v2",
+  "status": "NOT_READY_FOR_NATIVE_SEATED_PACKING",
+  "definition_only": true,
+  "new_native_execution": false,
+  "historical_reference": {
+    "status": "ARCHIVED_STANDING_SINGLE_BACKPACK_SOURCE",
+    "source_manifest": "vendor/prototypes/family_travel_packing_v1/SOURCE_MANIFEST.json",
+    "binding_evidence": "vendor/prototypes/family_travel_packing_v1/historical_binding_evidence.json",
+    "source_files": [
+      "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/travel_packing_native_v1.py",
+      "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_native_setup.py"
+    ],
+    "available_implementation": "Actual legacy NativePacking.begin_packing_pose/human_scheduler/advance_tick plus set_human_work_pose and HumanWorkPose.apply/restore. Human approaches the table by navmesh and holds a static native reach pose while one released item is processed.",
+    "source_locations": [
+      {
+        "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/travel_packing_native_v1.py",
+        "symbols": [
+          "NativePacking.begin_packing_pose",
+          "NativePacking.human_scheduler",
+          "NativePacking.advance_tick"
+        ],
+        "line_range": [
+          444,
+          495
+        ]
+      },
+      {
+        "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+        "symbols": [
+          "_controller",
+          "HumanWorkPose.apply",
+          "HumanWorkPose.restore",
+          "set_human_work_pose"
+        ],
+        "line_ranges": [
+          [
+            41,
+            60
+          ],
+          [
+            99,
+            120
+          ],
+          [
+            141,
+            191
+          ]
+        ]
+      }
+    ],
+    "reference_posture": "standing_reach_pose_not_seated",
+    "reference_items": [
+      "reading_book",
+      "crayons",
+      "handheld_game"
+    ],
+    "reference_bag": "backpack",
+    "reference_pack_seconds": 6,
+    "packing_semantics": "Timed busy-human operation; actual released table support and stability checked before same-native-ID mesh hiding/logical membership. Not bag-interior, cloth, zipper or articulated hand-contact physics.",
+    "new_task_installed": false,
+    "executable_as_new_task": false
+  },
+  "external_dependencies": {
+    "controller_class": "habitat.articulated_agent_controllers.HumanoidRearrangeController",
+    "controller_loader_source": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py:41-60",
+    "humanoid_urdf_path": "data/humanoids/humanoid_data/female_0/female_0.urdf",
+    "motion_data_path": "data/humanoids/humanoid_data/female_0/female_0_motion_data_smplx.pkl",
+    "path_declared_by": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_native_setup.py:123-124",
+    "path_base": "External legacy PARTNR repository working directory, not this archive or the current package",
+    "motion_data_in_git": false,
+    "motion_data_copied_here": false,
+    "motion_data_revision": null,
+    "motion_data_sha256": null,
+    "motion_data_version_note": "The prototype declares a path only; it provides no pin or content hash for this motion-data file. Do not confuse a controller code revision with a motion-data revision.",
+    "recorded_controller_source_revision": {
+      "repository": "https://github.com/facebookresearch/habitat-lab.git",
+      "commit": "094d6be2f9d057e4781a68ae792132895fd4d3d0",
+      "evidence": "vendor/household_state/environment/source-versions.json",
+      "evidence_sha256": "2119ddfe135199739fc9eedc9ff30bbfe581b06397c25739269f5406e91f830f",
+      "scope": "Existing supplied handoff code-version record; does not prove the identity or availability of the external PKL at a new installation."
+    },
+    "other_external_requirements": [
+      "Habitat-Sim/Habitat-Lab with native humanoid controller and Spot resources",
+      "PARTNR configuration modules and a compatible scene/object dataset",
+      "Legacy bootstrap episode and asset layouts referenced by the archived initializer"
+    ]
+  },
+  "desired_new_motion": {
+    "workstation": "living-room packing table with a seat; exact seat/table transforms are not authored here",
+    "posture": "seated packing as desired, with explicit approach/sit/work/release/stand transitions",
+    "sit_transition": "NOT_IMPLEMENTED",
+    "seated_static_packing_pose": "NOT_IMPLEMENTED",
+    "stand_transition": "NOT_IMPLEMENTED",
+    "seat_body_fit": "PENDING_NATIVE_VALIDATION",
+    "seated_hand_table_item_fit": "PENDING_NATIVE_VALIDATION",
+    "four_bag_generalization": "NOT_IMPLEMENTED",
+    "four_bag_scope": [
+      "backpack",
+      "suitcase",
+      "lunch_cooler",
+      "toiletry_bag"
+    ],
+    "new_motion_clip_or_mocap_added": false,
+    "motion_retargeting_complete": false,
+    "new_task_controller_registered": false
+  },
+  "information_boundary": {
+    "public_now": "Only current visible/observed human posture, active work and held object, when these are implemented and captured.",
+    "private_future_not_public": [
+      "future human item/bag sequence",
+      "hidden next human action",
+      "reference robot recommendation"
+    ]
+  },
+  "readiness_limits": [
+    "Archiving real old helpers closes a source-preservation gap; it does not supply seated motion or a native-ready four-bag task.",
+    "No native simulator, GPU, model, download, new mocap, seat placement or hand-contact validation was performed by this change."
+  ]
+}

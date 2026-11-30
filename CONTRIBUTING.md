@@ -4,7 +4,10 @@ Use Python 3.10+ for CPU authoring. Run the tests and `hsb validate` before a
 change is merged. Keep large external datasets, weights and native run outputs
 out of Git; preserve per-source attribution for included assets and code.
 
-Task changes belong in `benchmark/definitions/`. Rebuild and compare the public
+Current task revisions belong in versioned `benchmark/scenarios/` definitions.
+The corrected family workflow is separate from the pinned historical compiler.
+Keep its packaged resource copy in sync and check private/public boundaries.
+For the retained `benchmark/definitions/` snapshot, rebuild and compare the public
 projection and full action menu. A wording or asset change must not silently add
 an actor assignment, a timer, a private-state hint, or an ordering constraint.
 

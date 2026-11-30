@@ -1,0 +1,42 @@
+{
+  "role": "backpack",
+  "display_name": "Blue JanSport backpack",
+  "source": "Google Scanned Objects / GoogleResearch on Gazebo Fuel",
+  "source_page": "https://app.gazebosim.org/GoogleResearch/fuel/models/Jansport_School_Backpack_Blue_Streak",
+  "metadata_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Jansport_School_Backpack_Blue_Streak",
+  "version": 1,
+  "archive_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Jansport_School_Backpack_Blue_Streak/1/Jansport_School_Backpack_Blue_Streak.zip",
+  "archive_bytes": 8958755,
+  "archive_sha256": "6789c4bcbf4be4acb57fa8e275e18520a2ff02856613cf30a79a5cdbbb20714a",
+  "license": "CC-BY-4.0",
+  "copyright": "Copyright 2020 Google LLC",
+  "raw_model_sha256": "922ecd2e715a3a07b569555621586607ae041157e57ec012850982a428a71cf0",
+  "visual_review": {
+    "reviewed": true,
+    "fit": "Actual upright backpack with shoulder straps, top handle, zipped front pocket; not relabeled lunch bag."
+  },
+  "geometry": {
+    "raw_obj_min_xyz": [
+      -0.166643,
+      -0.182341,
+      -0.000141
+    ],
+    "raw_obj_max_xyz": [
+      0.191013,
+      0.187005,
+      0.440007
+    ],
+    "raw_obj_extent_xyz": [
+      0.357656,
+      0.369346,
+      0.440148
+    ],
+    "vertices": 15036,
+    "coordinate_note": "Raw OBJ coordinates; source SDF has no explicit scale override. No native collision/reach validation."
+  },
+  "rigid_closed_prop_not_dynamic_packing": true,
+  "source_record_original_sha256": "05e878fd485f80d26f05a625fd9d470d452d9d879e6b7445c7bef86b5e38c6b7",
+  "record_projection": "Portable projection of pinned original source JSON; machine-local acquisition paths/counters omitted; original source URLs and hashes retained.",
+  "original_attribution_evidence": "assets/sources/family_travel_packing_v2/evidence/original_ATTRIBUTION.txt",
+  "source_license_evidence": "assets/sources/family_travel_packing_v2/evidence/backpack_metadata.pbtxt"
+}

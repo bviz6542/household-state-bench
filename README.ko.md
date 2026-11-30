@@ -1,8 +1,13 @@
 # Household State Bench
 
 가족 여행, 저녁상 준비, 손님맞이, 그림 활동, 재택 작업 공간 이전을 다루는
-사람–로봇 협업 벤치마크 저장소다. 정해진 행동 순서를 따라 했는지가 아니라,
-에피소드 끝에 실제 물체 배치와 두 에이전트의 손 상태가 목표를 만족하는지 평가한다.
+사람–로봇 협업 벤치마크 저장소다. 먼저 각 과제의 목표·에셋·모션·사람 행동 variation을
+정의하고, 이후 Qwen 27B의 실제 행동과 대기·작업 순서 이해를 평가한다.
+
+**가족 여행 준비는 [네 가방 포장 시나리오](docs/family_travel_packing.md)로 수정했다.**
+사람이 거실 탁자에서 포장하고 로봇이 물건 준비·완성 가방 운반을 보조한다.
+가방 4종·내용물 12개의 실제 에셋과 출처, 모션 연결·체크리스트·비공개 사람 순서 예시를 포함한다.
+착석 모션과 네 가방 실행은 아직 구현하지 않았다. 나머지 네 과제의 정의는 기존 상태로 보존한다.
 
 **현재 버전은 연구 개발용 `0.1.0.dev0`이다.** 과제 정의와 CPU 검증 도구는
 준비됐고, 개선한 에셋을 이용한 새 Habitat 배치·도달성·포장·참조 실행 검증은
@@ -14,7 +19,8 @@
 python -m pip install -e .
 hsb validate
 hsb inspect 9501
-hsb build --out outputs/refined-v1
+hsb inspect 9501 --legacy
+hsb build --legacy --out outputs/historical-final-state
 python -m unittest discover -s tests -v
 ```
 
@@ -22,7 +28,9 @@ Python 3.10 이상에서 CPU만으로 과제 구조를 확인하고 공개/비�
 이 명령들은 Habitat나 모델을 실행하지 않는다. 새 물체의 좌표를 검증하기 전에는
 실행 명령이 중단되도록 했다.
 
-## 과제의 공통 규칙
+## 이전 최종배치 버전의 규칙 (`--legacy`)
+
+아래는 보존된 이전 버전의 규칙이다. 수정한 가족 여행의 포장 목표와는 구분한다.
 
 - 물체 12개: 일반 물체 10개와 실제 열린 함 2개.
 - 현재 상태의 목표 15개: 물체 관계 12개, 함 내용물의 정확한 일치 2개,
@@ -41,6 +49,7 @@ Python 3.10 이상에서 CPU만으로 과제 구조를 확인하고 공개/비�
 ## 문서
 
 - [5개 과제와 에셋](docs/tasks.md)
+- [수정한 가족 여행 목표·Sub Goal·체크리스트](docs/family_travel_packing.md)
 - [평가·관측 프로토콜](docs/protocol.md)
 - [에셋 출처와 가져오기](docs/assets.md)
 - [원본 runtime·Qwen 호출·사람 행동 제어 소스](docs/runtime.md)

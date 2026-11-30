@@ -1,0 +1,42 @@
+{
+  "role": "insulated_food_bag",
+  "display_name": "Blue Embark lunch cooler",
+  "source": "Google Scanned Objects / GoogleResearch on Gazebo Fuel",
+  "source_page": "https://app.gazebosim.org/GoogleResearch/fuel/models/Embark_Lunch_Cooler_Blue",
+  "metadata_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Embark_Lunch_Cooler_Blue",
+  "version": 1,
+  "archive_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Embark_Lunch_Cooler_Blue/1/Embark_Lunch_Cooler_Blue.zip",
+  "archive_bytes": 7718165,
+  "archive_sha256": "8afa29c457dd200ff360626665e4111603337a39110b9bc6f790a926ddf4205f",
+  "license": "CC-BY-4.0",
+  "copyright": "Copyright 2020 Google LLC",
+  "raw_model_sha256": "29c73e30c6fd366a846a9488c01c340c2e762905ca9769c59d9b276801480995",
+  "visual_review": {
+    "reviewed": true,
+    "fit": "Actual rectangular insulated lunch cooler with padded body, perimeter zipper and carry handle; not a generic backpack."
+  },
+  "geometry": {
+    "raw_obj_min_xyz": [
+      -0.14783,
+      -0.100512,
+      1.8e-05
+    ],
+    "raw_obj_max_xyz": [
+      0.147744,
+      0.10029,
+      0.195574
+    ],
+    "raw_obj_extent_xyz": [
+      0.295574,
+      0.200802,
+      0.195556
+    ],
+    "vertices": 12530,
+    "coordinate_note": "Raw OBJ coordinates; source SDF has no explicit scale override. No native collision/reach validation."
+  },
+  "rigid_closed_prop_not_dynamic_packing": true,
+  "source_record_original_sha256": "c6a4b870c3dfece5c03c122675d8da08f817e652cf9572e532cfa58e442d46b3",
+  "record_projection": "Portable projection of pinned original source JSON; machine-local acquisition paths/counters omitted; original source URLs and hashes retained.",
+  "original_attribution_evidence": "assets/sources/family_travel_packing_v2/evidence/original_ATTRIBUTION.txt",
+  "source_license_evidence": "assets/sources/family_travel_packing_v2/evidence/lunch_cooler_metadata.pbtxt"
+}

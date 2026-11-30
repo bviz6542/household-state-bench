@@ -25,10 +25,10 @@ jobs:
         run: python -m pip install -e .
       - name: Task and public/private contracts
         run: python -m unittest discover -s tests -v
-      - name: Validate five refined designs
+      - name: Validate current task authoring definitions
         run: hsb validate
-      - name: Deterministic fresh blueprint build
-        run: hsb build --out outputs/ci-blueprint
+      - name: Deterministic preserved final-state blueprint build
+        run: hsb build --legacy --out outputs/ci-blueprint
       - name: Included asset integrity
         run: hsb assets verify
       - name: Preserved runtime integrity
@@ -40,4 +40,4 @@ jobs:
       - name: Native survey worker source-only boundaries
         run: python scripts/test_native_scene_survey.py
       - name: Validate the unfrozen geometry survey draft
-        run: hsb native validate --plan benchmark/native_authoring/authoring_plan.json
+        run: hsb native validate --plan benchmark/native_authoring/authoring_plan_after_family_resources.json

@@ -1,6 +1,11 @@
 # Benchmark definitions
 
-`definitions/` contains the editable five-case design, source protocol anchors,
+`scenarios/index.json` identifies current task authoring versions. Current 9501
+is `scenarios/family_travel_packing_v2/definition.json`, with its checklist,
+motion bindings and private human-order declarations. It replaces the old
+two-bin interpretation; `hsb inspect 9501` displays the corrected public goals.
+
+`definitions/` preserves the historical five-case design, source protocol anchors,
 and expected public/private projections used by the portable compiler.
 
 These are **blueprints**, not Habitat episode datasets. A definition with
@@ -11,4 +16,5 @@ authorize reusing its seeds and results.
 The package includes the same inputs as resources so CPU validation also works
 from an installed wheel without the original author's directory tree. Edit the
 repository definitions as the authoring input; keep the packaged resources in
-sync and verify the source hashes before publishing a package.
+sync and verify the source hashes before publishing a package. Use `--legacy`
+explicitly when exporting that historical compiler's suite.

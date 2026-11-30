@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — corrected family travel goals and resources
+
+- Replace the current 9501 interpretation with four-bag human packing and robot
+  assistance; declare five sub-goals and supply/pack/delivery dependencies.
+- Include all 16 exact asset bindings, source terms and missing model payloads;
+  archive the existing standing-packing helpers and mark seated motion pending.
+- Add eight private 12-intent human-order examples and public-boundary checks.
+- Inspect corrected 9501 by default and require `--legacy` to export the old
+  final-state suite. Preserve the other four definitions and immutable source.
+- No new native execution, Qwen inference, training or benchmark result.
+
 ## Unreleased — native authoring milestone
 
 - Decode source render/collision vertices for 39 templates and retain 23 source

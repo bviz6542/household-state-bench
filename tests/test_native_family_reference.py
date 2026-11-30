@@ -56,6 +56,91 @@ def reference_with_straight_navmesh(start, *, table_half_z):
 
 
 class NativeFamilyRouteRegression(unittest.TestCase):
+    def test_force_snap_rotation_side_effect_does_not_replace_authored_carry_orientation_or_native_id(self):
+        import math
+        import numpy as np
+
+        class Quaternion:
+            def __init__(self, vector, scalar):
+                self.vector = np.asarray(vector, dtype=float).copy()
+                self.scalar = float(scalar)
+
+            @classmethod
+            def rotation(cls, angle, axis):
+                axis = np.asarray(axis, dtype=float)
+                return cls(axis / np.linalg.norm(axis) * math.sin(angle / 2), math.cos(angle / 2))
+
+            def __mul__(self, other):
+                return Quaternion(self.scalar * other.vector + other.scalar * self.vector
+                                  + np.cross(self.vector, other.vector),
+                                  self.scalar * other.scalar - np.dot(self.vector, other.vector))
+
+            def transform_vector(self, vector):
+                vector = np.asarray(vector, dtype=float)
+                return (2 * np.dot(self.vector, vector) * self.vector
+                        + (self.scalar**2 - np.dot(self.vector, self.vector)) * vector
+                        + 2 * self.scalar * np.cross(self.vector, vector))
+
+        class Vector3:
+            def __new__(cls, value):
+                return np.asarray(value, dtype=float)
+
+            @staticmethod
+            def y_axis():
+                return np.asarray([0., 1., 0.])
+
+        authored_vector, authored_scalar = np.asarray([0., math.sin(.3), 0.]), math.cos(.3)
+        obj = SimpleNamespace(object_id=487, rotation=Quaternion(authored_vector, authored_scalar),
+                              translation=np.zeros(3))
+        source_object, source_rotation = obj, obj.rotation
+        snap_calls = []
+
+        class GraspManager:
+            is_grasped, snap_idx = False, None
+
+            def snap_to_obj(self, native_id, force=False):
+                snap_calls.append((native_id, force))
+                self.is_grasped, self.snap_idx = True, native_id
+                # Model the confirmed native force-snap side effect. Mutate the
+                # quaternion in place too, so merely retaining its reference
+                # before the call would not protect the authored orientation.
+                obj.rotation.vector[:] = [math.sqrt(.5), 0., 0.]
+                obj.rotation.scalar = math.sqrt(.5)
+
+        managers = {0: GraspManager(), 1: GraspManager()}
+        actor = SimpleNamespace(base_rot=.4,
+                                ee_transform=lambda hand: SimpleNamespace(translation=np.asarray([1., 1., .2])))
+        acknowledgments, events = [], []
+        reference = FamilyReference.__new__(FamilyReference)
+        reference.w = SimpleNamespace(items={'suitcase': obj}, actor=lambda uid: actor,
+            grasp=lambda uid: managers[uid], mn=SimpleNamespace(Quaternion=Quaternion, Vector3=Vector3, Rad=float))
+        reference.finished = set()
+        reference.flow = SimpleNamespace(ack_grasp=lambda *args: acknowledgments.append(args))
+        reference.local_grip = lambda key: np.asarray([0., .1, 0.])
+        reference.event = lambda name, **fields: events.append(dict(event=name, **fields))
+        job = {'key': 'suitcase'}
+
+        reference.grasp(0, 'suitcase', job)
+
+        np.testing.assert_allclose(job['carry_rotation'].vector, authored_vector, atol=1e-12)
+        self.assertAlmostEqual(job['carry_rotation'].scalar, authored_scalar)
+        self.assertIsNot(job['carry_rotation'], source_rotation)
+        # Existing update_held must restore that authored orientation, rather
+        # than preserve the gripper's 90-degree tilt introduced by force snap.
+        np.testing.assert_allclose(obj.rotation.vector, authored_vector, atol=1e-12)
+        self.assertAlmostEqual(obj.rotation.scalar, authored_scalar)
+        self.assertIs(reference.w.items['suitcase'], source_object)
+        self.assertEqual(obj.object_id, 487)
+        self.assertEqual(snap_calls, [(487, True)])
+        self.assertEqual(managers[0].snap_idx, 487)
+        self.assertTrue(managers[0].is_grasped)
+        self.assertFalse(managers[1].is_grasped)
+        self.assertEqual(reference.holder('suitcase'), 'robot')
+        self.assertTrue(job['held'])
+        self.assertEqual(acknowledgments[0][:2], ('suitcase', 'robot'))
+        self.assertTrue(acknowledgments[0][2]['grasp_verified'])
+        self.assertEqual(events[-1]['native_id'], 487)
+
     def test_candidate_approach_radius_never_changes_body_clearance_at_final_recheck(self):
         import numpy as np
         start = np.asarray([-2., 0., .55])

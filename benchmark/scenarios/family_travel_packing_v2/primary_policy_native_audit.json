@@ -1,0 +1,160 @@
+{
+  "schema": "independent_family_reference_output_audit_v1",
+  "status": "PASS",
+  "reference_scope": "scripted_kinematic_native_reference",
+  "result_status": "COMPLETE",
+  "selected_private_policy": "private_priority_01",
+  "created_utc": "2026-11-30T19:04:07.865912+00:00",
+  "run_directory": "/home/users/junwoojung/household-state-bench/outputs/family_reference_run08",
+  "auditor_sha256": "3b3d246e6e5976d8291ab4d1ad259775bd06361d91b5f9debcd35bb10c5e5523",
+  "decode_video_requested": true,
+  "scope": "Independent CPU consistency audit of saved actual-run evidence; no Habitat/model execution or independent remeasurement of physical truth.",
+  "source_receipts": {
+    "result.json": {
+      "bytes": 5379,
+      "sha256": "abbe9f7eb3adc000cb1b16c95adbe6d189e8cd9ba4e655b6bfa45e5d9ffe4dd8"
+    },
+    "events.json": {
+      "bytes": 77278,
+      "sha256": "10fe8957a8e741ecc4c2fd8941d3cefd409fbf3aece563d97086b29d82c975e3"
+    },
+    "private_actual_sequence.json": {
+      "bytes": 568867,
+      "sha256": "1045d0bedba1d7783eaa819e387d1ab68365baeb905cccec91c3550aaab26972"
+    },
+    "frame_metadata.jsonl": {
+      "bytes": 8436056,
+      "sha256": "b8bac7a3918d778389b284a14e3956135129e86b11b5d6381b38fd0bcb20f923"
+    },
+    "cleanup.json": {
+      "bytes": 194,
+      "sha256": "1b31f569715779dd7f62323a2c4d1efb19bd0154164d52c3b5779e665232851c"
+    },
+    "owned_cleanup.json": {
+      "bytes": 112,
+      "sha256": "a67f8a60cf6bb84b891121d6ba708fe0242bcf75a2f30916e425253c3c7709aa"
+    },
+    "initial_geometry.json": {
+      "bytes": 9834,
+      "sha256": "9296a6c82a59c9f83c1b0babc7c6378660879f14e12c70526bc692bfa49affca"
+    },
+    "execution_freeze.json": {
+      "bytes": 612,
+      "sha256": "72185f90347a02798c5b8910a78efc6b10b58b7bf42d78f8ea754176c2d353fd"
+    },
+    "human_pose_audit.json": {
+      "bytes": 247036,
+      "sha256": "ac033a5ae797a386ca7b8c78bdc5be0cd21a0194eb86b0502588c2474f3b5582"
+    }
+  },
+  "checks": [
+    {
+      "name": "required_saved_evidence",
+      "status": "PASS",
+      "evidence": {
+        "required_files": 9
+      }
+    },
+    {
+      "name": "clean_complete_reference_scope",
+      "status": "PASS",
+      "evidence": {
+        "model_calls": 0,
+        "optimizer_steps": 0,
+        "progress_complete": true,
+        "semantic_packing": true
+      }
+    },
+    {
+      "name": "actual_twenty_human_work_completions",
+      "status": "PASS",
+      "evidence": {
+        "SelectBag": 4,
+        "PackItem": 12,
+        "FinishBag": 4,
+        "Wait": 1831,
+        "wait_seconds": 183.09999999999388
+      }
+    },
+    {
+      "name": "conditional_wait_and_ownership_replay",
+      "status": "PASS",
+      "evidence": {
+        "conditional_wait_intervals_checked": 1831,
+        "final_claims": 0
+      }
+    },
+    {
+      "name": "preserved_native_identity_and_release_events",
+      "status": "PASS",
+      "evidence": {
+        "preserved_native_objects": 16,
+        "native_pack_releases": 12,
+        "native_deliveries": 4
+      }
+    },
+    {
+      "name": "current_entrance_floor_nonoverlap_and_hands",
+      "status": "PASS",
+      "evidence": {
+        "entrance_center_errors_m": {
+          "backpack": 2.0370492259880853e-07,
+          "suitcase": 1.9221920295391794e-07,
+          "lunch_cooler": 1.1920928923991881e-07,
+          "toiletry_bag": 1.573607780056077e-07
+        },
+        "pair_overlaps": [],
+        "native_hands_empty": true
+      }
+    },
+    {
+      "name": "twelve_seated_packing_endpoint_pairs",
+      "status": "PASS",
+      "evidence": {
+        "seated_packing_pairs": 12,
+        "verified_endpoints": 24,
+        "contact_or_comfort_validation_claimed": false
+      }
+    },
+    {
+      "name": "uncut_three_view_recording_and_two_second_hold",
+      "status": "PASS",
+      "evidence": {
+        "actual_frames": 2747,
+        "final_hold_frames": 20,
+        "declared_video_fps": 10,
+        "presentation_hold_seconds": 2.0,
+        "native_hold_time_seconds": 0.0,
+        "frames": 2767
+      }
+    },
+    {
+      "name": "owned_cleanup",
+      "status": "PASS",
+      "evidence": {
+        "owned_environment_closed": true,
+        "other_process_signals": 0,
+        "external_process_exit_verified": false,
+        "note": "Environment-close receipt is not external OS process-exit proof."
+      }
+    },
+    {
+      "name": "source_video_hash_and_optional_actual_decode",
+      "status": "PASS",
+      "evidence": {
+        "file": "family_reference.mp4",
+        "bytes": 64324986,
+        "sha256": "148661acb172569c9a53144664bf56108eebdac9046b2c4eb6f4651584470a4f",
+        "decoded": true,
+        "decoded_frames": 2767,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "fps": 10.0,
+        "presentation_hold_seconds": 2.0,
+        "decode_status": "PASS"
+      }
+    }
+  ]
+}

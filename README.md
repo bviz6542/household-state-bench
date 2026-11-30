@@ -7,8 +7,9 @@ packing at the living-room table and robot assistance. The other four tasks
 retain their earlier definitions pending the same review.
 
 **Status: `0.1.0.dev0` · research preview.** The refined task definitions and
-CPU validation tools are implemented. The refined assets have **not** yet passed
-new Habitat placement, reachability, packing, and reference-rollout checks.
+CPU validation tools are implemented. The family primary-policy scripted native
+reference has passed independent audit and actual video decode; other tasks,
+policy/position variants and the general model release remain under validation.
 There is no new benchmark score or leaderboard in this repository.
 
 The first actual Pro6000 scene/asset survey has completed: one environment,
@@ -25,9 +26,13 @@ this survey is not a task/reference rollout or model result.
 [versioned definition](benchmark/scenarios/family_travel_packing_v2/definition.json),
 [16 actual asset bindings](assets/family_travel_packing_v2.json), and
 [three private adaptive bag priorities](benchmark/scenarios/family_travel_packing_v2/private/adaptive_human_policies.json).
-The pure workflow, seated-pose helper and scripted four-bag native reference are
-implemented; complete native validation is pending (`native_ready=false`). No
-Qwen evaluation or training result is established. The earlier two-bin case and
+The [primary scripted reference](docs/family_native_reference.md) completed all
+12 packing operations and 4 deliveries in 274.6 native seconds, with a decoded
+2,767-frame video and all ten independent checks passing. General model release
+remains `native_ready=false`; no Qwen evaluation or training result is established.
+The experimental [Qwen adapter](docs/family_qwen_evaluation.md) and
+[three-pilot controller](docs/family_qwen_pilot.md) are source-available; actual
+inference awaits the verified model download/runtime gates. The earlier two-bin case and
 eight fixed human-order examples are explicitly historical.
 New tasks use the shared [authoring rules](docs/task_authoring_rules.md) and
 [checklist template](docs/templates/task_checklist.json).
@@ -68,7 +73,7 @@ human scheduler, Qwen interface, external data, and native environment requireme
 
 | Case | Theme | Refined assets and final arrangement |
 | --- | --- | --- |
-| 9501 | Family trip / 가족 여행 준비 | Human packs 12 items seated into four bags; visible completed-area bags are delivered to the entrance. Scripted reference source implemented; native validation pending. |
+| 9501 | Family trip / 가족 여행 준비 | Human packs 12 items seated into four bags; completed bags delivered to the entrance. One primary-policy scripted reference independently validated; model trials pending. |
 | 9502 | Dinner table / 저녁상 준비 | A casserole, two plates, two spoons and bread; serving and cleanup items sorted into bins. |
 | 9503 | Guest stay / 손님맞이 | Preserve the original guest-stay final-state objective and assets. |
 | 9504 | Drawing / 그림 활동 준비 | Preserve the original drawing objective, including the actual activity book. |

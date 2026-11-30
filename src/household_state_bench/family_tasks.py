@@ -253,7 +253,8 @@ def validate_family_definition(task: dict | None = None, *, evidence_root: Path 
             'Exactly three same-tick raw views; demo overlays never become model inputs')
     require(task['action_language']['options'] is None and task['evaluation_plan']['new_Qwen_runs'] == 0,
             'Do not manufacture executable candidates or Qwen results')
-    require(task['action_language']['status'] == 'SCRIPTED_REFERENCE_ONLY_MODEL_ADAPTER_PENDING'
+    require(task['action_language']['status'] in {'SCRIPTED_REFERENCE_ONLY_MODEL_ADAPTER_PENDING',
+                                                'EXPERIMENTAL_QWEN_ADAPTER_SOURCE_AVAILABLE_NOT_EVALUATED'}
             and task['action_language']['candidate_intents'] == ['SUPPLY_ITEM', 'RETURN_ITEM', 'DELIVER_READY_BAG', 'WAIT']
             and task['evaluation_plan']['new_training_runs'] == 0,
             'Source reference and robot action possibilities do not establish a model adapter or evaluation')
@@ -267,7 +268,9 @@ def validate_family_definition(task: dict | None = None, *, evidence_root: Path 
                 bags=4, content_items=12, physical_objects=16, sub_goals=5, native_ready=False,
                 runtime_implemented=True, scripted_reference_available=True, human_semantic_actions=20,
                 conditional_wait=True, input_capacity=2, pack_seconds=4.0, finish_seconds=1.2,
-                action_adapter_implemented=False, models_executed=False, native_reference_evidence=reference)
+                action_adapter_implemented=task.get('experimental_qwen_adapter_source_available',False), model_adapter_evaluated=False,
+                experimental_qwen_adapter_source_available=task.get('experimental_qwen_adapter_source_available',False),
+                models_executed=False, native_reference_evidence=reference)
 
 
 def family_public_projection(task: dict | None = None) -> dict:
@@ -304,6 +307,7 @@ def validate_current_tasks() -> dict:
     cases = [family] + [dict(row, definition_status='HISTORICAL_PENDING_USER_ALIGNMENT')
                         for row in historical['cases'] if row['case_id'] != '9501']
     return dict(status='PASS', stage='TASK_AUTHORING', cases=cases, native_ready=False,
+                accepted_native_reference_runs=family['native_reference_evidence']['validated_reference_runs'],
                 historical_final_state_snapshot_valid=True,
                 message='9501 uses the new four-bag declaration; 9502-9505 retain historical definitions awaiting review.',
                 simulator_executed=False, models_executed=False)

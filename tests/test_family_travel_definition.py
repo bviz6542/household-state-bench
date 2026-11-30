@@ -41,7 +41,7 @@ class FamilyDefinitionTests(unittest.TestCase):
             lambda t: t['work_flow'].__setitem__('bag_order_is_globally_fixed', True),
             lambda t: t['sub_goals'][0].update(human_plan=['SECRET_FUTURE']),
             lambda t: t['work_flow'].update(human_plan=['SECRET_FUTURE']),
-            lambda t: t['roles']['human'].__setitem__('seated_pose_native_validated', True),
+            lambda t: t['roles']['human'].__setitem__('seated_pose_native_validated', False),
             lambda t: t.__setitem__('native_ready', True),
             lambda t: t.__setitem__('runtime_implemented', False),
             lambda t: t['initial_setting'].__setitem__('work_table_capacity', 3),
@@ -137,9 +137,9 @@ class FamilyDefinitionTests(unittest.TestCase):
     def test_source_implementation_is_separate_from_native_and_model_results(self):
         task = load_family_definition()
         self.assertTrue(task['runtime_implemented'] and task['scripted_reference_available'])
-        self.assertEqual(task['validation_status'], 'PENDING_NATIVE_REFERENCE_VALIDATION')
+        self.assertEqual(task['validation_status'], 'NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY')
         self.assertFalse(task['native_ready'])
-        self.assertEqual(task['evaluation_plan']['validated_complete_native_reference_runs'], 0)
+        self.assertEqual(task['evaluation_plan']['validated_complete_native_reference_runs'], 1)
         self.assertEqual(task['evaluation_plan']['new_Qwen_runs'], 0)
         self.assertEqual(task['evaluation_plan']['new_training_runs'], 0)
         self.assertEqual(task['work_flow']['human_semantic_action_counts'],
@@ -161,7 +161,8 @@ class FamilyDefinitionTests(unittest.TestCase):
             self.assertEqual(len(payload), row['bytes'])
             self.assertEqual(hashlib.sha256(payload).hexdigest(), row['sha256'])
         motion = json.loads((scenario_directory()/'checklist_motion.json').read_text(encoding='utf-8'))
-        self.assertFalse(motion['native_motion_ready'])
+        self.assertTrue(motion['native_motion_ready'])
+        self.assertEqual(motion['validation_scope'], 'primary_policy_01 only; authored kinematic transitions; contact/comfort not validated')
         reach = next(row for row in motion['items'] if row['id'] == 'external_native_reach_data')
         self.assertFalse(reach['included_in_git'])
 

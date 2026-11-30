@@ -376,7 +376,7 @@ def make_model_inputs(views, public_current):
 
 
 def compose_frame(views, public_current, demo_progress=None, *, size=(1600, 1200),
-                  font_path=None, title=TITLE):
+                  font_path=None, title=TITLE, mode="scripted_reference"):
     """Compose one current world for viewers; NEVER pass its result to a VLM.
 
     ``views`` is ``{bird,robot,human}`` PIL images or capture_native_views' result.
@@ -401,7 +401,13 @@ def compose_frame(views, public_current, demo_progress=None, *, size=(1600, 1200
     clock = "Native tick {:06d} | {:.3f} s".format(current["tick"], current["native_time_seconds"])
     clock_width = draw.textlength(clock, font=font)
     safe_title = str(title)
-    if "SCRIPTED REFERENCE" not in safe_title:
+    if mode not in ("scripted_reference", "model_evaluation"):
+        raise ValueError("Unknown viewer artifact mode")
+    if mode == "model_evaluation":
+        safe_title = safe_title.replace("SCRIPTED REFERENCE", "MODEL EVALUATION")
+        if "MODEL EVALUATION" not in safe_title:
+            safe_title += " | MODEL EVALUATION"
+    elif "SCRIPTED REFERENCE" not in safe_title:
         safe_title += " | SCRIPTED REFERENCE"
     draw.text((margin, 10 * scale), _elide(draw, safe_title, heading, width - clock_width - 3 * margin),
               font=heading, fill=COLORS["text"])

@@ -54,11 +54,24 @@ def fixture(edit=None):
 
 class FamilyReferenceEvidence(unittest.TestCase):
     def test_pending_definition_remains_pending_without_any_registered_result(self):
-        task = load_family_definition()
+        task = deepcopy(load_family_definition())
+        task.update(status='SCRIPTED_REFERENCE_IMPLEMENTED_PENDING_NATIVE_VALIDATION',validation_status='PENDING_NATIVE_REFERENCE_VALIDATION')
+        task.pop('native_reference_evidence',None)
+        task['evaluation_plan']['validated_complete_native_reference_runs']=0
+        task['roles']['human']['seated_pose_native_validated']=False
+        task['initial_setting']['new_layout_validated']=False
         report = validate_family_definition(task)
         self.assertEqual(report['native_reference_evidence']['validated_reference_runs'],0)
         self.assertNotIn('native_reference_evidence',task)
         self.assertFalse(task['native_ready'])
+
+    def test_actual_registered_primary_receipt_bytes_match_and_are_decoded(self):
+        task=load_family_definition()
+        report=validate_family_definition(task)
+        self.assertEqual(report['native_reference_evidence']['validated_reference_runs'],1)
+        self.assertTrue(report['native_reference_evidence']['primary_policy_validated'])
+        self.assertFalse(report['models_executed'])
+        self.assertTrue(report['experimental_qwen_adapter_source_available'])
 
     def test_bound_decoded_primary_receipt_can_support_scoped_reference_only(self):
         task,directory = fixture()

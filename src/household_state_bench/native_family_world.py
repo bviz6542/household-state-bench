@@ -204,7 +204,7 @@ class FamilyWorld:
            if bag=='suitcase' else self.mn.Quaternion())
         lo,hi=self.rotated_bounds(obj,q)
         center=self.centers['work'].copy();center[0]=self.centers['work'][0]-.29-lo[0]
-        center[1]=self.tops['work']-lo[1]+.002;center[2]-=(lo[2]+hi[2])*.5
+        center[1]=self.tops['work']-lo[1]+.002;center[2]+=.15-(lo[2]+hi[2])*.5
         return self.mn.Matrix4.from_(q.to_matrix(),self.mn.Vector3(center))
 
     def packing_target(self,bag):

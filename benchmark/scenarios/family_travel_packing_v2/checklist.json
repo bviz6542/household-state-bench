@@ -17,62 +17,64 @@
     },
     {
       "id": "actual_assets_in_git",
-      "status": "BYTE_VERIFIED_NATIVE_PENDING",
+      "status": "BYTE_VERIFIED_PRIMARY_NATIVE_REFERENCE_PASS",
       "requirement_ko": "16개 모델과 configs, 출처·라이선스·해시를 Git에서 확인할 수 있다.",
-      "evidence": "assets/family_travel_packing_v2.json"
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "motion_resources_and_scope",
-      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS",
       "requirement_ko": "서서 가방을 선택·옮기고 열두 물건은 앉아서 포장하는 native helper/source가 있다. 실제 전 과정의 검증은 별도다.",
-      "evidence": "motion_bindings.json"
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "seated_human_and_work_pose",
-      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS_CONTACT_NOT_VALIDATED",
       "requirement_ko": "착석 FK/IK와 포장 자세 보간 source를 각 실제 작업 위치에서 검증한다. 실제 접촉·편안함·자연스러운 앉고 서기 모션은 검증하지 않았다.",
-      "evidence": "src/household_state_bench/native_family_pose.py"
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "initial_placements_and_variations",
-      "status": "AUTHORED_NATIVE_VALIDATION_PENDING",
+      "status": "PRIMARY_LAYOUT_PASS_OTHER_VARIATIONS_PENDING",
       "requirement_ko": "가방 대기 탁자·작업 탁자·2개 입력 자리·완료 탁자·현관 바닥을 구현했다. 물체 지지·충돌·도달성과 위치 variation 검증은 별도다.",
-      "evidence": "src/household_state_bench/native_family_world.py"
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "packing_and_delivery_dependencies",
-      "status": "CPU_CONTRACT_TESTED_NATIVE_VALIDATION_PENDING",
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS",
       "requirement_ko": "4 SelectBag + 12 PackItem + 4 FinishBag와 조건부 WAIT, 명시적 grasp/release·소속 commit·완료 구역 release 뒤 운반을 검증한다.",
-      "evidence": "src/household_state_bench/family_workflow.py"
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "private_human_variations",
-      "status": "CURRENT_ADAPTIVE_SOURCE_IMPLEMENTED_NATIVE_PENDING",
+      "status": "PRIMARY_01_REFERENCE_PASS_OTHER_2_PENDING",
       "requirement_ko": "현재 가방 우선순위 3종과 도착한 적절한 물건을 고르는 규칙을 쓴다. 기존 고정 순서 8개는 과거 예시로 보존한다.",
-      "evidence": "private/adaptive_human_policies.json"
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "policy_input_boundary",
-      "status": "PUBLIC_PROJECTION_CPU_CHECK_ONLY",
+      "status": "SOURCE_CPU_BOUNDARY_TESTED_MODEL_RUN_PENDING",
       "requirement_ko": "로봇은 현재 영상·현재 사실·공개 목표만 보고, 미래 사람 순서와 선택된 variation ID/GT를 입력이나 캡션으로 받지 않는다."
     },
     {
       "id": "action_adapter_and_failures",
-      "status": "SCRIPTED_REFERENCE_IMPLEMENTED_MODEL_ADAPTER_PENDING",
+      "status": "EXPERIMENTAL_QWEN_SOURCE_AVAILABLE_MODEL_RUN_PENDING",
       "requirement_ko": "Supply/ReturnItem/Deliver/Wait 참조 실행 source와 실패 gate는 있다. VLM용 입력·행동 adapter 및 평가는 별도다.",
       "evidence": "src/household_state_bench/native_family_reference.py"
     },
     {
       "id": "reference_then_Qwen",
-      "status": "PENDING_COMPLETE_NATIVE_VALIDATION",
+      "status": "PRIMARY_REFERENCE_PASS_QWEN_PENDING",
       "requirement_ko": "전체 native 참조 실행과 실제 최종 상태·원본 3시점·연속 tick 기록·외부 종료 증거를 검증한 뒤 Qwen을 별도로 평가한다.",
-      "evidence": "docs/task_authoring_rules.md"
+      "evidence": "primary_policy_native_audit.json"
     }
   ],
   "native_ready": false,
-  "completed_native_checks": 0,
+  "completed_native_checks": 10,
   "scripted_reference_available": true,
-  "validation_status": "PENDING_NATIVE_REFERENCE_VALIDATION",
+  "validation_status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
   "authoring_rules": "docs/task_authoring_rules.md",
-  "reusable_checklist": "docs/templates/task_checklist.json"
+  "reusable_checklist": "docs/templates/task_checklist.json",
+  "reference_audit": "primary_policy_native_audit.json",
+  "reference_scope": "one scripted primary-policy native reference; no model evaluation"
 }

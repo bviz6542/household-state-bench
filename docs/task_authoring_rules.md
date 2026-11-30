@@ -124,6 +124,7 @@ Runner API sequence:
    visible facts. Camera visibility is supplied by the adapter, not computed by
    the pure layer. Hidden packed membership and readiness counts are excluded.
 
-Native integration, seated motions, reachable bag staging/completed positions,
-layout/cameras and successful reference execution are still separate work.
+Native integration and its [scoped evidence](family_native_reference.md) are
+separate from these pure contracts. One primary family reference has now passed;
+other policy/layout variants and model evaluation require their own evidence.
 

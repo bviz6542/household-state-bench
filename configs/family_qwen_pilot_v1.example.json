@@ -1,0 +1,20 @@
+{
+  "tag": "family_qwen27b_pilot_v1",
+  "repo": "/home/users/junwoojung/household-state-bench",
+  "output": "/home/users/junwoojung/household-state-bench/outputs/family_qwen27b_pilot_v1",
+  "model_root": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "download_verification": "/home/users/junwoojung/household-state-bench/outputs/operator_records/qwen27b_download_v1/verification.json",
+  "runtime_verification": "/home/users/junwoojung/household-state-bench/outputs/operator_records/qwen27b_runtime_setup_v1/verification.json",
+  "native_python": "REPLACE_WITH_REVIEWED_ORIGINAL_NATIVE39_PYTHON",
+  "runtime": "REPLACE_WITH_REVIEWED_NATIVE_RUNTIME_JSON",
+  "reference_audit": "REPLACE_WITH_ACTUAL_DECODED_REFERENCE_PASS_RECEIPT",
+  "reference_audit_sha256": "PENDING_ACTUAL_DECODED_REFERENCE_PASS_SHA256",
+  "seeds": [null, null, null],
+  "port": 8843,
+  "condition": "identity_captioned",
+  "max_decisions": 64,
+  "max_seconds": 500,
+  "readiness_timeout_seconds": 7200,
+  "server_startup_timeout_seconds": 1800,
+  "episode_wall_timeout_seconds": 7200
+}

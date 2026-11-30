@@ -29,6 +29,7 @@ class FamilyReference:
             (('backpack', 'activity'), ('suitcase', 'clothing'), ('lunch_cooler', 'snacks'), ('toiletry_bag', 'care'))
             for item in self.members[bag]}
         self.error = None
+        self.terminal_native = None
 
     def event(self, event, **fields):
         row = dict(event=event, tick=self.w.tick, native_time_seconds=float(self.w.sim.get_world_time()), **fields)
@@ -175,6 +176,8 @@ class FamilyReference:
     def grasp(self, uid, key, job):
         w, actor, obj, gm = self.w, self.w.actor(uid), self.w.items[key], self.w.grasp(uid)
         self.require(not gm.is_grasped and self.holder(key) is None, 'Native grasp ownership conflict')
+        rotation = obj.rotation
+        authored_rotation = w.mn.Quaternion(rotation.vector, rotation.scalar)
         gm.snap_to_obj(obj.object_id, force=True)
         actual = bool(gm.is_grasped and int(gm.snap_idx) == int(obj.object_id))
         self.require(actual, 'Native same-object snap_idx verification failed')
@@ -182,8 +185,7 @@ class FamilyReference:
         if key in self.finished:
             evidence.update(committed_member_ids=list(self.member_ids[key]), contents_retained=self.contents_retained(key))
         self.flow.ack_grasp(key, evidence['actor'], evidence)
-        rotation = obj.rotation
-        job.update(held=True, carry_rotation=w.mn.Quaternion(rotation.vector, rotation.scalar), carry_yaw=float(actor.base_rot))
+        job.update(held=True, carry_rotation=authored_rotation, carry_yaw=float(actor.base_rot))
         self.update_held(uid, job)
         self.event('native_force_grasp', actor=evidence['actor'], object_id=key, native_id=int(obj.object_id),
                    same_id_verified=actual, force_grasp=True, contact_force_validated=False)
@@ -384,6 +386,8 @@ class FamilyReference:
                 self.delivered.add(key)
         self.event('native_transport_release', kind=kind, object_id=key, native_id=int(w.items[key].object_id),
                    position=list(w.items[key].translation), same_id_released=released, native_support=supported,
+                   rotation_xyzw=list(w.items[key].rotation.vector)+[float(w.items[key].rotation.scalar)],
+                   motion_type=str(w.items[key].motion_type),
                    kinematic_endpoint_placement=True,
                    endpoint_translation_correction_m=float(w.np.linalg.norm(w.np.asarray(w.items[key].translation) - before)))
         if uid == 1:
@@ -548,6 +552,8 @@ class FamilyReference:
                     progress=self.flow.current_progress(), robot_action=self.action(0), human_action=self.action(1)))
         self.require(self.flow.current_progress()['complete'], 'Native reference exceeded maximum simulation seconds')
         final = self.native_final()
+        self.terminal_native = final
+        self.w.write('terminal_native_audit.json', final)
         self.require(final['native_hands_empty'] and final['source_object_ids_preserved']
                      and all(x['floor_supported'] for x in final['bags'].values())
                      and all(final['exact_semantic_membership'].values()) and not final['bag_pair_overlaps'], 'Final native audit failed')
@@ -597,7 +603,8 @@ def run_reference(world, private_policy='private_priority_01', max_seconds=500.0
                 seated_packing=True, sit_stand_transition='authored_kinematic_posture_change_not_contact_validated',
                 pack_seconds=driver.flow.pack_seconds, finish_seconds=driver.flow.finish_seconds,
                 tick=world.tick, dt=world.dt, native_time_seconds=float(world.sim.get_world_time()),
-                frames=world.frames, continuity=continuity, progress=driver.flow.current_progress(), final_native=final,
+                frames=world.frames, continuity=continuity, progress=driver.flow.current_progress(),
+                final_native=final if final is not None else driver.terminal_native,
                 input_slots=world.input_slots, private_policy_in_model_inputs=False,
                 raw_model_inputs_generated=bool(driver.input_samples), input_sample_ids=sorted(driver.input_samples),
                 reference_policy='scripted privileged reference; not a vision-only policy evaluation',

@@ -11,8 +11,9 @@
 보조하여, 네 종류 가방에 지정된 물건 12개를 모두 포장하고 가방 네 개를 현관에 준비한다.**
 
 사람이 탁자에 앉아서 포장하는 native 자세 helper와 scripted 참조 실행 source를 구현했다.
-전 과정의 실제 native 검증은 아직 완료하지 않았으며, 앉고 서는 전환은 운동학적으로 자세를 바꾸는
-표현이다. 자연스러운 착석 동작·접촉·편안함을 검증했다는 뜻은 아니다.
+기본 사람 정책 1회의 실제 native 전 과정을 완료하고 독립 감사 10개와 영상 실제 디코딩을 통과했다.
+앉고 서는 전환은 운동학적으로 자세를 바꾸는 표현이며, 자연스러운 착석 동작·접촉·편안함을
+검증했다는 뜻은 아니다. 다른 정책·초기 위치와 Qwen 성능을 검증한 결과도 아니다.
 로봇은 현재 포장 상황을 보고 물건을 가져오거나 완성된 가방을 옮기는 등 도움이 되는 행동을 고른다.
 
 ## Sub Goal
@@ -100,12 +101,16 @@ hsb inspect 9501 --legacy
 hsb build --legacy --out outputs/historical-final-state
 ```
 
-현재는 `SCRIPTED_REFERENCE_IMPLEMENTED_PENDING_NATIVE_VALIDATION`, `native_ready=false`이다.
-순수 상태기와 세 정책, 착석 자세 helper, native 배치·참조 실행 source는 구현했다.
-전체 reference의 실제 grasp/release·포장·최종 상태·연속 영상·종료 증거 검증은 별도로 남아 있다.
+현재는 `NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY`, 일반 모델 릴리스는 `native_ready=false`이다.
+run08에서 12개 포장·4개 배송·16개 동일 native ID·현관 바닥/겹침/빈손을 확인했고,
+274.6 native초·2,767프레임 영상의 실제 디코딩까지 통과했다.
+원본 [독립 감사](../benchmark/scenarios/family_travel_packing_v2/primary_policy_native_audit.json)와
+[실행 증거 기록](evidence/family_reference_run08.json)은 그 한 번의 scripted 참조 실행에 한정된다.
 Native force-grasp와 운동학적 이동/배치는 참조 시연의 명시적인 추상화이며 접촉 힘을 학습한 제어가 아니다.
 기본 `build`는 옛 9501을 새 과제처럼 내보내지 않으며 `run 9501`도 검증되지 않은 일반 실행을 막는다.
 전용 guarded 참조 launcher와 모델용 action adapter는 구분한다.
+[Qwen 평가 adapter](family_qwen_evaluation.md)와 [세 정책 pilot controller](family_qwen_pilot.md)는
+실험용 source가 준비됐으며, 검증된 모델 다운로드·실행 환경을 기다린 뒤 별도 실행한다.
 Qwen 27B 실행·학습 결과는 현재 정의에서 0으로 유지한다.
 이후 실제 행동을 평가할 때 적절한 대기와 피할 수 있었던 대기, 이른 가방 운반, 잘못된 공급,
 작업 순서 위반 및 실행 실패를 구분할 계획이다.

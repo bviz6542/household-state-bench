@@ -1,8 +1,8 @@
 {
   "schema": "family_travel_packing_v2_motion_checklist_v1",
   "scenario_id": "family_travel_packing_v2",
-  "status": "IMPLEMENTED_REFERENCE_VALIDATION_PENDING",
-  "native_motion_ready": false,
+  "status": "PRIMARY_NATIVE_REFERENCE_PASS",
+  "native_motion_ready": true,
   "source_archive_ready": true,
   "motion_bindings": "benchmark/scenarios/family_travel_packing_v2/motion_bindings.json",
   "items": [
@@ -22,37 +22,47 @@
     },
     {
       "id": "sit_and_stand_transitions",
-      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
-      "note": "Authored kinematic/native helper source exists; complete native evidence and contact/comfort realism are separate."
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS_KINEMATIC_SCOPE",
+      "note": "Verified for run08 archived source/layout only; no all-policy generalization or physical contact/comfort claim.",
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "seated_packing_static_motion",
-      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
-      "note": "Authored kinematic/native helper source exists; complete native evidence and contact/comfort realism are separate."
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS_KINEMATIC_SCOPE",
+      "note": "Verified for run08 archived source/layout only; no all-policy generalization or physical contact/comfort claim.",
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "seat_body_geometry_fit",
-      "status": "PENDING_NATIVE_VALIDATION"
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS_KINEMATIC_SCOPE",
+      "evidence": "primary_policy_native_audit.json",
+      "note": "Verified for run08 archived source/layout only; no all-policy generalization or physical contact/comfort claim."
     },
     {
       "id": "seated_two_hand_table_item_reach",
-      "status": "PENDING_NATIVE_VALIDATION"
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS_KINEMATIC_SCOPE",
+      "evidence": "primary_policy_native_audit.json",
+      "note": "Verified for run08 archived source/layout only; no all-policy generalization or physical contact/comfort claim."
     },
     {
       "id": "four_bag_packing_motion_and_scheduler",
-      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
-      "note": "Authored kinematic/native helper source exists; complete native evidence and contact/comfort realism are separate."
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS_KINEMATIC_SCOPE",
+      "note": "Verified for run08 archived source/layout only; no all-policy generalization or physical contact/comfort claim.",
+      "evidence": "primary_policy_native_audit.json"
     },
     {
       "id": "new_task_native_controller_and_capture",
-      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
-      "note": "Authored kinematic/native helper source exists; complete native evidence and contact/comfort realism are separate."
+      "status": "PRIMARY_NATIVE_REFERENCE_PASS_KINEMATIC_SCOPE",
+      "note": "Verified for run08 archived source/layout only; no all-policy generalization or physical contact/comfort claim.",
+      "evidence": "primary_policy_native_audit.json"
     }
   ],
-  "completed_scope": "Archived source preservation plus new pure workflow/native reference/seated-pose/capture implementation. Complete native validation is pending.",
-  "new_native_runs": null,
+  "completed_scope": "One actual primary four-bag scripted reference: 12 seated packing operations, 4 selected/finished/delivered bags and 24 endpoint audits, with independent decoded evidence.",
+  "new_native_runs": 1,
   "new_model_runs": 0,
   "new_training_runs": 0,
   "scripted_reference_available": true,
-  "validated_complete_native_runs": 0
+  "validated_complete_native_runs": 1,
+  "reference_audit": "primary_policy_native_audit.json",
+  "validation_scope": "primary_policy_01 only; authored kinematic transitions; contact/comfort not validated"
 }

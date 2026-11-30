@@ -1,9 +1,9 @@
 {
   "schema": "family_travel_packing_v2_motion_bindings_v1",
   "scenario_id": "family_travel_packing_v2",
-  "status": "IMPLEMENTED_REFERENCE_PENDING_NATIVE_VALIDATION",
+  "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
   "definition_only": false,
-  "new_native_execution": null,
+  "new_native_execution": true,
   "historical_reference": {
     "status": "ARCHIVED_STANDING_SINGLE_BACKPACK_SOURCE",
     "source_manifest": "vendor/prototypes/family_travel_packing_v1/SOURCE_MANIFEST.json",
@@ -92,10 +92,10 @@
     "workstation": "authored living-room work table, nearby bag staging, packing chair and completed-bag table; native validation pending",
     "posture": "All twelve PackItem actions seated; SelectBag/FinishBag use standing native walking/reach/carry/release",
     "sit_transition": "IMPLEMENTED_AUTHORED_KINEMATIC_POSTURE_CHANGE_NOT_CONTACT_VALIDATED",
-    "seated_static_packing_pose": "IMPLEMENTED_NATIVE_FK_IK_SOURCE_PENDING_COMPLETE_VALIDATION",
+    "seated_static_packing_pose": "PRIMARY_NATIVE_REFERENCE_PASS",
     "stand_transition": "IMPLEMENTED_AUTHORED_KINEMATIC_POSTURE_CHANGE_NOT_CONTACT_VALIDATED",
-    "seat_body_fit": "PENDING_NATIVE_VALIDATION",
-    "seated_hand_table_item_fit": "PENDING_NATIVE_VALIDATION",
+    "seat_body_fit": "PRIMARY_NATIVE_REFERENCE_PASS",
+    "seated_hand_table_item_fit": "PRIMARY_NATIVE_REFERENCE_PASS",
     "four_bag_generalization": "NOT_EVALUATED",
     "four_bag_scope": [
       "backpack",
@@ -124,11 +124,13 @@
     ]
   },
   "readiness_limits": [
-    "New four-bag reference and seated helper source are implemented, but source availability is not validated native benchmark readiness.",
-    "This manifest records no accepted complete native run, model evaluation, training, new mocap retargeting or physical cloth/contact/comfort validation.",
-    "Native force-grasp and kinematic movement/placement are explicit engineering abstractions; semantic packing membership is not verified bag-interior physics."
+    "One four-bag scripted primary-policy reference completed and passed all ten independent checks, including actual video decode.",
+    "Closed-bag membership remains semantic; no cloth, zipper, force/contact or comfort validation is claimed.",
+    "Other policies/initial-position variants, experimental Qwen adapter execution and training remain unvalidated/unrun. The exact executed sources are the run08 source_snapshot, not a claim that all later camera/source changes have been executed."
   ],
-  "validated_complete_native_runs": 0,
+  "validated_complete_native_runs": 1,
   "scripted_reference_available": true,
-  "native_validation_status": "PENDING_COMPLETE_NATIVE_REFERENCE"
+  "native_validation_status": "PRIMARY_POLICY_REFERENCE_PASS",
+  "reference_audit": "primary_policy_native_audit.json",
+  "validation_scope": "One archived primary-policy native run; not all policy/position variations or model evaluation."
 }

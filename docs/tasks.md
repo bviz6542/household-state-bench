@@ -30,8 +30,9 @@ Human packing happens at the living-room work table; robots assist with supply
 and ready-bag delivery. Supply precedes packing and complete packing precedes
 delivery, while three private bag priorities can vary. Within the active bag,
 the human chooses an appropriate already released item rather than waiting for
-a hidden fixed next item. The seated helper and scripted reference are implemented;
-complete native validation and a model adapter remain pending.
+a hidden fixed next item. The primary scripted native reference passed independent
+decoded audit; other policy/position variants and actual model evaluation remain pending.
+The experimental model adapter/pilot source is available.
 [Full goals, resource states and private-policy boundary](family_travel_packing.md).
 New tasks follow the [shared authoring rules](task_authoring_rules.md).
 

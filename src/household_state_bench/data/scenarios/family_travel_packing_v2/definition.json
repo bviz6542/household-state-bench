@@ -3,7 +3,7 @@
   "scenario_id": "family_travel_packing_v2",
   "case_id": "9501",
   "title_ko": "가족 여행 준비: 사람이 가방을 싸고 로봇이 보조하기",
-  "status": "SCRIPTED_REFERENCE_IMPLEMENTED_PENDING_NATIVE_VALIDATION",
+  "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
   "native_ready": false,
   "runtime_implemented": true,
   "supersedes": {
@@ -185,7 +185,7 @@
       "station": "living_room_work_table",
       "desired_pose": "seated",
       "seated_pose_implemented": true,
-      "seated_pose_native_validated": false,
+      "seated_pose_native_validated": true,
       "packing_posture": "seated for all twelve PackItem operations",
       "select_and_finish_posture": "standing native walk/reach/carry/release",
       "sit_stand_transition": "authored kinematic posture change; contact/comfort not validated"
@@ -219,10 +219,10 @@
       "poses": null,
       "seed": null
     },
-    "bag_staging_and_seat_layout": "AUTHORED_NATIVE_VALIDATION_PENDING",
+    "bag_staging_and_seat_layout": "VALIDATED_PRIMARY_REFERENCE_LAYOUT_OTHER_VARIATIONS_PENDING",
     "work_table_capacity": 2,
     "packing_duration_seconds": 4.0,
-    "new_layout_validated": false,
+    "new_layout_validated": true,
     "bag_staging_station": {
       "source_alias": "table_10",
       "name_ko": "사람이 직접 집어 작업대로 옮기는 가방 대기 장소"
@@ -267,7 +267,12 @@
     "native_world": "src/household_state_bench/native_family_world.py",
     "native_seated_pose": "src/household_state_bench/native_family_pose.py",
     "task_authoring_rules": "docs/task_authoring_rules.md",
-    "reusable_task_checklist": "docs/templates/task_checklist.json"
+    "reusable_task_checklist": "docs/templates/task_checklist.json",
+    "primary_reference_audit": "primary_policy_native_audit.json",
+    "primary_reference_report": "docs/evidence/family_reference_run08.json",
+    "native_reference_instructions": "docs/family_native_reference.md",
+    "experimental_qwen_evaluation": "docs/family_qwen_evaluation.md",
+    "bounded_qwen_pilot": "docs/family_qwen_pilot.md"
   },
   "robot_observation_contract": {
     "public": [
@@ -297,7 +302,7 @@
     "demo_overlays_are_model_inputs": false
   },
   "action_language": {
-    "status": "SCRIPTED_REFERENCE_ONLY_MODEL_ADAPTER_PENDING",
+    "status": "EXPERIMENTAL_QWEN_ADAPTER_SOURCE_AVAILABLE_NOT_EVALUATED",
     "candidate_intents": [
       "SUPPLY_ITEM",
       "RETURN_ITEM",
@@ -321,10 +326,17 @@
     "human_variation_native_runs": 0,
     "new_Qwen_runs": 0,
     "new_training_runs": 0,
-    "validated_complete_native_reference_runs": 0,
+    "validated_complete_native_reference_runs": 1,
     "run_count_scope": "accepted complete validation/evaluation evidence, not engineering attempts"
   },
   "scripted_reference_available": true,
-  "validation_status": "PENDING_NATIVE_REFERENCE_VALIDATION",
-  "implementation_scope": "scripted kinematic reference source; not a validated benchmark or model action adapter"
+  "validation_status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
+  "implementation_scope": "scripted kinematic reference source; not a validated benchmark or model action adapter",
+  "native_reference_evidence": {
+    "scope": "scripted_kinematic_native_reference",
+    "private_policy": "private_priority_01",
+    "audit_receipt": "primary_policy_native_audit.json",
+    "audit_receipt_sha256": "b6ccf23df105980e654e4ebe917c57ba8eb9eeb60174f383ede64ea8d6a7ce86"
+  },
+  "experimental_qwen_adapter_source_available": true
 }

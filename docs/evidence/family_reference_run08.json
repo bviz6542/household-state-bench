@@ -1,0 +1,125 @@
+{
+  "schema": "family_primary_native_reference_report_v1",
+  "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
+  "native_ready": false,
+  "scope": "One scripted kinematic native reference; not model evaluation, training, a success-rate estimate or generalization evidence.",
+  "server_run_directory": "/home/users/junwoojung/household-state-bench/outputs/family_reference_run08",
+  "local_artifact_directory": "build/family-reference/run08",
+  "seed": 104600107,
+  "private_policy": "private_priority_01",
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "native_seconds": 274.6,
+  "control_ticks": 2746,
+  "control_dt": 0.1,
+  "human_completed_actions": {
+    "SelectBag": 4,
+    "PackItem": 12,
+    "FinishBag": 4
+  },
+  "native_deliveries": 4,
+  "preserved_native_objects": 16,
+  "seated_pose_endpoint_pairs": 12,
+  "model_calls": 0,
+  "optimizer_steps": 0,
+  "new_training_runs": 0,
+  "video": {
+    "file": "family_reference.mp4",
+    "bytes": 64324986,
+    "sha256": "148661acb172569c9a53144664bf56108eebdac9046b2c4eb6f4651584470a4f",
+    "decoded": true,
+    "decoded_frames": 2767,
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "fps": 10.0,
+    "presentation_hold_seconds": 2.0,
+    "decode_status": "PASS"
+  },
+  "independent_audit": {
+    "path": "benchmark/scenarios/family_travel_packing_v2/primary_policy_native_audit.json",
+    "sha256": "b6ccf23df105980e654e4ebe917c57ba8eb9eeb60174f383ede64ea8d6a7ce86",
+    "checks_passed": 10
+  },
+  "run_config_sha256": "16e781e7cbc7a9618656765f9988369e96b44dde4d463186ec5378ead4424526",
+  "artifact_manifest_sha256": "56a606af9d2db20158c4270591f3fbc82680d853be6a7e9745a883ad47d2ea3d",
+  "executed_source_snapshot": [
+    {
+      "path": "scripts/run_family_reference.py",
+      "sha256": "3da4d5d532ec1ad872077bdcd1aaa2638904be7c72dff6ed2db7d92227cf5ebc"
+    },
+    {
+      "path": "src/household_state_bench/native_family_world.py",
+      "sha256": "004e000639bcbfda879d853da4dd480b75d365bc931afba48d03de0fe81cdf9b"
+    },
+    {
+      "path": "src/household_state_bench/native_family_reference.py",
+      "sha256": "737b320a3e0af189723fe743b67cfaaaf99913e7ebd9240e9bc1d0c16ab09026"
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8"
+    },
+    {
+      "path": "src/household_state_bench/family_workflow.py",
+      "sha256": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7"
+    },
+    {
+      "path": "src/household_state_bench/family_visualization.py",
+      "sha256": "5bf28d51c2059566df89d4e34683ece1110110f49d7e76f23cebe1679762ba09"
+    },
+    {
+      "path": "assets/manifest.json",
+      "sha256": "a98cf46ee206dac4befff3ab607635f75cc530aba390e63ad0a553a9050d0483"
+    },
+    {
+      "path": "assets/family_travel_packing_v2.json",
+      "sha256": "1b905e07858b8bb54ff1018d64b382d7a27ddba50ab2e1d1ab1e3a930d2ce67b"
+    },
+    {
+      "path": "assets/family_reference_context_v1.json",
+      "sha256": "05586f3544d13488820439b5d23ec9ff02b284d47415254ad1d16e36ff4a3a6b"
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_packing_v2/definition.json",
+      "sha256": "71259ad543ff2e1e6f52a6823b4ca2b54828c9ddc249180b170993732facb017"
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_packing_v2/private/adaptive_human_policies.json",
+      "sha256": "636281603463094db46a90323afd29953babc9103c754c3a0d08d8a8892ae8cd"
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_packing_v2/inference_protocol.json",
+      "sha256": "fd682c425056d65a4718198a0d54af74626aed4bd6be927f8f8f01d2126f2762"
+    },
+    {
+      "path": "benchmark/visualization/chair_visual_seat_anchor.json",
+      "sha256": "82630a3ddae021e0d6bf12e169baa3aec25a05ec03d64cdfe5bb76d7367ec42c"
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_packing_v2/inference_protocol.json",
+      "sha256": "fd682c425056d65a4718198a0d54af74626aed4bd6be927f8f8f01d2126f2762"
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+    }
+  ],
+  "failed_engineering_attempts_preserved": [
+    "/home/users/junwoojung/household-state-bench/outputs/family_reference_run01",
+    "/home/users/junwoojung/household-state-bench/outputs/family_reference_run02",
+    "/home/users/junwoojung/household-state-bench/outputs/family_reference_run03",
+    "/home/users/junwoojung/household-state-bench/outputs/family_reference_run04",
+    "/home/users/junwoojung/household-state-bench/outputs/family_reference_run05",
+    "/home/users/junwoojung/household-state-bench/outputs/family_reference_run06",
+    "/home/users/junwoojung/household-state-bench/outputs/family_reference_run07"
+  ],
+  "failed_attempts_note": "Seven failed engineering attempts were preserved by the operator. Code/layout changed during debugging; these are not evaluation trials or a success-rate denominator.",
+  "interpretation_limits": [
+    "Native force-grasp, walking/transport placement and sit/stand posture changes are authored kinematic abstractions.",
+    "Membership/hiding is explicit semantic packing, not simulated cloth, zipper or bag interior.",
+    "The executed source is the archived run08 source_snapshot; later camera/label refinements are not retroactively validated by this movie.",
+    "Experimental Qwen source/pilot orchestration is available, but this record contains zero actual model or training runs."
+  ]
+}

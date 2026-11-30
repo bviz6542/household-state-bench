@@ -7,10 +7,38 @@ packed seated. Bag selection and finishing use standing walking/reaching/carryin
 Sitting/standing changes are kinematic posture changes; physical contact,
 comfort, cloth, zippers and bag-interior manipulation are not validated.
 
-The checked-in definition remains
-`SCRIPTED_REFERENCE_IMPLEMENTED_PENDING_NATIVE_VALIDATION`. This document does
-not register a successful run. Final actual run directory, video/audit hashes
-and accepted evidence receipt are **pending operator verification**.
+The checked-in definition is now `NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY`:
+one complete primary-policy run passed all ten independent saved-evidence checks
+and actual video decoding. `native_ready=false` still blocks a general model
+release; this is not Qwen evaluation or training. The experimental
+[Qwen adapter](family_qwen_evaluation.md) and [three-pilot controller](family_qwen_pilot.md)
+are source-available; no actual model run is registered here.
+
+## Actual primary reference: run08
+
+The Pro6000 run at
+`/home/users/junwoojung/household-state-bench/outputs/family_reference_run08`
+used seed `104600107`, private policy `private_priority_01` and physical GPU0.
+It completed 4 SelectBag, 12 seated PackItem, 4 FinishBag and 4 deliveries in
+274.6 native seconds (2,746 control ticks). All 16 native IDs were preserved;
+the final four entrance-floor bags were non-overlapping and both hands empty.
+
+The 64,324,986-byte source video was actually decoded: 2,767 frames at 10 fps,
+1600×1200, including frame zero/every native tick and a 20-frame final hold.
+Video SHA-256:
+`148661acb172569c9a53144664bf56108eebdac9046b2c4eb6f4651584470a4f`.
+The unchanged [independent audit](../benchmark/scenarios/family_travel_packing_v2/primary_policy_native_audit.json)
+has SHA-256
+`b6ccf23df105980e654e4ebe917c57ba8eb9eeb60174f383ede64ea8d6a7ce86`.
+The concise [evidence record](evidence/family_reference_run08.json) includes the
+archived source/config hashes and external artifact location.
+
+All seven preceding failed engineering attempts, `family_reference_run01` through
+`family_reference_run07`, were preserved. Source/layout changed during debugging;
+these attempts are not policy evaluations or a success-rate denominator. The
+run08 `source_snapshot` identifies the code that actually executed. Later camera
+or ID-label refinements are not retroactively validated by its movie. Other
+human policies/position variants and actual Qwen/training runs remain unvalidated.
 
 ## Authorized environment
 
@@ -98,10 +126,11 @@ CPU receipt consistency is not a new physical re-simulation. An
 not external OS process-exit proof. Preserve the actual exit record separately.
 Do not convert a failed first attempt or a shorter pilot into reference success.
 
-## Register evidence only after an actual decoded PASS
+## Evidence-registration procedure
 
-The validator supports a later, explicitly scoped primary-policy result without
-claiming a model-ready benchmark. After verifying an actual complete run and
+The validator supports explicitly scoped primary-policy evidence without
+claiming a model-ready benchmark. Run08 is registered using this procedure.
+After verifying an actual complete run and
 decoded independent audit, copy the **unchanged** audit receipt into
 `benchmark/scenarios/family_travel_packing_v2/primary_policy_native_audit.json`
 and its matching packaged scenario directory. Keep the original external run
@@ -126,7 +155,8 @@ Then update the definition deliberately:
 Set `evaluation_plan.validated_complete_native_reference_runs` to 1,
 `roles.human.seated_pose_native_validated` and
 `initial_setting.new_layout_validated` to true, scoped to that one primary
-reference. Leave `native_ready=false`, model action adapter pending and
+reference. Leave `native_ready=false`, general model release/evaluation pending,
+the experimental adapter explicitly source-available, and
 `new_Qwen_runs=0` / `new_training_runs=0`. Also synchronize the packaged JSON
 and catalog/checklist status records. This is one privileged scripted reference,
 not three-profile validation, model evaluation, held-out generalization or a
@@ -137,4 +167,5 @@ ten PASS groups, actual decode, primary policy and zero model/training scope.
 Without accepted evidence, pending status must keep count 0 and no evidence
 descriptor. The optional `evidence_root=` argument exists for isolated CPU
 contract tests; ordinary validation resolves evidence inside the scenario root.
-No current definition is promoted by the existence of this support code.
+The current registered result is the single bound run08 receipt above; source
+availability alone never promotes another run or policy.

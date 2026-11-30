@@ -1,0 +1,21 @@
+{
+  "scope": "visual review of actual decoded scripted-reference frames; not model input or performance",
+  "source_run": "family_reference_run08",
+  "source_video_sha256": "148661acb172569c9a53144664bf56108eebdac9046b2c4eb6f4651584470a4f",
+  "decoded_frames": 2767,
+  "samples_reviewed_seconds": [
+    22,
+    112,
+    185,
+    276
+  ],
+  "reviewed_current_state": [
+    "human seated packing view readable",
+    "current actor tracking views retained",
+    "identity labels follow current objects",
+    "final four bags 3/3 released at entrance, empty hands; final hold labeled"
+  ],
+  "contact_sheet": "family_reference_primary_contact_sheet.jpg",
+  "contact_sheet_sha256": "7816eca8d8f812ac8b39cf349432475c6df075b8690ee601a38b09334b71337f",
+  "reference_model_calls": 0
+}

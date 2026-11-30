@@ -1,8 +1,11 @@
 # Native runtime integration status
 
 Current 9501 is now the [four-bag human packing declaration](family_travel_packing.md).
-Its seated pose, private human scheduler and four-bag action adapter are not
-implemented. Preserved final-state worker code below is historical and does not
+Its seated pose/private human scheduler and scripted native reference are implemented;
+the [primary reference](family_native_reference.md) passed independent decoded audit.
+The experimental [Qwen adapter](family_qwen_evaluation.md) and
+[pilot controller](family_qwen_pilot.md) are source-available, with zero actual model
+evaluations registered. Preserved final-state worker code below is historical and does not
 execute the corrected family definition. The old two-bin 9501 requires `--legacy`.
 
 The repository provides five revised **design blueprints** and the actual

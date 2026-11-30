@@ -1,0 +1,61 @@
+# Bounded three-policy Qwen27B pilot
+
+`scripts/run_family_qwen_pilot.py` is an explicit CPU controller, not an installer,
+training job or endless experiment daemon. Once the reference video is good and
+its independent decoded audit passes, one controller can wait for the already
+running download/isolated-runtime preparations and run exactly three episodes.
+No model/native process is started by importing the script or preparing its config.
+
+The [primary run08 reference](family_native_reference.md) is now independently
+validated. This does not register any Qwen trial: actual pilot inference still
+requires the verified model download/runtime gates and one owned controller.
+
+Copy `configs/family_qwen_pilot_v1.example.json` to a new reviewed operator config.
+Fill the actual decoded reference receipt path/SHA, original native interpreter
+and paths JSON, and three genuinely unused seeds. Use a fresh output directory
+and free loopback port. The example is intentionally not launchable unchanged.
+The primary, suitcase-first and toiletry-first private policies run sequentially,
+with at most 64 robot decisions and 500 native simulation seconds each.
+
+Run one CPU controller on Pro6000 after checking the config:
+
+```bash
+python3 scripts/run_family_qwen_pilot.py --config /absolute/new/reviewed-pilot-config.json
+```
+
+The operator may launch this single CPU process in the background with an
+exclusive new log; do not start a second controller while it is waiting. Progress
+is in `controller_state.json`. The controller waits at 15-second intervals for
+`DOWNLOAD_VERIFIED` and `ISOLATED_RUNTIME_CPU_IMPORT_PASS`, stops on preparation
+failure/dead preparer PID and has bounded timeouts. It does not download again,
+modify old environments or hold the GPU lock during preparation.
+
+After all gates pass, it holds the shared kernel flock
+`outputs/operator_records/pro6000_gpu0.lock` across one server session and all
+three sequential native evaluations. Other native windows must use the same
+lock. `gpu0_current_owner.json` is informational and is written only after lock
+acquisition; old live owner PIDs block takeover. No other process is signalled.
+Both server/native launchers also enforce the pinned Pro6000 physical GPU0 UUID.
+
+The original download receipt is preserved. The controller checks pinned
+`Qwen/Qwen3.8-27B` revision `1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0`, every
+original file size and config SHA, then exclusively bridges its evidence to
+`model_root/download_provenance.json`. Different existing provenance is never
+overwritten. The new model interpreter comes from the isolated runtime receipt;
+native episodes retain the reviewed original interpreter and separate environment.
+
+At launch, source/protocol file hashes, input receipt hashes, seeds and policy
+order are frozen. Changed source stops the next episode. PID, Linux start tick,
+exact argv and controller tag identify every owned child. `/health` must report
+that same server/model/GPU before the first episode. After the three pilots, or
+an infrastructure failure, cleanup signals only matching child processes created
+by this controller, then releases the lock. Task timeout/decision-limit outcomes
+are recorded and permit the next pilot; infrastructure/cleanup failure stops the
+batch. Existing outputs, seeds, startup receipts and summaries are not reused.
+
+`summary.json` reports actual task status/success, wall time, native simulation
+time, HTTP inference-request wall time, WAIT choices, invalid outputs and rejected
+actions. `native_and_io_wall_seconds` is total episode wall minus reported request
+latency; it includes initialization, rendering and I/O, not pure simulator compute.
+Three pilots are a PoC batch, not a generalization claim. There is no optimizer,
+SFT or RL, and no automatic repeat after the third episode.

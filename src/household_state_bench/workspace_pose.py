@@ -275,6 +275,37 @@ def _merge_pose(env, center, hand_targets, *, human_uid=1,
 
 
 
+
+# Absolute, fixed in advance: comfortably above ordinary float32 rotation
+# roundoff, but not a fitted geometric tolerance or a normalization operation.
+HEADING_RIGID_TOLERANCE = 1e-5
+
+
+def _require_rigid_transform(value, label, diagnostics=None):
+    import numpy as np
+    info=dict(tolerance=HEADING_RIGID_TOLERANCE,status='CHECKING')
+    if diagnostics is not None:diagnostics[label]=info
+    def reject(reason):
+        info.update(status='UNSUPPORTED_NONRIGID',reason=reason)
+        raise RuntimeError('Proper rigid4x4 heading transform required: '+label+' / '+reason)
+    try:M=np.asarray(value,dtype=float)
+    except Exception as error:reject('numeric conversion '+repr(error))
+    info['shape']=list(M.shape)
+    if M.shape!=(4,4):reject('shape')
+    info['finite']=bool(np.all(np.isfinite(M)))
+    if not info['finite']:reject('nonfinite')
+    R=M[:3,:3]
+    info['homogeneous_bottom_max_error']=float(np.max(np.abs(M[3]-[0.,0.,0.,1.])))
+    info['rotation_orthonormal_max_error']=float(np.max(np.abs(R.T@R-np.eye(3))))
+    info['rotation_determinant']=float(np.linalg.det(R))
+    info['determinant_plus1_error']=abs(info['rotation_determinant']-1.)
+    if (not math.isfinite(info['rotation_determinant']) or
+            max(info['homogeneous_bottom_max_error'],info['rotation_orthonormal_max_error'],
+                info['determinant_plus1_error'])>HEADING_RIGID_TOLERANCE):reject('homogeneous/orthonormal/determinant')
+    info['status']='PROPER_RIGID_WITHIN_FLOAT32_TOLERANCE'
+    return info
+
+
 def _heading_pose_snapshot(static, env, center):
     """Actual paused FK/ground diagnostics; foot points are not planted contacts."""
     import numpy as np
@@ -317,6 +348,9 @@ def _require_heading_snapshot(data):
     names=[r['name'].lower()for r in data['foot_links']]
     if not any('left'in n or n.startswith('l_')for n in names)or not any('right'in n or n.startswith('r_')for n in names):
         raise RuntimeError('Actual left/right foot FK identities required; no guessed links')
+    data['rigid_transform_validation']={}
+    for key in ('F','B','C','O'):
+        _require_rigid_transform(data[key],key,data['rigid_transform_validation'])
     values=[data[k]for k in ('F','B','O','C','base_anchor','EE_world','ground_navmesh_at_anchor','joints','base_rot_getter','native_time')]
     values += [row['world_transform']for row in data['foot_links']]
     if any(not np.all(np.isfinite(np.asarray(v,dtype=float)))for v in values):
@@ -328,16 +362,27 @@ def _align_root_heading_once(static, env, center, record, emit):
     import numpy as np
     import magnum as mn
     before=_heading_pose_snapshot(static,env,center);record['before_alignment']=before;emit(record)
-    _require_heading_snapshot(before)
+    try:_require_heading_snapshot(before)
+    finally:emit(record)
     f=np.asarray(before['root_positiveZ_planar']);d=np.asarray(before['target_planar'])
     delta=math.atan2(float(f[2]*d[0]-f[0]*d[2]),float(f@d))
     if not math.isfinite(delta):raise RuntimeError('Nonfinite analytic heading correction')
     B=mn.Matrix4(static.base);C=mn.Matrix4(static.human.offset_transform_base)
     F=mn.Matrix4(static.human.sim_obj.transformation);a=mn.Vector3(before['base_anchor'])
+    record['composition_rigid_validation']={}
+    try:
+        for label,value in (('stored_B',B),('C',C),('F',F)):
+            _require_rigid_transform(np.asarray(value),label,record['composition_rigid_validation'])
+    finally:emit(record)
     rotation=mn.Matrix4.rotation_y(mn.Rad(delta))
     G=mn.Matrix4.from_(rotation.rotation(),a-rotation.transform_vector(a))
     expected=G@F
-    static.offset=C@B.inverted()@expected
+    offset=C@B.inverted()@expected
+    try:
+        for label,value in (('G',G),('expected_F1',expected),('stored_O1',offset)):
+            _require_rigid_transform(np.asarray(value),label,record['composition_rigid_validation'])
+    finally:emit(record)
+    static.offset=offset
     static.base=B
     record.update(correction_count=1,delta_radians=float(delta),G=np.asarray(G).tolist(),
         expected_root=np.asarray(expected).tolist(),stored_base=np.asarray(B).tolist(),

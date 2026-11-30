@@ -124,6 +124,20 @@ class HeadingOnceTests(unittest.TestCase):
             fn.assert_not_called()
         self.assertEqual(self.logs[-1]['correction_count'],0);self.assertEqual(self.restored,[True])
 
+    def test_nonrigid_consistent_scale_refused_before_one_yaw_and_final_FK(self):
+        scaled=Matrix(np.diag([2.,2.,2.,1.]))
+        self.h.sim_obj.transformation=scaled
+        self.static.offset=self.h.offset_transform_base@self.static.base.inverted()@scaled
+        self.h.offset_transform=self.static.offset
+        with patch.object(pose,'_refine_native_hands')as fn:
+            with self.assertRaisesRegex(RuntimeError,'Proper rigid4x4'):self.merge()
+            fn.assert_not_called()
+        self.assertEqual(self.logs[-1]['correction_count'],0)
+        failed=self.logs[-1]['before_alignment']['rigid_transform_validation']['F']
+        self.assertAlmostEqual(failed['rotation_determinant'],8.)
+        self.assertEqual(failed['status'],'UNSUPPORTED_NONRIGID')
+        self.assertTrue(self.logs[-1]['restoration_within_1e5'])
+
     def test_zero_direction_is_unsupported_not_a_guessed_angle(self):
         with self.assertRaisesRegex(RuntimeError,'unavailable'):
             pose._align_root_heading_once(self.static,self.env,self.a,{},self.emit)
@@ -146,6 +160,31 @@ class HeadingOnceTests(unittest.TestCase):
             WorkspaceWorld.run(SimpleNamespace(pose_method='root_heading_once_v1'))
         for rel in ['scripts/run_workspace_reference.py','src/household_state_bench/workspace_pose.py','src/household_state_bench/workspace_native.py']:
             ast.parse((repo/rel).read_text(encoding='utf-8'),feature_version=(3,9))
+
+
+class RigidTransformGuardTests(unittest.TestCase):
+    def test_scale_reflection_projective_shape_and_nonfinite_are_not_rigid(self):
+        shear=np.eye(4);shear[0,1]=.1
+        projective=np.eye(4);projective[3,0]=.1
+        nan=np.eye(4);nan[1,2]=float('nan')
+        for name,value in [('scale',np.diag([2.,2.,2.,1.])),('reflection',np.diag([-1.,1.,1.,1.])),
+                           ('shear',shear),('projective',projective),('shape',np.eye(3)),('nan',nan)]:
+            with self.subTest(name=name):
+                diagnostic={}
+                with self.assertRaisesRegex(RuntimeError,'Proper rigid4x4'):
+                    pose._require_rigid_transform(value,name,diagnostic)
+                self.assertEqual(diagnostic[name]['status'],'UNSUPPORTED_NONRIGID')
+
+    def test_fixed_float32_safe_tolerance_accepts_roundoff_but_not_larger_bottom_error(self):
+        value=np.asarray(Matrix.rotation_y(.317),dtype=np.float32)
+        row=pose._require_rigid_transform(value,'float32_rotation')
+        self.assertEqual(row['status'],'PROPER_RIGID_WITHIN_FLOAT32_TOLERANCE')
+        self.assertEqual(row['tolerance'],1e-5)
+        value[3,3]=np.float32(1.+pose.HEADING_RIGID_TOLERANCE*.5)
+        pose._require_rigid_transform(value,'float32_small_bottom_roundoff')
+        value[3,3]=np.float32(1.+pose.HEADING_RIGID_TOLERANCE*2.)
+        with self.assertRaisesRegex(RuntimeError,'Proper rigid4x4'):
+            pose._require_rigid_transform(value,'larger_bottom_error')
 
 
 if __name__=='__main__':unittest.main()

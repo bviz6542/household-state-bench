@@ -1,18 +1,19 @@
 {
-  "kind": "workspace_root_heading_once_cpu_readiness_v1",
-  "status": "CPU_PAUSED_ENDPOINT_SOURCE_READY_PENDING_INDEPENDENT_REVIEW",
-  "created_utc": "2026-11-30T23:01:46.468972+00:00",
+  "kind": "workspace_root_heading_once_cpu_readiness_v2",
+  "status": "CPU_RIGID_INPUT_GUARD_SUCCESSOR_READY_PENDING_INDEPENDENT_REVIEW",
+  "created_utc": "2026-11-30T23:25:27.796287+00:00",
   "stage": "CPU_CONTRACT_TESTED",
   "native_ready": false,
   "tests": {
-    "new_heading_numeric_restoration_budget_and_selector": 9,
-    "heading_command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_heading_once.py -v",
-    "unchanged_facing_gate_diagnostic_regressions": 9,
-    "focused_existing_native39_and_partial_cleanup": 2,
-    "passed_current_focused_total": 21,
-    "previous_32_contract_tests": "Historical PASS preserved; no full32 or old native audit rerun.",
-    "scope": "Synthetic matrices/native-manager stubs, callback and call-budget boundaries only. No actual Native3.9/SDK/FK/foot/navmesh/transition proof.",
-    "packaged_six_byte_pairs": 1
+    "new_rigid_guard_rejection_float32_and_preFK_boundaries": 3,
+    "command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_workspace_heading_once.py -k nonrigid_consistent -k scale_reflection -k fixed_float32 -v",
+    "passed_current_focused_total": 3,
+    "previous_paused_v1_checks": {
+      "passed": 21,
+      "commit": "7b50876dac14288948dd89704a669b58b3b9cbe0",
+      "status": "PRESERVED_PREVIOUS_PASS_NOT_RERUN"
+    },
+    "scope": "Only synthetic proper-rigid4x4/float32 boundary and scale-before-FK restoration checks; no SDK/Habitat/native/scene import."
   },
   "asset_inventory_sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
   "new_original_mesh_bytes": 2207976,
@@ -40,7 +41,7 @@
     },
     {
       "path": "src/household_state_bench/workspace_pose.py",
-      "sha256": "d0f8674bf9bfc3351e661c5ab0b54f4687f858fe9d4affd848b8f033496dd6c3"
+      "sha256": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a"
     },
     {
       "path": "src/household_state_bench/workspace_transport.py",
@@ -68,7 +69,7 @@
     },
     {
       "path": "tests/test_workspace_heading_once.py",
-      "sha256": "44f01cd70564cb6b782fb43995d12e5c90d7f30f0dd0aef80573d6eeae57de70"
+      "sha256": "0570e3ae1983087035f36d845609940e81fc94f17949717d2db83fb0e325f37b"
     }
   ],
   "unrun": [
@@ -83,7 +84,7 @@
     "historical_workspace_runner_sha256": "a997d1ece75d74bfa21757534e72eee57430fc118f0108217e96d74ca0fbb680",
     "historical_two_hand_helper_sha256": "ff923504cdc2f96baa3d8954cae516116a32512456f3159d1c66443588dcdbbf"
   },
-  "source_edits_scope": "Task-owned workspace_pose/new version, workspace_native selector/logging, run_workspace_reference explicit paused selector, narrow test and readiness packaged pair; shared sources/assets/layout/FSM/protocol unchanged.",
+  "source_edits_scope": "Only workspace_pose proper-rigid guard, three targeted heading tests, readiness authoring/packaged pair; no sharedfile, threshold, candidate, flag, scene or asset changes.",
   "new_native_or_model_runs": 0,
   "transport_reach_implementation": "IMPLEMENTED_SOURCE: native scalar-arm/fixed-root-human FK; bounded reach/carry/retract; <=.08 actual grip/root gates; no postrelease pose correction +9support rays. Independent source/candidate and actual native fit remain PENDING.",
   "timing_fix": "Work/WAIT uses actual get_world_time after-before, not nominal dt. Raw attempted clocks saved on failure.",
@@ -128,5 +129,34 @@
     "diagnostic_test_sha256": "5f0066dd4609beb4eaa03738b331dae956295e5db57107b2fe254f0dc2cd5fba",
     "float32_review_finding_fix": "Raw vector components are converted to builtin float before JSON default=str; finite float32 regression checks actual parsed numbers. Gate thresholds/actions/camera behavior unchanged.",
     "scope": "Preserved predecessor instrumentation metadata at4f1ca; nested source hashes are historical, current new_source_sha256 above is authoritative."
+  },
+  "rigid_guard_successor": {
+    "version": "proper_rigid_heading_inputs_v2",
+    "previous_commit": "7b50876dac14288948dd89704a669b58b3b9cbe0",
+    "previous_source_review": {
+      "path": "build/workspace_root_heading_once_independent_source_review_v1.json",
+      "sha256": "6db3a0100e96a629e9847d9cf88fa9f33cb705b530442298293ed5da1136e295",
+      "status": "CHANGES_REQUESTED",
+      "finding": "NONRIGID_NATIVE_HEADING_INPUT_ACCEPTED",
+      "preserved": true
+    },
+    "fixed_absolute_tolerance": 1e-05,
+    "policy": "No normalization or coordinate repair. Exact4x4 shape, allfinite, bottomrow≈[0,0,0,1], R.T@R≈I and detR≈+1. Absolute max-error tolerance1e-5 is fixed before future native results to permit ordinaryfloat32 roundoff.",
+    "guarded_actual_inputs": [
+      "F",
+      "B",
+      "C",
+      "O"
+    ],
+    "guarded_composition_inputs_and_outputs": [
+      "stored_B before inversion",
+      "actual C/F",
+      "G",
+      "expected_F1",
+      "stored_O1 before assigning static.offset/base or applying"
+    ],
+    "raw_residuals": "Persist shape/finite/bottom/orthonormal/determinant/status/reason in pose_alignment_samples.json before reject/cleanup.",
+    "unchanged": "Original merge prefix and method, single final48FK call, delta formula, original .2/.8/.95/.12 gates, setup-only prohibition, diagnostics, props/layout/scene/FSM.",
+    "native_or_seed_plan": 0
   }
 }

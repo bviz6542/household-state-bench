@@ -55,6 +55,54 @@ class DinnerRecorder:
             return '{} {} -> {}'.format(job['phase'], e['object_id'], e['destination'])
         return 'WAIT | current idle state'
 
+    def frame_current_work(self, capture, object_id):
+        """Read-only dinner camera: keep actual hands, food and head in frame.
+
+        The inherited close packing camera cropped chopping hands in run01.
+        These candidates use current native FK only, never a future task target.
+        """
+        import numpy as np
+        import magnum as mn
+        from .family_visualization import _render, project_world
+        human = self.sim.agents_mgr[1].articulated_agent
+        hands = [np.asarray(human.ee_transform(h).translation, dtype=float) for h in (0, 1)]
+        heads = [link for link in human.sim_obj.get_link_ids()
+                 if human.sim_obj.get_link_name(link).lower() == 'head']
+        if len(heads) != 1:
+            capture['cameras']['human'].update(work_framing_verified=False, work_framing_failure='native_head_not_unique')
+            return
+        transform = human.sim_obj.get_link_scene_node(heads[0]).absolute_transformation
+        transform = transform() if callable(transform) else transform
+        head = np.asarray(transform.translation, dtype=float)
+        food = np.asarray(self.objects[object_id].translation, dtype=float)
+        points = hands + [food, head]
+        center = np.mean(points, axis=0)
+        forward = np.asarray(self.actor(1)['forward']); side = np.asarray([-forward[2], 0, forward[0]])
+        attempts = []
+        for distance in (1.4, 1.8, 2.2):
+            for sign in (1., -1., 0.):
+                # A person facing this kitchen's sink/board faces a wall. View
+                # the actual work from the open room side and above the hands.
+                eye = center - forward * distance + side * sign * distance * .45 + np.asarray([0, 1.2, 0])
+                clear = self.clear(eye, center, 'human')
+                attempts.append(dict(distance=distance, side=sign, clear=clear))
+                if not clear:
+                    continue
+                camera = dict(eye=eye.tolist(), target=center.tolist(), up=[0., 1., 0.],
+                              mode='current_work_hands_head_food_v3', visibility_tested=True, clear=True)
+                raw, metadata = _render(self.visualizers['human'], camera, mn.Vector3)
+                projected = [project_world(p, metadata) for p in points]
+                framed = all(p['on_screen'] and .08 * raw.width <= p['x'] <= .92 * raw.width
+                             and .08 * raw.height <= p['y'] <= .92 * raw.height for p in projected)
+                attempts[-1]['framed'] = framed
+                if framed:
+                    metadata.update(work_framing_verified=True, measured_work_points=[p.tolist() for p in points],
+                                    work_point_order=['left_hand', 'right_hand', 'food', 'native_head'],work_camera_attempts=attempts)
+                    capture['frames']['human'], capture['cameras']['human'] = raw, metadata
+                    return
+        capture['cameras']['human'].update(work_framing_verified=False, work_framing_failure='no_clear_framed_candidate',
+                                         work_camera_attempts=attempts)
+
     def capture(self, *, tick, final_hold=False, record=True):
         from PIL import ImageDraw
         from .family_visualization import capture_native_views, compose_frame, frame_layout, _font
@@ -67,6 +115,8 @@ class DinnerRecorder:
             human_work_target=list(self.objects[working].translation) if working else None,
             visualizers=self.visualizers, occlusion_test=self.clear)
         self.visualizers = capture['visualizers']
+        if working:
+            self.frame_current_work(capture, working)
         if float(self.sim.get_world_time()) != before:
             raise RuntimeError('Dinner cameras advanced the native world')
         current = dict(tick=int(tick), native_time_seconds=before, frame_id=self.frame_id,

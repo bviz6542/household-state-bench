@@ -1,0 +1,288 @@
+{
+  "schema": "dinner_preparation_v4_native_reference_receipt_v1",
+  "scenario_id": "dinner_preparation_v4",
+  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "validation_scope": "PRIMARY_POLICY_ONLY",
+  "native_ready": false,
+  "implementation": "scripted_kinematic_native_reference_not_VLM_or_RL",
+  "native_attempts": 2,
+  "setup_runs": 1,
+  "completed_full_reference_runs": 1,
+  "failed_native_attempts": 0,
+  "setup_seed": 104620001,
+  "full_reference_seed": 104620002,
+  "physical_gpu": 0,
+  "private_policy": "private_dinner_priority_01",
+  "unexecuted_native_policies": [
+    "private_dinner_priority_02",
+    "private_dinner_priority_03"
+  ],
+  "model_requests": 0,
+  "training_steps": 0,
+  "simulation_seconds": 79.79999999999974,
+  "encoded_frames": 829,
+  "fps": 10,
+  "initial_frames": 1,
+  "final_hold_frames": 30,
+  "independent_check_count": 10,
+  "independent_audit_status": "PASS",
+  "final_dining_object_count": 8,
+  "washed_count": 3,
+  "chopped_count": 3,
+  "added_count": 3,
+  "same_cooking_serving_pot_native_id": 383,
+  "human_transported_settings": [
+    "plate_1",
+    "napkin_2",
+    "bread_side"
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/result.json",
+      "sha256": "2d8b85375f4e93cc8c48da98621e30e82b3a67b4ae0204c9bfa3a5d1a3cd3285",
+      "bytes": 58197,
+      "origin": "build/dinner-reference/run01/result.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/independent_audit.json",
+      "sha256": "909d895d964f3186d628e2509acc6bd118bcd4bdd3f8e54811ccdd1c2188b120",
+      "bytes": 1046,
+      "origin": "build/dinner-reference/run01/independent_audit.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/execution_freeze.json",
+      "sha256": "08c495cb0cd2489edac6c8fb5099b25be92974de79966db349f4244a17e1fa1c",
+      "bytes": 4836,
+      "origin": "build/dinner-reference/run01/execution_freeze.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/terminal_native_evidence.json",
+      "sha256": "2644a61c89da040011d9b4fba030cf6c0e8225b8eb3bb53b78c608a543025fe6",
+      "bytes": 1069,
+      "origin": "build/dinner-reference/run01/terminal_native_evidence.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/events.json",
+      "sha256": "2b873be24184f327f5a1b5920d89820ba11f7a4f121ff0268ffc6dc77ab140dd",
+      "bytes": 92843,
+      "origin": "build/dinner-reference/run01/events.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/ingredient_membership.json",
+      "sha256": "d509f9b16df69dd5153ed7615bc129145e94e130baf47d56092265d01e9c4d91",
+      "bytes": 663,
+      "origin": "build/dinner-reference/run01/ingredient_membership.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/initial_interiors.json",
+      "sha256": "be3c4cd78ce438de382069e6a4198c6e2e3449b435ec01c6992764aa823bab93",
+      "bytes": 3408,
+      "origin": "build/dinner-reference/run01/initial_interiors.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/stations.json",
+      "sha256": "e70b81003e195d1a1e6b11509fa1516d303e28c4aa5b78281331b9982e34a96b",
+      "bytes": 4293,
+      "origin": "build/dinner-reference/run01/stations.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/bootstrap_inputs_receipt.json",
+      "sha256": "0d11c19f52c6ffd87992063abbc8cadbb6f236657cbb751cca36d5875a0ef9e4",
+      "bytes": 499,
+      "origin": "build/dinner-reference/run01/bootstrap_inputs_receipt.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/owned_cleanup.json",
+      "sha256": "bae0ac38d936d1f8a310889cabdb0d7d0cad636b548494068c71befd54b839ab",
+      "bytes": 112,
+      "origin": "build/dinner-reference/run01/owned_cleanup.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/export_manifest.json",
+      "sha256": "5ba3d8a5c88048601360ee88eed71103163e9d709f9042a019eac39ce85a44b8",
+      "bytes": 5852,
+      "origin": "build/dinner-reference/run01/export_manifest.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/raw_view_samples/initial/metadata.json",
+      "sha256": "276858ed258ec530308902f28dc7ef6c864f2781e3621df65726de6a3c896b76",
+      "bytes": 5031,
+      "origin": "build/dinner-reference/run01/raw_view_samples/initial/metadata.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/raw_view_samples/wash/metadata.json",
+      "sha256": "076c98ce3f33559671a6b92a2f4a60acb6d9ea0eb3353585731bb41f91ab5194",
+      "bytes": 4983,
+      "origin": "build/dinner-reference/run01/raw_view_samples/wash/metadata.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/raw_view_samples/chop/metadata.json",
+      "sha256": "0d61ad824337740a4ac7c017595ea7500010f9c56f011f70991e72f353adcc52",
+      "bytes": 6118,
+      "origin": "build/dinner-reference/run01/raw_view_samples/chop/metadata.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/run01/raw_view_samples/cooking/metadata.json",
+      "sha256": "c3d657d0ff196df6597a43346bdf003e2e7d12ead07102362859d7a7439f714c",
+      "bytes": 5689,
+      "origin": "build/dinner-reference/run01/raw_view_samples/cooking/metadata.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/setup_run01/execution_freeze.json",
+      "sha256": "cd25ed223d379065ca607c7791a89a4a650f5091f1b2823ec952a2c16a25e8a7",
+      "bytes": 4835,
+      "origin": "build/family-reference/pilot-and-setup-v1/dinner_v4_setup_run01/execution_freeze.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/setup_run01/result.json",
+      "sha256": "72c8b3826ab96c029863091e5fceadcfb4f2d726c449f1b7c876dfdc68f1a129",
+      "bytes": 2095,
+      "origin": "build/family-reference/pilot-and-setup-v1/dinner_v4_setup_run01/result.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/setup_run01/owned_cleanup.json",
+      "sha256": "90e4056ff7f90f41fb399af4365f9eb4ca74958bb4c3545e1d57ffb9751f9771",
+      "bytes": 112,
+      "origin": "build/family-reference/pilot-and-setup-v1/dinner_v4_setup_run01/owned_cleanup.json",
+      "preserved_original_bytes": true
+    },
+    {
+      "path": "docs/evidence/dinner_v4_reference_run01/setup_run01/initial_interiors.json",
+      "sha256": "be3c4cd78ce438de382069e6a4198c6e2e3449b435ec01c6992764aa823bab93",
+      "bytes": 3408,
+      "origin": "build/family-reference/pilot-and-setup-v1/dinner_v4_setup_run01/initial_interiors.json",
+      "preserved_original_bytes": true
+    }
+  ],
+  "external_generated_files": [
+    {
+      "path": "build/dinner-reference/run01/dinner_reference.mp4",
+      "sha256": "a488247ffe5e38b2767d74cad4d8da94d7058041b0d9523dbad380b98971b7c4",
+      "bytes": 26189525,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/frame_metadata.jsonl",
+      "sha256": "e3b9c29c14ae35cf5923e37a3c935264c851c5943a67b7107ba85b5aad6c5e54",
+      "bytes": 2518133,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/initial/bird.png",
+      "sha256": "927049b31ebbed3433fa2f0cc89afe3a2f584cfb080aa533af9188a61db94b8d",
+      "bytes": 580231,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/initial/robot.png",
+      "sha256": "172795460a1068384e16b1ea45cd43c11a3877b4af028de7ad60fde0c47dcc05",
+      "bytes": 233136,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/initial/human.png",
+      "sha256": "e651a99c68a84b08b2ffab08a9da3715c16a0de1349c63ed201267bd1abc87b9",
+      "bytes": 325918,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/wash/bird.png",
+      "sha256": "7195fd0271c52187fceeeb67adc0caa2d05ee1e67f85ea176d1818c40405b6ff",
+      "bytes": 580420,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/wash/robot.png",
+      "sha256": "02189d26c64afd81ac76c8b7f66e978b795f266765892383c95b60cdbbc2825e",
+      "bytes": 284059,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/wash/human.png",
+      "sha256": "39ad35c4fbaf532584b7cbeaa8852737a7a269bb2cfd454901d51766905f9a0d",
+      "bytes": 319213,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/chop/bird.png",
+      "sha256": "6981e21387205ad8296c2fe88ce8e4068f46ff082768e9e1cadf569f3018793e",
+      "bytes": 580630,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/chop/robot.png",
+      "sha256": "0ec0df224bcef43d101f86aafd659e9335804cfd9af8fba3313a8f521bc3ec48",
+      "bytes": 293448,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/chop/human.png",
+      "sha256": "4292aa2baa16381133aef3c50f7a27df86e32667a3f4683a925e05715aec436f",
+      "bytes": 247103,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/cooking/bird.png",
+      "sha256": "8c2fc1727fce1ca3a86e5cc9800d26ba0a14982132045dc2ade6dc074f9dbc7d",
+      "bytes": 580256,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/cooking/robot.png",
+      "sha256": "71c27be7915221c823b10755a5f859397499aa60030f508862dad58ab596efac",
+      "bytes": 282709,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    },
+    {
+      "path": "build/dinner-reference/run01/raw_view_samples/cooking/human.png",
+      "sha256": "0070013cadfbd8b7339b153c548a1c9a24d64701940f7b2aa5475a8ffb1acf85",
+      "bytes": 297173,
+      "included_in_git": false,
+      "availability": "LOCAL_EXTERNAL_BUILD_OUTPUT"
+    }
+  ],
+  "pending": [
+    "external_asset_rights_and_dependency_closure",
+    "full_layout_collision_and_pairwise_nonoverlap",
+    "independent_camera_readability_review",
+    "private_policy_02_03_native_runs",
+    "model_input_protocol_and_model_evaluation"
+  ],
+  "limits": [
+    "Adapter/native predicate and event evidence; not contact-force or dynamic manipulation validation.",
+    "Video decoding verifies count/continuity, not per-pixel raw-to-codec equivalence or independently witnessed ACK truth.",
+    "Static work poses and semantic preparation/cooking; no water/cutting/heat/fluid simulation.",
+    "A single scripted primary reference establishes neither policy comparison nor generalization."
+  ],
+  "visual_review_limitation": "Encoded run01 chop frame243 crops the human hands/food at the lower edge; camera readability and native_ready stay pending. Native work/terminal evidence is unaffected."
+}

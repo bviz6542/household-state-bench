@@ -5,10 +5,11 @@ the same native world, human controller, transport skills and task state machine
 Only robot choices come from the frozen model. Source code and CPU tests are not
 evidence that a model has been loaded or a trial has run.
 
-The [primary native reference](family_native_reference.md) is now independently
-validated. This adapter remains source-available with zero actual Qwen/training
-runs registered. Use the [bounded three-pilot controller](family_qwen_pilot.md)
-after the download/runtime gates pass; it manages one owned server and GPU0 lock.
+The [primary native reference](family_native_reference.md) is independently
+validated. The [first actual three-policy Qwen pilot](family_qwen_pilot_v4_results.md)
+has completed: 192 model calls, three decision-limit task failures, zero training.
+Use the [bounded three-pilot controller](family_qwen_pilot.md) for separately
+declared new runs; it manages one owned server and GPU0 lock.
 
 ## Frozen first-pilot setting
 

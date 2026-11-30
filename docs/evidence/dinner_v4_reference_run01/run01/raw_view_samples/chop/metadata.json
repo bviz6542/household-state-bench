@@ -1,0 +1,320 @@
+{
+  "tick": 234,
+  "native_time_seconds": 23.39999999999995,
+  "cameras": {
+    "bird": {
+      "eye": [
+        -8.8,
+        13.3,
+        -4.6
+      ],
+      "target": [
+        -8.8,
+        0.3,
+        -4.59
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mode": "current_world_overview",
+      "visibility_tested": false,
+      "projection": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.3333333730697632,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0000200271606445,
+          -0.02000020071864128
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "view": [
+        [
+          -0.9999998807907104,
+          0.0,
+          0.0,
+          -8.799999237060547
+        ],
+        [
+          0.0,
+          0.0007692574872635305,
+          0.9999996423721313,
+          4.5897674560546875
+        ],
+        [
+          0.0,
+          0.9999996423721313,
+          -0.0007691382779739797,
+          -13.303534507751465
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "width": 1200,
+      "height": 900,
+      "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+      "view_kind": "native_overhead"
+    },
+    "robot": {
+      "eye": [
+        -7.8793908416264635,
+        1.827588552236557,
+        -6.510880451165069
+      ],
+      "target": [
+        -7.497644880691807,
+        0.5855885522365569,
+        -4.303997123639557
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate": 0,
+      "distance_m": 1.8,
+      "mode": "tracking_full_body",
+      "visibility_tested": true,
+      "clear": true,
+      "visibility_attempts": [
+        {
+          "candidate": 0,
+          "clear": true
+        }
+      ],
+      "projection": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.940000057220459,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0000200271606445,
+          -0.02000020071864128
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "view": [
+        [
+          -0.9853665232658386,
+          -0.0,
+          0.17044831812381744,
+          -6.654319763183594
+        ],
+        [
+          0.08266235142946243,
+          0.8745306730270386,
+          0.47787344455718994,
+          2.164423704147339
+        ],
+        [
+          -0.14906226098537445,
+          0.48497018218040466,
+          -0.8617331981658936,
+          -7.671487331390381
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "width": 776,
+      "height": 400,
+      "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+      "view_kind": "native_third_person"
+    },
+    "human": {
+      "eye": [
+        -12.642762546358224,
+        1.5425885820388796,
+        -0.3989953368264153
+      ],
+      "target": [
+        -12.052353382110596,
+        1.2064775228500366,
+        -0.7724185571074487
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate": 16,
+      "distance_m": 0.9,
+      "mode": "work_face_hands_desk",
+      "visibility_tested": true,
+      "clear": true,
+      "visibility_attempts": [
+        {
+          "candidate": 0,
+          "clear": false
+        },
+        {
+          "candidate": 1,
+          "clear": false
+        },
+        {
+          "candidate": 2,
+          "clear": false
+        },
+        {
+          "candidate": 3,
+          "clear": false
+        },
+        {
+          "candidate": 4,
+          "clear": false
+        },
+        {
+          "candidate": 5,
+          "clear": false
+        },
+        {
+          "candidate": 6,
+          "clear": false
+        },
+        {
+          "candidate": 7,
+          "clear": false
+        },
+        {
+          "candidate": 8,
+          "clear": false
+        },
+        {
+          "candidate": 9,
+          "clear": false
+        },
+        {
+          "candidate": 10,
+          "clear": false
+        },
+        {
+          "candidate": 11,
+          "clear": false
+        },
+        {
+          "candidate": 12,
+          "clear": false
+        },
+        {
+          "candidate": 13,
+          "clear": false
+        },
+        {
+          "candidate": 14,
+          "clear": false
+        },
+        {
+          "candidate": 15,
+          "clear": false
+        },
+        {
+          "candidate": 16,
+          "clear": true
+        }
+      ],
+      "projection": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.940000057220459,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0000200271606445,
+          -0.02000020071864128
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "view": [
+        [
+          0.5345383882522583,
+          2.9802318834981634e-08,
+          0.8451441526412964,
+          7.095249652862549
+        ],
+        [
+          0.36641809344291687,
+          0.9011261463165283,
+          -0.23175279796123505,
+          3.150001287460327
+        ],
+        [
+          -0.7615814805030823,
+          0.4335569143295288,
+          0.4816865026950836,
+          -10.1051025390625
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "width": 776,
+      "height": 400,
+      "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+      "view_kind": "native_third_person"
+    }
+  },
+  "sha256": {
+    "bird": "6981e21387205ad8296c2fe88ce8e4068f46ff082768e9e1cadf569f3018793e",
+    "robot": "0ec0df224bcef43d101f86aafd659e9335804cfd9af8fba3313a8f521bc3ec48",
+    "human": "4292aa2baa16381133aef3c50f7a27df86e32667a3f4683a925e05715aec436f"
+  },
+  "model_request_sent": false,
+  "viewer_overlay": false
+}

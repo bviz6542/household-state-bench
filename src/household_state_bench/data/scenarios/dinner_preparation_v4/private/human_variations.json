@@ -1,9 +1,9 @@
 {
   "schema": "dinner_preparation_v4_private_adaptive_priorities_v1",
   "scenario_id": "dinner_preparation_v4",
-  "status": "IMPLEMENTED_CPU_CONTRACT_TESTED_NOT_NATIVE_EXECUTED",
+  "status": "PRIMARY_POLICY_NATIVE_REFERENCE_VALIDATED_OTHER_POLICIES_CPU_ONLY",
   "policy_count": 3,
-  "native_runs": 0,
+  "native_runs": 1,
   "model_runs": 0,
   "train_test_partition": null,
   "shared_feasibility_rules": [
@@ -53,7 +53,9 @@
       "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
       "balance_rule": "Within current feasible actions, use priority rules and current work continuity.",
       "during_cooking": "Choose any feasible unclaimed setting; skip those already placed or owned.",
-      "executed": false
+      "executed": true,
+      "native_reference_runs": 1,
+      "execution_scope": "ONE_SCRIPTED_PRIMARY_REFERENCE"
     },
     {
       "variant_id": "private_dinner_priority_02",
@@ -83,7 +85,9 @@
       "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
       "balance_rule": "Within current feasible actions, use priority rules and current work continuity.",
       "during_cooking": "Choose any feasible unclaimed setting; skip those already placed or owned.",
-      "executed": false
+      "executed": false,
+      "native_reference_runs": 0,
+      "execution_scope": "CPU_CONTRACT_TESTED_NOT_NATIVE_EXECUTED"
     },
     {
       "variant_id": "private_dinner_priority_03",
@@ -113,9 +117,19 @@
       "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
       "balance_rule": "For the balanced variant, at most one available setting between feasible processing choices; last eligible work is not repeated or starved.",
       "during_cooking": "Choose any feasible unclaimed setting; skip those already placed or owned.",
-      "executed": false
+      "executed": false,
+      "native_reference_runs": 0,
+      "execution_scope": "CPU_CONTRACT_TESTED_NOT_NATIVE_EXECUTED"
     }
   ],
   "implementation": "src/household_state_bench/dinner_workflow.py",
-  "cpu_tests": "tests/test_dinner_workflow.py"
+  "cpu_tests": "tests/test_dinner_workflow.py",
+  "native_setup_runs": 1,
+  "native_attempts": 2,
+  "validation_scope": "PRIMARY_POLICY_ONLY",
+  "native_evidence": {
+    "path": "docs/evidence/dinner_v4_reference_run01/receipt.json",
+    "sha256": "a7c822d03acb6d6c442d3f86d9efff1dbfa941e98f44c57516995738b08268b3",
+    "scope": "PRIMARY_POLICY_ONLY_SCRIPTED_NATIVE_REFERENCE"
+  }
 }

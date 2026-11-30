@@ -1,0 +1,194 @@
+{
+  "schema": "hygiene_canonical_integrated_independent_source_review_v3",
+  "status": "PASS",
+  "scope": "Canonical full scripted-reference source dependency overlay only: prior full508 review plus narrow commona1e review and unchanged hygiene visualization call closure. Not native/plan/seed readiness.",
+  "reviewed_canonical_commit": "716e428a41ea0eac48c1a9431935d04dc63ae033",
+  "source_sha256": {
+    "assets/after_work_hygiene_v1.json": "c75274cfe1417afdf82c040d72bea802fa7416c389615a9637bcfa55adfb19c4",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/after_work_hygiene_v1/checklist.json": "7bfc45c1a3ea6c97c0009a4b69aac59ade8ebd9cb1caf28d812f37dc99ee4254",
+    "benchmark/scenarios/after_work_hygiene_v1/definition.json": "857b8006452ff4944cc3b35de726a38dacb06d76a6b01e71a19a89b56d5f5505",
+    "benchmark/scenarios/after_work_hygiene_v1/inference_protocol.json": "2e9c721fea798e5de397d457434c62a9f215a76a7cdc78d9954cb4479537ca0c",
+    "benchmark/scenarios/after_work_hygiene_v1/private/adaptive_human_policies.json": "265caeefaec18ba4b1fb9aa2897405d7978cafd9e042a7f01963ce7887038ef8",
+    "scripts/run_hygiene_probe.py": "53ddc714f6cbc6f53ae243568304d7d4c7f5b0ce52aef8dc8dbc12f137826a65",
+    "scripts/run_hygiene_reference.py": "6d4ca37fe13277d13757cc9e6ad1a41dc0bbbb6a34dc316b61e89b734bf07800",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/hygiene_assets.py": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39",
+    "src/household_state_bench/hygiene_frames.py": "df7433875a3915bc0bdab120d95e5f67336e359d0e52d3b1364606e14fc0f8e9",
+    "src/household_state_bench/hygiene_gestures.py": "6ff51ffa06e6f40346e70a074c8b20cdf7abc7154c310093b6d139af163a9660",
+    "src/household_state_bench/hygiene_native_world.py": "dc76ac64444b397671e1f37f863701a661abd34c2a522f76899db8770f7a0743",
+    "src/household_state_bench/hygiene_plan.py": "7d6592b666eee89ff70e4ee71ac432dc356be0283f6c8c5db4f2cd56412448cc",
+    "src/household_state_bench/hygiene_protocol.py": "70d654176ec82065384930734435674fa5c74a9b63d1f06515c124c392580070",
+    "src/household_state_bench/hygiene_reference.py": "eab2feb8881d2feee37756c7b26e8472605720a3c659817b61d5643ba040740b",
+    "src/household_state_bench/hygiene_reference_plan.py": "a8f9d31376e751075c13bf7c17327f62293f27fa0b7db1e3c774154f64d768fe",
+    "src/household_state_bench/hygiene_reference_world.py": "201bbc2bba900e638a3431eb1cbbf5cc4b7c7140f63086d0e81d39406a6bc883",
+    "src/household_state_bench/hygiene_workflow.py": "f2d2dd7242b0b73f8a950697b2d630bd5ea6f4f80c68298d539a6743950f5566",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+  },
+  "runtime_source_closure_sha256": {
+    "assets/after_work_hygiene_v1.json": "c75274cfe1417afdf82c040d72bea802fa7416c389615a9637bcfa55adfb19c4",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/after_work_hygiene_v1/checklist.json": "7bfc45c1a3ea6c97c0009a4b69aac59ade8ebd9cb1caf28d812f37dc99ee4254",
+    "benchmark/scenarios/after_work_hygiene_v1/definition.json": "857b8006452ff4944cc3b35de726a38dacb06d76a6b01e71a19a89b56d5f5505",
+    "benchmark/scenarios/after_work_hygiene_v1/inference_protocol.json": "2e9c721fea798e5de397d457434c62a9f215a76a7cdc78d9954cb4479537ca0c",
+    "benchmark/scenarios/after_work_hygiene_v1/private/adaptive_human_policies.json": "265caeefaec18ba4b1fb9aa2897405d7978cafd9e042a7f01963ce7887038ef8",
+    "scripts/run_hygiene_probe.py": "53ddc714f6cbc6f53ae243568304d7d4c7f5b0ce52aef8dc8dbc12f137826a65",
+    "scripts/run_hygiene_reference.py": "6d4ca37fe13277d13757cc9e6ad1a41dc0bbbb6a34dc316b61e89b734bf07800",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/hygiene_assets.py": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39",
+    "src/household_state_bench/hygiene_frames.py": "df7433875a3915bc0bdab120d95e5f67336e359d0e52d3b1364606e14fc0f8e9",
+    "src/household_state_bench/hygiene_gestures.py": "6ff51ffa06e6f40346e70a074c8b20cdf7abc7154c310093b6d139af163a9660",
+    "src/household_state_bench/hygiene_native_world.py": "dc76ac64444b397671e1f37f863701a661abd34c2a522f76899db8770f7a0743",
+    "src/household_state_bench/hygiene_plan.py": "7d6592b666eee89ff70e4ee71ac432dc356be0283f6c8c5db4f2cd56412448cc",
+    "src/household_state_bench/hygiene_protocol.py": "70d654176ec82065384930734435674fa5c74a9b63d1f06515c124c392580070",
+    "src/household_state_bench/hygiene_reference.py": "eab2feb8881d2feee37756c7b26e8472605720a3c659817b61d5643ba040740b",
+    "src/household_state_bench/hygiene_reference_plan.py": "a8f9d31376e751075c13bf7c17327f62293f27fa0b7db1e3c774154f64d768fe",
+    "src/household_state_bench/hygiene_reference_world.py": "201bbc2bba900e638a3431eb1cbbf5cc4b7c7140f63086d0e81d39406a6bc883",
+    "src/household_state_bench/hygiene_workflow.py": "f2d2dd7242b0b73f8a950697b2d630bd5ea6f4f80c68298d539a6743950f5566",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+  },
+  "runtime_pin_count": 26,
+  "parent_reviews": [
+    {
+      "path": "build/hygiene_full_reference_source_v1/independent_source_review_v2.json",
+      "sha256": "508daf55d338718ae37203896e845283657a2bb59ff2c4c94d1b25e37ad7a222",
+      "status": "PASS",
+      "scope": "Old exact26 source map/full controller after prior two finding closures;24 unchanged pins carried forward. Original review preserved."
+    },
+    {
+      "path": "build/native_mesh_frame_object_compat_source_v1/independent_source_review_v1.json",
+      "sha256": "a1e7e582e2f7cd41c323b199816260419391437301d9fbed753e8e2d58608734",
+      "status": "PASS",
+      "scope": "Narrow CPU source successor review of exact checked Base/Bullet object-class dispatch and live descriptor authority. This is not a native compatibility, geometry, task-reference or launch approval.",
+      "exact_common8ce_pin_match": true
+    }
+  ],
+  "author_delta_packet": {
+    "readiness_path": "build/hygiene_full_reference_source_v1/canonical_delta_readiness_v1.json",
+    "readiness_sha256": "88641d34b1e58183690591100722cd287d7fa7156dffb509fd420c4c1c523ef8",
+    "runtime_map_path": "build/hygiene_full_reference_source_v1/canonical_runtime_source_map_v1.json",
+    "runtime_map_sha256": "05b40d1950f69ab6f495f48831c0ac6a77c6f9986ddf38128c8e7a1f2042d63a",
+    "scope": "Read as proposed delta; independently checked raw current pins and relevant AST/call boundaries; author pending-common text is superseded here by exacta1e PASS linkage only."
+  },
+  "delta_checks": {
+    "changed_runtime_dependencies": [
+      "src/household_state_bench/family_visualization.py",
+      "src/household_state_bench/native_mesh_frames.py"
+    ],
+    "other_runtime_pins_unchanged": 24,
+    "unchanged_full_controller_sha256": "eab2feb8881d2feee37756c7b26e8472605720a3c659817b61d5643ba040740b",
+    "all26_current_raw_hashes_match_map": true,
+    "common_source_change_covered_by_independent_review": true,
+    "common_caller_APIs_AST_unchanged": [
+      "measure_native_mesh_frame",
+      "bound_anchor",
+      "is_live_frame_binding",
+      "collect_native_mesh_observation",
+      "evaluate_native_mesh_observation"
+    ],
+    "common_hygiene_wrapper_unchanged": "df7433875a3915bc0bdab120d95e5f67336e359d0e52d3b1364606e14fc0f8e9",
+    "new_repository_dependency_paths": [],
+    "two_changed_sources_Python39_AST": "PASS"
+  },
+  "visualization_boundary": {
+    "old_full_review_sha256": "07da6376314c41f4aaea994b124e12519cc5b4b93c82b15727eaead055ded986",
+    "current_sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "changed_top_level_functions": [
+      "_inference_protocol_path",
+      "export_model_input_sample"
+    ],
+    "hygiene_direct_functions": [
+      "caption_bird_identities",
+      "capture_native_views",
+      "compose_frame",
+      "make_model_inputs"
+    ],
+    "full_transitive_called_functions": [
+      "_elide",
+      "_fit",
+      "_font",
+      "_frames",
+      "_horizontal",
+      "_matrix_rows",
+      "_plus",
+      "_point",
+      "_public",
+      "_render",
+      "_wrap",
+      "camera_candidates",
+      "caption_bird_identities",
+      "capture_native_views",
+      "compose_frame",
+      "frame_layout",
+      "make_model_inputs",
+      "place_local_label",
+      "project_world",
+      "select_camera"
+    ],
+    "called_function_count": 20,
+    "all20_function_AST_unchanged": true,
+    "module_imports_constants_whitelists_AST_unchanged": true,
+    "generic_changed_exporter_or_protocol_loader_called_by_task_exporter": false,
+    "own_task_prompt_and_exporter_sha256": "70d654176ec82065384930734435674fa5c74a9b63d1f06515c124c392580070",
+    "source_interpretation": "Family v3-v5 privileged-state/public-mechanics exporter branches are outside the hygiene path. Task own six-tool prompt/strict public-object whitelist, raw/identity/current-caption conditions and viewer separation stay unchanged. This is a call/source boundary, not actual visibility/caption-truth proof."
+  },
+  "common_binding_boundary": {
+    "covered_source_sha256": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "reviewed_change": "Only exact native exported ManagedRigidObject/ManagedBulletRigidObject class/MRO/descriptor contracts and per-exact-type reads; no ordinary subclass or module-name allowlist fallback.",
+    "unchanged_candidate_and_anchor_authority": "Hygiene wrapper still requires registered actual live FRAME_BOUND and validated supplied anchors. Unique AABB/JSON observations remain diagnostics. The new common review does not establish that the actual next class/descriptor/geometry binding succeeds."
+  },
+  "inherited_full_source_scope": [
+    "Six-tool exclusive current-ID grasp/release/support ACKs and four-work/eight-phase logic, including used-towel ownership/release and adaptive self-fetch/clear fallback.",
+    "Actual robot post-release retreat and occupied-access WAIT ticks stay in the same job until lease completion; current terminal still checks IDs/supports/hands/jobs/leases.",
+    "Static public three-view input and private/viewer separation, all-tick video/file evidence and owned-close/failure-preservation gates remain as reviewed in v1."
+  ],
+  "current_DRAFT_boundary": {
+    "layout_sha256": "bad52e5ac007186230a12c83f12633603229deef99d3a52631b9a78595f3a617",
+    "stage": "DRAFT_LAYOUT_CANDIDATE",
+    "missing_fields": [
+      "approach_offsets_m",
+      "reference_overhead",
+      "reference_human_work_target"
+    ],
+    "full_plan_must_refuse_before_Env": true,
+    "prior_independent_refusal_check_inherited": true,
+    "old_refusal_test_not_repeated": true
+  },
+  "findings": [],
+  "limits": [
+    "This is source/CPU-contract PASS only. No actual hygiene geometry/approach/frame/foot/head/gaze/tool/gesture/full-reference/movie or model evidence has been produced by this review.",
+    "The constructor regression uses mocked classes/files/hash pins/import loader. It proves the Python control boundary only, not actual SDK initialization, loaded-class identity or runtime performance.",
+    "The shared component/frame review and source pins remain applicable, but actual SDK/ManagedRigidObject/descriptor compatibility and live binding are still pending.",
+    "Current layout stays DRAFT and lacks mandatory full controls; no full plan may execute until separately reviewed actual prerequisites, explicit layout/camera/approaches, full source/runtime and globally unused fresh seed controls exist.",
+    "Kinematic force-grasp/hand-foot trajectories do not prove contact forces, skin/oral/fluid/balance/cleanliness or medical efficacy.",
+    "A future exact operator must coordinate and hold the shared physicalGPU0 global kernel flock for the owned group lifetime. Source PASS grants no automatic native launch.",
+    "This PASS binds only the current exact26 canonical source map and closes the two dependency overlays. The historical508 map remains historical; future plans must use this new raw review and new map, not old commonBBC or old visualization07da hashes.",
+    "Missing component prerequisite evidence, complete full-layout controls, actual compatible live frames/geometry/approaches/work motion, fresh global seed inventory and ROOT exact one-shot plan remain separate gates. Other agents are preparing CPU component gates; this review did not execute or certify them.",
+    "No GPU allocation, actual SDK/native/model run, automatic native authorization, foot/contact/fluid/cleanliness evidence or complete reference/video result is granted."
+  ],
+  "activity": {
+    "source_edits": 0,
+    "old_or_new_tests_run": 0,
+    "old_actual_audits_repeated": 0,
+    "SDK_native_model_GPU_SSH_calls": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0,
+    "source_AST_and_pin_checks_only": true
+  },
+  "worktree_scope": "Exact26 runtime/candidate map only; unrelated workspace checklist/evidence activity excluded. No whole-worktree clean claim.",
+  "native_ready": false,
+  "full_plan_ready": false,
+  "launch_authorized_by_this_review": false
+}

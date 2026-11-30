@@ -1,0 +1,60 @@
+{
+  "kind": "exercise_origin_v3_exact_five_source_overlay_independent_review_v1",
+  "status": "PASS",
+  "scope": "exercise_origin_template_frames_v2_source_and_input_gates",
+  "reviewed_utc": "2026-11-30T23:28:11.913703+00:00",
+  "source_sha256": {
+    "scripts/probe_exercise_template_frames_v2.py": "c2caa9157cd559aad8bd346e04b1cdbaf5d11657c06172b90b102710491898ff",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9"
+  },
+  "exact_five_Python_source_map": true,
+  "parent_review": {
+    "path": "build/exercise_origin_v2_operator_v1/frozen_controls_snapshot/task_worktrees/exercise-reference/outputs/operator_records/exercise_origin_v2/independent_source_review.json",
+    "sha256": "26d89394f1ddc241298db7dc4b5682b17054cd8c2770064ccfd29081985b2df9",
+    "status": "PASS",
+    "scope_reused_without_reexecution": true
+  },
+  "common_successor_review": {
+    "path": "build/native_mesh_frame_object_compat_source_v1/independent_source_review_v1.json",
+    "sha256": "a1e7e582e2f7cd41c323b199816260419391437301d9fbed753e8e2d58608734",
+    "status": "PASS",
+    "source_sha256": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "narrow_delta_reused_without_test_or_audit_reexecution": true
+  },
+  "overlay_checks": {
+    "changed_source_files": [
+      "src/household_state_bench/native_mesh_frames.py"
+    ],
+    "remaining_four_Python_files_exactly_match_prior_review": true,
+    "unchanged_script_sha256": "c2caa9157cd559aad8bd346e04b1cdbaf5d11657c06172b90b102710491898ff",
+    "Python39_grammar": "PASS",
+    "script_independent_review_scope_and_exact_map_preflight_unchanged": true
+  },
+  "checks": [
+    "The unchanged child preflight still requires this exact PASS scope and five-file map plus prospective source/runtime/assets/descriptor/unused-seed pins. This overlay does not weaken or replace those gates.",
+    "The old common BBC6 authority review is superseded only for the new common8ce3ea bytes by a1e7e582. The narrow Base/Bullet class contract remains live-SDK/file/descriptor bound; geometry, SceneNode collection and anchor algorithms are unchanged.",
+    "The unchanged script passes the current production descriptor capability to measure_native_mesh_frame with anchors=None. It still stops at the first non-FRAME_BOUND result, saves actual partial class/observation/removal evidence, and marks later templates NOT_ATTEMPTED.",
+    "Child-owned shared EX|NB admission before native imports, fresh output, explicit candidate seed gate, no pose/COM/scale/action/world-step edits, actual cleanup and process-result separation remain the previously reviewed unchanged script contract."
+  ],
+  "findings": [],
+  "limits": [
+    "This is the exact five executed-repository-Python overlay, not a reapproval of the larger exercise/hygiene reference source maps or external native inputs.",
+    "No actual new native object descriptor read, frame binding, anchor, layout, task reference or model result is established. The consumed prior negative run is preserved and was not audited again.",
+    "Candidate104700002 is only CPU-declared and is neither reserved nor consumed by this review. Current source/input/seed inventory and a separate exact frozen-plan peer review remain required before ROOT manual launch."
+  ],
+  "activity": {
+    "SDK_or_native_imports": 0,
+    "model_GPU_SSH_runs": 0,
+    "parent_or_child_execution": 0,
+    "author_or_old_tests_repeated": 0,
+    "old_actual_audits_repeated": 0,
+    "source_edits": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0
+  },
+  "native_ready": false,
+  "launch_authorized": false
+}

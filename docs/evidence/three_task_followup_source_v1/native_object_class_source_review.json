@@ -1,0 +1,113 @@
+{
+  "schema": "native_mesh_frame_object_compat_independent_source_review_v1",
+  "status": "PASS",
+  "reviewed_utc": "2026-11-30T23:26:25.869584+00:00",
+  "scope": "Narrow CPU source successor review of exact checked Base/Bullet object-class dispatch and live descriptor authority. This is not a native compatibility, geometry, task-reference or launch approval.",
+  "reviewed_repository": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\washing-reference",
+  "reviewed_commit": "eb02a7b0052a802ad807e83151f8c29c93f2f885",
+  "source_sha256": {
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "tests/test_native_mesh_frame_object_types.py": "51118e9378c5a2a2aa16bc6995efc85dc9982f356f7a60d57370df366ab274c5"
+  },
+  "exact_two_pins_match": true,
+  "targeted_sources_match_reviewed_commit": true,
+  "reference_links": {
+    "author_readiness": {
+      "path": "build/native_mesh_frame_object_compat_source_v1/author_readiness.json",
+      "sha256": "820281f93d7e2bdff4d7c19e887adacff86edbe654a0deef46fa8d06470c08cf",
+      "reused_as_link_only": true
+    },
+    "parent_common_source_review": {
+      "path": "build/native_mesh_frame_source_v1/independent_source_review_v2.json",
+      "sha256": "ec87e7ad3499c0c18da99d5fbb7b8b175d852d59022971f4c12865c9217ece77",
+      "reused_as_link_only": true
+    },
+    "trigger_actual_consistency_note": {
+      "path": "build/exercise_origin_v2_operator_v1/actual_independent_consistency_v1.json",
+      "sha256": "1d15fc0133098972fac611e01aa74f94208d6c1daf277c678be0f2f426c0db54",
+      "reused_as_link_only": true
+    }
+  },
+  "source_contract_checks": [
+    "The production factory retains the existing actual file/version/native3.9 document gates and checked SceneNode identity/descriptors. Its SceneNode prefix is AST-identical to the reviewed BBC6 version.",
+    "Only the two named exports ManagedRigidObject and ManagedBulletRigidObject are captured from the already checked native extension. They must be distinct classes from the expected extension module and Bullet MRO must contain the identical checked base.",
+    "Each allowed class resolves its own four descriptor snapshots; getters and descriptor __get__ implementation must be non-Python/native-backed. Frozen per-class mappings and MRO tuples are kept in the existing sealed, registered production capability.",
+    "Live collection dispatches on the actual instance type through the captured two-class contract, invokes the selected descriptor with that actual allowed owner class, and rechecks both export identities, complete MRO tuples and four descriptors per class.",
+    "Namespace-spoof objects and ordinary Python-derived classes do not pass the allowlist. Diagnostic SimpleNamespace fixtures do not pass registered live authority. Offline/parsed geometry remains candidate-only and cannot independently mint FRAME_BOUND.",
+    "Existing diagnostic evaluation, bounds thresholds, source-frame transforms, SceneNode collection/root ancestry and immutable live-frame/anchor promotion are unchanged."
+  ],
+  "delta_checks": {
+    "parent_commit": "b998f63f7c387a7e94e8756e185aff0843643764",
+    "parent_common_sha256": "bbc6c31b35e3647fa64daf772cfc6f5e2493d618f3561413eac186f4a871ad38",
+    "changed_existing_AST_blocks": [
+      "_VerifiedDescriptorBinding",
+      "_live_authority",
+      "_read_descriptor",
+      "verify_loaded_descriptor_binding"
+    ],
+    "new_AST_blocks": [
+      "_object_contracts_unchanged",
+      "_snapshot_object_exports"
+    ],
+    "unchanged_AST_blocks": [
+      "_LiveFrameBinding",
+      "_absolute",
+      "_bounds_error",
+      "_corners",
+      "_descriptor_snapshot",
+      "_descriptors_unchanged",
+      "_difference",
+      "_json_safe",
+      "_native_getter",
+      "_node_metadata",
+      "_read_range",
+      "_sha",
+      "_source_geometry",
+      "bound_anchor",
+      "check_loaded_descriptor_inputs",
+      "collect_native_mesh_observation",
+      "evaluate_native_mesh_observation",
+      "is_live_frame_binding",
+      "measure_native_mesh_frame",
+      "native_rows",
+      "rigid_inverse",
+      "validate_descriptor_documents"
+    ],
+    "SceneNode_factory_prefix_AST_unchanged": true,
+    "changed_two_files_Python39_AST_passed": true
+  },
+  "independent_targeted_CPU_checks": {
+    "status": "PASS",
+    "tests_run": 2,
+    "tests": [
+      "test_native_mesh_frame_object_types.ObjectTypeCompatibilityChecks.test_exact_two_type_dispatch_uses_each_class_descriptor_owner",
+      "test_native_mesh_frame_object_types.ObjectTypeCompatibilityChecks.test_same_bullet_namespace_or_python_derived_type_is_not_accepted"
+    ],
+    "result": "Both passed once. The fake per-class descriptors selected the matching owner; namespace-spoof and ordinary Python-derived fixtures were rejected, and the fixture token remained non-authoritative.",
+    "full_author_suite_run": false,
+    "old_source_tests_or_actual_audits_repeated": false,
+    "actual_SDK_or_model_modules_imported": []
+  },
+  "independent_second_source_look": {
+    "agent": "exercise_input_gate_review",
+    "status": "NO_CONCRETE_BLOCKER_FOUND",
+    "scope": "Source-only; no imports/tests/files/native/SSH."
+  },
+  "findings": [],
+  "limitations": [
+    "The consumed seed104700001 negative actual result and prior BBC6 review remain unchanged. This source review only connects their recorded class mismatch to the narrow successor; it does not repeat either audit.",
+    "No actual successor SDK factory/descriptor read, Env, node observation, drawable/root-body frame binding, FRAME_BOUND anchor, geometry, native action or new task execution was observed.",
+    "C-backed descriptor compatibility and new native execution remain separate future gates. Missing or incompatible exports/descriptors must refuse the capability, not become a geometric impossibility claim.",
+    "The authority mechanism is reviewed production-source binding, not a security sandbox against arbitrary trusted Python memory/module mutation.",
+    "Existing full-reference source maps/reviews retain the old BBC6 pin. They are not automatically reapproved by this two-file review; any integrated caller plan requires an explicit new common-source pin and overlay review."
+  ],
+  "runtime_scope": {
+    "CPU_only": true,
+    "implementation_edits": 0,
+    "SDK_native_model_GPU_SSH_runs": 0,
+    "seed_consumption": 0,
+    "new_plan_freezes": 0,
+    "launch_authorization": false,
+    "native_ready": false
+  }
+}

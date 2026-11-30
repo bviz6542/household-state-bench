@@ -1,0 +1,135 @@
+{
+  "kind": "workspace_root_heading_once_independent_source_review",
+  "version": 2,
+  "status": "PASS",
+  "scope": "workspace_full_reference_source_and_candidate",
+  "review_scope_detail": "Targeted proper-rigid successor resolving one prior finding; unchanged16 source pins and previous paused/source checks carried forward. No actual native endpoint or full motion approval.",
+  "reviewed_commit": "716e428a41ea0eac48c1a9431935d04dc63ae033",
+  "author_commit": "24ec363f549156e67efc15cbcc1ae54d24fd1f5b",
+  "source_sha256": {
+    "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+    "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+    "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+    "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+    "scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+    "src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+    "src/household_state_bench/workspace_pose.py": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+    "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+    "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+  },
+  "source_pin_count": 17,
+  "parent_reviews": [
+    {
+      "path": "build/workspace_root_heading_once_independent_source_review_v1.json",
+      "sha256": "6db3a0100e96a629e9847d9cf88fa9f33cb705b530442298293ed5da1136e295",
+      "status": "CHANGES_REQUESTED",
+      "preserved": true
+    },
+    {
+      "path": "build/workspace_root_heading_once_independent_adversarial_v1.json",
+      "sha256": "0a656be1d853934d638b00fb14ece844514ec0996b14cbe6220377a9acd1b121",
+      "scope": "Original failing scale case and passing root-drift/clock boundaries retained; not rerun."
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "NONRIGID_NATIVE_HEADING_INPUT_ACCEPTED",
+      "status": "RESOLVED",
+      "resolution": "New absolute1e-5 validation requires shape4x4, allfinite, homogeneous bottom row, R.T@R≈I and determinant≈+1. ActualF/B/C/O, actual compositionC/F and storedB are checked before inversion/assignment; derivedG/F1/O1 are checked before static.offset/base assignment or apply. No normalization, relative tolerance, frame correction or alternative yaw is introduced. Residual/status/reason is emitted before rejection."
+    }
+  ],
+  "findings": [],
+  "delta_checks": {
+    "changed_source_pins": [
+      "src/household_state_bench/workspace_pose.py"
+    ],
+    "unchanged_pin_count": 16,
+    "source_rigid_validation_at_actual_input": true,
+    "stored_base_checked_before_inversion": true,
+    "derived_G_F1_O1_checked_before_apply": true,
+    "rejection_diagnostics_emitted": true,
+    "original_merge_prefix_bytes_equal": true,
+    "old_merge_AST_equal": true,
+    "one_final_FK_call_retained": true,
+    "original_facing_hand_thresholds_unchanged": true,
+    "new_repository_dependencies": [],
+    "static_Python39_all_current_Python_pins": true
+  },
+  "inherited_positive_checks": [
+    "Original workspace_pose bytes are an exact prefix33c75; original _merge_pose AST is unchanged.",
+    "Single analytic root+Z delta; static.offset=C*B^-1*G*F and static.base=B stored/apply before one final _refine_native_hands(iterations=48) call. No hardcoded42deg, yaw candidates or second root correction.",
+    "Original .2/.8/.95 disjuncts and static/work-cycle endpoint .12 hand gate remain unchanged in WorkspaceWorld.make_pose/check_pose_facing_gate.",
+    "Actual before/aligned/final FK/restore root/B/O/C/EE/getter and named left/right foot matrices are recorded. Ground snap is a recorded navmesh point, not a foot-contact proof; foot_plant_verified staysFalse.",
+    "Non-arm indices unchanged, corrected root/fixed B/anchor roundtrip and paused clock are checked; unsupported errors restore and preserve diagnostics.",
+    "CLI pose_method_gate rejects the new method without --setup-only before Env. WorkspaceWorld.run independently rejects non-original method before writer/control work. No entry/exit implementation or task readiness is claimed.",
+    "GPU0 UUID/flock/owner/seed and no-model behavior are unchanged. Setup-only still requires ROOT manual exact-source/plan gates because runner skips full_reference_gate on that path.",
+    "Author9/current21 test results were read as reports only; no old actual archive or numerical diagnosis audit was repeated."
+  ],
+  "shared_visualization_boundary": {
+    "current_sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "prior_preserved_shared_sha256": "4bfa8fe09ca033270c49c2656d2bc99192cb5763144b47ce11540c0c884c33ec",
+    "changed_top_level_definitions": [
+      "_inference_protocol_path",
+      "export_model_input_sample"
+    ],
+    "workspace_called_primitives_AST_unchanged": [
+      "capture_native_views",
+      "compose_frame",
+      "make_model_inputs",
+      "caption_bird_identities"
+    ],
+    "scope": "New family v4/v5 inference exporter branches are not called by workspace_inputs, which owns its static prompt/exporter. No shared source was edited in this review."
+  },
+  "selected_new_CPU_edge": {
+    "path": "build/workspace_root_heading_once_independent_edge_v2.json",
+    "sha256": "d4995e9411c541f086df5c64c11b08cbc35adbab1a5b3cdca8663667ad5281ec",
+    "count": 1,
+    "status": "PASS",
+    "scope": "CPU fixture matrices only. No actual native quaternion, foot, frame, FK or clock proof.",
+    "result": "Individually within-tolerance actual/stored inputs accumulated determinant error1.2000072e-5 in derivedO1; rejected at stored_O1 before offset/root apply, correction_count0. This tests derived-output guards independently of the author basic3 cases."
+  },
+  "author_readiness": {
+    "path": "benchmark/scenarios/workspace_relocation_v2/cpu_readiness.json",
+    "sha256": "019cbf9bb3358b9d9dd6d5174b31822c589aa66b1b437d0397449278ea3eae15",
+    "packaged_bytes_equal": true,
+    "status": "CPU_RIGID_INPUT_GUARD_SUCCESSOR_READY_PENDING_INDEPENDENT_REVIEW",
+    "native_ready": false,
+    "author_new3_tests_read_as_report_not_repeated": true
+  },
+  "author_test_sha256": "0570e3ae1983087035f36d845609940e81fc94f17949717d2db83fb0e325f37b",
+  "source_fixed_tolerance": {
+    "value": 1e-05,
+    "kind": "absolute residual bound fixed before new actual outcomes",
+    "normalization": false,
+    "original_dot_or_hand_gates_relaxed": false
+  },
+  "remaining_native_limits": [
+    "No actual SDK/Magnum composition, FK feasibility, real foot/navmesh/ground validation, loaded property identity or restoration was executed in this review.",
+    "Installed kinematic_humanoid14403/controller ea9b source links and any new actual manual plan must remain separately pinned; source algebra is not current loaded property proof.",
+    "Even a later endpoint PASS would not demonstrate foot planting, collision/contact, anatomical gaze, bounded entry/exit, uncut full reference or VLM/RL performance.",
+    "Use a fresh independently inventoried seed/output only after source finding closure and exact prospective plan review; preserve consumed104720000/104720001 and all failed records.",
+    "Proper-rigid residual checks establish numerical admissibility, not anatomical facing, foot planting, hand feasibility, collision-free entry/exit or source-to-video validity.",
+    "The aligned method remains setup-only at CLI and World.run. A paused endpoint result cannot enable full work/carry or claim an actual reference; entry/exit still needs separately reviewed implementation/evidence.",
+    "The runner setup-only path still skips its full_reference_gate; ROOT must independently verify this exact raw PASS, all17 source pins and exact future prospective plan before any one-shot execution."
+  ],
+  "actions": {
+    "source_edits": 0,
+    "author3_or_previous9_21_tests_repeated": 0,
+    "old_native_or_metadata_audits_repeated": 0,
+    "new_synthetic_edge": 1,
+    "SDK_native_model_imports": 0,
+    "SSH": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0
+  },
+  "native_ready": false,
+  "launch_authorized": false
+}

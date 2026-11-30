@@ -401,10 +401,14 @@ class WorkspaceWorld:
             self.write('events.json',self.events)
             self.write('private_workflow_events.json',self.flow.events)
             self.write('native_work_samples.json',self.work_samples)
-            obs=self.observation()if hasattr(self,'last_placed')else None
+            obs,observation_error=None,None
+            if hasattr(self,'last_placed'):
+                try:obs=self.observation()
+                except Exception as failure:observation_error=repr(failure)
             self.write('result.json',dict(status='ERROR'if self.error else 'SETUP_ONLY'if setup_only else 'COMPLETE',
-                error=self.error,success=bool(obs and self.flow.complete(obs)and not self.jobs),tick=self.tick,
-                native_time_seconds=float(self.sim.get_world_time()),video_frames=self.frames,
+                error=self.error,partial_observation_error=observation_error,
+                success=bool(obs and self.flow.complete(obs)and not self.jobs),tick=self.tick,
+                native_time_seconds=float(self.sim.get_world_time())if hasattr(self,'sim')else None,video_frames=self.frames,
                 state=self.flow.snapshot(),observation=obs,objects=self.object_audit()if obs else {},
                 human_poses=self.pose_records,native_walk_samples=self.walk_samples,model_calls=0,optimizer_steps=0,
                 current_native_ids_unchanged=bool(obs and obs['native_ids']==self.initial_ids),

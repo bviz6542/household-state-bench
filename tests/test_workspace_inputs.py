@@ -7,6 +7,8 @@ import shutil
 import uuid
 from contextlib import contextmanager
 import unittest
+from unittest.mock import Mock
+from types import SimpleNamespace
 
 from PIL import Image
 from household_state_bench.workspace_inputs import export_input
@@ -124,6 +126,26 @@ class WorkspaceInputTests(unittest.TestCase):
             self.assertIn('Current release/support including cable storage failed',audit_reference(root)['failures'])
             (root/'bird.png').write_bytes(b'changed')
             self.assertIn('Raw image bytes differ',audit_reference(root)['failures'])
+
+    def test_partial_native_initialization_keeps_failure_and_closes_only_owned_env(self):
+        from household_state_bench.workspace_native import WorkspaceWorld
+        from household_state_bench.workspace_workflow import WorkspaceWorkflow
+        with temporary_directory()as root:
+            closed=[];world=WorkspaceWorld.__new__(WorkspaceWorld)
+            world.out=root;world.pose=None;world.work_targets=None;world.writer=None
+            world.events=[];world.work_samples=[];world.flow=WorkspaceWorkflow()
+            world.error='original placement failure';world.last_placed={};world.tick=0;world.frames=0;world.jobs={}
+            world.pose_records=[];world.walk_samples=[]
+            world.sim=SimpleNamespace(get_world_time=lambda:0.)
+            world.env=SimpleNamespace(env=SimpleNamespace(close=lambda:closed.append('owned')))
+            world.observation=Mock(side_effect=ValueError('partial placement has no observation'))
+            world.close(setup_only=True)
+            result=json.loads((root/'result.json').read_text())
+            self.assertEqual(closed,['owned'])
+            self.assertEqual(result['status'],'ERROR')
+            self.assertFalse(result['success'])
+            self.assertIn('partial placement',result['partial_observation_error'])
+            self.assertEqual(result['error'],'original placement failure')
 
 
 if __name__=='__main__':unittest.main()

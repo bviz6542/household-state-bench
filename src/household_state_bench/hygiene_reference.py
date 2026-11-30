@@ -27,6 +27,27 @@ CONTROLS=dict(native_dt_seconds=.1,nav_speed_m_per_s=.9,actor_clearance_m=.45,
               robot_post_release_retreat='declared_initial_position')
 
 
+def finite_difference_probe(current,lower,upper,epsilon=.005):
+    """An in-range one-sided probe and its actual signed denominator.
+
+    A fixed joint has no probe. Invalid starts are rejected, never clipped into
+    validity; only the proposed floating-point probe is bounded at an endpoint.
+    """
+    current,lower,upper,epsilon=map(float,(current,lower,upper,epsilon))
+    if not all(math.isfinite(x) for x in (current,lower,upper,epsilon)) or epsilon<=0 or lower>upper:
+        raise ValueError('Finite ordered joint limits and positive FD epsilon required')
+    if not lower<=current<=upper:raise ValueError('Actual joint starts outside declared limits')
+    if lower==upper:return None
+    up,down=upper-current,current-lower
+    if up>=epsilon:probe=current+epsilon
+    elif down>=epsilon:probe=current-epsilon
+    elif up>=down and up>0:probe=upper
+    else:probe=lower
+    probe=min(upper,max(lower,probe));delta=probe-current
+    if not math.isfinite(delta) or delta==0:raise ValueError('No representable in-range finite-difference step')
+    return probe,delta
+
+
 def current_terminal_valid(flow,native_supports,native_ids,native_hands_empty,pending_jobs,access_leases):
     """Current physical evidence plus contract state; a latched flag is insufficient."""
     from .hygiene_workflow import ITEMS,MAP,WORKS
@@ -108,7 +129,6 @@ class HygieneReference:
         # This controller is opened only after the independently validated
         # initial layout/gesture gates. Never infer those gates from this class.
         import importlib.util
-        import sys
         path=world.repo/'vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py'
         spec=importlib.util.spec_from_file_location('hygiene_archived_walk',path)
         module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)
@@ -261,31 +281,55 @@ class HygieneReference:
         if not math.isfinite(error) or error>CONTROLS['fit_tolerance_m']:raise RuntimeError('Actual human transfer hand/pose fit failed')
         return pose
 
+    def robot_arm_limits(self,positions):
+        """Validate actual metadata/start, without repairing an invalid state."""
+        np=self.w.np;joints=np.asarray(positions,dtype=float)
+        if joints.ndim!=1 or not len(joints) or not np.isfinite(joints).all():raise RuntimeError('Native Spot arm positions unavailable')
+        low,high=[np.asarray(x,dtype=float) for x in self.w.actor(0).arm_joint_limits]
+        if low.ndim!=1 or high.ndim!=1 or low.shape!=joints.shape or high.shape!=joints.shape or not np.isfinite(np.r_[low,high]).all():
+            raise RuntimeError('Actual Spot arm limits missing or malformed')
+        if np.any(low>high):raise RuntimeError('Actual Spot arm limits are not ordered')
+        if np.any(joints<low) or np.any(joints>high):raise RuntimeError('Actual Spot arm starts outside declared limits')
+        return low,high
+
+    def command_robot_arm(self,positions):
+        """Every FK probe, accepted candidate and interpolation uses this guard."""
+        np=self.w.np;actor=self.w.actor(0)
+        low,high=self.robot_arm_limits(actor.arm_joint_pos)
+        value=np.asarray(positions,dtype=float)
+        if value.shape!=low.shape or not np.isfinite(value).all() or np.any(value<low) or np.any(value>high):
+            raise RuntimeError('Robot arm command outside actual declared limits')
+        actor.arm_joint_pos=value.copy();actor.update()
+
     def robot_fit(self,target,measure=None):
         """Bounded numeric native arm FK; missing real metadata is unsupported."""
         w,np=self.w,self.w.np;actor=w.actor(0)
         joints=np.asarray(actor.arm_joint_pos,dtype=float).copy()
-        if joints.ndim!=1 or not len(joints) or not np.isfinite(joints).all():raise RuntimeError('Native Spot arm positions unavailable')
         # Exact installed Manipulator source: this property maps arm link IDs
         # through joint_pos_indices into native scalar position limits.
-        low,high=[np.asarray(x,dtype=float) for x in actor.arm_joint_limits]
-        if len(low)!=len(joints) or len(high)!=len(joints) or not np.isfinite(np.r_[low,high]).all():
-            raise RuntimeError('Actual Spot arm limits missing')
+        low,high=self.robot_arm_limits(joints)
         measure=measure or (lambda:np.asarray(actor.ee_transform(0).translation))
         target=np.asarray(target).reshape(-1)
         if not np.isfinite(target).all():raise RuntimeError('Nonfinite robot transfer target')
         for _ in range(CONTROLS['ik_iterations']):
-            actor.arm_joint_pos=joints;actor.update();actual=np.asarray(measure()).reshape(-1);error=target-actual
+            self.command_robot_arm(joints);actual=np.asarray(measure()).reshape(-1);error=target-actual
             if not np.isfinite(actual).all():raise RuntimeError('Nonfinite actual native arm FK measurement')
             if np.max(np.linalg.norm(error.reshape(-1,3),axis=1))<=.025:return
-            columns=[]
+            columns=[];movable=False
             for i in range(len(joints)):
-                test=joints.copy();test[i]+=.005;actor.arm_joint_pos=test;actor.update()
-                columns.append((np.asarray(measure()).reshape(-1)-actual)/.005)
-            actor.arm_joint_pos=joints;actor.update();jac=np.stack(columns,axis=1)
+                probe=finite_difference_probe(joints[i],low[i],high[i])
+                if probe is None:columns.append(np.zeros_like(actual));continue
+                movable=True;test=joints.copy();test[i],delta=probe
+                self.command_robot_arm(test);sample=np.asarray(measure()).reshape(-1)
+                if not np.isfinite(sample).all():
+                    self.command_robot_arm(joints);raise RuntimeError('Nonfinite finite-difference FK sample')
+                columns.append((sample-actual)/delta)
+            self.command_robot_arm(joints)
+            if not movable:raise RuntimeError('No movable joint can satisfy the required arm target')
+            jac=np.stack(columns,axis=1)
             step=jac.T@np.linalg.solve(jac@jac.T+np.eye(len(target))*.035**2,error)
             step=np.clip(step,-.12,.12);joints=np.clip(joints+step,low,high)
-        actor.arm_joint_pos=joints;actor.update()
+        self.command_robot_arm(joints)
         raise RuntimeError('Actual Spot arm FK fit failed; no teleport fallback')
 
     def fit(self,uid,target,measure=None):
@@ -312,9 +356,9 @@ class HygieneReference:
                 pose.joints=values.tolist();pose.apply();self.sync_held();yield
         else:
             start=np.asarray(actor.arm_joint_pos,dtype=float).copy();self.robot_fit(target,measure)
-            end=np.asarray(actor.arm_joint_pos,dtype=float).copy();actor.arm_joint_pos=start;actor.update()
+            end=np.asarray(actor.arm_joint_pos,dtype=float).copy();self.command_robot_arm(start)
             for frame in range(1,CONTROLS['reach_ticks']+1):
-                u=frame/CONTROLS['reach_ticks'];actor.arm_joint_pos=start*(1-u)+end*u;actor.update();self.sync_held();yield
+                u=frame/CONTROLS['reach_ticks'];self.command_robot_arm(start*(1-u)+end*u);self.sync_held();yield
         actual=np.asarray(measure() if measure else actor.ee_transform(0).translation)
         if not np.isfinite(actual).all() or np.max(np.linalg.norm((actual-np.asarray(target)).reshape(-1,3),axis=1))>CONTROLS['fit_tolerance_m']:
             raise RuntimeError('Interpolated actual arm did not reach calibrated target')

@@ -10,6 +10,9 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+authoring = ["numpy>=1.24", "Pillow>=10"]
+
 [project.scripts]
 hsb = "household_state_bench.cli:main"
 household-state-bench = "household_state_bench.cli:main"

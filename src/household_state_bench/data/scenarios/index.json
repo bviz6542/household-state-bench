@@ -2,10 +2,31 @@
   "schema_version": 1,
   "scope": "Current task-authoring definitions; not a native benchmark release",
   "cases": [
-    {"case_id": "9501", "authoritative_definition": "family_travel_packing_v2/definition.json", "status": "DEFINITION_ONLY", "superseded_definition": "benchmark/definitions/designs.json#9501"},
-    {"case_id": "9502", "source": "benchmark/definitions/designs.json#9502", "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"},
-    {"case_id": "9503", "source": "benchmark/definitions/designs.json#9503", "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"},
-    {"case_id": "9504", "source": "benchmark/definitions/designs.json#9504", "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"},
-    {"case_id": "9505", "source": "benchmark/definitions/designs.json#9505", "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"}
+    {
+      "case_id": "9501",
+      "authoritative_definition": "family_travel_packing_v2/definition.json",
+      "status": "SCRIPTED_REFERENCE_IMPLEMENTED_PENDING_NATIVE_VALIDATION",
+      "superseded_definition": "benchmark/definitions/designs.json#9501"
+    },
+    {
+      "case_id": "9502",
+      "source": "benchmark/definitions/designs.json#9502",
+      "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"
+    },
+    {
+      "case_id": "9503",
+      "source": "benchmark/definitions/designs.json#9503",
+      "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"
+    },
+    {
+      "case_id": "9504",
+      "source": "benchmark/definitions/designs.json#9504",
+      "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"
+    },
+    {
+      "case_id": "9505",
+      "source": "benchmark/definitions/designs.json#9505",
+      "status": "HISTORICAL_DEFINITION_PENDING_USER_ALIGNMENT"
+    }
   ]
 }

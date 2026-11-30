@@ -24,9 +24,21 @@ this survey is not a task/reference rollout or model result.
 **Current family-trip specification:** [goals and checklist](docs/family_travel_packing.md),
 [versioned definition](benchmark/scenarios/family_travel_packing_v2/definition.json),
 [16 actual asset bindings](assets/family_travel_packing_v2.json), and
-[private human-order examples](benchmark/scenarios/family_travel_packing_v2/private/human_variations.json).
-Seated packing and four-bag native execution remain unimplemented. The earlier
-two-bin case is preserved explicitly as a historical version.
+[three private adaptive bag priorities](benchmark/scenarios/family_travel_packing_v2/private/adaptive_human_policies.json).
+The pure workflow, seated-pose helper and scripted four-bag native reference are
+implemented; complete native validation is pending (`native_ready=false`). No
+Qwen evaluation or training result is established. The earlier two-bin case and
+eight fixed human-order examples are explicitly historical.
+New tasks use the shared [authoring rules](docs/task_authoring_rules.md) and
+[checklist template](docs/templates/task_checklist.json).
+
+The reference-scene resources also include [two static context props](assets/family_reference_context_v1.json):
+a finished-bag support table and a candidate packing chair. They are separate
+from the sixteen movable task items. The [video rules](docs/visualization_rules.md)
+define one actual overhead view plus current Spot/human tracking views, with
+scripted-reference progress kept separate from model inputs. The supplied
+historical videos were inspected as [layout references](benchmark/visualization/reference_inspection.json);
+they are not new four-bag results or redistributed video payloads.
 
 Native-authoring work now includes [actual asset geometry evidence](docs/native_asset_feasibility.md)
 and a [guarded first-survey workflow](docs/native_authoring.md). These remain
@@ -42,7 +54,7 @@ hsb validate
 hsb inspect 9501
 hsb inspect 9501 --legacy
 hsb build --legacy --out outputs/historical-final-state
-hsb native validate --plan benchmark/native_authoring/authoring_plan_after_family_resources.json
+hsb native validate --plan benchmark/native_authoring/authoring_plan_after_reference_context.json
 python -m unittest discover -s tests -v
 ```
 
@@ -56,7 +68,7 @@ human scheduler, Qwen interface, external data, and native environment requireme
 
 | Case | Theme | Refined assets and final arrangement |
 | --- | --- | --- |
-| 9501 | Family trip / 가족 여행 준비 | Human packs 12 items into four designated bags at the living-room table; completed bags are staged at the entrance. Definition only. |
+| 9501 | Family trip / 가족 여행 준비 | Human packs 12 items seated into four bags; visible completed-area bags are delivered to the entrance. Scripted reference source implemented; native validation pending. |
 | 9502 | Dinner table / 저녁상 준비 | A casserole, two plates, two spoons and bread; serving and cleanup items sorted into bins. |
 | 9503 | Guest stay / 손님맞이 | Preserve the original guest-stay final-state objective and assets. |
 | 9504 | Drawing / 그림 활동 준비 | Preserve the original drawing objective, including the actual activity book. |

@@ -1,9 +1,9 @@
 {
   "schema": "family_travel_packing_v2_motion_bindings_v1",
   "scenario_id": "family_travel_packing_v2",
-  "status": "NOT_READY_FOR_NATIVE_SEATED_PACKING",
-  "definition_only": true,
-  "new_native_execution": false,
+  "status": "IMPLEMENTED_REFERENCE_PENDING_NATIVE_VALIDATION",
+  "definition_only": false,
+  "new_native_execution": null,
   "historical_reference": {
     "status": "ARCHIVED_STANDING_SINGLE_BACKPACK_SOURCE",
     "source_manifest": "vendor/prototypes/family_travel_packing_v1/SOURCE_MANIFEST.json",
@@ -89,14 +89,14 @@
     ]
   },
   "desired_new_motion": {
-    "workstation": "living-room packing table with a seat; exact seat/table transforms are not authored here",
-    "posture": "seated packing as desired, with explicit approach/sit/work/release/stand transitions",
-    "sit_transition": "NOT_IMPLEMENTED",
-    "seated_static_packing_pose": "NOT_IMPLEMENTED",
-    "stand_transition": "NOT_IMPLEMENTED",
+    "workstation": "authored living-room work table, nearby bag staging, packing chair and completed-bag table; native validation pending",
+    "posture": "All twelve PackItem actions seated; SelectBag/FinishBag use standing native walking/reach/carry/release",
+    "sit_transition": "IMPLEMENTED_AUTHORED_KINEMATIC_POSTURE_CHANGE_NOT_CONTACT_VALIDATED",
+    "seated_static_packing_pose": "IMPLEMENTED_NATIVE_FK_IK_SOURCE_PENDING_COMPLETE_VALIDATION",
+    "stand_transition": "IMPLEMENTED_AUTHORED_KINEMATIC_POSTURE_CHANGE_NOT_CONTACT_VALIDATED",
     "seat_body_fit": "PENDING_NATIVE_VALIDATION",
     "seated_hand_table_item_fit": "PENDING_NATIVE_VALIDATION",
-    "four_bag_generalization": "NOT_IMPLEMENTED",
+    "four_bag_generalization": "NOT_EVALUATED",
     "four_bag_scope": [
       "backpack",
       "suitcase",
@@ -105,7 +105,15 @@
     ],
     "new_motion_clip_or_mocap_added": false,
     "motion_retargeting_complete": false,
-    "new_task_controller_registered": false
+    "new_task_controller_registered": false,
+    "four_bag_scheduler_source": "src/household_state_bench/family_workflow.py",
+    "native_reference_source": "src/household_state_bench/native_family_reference.py",
+    "seated_pose_source": "src/household_state_bench/native_family_pose.py",
+    "pack_seconds": 4.0,
+    "finish_seconds": 1.2,
+    "timing_scope": "declared simulation-time reference parameters, not measured human timing",
+    "joint_interpolation": "authored normalized quaternion interpolation between seated native-FK-fitted endpoints",
+    "new_reference_driver_implemented": true
   },
   "information_boundary": {
     "public_now": "Only current visible/observed human posture, active work and held object, when these are implemented and captured.",
@@ -116,7 +124,11 @@
     ]
   },
   "readiness_limits": [
-    "Archiving real old helpers closes a source-preservation gap; it does not supply seated motion or a native-ready four-bag task.",
-    "No native simulator, GPU, model, download, new mocap, seat placement or hand-contact validation was performed by this change."
-  ]
+    "New four-bag reference and seated helper source are implemented, but source availability is not validated native benchmark readiness.",
+    "This manifest records no accepted complete native run, model evaluation, training, new mocap retargeting or physical cloth/contact/comfort validation.",
+    "Native force-grasp and kinematic movement/placement are explicit engineering abstractions; semantic packing membership is not verified bag-interior physics."
+  ],
+  "validated_complete_native_runs": 0,
+  "scripted_reference_available": true,
+  "native_validation_status": "PENDING_COMPLETE_NATIVE_REFERENCE"
 }

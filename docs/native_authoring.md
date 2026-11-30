@@ -1,10 +1,13 @@
 # Native authoring: first geometry milestone
 
-Adding family-trip resource files intentionally changed `assets/manifest.json`.
-The old `authoring_plan.json` is preserved with its original source lock; it now
-predates that inventory. Use `authoring_plan_after_family_resources.json` for the
-updated unfrozen draft. Only the inventory source hash changes; no native input
-pose, seed, surveyed geometry or execution result is added by that refresh.
+Adding family-trip and static reference-context resource files intentionally
+changed `assets/manifest.json`. The old `authoring_plan.json` and intermediate
+`authoring_plan_after_family_resources.json` retain their original source locks.
+Use `authoring_plan_after_reference_context.json` for the current unfrozen 9502
+survey draft. Only the inventory source hash changes from the intermediate
+draft; no native input pose, seed, surveyed geometry or execution result is
+added. Frozen survey and placement evidence remain unchanged. This draft is
+not a family-reference execution plan.
 
 The first target is **9502 dinner preparation**. Its six loose dining items,
 four kit items and two real open bins still have 15 final predicates. Those
@@ -19,7 +22,7 @@ collaborative reference and model evaluation are not yet validated.
 From the checkout, using the CPU package's Python 3.10+ environment:
 
 ```sh
-hsb native validate --plan benchmark/native_authoring/authoring_plan.json
+hsb native validate --plan benchmark/native_authoring/authoring_plan_after_reference_context.json
 hsb native plan --case 9502 --out outputs/9502-survey-draft.json
 ```
 

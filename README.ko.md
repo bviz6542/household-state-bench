@@ -7,7 +7,15 @@
 **가족 여행 준비는 [네 가방 포장 시나리오](docs/family_travel_packing.md)로 수정했다.**
 사람이 거실 탁자에서 포장하고 로봇이 물건 준비·완성 가방 운반을 보조한다.
 가방 4종·내용물 12개의 실제 에셋과 출처, 모션 연결·체크리스트·비공개 사람 순서 예시를 포함한다.
-착석 모션과 네 가방 실행은 아직 구현하지 않았다. 나머지 네 과제의 정의는 기존 상태로 보존한다.
+착석 자세 helper·도착한 물건에 적응하는 사람 정책 3종·네 가방 scripted 참조 실행 source를 구현했다.
+실제 native 전 과정 검증은 남아 있으며 `native_ready=false`, Qwen 실행·학습 결과는 0이다.
+과거 고정 순서 8개는 현재 실행 정책과 구분해 보존한다. 나머지 네 과제의 정의는 기존 상태로 보존한다.
+
+[완성 가방 대기 탁자와 포장 의자](assets/family_reference_context_v1.json)도 원본 크기의
+정적 배경 물체로 포함한다. 과제의 운반 물체 16개에는 더하지 않으며, 새 장면의 배치·착석 적합성은
+별도로 확인해야 한다. [영상 표시 규칙](docs/visualization_rules.md)은 실제 전체 뷰와 사람·로봇
+추적 뷰, 시연용 진행 표시와 모델 입력의 분리를 정한다. 제공받은 과거 영상은 구성 참고용으로
+[확인 기록](benchmark/visualization/reference_inspection.json)만 남겼고 새 네 가방 실행 결과로 사용하지 않는다.
 
 **현재 버전은 연구 개발용 `0.1.0.dev0`이다.** 과제 정의와 CPU 검증 도구는
 준비됐고, 개선한 에셋을 이용한 새 Habitat 배치·도달성·포장·참조 실행 검증은
@@ -50,11 +58,13 @@ Python 3.10 이상에서 CPU만으로 과제 구조를 확인하고 공개/비�
 
 - [5개 과제와 에셋](docs/tasks.md)
 - [수정한 가족 여행 목표·Sub Goal·체크리스트](docs/family_travel_packing.md)
+- [재사용할 과제 작성 규칙](docs/task_authoring_rules.md) · [체크리스트 양식](docs/templates/task_checklist.json)
 - [평가·관측 프로토콜](docs/protocol.md)
 - [에셋 출처와 가져오기](docs/assets.md)
 - [원본 runtime·Qwen 호출·사람 행동 제어 소스](docs/runtime.md)
 - [실제 실행 전 필요한 검증](docs/readiness.md)
 - [새 물체의 기하 조사와 native 배치 준비](docs/native_authoring.md)
+- [영상 표시와 모델 입력 경계](docs/visualization_rules.md)
 
 현재 저녁상 과제(9502)를 첫 대상으로 실제 에셋 정점·충돌 메시 경계를 분석했고,
 빈 장면에서 지지면과 native 물체 좌표계를 조사하는 도구를 추가했다.

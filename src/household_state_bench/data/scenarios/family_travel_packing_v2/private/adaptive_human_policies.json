@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "scenario_id": "family_travel_packing_v2",
+  "catalog_role": "current_adaptive_reference_policies",
+  "status": "IMPLEMENTED_REFERENCE_PENDING_NATIVE_VALIDATION",
+  "native_ready": false,
+  "evaluation_partition": "none; three authored bag-priority examples only",
+  "bag_membership": {
+    "backpack": [
+      "reading_book",
+      "crayons",
+      "handheld_game"
+    ],
+    "suitcase": [
+      "hat",
+      "hand_towel",
+      "sneaker"
+    ],
+    "lunch_cooler": [
+      "snack_cup",
+      "chocolate_bar",
+      "raisin_chocolate"
+    ],
+    "toiletry_bag": [
+      "conditioner_tube",
+      "boxed_cleanser",
+      "boxed_moisturizer"
+    ]
+  },
+  "runtime_source": "src/household_state_bench/family_workflow.py",
+  "semantics": {
+    "policy_storage": "private_runner_state_only",
+    "bag_selection": "follow_private_bag_priority_after_actual_previous_bag_finish_release",
+    "item_selection": "choose_any_appropriate_already_released_available_item_within_active_bag",
+    "fixed_hidden_next_item": false,
+    "missing_item_behavior": "observed_wait_only_when_no_appropriate_released_item_available",
+    "missing_bag_or_work_pose_behavior": "block_or_fail_with_actual_evidence_never_timer_only_success",
+    "human_action_counts": {
+      "SelectBag": 4,
+      "PackItem": 12,
+      "FinishBag": 4,
+      "conditional_Wait": true
+    },
+    "selected_policy_and_future_actions_are_model_inputs": false,
+    "intent_list_is_actual_execution_log": false,
+    "actual_action_and_wait_log": "separate native-acknowledged execution sequence; never fabricate from priority declarations"
+  },
+  "policies": [
+    {
+      "policy_id": "private_priority_01",
+      "bag_priority": [
+        "backpack",
+        "suitcase",
+        "toiletry_bag",
+        "lunch_cooler"
+      ]
+    },
+    {
+      "policy_id": "private_priority_02",
+      "bag_priority": [
+        "suitcase",
+        "backpack",
+        "toiletry_bag",
+        "lunch_cooler"
+      ]
+    },
+    {
+      "policy_id": "private_priority_03",
+      "bag_priority": [
+        "toiletry_bag",
+        "backpack",
+        "suitcase",
+        "lunch_cooler"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "kind": "household_state_bench.native_geometry_survey_plan",
+  "stage": "SCENE_ASSET_GEOMETRY_SURVEY",
+  "status": "DRAFT_UNFROZEN",
+  "target_case_id": "9502",
+  "target_suite_id": "household_state_protocol_refinement_v1",
+  "native_ready": false,
+  "target_blueprint_sha256": "186849ec656c1cfaf824cf59101c08f1f3769f6b0fec57bbb9a64f8fedd342a9",
+  "target_public_sha256": "be856913e4717ab2dfef10085f6732f4a0da29ffceffb8b1824fef0fe8779971",
+  "source_locks": [
+    {
+      "path": "benchmark/definitions/source_manifest.json",
+      "sha256": "a88baddb0cb0878750dd57f61abaeda74d5e2f9df433796d688238cd672e87dc"
+    },
+    {
+      "path": "benchmark/definitions/designs.json",
+      "sha256": "440dec11c3a99b9dc0219d3172cbfab2548c43e8bea617081be1b4c49b769925"
+    },
+    {
+      "path": "benchmark/definitions/asset_catalog.json",
+      "sha256": "319a7528e16251a43da49e667730ea1e1b33789ee05d110fc282314b4b5f9d16"
+    },
+    {
+      "path": "benchmark/definitions/private_tasks.json",
+      "sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a"
+    },
+    {
+      "path": "benchmark/definitions/public_tasks.json",
+      "sha256": "a463779c152d5ee2ec38abab54e0fec56290bca25eac21e7af20b20630b4f51b"
+    },
+    {
+      "path": "benchmark/definitions/protocol_lock.json",
+      "sha256": "974c0825f4c08c8c5388f8edded771912e770d30d7a5115c7b1f895dc9f02d72"
+    },
+    {
+      "path": "assets/manifest.json",
+      "sha256": "a98cf46ee206dac4befff3ab607635f75cc530aba390e63ad0a553a9050d0483"
+    },
+    {
+      "path": "assets/bindings.json",
+      "sha256": "4fc52959ae067153c40dcf883a9eb0f2966c09b68b7292af25699a092ffce0af"
+    },
+    {
+      "path": "assets/upstream_files.json",
+      "sha256": "bb42a64f05cd54720b785a696c0837b62f25d5bd3cf423354f8b8f26cf5112c7"
+    },
+    {
+      "path": "vendor/household_state/SOURCE_MANIFEST.json",
+      "sha256": "e58203da50ac40932f36b6a329f0352f5741dbe6e70a67d081fe067d7ad149ab"
+    },
+    {
+      "path": "src/household_state_bench/compiler.py",
+      "sha256": "79e09e543400b4307b2dff4fd2bf5b22b5c64b3a624944b8af8183f1158137a8"
+    },
+    {
+      "path": "src/household_state_bench/reference_contract.py",
+      "sha256": "75a237506bb44ae7b4b28fdffe8872923a9a4e516f0762be12f3bda1415995da"
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+    },
+    {
+      "path": "src/household_state_bench/suite.py",
+      "sha256": "6ce6df238e111c51bbcec78ac86e2d67b728fa28e116b69e8a4248e361e4ae5c"
+    },
+    {
+      "path": "src/household_state_bench/native_authoring.py",
+      "sha256": "9c608b0d4f0f3aa0dffc80f499c31f113e83536450b67fbad0aea9d6cdfb60cc"
+    },
+    {
+      "path": "src/household_state_bench/geometry_inspection.py",
+      "sha256": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9"
+    },
+    {
+      "path": "benchmark/native_authoring/asset_geometry.json",
+      "sha256": "1b22393c088110c513b8f33d09524b31c020915ddbf19948a9b5994dfcd73336"
+    }
+  ],
+  "requested_objects": [
+    {
+      "id": "casserole",
+      "asset_binding_id": "upstream_214f1f476b131b11636fd17e6f8e8d8ec86e2c59",
+      "is_container": false,
+      "initial_support": "counter_19",
+      "initial_room": "kitchen_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "upstream_handoff",
+        "template_config": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.object_config.json",
+        "template_sha256": "8e96421570deec60de9c6b3581076a049d75733cfd782fde7b6d0219a3545866",
+        "canonical_payload_path": "data/hri-household-themed/assets/files/train_val/hssd/configs/objects/214f1f476b131b11636fd17e6f8e8d8ec86e2c59.object_config.json"
+      }
+    },
+    {
+      "id": "plate_1",
+      "asset_binding_id": "local_dinner__plate",
+      "is_container": false,
+      "initial_support": "counter_53",
+      "initial_room": "kitchen_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "repository",
+        "template_config": "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+        "template_sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+        "canonical_payload_path": "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json"
+      }
+    },
+    {
+      "id": "plate_2",
+      "asset_binding_id": "local_dinner__plate",
+      "is_container": false,
+      "initial_support": "counter_19",
+      "initial_room": "kitchen_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "repository",
+        "template_config": "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json",
+        "template_sha256": "8fc3da996efb3712f0a1239ad68e6ee115da9bc42dc8ac395c97edccf69946ec",
+        "canonical_payload_path": "assets/payloads/local_dinner/files/train_val/google_scanned/configs/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring.object_config.json"
+      }
+    },
+    {
+      "id": "spoon_1",
+      "asset_binding_id": "local_dinner__spoon",
+      "is_container": false,
+      "initial_support": "counter_53",
+      "initial_room": "kitchen_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "repository",
+        "template_config": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json",
+        "template_sha256": "eaf5e8381b72d5dbcef9e462e5164830b9d0d9861f1c5f7c03672005a9cc5b8b",
+        "canonical_payload_path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json"
+      }
+    },
+    {
+      "id": "spoon_2",
+      "asset_binding_id": "local_dinner__spoon",
+      "is_container": false,
+      "initial_support": "counter_19",
+      "initial_room": "kitchen_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "repository",
+        "template_config": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json",
+        "template_sha256": "eaf5e8381b72d5dbcef9e462e5164830b9d0d9861f1c5f7c03672005a9cc5b8b",
+        "canonical_payload_path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Spoon_1.object_config.json"
+      }
+    },
+    {
+      "id": "bread",
+      "asset_binding_id": "local_dinner__bread",
+      "is_container": false,
+      "initial_support": "shelves_26",
+      "initial_room": "living_room_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "repository",
+        "template_config": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json",
+        "template_sha256": "b8468a6b8771469f306986ac466b57b2670c40be520db2a067289fa94e1b73e0",
+        "canonical_payload_path": "assets/payloads/local_dinner/files/train_val/ai2thorhab/configs/objects/Bread_5.object_config.json"
+      }
+    },
+    {
+      "id": "bowl",
+      "asset_binding_id": "upstream_Cole_Hardware_Bowl_Scirocco_YellowBlue",
+      "is_container": false,
+      "initial_support": "counter_19",
+      "initial_room": "kitchen_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "upstream_handoff",
+        "template_config": "data/hri-household-state/assets/files/themed/google_scanned/configs/Cole_Hardware_Bowl_Scirocco_YellowBlue.object_config.json",
+        "template_sha256": "07a7387a4631e19463af94b12066c0321d50cc638eee7ee93dd0f950d8642a0a",
+        "canonical_payload_path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Cole_Hardware_Bowl_Scirocco_YellowBlue.object_config.json"
+      }
+    },
+    {
+      "id": "mill",
+      "asset_binding_id": "upstream_eee3b2d1fa82d72e09107a69f66e366363c58619",
+      "is_container": false,
+      "initial_support": "counter_53",
+      "initial_room": "kitchen_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "upstream_handoff",
+        "template_config": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.object_config.json",
+        "template_sha256": "2a7bbecac9387f6cb6d3fb244a430f58d3290cd783a620ba7a530fc9dfd4b265",
+        "canonical_payload_path": "data/hri-long/assets/files/train_val/hssd/configs/objects/eee3b2d1fa82d72e09107a69f66e366363c58619.object_config.json"
+      }
+    },
+    {
+      "id": "soap",
+      "asset_binding_id": "upstream_B07FFSKHK4",
+      "is_container": false,
+      "initial_support": "bench_48",
+      "initial_room": "bathroom_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "upstream_handoff",
+        "template_config": "data/hri-household-state/assets/files/train_val/amazon_berkeley/configs/B07FFSKHK4.object_config.json",
+        "template_sha256": "9de6c3d370ecda1bdda9e0fd742612fc853302f86febc64cb91cd2b74930d0c9",
+        "canonical_payload_path": "data/hri/data/objects_ovmm/train_val/amazon_berkeley/configs/B07FFSKHK4.object_config.json"
+      }
+    },
+    {
+      "id": "sponges",
+      "asset_binding_id": "upstream_Big_O_Sponges_Assorted_Cellulose_12_pack",
+      "is_container": false,
+      "initial_support": "table_37",
+      "initial_room": "bathroom_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "upstream_handoff",
+        "template_config": "data/hri-household-state/assets/files/themed/google_scanned/configs/Big_O_Sponges_Assorted_Cellulose_12_pack.object_config.json",
+        "template_sha256": "da3948ab5f6fe6f597a5d44a9a1967fe30b3925a82f69c6e0e478713b188a796",
+        "canonical_payload_path": "data/hri-household-themed/assets/files/themed/google_scanned/configs/Big_O_Sponges_Assorted_Cellulose_12_pack.object_config.json"
+      }
+    },
+    {
+      "id": "bin_1",
+      "asset_binding_id": "HriStateBlueBin",
+      "is_container": true,
+      "initial_support": "table_10",
+      "initial_room": "living_room_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "upstream_handoff",
+        "template_config": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.object_config.json",
+        "template_sha256": "2036d558480917a22c760cf11927533af457a31d5d5ae44d0f27a35c4878cda2",
+        "canonical_payload_path": "data/hri-household-state/assets/files/state_bins/HriStateBlueBin.object_config.json"
+      }
+    },
+    {
+      "id": "bin_2",
+      "asset_binding_id": "HriStateOrangeBin",
+      "is_container": true,
+      "initial_support": "table_32",
+      "initial_room": "living_room_1",
+      "native_object_handle": null,
+      "world_position": null,
+      "world_rotation_xyzw": null,
+      "template": {
+        "namespace": "upstream_handoff",
+        "template_config": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.object_config.json",
+        "template_sha256": "6de30e90cbdba0799e487b8a74d9bace2e9f85d7dbac7cfa961608c4d9b198f7",
+        "canonical_payload_path": "data/hri-household-state/assets/files/state_bins/HriStateOrangeBin.object_config.json"
+      }
+    }
+  ],
+  "requested_locations": [
+    {
+      "id": "table_10",
+      "source_furniture_handles": [
+        "0239c03b6896e4e4fad328885cf078995c913046_:0000"
+      ],
+      "room": "living_room_1"
+    },
+    {
+      "id": "table_32",
+      "source_furniture_handles": [
+        "925f48efff312862677c9517a8ec0faba4909570_part_1_:0000"
+      ],
+      "room": "living_room_1"
+    },
+    {
+      "id": "table_46",
+      "source_furniture_handles": [
+        "d886d10e71a0365a725abcf139142223409f7b4f_:0000"
+      ],
+      "room": "living_room_1"
+    },
+    {
+      "id": "counter_19",
+      "source_furniture_handles": [
+        "59d4630af6aee8b19660537466b52f2c26a74c19_:0000"
+      ],
+      "room": "kitchen_1"
+    },
+    {
+      "id": "table_30",
+      "source_furniture_handles": [
+        "8d97968066d74649237e6afe846f1f33a4c67571_:0000"
+      ],
+      "room": "hallway_1"
+    },
+    {
+      "id": "stand_55",
+      "source_furniture_handles": [
+        "49b7ece681efd7ebe1cfc2bdfb80173663358adc_:0000"
+      ],
+      "room": "living_room_1"
+    },
+    {
+      "id": "shelves_26",
+      "source_furniture_handles": [
+        "7b395deb580a75ca10a361d25b5e10b1bab8464b_:0000"
+      ],
+      "room": "living_room_1"
+    },
+    {
+      "id": "table_22",
+      "source_furniture_handles": [
+        "689340fdf94601c7e57aabc45c1f1752bc7791da_:0000"
+      ],
+      "room": "bedroom_1"
+    },
+    {
+      "id": "table_37",
+      "source_furniture_handles": [
+        "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000"
+      ],
+      "room": "bathroom_1"
+    },
+    {
+      "id": "bench_48",
+      "source_furniture_handles": [
+        "d97263f23707276962a32f4bebc880c741b15f42_:0000"
+      ],
+      "room": "bathroom_1"
+    },
+    {
+      "id": "bench_51",
+      "source_furniture_handles": [
+        "f9a24444a0c313313c4243e8f489729f2fcea684_:0000"
+      ],
+      "room": "entryway_1"
+    },
+    {
+      "id": "chest_of_drawers_61",
+      "source_furniture_handles": [
+        "ee4b6239be4a2513feccbe0a96c2a59cda30b1ee_:0000"
+      ],
+      "room": "bedroom_2"
+    },
+    {
+      "id": "table_13",
+      "source_furniture_handles": [
+        "2d677064b6bd4a3ba262cd510fd03c58efb57533_:0000"
+      ],
+      "room": "bedroom_2"
+    },
+    {
+      "id": "table_50",
+      "source_furniture_handles": [
+        "dac239021012ec77f30a0fbc7526c4ade3348ab3_:0000"
+      ],
+      "room": "bathroom_2"
+    },
+    {
+      "id": "chair_17",
+      "source_furniture_handles": [
+        "3f7e151179b654ffc659bc49f5f4c16cb1142a15_:0001"
+      ],
+      "room": "bedroom_2"
+    },
+    {
+      "id": "couch_18",
+      "source_furniture_handles": [
+        "4b5cf3882456f61a3078e7d151657892d2e5ec7f_:0000"
+      ],
+      "room": "living_room_1"
+    },
+    {
+      "id": "chair_20",
+      "source_furniture_handles": [
+        "5a20869f8b556232e59d6882c8ba9940d48cd266_:0000"
+      ],
+      "room": "kitchen_1"
+    },
+    {
+      "id": "cabinet_39",
+      "source_furniture_handles": [
+        "a19b47699883e5841599452274d671a1bb2c775e_:0000"
+      ],
+      "room": "kitchen_1"
+    },
+    {
+      "id": "counter_53",
+      "source_furniture_handles": [
+        "465c339f405bf0f55e0c316820958dee1126dabd_:0000"
+      ],
+      "room": "kitchen_1"
+    }
+  ],
+  "protocol": {
+    "planned_physical_objects": 12,
+    "planned_open_bins": 2,
+    "planned_current_final_predicates": 15,
+    "planned_private_human_priorities": 4,
+    "action_grammar": [
+      "MOVE object_id furniture_id",
+      "PACK object_id bin_id",
+      "WAIT",
+      "FINISH"
+    ],
+    "actor_free": true,
+    "mandatory_precedence_edges": [],
+    "full_task_validation_performed": false
+  },
+  "survey": {
+    "dataset_mode": "NEW_EMPTY_MOVABLE_SCENE_SURVEY",
+    "source_movable_objects_retained": false,
+    "source_goals_retained": false,
+    "new_task_objects_placed": 0,
+    "state_world_or_state_engine_constructed": false,
+    "requested_observations": [
+      "scene identity",
+      "native receptacle/support IDs and transforms",
+      "furniture native bounding boxes",
+      "navmesh availability",
+      "exact template native COM/collision/visual bounds"
+    ],
+    "new_task_or_reference_success_claimed": false,
+    "pose_authoring": "PENDING; explicit single pose per object after recorded native geometry"
+  },
+  "limits": {
+    "environment_initializations": 1,
+    "motor_commands": 0,
+    "environment_steps": 0,
+    "snap_down_calls": 0,
+    "model_generations": 0,
+    "optimizer_steps": 0,
+    "automatic_retries": 0,
+    "replacement_seeds": 0,
+    "placement_search": 0
+  },
+  "execution": null,
+  "after_survey": [
+    "Preserve both successful and failed raw survey observations with owned-exit evidence",
+    "Review exact native receptacles, support space, asset COM and collision bounds",
+    "Declare every new object world pose in a distinct source-only placement plan before launch",
+    "Validate one declared placement per object; no automatic alternative surface/height/seed search",
+    "Only later test all12 released support/nonoverlap, reach/grasp/release, actualinside and bin carry",
+    "A survey does not make the new tasks native-ready and does not publish a performance score"
+  ]
+}

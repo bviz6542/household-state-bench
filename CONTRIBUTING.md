@@ -4,6 +4,18 @@ Use Python 3.10+ for CPU authoring. Run the tests and `hsb validate` before a
 change is merged. Keep large external datasets, weights and native run outputs
 out of Git; preserve per-source attribution for included assets and code.
 
+Before every push, pull and integrate the latest remote changes, resolve any
+conflicts, then validate the combined result. Agents may be authoring other tasks
+in parallel. On an isolated branch, commit local work first, then use
+`git pull --rebase origin main` before validation and push; preserve others' work
+and never force-push shared branches. Update only the scenario you own and the
+shared framework changes needed for it.
+
+Use `docs/task_authoring_rules.md`, `docs/templates/task_checklist.json`,
+`docs/visualization_rules.md` and the versioned family scenario as the starting
+point for another task. Install `.[authoring]` for NumPy/Pillow CPU checks; the
+base definition CLI remains dependency-free.
+
 Current task revisions belong in versioned `benchmark/scenarios/` definitions.
 The corrected family workflow is separate from the pinned historical compiler.
 Keep its packaged resource copy in sync and check private/public boundaries.

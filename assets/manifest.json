@@ -6,8 +6,8 @@
   "files": [
     {
       "path": "assets/ATTRIBUTION.md",
-      "sha256": "6ced1e3899e72cf81609d55f3c8f1ee34319d61c9ea05db72fab0e2644344e2b",
-      "size_bytes": 3728,
+      "sha256": "711b0f9f8e6463707f25c44e680ce8c28e780841fb76470dbd69d4ea2134391b",
+      "size_bytes": 4359,
       "kind": "metadata"
     },
     {
@@ -759,14 +759,68 @@
       "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
       "size_bytes": 245,
       "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/family_reference_context_v1/objects/ready_table/mesh.glb",
+      "sha256": "97a187bfa080fb67399ebc84e0611c79c1bee86d2152cc72d5b06bdabe956022",
+      "size_bytes": 3579448,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/family_reference_context_v1/objects/ready_table/ready_table.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "size_bytes": 227,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/sources/family_reference_context_v1/ready_table_source_page.html",
+      "sha256": "3d61297af597a3759a12a9154f453162b54871ac4cbe0e3d802c24239d1f4bfc",
+      "size_bytes": 51961,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/family_reference_context_v1/ready_table.json",
+      "sha256": "1e73282c0ef156063575f2b8f9dc218b391d2f02fffb69d078e717cb906d2f55",
+      "size_bytes": 3249,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/payloads/family_reference_context_v1/objects/packing_chair/mesh.glb",
+      "sha256": "f2b784dc49637022d0000bfb82c622cbccf3294ee96ed6f8d3eeab0240f64daf",
+      "size_bytes": 565744,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/payloads/family_reference_context_v1/objects/packing_chair/packing_chair.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "size_bytes": 227,
+      "kind": "payload"
+    },
+    {
+      "path": "assets/sources/family_reference_context_v1/packing_chair_source_page.html",
+      "sha256": "0bf5703a9fd94f930d82a0ef40f84bb1f3a29f0874a38bdf3a5b0e4538b22e8e",
+      "size_bytes": 54026,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/sources/family_reference_context_v1/packing_chair.json",
+      "sha256": "32bba33b331e0c6f1705fdc5e686b551a090ded461de62c10b259186b561096b",
+      "size_bytes": 3652,
+      "kind": "metadata"
+    },
+    {
+      "path": "assets/family_reference_context_v1.json",
+      "sha256": "05586f3544d13488820439b5d23ec9ff02b284d47415254ad1d16e36ff4a3a6b",
+      "size_bytes": 4126,
+      "kind": "metadata"
     }
   ],
   "external_files": [],
   "upstream_inventory": "assets/upstream_files.json",
   "native_geometry_verified": false,
-  "payload_file_count": 70,
-  "payload_bytes": 133082121,
+  "payload_file_count": 74,
+  "payload_bytes": 137227767,
   "local_payload_included": true,
-  "local_payload_file_count": 70,
+  "local_payload_file_count": 74,
   "upstream_dependencies_complete": false
 }

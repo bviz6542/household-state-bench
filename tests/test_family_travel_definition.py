@@ -11,6 +11,7 @@ from household_state_bench.cli import main
 from household_state_bench.family_tasks import (
     BAG_MEMBERS, family_public_projection, load_family_definition,
     scenario_directory, validate_family_definition, validate_current_tasks,
+    load_adaptive_human_policies, validate_adaptive_human_policies, assert_no_adaptive_policy_leak,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +41,15 @@ class FamilyDefinitionTests(unittest.TestCase):
             lambda t: t['work_flow'].__setitem__('bag_order_is_globally_fixed', True),
             lambda t: t['sub_goals'][0].update(human_plan=['SECRET_FUTURE']),
             lambda t: t['work_flow'].update(human_plan=['SECRET_FUTURE']),
-            lambda t: t['roles']['human'].__setitem__('seated_pose_implemented', True),
+            lambda t: t['roles']['human'].__setitem__('seated_pose_native_validated', True),
+            lambda t: t.__setitem__('native_ready', True),
+            lambda t: t.__setitem__('runtime_implemented', False),
+            lambda t: t['initial_setting'].__setitem__('work_table_capacity', 3),
+            lambda t: t['initial_setting'].__setitem__('packing_duration_seconds', 6.0),
+            lambda t: t['work_flow'].__setitem__('hidden_automatic_bag_swap', True),
+            lambda t: t['robot_observation_contract'].__setitem__('image_count', 4),
+            lambda t: t['robot_observation_contract'].__setitem__('demo_overlays_are_model_inputs', True),
+            lambda t: t['evaluation_plan'].__setitem__('new_Qwen_runs', 1),
             lambda t: t['packing_semantics'].__setitem__('physical_cloth_zipper_or_bag_interior_simulation', True),
             lambda t: t['packing_semantics'].__setitem__('visibility_change_alone_completes_goal', True),
         ]
@@ -55,7 +64,8 @@ class FamilyDefinitionTests(unittest.TestCase):
         task['private_human_plan'] = ['SECRET_UNSEEN_ORDER']
         task['roles']['human']['selected_variant_id'] = 'SECRET_SELECTED'
         rendered = json.dumps(family_public_projection(task))
-        for secret in ('SECRET_UNSEEN_ORDER', 'SECRET_SELECTED', 'private/human_variations.json', 'motion_checklist'):
+        for secret in ('SECRET_UNSEEN_ORDER', 'SECRET_SELECTED', 'private/human_variations.json',
+                       'private/adaptive_human_policies.json', 'motion_checklist'):
             self.assertNotIn(secret, rendered)
 
     def test_every_declared_object_has_exact_model_config_source_and_rights_inventory(self):
@@ -84,9 +94,56 @@ class FamilyDefinitionTests(unittest.TestCase):
         report = validate_current_tasks()
         self.assertEqual([c['case_id'] for c in report['cases']], ['9501','9502','9503','9504','9505'])
         self.assertEqual(report['cases'][0]['physical_objects'], 16)
-        self.assertEqual(report['cases'][0]['private_human_declarations']['policies'], 8)
+        self.assertEqual(report['cases'][0]['private_human_declarations']['policies'], 3)
+        self.assertFalse(report['cases'][0]['private_human_declarations']['fixed_next_item_order'])
+        self.assertEqual(report['cases'][0]['historical_fixed_order_examples']['policies'], 8)
+        self.assertFalse(report['cases'][0]['historical_fixed_order_examples']['current_runtime_policy'])
+        self.assertTrue(report['cases'][0]['scripted_reference_available'])
+        self.assertEqual(report['cases'][0]['human_semantic_actions'], 20)
         self.assertFalse(report['native_ready'])
         self.assertTrue(all(c['definition_status'] == 'HISTORICAL_PENDING_USER_ALIGNMENT' for c in report['cases'][1:]))
+
+    def test_current_three_private_priorities_are_adaptive_and_historical_eight_stay_historical(self):
+        catalog = load_adaptive_human_policies()
+        self.assertEqual(validate_adaptive_human_policies(catalog)['policies'], 3)
+        self.assertEqual({p['bag_priority'][0] for p in catalog['policies']}, {'backpack', 'suitcase', 'toiletry_bag'})
+        edits = (
+            lambda c: c['policies'][0]['bag_priority'].reverse(),
+            lambda c: c['semantics'].update(fixed_hidden_next_item=True),
+            lambda c: c['semantics'].update(intent_list_is_actual_execution_log=True),
+            lambda c: c['semantics'].update(selected_policy_and_future_actions_are_model_inputs=True),
+            lambda c: c.update(native_ready=True),
+            lambda c: c.update(evaluation_partition='held_out_test'),
+        )
+        for edit in edits:
+            changed = deepcopy(catalog)
+            edit(changed)
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                validate_adaptive_human_policies(changed)
+        historical = json.loads((scenario_directory()/'private/human_variations.json').read_text(encoding='utf-8'))
+        self.assertEqual(historical['catalog_role'], 'historical_fixed_order_authored_examples')
+        self.assertIs(historical['runtime_selection_mechanism'], False)
+        self.assertEqual(len(historical['policies']), 8)
+
+    def test_current_private_policy_ids_priorities_and_future_captions_are_excluded(self):
+        catalog = load_adaptive_human_policies()
+        assert_no_adaptive_policy_leak(family_public_projection(), catalog)
+        for payload in ({'caption': 'Use '+catalog['policies'][0]['policy_id']},
+                        {'nested': {'bag_priority': catalog['policies'][0]['bag_priority']}},
+                        {'selected_policy': catalog['policies'][0]}):
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                assert_no_adaptive_policy_leak(payload, catalog)
+
+    def test_source_implementation_is_separate_from_native_and_model_results(self):
+        task = load_family_definition()
+        self.assertTrue(task['runtime_implemented'] and task['scripted_reference_available'])
+        self.assertEqual(task['validation_status'], 'PENDING_NATIVE_REFERENCE_VALIDATION')
+        self.assertFalse(task['native_ready'])
+        self.assertEqual(task['evaluation_plan']['validated_complete_native_reference_runs'], 0)
+        self.assertEqual(task['evaluation_plan']['new_Qwen_runs'], 0)
+        self.assertEqual(task['evaluation_plan']['new_training_runs'], 0)
+        self.assertEqual(task['work_flow']['human_semantic_action_counts'],
+                         {'SelectBag':4, 'PackItem':12, 'FinishBag':4, 'conditional_Wait':True})
 
     def test_packaged_declarations_match_checkout_including_private_catalog(self):
         packaged = ROOT/'src/household_state_bench/data/scenarios'

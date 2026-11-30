@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
                 result = validate_survey_plan(read_json(Path(args.plan)), args.repo_root)
         else:
             if args.case_id == '9501' and not args.legacy:
-                raise ValueError("Family trip is a four-bag definition, not a native episode. Seated motion, layout, private-human scheduler and action adapter remain pending; no model or simulator was started.")
+                raise ValueError("Family reference source is available, but this declaration is not a native episode. Complete native reference validation and a reviewed model action adapter remain pending; no model or simulator was started.")
             require_native_ready(args.case_id, args.definitions)
             return 2
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))

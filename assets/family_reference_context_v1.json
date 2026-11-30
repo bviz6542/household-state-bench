@@ -1,0 +1,101 @@
+{
+  "schema": "family_reference_static_context_assets_v1",
+  "status": "CPU_SOURCE_BYTES_VERIFIED_NATIVE_FAMILY_LAYOUT_UNTESTED",
+  "source_collection": "Existing completed home_workspace_assets_v2 collection",
+  "source_collection_manifest_sha256": "42d8c0464aab8728bc25ab95f8ae4b8f953fec6ba6e448fd3a9ca3195913183c",
+  "static_context_count": 2,
+  "family_task_movable_count_unchanged": 16,
+  "task_bags_unchanged": 4,
+  "task_contents_unchanged": 12,
+  "existing_work_table": "source house table_32",
+  "existing_unpacked_bag_staging": "source house table_10",
+  "assets": [
+    {
+      "id": "ready_table",
+      "key": "ready_table",
+      "label_ko": "완성 가방 대기 탁자",
+      "role": "static finished-bag support beside the existing packing worktable",
+      "static_context": true,
+      "counts_as_task_item": false,
+      "planned_motion_type": "STATIC",
+      "source_asset_key": "desk",
+      "source_license": "CC0-1.0",
+      "source_record": "assets/sources/family_reference_context_v1/ready_table.json",
+      "mesh": "assets/payloads/family_reference_context_v1/objects/ready_table/mesh.glb",
+      "object_config": "assets/payloads/family_reference_context_v1/objects/ready_table/ready_table.object_config.json",
+      "mesh_sha256": "97a187bfa080fb67399ebc84e0611c79c1bee86d2152cc72d5b06bdabe956022",
+      "mesh_bytes": 3579448,
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "config_bytes": 227,
+      "geometry_bounds_xyz_m": [
+        [
+          -0.699999988079071,
+          0.0,
+          -0.32499998807907104
+        ],
+        [
+          0.699999988079071,
+          0.7582999824080616,
+          0.32499998807907104
+        ]
+      ],
+      "extents_xyz_m": [
+        1.399999976158142,
+        0.7582999824080616,
+        0.6499999761581421
+      ],
+      "source_scale_and_mesh_bytes_preserved": true,
+      "source_origin_not_recentered": true,
+      "source_config_bytes_preserved": true,
+      "COM_override_in_config": null,
+      "COM_note": "Original candidate config does not force a COM override; native object/COM frame must be recorded before placement.",
+      "new_family_native_validated": false,
+      "seat_contact_or_support_validated": false
+    },
+    {
+      "id": "packing_chair",
+      "key": "packing_chair",
+      "label_ko": "포장 작업 의자",
+      "role": "static seated-human chair; seat/body fit requires native checking",
+      "static_context": true,
+      "counts_as_task_item": false,
+      "planned_motion_type": "STATIC",
+      "source_asset_key": "chair",
+      "source_license": "CC0-1.0",
+      "source_record": "assets/sources/family_reference_context_v1/packing_chair.json",
+      "mesh": "assets/payloads/family_reference_context_v1/objects/packing_chair/mesh.glb",
+      "object_config": "assets/payloads/family_reference_context_v1/objects/packing_chair/packing_chair.object_config.json",
+      "mesh_sha256": "f2b784dc49637022d0000bfb82c622cbccf3294ee96ed6f8d3eeab0240f64daf",
+      "mesh_bytes": 565744,
+      "config_sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447",
+      "config_bytes": 227,
+      "geometry_bounds_xyz_m": [
+        [
+          -0.3340098559856415,
+          0.0,
+          -0.4029078185558319
+        ],
+        [
+          0.3340098559856415,
+          1.1008880138397217,
+          0.28932443261146545
+        ]
+      ],
+      "extents_xyz_m": [
+        0.668019711971283,
+        1.1008880138397217,
+        0.6922322511672974
+      ],
+      "source_scale_and_mesh_bytes_preserved": true,
+      "source_origin_not_recentered": true,
+      "source_config_bytes_preserved": true,
+      "COM_override_in_config": null,
+      "COM_note": "Original candidate config does not force a COM override; native object/COM frame must be recorded before placement.",
+      "new_family_native_validated": false,
+      "seat_contact_or_support_validated": false
+    }
+  ],
+  "source_or_model_runs": 0,
+  "new_native_runs": 0,
+  "new_downloads": 0
+}

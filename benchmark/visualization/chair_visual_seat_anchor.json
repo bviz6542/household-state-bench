@@ -1,0 +1,659 @@
+{
+  "mesh_sha256": "f2b784dc49637022d0000bfb82c622cbccf3294ee96ed6f8d3eeab0240f64daf",
+  "coordinate_frame": "GLB node-transformed author-local metres, Y up; source mesh unchanged",
+  "world_transform": {
+    "translation": [
+      -7.78,
+      0.002,
+      -7.67
+    ],
+    "yaw_y_radians": 1.5707963267948966
+  },
+  "ray_method": "CPU analytic XZ barycentric intersection with actual transformed visual mesh triangles; no collision hull or native ray",
+  "points": [
+    {
+      "label": "local_for_world_X_plus_0_08",
+      "x_local_m": 0.0,
+      "z_local_m": 0.08,
+      "highest_visual_hit_below_y_0_60": {
+        "y_local_m": 0.46934287462891366,
+        "node": "Seat cushion",
+        "geometry": "Seat cushion",
+        "triangle": 119
+      },
+      "hits_below_y_0_60": [
+        {
+          "y_local_m": 0.46934287462891366,
+          "node": "Seat cushion",
+          "geometry": "Seat cushion",
+          "triangle": 119
+        },
+        {
+          "y_local_m": 0.4000000059604645,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 24
+        },
+        {
+          "y_local_m": 0.3946571580003719,
+          "node": "Seat cushion",
+          "geometry": "Seat cushion",
+          "triangle": 143
+        },
+        {
+          "y_local_m": 0.3520000275618883,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 773
+        },
+        {
+          "y_local_m": 0.3520000275618883,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 774
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 75
+        },
+        {
+          "y_local_m": 0.320000022649765,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 653
+        },
+        {
+          "y_local_m": 0.320000022649765,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 654
+        }
+      ],
+      "all_y_hits": [
+        0.469342875,
+        0.400000006,
+        0.394657158,
+        0.352000028,
+        0.350000024,
+        0.320000023
+      ],
+      "visual_seat_anchor_world_m": [
+        -7.7,
+        0.47134287462891367,
+        -7.67
+      ]
+    },
+    {
+      "label": "local_X_plus_0_08",
+      "x_local_m": 0.08,
+      "z_local_m": 0.0,
+      "highest_visual_hit_below_y_0_60": {
+        "y_local_m": 0.46957144992083905,
+        "node": "Seat cushion",
+        "geometry": "Seat cushion",
+        "triangle": 119
+      },
+      "hits_below_y_0_60": [
+        {
+          "y_local_m": 0.46957144992083905,
+          "node": "Seat cushion",
+          "geometry": "Seat cushion",
+          "triangle": 119
+        },
+        {
+          "y_local_m": 0.4000000059604645,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 24
+        },
+        {
+          "y_local_m": 0.39442858952040566,
+          "node": "Seat cushion",
+          "geometry": "Seat cushion",
+          "triangle": 142
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 74
+        }
+      ],
+      "all_y_hits": [
+        0.46957145,
+        0.400000006,
+        0.39442859,
+        0.350000024
+      ],
+      "visual_seat_anchor_world_m": [
+        -7.78,
+        0.47157144992083905,
+        -7.75
+      ]
+    },
+    {
+      "label": "local_origin",
+      "x_local_m": 0.0,
+      "z_local_m": 0.0,
+      "highest_visual_hit_below_y_0_60": {
+        "y_local_m": 0.4695714499208391,
+        "node": "Seat cushion",
+        "geometry": "Seat cushion",
+        "triangle": 118
+      },
+      "hits_below_y_0_60": [
+        {
+          "y_local_m": 0.4695714499208391,
+          "node": "Seat cushion",
+          "geometry": "Seat cushion",
+          "triangle": 118
+        },
+        {
+          "y_local_m": 0.4000000059604645,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 24
+        },
+        {
+          "y_local_m": 0.39442858952040566,
+          "node": "Seat cushion",
+          "geometry": "Seat cushion",
+          "triangle": 142
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Tilt mechanism, spine and levers",
+          "geometry": "Tilt mechanism, spine and levers",
+          "triangle": 75
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Gas-lift column",
+          "geometry": "Gas-lift column",
+          "triangle": 96
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Gas-lift column",
+          "geometry": "Gas-lift column",
+          "triangle": 97
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Gas-lift column",
+          "geometry": "Gas-lift column",
+          "triangle": 98
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Gas-lift column",
+          "geometry": "Gas-lift column",
+          "triangle": 99
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Gas-lift column",
+          "geometry": "Gas-lift column",
+          "triangle": 100
+        },
+        {
+          "y_local_m": 0.3500000238418579,
+          "node": "Gas-lift column",
+          "geometry": "Gas-lift column",
+          "triangle": 101
+        }
+      ],
+      "all_y_hits": [
+        0.46957145,
+        0.400000006,
+        0.39442859,
+        0.350000024,
+        0.24000001,
+        0.122000009,
+        0.118000008,
+        0.07
+      ],
+      "visual_seat_anchor_world_m": [
+        -7.78,
+        0.4715714499208391,
+        -7.67
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "node": "Tilt mechanism, spine and levers",
+      "geometry": "Tilt mechanism, spine and levers",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.12000000476837158,
+          0.320000022649765,
+          -0.2600000202655792
+        ],
+        [
+          0.19297684729099274,
+          0.4000000059604645,
+          0.11600000411272049
+        ]
+      ],
+      "faces": 792
+    },
+    {
+      "node": "Seat cushion",
+      "geometry": "Seat cushion",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.25,
+          0.39100003242492676,
+          -0.24500000476837158
+        ],
+        [
+          0.25,
+          0.4700000286102295,
+          0.24500000476837158
+        ]
+      ],
+      "faces": 284
+    },
+    {
+      "node": "Mesh back panel",
+      "geometry": "Mesh back panel",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.23306214809417725,
+          0.5300000309944153,
+          -0.3950316905975342
+        ],
+        [
+          0.23306214809417725,
+          1.090000033378601,
+          -0.2150000035762787
+        ]
+      ],
+      "faces": 1016
+    },
+    {
+      "node": "Height-adjustable armrests",
+      "geometry": "Height-adjustable armrests",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.30800002813339233,
+          0.38700002431869507,
+          -0.14500001072883606
+        ],
+        [
+          0.30800002813339233,
+          0.6760000586509705,
+          0.10500000417232513
+        ]
+      ],
+      "faces": 2976
+    },
+    {
+      "node": "Gas-lift column",
+      "geometry": "Gas-lift column",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.014000000432133675,
+          0.11800000816583633,
+          -0.014000000432133675
+        ],
+        [
+          0.014000000432133675,
+          0.3500000238418579,
+          0.014000000432133675
+        ]
+      ],
+      "faces": 128
+    },
+    {
+      "node": "Five-star base",
+      "geometry": "Five-star base",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.3067622184753418,
+          0.06800000369548798,
+          -0.31800001859664917
+        ],
+        [
+          0.3067622184753418,
+          0.12200000882148743,
+          0.2654964029788971
+        ]
+      ],
+      "faces": 332
+    },
+    {
+      "node": "Column sleeve",
+      "geometry": "Column sleeve",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.02500000037252903,
+          0.11800000816583633,
+          -0.02499999850988388
+        ],
+        [
+          0.02500000037252903,
+          0.24000000953674316,
+          0.02499999850988388
+        ]
+      ],
+      "faces": 128
+    },
+    {
+      "node": "Caster wheels (60 mm)",
+      "geometry": "Caster wheels (60 mm)",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.3340098559856415,
+          0.0,
+          -0.3460000157356262
+        ],
+        [
+          0.3340098559856415,
+          0.06000000238418579,
+          0.28932443261146545
+        ]
+      ],
+      "faces": 2240
+    },
+    {
+      "node": "Caster housings",
+      "geometry": "Caster housings",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.31666871905326843,
+          0.0430000014603138,
+          -0.33000001311302185
+        ],
+        [
+          0.31666871905326843,
+          0.0820000022649765,
+          0.27417469024658203
+        ]
+      ],
+      "faces": 1740
+    },
+    {
+      "node": "Back frame, lumbar support and back posts",
+      "geometry": "Back frame, lumbar support and back posts",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds": [
+        [
+          -0.24384638667106628,
+          0.35733088850975037,
+          -0.4029078185558319
+        ],
+        [
+          0.24386148154735565,
+          1.1008880138397217,
+          -0.2074579894542694
+        ]
+      ],
+      "faces": 1828
+    }
+  ],
+  "native_or_contact_validation": false,
+  "floor_note": "Provided physical floor Y=0 is distinct from navigation floor/agent clearance Y=0.177. No native floor or physical contact was measured in this CPU calculation."
+}

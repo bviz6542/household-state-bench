@@ -1,7 +1,7 @@
 # Assets and provenance
 
-The repository contains **70 selected model/configuration/texture/preview
-files (133,082,121 bytes)** under `assets/payloads/`, with per-file SHA256 and size
+The repository contains **74 selected model/configuration/texture/preview
+files (137,227,767 bytes)** under `assets/payloads/`, with per-file SHA256 and size
 in `assets/manifest.json`. A fresh clone includes these bytes directly. No
 model weights or complete house dataset are included.
 
@@ -9,6 +9,13 @@ The [corrected family-trip inventory](../assets/family_travel_packing_v2.json)
 binds four bags and twelve contents. Nine model/config pairs reuse existing exact
 bytes; seven missing pairs were added. Included source records retain rights and
 original receipt hashes. None of these counts proves four-bag seated execution.
+
+The [family reference context inventory](../assets/family_reference_context_v1.json)
+adds the original-scale CC0 LINEA desk as a finished-bag support and a mesh task
+chair as a seating candidate. These are **two static context props**, separate
+from the sixteen movable task objects. Their original mesh/config bytes, source
+pages and rights records are included. Family-scene placement, native COM frame,
+supports and seated-body fit still require direct native evidence.
 
 ```sh
 hsb assets verify
@@ -26,6 +33,7 @@ The other mappings are:
 | `assets/bindings.json` | Selected templates/render files and external unchanged asset references; all refined-suite native validation flags remain false. |
 | `assets/bin_profiles.json` | Exact original wide/compact open-bin profiles. The guest case uses `HriStateBlueBinSmall`; the other blue bins use the wide profile. |
 | `assets/upstream_files.json` | 60 selected external regular-file receipts for unchanged ordinary templates/render/collision data and open bins. Original manifest symlink chains were resolved to archive-relative payload paths. |
+| `assets/family_reference_context_v1.json` | Two static reference-scene context props; not additional movable family task items or proof of seated-human fit. |
 
 For a separately unpacked complete original handoff:
 

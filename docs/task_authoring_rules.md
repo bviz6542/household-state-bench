@@ -1,0 +1,129 @@
+# Reusable task authoring rules
+
+A task definition states what people want to achieve. A native reference shows
+that the chosen assets, scene and human motions can actually support that work.
+CPU contracts, reference demonstrations and model evaluations are separate
+evidence stages. Copy `docs/templates/task_checklist.json` for each new task.
+
+## Goal and scope
+
+State one believable household objective, exact object-to-goal requirements and
+the terminal current-state condition. Count logical objects separately from
+unique mesh templates and supporting files. Include meaningful human work and
+robot choices, rather than a list of object labels renamed as household work.
+State explicitly which processes are semantic abstractions: rigid closed bags,
+for example, do not provide simulated cloth, zippers or verified interior fit.
+Do not require one unique robot answer when several actions can help.
+
+List the native capabilities each transition needs, its prerequisites, the
+acknowledgement that commits it, how it blocks/fails and what is logged. A label,
+elapsed timer, hidden object or oracle state edit never independently completes
+work. Native grasp, release, support, ownership and required semantic membership
+must agree before a transition is acknowledged. Each physical move must be
+performed by a named actor; never silently swap active bags or teleport items.
+
+## Assets, rights and layout
+
+Record original source URL, applicable license, original/prepared hashes,
+modifications, metric scale, orientation, mass/collision assumptions and native
+configuration. Preserve originals and attribution. Rights to an asset are not
+proof of native compatibility. Audit the actual scene layout for support,
+non-overlap, grasp/release, hand reach, seated work pose, walking access and
+transport clearances. Verify that physical props remain visible and identifiable
+from the chosen cameras. Record failed checks and unresolved issues.
+
+## Human work and adaptation
+
+Use a small finite human action vocabulary with clear observed boundaries.
+Private policies may change bag priority, but a person working on one bag should
+pick an appropriate item that has actually arrived and been released. Do not
+force an invisible next-item order that deadlocks while another useful item is
+available. Missing props or an invalid work pose produce an actual observed WAIT,
+not timer-only success. Keep authored intentions separate from actual attempted,
+completed and waiting events. Policy IDs and future sequences stay private.
+Do not call a handful of authored examples training, held-out evaluation or
+human-behavior generalization evidence.
+
+## Observation and demonstration
+
+The model receives exactly three camera images from the same simulation tick:
+fixed bird's-eye, human-focused and robot-view. Freeze and document each camera's
+meaning, transform and field of view. Include public mission requirements and
+the complete static action grammar. Hide selected policy IDs, future human
+actions, remaining plans, oracle readiness flags and evaluator answers. Showing
+actual current reaching/packing behavior is valid; annotating a predicted next
+action from the private controller is not.
+
+Factual captions may only describe currently observed facts. A current-state
+text-assistance condition must retain the same three images and record its
+caption provenance. Native hidden-state text is a separate privileged diagnostic
+condition. Demo overlays, arrows, progress counters and explanatory oracle
+annotations belong to separately marked presentation frames, never the saved
+model-input frames. Archive raw inputs and outputs separately from demo exports.
+
+## Readiness and evidence
+
+Use explicit stages: `DEFINITION_ONLY`, `CPU_CONTRACT_TESTED`,
+`NATIVE_LAYOUT_VALIDATED`, `NATIVE_REFERENCE_VALIDATED`, `MODEL_EVALUATED`.
+Checklist rows separately use `PENDING`, `PASS`, `FAIL`, `BLOCKED` or justified
+`NOT_APPLICABLE`. A later stage needs linked run/config/source/asset evidence,
+not a renamed status or successful unit test. Set `native_ready` only after a
+native layout and complete reference execution are validated. Model evaluation
+is a further stage. Do not overwrite historical reports with new definitions.
+
+Before a reference run, freeze task version, asset/layout hashes, native versions,
+private policy choice, seed, camera definitions, timings and action semantics.
+Keep inference time and native simulation time distinct. Link actual native
+exit evidence, raw frames, action acknowledgements and final-state audit. Report
+failures honestly. Training, rewards and scores need separate authorization and
+evidence; none is implied by task authoring or this pure reference state machine.
+
+## Family travel reference contract
+
+`family_workflow.py` is an implemented pure semantic reference, not a Habitat
+execution. There are twelve remaining items, four nearby staged bags and a
+seated human work table. Human work has four `SelectBag`, twelve `PackItem`, four
+`FinishBag` completions plus conditional actual `Wait` intervals. Three private
+bag-priority examples replace fixed next-item schedules for this reference.
+The older eight-sequence catalog remains historical authored examples; it is not
+the runtime selection mechanism or held-out test set.
+
+The human explicitly grasps a staged bag, releases it at the work station,
+packs any appropriate released available item, then grasps the completed bag
+and releases it in a visible completed area. The robot can supply an item,
+return an unpacked supplied item to its source, deliver a completed-area bag to
+the entrance, or wait. Human and robot share object ownership through exclusive
+claims; no actor can take an object reserved or held by the other. There is no
+robot `ReturnBag` action and no automatic bag swap. Packing frees table space
+only after an explicit successful commit; any native hide/representation change
+must happen after that commit. A closed bag's membership is an explicit semantic
+abstraction, not physical interior simulation.
+
+`FamilyWorkflow(pack_seconds=4.0, finish_seconds=1.2)` uses simulation-time work
+thresholds. Passing `pack_seconds=6.0` is allowed as a separately frozen setting;
+no measured human timing or motion realism is claimed. `tick` alone never
+completes an action. Every movement/grasp/release still needs adapter evidence.
+The pure layer trusts those attestations and performs no native measurements.
+
+Runner API sequence:
+
+1. `private_next_step()` privately suggests the currently enabled human work;
+   querying it executes and logs nothing.
+2. `start_select(bag, evidence)`, native movement plus `ack_grasp`, then
+   `select_bag(bag, release_evidence)` acknowledge actual bag selection.
+3. Robot `supply_claim(item)` / `return_item_claim(item)` / `deliver_claim(bag)`
+   reserve transport; `ack_grasp` and `ack_release` acknowledge native results.
+4. `start_pack(item, evidence)`, native human `ack_grasp`, `tick(dt)`, then
+   `commit_pack(item, bag, evidence)` establish explicit packing membership.
+5. `start_finish(bag, evidence)`, native human `ack_grasp`, `tick(dt)`, then
+   `finish_bag(bag, completed_area_release_evidence)` make the bag deliverable.
+6. `observe_wait(dt, reason, evidence)` records an observed blocked idle interval.
+   `current_progress()` and `private_audit_log()` are privileged runner/evaluator
+   data. They must not be used as model inputs.
+7. `public_facts(visible_object_ids, human_visible)` returns only selected current
+   visible facts. Camera visibility is supplied by the adapter, not computed by
+   the pure layer. Hidden packed membership and readiness counts are excluded.
+
+Native integration, seated motions, reachable bag staging/completed positions,
+layout/cameras and successful reference execution are still separate work.
+

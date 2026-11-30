@@ -31,3 +31,7 @@ scene dependency manifest.
 `family_travel_packing_v2.json` restores the original four-bag, twelve-content selection. Nine exact mesh/config pairs reuse the existing travel payloads; seven missing pairs are copied without resizing. The 14 Google Scanned Objects models (including the reading book, hat, hand towel, single sneaker, snack cup and two chocolate products) retain Copyright 2020 Google LLC and CC BY 4.0 attribution. The suitcase and toiletry pouch retain their original Innerscene CC0 declarations.
 
 All sixteen portable source records in `sources/family_travel_packing_v2/` retain original-record SHA256, upstream URLs and license metadata. Saved GSO license metadata, the two Innerscene source pages and the original attribution notice accompany them in `evidence/`. No bag opening, interior geometry, seated human motion or four-bag native task validation is established by including these resources.
+
+## Static context for the family scripted reference
+
+`family_reference_context_v1.json` adds two existing Innerscene CC0 models: the LINEA 140 walnut desk as a finished-bag support (`ready_table`) and the mesh task chair (`packing_chair`). Exact original-scale mesh and candidate configuration bytes are preserved. Original source URLs, CC0/copyright declarations, record hashes and saved source pages are in `sources/family_reference_context_v1/`. These are two static context props, outside the sixteen movable family task items. Their new family-scene placement, COM frame, supports and seated-body fit remain native-untested.

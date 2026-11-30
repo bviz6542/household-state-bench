@@ -1,0 +1,74 @@
+{
+  "schema": "household_visualization_reference_inspection_v1",
+  "source_kind": "user_supplied_external_archive",
+  "source_archive_filename": "아카이브 4.zip",
+  "source_archive_bytes": 135319522,
+  "source_archive_sha256": "29b706a8144ece038467d77df326718a59b3fb2c70af3b830160c1ce681c03ce",
+  "archive_crc_pass": true,
+  "archive_video_count": 5,
+  "archive_resource_fork_entries_ignored": 5,
+  "source_videos_copied_into_repository": false,
+  "sample_frames_committed": false,
+  "inspected_videos": [
+    {
+      "case_id": "9501",
+      "source_video_sha256": "31c8d988f42f55da3eb075895bd3bb02fab06b9a1accea7a7ad896a3f8bc194f",
+      "duration_seconds": 193.4
+    },
+    {
+      "case_id": "9505",
+      "source_video_sha256": "9f0d5749ada37c7721db9b251d6923849de1ad5d5e5f9263fd631694c6da4fe7",
+      "duration_seconds": 258.3
+    }
+  ],
+  "samples": [
+    {
+      "case_id": "9501",
+      "source_video_time_seconds": 8,
+      "local_ignored_frame": "build/visualization_reference_inspection/9501_actual_8s.png",
+      "frame_sha256": "f048d3928ac1d6aa7a41999738d456e8d7532852ef028828cd143f9f0ece6cc4",
+      "visually_inspected": true
+    },
+    {
+      "case_id": "9501",
+      "source_video_time_seconds": 40,
+      "local_ignored_frame": "build/visualization_reference_inspection/9501_actual_40s.png",
+      "frame_sha256": "e91f149eb82932fc02207f4c30dbfb08d38a79e969dcad389e912c8630ae6ded",
+      "visually_inspected": true
+    },
+    {
+      "case_id": "9505",
+      "source_video_time_seconds": 10,
+      "local_ignored_frame": "build/visualization_reference_inspection/9505_actual_10s.png",
+      "frame_sha256": "a0bacbeef9f2c468042bafbb7b8dee88046636d1f3aafdd313136f9548e09a00",
+      "visually_inspected": true
+    },
+    {
+      "case_id": "9505",
+      "source_video_time_seconds": 40,
+      "local_ignored_frame": "build/visualization_reference_inspection/9505_actual_40s.png",
+      "frame_sha256": "5ed32891fc43fa0d0688501331c3d4cf54195f96b6a8cd6d19572256062f0eea",
+      "visually_inspected": true
+    }
+  ],
+  "observed_layout": [
+    "Introduction: actual initial and target top-down states with short furniture/object IDs.",
+    "At 40 seconds: separate privileged reference and Qwen 27B comparison columns, each large overhead map above current robot and human tracking views.",
+    "Current actor markers, short object/location labels, action captions and current goal-progress text."
+  ],
+  "adopted": [
+    "Large actual overhead view, lower current robot/human external tracking views, short current identity/location labels.",
+    "Single-world scripted reference explicitly labeled; separate public current facts and viewer-only current progress."
+  ],
+  "not_adopted": [
+    "No invented Qwen comparison or target-state world for a single new scripted run.",
+    "No original source footage republished, no reuse of historical results as new four-bag evidence."
+  ],
+  "camera_helper_adaptation": {
+    "original_path": "partnr_bridge/workspace_relocation_visuals_v1.py in prior local project",
+    "original_sha256": "8f5dd2b2821720c2d9ead13973334af165f8cc68627bf9d83fccce9ac82d6c83",
+    "new_module": "src/household_state_bench/family_visualization.py",
+    "scope": "Lazy current-transform camera selection/capture, exact native projection and bounded local-label placement; new public/demo-separated compositor."
+  },
+  "new_native_or_model_runs": 0
+}

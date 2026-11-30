@@ -1,7 +1,7 @@
 {
   "schema": "family_travel_packing_v2_motion_checklist_v1",
   "scenario_id": "family_travel_packing_v2",
-  "status": "INCOMPLETE",
+  "status": "IMPLEMENTED_REFERENCE_VALIDATION_PENDING",
   "native_motion_ready": false,
   "source_archive_ready": true,
   "motion_bindings": "benchmark/scenarios/family_travel_packing_v2/motion_bindings.json",
@@ -22,11 +22,13 @@
     },
     {
       "id": "sit_and_stand_transitions",
-      "status": "NOT_IMPLEMENTED"
+      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
+      "note": "Authored kinematic/native helper source exists; complete native evidence and contact/comfort realism are separate."
     },
     {
       "id": "seated_packing_static_motion",
-      "status": "NOT_IMPLEMENTED"
+      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
+      "note": "Authored kinematic/native helper source exists; complete native evidence and contact/comfort realism are separate."
     },
     {
       "id": "seat_body_geometry_fit",
@@ -38,16 +40,19 @@
     },
     {
       "id": "four_bag_packing_motion_and_scheduler",
-      "status": "NOT_IMPLEMENTED",
-      "note": "Do not promote the old one-backpack source or its historical outcome to a four-bag result."
+      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
+      "note": "Authored kinematic/native helper source exists; complete native evidence and contact/comfort realism are separate."
     },
     {
       "id": "new_task_native_controller_and_capture",
-      "status": "NOT_IMPLEMENTED"
+      "status": "IMPLEMENTED_SOURCE_NATIVE_VALIDATION_PENDING",
+      "note": "Authored kinematic/native helper source exists; complete native evidence and contact/comfort realism are separate."
     }
   ],
-  "completed_scope": "Local archival source copying, JSON parsing and SHA equality only.",
-  "new_native_runs": 0,
+  "completed_scope": "Archived source preservation plus new pure workflow/native reference/seated-pose/capture implementation. Complete native validation is pending.",
+  "new_native_runs": null,
   "new_model_runs": 0,
-  "new_training_runs": 0
+  "new_training_runs": 0,
+  "scripted_reference_available": true,
+  "validated_complete_native_runs": 0
 }

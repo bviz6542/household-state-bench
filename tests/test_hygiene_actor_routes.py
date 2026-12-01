@@ -8,6 +8,27 @@ from household_state_bench.hygiene_actor_routes import (
 
 
 class CurrentActorRoutes(unittest.TestCase):
+    def test_human_return_keeps_job_until_real_standby_walk_finishes(self):
+        from unittest.mock import patch
+        from household_state_bench.hygiene_task_driver import HygieneTaskDriver
+        from household_state_bench.hygiene_reference import HygieneReference
+        from household_state_bench.hygiene_workflow import WORKS
+        d=HygieneTaskDriver.__new__(HygieneTaskDriver);d.aftercare_cleared=False
+        d.flow=NS(completed=set(WORKS));d.w=NS(work_center=[1,0,2],actor=lambda uid:NS(base_pos=[1,0,3]))
+        observed=[]
+        def nav(uid,target,region):
+            observed.append((uid,region));yield 'real_standing_transition';yield 'real_walking_interval'
+        def transfer(*args):yield 'same_ID_release'
+        d.nav=nav;d.event=lambda *args,**kw:observed.append((args,kw))
+        with patch.object(HygieneReference,'transport',transfer):
+            g=d.transport(1,'RETURN_ITEM','face_towel','used_towel_receiver')
+            self.assertEqual(next(g),'same_ID_release');self.assertFalse(d.aftercare_cleared)
+            self.assertEqual(next(g),'real_standing_transition');self.assertFalse(d.aftercare_cleared)
+            self.assertEqual(next(g),'real_walking_interval');self.assertFalse(d.aftercare_cleared)
+            with self.assertRaises(StopIteration):next(g)
+        self.assertTrue(d.aftercare_cleared)
+        self.assertEqual(observed[0],(1,'internal_after_care_standby'))
+
     def test_transport_spine_assist_excludes_pelvis_and_legs(self):
         from household_state_bench.hygiene_human_reach_v5 import transport_fit_groups
         names={name:i for i,name in enumerate(('pelvis','spine1','spine2','spine3','left_collar','left_shoulder','left_elbow','left_wrist','left_hip','left_knee','left_foot'))}

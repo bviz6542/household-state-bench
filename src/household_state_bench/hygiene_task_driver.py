@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_circle_clearance_and_aftercare_egress_v18'
+MOTOR_PROFILE = 'hygiene_post_return_clearance_v19'
 
 
 def projected_approach_record(nominal,snapped):
@@ -333,6 +333,17 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         yield from self.nav(1,self.w.work_center,'internal_after_care_standby')
         self.aftercare_cleared=True
         self.event('human_aftercare_workstation_cleared',actual_base_world=list(self.w.actor(1).base_pos),task_credit=False)
+
+    def transport(self,uid,action,item,target):
+        yield from super().transport(uid,action,item,target)
+        if uid==1 and action=='RETURN_ITEM':
+            # A completed cleanup must not leave an idle person bent over the
+            # receiver across the robot's next preparation approach. Actual
+            # standing transition and walking count in the recorded episode.
+            yield from self.nav(1,self.w.work_center,'internal_after_care_standby')
+            if set(WORKS)<=self.flow.completed:self.aftercare_cleared=True
+            self.event('transport_access_cleared',actor='human',item=item,
+                actual_base_world=list(self.w.actor(1).base_pos),task_credit=False)
 
     def ensure_tool(self,item):
         while self.flow.support[item]!=MAP[item][1]:

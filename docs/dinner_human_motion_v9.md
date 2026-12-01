@@ -101,3 +101,13 @@ native table support are checked without correcting a human-released object.
 The seven setting positions and actor permissions remain unchanged. A separate
 staged two-bowl pickup/place probe precedes the next full run; its explicit actor
 setup is not evidence of walking or whole-task success.
+
+Staged placement22 stopped after the first actual lower/release. Native table
+support was true, but its20.25mm position residual and changed wrist rotation
+made the released footprint fail the unchanged12mm clearance check. Therefore
+the conditional full110 never launched. Planning now encloses all rotations
+about the payload origin and uses40mm clearance, reserving25mm translation
+padding for other active destinations. The final check still uses the actual
+released geometry and12mm clearance; it does not move the released bowl or
+accept the planned footprint as observed evidence. This is conservative skill
+planning, with success still conditional on a fresh native two-bowl check.

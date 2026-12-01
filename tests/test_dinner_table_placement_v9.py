@@ -3,7 +3,7 @@ from copy import deepcopy
 import math
 import unittest
 
-from household_state_bench.dinner_table_placement_v9 import table_candidates
+from household_state_bench.dinner_table_placement_v9 import rotation_envelope_offsets,table_candidates
 
 
 def box(half_x,half_y,half_z,*,yaw=0.,center=(0.,0.,0.)):
@@ -13,6 +13,30 @@ def box(half_x,half_y,half_z,*,yaw=0.,center=(0.,0.,0.)):
 
 
 class SharedTablePlacementTests(unittest.TestCase):
+    def test_rotation_envelope_contains_arbitrary_yaw_pitch_roll_about_unchanged_origin(self):
+        payload=box(.12,.035,.07,yaw=.7,center=(.03,.05,-.02));before=deepcopy(payload)
+        envelope=rotation_envelope_offsets(payload);radius=max(math.sqrt(sum(v*v for v in p))for p in payload)
+        self.assertEqual(len(envelope),8);self.assertEqual(len({tuple(p)for p in envelope}),8)
+        self.assertTrue(all(abs(abs(v)-radius)<1e-12 for point in envelope for v in point))
+        for pitch,yaw,roll in ((.3,1.2,.7),(-1.1,.2,2.7),(math.pi/2,math.pi,0.),(.9,-2.2,-.4)):
+            for x,y,z in payload:
+                y,z=math.cos(pitch)*y-math.sin(pitch)*z,math.sin(pitch)*y+math.cos(pitch)*z
+                x,z=math.cos(yaw)*x+math.sin(yaw)*z,-math.sin(yaw)*x+math.cos(yaw)*z
+                x,y=math.cos(roll)*x-math.sin(roll)*y,math.sin(roll)*x+math.cos(roll)*y
+                self.assertTrue(all(-radius-1e-12<=v<=radius+1e-12 for v in(x,y,z)))
+        self.assertEqual(payload,before)
+
+    def test_rotation_envelope_rejects_wrong_shape_nonfinite_or_unrepresentable_radius(self):
+        for invalid in ('seven','short_vector','nan','infinity','radius_overflow'):
+            payload=box(.12,.035,.07)
+            if invalid=='seven':payload.pop()
+            elif invalid=='short_vector':payload[0]=[0.,1.]
+            elif invalid=='nan':payload[0][1]=float('nan')
+            elif invalid=='infinity':payload[0][2]=float('inf')
+            else:payload[0]=[1.7e308,1.7e308,1.7e308]
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):rotation_envelope_offsets(payload)
+
     def test_rotated_table_rejects_aabb_corner_and_payload_overhang_despite_inside_centre(self):
         table=box(1.,.02,1.,yaw=math.pi/4);payload=box(.15,.04,.15)
         for nominal in ((1.2,.9,1.2),(.9,.9,.3)):

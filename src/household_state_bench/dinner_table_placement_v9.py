@@ -40,6 +40,19 @@ def _hull(points):
     return hull
 
 
+def rotation_envelope_offsets(payload_world_offsets):
+    """Eight cube offsets enclosing every rotation about the same object origin.
+
+    Planning only: the caller must still check the actual released footprint.
+    This does not cover origin translation or alter a native object's pose.
+    """
+    _need(isinstance(payload_world_offsets,(list,tuple))and len(payload_world_offsets)==8,'exactly eight payload corner offsets required')
+    points=[_vector(p,3,'payload offset')for p in payload_world_offsets]
+    radius=max(math.hypot(*point)for point in points)
+    _need(math.isfinite(radius),'rotation envelope must have a finite radius')
+    return [[x,y,z]for x in(-radius,radius)for y in(-radius,radius)for z in(-radius,radius)]
+
+
 def table_candidates(table_world_corners,nominal_world,payload_world_offsets,occupied_world_bounds,*,margin_m=.012,grid_size=7):
     """Nominal plus a bounded grid, wholly inside the true convex XZ table hull.
 

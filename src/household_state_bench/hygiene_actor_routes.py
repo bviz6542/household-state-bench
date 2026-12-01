@@ -17,7 +17,7 @@ def detour_vertices(start,goal,other,clearance,side):
     return [[other[0]+r*(-dx+nx),start[1],other[2]+r*(-dz+nz)],
             [other[0]+r*( dx+nx),start[1],other[2]+r*( dz+nz)]]
 
-def plan_robot_detour(driver,start,goal,other,added):
+def plan_actor_detour(driver,start,goal,other,added):
     from .family_navigation import path_clear
     from .hygiene_reference import CONTROLS
     w,np=driver.w,driver.w.np;clock=float(w.sim.get_world_time());r=CONTROLS['actor_clearance_m'];trials=[];accepted=[]

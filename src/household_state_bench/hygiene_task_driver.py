@@ -113,7 +113,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
     def nav(self,uid,target,region):
         """One fixed final approach with bounded observed-actor avoidance.
 
-        The final goal uses the existing single SDK projection. A blocked Spot
+        The final goal uses the existing single SDK projection. A blocked actor
         may use two fixed geometric waypoint sides, each checked on the actual
         navmesh, against fixtures and the current human clearance. This changes
         its walking route, never its final goal, object poses or task layout.
@@ -149,23 +149,24 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         actor=w.actor(uid);self.actions[uid]='WALK toward '+region
         blocked_ticks=0;detours=0
         while points:
-            if uid==1 and getattr(self,'robot_access_detour',False):
-                self.actions[uid]='WAIT letting Spot pass';self.event('observed_wait',actor_uid=uid,reason='current_robot_collision_detour',duration_seconds=w.dt)
+            detour_owner=getattr(self,'access_detour_owner',None)
+            if detour_owner is not None and detour_owner!=uid:
+                self.actions[uid]='WAIT letting other actor pass';self.event('observed_wait',actor_uid=uid,reason='current_other_actor_collision_detour',duration_seconds=w.dt)
                 yield;continue
             position=np.asarray(actor.base_pos,dtype=float);delta=points[0]-position;distance=float(np.linalg.norm(delta))
             amount=min(distance,CONTROLS['nav_speed_m_per_s']*w.dt);candidate=position+delta*(amount/max(distance,1e-9))
             other=np.asarray(w.actor(1-uid).base_pos,dtype=float)
             if np.linalg.norm(candidate[[0,2]]-other[[0,2]])<CONTROLS['actor_clearance_m']:
                 blocked_ticks+=1
-                if uid==0 and blocked_ticks>=3 and detours<2:
-                    from .hygiene_actor_routes import plan_robot_detour
-                    route=plan_robot_detour(self,position,snapped,other,added)
+                if blocked_ticks>=3 and detours<2:
+                    from .hygiene_actor_routes import plan_actor_detour
+                    route=plan_actor_detour(self,position,snapped,other,added)
                     self.event('native_current_actor_detour',actor_uid=uid,region=region,**route)
                     detours+=1
                     if route['points']:
-                        points=[np.asarray(p,dtype=float) for p in route['points']];self.robot_access_detour=True;blocked_ticks=0
+                        points=[np.asarray(p,dtype=float) for p in route['points']];self.access_detour_owner=uid;blocked_ticks=0
                         continue
-                if uid==0 and blocked_ticks>=30:raise RuntimeError('No bounded current-actor detour; retain blocked navigation evidence')
+                if blocked_ticks>=30:raise RuntimeError('No bounded current-actor detour; retain blocked navigation evidence')
                 self.actions[uid]='WAIT occupied actor access';self.event('observed_wait',actor_uid=uid,reason='other_actor_current_footprint',duration_seconds=w.dt)
                 yield;continue
             blocked_ticks=0
@@ -177,7 +178,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
                 base=w.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.translate_and_rotate_with_gait(amount,0.)
                 actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update()
             self.sync_held();yield
-        if uid==0:self.robot_access_detour=False
+        if getattr(self,'access_detour_owner',None)==uid:self.access_detour_owner=None
         delta=np.asarray(target)-np.asarray(actor.base_pos)
         actor.base_rot=float(w.layout['robot_yaw_radians']) if park else math.atan2(-float(delta[2]),float(delta[0]))
         actor.update();self.sync_held()

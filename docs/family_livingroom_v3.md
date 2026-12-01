@@ -34,9 +34,9 @@ The native entry/controller/held helper/shared route, table/chairs/assets/poses,
 
 Membership and packing remain semantic, with rigid bags and kinematic attachments. Skeleton/facial proxies and surface checks do not establish cloth interiors, force/contact, physical footplant, balance, collision-free skin or optical gaze. Earlier R8 completion, [R18 closed failure](../benchmark/evidence/family_livingroom_v3/revision19_source/closed_reference18/actual_reference18_consistency_v1.json) and every other preserved attempt remain scoped history.
 
-## R9: staged preparation and human table placement — native validation pending
+## Historical staged preparation and human table placement design (R9)
 
-The current revision adds a same-table waiting-bag area alongside the work bag
+The R9 design adds a same-table waiting-bag area alongside the work bag
 and two shared item inputs. Either partner may prefetch a different bag or its
 items before the current bag is finished. SUPPLY_BAG also performs an explicit
 pick/carry/release from the waiting area into an empty work area. Native origin
@@ -49,9 +49,9 @@ object while bending, releases after actual endpoint/support checks, and retract
 empty before another task may turn/depart. Nominal phases are0.4/0.6/0.4seconds.
 The left packing hand has an authored mild15-joint curl. Camera direction uses
 current native hip/neck geometry rather than a scalar root-angle approximation.
-R11 supplies component evidence for the layout and packing poses. Current
-table access and held-motion changes still require the fresh full native
-reference above. R8 remains immutable prior evidence, not current success.
+R11 supplies component evidence for the layout and packing poses. The R19 full
+reference above supplies fresh current-case evidence for private05; it does not
+validate every other human transport branch. R8 remains immutable prior evidence.
 
 ## Historical five-second profile — R8 reference validated
 
@@ -71,7 +71,7 @@ scripted reference: twelve five-second packings, four two-second finishes and
 four bags currently at the entrance, with empty hands/slots and no pending job.
 The owned environment closed. It recorded 318 native seconds /3180 ticks and
 3181 uncut10fps frames; first visible packing is at video33.2 seconds. See the
-[current completion evidence](../benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json).
+[historical R8 completion evidence](../benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json).
 
 The first visual probe stopped after9/12 because the fixed-torso right-hand fit
 missed the toiletry-bag rim. Its failed raw is preserved. R8 adds one bounded

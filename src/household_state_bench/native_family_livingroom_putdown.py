@@ -9,7 +9,29 @@ import math
 from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01
 from .family_livingroom_config import FACE_SECONDS,HUMAN_PUTDOWN_RETRACT_SECONDS,TRANSPORT_PUTDOWN_SECONDS
 
-PROFILE='R9_HUMAN_FACE_HELD_BEND_LOWER_RELEASE_EMPTY_RETRACT'
+PROFILE='R10_ROOT_PRESERVING_JOINT_SEED_HELD_TABLE_PUTDOWN'
+
+
+def root_preserving_joint_seed(np,original,sdk_seed,groups):
+    """Use one mocap seed only in the declared FK joints, never its root."""
+    a,b=np.asarray(original['joints'],dtype=float),np.asarray(sdk_seed['joints'],dtype=float)
+    if a.ndim!=1 or not a.size or a.shape!=b.shape or a.size%4 or not np.isfinite(a).all() or not np.isfinite(b).all():raise ValueError('Finite equal-length spherical native joint seeds required')
+    for q in (a.reshape(-1,4),b.reshape(-1,4)):
+        if np.any(np.abs(np.linalg.norm(q,axis=1)-1.)>1e-5):raise ValueError('Native joint seed quaternions must remain unit within1e-5')
+    for state in (original,sdk_seed):interpolate_rigid_transform(state['offset'],state['base'],0.,1.)
+    allowed=set();names=[]
+    for group in groups:
+        start,count=group['start'],group['count']
+        if type(start) is not int or count!=4 or start<0 or start%4 or start+count>a.size or allowed.intersection(range(start,start+count)):raise ValueError('Unique actual spherical FK joint slices required')
+        allowed.update(range(start,start+count));names.append(group['name'])
+    if not allowed:raise ValueError('Declared native spine/left-arm seed joints required')
+    result=deepcopy(original);joints=a.copy();indices=sorted(allowed);joints[indices]=b[indices];result['joints']=joints.tolist()
+    outside=[i for i in range(a.size) if i not in allowed]
+    return result,dict(profile=PROFILE,seeded_joint_names=names,seeded_joint_indices=indices,
+        nonallowed_joint_error=float(np.max(np.abs(joints[outside]-a[outside]))) if outside else 0.,
+        original_offset=deepcopy(original['offset']),original_base=deepcopy(original['base']),
+        discarded_sdk_offset=deepcopy(sdk_seed['offset']),discarded_sdk_base=deepcopy(sdk_seed['base']),
+        discarded_root_motion_applied=False,sdk_seed_call_count=1,root_or_joint_candidate_search=False)
 
 
 def endpoint_measurement(np,actual,target,lean,baseline_lean):
@@ -169,7 +191,7 @@ class HumanHeldTablePutdown:
         from .native_family_pose import _joint_groups,_arm_groups,_solve_fk,_feet_geometry,_urdf_visual_boxes,_link_position
         w,np=self.w,self.w.np;controller=w.walk;clock=float(w.sim.get_world_time());before=self._state()
         saved=self._controller_snapshot()
-        pose=_JointPose(w,self.human);target_EE=self.target@np.linalg.inv(self.attachment)
+        pose=_JointPose(w,self.human);target_EE=self.target@np.linalg.inv(self.attachment);original_root=np.asarray(self.human.sim_obj.transformation).copy()
         markers=np.asarray([[0.,0.,0.],[.08,0.,0.],[0.,.08,0.]])
         def points(matrix):return ((matrix[:3,:3]@markers.T).T+matrix[:3,3]).reshape(-1)
         face_body=body_forward_measurement(w,self.human,self.names);toward=self.target[:3,3]-self.anchor;toward[1]=0.;toward/=np.linalg.norm(toward)
@@ -178,8 +200,14 @@ class HumanHeldTablePutdown:
             if controller._hand_names[0]!='left_hand' or controller.hand_processed_data.get('left_hand') is None:raise RuntimeError('Native left-hand mocap seed unavailable; no fallback')
             controller.reset(w.mn.Matrix4(self.human.base_transformation));controller.calculate_stop_pose()
             controller.calculate_reach_pose(w.mn.Vector3(target_EE[:3,3]),index_hand=0)
-            pose.joints=list(controller.joint_pose);pose.offset=w.mn.Matrix4(controller.obj_transform_offset);pose.base=w.mn.Matrix4(controller.obj_transform_base);pose.apply();self.follow_held()
-            seed=self._state();groups=_joint_groups(self.human,[self.names[n] for n in ('spine1','spine2','spine3')])+_arm_groups(self.human,self.names,'left')
+            sdk_seed=dict(joints=[float(v) for v in controller.joint_pose],offset=np.asarray(controller.obj_transform_offset).tolist(),base=np.asarray(controller.obj_transform_base).tolist())
+            groups=_joint_groups(self.human,[self.names[n] for n in ('spine1','spine2','spine3')])+_arm_groups(self.human,self.names,'left')
+            seed_control,seed_audit=root_preserving_joint_seed(np,before,sdk_seed,groups)
+            self._apply(seed_control);pose=_JointPose(w,self.human);self.follow_held();seed=self._state()
+            seed_root=np.asarray(self.human.sim_obj.transformation);root_error=float(np.max(np.abs(seed_root-original_root)))
+            self._row('ONE_NATIVE_JOINT_SEED_ROOT_PRESERVED',original=before,original_root_transform=original_root.tolist(),
+                sdk_controller_output_not_applied=sdk_seed,applied_native_joint_seed=seed,actual_seed_root_transform=seed_root.tolist(),root_error=root_error,seed_audit=seed_audit)
+            if not math.isfinite(root_error) or root_error>1e-5:raise RuntimeError('Native joint seed changed the already faced root frame')
             neck_seed=_link_position(self.human,self.names['neck']);target=np.r_[points(self.target),neck_seed]
             # Preserve the one native authored seed's bend while aligning the
             # actual held rigid-object objective. No invented angle candidates.

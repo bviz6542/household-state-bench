@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 
 from household_state_bench.native_family_livingroom_putdown import (
-    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base)
+    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed)
 from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,native_pose_snapshot
 
 
@@ -20,6 +20,31 @@ def transform(axis,angle,translation):
 
 
 class PutdownBoundaries(unittest.TestCase):
+    def test_r10_native_root_and_nonallowed_joint_seed_cannot_escape_fixed_faced_pose(self):
+        original=dict(joints=np.tile([0.,0.,0.,1.],4).tolist(),offset=transform([1,0,0],.08,[0,.01,0]).tolist(),base=transform([0,1,0],.7,[-3.,1.,-2.]).tolist())
+        q=[math.sin(.2),0.,0.,math.cos(.2)]
+        sdk=dict(joints=np.tile(q,4).tolist(),offset=transform([1,2,3],.8,[.02,-.07,.07]).tolist(),base=transform([0,1,0],1.2,[1.,2.,3.]).tolist())
+        groups=[dict(name='spine1',start=0,count=4),dict(name='left_shoulder',start=4,count=4)]
+        result,audit=root_preserving_joint_seed(np,original,sdk,groups)
+        self.assertEqual(result['joints'][:8],sdk['joints'][:8]);self.assertEqual(result['joints'][8:],original['joints'][8:])
+        self.assertEqual(result['base'],original['base']);self.assertEqual(result['offset'],original['offset']);self.assertEqual(audit['nonallowed_joint_error'],0.)
+        self.assertFalse(audit['discarded_root_motion_applied']);self.assertEqual(audit['sdk_seed_call_count'],1)
+        C=transform([1,2,3],1.3,[0,0,0]);root=lambda state:np.asarray(state['base'])@np.linalg.inv(C)@np.asarray(state['offset'])
+        np.testing.assert_array_equal(root(result),root(original));self.assertGreater(np.max(np.abs(root(sdk)-root(original))),1.)
+        self.assertEqual(original['joints'],np.tile([0.,0.,0.,1.],4).tolist())
+
+    def test_r10_joint_seed_rejects_nonfinite_length_or_invalid_slice_before_apply(self):
+        original=dict(joints=[0.,0.,0.,1.]*2,offset=np.eye(4).tolist(),base=np.eye(4).tolist());groups=[dict(name='spine1',start=0,count=4)]
+        for bad in ('nonfinite','length','nonunit','root_nonfinite','slice','overlap'):
+            sdk=dict(joints=list(original['joints']),offset=np.eye(4).tolist(),base=np.eye(4).tolist());allowed=groups
+            if bad=='nonfinite':sdk['joints'][-1]=float('nan')
+            elif bad=='length':sdk['joints'].pop()
+            elif bad=='nonunit':sdk['joints'][3]=2.
+            elif bad=='root_nonfinite':sdk['offset'][0][3]=float('nan')
+            elif bad=='slice':allowed=[dict(name='spine1',start=2,count=4)]
+            else:allowed=groups+groups
+            with self.subTest(bad=bad),self.assertRaises(ValueError):root_preserving_joint_seed(np,original,sdk,allowed)
+
     def test_human_camera_uses_measured_frontal_proxy_and_head_height_without_scalar_getter(self):
         class Human:
             base_pos=np.asarray([1.,.2,-3.])

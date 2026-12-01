@@ -1,0 +1,144 @@
+"""R9 analytic/phase boundaries; synthetic matrices are not native evidence."""
+import ast
+import math
+from pathlib import Path
+from types import SimpleNamespace as NS
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+from household_state_bench.native_family_livingroom_putdown import (
+    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base)
+from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,native_pose_snapshot
+
+
+def transform(axis,angle,translation):
+    axis=np.asarray(axis,dtype=float);axis/=np.linalg.norm(axis);x,y,z=axis;c,s=math.cos(angle),math.sin(angle)
+    cross=np.asarray([[0,-z,y],[z,0,-x],[-y,x,0]])
+    out=np.eye(4);out[:3,:3]=c*np.eye(3)+(1-c)*np.outer(axis,axis)+s*cross;out[:3,3]=translation;return out
+
+
+class PutdownBoundaries(unittest.TestCase):
+    def test_human_camera_uses_measured_frontal_proxy_and_head_height_without_scalar_getter(self):
+        class Human:
+            base_pos=np.asarray([1.,.2,-3.])
+            @property
+            def base_rot(self):raise AssertionError('Scalar root angle is not anatomical yaw')
+        w=FamilyLivingroomWorld.__new__(FamilyLivingroomWorld);w.np=np;w.actor=lambda uid:Human()
+        body=dict(forward_world=[0.,0.,1.],pelvis_world=[1.,1.,-3.],neck_world=[1.,1.6,-3.])
+        with patch('household_state_bench.native_family_pose._named_links',return_value={'head':12}),patch('household_state_bench.native_family_pose._link_position',return_value=np.asarray([1.,1.7,-3.])),patch('household_state_bench.native_family_livingroom_putdown.body_forward_measurement',return_value=body):
+            packet=w.actor_packet(1)
+        self.assertEqual(packet['forward'],[0.,0.,1.]);self.assertAlmostEqual(packet['body_height'],1.68)
+        self.assertFalse(packet['current_geometry_provenance']['pose_or_clock_modified'])
+
+    def test_world_y_facing_composes_full_nontrivial_sdk_mapping_and_fixed_anchor(self):
+        B=transform([0,1,0],.8,[1.,.2,-2.]);C=transform([1,2,3],1.4,[0,0,0]);O=transform([1,1,.2],.3,[.1,.8,.2])
+        state=dict(joints=[0,0,0,1],base=B.tolist(),offset=O.tolist());forward=np.asarray([.8,0.,.6]);target=np.asarray([-.5,0.,.7]);target/=np.linalg.norm(target)
+        delta=facing_delta(forward,target);changed=yaw_about_fixed_base(np,state,delta);newB=np.asarray(changed['base']);Y=transform([0,1,0],delta,[0,0,0])
+        np.testing.assert_allclose(Y[:3,:3]@forward,target,atol=1e-12)
+        pivot=np.eye(4);pivot[:3,3]=B[:3,3];expected=pivot@Y@np.linalg.inv(pivot)@(B@np.linalg.inv(C)@O)
+        np.testing.assert_allclose(newB@np.linalg.inv(C)@O,expected,atol=1e-12)
+        np.testing.assert_array_equal(newB[:3,3],B[:3,3]);self.assertEqual(changed['offset'],state['offset']);self.assertEqual(state['base'],B.tolist())
+        for v in ([0,0,0],[float('nan'),0,1]):
+            with self.assertRaises(ValueError):facing_delta(v,target)
+
+    def test_current_endpoint_rejects_nonrigid_nonfinite_bad_reach_or_missing_bend(self):
+        target=np.eye(4);target[:3,3]=[.2,.4,-.3]
+        self.assertTrue(endpoint_measurement(np,target,target,.15,.01)['accepted'])
+        for kind in ('reach','rotation','bend','nan','scale'):
+            actual=target.copy();lean=.15
+            if kind=='reach':actual[0,3]+=.009
+            elif kind=='rotation':actual[:3,:3]=transform([0,1,0],math.radians(3),[0,0,0])[:3,:3]
+            elif kind=='bend':lean=.04
+            elif kind=='nan':actual[0,0]=float('nan')
+            elif kind=='scale':actual[0,0]=2.
+            if kind in ('nan','scale'):
+                with self.assertRaises((ValueError,RuntimeError)):endpoint_measurement(np,actual,target,lean,0.)
+            else:self.assertFalse(endpoint_measurement(np,actual,target,lean,0.)['accepted'])
+
+    def motion_fixture(self):
+        motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);clock=[0.];rows=[]
+        obj=NS(object_id=42,transformation=np.eye(4));gm=NS(is_grasped=True,snap_idx=42)
+        human=NS(base_pos=np.zeros(3));motion.w=NS(np=np,sim=NS(get_world_time=lambda:clock[0]),items={'item':obj},grasp=lambda uid:gm,tick=0)
+        motion.human=human;motion.key='item';motion.native_id=42;motion.names={};motion.anchor=np.zeros(3);motion.target=np.eye(4);motion.target[0,3]=1.
+        motion.start=motion.face=motion.bend=dict(joints=[0,0,0,1],offset=np.eye(4).tolist(),base=np.eye(4).tolist())
+        motion.stage='FACE_TABLE';motion.started=motion.stage_started=0.;motion.released=False;motion.lower_started=motion.lower_finished=None
+        motion.floor_geometry={};motion.face_lean=0.;motion.last_actual={};motion._verify_previous=lambda:None;motion._verify_feet=lambda *a,**kw:None
+        motion._interpolate=lambda *a:motion.face;motion._apply=lambda state:None;motion._row=lambda stage,**kw:rows.append(dict(stage=stage,**kw))
+        motion.follow_held=lambda:setattr(obj,'transformation',motion.target.copy());motion._plan_lower=lambda:None
+        return motion,clock,obj,gm,rows
+
+    def test_actual_phase_order_native_release_then_empty_retract_and_current_endpoint_recheck(self):
+        motion,clock,obj,gm,rows=self.motion_fixture();body=dict(forward_world=[1.,0.,0.],torso_up_world=[math.sin(.15),math.cos(.15),0.])
+        with patch('household_state_bench.native_family_livingroom.native_pose_snapshot',return_value={}),patch('household_state_bench.native_family_livingroom_putdown.body_forward_measurement',return_value=body),patch('household_state_bench.native_family_pose._feet_geometry',return_value=[]):
+            clock[0]=.399;self.assertEqual(motion.advance(),'PENDING');self.assertEqual(motion.stage,'FACE_TABLE')
+            clock[0]=.4;self.assertEqual(motion.advance(),'PENDING');self.assertEqual(motion.stage,'HELD_BEND_LOWER')
+            clock[0]=.99;self.assertEqual(motion.advance(),'PENDING');self.assertTrue(gm.is_grasped)
+            clock[0]=1.;self.assertEqual(motion.advance(),'RELEASE_AND_CHECK_SUPPORT');self.assertTrue(gm.is_grasped)
+            with self.assertRaises(RuntimeError):motion.begin_empty_retract()
+            gm.is_grasped=False;gm.snap_idx=None;motion.begin_empty_retract();clock[0]=1.39;self.assertEqual(motion.advance(),'PENDING')
+            clock[0]=1.4;self.assertEqual(motion.advance(),'DONE');self.assertFalse(gm.is_grasped)
+            self.assertTrue(any(r['stage']=='ACTUAL_PRE_RELEASE_ENDPOINT_GATE' and r['endpoint_metrics']['accepted'] for r in rows))
+            obj.transformation[0,0]=float('nan')
+            with self.assertRaises(ValueError):motion.advance()
+            obj.transformation=motion.released_transform.copy();obj.object_id=43
+            with self.assertRaisesRegex(RuntimeError,'changed ID'):motion.advance()
+        failed,clock,obj,gm,rows=self.motion_fixture();failed.stage='HELD_BEND_LOWER';failed.stage_started=.4;clock[0]=1.
+        failed.follow_held=lambda:setattr(obj,'transformation',failed.target+np.diag([0,0,0,0]))
+        badbody=dict(body,torso_up_world=[0.,1.,0.])
+        with patch('household_state_bench.native_family_livingroom.native_pose_snapshot',return_value={}),patch('household_state_bench.native_family_livingroom_putdown.body_forward_measurement',return_value=badbody),patch('household_state_bench.native_family_pose._feet_geometry',return_value=[]):
+            with self.assertRaisesRegex(RuntimeError,'Actual held release endpoint'):failed.advance()
+        self.assertTrue(gm.is_grasped);self.assertFalse(rows[-1]['endpoint_metrics']['accepted'])
+
+    def test_same_id_rigid_attachment_and_paused_restore_require_actual_readback(self):
+        motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);obj=NS(object_id=42,transformation=np.eye(4));gm=NS(is_grasped=True,snap_idx=42)
+        ee=transform([0,1,0],.6,[.2,.8,.1]);motion.attachment=transform([1,0,0],.3,[.1,-.05,0.]);motion.native_id=42;motion.key='item'
+        motion.human=NS(ee_transform=lambda hand:ee);motion.w=NS(np=np,items={'item':obj},grasp=lambda uid:gm,mn=NS(Matrix4=lambda *cols:np.column_stack(cols),Vector4=lambda *vals:np.asarray(vals)))
+        motion.follow_held();np.testing.assert_allclose(obj.transformation,ee@motion.attachment)
+        gm.snap_idx=43
+        with self.assertRaisesRegex(RuntimeError,'same-ID'):motion.follow_held()
+        self.assertEqual(obj.object_id,42)
+        rows=[];human=NS(sim_obj=NS(object_id=77,joint_positions=np.asarray([0.,0.,0.,1.]),get_link_ids=lambda:[0],get_link_num_joint_pos=lambda _:4,
+            get_link_joint_pos_offset=lambda _:0,get_link_name=lambda _:'left_wrist'),offset_transform=np.eye(4),base_transformation=np.eye(4))
+        motion.human=human;motion.w.walk=NS();motion._row=lambda stage,**fields:rows.append(dict(stage=stage,**fields))
+        baseline=native_pose_snapshot(human);saved=dict(obj_transform_offset=np.eye(4),obj_transform_base=np.eye(4),joint_pose=[0,0,0,1],prev_orientation=[1,0,0])
+        def apply(state):
+            human.sim_obj.joint_positions=np.asarray(state['joints']);human.offset_transform=np.asarray(state['offset']);human.base_transformation=np.asarray(state['base'])
+        motion._apply=apply;human.base_transformation[0,3]=.1;motion._restore_planning(baseline,saved,'RESTORE')
+        self.assertTrue(rows[-1]['accepted']);self.assertEqual(rows[-1]['actual_restored']['native_actor_id'],77)
+        motion._apply=lambda state:None;human.base_transformation[0,3]=.1
+        with self.assertRaisesRegex(RuntimeError,'actual pose/controller restoration'):motion._restore_planning(baseline,saved,'FAILED_RESTORE')
+        self.assertFalse(rows[-1]['accepted'])
+
+    def test_actual_foot_envelope_rejects_penetration_nonfinite_and_unplanned_lift(self):
+        motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);motion.floor_y=0.
+        def feet(y):return [dict(link=side+'_foot',min_world=[0.,y,0.]) for side in ('left','right')]
+        motion.feet_start=feet(.01);motion.feet_face=feet(.01);motion.feet_bend=feet(.02)
+        motion._verify_feet(feet(.015));motion._verify_feet(feet(.01),face=True)
+        for y in (-.006,.061,float('nan')):
+            with self.assertRaises(RuntimeError):motion._verify_feet(feet(y))
+
+    def test_controller_releases_and_captures_before_retract_but_ack_waits_for_retraction(self):
+        ref=LivingroomReference.__new__(LivingroomReference);clock=[1.];trace=[];gm=NS(is_grasped=True,snap_idx=42)
+        ref.w=NS(tick=10,np=np,items={'item':NS(object_id=42)},sim=NS(get_world_time=lambda:clock[0]),grasp=lambda uid:gm,supported=lambda *a:True)
+        ref.probe_mode=False;ref.event=lambda name,**fields:trace.append(name);ref.capture=lambda *a,**kw:trace.append('current_release_capture')
+        ref.desnap=lambda uid,key:(setattr(gm,'is_grasped',False),setattr(gm,'snap_idx',None));ref.release_transport=lambda *a:trace.append('pure_release_ACK')
+        signals=iter(['RELEASE_AND_CHECK_SUPPORT','DONE']);motion=NS(advance=lambda:next(signals),started=0.,lower_started=.4,lower_finished=1.,stage_started=None)
+        motion.begin_empty_retract=lambda:(setattr(motion,'stage_started',clock[0]),trace.append('begin_empty_retract'))
+        job=dict(key='item',phase='human_table_putdown',held=True,origin_cleared=True,human_table_motion=motion)
+        self.assertFalse(ref.advance_transport(1,job));self.assertFalse(job['held']);self.assertFalse(gm.is_grasped)
+        self.assertLess(trace.index('current_release_capture'),trace.index('begin_empty_retract'));self.assertNotIn('pure_release_ACK',trace)
+        clock[0]=1.4;self.assertTrue(ref.advance_transport(1,job));self.assertEqual(trace[-1],'pure_release_ACK')
+        self.assertAlmostEqual(job['measured_retract_seconds'],.4);self.assertAlmostEqual(job['measured_face_seconds'],.4)
+
+    def test_source_single_seed_solver_and_native39_no_sdk_import_at_module_load(self):
+        path=Path(__file__).resolve().parents[1]/'src/household_state_bench/native_family_livingroom_putdown.py';tree=ast.parse(path.read_text(encoding='utf-8'),feature_version=(3,9))
+        plan=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_plan_lower')
+        calls=[n.func.attr if isinstance(n.func,ast.Attribute) else n.func.id if isinstance(n.func,ast.Name) else '' for n in ast.walk(plan) if isinstance(n,ast.Call)]
+        self.assertEqual(calls.count('calculate_reach_pose'),1);self.assertEqual(calls.count('_solve_fk'),1)
+        self.assertNotIn('base_rot',ast.unparse(next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_plan_face')))
+        self.assertFalse(any(isinstance(n,(ast.Import,ast.ImportFrom)) and any(x.name.split('.')[0] in ('habitat_sim','habitat','magnum') for x in n.names) for n in tree.body))
+
+
+if __name__=='__main__':unittest.main()

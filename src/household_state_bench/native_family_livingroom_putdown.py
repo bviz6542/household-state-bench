@@ -1,0 +1,256 @@
+"""R9 held human table placement: face, bend/lower, release, retract.
+
+One native reach-mocap seed and one fixed-objective FK fit. No force/contact,
+foot-plant or collision-free path claim; actual native IDs/support gate release.
+"""
+from copy import deepcopy
+import math
+
+from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01
+from .family_livingroom_config import FACE_SECONDS,HUMAN_PUTDOWN_RETRACT_SECONDS,TRANSPORT_PUTDOWN_SECONDS
+
+PROFILE='R9_HUMAN_FACE_HELD_BEND_LOWER_RELEASE_EMPTY_RETRACT'
+
+
+def endpoint_measurement(np,actual,target,lean,baseline_lean):
+    # The same measured native endpoint gates planning AND actual release.
+    # Validate before acos/clamping: NaN must never become an angle of zero.
+    interpolate_rigid_transform(actual.tolist(),target.tolist(),0.,1.)
+    if not all(math.isfinite(float(x)) for x in (lean,baseline_lean)):raise RuntimeError('Nonfinite actual torso lean')
+    markers=np.asarray([[0.,0.,0.],[.08,0.,0.],[0.,.08,0.]])
+    def points(matrix):return (matrix[:3,:3]@markers.T).T+matrix[:3,3]
+    marker_error=float(np.max(np.linalg.norm(points(actual)-points(target),axis=1)))
+    cosine=(float(np.trace(actual[:3,:3].T@target[:3,:3]))-1.)/2.
+    angle=math.acos(max(-1.,min(1.,cosine)));bend=float(lean-baseline_lean)
+    accepted=marker_error<=.008 and angle<=math.radians(2.) and bend>=math.radians(5.)
+    return dict(marker_error_m=marker_error,orientation_error_radians=angle,positive_forward_bend_degrees=math.degrees(bend),accepted=accepted)
+
+
+def native_matrix(mn,rows):
+    return mn.Matrix4(*[mn.Vector4(*[rows[r][c] for r in range(4)]) for c in range(4)])
+
+
+def body_forward_measurement(world,human,names):
+    from .native_family_pose import _link_position
+    np=world.np
+    left,right=(_link_position(human,names[n]) for n in ('left_hip','right_hip'))
+    pelvis=(left+right)/2.;neck=_link_position(human,names['neck'])
+    up=neck-pelvis;forward=np.cross(left-right,up);forward[1]=0.
+    norm=float(np.linalg.norm(forward));up_norm=float(np.linalg.norm(up))
+    if not math.isfinite(norm) or norm<1e-8 or up_norm<1e-8:raise RuntimeError('Actual hip/torso frontal proxy unavailable')
+    forward/=norm
+    return dict(pelvis_world=pelvis.tolist(),neck_world=neck.tolist(),forward_world=forward.tolist(),
+        torso_up_world=(up/up_norm).tolist(),definition='Signed (leftHip-rightHip) cross (neck-hipMid); worldXZ projection; no target-directed sign flip')
+
+
+def facing_delta(forward,target_direction):
+    fx,fz=float(forward[0]),float(forward[2]);dx,dz=float(target_direction[0]),float(target_direction[2])
+    if not all(math.isfinite(v) for v in (fx,fz,dx,dz)) or math.hypot(fx,fz)<1e-8 or math.hypot(dx,dz)<1e-8:raise ValueError('Finite nonzero planar facing vectors required')
+    return math.atan2(fz*dx-fx*dz,fx*dx+fz*dz)
+
+
+def yaw_about_fixed_base(np,state,delta):
+    """World-Y compose B rotation, retain actual B translation, O and joints."""
+    c,s=math.cos(delta),math.sin(delta);turn=np.asarray([[c,0.,s],[0.,1.,0.],[-s,0.,c]])
+    result=deepcopy(state);base=np.asarray(state['base'],dtype=float).copy();base[:3,:3]=turn@base[:3,:3]
+    result['base']=base.tolist();return result
+
+
+class _JointPose:
+    def __init__(self,world,human):
+        self.w,self.human=world,human;self.joints=list(human.sim_obj.joint_positions)
+        self.offset,self.base=world.mn.Matrix4(human.offset_transform),world.mn.Matrix4(human.base_transformation)
+    def apply(self):
+        self.human.set_joint_transform(list(self.joints),self.offset,self.base);self.human.update();return self
+
+
+class HumanHeldTablePutdown:
+    def __init__(self,reference,job,target_transform,surface):
+        from .native_family_pose import _named_links
+        from .native_family_livingroom import native_pose_snapshot
+        self.ref,self.w,self.job=reference,reference.w,job;self.human=self.w.actor(1);self.key=job['key'];self.surface=surface
+        self.names=_named_links(self.human);self.started=float(self.w.sim.get_world_time());self.stage='FACE_TABLE';self.released=False
+        self.anchor=self.w.np.asarray(self.human.base_pos,dtype=float).copy();self.target=self.w.np.asarray(target_transform,dtype=float).copy()
+        self.attachment=self.w.np.linalg.inv(self.w.np.asarray(self.human.ee_transform(0)))@self.w.np.asarray(self.w.items[self.key].transformation)
+        interpolate_rigid_transform(self.target.tolist(),self.attachment.tolist(),0.,1.)
+        self.native_id=int(self.w.items[self.key].object_id);self.start=self._state();self.last_actual=native_pose_snapshot(self.human)
+        self.joint_slices=[]
+        for link in self.human.sim_obj.get_link_ids():
+            count=int(self.human.sim_obj.get_link_num_joint_pos(link));start=int(self.human.sim_obj.get_link_joint_pos_offset(link))
+            if count==4:self.joint_slices.append(start)
+            elif count:raise RuntimeError('R9 human motion requires actual spherical joint metadata')
+        self._measure_floor_and_start_feet()
+        self.face=self._plan_face();self.stage_started=self.started;self.lower_started=None;self.lower_finished=None
+        self.follow_held()
+
+    def _state(self):
+        from .native_family_livingroom import native_pose_snapshot
+        return native_pose_snapshot(self.human)
+
+    def _apply(self,state):
+        self.human.set_joint_transform(list(state['joints']),native_matrix(self.w.mn,state['offset']),native_matrix(self.w.mn,state['base']));self.human.update()
+
+    def _row(self,stage,**data):
+        self.w.append_evidence('human_table_putdown.jsonl',dict(profile=PROFILE,stage=stage,key=self.key,native_id=self.native_id,tick=self.w.tick,
+            native_time_seconds=float(self.w.sim.get_world_time()),kinematic_authored=True,physical_contact_or_footplant_validated=False,**data))
+
+    def _controller_snapshot(self):
+        c,w=self.w.walk,self.w
+        return dict(obj_transform_offset=w.mn.Matrix4(c.obj_transform_offset),obj_transform_base=w.mn.Matrix4(c.obj_transform_base),
+            joint_pose=list(c.joint_pose),prev_orientation=w.mn.Vector3(c.prev_orientation))
+
+    def _restore_planning(self,state,saved,stage):
+        from .native_family_livingroom import native_pose_snapshot,compare_native_pose
+        self._apply(state)
+        for key,value in saved.items():setattr(self.w.walk,key,value)
+        expected=state
+        actual=native_pose_snapshot(self.human);pose=compare_native_pose(expected,actual);errors={}
+        for key,value in saved.items():
+            a,b=self.w.np.asarray(value,dtype=float),self.w.np.asarray(getattr(self.w.walk,key),dtype=float)
+            errors[key]=float(self.w.np.max(self.w.np.abs(a-b))) if a.size and a.shape==b.shape and self.w.np.isfinite(a).all() and self.w.np.isfinite(b).all() else 0. if not a.size and not b.size else float('inf')
+        accepted=pose['static_hold_verified'] and all(math.isfinite(x) and x<=1e-5 for x in errors.values())
+        self._row(stage,actual_restored=actual,pose_comparison=pose,controller_restore_errors=errors,accepted=accepted)
+        if not accepted:raise RuntimeError('Paused table planning failed actual pose/controller restoration')
+
+    def _measure_floor_and_start_feet(self):
+        from .native_family_pose import _feet_geometry,_urdf_visual_boxes
+        w=self.w;self.floor_geometry=_urdf_visual_boxes(w.runtime['humanoid_urdf']);self.feet_start=_feet_geometry(self.human,self.names,self.floor_geometry)
+        ignore={int(w.items[k].object_id) for k in w.items}|{int(self.human.sim_obj.object_id)}
+        links=getattr(self.human.sim_obj,'link_object_ids',None)
+        if links is not None:ignore.update(int(x) for x in links)
+        ray=w.hs.geo.Ray(w.mn.Vector3(float(self.anchor[0]),float(self.anchor[1])+.5,float(self.anchor[2])),w.mn.Vector3(0,-1,0))
+        floor_hits=[h for h in w.sim.cast_ray(ray).hits if int(h.object_id) not in ignore and float(h.normal[1])>.8 and float(h.point[1])<=float(self.anchor[1])+.02]
+        if not floor_hits:raise RuntimeError('No measured physical floor under fixed human table-placement anchor')
+        self.floor_y=float(floor_hits[0].point[1])
+        if not math.isfinite(self.floor_y):raise RuntimeError('Nonfinite physical floor')
+
+    def _plan_face(self):
+        from .native_family_pose import _feet_geometry
+        w,np=self.w,self.w.np;controller=w.walk;saved=self._controller_snapshot()
+        clock=float(w.sim.get_world_time())
+        self._row('PAUSED_FACE_PLAN_BEGIN',actual_start=self.start,ground_anchor=self.anchor.tolist(),target_transform=self.target.tolist())
+        try:
+            controller.reset(w.mn.Matrix4(self.human.base_transformation));controller.calculate_stop_pose()
+            self.human.set_joint_transform(list(controller.joint_pose),controller.obj_transform_offset,controller.obj_transform_base);self.human.update()
+            self.human.base_pos=w.mn.Vector3(self.anchor);self.human.update()
+            before=body_forward_measurement(w,self.human,self.names);direction=self.target[:3,3]-self.anchor;direction[1]=0.
+            delta=facing_delta(before['forward_world'],direction)
+            self._apply(yaw_about_fixed_base(np,self._state(),delta))
+            final=self._state();actual=body_forward_measurement(w,self.human,self.names)
+            self.feet_face=_feet_geometry(self.human,self.names,self.floor_geometry)
+            cosine=float(np.dot(np.asarray(actual['forward_world'])[[0,2]],direction[[0,2]])/np.linalg.norm(direction[[0,2]]))
+            self._row('PAUSED_ONE_ANALYTIC_FACE_PLAN',before=before,after=actual,yaw_delta_radians=delta,target_transform=self.target.tolist(),face_cosine=cosine)
+            if not math.isfinite(cosine) or cosine<.95 or not np.isfinite(self.human.base_pos).all() or np.linalg.norm(np.asarray(self.human.base_pos)-self.anchor)>1e-5:raise RuntimeError('Analytic face plan failed actual frontal/ground-anchor gate')
+            return final
+        except BaseException as failure:
+            self._row('PAUSED_FACE_PLAN_FAILED',error=repr(failure),actual_state=self._state(),fallback=False)
+            raise
+        finally:
+            self._restore_planning(self.start,saved,'PAUSED_FACE_RESTORE_READBACK')
+            if float(w.sim.get_world_time())!=clock:raise RuntimeError('Paused facing plan advanced native time')
+
+    def _interpolate(self,a,b,elapsed,duration):
+        u=smoothstep01(elapsed/duration);q=list(a['joints'])
+        for start in self.joint_slices:q[start:start+4]=slerp_xyzw(a['joints'][start:start+4],b['joints'][start:start+4],u)
+        return dict(joints=q,offset=interpolate_rigid_transform(a['offset'],b['offset'],elapsed,duration),base=interpolate_rigid_transform(a['base'],b['base'],elapsed,duration))
+
+    def _verify_previous(self):
+        from .native_family_livingroom import native_pose_snapshot,compare_native_pose
+        if not compare_native_pose(self.last_actual,native_pose_snapshot(self.human))['static_hold_verified']:raise RuntimeError('Human changed outside declared table-putdown motion')
+
+    def follow_held(self):
+        w=self.w;gm=w.grasp(1)
+        if not gm.is_grasped or int(gm.snap_idx)!=self.native_id or int(w.items[self.key].object_id)!=self.native_id:raise RuntimeError('Held putdown actual same-ID ownership lost')
+        actual=w.np.asarray(self.human.ee_transform(0))@self.attachment
+        if not w.np.isfinite(actual).all():raise RuntimeError('Native held EE/object transform is nonfinite')
+        w.items[self.key].transformation=native_matrix(w.mn,actual.tolist())
+
+    def _plan_lower(self):
+        from .native_family_pose import _joint_groups,_arm_groups,_solve_fk,_feet_geometry,_urdf_visual_boxes,_link_position
+        w,np=self.w,self.w.np;controller=w.walk;clock=float(w.sim.get_world_time());before=self._state()
+        saved=self._controller_snapshot()
+        pose=_JointPose(w,self.human);target_EE=self.target@np.linalg.inv(self.attachment)
+        markers=np.asarray([[0.,0.,0.],[.08,0.,0.],[0.,.08,0.]])
+        def points(matrix):return ((matrix[:3,:3]@markers.T).T+matrix[:3,3]).reshape(-1)
+        face_body=body_forward_measurement(w,self.human,self.names);toward=self.target[:3,3]-self.anchor;toward[1]=0.;toward/=np.linalg.norm(toward)
+        self.toward=toward;self.face_lean=math.atan2(float(np.dot(face_body['torso_up_world'],toward)),float(face_body['torso_up_world'][1]))
+        try:
+            if controller._hand_names[0]!='left_hand' or controller.hand_processed_data.get('left_hand') is None:raise RuntimeError('Native left-hand mocap seed unavailable; no fallback')
+            controller.reset(w.mn.Matrix4(self.human.base_transformation));controller.calculate_stop_pose()
+            controller.calculate_reach_pose(w.mn.Vector3(target_EE[:3,3]),index_hand=0)
+            pose.joints=list(controller.joint_pose);pose.offset=w.mn.Matrix4(controller.obj_transform_offset);pose.base=w.mn.Matrix4(controller.obj_transform_base);pose.apply();self.follow_held()
+            seed=self._state();groups=_joint_groups(self.human,[self.names[n] for n in ('spine1','spine2','spine3')])+_arm_groups(self.human,self.names,'left')
+            neck_seed=_link_position(self.human,self.names['neck']);target=np.r_[points(self.target),neck_seed]
+            # Preserve the one native authored seed's bend while aligning the
+            # actual held rigid-object objective. No invented angle candidates.
+            fit=_solve_fk(pose,groups,lambda:np.r_[points(np.asarray(self.human.ee_transform(0))@self.attachment),_link_position(self.human,self.names['neck'])],target,iterations=80,tolerance=.003)
+            self.follow_held();end=self._state();actual=np.asarray(w.items[self.key].transformation)
+            body=body_forward_measurement(w,self.human,self.names);lean=math.atan2(float(np.dot(body['torso_up_world'],toward)),float(body['torso_up_world'][1]));bend=lean-self.face_lean
+            endpoint=endpoint_measurement(np,actual,self.target,lean,self.face_lean)
+            self._row('PAUSED_ONE_NATIVE_SEED_ONE_HELD_OBJECT_FK',native_seed_calls=1,seed=seed,original=before,endpoint=end,fit=fit,
+                actual_object_transform=actual.tolist(),target_transform=self.target.tolist(),endpoint_metrics=endpoint,
+                face_torso_lean_radians=self.face_lean,endpoint_torso_lean_radians=lean,body=body,physical_floor_y=self.floor_y)
+            if not endpoint['accepted'] or np.max(np.abs(np.asarray(end['base'])-np.asarray(before['base'])))>1e-4:raise RuntimeError('Held table endpoint pose/base/positive5degreebend gate failed')
+            self.bend=end;self.feet_bend=_feet_geometry(self.human,self.names,self.floor_geometry)
+            for i in range(9):
+                state=self._interpolate(self.face,self.bend,i/8.,1.);self._apply(state);self.follow_held();feet=_feet_geometry(self.human,self.names,self.floor_geometry)
+                self._row('PAUSED_FIXED_NINE_BEND_PATH_SAMPLES',fraction=i/8.,feet=feet,body=body_forward_measurement(w,self.human,self.names),
+                    actual_object_transform=np.asarray(w.items[self.key].transformation).tolist())
+                self._verify_feet(feet)
+        except BaseException as failure:
+            self._row('PAUSED_HELD_BEND_PLAN_FAILED',error=repr(failure),actual_state=self._state(),actual_object_transform=np.asarray(w.items[self.key].transformation).tolist(),fallback=False)
+            raise
+        finally:
+            self._restore_planning(before,saved,'PAUSED_HELD_BEND_RESTORE_READBACK');self.follow_held()
+            if float(w.sim.get_world_time())!=clock:raise RuntimeError('Paused held placement planning advanced native time')
+
+    def _verify_feet(self,feet,face=False):
+        for side in ('left','right'):
+            def low(rows):
+                values=[float(r['min_world'][1]) for r in rows if side in r['link']]
+                if not values or not all(math.isfinite(v) for v in values):raise RuntimeError('Actual native foot proxy missing/nonfinite')
+                return min(values)
+            current=low(feet);a,b=(low(self.feet_start),low(self.feet_face)) if face else (low(self.feet_face),low(self.feet_bend))
+            if current<self.floor_y-.005 or current<min(a,b)-.02 or current>max(a,b)+.04:raise RuntimeError('Authored held bend/retract native foot envelope failed')
+
+    def advance(self):
+        from .native_family_livingroom import native_pose_snapshot
+        from .native_family_pose import _feet_geometry
+        w,np=self.w,self.w.np;now=float(w.sim.get_world_time());elapsed=now-self.stage_started;self._verify_previous()
+        if not math.isfinite(elapsed) or elapsed<0:raise RuntimeError('Actual table-placement phase clock moved backwards or nonfinite')
+        if self.stage=='FACE_TABLE':state=self._interpolate(self.start,self.face,elapsed,FACE_SECONDS)
+        elif self.stage=='HELD_BEND_LOWER':state=self._interpolate(self.face,self.bend,elapsed,TRANSPORT_PUTDOWN_SECONDS)
+        elif self.stage=='EMPTY_RETRACT':state=self._interpolate(self.bend,self.face,elapsed,HUMAN_PUTDOWN_RETRACT_SECONDS)
+        else:raise RuntimeError('Unexpected human table-putdown stage')
+        self._apply(state)
+        if not self.released:self.follow_held()
+        else:
+            current=np.asarray(w.items[self.key].transformation,dtype=float)
+            interpolate_rigid_transform(current.tolist(),self.released_transform.tolist(),0.,1.)
+            if int(w.items[self.key].object_id)!=self.native_id or w.grasp(1).is_grasped or np.max(np.abs(current-self.released_transform))>1e-5:raise RuntimeError('Released object moved or changed ID during empty retraction')
+        self.last_actual=native_pose_snapshot(self.human);body=body_forward_measurement(w,self.human,self.names)
+        feet=_feet_geometry(self.human,self.names,self.floor_geometry)
+        anchor_error=float(np.linalg.norm(np.asarray(self.human.base_pos)-self.anchor))
+        toward=self.target[:3,3]-self.anchor;toward[1]=0.;toward/=np.linalg.norm(toward)
+        cosine=float(np.dot(body['forward_world'],toward));lean=math.atan2(float(np.dot(body['torso_up_world'],toward)),float(body['torso_up_world'][1]))
+        self._row(self.stage,elapsed_seconds=elapsed,actual_human=self.last_actual,body=body,actual_object_transform=np.asarray(w.items[self.key].transformation).tolist(),
+            actual_held_native_id=int(w.grasp(1).snap_idx) if w.grasp(1).is_grasped else None,ground_anchor_error_m=anchor_error,feet=feet,
+            body_forward_to_table_cosine=cosine,torso_forward_lean_radians=lean)
+        if not math.isfinite(anchor_error) or anchor_error>1e-4:raise RuntimeError('Human table-putdown moved fixed ground anchor')
+        self._verify_feet(feet,face=self.stage=='FACE_TABLE')
+        if self.stage!='FACE_TABLE':
+            if not math.isfinite(cosine) or cosine<.85:raise RuntimeError('Human turned away from table before release/retraction completed')
+        if self.stage=='FACE_TABLE' and elapsed+1e-9>=FACE_SECONDS:
+            self._plan_lower();self.last_actual=native_pose_snapshot(self.human);self.stage='HELD_BEND_LOWER';self.stage_started=now;self.lower_started=now
+        elif self.stage=='HELD_BEND_LOWER' and elapsed+1e-9>=TRANSPORT_PUTDOWN_SECONDS:
+            endpoint=endpoint_measurement(np,np.asarray(w.items[self.key].transformation),self.target,lean,self.face_lean)
+            self._row('ACTUAL_PRE_RELEASE_ENDPOINT_GATE',endpoint_metrics=endpoint,actual_object_transform=np.asarray(w.items[self.key].transformation).tolist(),target_transform=self.target.tolist())
+            if not endpoint['accepted']:raise RuntimeError('Actual held release endpoint pose/positive5degreebend gate failed')
+            self.lower_finished=now;return 'RELEASE_AND_CHECK_SUPPORT'
+        elif self.stage=='EMPTY_RETRACT' and elapsed+1e-9>=HUMAN_PUTDOWN_RETRACT_SECONDS:return 'DONE'
+        return 'PENDING'
+
+    def begin_empty_retract(self):
+        if self.w.grasp(1).is_grasped:raise RuntimeError('Actual native release required before empty retract')
+        self.released=True;self.released_transform=self.w.np.asarray(self.w.items[self.key].transformation).copy()
+        self.stage='EMPTY_RETRACT';self.stage_started=float(self.w.sim.get_world_time())

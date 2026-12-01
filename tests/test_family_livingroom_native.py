@@ -125,7 +125,7 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
         ref.w.grasp=lambda uid:robot if uid==0 else gm
         ref.w.mn.Matrix4=lambda *columns:np.asarray(columns[0]).copy() if len(columns)==1 else np.column_stack(columns)
         ref.w.mn.Vector4=lambda *values:np.asarray(values)
-        target=np.eye(4);target[:3,3]=[.3,.4,.5];ref.transport_target=lambda job:(target,'work');ref.probe_mode=False
+        target=np.eye(4);target[:3,3]=[-.43,0.,.25];ref.transport_target=lambda job:(target,'work');ref.probe_mode=False
         claim=ref.flow.claim_transport(key,'SupplyItem','robot');ref.flow.ack_grasp(key,'robot',ref.evidence(key,'robot',grasp_verified=True))
         job=dict(key=key,kind='SupplyItem',destination=claim['destination'],phase='carry',held=True)
         ref.begin_transport_putdown(0,job);start=clock[0]
@@ -162,6 +162,8 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
         for bag in BAG_MEMBERS:items[bag].transformation=np.eye(4)
         ref.w.items=items;ref.w.mn=NS(Vector3=Vector,Quaternion=Quaternion,Rad=float,Matrix4=lambda m:np.asarray(m).copy())
         ref.w.bounds=lambda obj:(np.asarray([-.1,0.,-.1]),np.asarray([.1,.1,.1]))
+        ref.w.rotated_bounds=ref.w.bounds;ref.w.centers={'work':np.zeros(3)};ref.w.tops={'work':0.}
+        ref.w.layout=json.loads((ROOT/'benchmark/scenarios/family_travel_livingroom_v3/layout.json').read_text(encoding='utf-8'))
         ref.w.seat_world=np.asarray([0.,0.,0.]);human.base_pos=np.asarray([4.,0.,4.]);human.base_rot=0.
         ref.w.grasp=lambda uid:robot_gm if uid==0 else gm
         ref.flow=LivingRoomFamilyWorkflow();ref.flow.bind_native_ids(ref.initial_ids)
@@ -169,9 +171,9 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
             c=ref.flow.claim_transport(key,kind,'robot');ref.flow.ack_grasp(key,'robot',ref.evidence(key,'robot',grasp_verified=True))
             started=clock[0];clock[0]+=.6
             ref.flow.ack_release(key,'robot',c['destination'],ref.evidence(key,'robot',zone=c['destination'],released=True,hand_empty=True,support_verified=True,support_id=142,
-                putdown_motion_verified=True,putdown_started_native_time_seconds=started,measured_putdown_seconds=.6))
+                putdown_motion_verified=True,putdown_started_native_time_seconds=started,putdown_finished_native_time_seconds=clock[0],measured_putdown_seconds=.6,destination_nonoverlap_verified=True))
         stage('backpack','SupplyBag');stage('reading_book','SupplyItem')
-        ref.jobs={};ref.idle_seated_pose=None;ref.current_seated_cache=None;ref.pose_records=[];ref.packed=set();ref.finished=set();ref.member_ids={b:[] for b in BAG_MEMBERS};ref.work_target=None
+        ref.jobs={};ref.probe_mode=False;ref.idle_seated_pose=None;ref.current_seated_cache=None;ref.pose_records=[];ref.packed=set();ref.finished=set();ref.member_ids={b:[] for b in BAG_MEMBERS};ref.work_target=None
         ref.event=lambda *a,**kw:None;ref.reach=lambda *a:self.fail('Seated work must not call standing pickup reach')
         ref.route=lambda uid,target:trace.append(('route',human.base_pos.tolist(),list(target))) or [np.asarray(target)]
         def move(uid,points):trace.append('navigate_seat');human.base_pos=ref.w.seat_world.copy();points.clear();return True
@@ -227,7 +229,8 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
         self.assertLess(trace.index('seated_fit'),trace.index('native_snap'))
         self.assertEqual(gm.snap_idx,ref.initial_ids['reading_book']);self.assertEqual(job['phase'],'seated_work')
         self.assertEqual(job['hold_started'],clock[0]);self.assertEqual(ref.flow.current_progress()['committed_counts']['backpack'],0)
-        self.assertEqual(ref.flow.current_progress()['slots']['input_slot_0'],'reading_book')
+        self.assertIsNone(ref.flow.current_progress()['slots']['input_slot_0'])
+        self.assertEqual(ref.flow.object_state('reading_book')['held_by'],'human')
         attached=next(r for r in ref.evidence_rows if r.get('stage')=='ACTUAL_SAME_ID_ATTACH_ACK')
         self.assertGreater(attached['table_origin_to_hand_distance_m'],0.)
         self.assertFalse(attached['standing_pick_reach_claimed']);self.assertFalse(attached['physical_contact_validated'])
@@ -269,7 +272,7 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
                 return Quaternion(np.asarray([[c,0.,s],[0.,1.,0.],[-s,0.,c]]))
             def __mul__(self,other):return Quaternion(self.matrix@other.matrix)
             def transform_vector(self,p):return self.matrix@p
-        ref=LivingroomReference.__new__(LivingroomReference)
+        ref=LivingroomReference.__new__(LivingroomReference);ref.probe_mode=False
         lo,hi=np.asarray([-.4,-.25,-.1]),np.asarray([.3,.2,.5])
         keys=list(BAG_MEMBERS)+[key for values in BAG_MEMBERS.values() for key in values]
         items={key:NS(object_id=i,translation=np.asarray([-2.,.5,3.]),rotation=Quaternion()) for i,key in enumerate(keys)}

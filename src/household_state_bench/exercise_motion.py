@@ -14,6 +14,15 @@ PREREQUISITE_FRAMES = (0, 78, 132, 186, 432, 504)
 CONTROL_DT = .1
 
 
+def pose_objective_weights(hand_tolerance, feet_tolerance, body_tolerance=.18):
+    """Equal objective contribution at each unchanged measured error bound."""
+    values=tuple(float(x) for x in (hand_tolerance,feet_tolerance,body_tolerance))
+    if not all(math.isfinite(x) and x>0 for x in values):
+        raise ValueError('Positive finite pose tolerances required')
+    scale=4.*values[0]
+    return dict(hands=scale/values[0],feet=scale/values[1],body=scale/values[2])
+
+
 def empty_hand_targets(initial_native, source_initial, source_current, rotation):
     """Retain actual native rest hands, replay original empty-hand displacement."""
     import numpy as np
@@ -143,6 +152,7 @@ class NativeDeadliftRetarget:
         if not 0 < self.hand_tolerance <= .075 or not 0 < self.feet_tolerance <= .05 or not 1 <= iterations <= 80:
             raise ValueError("Predeclare conservative fit limits")
         self.iterations = int(iterations)
+        self.objective_weights=pose_objective_weights(self.hand_tolerance,self.feet_tolerance)
         self.original = (list(human.sim_obj.joint_positions), mn.Matrix4(human.offset_transform),
                          mn.Matrix4(human.base_transformation))
         self.joints, self.offset, self.base = self.original
@@ -215,12 +225,12 @@ class NativeDeadliftRetarget:
         def measured():
             feet = [_link_position(self.human, self.names[x]) for x in ('left_ankle', 'right_ankle', 'left_foot', 'right_foot')]
             body = [_link_position(self.human, self.names[x]) for x in ('left_knee', 'right_knee', 'spine3', 'neck', 'head')]
-            values = [np.asarray(feet).reshape(-1)*3., np.asarray(body).reshape(-1)*.65]
+            values = [np.asarray(feet).reshape(-1)*self.objective_weights['feet'], np.asarray(body).reshape(-1)*self.objective_weights['body']]
             if targets['hands'] is not None:
                 values.append(np.asarray([self.human.ee_transform(i).translation for i in (0, 1)]).reshape(-1)*4.)
             return np.concatenate(values)
-        desired = [np.asarray(self.initial_feet).reshape(-1)*3.,
-                   np.asarray([targets[x] for x in ('left_knee', 'right_knee', 'spine3', 'neck', 'head')]).reshape(-1)*.65]
+        desired = [np.asarray(self.initial_feet).reshape(-1)*self.objective_weights['feet'],
+                   np.asarray([targets[x] for x in ('left_knee', 'right_knee', 'spine3', 'neck', 'head')]).reshape(-1)*self.objective_weights['body']]
         if targets['hands'] is not None: desired.append(targets['hands'].reshape(-1)*4.)
         fit = _solve_fk(self, self.groups, measured, np.concatenate(desired), iterations=self.iterations, tolerance=.015)
         quaternions = np.asarray(self.joints).reshape(-1, 4)
@@ -245,7 +255,7 @@ class NativeDeadliftRetarget:
                'body_target_errors_m': body_errors, 'native_pose_verified': bool(hands_ok and feet_ok and max(body_errors.values()) <= .18),
                'feet_verified': bool(feet_ok), 'bilateral_grip_verified': bool(hands_ok and len(hand_errors) == 2 and (sample['held'] or sample['phase'] in ('grip','release'))),
                'hands_target_profile': 'EXACT_AUTHORED_BAR_GRIPS' if sample['held'] or sample['phase'] in ('grip','release') else 'ORIGINAL_HAND_PATH_NATIVE_REST_OFFSET_FADES_TO_SHAFT',
-               'solver': fit, 'native_joint_positions': list(self.joints), 'root_matrix_columns': [list(x) for x in self.base],
+               'solver': fit, 'objective_weights':dict(self.objective_weights), 'native_joint_positions': list(self.joints), 'root_matrix_columns': [list(x) for x in self.base],
                'kinematic_authored_not_mocap': True, 'force_balance_or_dual_physical_contact_validated': False}
         self.history.append(row)
         if strict and not row['native_pose_verified']:
@@ -270,9 +280,9 @@ class NativeDeadliftRetarget:
         def measure():
             feet=[_link_position(self.human,self.names[x]) for x in ('left_ankle','right_ankle','left_foot','right_foot')]
             hands=[self.human.ee_transform(i).translation for i in (0,1)]
-            return np.r_[np.asarray(feet).reshape(-1)*3.,np.asarray(hands).reshape(-1)*4.,
+            return np.r_[np.asarray(feet).reshape(-1)*self.objective_weights['feet'],np.asarray(hands).reshape(-1)*4.,
                          _link_position(self.human,self.names['head'])*.4]
-        desired=np.r_[np.asarray(self.initial_feet).reshape(-1)*3.,targets.reshape(-1)*4.,head_target*.4]
+        desired=np.r_[np.asarray(self.initial_feet).reshape(-1)*self.objective_weights['feet'],targets.reshape(-1)*4.,head_target*.4]
         fit=_solve_fk(self,self.groups,measure,desired,iterations=self.iterations,tolerance=.015)
         hands=np.asarray([self.human.ee_transform(i).translation for i in (0,1)])
         errors=np.linalg.norm(hands-targets,axis=1)

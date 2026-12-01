@@ -19,3 +19,14 @@ class EmptyHands(unittest.TestCase):
         for r in (np.eye(3)*2,np.eye(3)*np.nan):
             with self.assertRaises(ValueError):empty_hand_targets([[0,0,0]]*2,[[0,0,0]]*2,[[0,0,0]]*2,r)
 if __name__=='__main__':unittest.main()
+
+
+class PoseResidualNormalization(unittest.TestCase):
+    def test_same_fraction_of_each_native_gate_has_equal_objective_scale(self):
+        from household_state_bench.exercise_motion import pose_objective_weights
+        w=pose_objective_weights(.065,.045)
+        for f in (.1,.5,1.):
+            self.assertAlmostEqual(w['hands']*.065*f,w['feet']*.045*f)
+            self.assertAlmostEqual(w['hands']*.065*f,w['body']*.18*f)
+        for value in (0.,-1.,float('nan'),float('inf')):
+            with self.assertRaises(ValueError):pose_objective_weights(value,.045)

@@ -17,6 +17,9 @@ The current authored corrections are:
   the actual feet and unchanged navmesh base;
 - retain the original source hand path with a native-rest correction that fades
   to zero at the original shaft anchors;
+- scale pose-fitting residuals by their existing hand/foot/body tolerances, so
+  equal fractions of each gate receive equal objective weight; all measured
+  acceptance limits remain unchanged;
 - face actual manipulation targets, use bounded native arm FK, explicitly lift
   held equipment, and check the complete retained bar's sampled carry sweep;
 - use one frozen detour around the occupied lift area; reuse its actually

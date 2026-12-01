@@ -33,6 +33,7 @@ def main():
     parser.add_argument('--protocol-version',default='v3',choices=['v3'])
     parser.add_argument('--max-decisions',type=int,default=64)
     parser.add_argument('--teacher-perturbation',default='none',choices=['none','duplicate_first_supply_once'])
+    parser.add_argument('--wait-for-gpu0',action='store_true',help='Wait on the shared kernel lock before any native import or seed claim')
     args = parser.parse_args()
     if args.tool_geometry_qa and not args.setup_only:
         raise ValueError('Geometry QA is a setup-only engineering probe, never a task rollout')
@@ -62,7 +63,8 @@ def main():
     # a fresh launch after the current owner has completed.
     lock = (records / 'pro6000_gpu0.lock').open('a+')
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if args.wait_for_gpu0:print('WAITING_FOR_SHARED_GPU0_KERNEL_LOCK_BEFORE_NATIVE_IMPORT',flush=True)
+        fcntl.flock(lock, fcntl.LOCK_EX | (0 if args.wait_for_gpu0 else fcntl.LOCK_NB))
     except BlockingIOError:
         raise RuntimeError('A coordinated GPU0 group already owns the kernel lock')
     gpu = subprocess.check_output(['nvidia-smi', '-i', '0', '--query-gpu=uuid,memory.free',

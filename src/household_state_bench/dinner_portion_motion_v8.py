@@ -295,14 +295,27 @@ def set_ladle_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manager,
     right=_v3(legacy._right_axis(human));provisional.restore()
     left=_add(_add(center,_mul(right,-.18)),(0.,.055,0.))
     initial=portion_grip_geometry(dip,right);first=None
+    # As in the validated v7 stir helper, orient the shared reach around the
+    # actual two hand targets, not the soup/serving-opening midpoint. This only
+    # chooses the reach-facing yaw; the caller must first approach the station.
+    reach_center=_mul(_add(left,initial['right']),.5)
+    initial_base_position=_v3(human.base_pos)
     try:
-        first=legacy._merge_pose(env,center,[left,initial['right']],human_uid=human_uid,face_target=True,correction_rounds=4)
+        first=legacy._merge_pose(env,reach_center,[left,initial['right']],human_uid=human_uid,face_target=True,correction_rounds=4)
         fixed_base=_matrix_snapshot(first.base);fixed_offset=_matrix_snapshot(first.offset)
         frames=[];receipts=[];geometries=[];fingers=[]
-        for target in targets:
+        for key_index,target in enumerate(targets):
             geometry=portion_grip_geometry(target['bowl_world'],right,tilt_radians=target['tilt_radians'])
             first.base=_matrix_from_snapshot(mn,fixed_base);first.offset=_matrix_from_snapshot(mn,fixed_offset);first.apply()
             receipt=_refine_right_wrist(first,geometry['right'],geometry['wrist_rotation'],first.details['chain_info'])
+            receipt.update(keyframe_index=key_index,keyframe_phase=target['phase'],
+                target_right_wrist_world=list(geometry['right']),target_left_wrist_world=list(left),
+                target_ladle_bowl_world=list(target['bowl_world']),target_tilt_radians=target['tilt_radians'],
+                actual_hand_world=[list(_v3(p))for p in legacy._measure_hands(human)],
+                actual_human_base_position=list(_v3(human.base_pos)),
+                initial_human_base_position=list(initial_base_position),reach_facing_target_world=list(reach_center),
+                fixed_base_columns=[list(column)for column in fixed_base],
+                root_policy='CALLER_APPROACHED_CURRENT_NATIVE_POSITION_WITH_FIXED_REACH_FACING_NO_TRANSLATION')
             values,fingers=_finger_curl(first.joints,human.sim_obj,legacy._quaternion_increment)
             if receipt['final_position_error_m']>.060:
                 raise RuntimeError('Native portion keyframe wrist target exceeds60mm: '+str(receipt))
@@ -315,7 +328,11 @@ def set_ladle_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manager,
         if abs(float(sim.get_world_time())-now)>1e-7:raise RuntimeError('Portion IK construction advanced native time')
         return LadlePortionPose(env,first,pot,ladle,bowl,soup,grasp_manager,tuple(frames),tuple(geometries),starts,
             left,right,now,keep,ladle_frame,soup_frame,bowl_frame,triangles,opening,
-            dict(ladle=ladle_receipt,soup=soup_receipt,bowl=bowl_receipt,opening=opening_receipt),fixed_base,fixed_offset,
+            dict(ladle=ladle_receipt,soup=soup_receipt,bowl=bowl_receipt,opening=opening_receipt,
+                 preparation=dict(initial_human_base_position=list(initial_base_position),
+                     reach_facing_target_world=list(reach_center),left_target_world=list(left),
+                     initial_right_wrist_target_world=list(initial['right']),
+                     root_position_owned_by_caller=True)),fixed_base,fixed_offset,
             tuple(fingers),tuple(receipts),cycle_seconds,cycles)
     except BaseException:
         if first is not None:first.restore()

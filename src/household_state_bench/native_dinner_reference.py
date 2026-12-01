@@ -86,6 +86,7 @@ def _execute(args):
     locomotion_records=[]
     handoff_records=[]
     portion_pose=None
+    portion_approach_points=None
     portion_records=[]
     bowl_visual=None
     writer = None
@@ -366,6 +367,18 @@ def _execute(args):
         write('initial_ingredient_clearance.json',dict(pairs=clearances,conservative_world_aabb=True))
         if not all(x['separated']for x in clearances):
             raise RuntimeError('V5 ingredient source placements overlap: '+str([x for x in clearances if not x['separated']]))
+    def portion_stance(name):
+        a=np.asarray(pot.translation,dtype=float);b=np.asarray(objects[name].translation,dtype=float)
+        center=(a+b)*.5;direction=b-a
+        normal=np.asarray([-direction[2],0.,direction[0]])
+        normal/=np.linalg.norm(normal[[0,2]])
+        if np.dot(normal[[0,2]],(input_p-center)[[0,2]])<0:normal=-normal
+        desired=center+normal*.55;desired[1]=.18
+        snapped=np.asarray(sim.pathfinder.snap_point(mn.Vector3(desired)),dtype=float)
+        if not np.isfinite(snapped).all()or np.linalg.norm((snapped-desired)[[0,2]])>.20:
+            raise RuntimeError('Public serving stance has no nearby native navmesh support')
+        return snapped
+
     for uid,home in [(0,[-10.4,.18,-2.7]),(1,[-11.8,.18,-1.3])]:
         agent=sim.agents_mgr[uid].articulated_agent
         agent.base_pos=sim.pathfinder.snap_point(mn.Vector3(home));agent.update()
@@ -407,8 +420,21 @@ def _execute(args):
             visual_stage='filled_engineering_geometry_only_no_semantic_progress',model_requests=0))
         if soups:
             from .dinner_portion_motion_v8 import set_ladle_portion_pose
+            transform=board_rec.get_global_transform(sim)
+            corners=[list(transform.transform_point(mn.Vector3(x,y,z)))for x in(board_rec.bounds.min[0],board_rec.bounds.max[0])
+                for y in(board_rec.bounds.min[1],board_rec.bounds.max[1])for z in(board_rec.bounds.min[2],board_rec.bounds.max[2])]
+            placements={key:dict(position=list(objects[key].translation),
+                supported=bool(SimBasedPredicates.is_on_top(sim,[objects[key].handle],[board_f['handle']]).is_satisfied),
+                public_stance=list(portion_stance(key)))for key in soup_bowls}
+            write('initial_soup_bowl_placement.json',dict(bowls=placements,serving_receptacle=board_rec.unique_name,
+                serving_receptacle_world_corners=corners,serving_native_handle=board_f['handle']))
+            if not all(x['supported']for x in placements.values()):raise RuntimeError('Initial soup bowls lack actual counter support')
             probes={}
             for key in soup_bowls:
+                # Authoring-only initial placement. Full runs walk this same
+                # public navmesh stance; they never teleport at portion start.
+                human=sim.agents_mgr[1].articulated_agent
+                human.base_pos=mn.Vector3(portion_stance(key));human.update()
                 select_tool_hand()
                 probe=set_ladle_portion_pose(env,pot,ladle,objects[key],float(sim.get_world_time()),tool_grasp,
                     soup_object=pot_food.props[0][0],cycle_seconds=6.,cycles=2)
@@ -421,6 +447,7 @@ def _execute(args):
                 tool_grasp.desnap(force=True);probe.restore();ladle.transformation=ladle_rest;restore_transport_hand()
             write('portion_setup_geometry.json',dict(scope='SETUP_NATIVE_MOTION_PROBE_NOT_TASK_OR_MODEL',
                 model_requests=0,physics_steps=242,probes=probes,
+                setup_initial_pose_placement=True,full_reference_uses_actual_navmesh_walk=True,
                 initial_bowl_support={key:bool(SimBasedPredicates.is_on_top(sim,[objects[key].handle],[board_f['handle']]).is_satisfied)for key in soup_bowls}))
             if not all(x['positive_samples_all_valid']and x['final']['scoop_count']==2 and x['final']['pour_count']==2 for x in probes.values()):
                 raise RuntimeError('Bounded native portion probe failed actual trajectory or two dip/pour crossings')
@@ -442,7 +469,7 @@ def _execute(args):
             return set_raised_chop_pose(env,obj,cutting,food_position=target)
         return set_chop_work_pose(env,obj,cutting,food_position=target)
     def on_event(event):
-        nonlocal pose,stir_pose,portion_pose
+        nonlocal pose,stir_pose,portion_pose,portion_approach_points
         events.append(event)
         if event['type']=='transport_requested':
             pending_requests.append(event)
@@ -524,6 +551,7 @@ def _execute(args):
                 native_time_seconds=float(sim.get_world_time()),audit=portion_pose.audit()))
             if tool_grasp.is_grasped and tool_grasp.snap_idx==ladle.object_id:tool_grasp.desnap(force=True)
             portion_pose.restore();portion_pose=None;ladle.transformation=ladle_rest;restore_transport_hand()
+            portion_approach_points=None
         elif (event['type']=='transport_finished' and event.get('succeeded') is True
               and event.get('object_id')=='meal_pot' and event.get('destination')=='dining_table'):
             pot_food.set_stage('served')
@@ -752,13 +780,37 @@ def _execute(args):
             portion_motion_valid=audit.get('portion_motion_valid')is True)
 
     def update_portion_pose():
-        nonlocal portion_pose
+        nonlocal portion_pose,portion_approach_points
         if not soups or workflow.portioning_bowl is None:return
         name=workflow.portioning_bowl
         if portion_pose is None:
             if 1 in jobs or any(e['actor']=='human'for e in pending_requests):return
             if pose is not None or stir_pose is not None or tool_grasp.is_grasped:
                 raise RuntimeError('Portioning requires the released cooking tool and an idle human')
+            human=sim.agents_mgr[1].articulated_agent
+            if portion_approach_points is None:
+                path=habitat_sim.ShortestPath()
+                path.requested_start=sim.pathfinder.snap_point(human.base_pos)
+                path.requested_end=mn.Vector3(portion_stance(name))
+                if not sim.pathfinder.find_path(path):raise RuntimeError('No native path to shared serving stance')
+                portion_approach_points=[np.asarray(p,dtype=float)for p in path.points][1:]
+                events.append(dict(type='native_portion_approach',object_id=name,tick=tick,
+                    destination=list(path.requested_end),actor='human',private_reference_execution=True))
+            previous=np.asarray(human.base_pos,dtype=float).copy();current=previous.copy()
+            from .dinner_locomotion_v7 import bounded_heading,wrapped_angle
+            while portion_approach_points and np.linalg.norm((portion_approach_points[0]-current)[[0,2]])<=.001:
+                current=portion_approach_points.pop(0)
+            if portion_approach_points:
+                delta=portion_approach_points[0]-current;distance=float(np.linalg.norm(delta))
+                desired=math.atan2(-float(delta[2]),float(delta[0]))
+                human.base_rot=bounded_heading(float(human.base_rot),desired,dt,max_yaw_rate=math.pi/2)
+                if abs(wrapped_angle(desired-float(human.base_rot)))<math.radians(12):
+                    if distance<=.85*dt:current=portion_approach_points.pop(0)
+                    else:current+=delta*(.85*dt/distance)
+            human.base_pos=mn.Vector3(current);human.update()
+            locomotion.step(1,previous,current,dt,carrying=False)
+            if portion_approach_points:return
+            locomotion.stop(1,carrying=False)
             select_tool_hand()
             from .dinner_portion_motion_v8 import set_ladle_portion_pose
             now=float(sim.get_world_time())
@@ -785,7 +837,7 @@ def _execute(args):
             native_time_seconds=float(sim.get_world_time()),audit=audit))
 
     def commit_ready_portion():
-        nonlocal portion_pose
+        nonlocal portion_pose,portion_approach_points
         if not soups or not workflow.portion_ready:return
         name=workflow.portioning_bowl
         if portion_pose is None:raise RuntimeError('Portion completion has no actual ladle motion')
@@ -793,6 +845,7 @@ def _execute(args):
         if int(audit['scoop_count'])<2 or int(audit['pour_count'])<2 or not native_bowl_filled(name):
             raise RuntimeError('Portion completion lacks two actual dips/pours and observed filled bowl')
         tool_grasp.desnap(force=True);portion_pose.restore();portion_pose=None
+        portion_approach_points=None
         ladle.transformation=ladle_rest;restore_transport_hand()
         proof.update(at_station=proof['human_at_station'],portion_motion_verified=audit['portion_motion_valid'],
             native_fill_observed=native_bowl_filled(name),ladle_released=not tool_grasp.is_grasped,

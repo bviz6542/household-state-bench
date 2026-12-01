@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from .family_livingroom_config import PACK_VISIBLE_HOLD_SECONDS,PACK_LOWER_SECONDS
 from .native_family_pose import SeatedPose
 
-PROFILE='R7_HEAD_FACE_PROXY_RIGHT_RIM_LEFT_AIR_THEN_LOWER'
+PROFILE='R8_ONE_COMMON_SPINE_BILATERAL_FIT_THEN_GAZE_AIR_LOWER'
 FACE_COSINE_MIN=.94
 AIR_GAP_MIN_M=.03
 AIR_CLEARANCE_M=.12
@@ -62,6 +62,56 @@ def facial_axis_from_urdf(path):
     return dict(local_face_forward=[mid[0]/norm,0.,mid[2]/norm],local_eye_mid=mid,
         definition='URDF eye-mid XZ projection; head-local +Y declared up; signed, no target-directed sign flip',
         urdf_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),eyeball_optics_validated=False)
+
+
+def refine_seated_bilateral(pose):
+    """One uniform 6D solve: common torso and both arms, fixed seat/root/legs.
+
+    This is applied to every newly constructed bag AIR pose before head gaze.
+    No target adjustment, alternate seed, additional attempts or relaxed gate.
+    """
+    from .native_family_pose import _joint_groups,_arm_groups,_solve_fk
+    from .native_family_livingroom import native_pose_snapshot,compare_native_pose
+    w,np=pose.world,pose.world.np;clock=float(w.sim.get_world_time())
+    required=('spine1','spine2','spine3')
+    if any(name not in pose.names for name in required):raise RuntimeError('Actual three native common-spine joints required')
+    groups=_joint_groups(pose.human,[pose.names[name] for name in required])+_arm_groups(pose.human,pose.names,'left')+_arm_groups(pose.human,pose.names,'right')
+    before=native_pose_snapshot(pose.human);before_root=np.asarray(pose.human.sim_obj.transformation,dtype=float).copy();before_audit=SeatedPose.audit(pose)
+    target=np.concatenate([np.asarray(t,dtype=float) for t in pose.hand_targets])
+    measure=lambda:np.concatenate([np.asarray(pose.human.ee_transform(i).translation,dtype=float) for i in (0,1)])
+    w.append_evidence('visual_pose_construction.jsonl',dict(stage='ONE_COMMON_SPINE_BILATERAL_6D_BEGIN',profile=PROFILE,bag=pose.bag,tick=w.tick,
+        actual_before=before,before_audit=before_audit,allowed_native_joint_groups=groups,target_hand_world=[list(t) for t in pose.hand_targets],iteration_cap=65,bounded_call_count=1))
+    try:fit=_solve_fk(pose,groups,measure,target,iterations=65,tolerance=.012)
+    except BaseException as failure:
+        row=dict(stage='COMMON_SPINE_BILATERAL_SOLVER_ERROR',bag=pose.bag,tick=w.tick,error=repr(failure),bounded_call_count=1,retry=False)
+        try:row.update(actual_after=native_pose_snapshot(pose.human),actual_after_audit=SeatedPose.audit(pose))
+        except BaseException as read_error:row['failure_measurement_error']=repr(read_error)
+        w.append_evidence('visual_pose_construction.jsonl',row)
+        raise
+    after=native_pose_snapshot(pose.human);masked=deepcopy(after)
+    for group in groups:
+        start,count=group['start'],group['count'];masked['joints'][start:start+count]=before['joints'][start:start+count]
+    outside=compare_native_pose(before,masked);after_audit=SeatedPose.audit(pose)
+    def error(a,b):
+        a,b=np.asarray(a,dtype=float),np.asarray(b,dtype=float)
+        if a.shape!=b.shape or not a.size or not np.isfinite(a).all() or not np.isfinite(b).all():return None
+        return float(np.max(np.abs(a-b)))
+    def feet(audit):
+        return [r['min_world']+r['max_world'] for r in sorted(audit['foot_visual_world_bounds'],key=lambda r:r['link'])]
+    root_error=error(before_root,np.asarray(pose.human.sim_obj.transformation));pelvis_error=error(before_audit['pelvis_world'],after_audit['pelvis_world'])
+    foot_error=error(feet(before_audit),feet(after_audit))
+    gates=dict(native_readback_valid=compare_native_pose(after,after)['static_hold_verified'],outside_allowed_joints_unchanged=outside['static_hold_verified'],root_unchanged=root_error is not None and root_error<=MOTION_TOLERANCE,
+        pelvis_unchanged=pelvis_error is not None and pelvis_error<=MOTION_TOLERANCE,foot_geometry_unchanged=foot_error is not None and foot_error<=MOTION_TOLERANCE,
+        seated_hand_lowerbody_feet_fit=bool(after_audit['packing_work_pose_fit']),native_time_unchanged=float(w.sim.get_world_time())==clock)
+    row=dict(stage='ONE_COMMON_SPINE_BILATERAL_6D_AIR_REFINEMENT',profile=PROFILE,bag=pose.bag,tick=w.tick,native_time_seconds=clock,
+        target_hand_world=[list(t) for t in pose.hand_targets],allowed_native_joint_groups=groups,bounded_call_count=1,iteration_cap=65,fit=fit,
+        actual_before=before,actual_after=after,outside_allowed_joint_comparison=outside,before_audit=before_audit,after_audit=after_audit,
+        root_error=root_error,pelvis_error=pelvis_error,foot_geometry_error=foot_error,subpredicates=gates,accepted=all(gates.values()),
+        target_or_seat_changed=False,fallback_or_seed_search=False)
+    w.append_evidence('visual_pose_construction.jsonl',row)
+    if not all(gates.values()):raise RuntimeError('One common-spine bilateral fit failed unchanged seat/leg/root/hand gates')
+    pose.fitting.append(dict(fit,stage='common_spine_bilateral_air_fit',iteration_cap=65,allowed_joint_names=[g['name'] for g in groups]))
+    return row
 
 
 class VisualSeatedPose(SeatedPose):
@@ -178,6 +228,7 @@ def create_visual_pose(world,bag,targets):
     pose.face_axis=facial_axis_from_urdf(w.runtime['humanoid_urdf'])
     required=('neck','head','left_eye_smplhf','right_eye_smplhf')
     if any(n not in pose.names for n in required):raise RuntimeError('Actual native neck/head/eye FK landmarks unavailable')
+    refine_seated_bilateral(pose)
     # Aim only neck/head. The same authored facial-forward proxy is actuated and
     # measured; the 27-degree-up head->eye vector remains diagnostic only.
     head_groups=_joint_groups(pose.human,[pose.names['neck'],pose.names['head']])

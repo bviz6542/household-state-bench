@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 from types import SimpleNamespace as NS
 import unittest
+from unittest.mock import patch
 import uuid
 
 import numpy as np
@@ -14,7 +15,7 @@ from household_state_bench.native_family_livingroom import FamilyLivingroomWorld
 from household_state_bench.family_qwen_policy import feedback_prompt
 from household_state_bench.family_workflow import BAG_MEMBERS
 from household_state_bench.family_livingroom_workflow import LivingRoomFamilyWorkflow
-from household_state_bench.native_family_livingroom_visual import visual_targets,facial_axis_from_urdf,slerp,smooth_fraction,VisualSeatedPose
+from household_state_bench.native_family_livingroom_visual import visual_targets,facial_axis_from_urdf,slerp,smooth_fraction,VisualSeatedPose,refine_seated_bilateral
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -28,6 +29,54 @@ def fixture():
 
 
 class LivingroomAdapterBoundaries(unittest.TestCase):
+    def bilateral_fixture(self):
+        names=['spine1','spine2','spine3','left_collar','left_shoulder','left_elbow','left_wrist',
+            'right_collar','right_shoulder','right_elbow','right_wrist','left_hip','neck']
+        q=np.tile([0.,0.,0.,1.],len(names));rows=[];state={'hands':[np.asarray([1.,1.,1.]),np.asarray([2.,2.,2.])]}
+        sim_obj=NS(object_id=77,joint_positions=q.copy(),transformation=np.eye(4),get_link_ids=lambda:list(range(len(names))),get_link_num_joint_pos=lambda i:4,
+            get_link_joint_pos_offset=lambda i:i*4,get_link_name=lambda i:names[i])
+        human=NS(sim_obj=sim_obj,offset_transform=np.eye(4),base_transformation=np.eye(4),ee_transform=lambda i:NS(translation=state['hands'][i]))
+        world=NS(np=np,tick=1,sim=NS(get_world_time=lambda:0.),append_evidence=lambda name,row:rows.append(row))
+        pose=NS(world=world,human=human,names={n:i for i,n in enumerate(names)},bag='test_bag',hand_targets=[np.asarray([1.,.9,1.]),np.asarray([2.,1.9,2.])],fitting=[])
+        audit=dict(packing_work_pose_fit=True,pelvis_world=[0.,.6,0.],foot_visual_world_bounds=[dict(link='left_foot',min_world=[0.,0.,0.],max_world=[.1,.02,.1]),dict(link='right_foot',min_world=[.2,0.,0.],max_world=[.3,.02,.1])])
+        def solve(p,groups,measure,target,**kwargs):
+            self.assertEqual(len(groups),11);self.assertEqual(kwargs['iterations'],65);self.assertEqual(kwargs['tolerance'],.012);self.assertEqual(measure().shape,(6,))
+            np.testing.assert_array_equal(target,np.concatenate(pose.hand_targets))
+            sim_obj.joint_positions[:4]=[np.sin(.01),0.,0.,np.cos(.01)];state['hands']=[t.copy() for t in pose.hand_targets]
+            return dict(method='SYNTHETIC_CONTRACT_ONLY',iterations=2,initial_error_m=.2,final_error_m=0.)
+        return pose,rows,audit,solve
+
+    def test_r8_one_uniform_bilateral_solve_preserves_nonallowed_joints_and_seat(self):
+        pose,rows,audit,solve=self.bilateral_fixture()
+        with patch('household_state_bench.native_family_pose._solve_fk',side_effect=solve) as solver,patch('household_state_bench.native_family_pose.SeatedPose.audit',side_effect=[audit,audit]):
+            row=refine_seated_bilateral(pose)
+        self.assertEqual(solver.call_count,1);self.assertTrue(row['accepted']);self.assertEqual(row['bounded_call_count'],1)
+        self.assertEqual(row['root_error'],0.);self.assertEqual(row['foot_geometry_error'],0.);self.assertEqual(len(pose.fitting),1)
+        self.assertEqual(rows[-1]['stage'],'ONE_COMMON_SPINE_BILATERAL_6D_AIR_REFINEMENT')
+
+    def test_r8_unallowed_native_joint_change_rejected_and_persisted_without_retry(self):
+        pose,rows,audit,solve=self.bilateral_fixture()
+        def illegal(*args,**kwargs):
+            result=solve(*args,**kwargs);start=pose.names['neck']*4;pose.human.sim_obj.joint_positions[start:start+4]=[0.,np.sin(.01),0.,np.cos(.01)];return result
+        with patch('household_state_bench.native_family_pose._solve_fk',side_effect=illegal) as solver,patch('household_state_bench.native_family_pose.SeatedPose.audit',side_effect=[audit,audit]):
+            with self.assertRaisesRegex(RuntimeError,'unchanged seat/leg/root/hand'):refine_seated_bilateral(pose)
+        self.assertEqual(solver.call_count,1);self.assertFalse(rows[-1]['accepted']);self.assertFalse(rows[-1]['subpredicates']['outside_allowed_joints_unchanged'])
+        self.assertEqual(pose.fitting,[])
+
+    def test_r8_actual_root_or_foot_geometry_motion_rejected_at_original_tolerance(self):
+        for changed in ('root','foot'):
+            with self.subTest(changed=changed):
+                pose,rows,audit,solve=self.bilateral_fixture();post=json.loads(json.dumps(audit))
+                def altered(*args,**kwargs):
+                    result=solve(*args,**kwargs)
+                    if changed=='root':pose.human.sim_obj.transformation[0,3]=.001
+                    else:post['foot_visual_world_bounds'][0]['min_world'][1]=.001
+                    return result
+                with patch('household_state_bench.native_family_pose._solve_fk',side_effect=altered) as solver,patch('household_state_bench.native_family_pose.SeatedPose.audit',side_effect=[audit,post]):
+                    with self.assertRaises(RuntimeError):refine_seated_bilateral(pose)
+                self.assertEqual(solver.call_count,1);self.assertFalse(rows[-1]['accepted'])
+                self.assertFalse(rows[-1]['subpredicates']['root_unchanged' if changed=='root' else 'foot_geometry_unchanged'])
+
     def test_r7_air_targets_clear_all_assigned_items_and_face_axis_is_not_legacy_up_vector(self):
         targets=visual_targets([-.4,.2,-.2],[.4,.6,.2],[.10,.25,.16])
         for height in (.10,.25,.16):self.assertGreaterEqual(targets['air'][1]-height-.6,.119999)

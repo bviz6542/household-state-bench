@@ -76,7 +76,11 @@ def table_candidates(table_world_corners,nominal_world,payload_world_offsets,occ
         lower,upper=(_vector(p,2,'occupied bound')for p in bounds)
         _need(all(a<=b for a,b in zip(lower,upper)),'occupied lower bounds exceed upper bounds')
         occupied.append((lower,upper))
-    minimum=tuple(min(p[i]for p in hull)for i in range(2));maximum=tuple(max(p[i]for p in hull)for i in range(2))
+    # Sample usable object-origin intervals, including their narrow edge strips.
+    # The unchanged convex-hull test below still rejects rotated-table overhang.
+    minimum=tuple(min(p[i]for p in hull)-min(p[axis]for p in offsets)+margin for i,axis in enumerate((0,2)))
+    maximum=tuple(max(p[i]for p in hull)-max(p[axis]for p in offsets)-margin for i,axis in enumerate((0,2)))
+    if any(lo>hi for lo,hi in zip(minimum,maximum)):return []
     axes=[[(lo+hi)/2]if grid_size==1 else[lo+(hi-lo)*i/(grid_size-1)for i in range(grid_size)]
           for lo,hi in zip(minimum,maximum)]
     centers=[(nominal[0],nominal[2])]+[(x,z)for z in axes[1]for x in axes[0]]

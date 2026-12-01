@@ -111,3 +111,11 @@ padding for other active destinations. The final check still uses the actual
 released geometry and12mm clearance; it does not move the released bowl or
 accept the planned footprint as observed evidence. This is conservative skill
 planning, with success still conditional on a fresh native two-bowl check.
+
+Placement23 found zero candidates before lowering either bowl, so full111 also
+did not launch. Its recorded geometry exposed a sampling gap: the grid spanned
+the whole tabletop and skipped the narrow usable edge strips after subtracting
+payload size and clearance. With identical recorded geometry and margins, a
+CPU check found14 valid edge centres. The grid now spans the feasible **object
+centre** intervals, retaining the same hull, occupancy and clearance checks.
+The next two-bowl native probe must still establish actual placement success.

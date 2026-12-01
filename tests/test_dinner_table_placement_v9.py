@@ -80,6 +80,30 @@ class SharedTablePlacementTests(unittest.TestCase):
         self.assertEqual(result,table_candidates(table,(.4,.9,0.),payload,renamed))
         self.assertEqual(occupied,before)
 
+    def test_observed_thin_edge_strips_are_sampled_and_can_reserve_two_slots(self):
+        # Probe23 table/rotation-envelope dimensions. Extending the observed
+        # napkin X range over the whole depth is a conservative synthetic strip,
+        # not a claim that every actual object/actor/navigation constraint fits.
+        table=[[x,y,z]for x in(-7.6216397285,-5.9988398552)for y in(.8,.85)
+               for z in(-8.1267490387,-7.2151494026)]
+        radius=.16742758;payload=box(radius,radius,radius)
+        occupied=[dict(key='observed_napkin_x_full_depth_test_strip',
+            bounds=[[-7.18524,-8.1267490387],[-6.43524,-7.2151494026]])]
+        nominal=[-6.81023979185,.9,-7.67094922065]
+        first=table_candidates(table,nominal,payload,occupied,margin_m=.04)
+        self.assertTrue(first);self.assertLessEqual(len(first),50)
+        self.assertTrue(any(abs(row['position'][0]-(-7.4142121485))<1e-8 for row in first))
+        self.assertTrue(any(abs(row['position'][0]-(-6.2062674352))<1e-8 for row in first))
+        selected=first[0];lo,hi=selected['footprint_bounds']
+        reserved=dict(key='other_bowl_job',bounds=[[v-.025 for v in lo],[v+.025 for v in hi]])
+        second=table_candidates(table,selected['position'],payload,occupied+[reserved],margin_m=.04)
+        self.assertTrue(second)
+        self.assertNotIn(selected['position'],[row['position']for row in second])
+        for row in second:
+            lower,upper=row['footprint_bounds'];rlo,rhi=reserved['bounds']
+            gap=max(rlo[0]-upper[0],lower[0]-rhi[0],rlo[1]-upper[1],lower[1]-rhi[1])
+            self.assertGreaterEqual(gap,.04-1e-9)
+
     def test_exact_margin_is_allowed_but_one_mm_less_is_rejected(self):
         table=box(1.,.02,1.);payload=box(.1,.04,.1)
         at_edge=table_candidates(table,(.888,.9,0.),payload,[],grid_size=1)

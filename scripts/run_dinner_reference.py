@@ -11,6 +11,26 @@ import sys
 UUID = 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
 
 
+def open_shared_gpu0_lock(records, *, wait=False, inherited_fd=None):
+    """Keep one kernel lease across a source-admission parent/child handoff."""
+    import fcntl
+    import stat
+    lock_path=Path(records)/'pro6000_gpu0.lock'
+    if inherited_fd is not None:
+        if inherited_fd<3 or wait:raise ValueError('Use one inherited shared-lock descriptor without a second wait')
+        actual,named=os.fstat(inherited_fd),lock_path.stat()
+        if not stat.S_ISREG(actual.st_mode)or(actual.st_dev,actual.st_ino)!=(named.st_dev,named.st_ino):
+            raise ValueError('Inherited descriptor is not the shared GPU0 kernel lock')
+        lock=os.fdopen(inherited_fd,'a+')
+    else:lock=lock_path.open('a+')
+    try:
+        if wait:print('WAITING_FOR_SHARED_GPU0_KERNEL_LOCK_BEFORE_NATIVE_IMPORT',flush=True)
+        fcntl.flock(lock,fcntl.LOCK_EX|(0 if wait else fcntl.LOCK_NB))
+    except BaseException:
+        lock.close();raise
+    return lock
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('repo', 'runtime', 'assets', 'out'):
@@ -34,6 +54,7 @@ def main():
     parser.add_argument('--max-decisions',type=int,default=64)
     parser.add_argument('--teacher-perturbation',default='none',choices=['none','duplicate_first_supply_once'])
     parser.add_argument('--wait-for-gpu0',action='store_true',help='Wait on the shared kernel lock before any native import or seed claim')
+    parser.add_argument('--gpu0-lock-fd',type=int,help='Reuse the shared kernel lock inherited from a source-admission parent')
     parser.add_argument('--portion-stance-plan',help='Native-validated fixed-layout V8 human stance calibration JSON')
     parser.add_argument('--human-motion-profile',default='legacy',choices=['legacy','natural_v9'])
     parser.add_argument('--portion-motion-profile',default='match_human',choices=['match_human','legacy'],
@@ -78,18 +99,16 @@ def main():
         raise ValueError('Recovery perturbation requires scripted teacher and training policy01/02')
     if os.name != 'posix' or os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
         raise RuntimeError('Native runs require the authorized Linux server and physical GPU0')
-    import fcntl
     repo, out = Path(args.repo).resolve(), Path(args.out).resolve()
     if not out.is_relative_to(repo / 'outputs') or out.exists():
         raise ValueError('Choose a fresh output under this repository outputs/')
     records = repo / 'outputs/operator_records'
     records.mkdir(parents=True, exist_ok=True)
-    # No waiting GPU job competes with the ready model pilot; caller can retry
-    # a fresh launch after the current owner has completed.
-    lock = (records / 'pro6000_gpu0.lock').open('a+')
+    # An admission parent can retain the same open-file-description across
+    # deployment and native execution, so another queued job cannot enter
+    # between those phases. The child still closes its lease after Env close.
     try:
-        if args.wait_for_gpu0:print('WAITING_FOR_SHARED_GPU0_KERNEL_LOCK_BEFORE_NATIVE_IMPORT',flush=True)
-        fcntl.flock(lock, fcntl.LOCK_EX | (0 if args.wait_for_gpu0 else fcntl.LOCK_NB))
+        lock=open_shared_gpu0_lock(records,wait=args.wait_for_gpu0,inherited_fd=args.gpu0_lock_fd)
     except BlockingIOError:
         raise RuntimeError('A coordinated GPU0 group already owns the kernel lock')
     gpu = subprocess.check_output(['nvidia-smi', '-i', '0', '--query-gpu=uuid,memory.free',

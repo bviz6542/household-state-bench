@@ -1,0 +1,8 @@
+# Dinner motion connection checks
+
+These are scripted native engineering checks, with zero model or training calls.
+
+- `serving17`: seed104730017, staged serving connection only;240 frames/24 seconds,121 qualified physical samples, two scoops/pours and a completed animated return. The full original motion JSON is gzip-compressed without changing its contents. Geometry remains the explicitly selected legacy serving profile, so its anatomy is not certified by the natural preparation checks.
+- `full103`: consumed seed104730103, actual spoon pickup succeeded, but its dining placement stopped at28.1mm error against the unchanged25mm endpoint limit. The owned native environment closed. The failed original records remain separate from subsequent corrected runs.
+
+Videos and large original PNGs remain in the ignored build directory and Pro output directories. A staged serving check is not a complete dinner-task success. The next complete native connection run uses a fresh seed and the destination-routing fix in38c02d2.

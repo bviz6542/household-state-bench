@@ -1267,6 +1267,15 @@ def _execute(args):
         else:
             job['phase']='carry';job['points']=destination_route(uid,job['event'])
 
+    def begin_upright_carry(uid,job):
+        from .dinner_carry_recovery_v9 import set_upright_carry_recovery
+        obj=objects[job['event']['object_id']]
+        motion=set_upright_carry_recovery(env,obj,float(sim.get_world_time()),
+            sim.agents_mgr[uid].grasp_mgr,human_uid=uid,hand=0)
+        motion.apply(float(sim.get_world_time()))
+        job.update(phase='human_stand_motion',human_carry_recovery=motion)
+        log('human_native_carry_recovery_started',object_id=job['event']['object_id'],audit=motion.audit())
+
     def start_native(event):
         nonlocal pose
         uid=0 if event['actor']=='robot' else 1
@@ -1280,10 +1289,12 @@ def _execute(args):
         if grounded and locomotion is not None:locomotion.stop(uid,carrying=keep_work_arms)
         if grasp.is_grasped and grasp.snap_idx!=obj.object_id:raise RuntimeError('Actor already holds another object')
         if uid==1 and grasp.is_grasped and grasp.snap_idx==obj.object_id:
-            jobs[uid]=dict(event=event,phase='carry',points=destination_route(uid,event),held=True,
+            jobs[uid]=dict(event=event,phase='carry',held=True,
                 carry_rotation=mn.Quaternion(obj.rotation.vector,obj.rotation.scalar))
             if natural_human_transport(uid):
                 jobs[uid]['native_keep_transform']=sim.agents_mgr[uid].articulated_agent.ee_transform(0).inverted()@obj.transformation
+                begin_upright_carry(uid,jobs[uid])
+            else:jobs[uid]['points']=destination_route(uid,event)
         else:
             jobs[uid]=dict(event=event,phase='approach',points=route(uid,obj.translation),held=False)
 
@@ -1361,7 +1372,15 @@ def _execute(args):
                     net_native_object_displacement_m=float(np.linalg.norm(np.asarray(obj.translation)-np.asarray(original.translation))))
             if motion.audit()['completed']:
                 log('human_native_pick_motion_finished',object_id=job['event']['object_id'],audit=motion.audit())
-                del job['human_transport_motion'];carry_after_native_pickup(uid,job)
+                del job['human_transport_motion'];begin_upright_carry(uid,job)
+            return False
+        if natural_human_transport(uid)and job['phase']=='human_stand_motion':
+            motion=job['human_carry_recovery'];motion.apply(float(sim.get_world_time()))
+            update_transport_hold(uid,job)
+            audit=motion.audit()
+            if audit['completed']:
+                log('human_native_carry_recovery_finished',object_id=job['event']['object_id'],audit=audit)
+                del job['human_carry_recovery'];carry_after_native_pickup(uid,job)
             return False
         if natural_human_transport(uid)and job['phase']=='human_face_place':
             if not face_transport_target(uid,job,job['human_place_position']):return False

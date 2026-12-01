@@ -36,8 +36,12 @@ class ManagerCodeSemantics(unittest.TestCase):
 
     def test_flags_names_and_line_metadata_are_not_discarded(self):
         a = function('def f(x): return global_value+x\n')
-        changed = a.replace(co_flags=a.co_flags ^ 0x40, co_names=('other_global',),
+        # CO_NOFREE (0x40) is derived/normalized by CodeType.replace on
+        # Python <=3.10, so it cannot establish a real flag mutation there.
+        # Toggle CO_OPTIMIZED on this unexecuted fixture instead.
+        changed = a.replace(co_flags=a.co_flags ^ 0x01, co_names=('other_global',),
                             co_firstlineno=a.co_firstlineno+1)
+        self.assertNotEqual(a.co_flags,changed.co_flags)
         result = compare_code_objects(a, changed)
         self.assertFalse(result['equivalent'])
         self.assertTrue({'co_flags','co_names','co_firstlineno'} <= set(result['differences']))

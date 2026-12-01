@@ -507,16 +507,22 @@ def _execute(args):
             gm=sim.agents_mgr[1].grasp_mgr
             if gm.is_grasped:
                 raise RuntimeError('Human must release the ingredient before grasping the ladle')
-            from .dinner_cooking_motion import set_ladle_stir_pose
             select_tool_hand()
             before=float(sim.get_world_time())
-            kwargs=dict(grasp_manager=gm)if interleaved else{}
-            stir_pose=set_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,human_uid=1,**kwargs)
+            if interleaved:
+                from .dinner_stir_motion_v6 import set_gripped_ladle_stir_pose
+                stir_pose=set_gripped_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,
+                    human_uid=1,grasp_manager=gm)
+            else:
+                from .dinner_cooking_motion import set_ladle_stir_pose
+                stir_pose=set_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,human_uid=1)
             if float(sim.get_world_time())!=before:
                 raise RuntimeError('Stir pose construction advanced native time')
-            gm.snap_to_obj(ladle.object_id,force=True)
+            kwargs=dict(keep_T=stir_pose.keep_transform)if interleaved else{}
+            gm.snap_to_obj(ladle.object_id,force=True,**kwargs)
             if not gm.is_grasped or gm.snap_idx!=ladle.object_id:
                 raise RuntimeError('Human failed to grasp the actual ladle')
+            if interleaved:stir_pose.apply(before)
             stir_context=dict(stage='per_add'if per_add else'final_cook',
                 object_id=workflow.stirring_object if per_add else None)
             record=dict(boundary='started',native_time_seconds=before,audit=stir_pose.audit())
@@ -773,10 +779,17 @@ def _execute(args):
             dining_receptacles=[dict(id=dining_rec.unique_name,world_corners=corners)],
             pot_contents_points=[list(pot.transformation.transform_point(mn.Vector3(point))) for point in plane],
             pot_native_id=int(pot.object_id))
+    work_detail=None
+    if interleaved:
+        from .dinner_work_detail_camera_v6 import WorkDetailRecorder
+        work_detail=WorkDetailRecorder(sim,out/'work_detail',
+            dict(chopping_board=stations['chopping_board'],stove=stations['pot'],input_counter=stations['input_counter']),
+            dict(knife=int(knife.object_id),pot=int(pot.object_id),ladle=int(ladle.object_id)))
     recorder= DinnerRecorder(sim, objects, jobs, workflow, out, args.repo,
         ingredients=ingredients, settings=settings, containers=containers,
         robot_controller=robot_controller,scenario_id='dinner_preparation_'+scenario_version,
         stir_pose_active=lambda:stir_pose is not None,
+        work_detail=work_detail,
         public_static_stations=public_stations,
         fixed_bird_geometry=public_camera_geometry if use_fixed_bird else None,
         stove_closeup_geometry=public_camera_geometry if use_stove_closeup else None)

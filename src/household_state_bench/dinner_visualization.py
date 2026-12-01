@@ -63,12 +63,15 @@ def audit_public_station_projection(stations, camera):
 class DinnerRecorder:
     def __init__(self, sim, objects, jobs, workflow, out, repo, *, ingredients, settings, containers,
                  public_static_stations=None, fixed_bird_geometry=None, stove_closeup_geometry=None,
-                 robot_controller='scripted_reference',scenario_id='dinner_preparation_v4',stir_pose_active=None):
+                 robot_controller='scripted_reference',scenario_id='dinner_preparation_v4',stir_pose_active=None,work_detail=None):
         if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
             raise ValueError('Explicit supported Dinner robot controller required')
         self.robot_controller=robot_controller
         self.scenario_id=scenario_id
         self.stir_pose_active=(lambda:False)if stir_pose_active is None else stir_pose_active
+        self.work_detail=work_detail
+        self._detail_saved_ticks=set()
+        self._detail_kinds=set()
         self.sim, self.objects, self.jobs, self.flow = sim, objects, jobs, workflow
         self.out, self.repo = Path(out), Path(repo)
         self.ingredients, self.settings, self.containers = ingredients, settings, containers
@@ -394,6 +397,16 @@ class DinnerRecorder:
         if working:
             self.frame_current_work(capture, working)
         self.capture_operator_stove(capture,tick=tick,native_time_seconds=before,frame_id=self.frame_id)
+        if self.work_detail is not None:
+            kind='chop'if self.flow.chopping_object else'stir'if self.stir_pose_active()else None
+            if kind:
+                props={'food':self.objects[self.flow.chopping_object]}if kind=='chop'else{}
+                detail=self.work_detail.capture(kind,tick=tick,native_time=before,object_positions=props)
+                capture['operator_work_detail']=detail
+                if detail['image']is not None and(kind,tick)not in self._detail_saved_ticks and(tick%10==0 or kind not in self._detail_kinds):
+                    path=self.out/'work_detail'/('work_detail_%s_tick%06d.png'%(kind,tick))
+                    with path.open('xb')as stream:detail['image'].save(stream,format='PNG')
+                    self._detail_saved_ticks.add((kind,tick));self._detail_kinds.add(kind)
         if float(self.sim.get_world_time()) != before:
             raise RuntimeError('Dinner cameras advanced the native world')
         return capture,before,labels
@@ -436,11 +449,12 @@ class DinnerRecorder:
         head=self.robot_controller=='frozen_mlp_head'
         current = dict(tick=int(tick), native_time_seconds=before, frame_id=self.frame_id,
             final_hold=bool(final_hold), robot_action=self.action(0), human_action=self.action(1),
-            captions=['Right-hand knife grip; stir after each ingredient; both partners transport.'if self.scenario_id=='dinner_preparation_v6'else
+            captions=['Right-hand knife grip; stir after each add.'if self.scenario_id=='dinner_preparation_v6'else
                       'Raised right-hand chop and human ladle stirring; semantic cooking.'if self.scenario_id=='dinner_preparation_v5'else'Static wash/chop, semantic preparation and cooking.',
                       'Frozen Qwen27B robot choices; kinematic transport; no training.' if qwen else
                       'Frozen Qwen backbone + supervised action head; no text generation or online training.' if head else
                       'Scripted current-GT teacher; zero model requests; labels are not policy inputs.' if teacher else
+                      'Both partners carry items; scripted reference.'if self.scenario_id=='dinner_preparation_v6'else
                       'Kinematic native transport; no VLM or RL result.'])
         image = compose_frame(capture, current, title='Dinner preparation | FROZEN QWEN27B' if qwen else
                             'Dinner preparation | FROZEN BACKBONE + SFT HEAD' if head else
@@ -449,7 +463,7 @@ class DinnerRecorder:
                             'Dinner preparation v5 | SCRIPTED REFERENCE'if self.scenario_id=='dinner_preparation_v5'else'Dinner preparation | SCRIPTED REFERENCE')
         draw = ImageDraw.Draw(image)
         x, y, width, height = frame_layout()['status']
-        y += 380
+        y += 445 if self.scenario_id=='dinner_preparation_v6'else 380
         text = [
             'VIEWER PROGRESS / NOT MODEL INPUT',
             'Washed: {}/{} | chopped: {}/{}'.format(len(self.flow.washed),len(self.ingredients),len(self.flow.chopped),len(self.ingredients)),
@@ -459,7 +473,16 @@ class DinnerRecorder:
             'One current native world; complete recording',
         ]
         if self.scenario_id=='dinner_preparation_v6':
-            text.insert(4,'Stirred after adds: {}/{}'.format(len(self.flow.stirred_after_add),len(self.ingredients)))
+            text=[text[0],
+                'Washed {}/{} | chopped {}/{} | added {}/{}'.format(len(self.flow.washed),len(self.ingredients),len(self.flow.chopped),len(self.ingredients),len(self.flow.added),len(self.ingredients)),
+                'Settings {}/{} | stirred {}/{}'.format(sum(self.flow.locations[k]=='dining_table'for k in self.settings),len(self.settings),len(self.flow.stirred_after_add),len(self.ingredients)),
+                text[-2],text[-1]]
+            detail=capture.get('operator_work_detail')
+            if detail is not None and detail['image']is not None:
+                from PIL import Image
+                inset=detail['image'].resize((390,260),Image.Resampling.LANCZOS)
+                image.paste(inset,(x+59,260))
+                draw.text((x+59,235),'HANDS | '+detail['audit']['kind']+' | operator view',font=_font(16),fill='#c6d9df')
         for line in text:
             if y + 27 > frame_layout()['status'][1] + height:
                 break
@@ -487,6 +510,7 @@ class DinnerRecorder:
 
     def close(self):
         self.metadata.close()
+        if self.work_detail is not None:self.work_detail.close()
         for visualizer in self.visualizers.values():
             try:
                 visualizer.remove_dbv_agent()

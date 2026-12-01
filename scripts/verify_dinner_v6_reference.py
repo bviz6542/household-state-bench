@@ -13,6 +13,8 @@ from pathlib import Path
 FOODS = ("tomato_a", "tomato_b", "potato", "carrot", "onion")
 SETTINGS = ("plate_1", "plate_2", "spoon_1", "spoon_2", "napkin_1", "napkin_2", "bread_side")
 DINING = SETTINGS + ("meal_pot",)
+NATIVE_CLOCK_TOLERANCE_SECONDS = .008
+NATIVE_FRAME_DT_BOUNDS_SECONDS = (.09, .11)
 
 
 def need(value, message):
@@ -56,6 +58,12 @@ def audit(directory):
                       "encoded_video_decode": "NOT_RUN_SEPARATE_REQUIRED",
                       "every_native_frame_motion": "NOT_AVAILABLE_SPARSE_WORKING_SAMPLES",
                       "camera_readability": "REQUIRES_VISUAL_REVIEW", "contact_and_fluid_physics": "NOT_SIMULATED"})
+    report["clock_contract"] = dict(
+        native_to_workflow_boundary_tolerance_seconds=NATIVE_CLOCK_TOLERANCE_SECONDS,
+        consecutive_native_frame_dt_bounds_seconds=list(NATIVE_FRAME_DT_BOUNDS_SECONDS),
+        native_phase_duration_tolerance_seconds=1e-6,
+        basis="Native physics uses fixed 0.008 s substeps; logical control ticks are 0.1 s. "
+              "Native frame increments can be 0.096/0.104 s. Stored clocks are never rounded or changed.")
     names = ("result.json", "events.json", "terminal_native_evidence.json", "execution_freeze.json",
              "ingredient_membership.json", "stirring_audit.json", "chop_motion_audit.json", "owned_cleanup.json", "frame_metadata.jsonl")
     data = {}
@@ -156,7 +164,9 @@ def audit(directory):
         need(num(cooking[0]["time_seconds"]) >= last_stir and final_start >= last_stir, "Final cook overlaps a per-add stir")
         blocked = [num(e["time_seconds"]) for e in events if e["type"] == "cooking_blocked"]
         need(close(num(ready[0]["time_seconds"])-max([num(cooking[0]["time_seconds"])]+blocked), 25.), "Final cook qualified interval failed")
-        need(close(next(r["native_time_seconds"] for r in records if r["stage"] == "final_cook" and r["boundary"] == "finished"), ready[0]["time_seconds"]), "Native final cook/readiness clocks disagree")
+        native_ready = next(r["native_time_seconds"] for r in records if r["stage"] == "final_cook" and r["boundary"] == "finished")
+        need(close(native_ready, ready[0]["time_seconds"], NATIVE_CLOCK_TOLERANCE_SECONDS+1e-9), "Native final cook/readiness clocks disagree beyond one 8 ms physics substep")
+        report["metrics"]["native_to_workflow_ready_clock_difference_seconds"] = abs(num(native_ready)-num(ready[0]["time_seconds"]))
         report["metrics"].update(native_stir_groups=6, per_add_seconds=4., final_cook_seconds=25., sparse_native_records=len(records))
 
     def knife_geometry():
@@ -212,9 +222,14 @@ def audit(directory):
         need(all(f["final_hold"] is False for f in frames[:n+1]) and all(f["final_hold"] is True and f["tick"] == n for f in frames[n+1:])
              and all(set(f["cameras"]) == {"bird", "human", "robot"} and f["model_input"] is False for f in frames), "View/hold metadata mismatch")
         times = [num(f["native_time_seconds"]) for f in frames]
-        need(close(times[0], 0.) and close(times[-1], result["world_time_seconds"]) and close(times[n], n/10.)
-             and all(.05 <= b-a <= .15 for a, b in zip(times[:n], times[1:n+1])) and all(close(t, times[n]) for t in times[n+1:]), "Native recording clock is discontinuous")
+        increments = [b-a for a, b in zip(times[:n], times[1:n+1])]
+        need(close(times[0], 0.) and close(times[-1], result["world_time_seconds"])
+             and close(times[n], n/10., NATIVE_CLOCK_TOLERANCE_SECONDS+1e-9)
+             and all(NATIVE_FRAME_DT_BOUNDS_SECONDS[0] <= dt <= NATIVE_FRAME_DT_BOUNDS_SECONDS[1] for dt in increments)
+             and all(close(t, times[n]) for t in times[n+1:]), "Native recording clock is discontinuous")
         report["metrics"].update(metadata_frames=len(frames), native_seconds=times[n], encoded_frames="NOT_DECODED")
+        report["metrics"].update(minimum_native_frame_dt=min(increments), maximum_native_frame_dt=max(increments),
+                                 native_to_nominal_final_tick_difference_seconds=abs(times[n]-n/10.))
 
     for name, operation in (("scripted_zero_model_scope", scope), ("five_foods_and_eight_native_supports", foods_and_terminal),
                             ("five_add_then_stir_sequences", add_stir_order), ("native_stir_samples_and_separate_cook", stir_geometry_and_final_cook),
@@ -228,8 +243,14 @@ def audit(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True)
-    directory = Path(parser.parse_args().out)
-    destination = directory/"independent_v6_json_audit.json"
+    parser.add_argument("--receipt-name", default="independent_v6_json_audit.json",
+                        help="New JSON receipt basename; an existing receipt is never overwritten")
+    args = parser.parse_args()
+    if (not args.receipt_name.endswith(".json") or Path(args.receipt_name).name != args.receipt_name
+            or any(c in args.receipt_name for c in ("/", "\\", ":"))):
+        parser.error("--receipt-name must be a JSON filename without directories")
+    directory = Path(args.out)
+    destination = directory/args.receipt_name
     if destination.exists():
         raise FileExistsError("Preserve the existing v6 audit; do not overwrite it")
     try:

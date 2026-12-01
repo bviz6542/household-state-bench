@@ -1,0 +1,102 @@
+"""Task adapter boundaries with explicit fakes, never a native run."""
+import ast
+from contextlib import contextmanager
+import json
+from pathlib import Path
+import shutil
+from types import SimpleNamespace as NS
+import unittest
+import uuid
+
+import numpy as np
+
+from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,actual_elapsed,recordable
+from household_state_bench.family_qwen_policy import feedback_prompt
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+@contextmanager
+def fixture():
+    root=ROOT/'build/test_livingroom_native';root.mkdir(parents=True,exist_ok=True)
+    path=root/uuid.uuid4().hex;path.mkdir()
+    try:yield path
+    finally:shutil.rmtree(path)
+
+
+class LivingroomAdapterBoundaries(unittest.TestCase):
+    def test_failure_result_preserves_primary_error_with_numpy_job_target(self):
+        with fixture() as path:
+            world=FamilyLivingroomWorld.__new__(FamilyLivingroomWorld);world.out=path;world.tick=4;world.sim=NS(get_world_time=lambda:.4)
+            ref=LivingroomReference.__new__(LivingroomReference);ref.w=world;ref.error='original native fit failure';ref.terminal_native=None;ref.robot_client=None;ref.model_requests=0
+            ref.frame_records=[];ref.flow=NS(current_progress=lambda:dict(complete=False));ref.jobs={1:dict(kind='PackItem',key='item',phase='static_hold',target=np.asarray([1,2,3]),pose=object())}
+            ref.write_result();row=json.loads((path/'result.json').read_text(encoding='utf-8'))
+            self.assertEqual(row['error'],'original native fit failure');self.assertEqual(row['status'],'ERROR');self.assertNotIn('target',row['pending_jobs']['1'])
+
+    def fake_hold(self):
+        ref=LivingroomReference.__new__(LivingroomReference)
+        human=NS(sim_obj=NS(joint_positions=np.asarray([0.,0.,0.,1.])),offset_transform=np.eye(4),base_transformation=np.eye(4),ee_transform=lambda i:NS(translation=np.zeros(3)))
+        gm=NS(is_grasped=True,snap_idx=41)
+        pose=NS(joints=[0.,0.,0.,1.],offset=np.eye(4),base=np.eye(4),audit=lambda:dict(packing_work_pose_fit=True))
+        clock=[29.9];items={'item':NS(object_id=41),'bag':NS(object_id=42,transformation=np.eye(4))}
+        ref.w=NS(np=np,actor=lambda uid:human,grasp=lambda uid:gm,items=items,supported=lambda *args:True,packing_target=lambda bag:np.zeros(3),
+            sim=NS(get_world_time=lambda:clock[0]),dt=30.,write=lambda *args:None,tick=299)
+        ref.initial_ids={'item':41,'bag':42}
+        job=dict(kind='PackItem',key='item',bag='bag',phase='static_hold',pose=pose,hold_started=0.,bag_transform=np.eye(4))
+        return ref,job,human,gm,clock
+
+    def test_static_hold_needs_current_same_id_and_unchanged_native_pose(self):
+        ref,job,human,gm,clock=self.fake_hold()
+        self.assertTrue(ref.hold_evidence(job)['static_hold_verified'])
+        gm.snap_idx=99
+        with self.assertRaises(RuntimeError):ref.hold_evidence(job)
+        gm.snap_idx=41;human.sim_obj.joint_positions[0]=.1
+        with self.assertRaises(RuntimeError):ref.hold_evidence(job)
+
+    def test_requested_dt_or_early_clock_cannot_finish_thirty_second_hold(self):
+        ref,job,human,gm,clock=self.fake_hold();seen=[]
+        ref.update_held=lambda *args:None
+        ref.flow=NS(advance_native_time=lambda now,e:seen.append(now),commit_pack=lambda *args:self.fail('Early commit'))
+        self.assertFalse(ref.after_native_interval(job));self.assertEqual(seen,[29.9])
+        self.assertEqual(actual_elapsed(1.,1.096),.09600000000000009)
+        for bad in (1.,.9,float('nan')):
+            with self.assertRaises(RuntimeError):actual_elapsed(1.,bad)
+
+    def test_robot_dispatch_precedes_adaptive_human_claims(self):
+        ref=LivingroomReference.__new__(LivingroomReference);order=[];ref.jobs={};ref.w=NS(tick=0)
+        ref.event=lambda *args,**kwargs:None;ref.robot_client=None
+        ref._robot_choice=lambda:order.append('robot') or dict(kind='SupplyBag',object_id='backpack')
+        ref.start_transport_for=lambda uid,kind,key:ref.jobs.update({uid:dict(kind=kind,key=key)})
+        ref.flow=NS(private_audit_log=lambda:{},private_next_step=lambda:order.append('human') or dict(kind='Wait'))
+        ref.schedule();self.assertEqual(order,['robot','human'])
+
+    def test_actual_feedback_schema_and_explicit_budget_failure(self):
+        ref=LivingroomReference.__new__(LivingroomReference);ref.robot_feedback=[];ref.w=NS(tick=10,write=lambda *args:None)
+        ref.feedback('WAIT','WAIT_COMPLETED',True,0,'Actual wait')
+        self.assertIn('WAIT_COMPLETED',feedback_prompt(ref.robot_feedback))
+        self.assertEqual(set(ref.robot_feedback[-1]),{'action','outcome','success','tick_start','tick_end','detail'})
+        ref.robot_client=object();ref.model_requests=128
+        with self.assertRaisesRegex(RuntimeError,'MODEL_DECISION_BUDGET_EXHAUSTED'):ref._robot_choice()
+
+    def test_invalid_literal_is_a_negative_wait_not_a_successful_wait(self):
+        from PIL import Image
+        with fixture() as path:
+            ref=LivingroomReference.__new__(LivingroomReference)
+            ref.w=NS(tick=0,out=path,font=None,sim=NS(get_world_time=lambda:0.),capture_now=lambda target:dict(frames={k:Image.new('RGB',(16,16)) for k in ('bird','human','robot')},cameras={},projected_labels=[]),write=lambda *args:None)
+            ref.work_target=None;ref.robot_feedback=[];ref.decisions=[];ref.jobs={};ref.model_requests=0
+            ref.protocol=dict(object_ids=[],public_region_ids=[],neutral_prompt='Static public task',complete_static_grammar=['WAIT'])
+            ref.robot_client=NS(choose=lambda *args:dict(action=None,raw_text='unknown action',parse_error='invalid'))
+            self.assertIsNone(ref._robot_choice());self.assertEqual(ref.jobs[0]['wait_outcome'],'INVALID_OUTPUT');self.assertFalse(ref.jobs[0]['wait_success'])
+
+    def test_native39_grammar_and_new_world_does_not_run_old_constructor(self):
+        path=ROOT/'src/household_state_bench/native_family_livingroom.py';tree=ast.parse(path.read_text(encoding='utf-8'),feature_version=(3,9))
+        cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='FamilyLivingroomWorld')
+        init=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='__init__')
+        self.assertNotIn('super().__init__',ast.unparse(init))
+        ref=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='LivingroomReference')
+        names=[n.func.attr for n in ast.walk(ref) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)]
+        self.assertNotIn('interpolate_pack',names);self.assertNotIn('advance_pack',names)
+        self.assertEqual(json.loads(json.dumps(recordable(np.asarray([np.float32(.25)])))) ,[.25])
+
+
+if __name__=='__main__':unittest.main()

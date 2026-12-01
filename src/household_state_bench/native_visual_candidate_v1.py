@@ -22,6 +22,10 @@ def _difference(a, b):
     return max(abs(a[r][c] - b[r][c]) for r in range(4) for c in range(4))
 
 
+def _matrix_key(matrix):
+    return tuple(value for row in matrix for value in row)
+
+
 def _range(row):
     if not isinstance(row, dict):
         raise ValueError('Numeric captured range required')
@@ -159,6 +163,9 @@ def evaluate_provisional_visual_candidate(observation, mesh_bytes, *, template_a
                 continue
             identities.add(identity)
             entries.append(entry)
+        # Canonical reporting order only; no measured node is excluded and no
+        # geometry gate chooses a node by its identity or list index.
+        entries.sort(key=lambda row: (row['label'] != 'root', row['python_identity']))
         result['observed_nodes'] = entries
         positive = [row for row in entries if row['own_numeric_bound']['classification'] == 'POSITIVE_EXTENT_NUMERIC_BOUND']
         if not positive:
@@ -193,14 +200,17 @@ def evaluate_provisional_visual_candidate(observation, mesh_bytes, *, template_a
                     measured_body_point_m=transform(local, row['body_from_node_rows']),
                     measured_world_point_m=transform(local, row['world_rows']),
                     measured_root_point_m=transform(local, multiply(root_inverse, row['world_rows']))))
+        exact_candidates = {}
         for row in entries:
             matrix = row['body_from_node_rows']
-            same = next((r for r in result['candidates'] if _difference(r['body_from_source_rows'], matrix) <= MATRIX_TOLERANCE), None)
             witness = dict(label=row['label'], node_index=row['node_index'], python_identity=row['python_identity'])
-            if same is not None:
-                same['observed_witnesses'].append(witness)
-                continue
-            result['candidates'].append(dict(body_from_source_rows=matrix, observed_witnesses=[witness]))
+            # Only exact numeric duplicates share a record. Tolerance-near
+            # matrices must each undergo all gates; proximity is not transitive.
+            key = _matrix_key(matrix)
+            if key not in exact_candidates:
+                exact_candidates[key] = dict(body_from_source_rows=matrix, observed_witnesses=[])
+            exact_candidates[key]['observed_witnesses'].append(witness)
+        result['candidates'] = [exact_candidates[key] for key in sorted(exact_candidates)]
         for candidate in result['candidates']:
             matrix = candidate['body_from_source_rows']
             mapped = _from_bounds(bounds(transform(point, multiply(root_from_body, matrix)) for point in all_points))
@@ -223,9 +233,14 @@ def evaluate_provisional_visual_candidate(observation, mesh_bytes, *, template_a
                 and candidate['recorded_vs_root_max_error_m'] <= BOUNDS_TOLERANCE_M)
         accepted = [row for row in result['candidates'] if row['accepted']]
         result['accepted_observed_candidate_count'] = len(accepted)
-        if len(accepted) == 1:
+        diameter = max((_difference(a['body_from_source_rows'], b['body_from_source_rows'])
+                        for a in accepted for b in accepted), default=None)
+        result['accepted_pairwise_matrix_diameter'] = diameter
+        result['equivalence_rule'] = 'Every accepted pair must differ by at most the fixed matrix tolerance; no connected-chain merge'
+        if accepted and diameter <= MATRIX_TOLERANCE:
             result['status'] = 'PROVISIONAL_BOUNDS_CONSISTENT_CANDIDATE'
             result['provisional_body_from_source_rows'] = copy.deepcopy(accepted[0]['body_from_source_rows'])
+            result['representative_rule'] = 'Lexicographically smallest row-major accepted measured matrix; canonical reporting, never best-error or node-index selection'
         elif not accepted:
             result['status'] = 'NO_PROVISIONAL_BOUNDS_CONSISTENT_CANDIDATE'
         else:

@@ -1,5 +1,6 @@
 """New CPU-only boundaries, no real SDK imports or existing-frame tests rerun."""
 import copy
+import itertools
 import math
 import unittest
 
@@ -145,8 +146,61 @@ class ProvisionalVisualCandidate(unittest.TestCase):
         observation['nodes'][0]['world_rows'] = multiply(observation['body_world_rows'], rotation(0, (.9e-6, 0, 0)))
         result = evaluate(raw, observation)
         self.assertEqual(result['status'], 'AMBIGUOUS_PROVISIONAL_BOUNDS_CANDIDATES')
-        self.assertEqual(result['accepted_observed_candidate_count'], 2)
+        self.assertEqual(result['accepted_observed_candidate_count'], 3)
         self.assertNotIn('provisional_body_from_source_rows', result)
+
+
+class CandidateOrderRegression(unittest.TestCase):
+    def chain(self, displacement):
+        raw, observation, unused = fixture(candidate=identity(), root_map=rotation(0, (.03, 0, 0)))
+        additions = []
+        for identifier, index, x in ((200, 100, -displacement), (201, 101, displacement)):
+            row = copy.deepcopy(observation['nodes'][0])
+            row.update(python_identity=identifier, index=index,
+                       world_rows=multiply(observation['body_world_rows'], rotation(0, (x, 0, 0))))
+            additions.append(row)
+        points = [observation['nodes'][0]] + additions
+        positive = observation['nodes'][1:]
+        observation['native_visual_node_count'] += 2
+        return raw, observation, points, positive
+
+    def test_connected_chain_with_endpoints_1_8_tolerance_is_always_ambiguous(self):
+        raw, observation, points, positive = self.chain(.9e-6)
+        baseline = None
+        for order in itertools.permutations(points):
+            sample = copy.deepcopy(observation)
+            sample['nodes'] = list(order) + positive
+            result = evaluate(raw, sample)
+            self.assertEqual(result['status'], 'AMBIGUOUS_PROVISIONAL_BOUNDS_CANDIDATES')
+            self.assertEqual(result['accepted_observed_candidate_count'], 3)
+            self.assertGreater(result['accepted_pairwise_matrix_diameter'], 1e-6)
+            self.assertAlmostEqual(result['accepted_pairwise_matrix_diameter'], 1.8e-6, places=12)
+            self.assertEqual(sum(len(row['observed_witnesses']) for row in result['candidates']), 6)
+            self.assertNotIn('provisional_body_from_source_rows', result)
+            if baseline is None:
+                baseline = result
+            self.assertEqual(result, baseline)
+
+    def test_pairwise_close_set_has_order_invariant_measured_not_best_fit_representative(self):
+        raw, observation, points, positive = self.chain(.4e-6)
+        baseline = None
+        for order in itertools.permutations(points):
+            sample = copy.deepcopy(observation)
+            sample['nodes'] = list(order) + positive
+            result = evaluate(raw, sample)
+            self.assertEqual(result['status'], 'PROVISIONAL_BOUNDS_CONSISTENT_CANDIDATE')
+            self.assertEqual(result['accepted_observed_candidate_count'], 3)
+            self.assertLessEqual(result['accepted_pairwise_matrix_diameter'], 1e-6)
+            chosen = result['provisional_body_from_source_rows']
+            accepted = [row for row in result['candidates'] if row['accepted']]
+            self.assertIn(chosen, [row['body_from_source_rows'] for row in accepted])
+            self.assertLess(chosen[0][3], 0)
+            self.assertIn('never best-error', result['representative_rule'])
+            for flag in ('FRAME_BOUND', 'anchor_ready', 'native_authority', 'action_authority'):
+                self.assertFalse(result[flag])
+            if baseline is None:
+                baseline = result
+            self.assertEqual(result, baseline)
 
 
 if __name__ == '__main__':

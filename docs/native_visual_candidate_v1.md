@@ -32,9 +32,10 @@ It does not implement or authorize that review's physical-operation prerequisite
 
 ## Candidate acceptance
 
-The function enumerates and tolerance-deduplicates all measured root/node-to-body
-matrices. It does not generate, fit, repair or rank rotations/translations.
-Exactly one observed candidate must satisfy all of the following:
+The function enumerates all measured root/node-to-body matrices. Only exact
+numeric duplicates share a record, with every witness retained. It does not
+generate, fit, repair or rank rotations/translations. Each measured matrix must
+undergo all of the following gates:
 
 1. Complete positive-extent source-primitive/native-own-bound multiset coverage,
    with every multiplicity retained. A perfect bipartite assignment uses the
@@ -48,19 +49,27 @@ Exactly one observed candidate must satisfy all of the following:
    with the root envelope.
 
 Matrix tolerance is `1e-6`; endpoint tolerance is `0.002 m`, inherited unchanged
-from the old helper. No match and multiple matches produce explicit refusals.
-The returned provisional matrix is unique only within these finite measured
-candidates and bounds tests. AABB symmetry, unreported drawable membership,
+from the old helper. No match is refused. When several measured matrices pass,
+every accepted pair must differ by at most the matrix tolerance. A connected
+chain whose endpoints exceed that tolerance is ambiguous, irrespective of node
+order. All accepted matrices and witnesses remain recorded. For a pairwise-close
+set, the lexicographically smallest row-major measured matrix is the canonical
+representative; this is neither a best-error fit nor a node-index selection.
+The provisional equivalence is limited to these finite measured candidates and
+bounds tests. AABB symmetry, unreported drawable membership,
 collision shape, semantic front/up, normal, contact and grasp affordance remain
 unproved. Including unresolved points is not a conservative guarantee about
 unreported geometry.
 
 ## Evidence and next stage
 
-Seven new CPU tests cover candidate-only authority, unchanged inputs, complete
+Seven initial CPU tests cover candidate-only authority, unchanged inputs, complete
 coverage/duplicates, uniform matrices, unresolved point retention/rejection,
 malformed ranges/ownership/transforms, planes/lines/degenerate source points,
-and refusal to rank multiple tolerance-distinct candidates. They do not import
+and refusal to rank multiple tolerance-distinct candidates. Two successor
+regressions check all permutations of a three-matrix chain: a `1.8e-6` endpoint
+diameter must remain ambiguous, while a pairwise-close set has the same measured
+canonical representative and records in every order. They do not import
 the SDK, process a prior actual mesh result, or repeat the old frame tests.
 
 A future native placement/grasp/transport/release attempt requires its own source

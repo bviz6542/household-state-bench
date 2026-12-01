@@ -1,0 +1,173 @@
+"""Bounded native RGB authoring check; explicit staged setup, never a task run.
+
+The camera and initial actor placements are operator tools. No image from this
+probe is sent to a model and no workflow work/success credit is produced.
+"""
+import json
+import math
+from pathlib import Path
+
+
+def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
+                        select_tool_hand,restore_transport_hand,place,portion_stance,max_native_seconds=120.):
+    import numpy as np
+    import magnum as mn
+    import imageio
+    from PIL import Image,ImageDraw
+    from habitat.sims.habitat_simulator.debug_visualizer import DebugVisualizer
+    from .family_visualization import _render
+    from .dinner_work_motion_v9 import (set_supported_wash_pose,set_natural_chop_pose,
+                                      set_natural_stir_pose,set_natural_portion_pose)
+    from .dinner_human_transport_motion_v9 import set_human_pickup_motion,set_human_place_motion
+    sim=env.sim;out=Path(out);human=sim.agents_mgr[1].articulated_agent;gm=sim.agents_mgr[1].grasp_mgr
+    initial_native_time=float(sim.get_world_time())
+    visualizers=[DebugVisualizer(sim,resolution=(720,960))for _ in range(2)]
+    writer=imageio.get_writer(str(out/'human_motion_showcase.mp4'),fps=10,codec='libx264',quality=8,macro_block_size=1)
+    records=[];stages=[];frames=0;cameras=[];active=None
+    def save():
+        (out/'human_motion_showcase.json').write_text(json.dumps(dict(
+            mode='OPERATOR_STAGED_MOTION_AUTHORING_NOT_TASK_OR_MODEL',model_requests=0,training_steps=0,
+            explicit_setup_repositioning=True,frames=frames,stages=stages,records=records),indent=2))
+    def setup(target,stance=None,work_kind=None):
+        nonlocal cameras
+        if gm.is_grasped:gm.desnap(force=True)
+        restore_transport_hand()
+        p=np.asarray(target,dtype=float)
+        desired=p+np.asarray([.40,0.,-.03])if stance is None else np.asarray(stance,dtype=float)
+        desired[1]=.18
+        snapped=sim.pathfinder.snap_point(mn.Vector3(desired))
+        if not np.isfinite(np.asarray(snapped)).all():raise RuntimeError('Showcase requires real navmesh setup')
+        human.base_pos=snapped
+        delta=p-np.asarray(snapped);human.base_rot=math.atan2(-float(delta[2]),float(delta[0]));human.update()
+        center=p+np.asarray([0.,.22,0.]);room=np.asarray(snapped)-p;room[1]=0.;room/=np.linalg.norm(room)
+        side=np.asarray([-room[2],0.,room[0]])
+        # High oblique / along-counter views expose palms instead of filming
+        # from directly behind the actor. These remain operator-only cameras.
+        cameras=[dict(eye=(p+room*distance+side*l+np.asarray([0.,height,0.])).tolist(),target=(p+np.asarray([0.,.10,0.])).tolist())
+                 for distance,l,height in((.30,.85,1.15),(.05,-.80,.65))]
+        if work_kind=='chop':
+            cameras[1]=dict(eye=(p+room*.20+side*.15+np.asarray([0.,.85,0.])).tolist(),
+                            target=(p+np.asarray([0.,.04,0.])).tolist())
+    def capture(stage,audit=None):
+        nonlocal frames
+        if float(sim.get_world_time())-initial_native_time>max_native_seconds+.001:raise RuntimeError('Motion engineering native-time bound exceeded')
+        images=[];metadata=[]
+        for visualizer,camera in zip(visualizers,cameras):
+            rgb,cam=_render(visualizer,camera,mn.Vector3);images.append(rgb);metadata.append(cam)
+        canvas=Image.new('RGB',(1920,770),(20,24,30));canvas.paste(images[0],(0,50));canvas.paste(images[1],(960,50))
+        ImageDraw.Draw(canvas).text((20,16),'OPERATOR MOTION QA | '+stage+' | native %.1fs'%float(sim.get_world_time()),fill='white')
+        writer.append_data(np.asarray(canvas));frames+=1
+        records.append(dict(stage=stage,frame=frames-1,native_time_seconds=float(sim.get_world_time()),audit=audit,cameras=metadata))
+        if frames%10==1 or (audit and audit.get('handoff_due')):
+            canvas.save(out/('%s_%05d.png'%(stage,frames)))
+    def hold(stage,motion,seconds,timed=True):
+        for _ in range(round(seconds*10)):
+            sim.step_physics(.1)
+            motion.apply(float(sim.get_world_time()))if timed else motion.apply()
+            pot_food.update(frames);capture(stage,motion.audit())
+    def snap(obj,keep):
+        gm.snap_to_obj(obj.object_id,force=True,keep_T=keep)
+        if getattr(gm,'_kinematic_mode',False)is True:gm._keep_T=keep
+        gm.update_object_to_grasp()
+    def tool_work(stage,tool,factory,seconds):
+        nonlocal active
+        from .dinner_tool_transition_v9 import set_tool_work_transition
+        rest=mn.Matrix4(tool.transformation)
+        active=set_tool_work_transition(env,tool,factory,float(sim.get_world_time()),gm,rest)
+        (out/(stage+'_native_pose_fits.json')).write_text(json.dumps(dict(
+            scope='actual_paused_native_FK_planning_not_task_progress',
+            keyframe_count=len(active.work.keyframes),receipts=active.work.ik_receipts),indent=2,default=str))
+        for _ in range(120):
+            sim.step_physics(.1);active.apply(float(sim.get_world_time()));capture(stage+'_pickup',active.audit())
+            if active.work_active:break
+        if not active.work_active:raise RuntimeError('Tool pickup/work entry exceeded bounded native time')
+        hold(stage,active,seconds)
+        measured=active.audit();active.begin_return(float(sim.get_world_time()))
+        for _ in range(90):
+            sim.step_physics(.1);active.apply(float(sim.get_world_time()));capture(stage+'_return',active.audit())
+            if active.return_complete:break
+        if not active.return_complete:raise RuntimeError('Tool return did not finish actual native release')
+        return measured
+    def pickup_stances(target):
+        p=np.asarray(target,dtype=float);choices={}
+        for radius in(.3,.4,.55,.7):
+            for angle in np.linspace(0.,2*math.pi,8,endpoint=False):
+                wanted=p+np.asarray([radius*math.cos(angle),0.,radius*math.sin(angle)]);wanted[1]=.18
+                point=np.asarray(sim.pathfinder.snap_point(mn.Vector3(wanted)),dtype=float)
+                if np.isfinite(point).all():
+                    key=tuple(round(float(v),3)for v in point)
+                    choices[key]=point
+        return sorted(choices.values(),key=lambda v:abs(np.linalg.norm((v-p)[[0,2]])-.4))[:12]
+    food=objects['tomato_a'];knife=cutting.knife
+    tool_rests=[(obj,mn.Matrix4(obj.transformation))for obj in(knife,ladle)]
+    try:
+        for kind in ('pickup_place','wash','chop','stir','portion'):
+            row=dict(stage=kind,start_frame=frames);stages.append(row);active=None
+            work_final=None
+            try:
+                if kind=='pickup_place':
+                    place(food,'input_counter','tomato_a');destination=mn.Matrix4(food.transformation)
+                    destination.translation+=mn.Vector3(0.,0.,.08)
+                    row['authoring_reach_fit_attempts']=[]
+                    for stance in pickup_stances(food.translation):
+                        setup(food.translation,stance)
+                        try:
+                            active=set_human_pickup_motion(env,food,float(sim.get_world_time()),gm)
+                            row['authoring_reach_fit_attempts'].append(dict(stance=stance.tolist(),fit=True));break
+                        except RuntimeError as error:
+                            row['authoring_reach_fit_attempts'].append(dict(stance=stance.tolist(),fit=False,error=str(error)))
+                    if active is None:raise RuntimeError('No bounded real-navmesh pickup stance fitted the unchanged object')
+                    for _ in range(90):
+                        sim.step_physics(.1);active.apply(float(sim.get_world_time()))
+                        a=active.audit()
+                        if a['ready_to_grasp']:snap(food,active.keep_transform);active.acknowledge_grasp()
+                        if gm.is_grasped:gm.update_object_to_grasp()
+                        capture('pickup',active.audit())
+                        if active.audit()['completed']:break
+                    if not active.audit()['completed']:raise RuntimeError('Pickup did not complete real proximity/grasp gate')
+                    grip=(destination@gm._keep_T.inverted()).translation
+                    active=set_human_place_motion(env,food,grip,float(sim.get_world_time()),gm)
+                    for _ in range(90):
+                        sim.step_physics(.1);active.apply(float(sim.get_world_time()));gm.update_object_to_grasp()
+                        a=active.audit()
+                        if a['ready_to_release']:gm.desnap(force=True);active.acknowledge_release()
+                        capture('place',active.audit())
+                        if active.audit()['completed']:break
+                    if not active.audit()['completed']:raise RuntimeError('Place did not complete real release gate')
+                elif kind=='wash':
+                    target=np.asarray(stations['sink']).copy();target[1]-=.06
+                    setup(target);food.translation=mn.Vector3(target);gm.snap_to_obj(food.object_id,force=True)
+                    active=set_supported_wash_pose(env,food,target,grasp_manager=gm,basin_counter_y=float(stations['sink'][1]))
+                    hold(kind,active,3.,False)
+                    work_final=active.audit()
+                    dest=mn.Matrix4(food.transformation);p=np.asarray(stations['sink']).copy();p[0]+=.20;p[2]-=.10
+                    p[1]+=-float(food.collision_shape_aabb.min[1])+.006;dest.translation=mn.Vector3(p)
+                    active.begin_return(float(sim.get_world_time()),dest)
+                    for _ in range(90):
+                        sim.step_physics(.1);active.apply(float(sim.get_world_time()));capture('wash_return',active.audit())
+                        if active.return_complete:break
+                    if not active.return_complete:raise RuntimeError('Wash return did not finish actual native release')
+                elif kind=='chop':
+                    place(food,'chopping_board','tomato_a');setup(food.translation,work_kind='chop');select_tool_hand()
+                    work_final=tool_work(kind,knife,lambda:set_natural_chop_pose(env,food,cutting,native_time_seconds=float(sim.get_world_time()),grasp_manager=gm,food_position=food.translation),4.2)
+                elif kind=='stir':
+                    setup(stations['pot']);select_tool_hand();pot_food.set_filled(True,hot=False)
+                    work_final=tool_work(kind,ladle,lambda:set_natural_stir_pose(env,objects['meal_pot'],ladle,float(sim.get_world_time()),gm,soup_object=pot_food.props[0][0],soup_radius=pot_food.radius),6.4)
+                else:
+                    bowl=objects['soup_bowl_1'];setup(stations['pot'],portion_stance('soup_bowl_1'));select_tool_hand()
+                    work_final=tool_work(kind,ladle,lambda:set_natural_portion_pose(env,objects['meal_pot'],ladle,bowl,float(sim.get_world_time()),gm,soup_object=pot_food.props[0][0],cycle_seconds=8.,cycles=2),16.1)
+                row.update(status='RENDERED_REQUIRES_VISUAL_REVIEW',final=work_final if work_final is not None else None if active is None else active.audit(),
+                    transition_final=None if active is None else active.audit())
+            except Exception as error:
+                row.update(status='FAILED_AUTHORING',error=repr(error));capture(kind+'_FAILED',None)
+            finally:
+                if gm.is_grasped:gm.desnap(force=True)
+                if active is not None:active.restore()
+                for obj,transform in tool_rests:obj.transformation=mn.Matrix4(transform)
+                restore_transport_hand();save()
+    finally:
+        writer.close()
+        for visualizer in visualizers:visualizer.remove_dbv_agent()
+        save()
+    return dict(status='MOTION_ENGINEERING_RENDERED',human_motion_profile='natural_v9',task_trials=0,model_requests=0,frames=frames,
+                all_stages_rendered=all(r['status']=='RENDERED_REQUIRES_VISUAL_REVIEW'for r in stages))

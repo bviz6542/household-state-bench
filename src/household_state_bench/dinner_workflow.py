@@ -62,8 +62,10 @@ class DinnerConfig:
     serve_in_bowls: bool = False
     shared_postcook_tasks: bool = False
     portion_seconds: float = 4.0
+    retain_qualified_work_for_release: bool = False
 
     def __post_init__(self):
+        _need(type(self.retain_qualified_work_for_release)is bool,'Release-latch setting must be boolean')
         keys = (*self.ingredients, *self.table_settings, self.meal_container)
         _need(bool(self.ingredients) and all(isinstance(k, str) and k for k in keys), "Nonempty object IDs required")
         _need(len(keys) == len(set(keys)), "Unique object IDs required")
@@ -738,7 +740,8 @@ class DinnerWorkflow:
             if valid:
                 self.portion_elapsed_seconds = min(self.config.portion_seconds, self.portion_elapsed_seconds + dt)
             else:
-                self.portion_elapsed_seconds = 0.0; self._portion_ready_emitted = False
+                if not(self.config.retain_qualified_work_for_release and self.portion_ready is not None):
+                    self.portion_elapsed_seconds = 0.0; self._portion_ready_emitted = False
                 self._emit("portion_blocked", actor="human", object_id=self.portioning_bowl, reason="fresh_native_portion_evidence_missing_or_invalid")
             self._portion_observation = None
             if self.portion_ready and not self._portion_ready_emitted:
@@ -758,7 +761,7 @@ class DinnerWorkflow:
                     self.wash_elapsed_seconds = min(work[4], work[3] + dt)
                 else:
                     self.chop_elapsed_seconds = min(work[4], work[3] + dt)
-            else:
+            elif not(self.config.retain_qualified_work_for_release and self.work_ready is not None):
                 if work[0] == "wash":
                     self.wash_elapsed_seconds = 0.0
                 else:

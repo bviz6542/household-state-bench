@@ -112,12 +112,12 @@ def portion_key_targets(dip_world, opening_world):
     return tuple(dense)+(dict(base[-1]),)
 
 
-def _segment(phase):
+def _segment(phase,phases=KEY_PHASES):
     phase=max(0.,min(1.,float(phase)))
-    for index in range(len(KEY_PHASES)-1):
-        if phase<=KEY_PHASES[index+1]:
-            return index,(phase-KEY_PHASES[index])/(KEY_PHASES[index+1]-KEY_PHASES[index])
-    return len(KEY_PHASES)-2,1.
+    for index in range(len(phases)-1):
+        if phase<=phases[index+1]:
+            return index,(phase-phases[index])/(phases[index+1]-phases[index])
+    return len(phases)-2,1.
 
 
 def _lerp(a,b,alpha):return tuple(x*(1.-alpha)+y*alpha for x,y in zip(a,b))
@@ -198,6 +198,8 @@ class LadlePortionPose:
     ik_receipts: tuple=field(default=(),repr=False)
     cycle_seconds: float=6.
     cycles: int=2
+    palm_grip_local: tuple=PALM_GRIP_WRIST_LOCAL
+    key_phases: tuple=KEY_PHASES
     crossings: object=field(default_factory=PortionCrossings,init=False,repr=False)
     _sample: dict=field(default_factory=dict,init=False,repr=False)
     _last_time: object=field(default=None,init=False,repr=False)
@@ -216,7 +218,7 @@ class LadlePortionPose:
         if int(gm.ee_index)!=1 or not gm.is_grasped or gm.snap_idx!=self.ladle.object_id:
             raise RuntimeError('Portion motion requires the actual right EE1 ladle grasp')
         clock=portion_clock(now-self.start_time,cycle_seconds=self.cycle_seconds,cycles=self.cycles)
-        index,alpha=_segment(clock['phase'])
+        index,alpha=_segment(clock['phase'],self.key_phases)
         self.pose.joints=interpolate_joints(self.keyframes[index],self.keyframes[index+1],alpha,self.spherical_starts)
         self.pose.base=_matrix_from_snapshot(mn,self.fixed_base);self.pose.offset=_matrix_from_snapshot(mn,self.fixed_offset)
         self.pose.apply()
@@ -250,7 +252,7 @@ class LadlePortionPose:
         if not result:return result
         legacy=_legacy();sim=legacy._sim(self.env);human=self.pose.human;gm=self.grasp_manager
         hands=tuple(_v3(p)for p in legacy._measure_hands(human));mesh=self.ladle.transformation@self.ladle_frame
-        center=_point(mesh,BOWL_CENTER_LOCAL);grip=_point(mesh,(0.,0.,0.));palm=_point(human.ee_transform(1),PALM_GRIP_WRIST_LOCAL)
+        center=_point(mesh,BOWL_CENTER_LOCAL);grip=_point(mesh,(0.,0.,0.));palm=_point(human.ee_transform(1),self.palm_grip_local)
         soup_world=self.soup.transformation@self.soup_frame;inverse=soup_world.inverted()
         actual_points=[_point(mesh,p)for p in bowl_mesh_vertices()]
         liquid=bowl_liquid_evidence([_point(inverse,p)for p in actual_points],_point(inverse,center),self.triangles)

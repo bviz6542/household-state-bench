@@ -6,6 +6,7 @@ shared GPU0 ownership and three-view recording are not historical v3 results.
 This adapter uses kinematic navigation/forced grasp and semantic food processing.
 """
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -23,6 +24,8 @@ def _execute(args):
     if scenario_version not in('v4','v5','v6','v7','v8'):
         raise ValueError('Explicit versioned Dinner scenario required')
     soups=scenario_version=='v8'
+    natural_motion=getattr(args,'human_motion_profile','legacy')=='natural_v9'
+    portion_cycle_seconds=8. if natural_motion else 6.
     grounded=scenario_version in('v7','v8')
     interleaved=scenario_version in('v6','v7','v8')
     expanded=scenario_version in('v5','v6','v7','v8')
@@ -88,6 +91,8 @@ def _execute(args):
     portion_pose=None
     portion_approach_points=None
     portion_records=[]
+    tool_transition_records=[]
+    natural_return_pause={}
     bowl_visual=None
     writer = None
     decision_loop = None
@@ -305,8 +310,12 @@ def _execute(args):
                     'napkin_1':(.04,-.18),'napkin_2':(.04,.18),
                     'bread_side':(0,0)}
     last_placed={}
-    def place(obj, station, name, source=False):
+    def place(obj, station, name, source=False, *, apply=True):
         p = stations[station].copy()
+        if natural_motion and station=='pot'and name in ingredients:
+            # Release over the open rim before the same semantic consumption;
+            # do not lower a held hand through the wall to the stove origin.
+            p[1]=float(pot.translation[1])+.15
         if grounded and station=='sink'and name in('kitchen_knife','cutting_board'):
             p[0]-=.10;p[2]+=-.28 if name=='kitchen_knife'else .25
         elif soups and station=='serving_counter'and name in soup_bowls:
@@ -318,8 +327,9 @@ def _execute(args):
             p[0]+=ox;p[2]+=oz
         low = float(obj.collision_shape_aabb.min[1])
         p[1] += -low + .006
-        obj.translation=mn.Vector3(p)
-        last_placed[name]=p.copy()
+        if apply:
+            obj.translation=mn.Vector3(p)
+            last_placed[name]=p.copy()
         return p
     for name in ingredients: place(objects[name],'fridge',name,True)
     for name in settings: place(objects[name],'storage',name,True)
@@ -505,13 +515,25 @@ def _execute(args):
 
     pending_requests=[]
     def wash_pose(obj):
-        target=sink_p.copy();target[1]-=.12
+        target=sink_p.copy();target[1]-=.06 if natural_motion else .12
         width=max(float(obj.aabb.size()[0]),float(obj.aabb.size()[2]))
+        if natural_motion:
+            from .dinner_work_motion_v9 import set_supported_wash_pose
+            return set_supported_wash_pose(env,obj,target,grasp_manager=tool_grasp,
+                basin_counter_y=float(sink_p[1]),hand_separation=min(.15,max(.075,width*.95)))
         return set_two_hand_wash_pose(env,obj,target,basin_counter_y=float(sink_p[1]),hand_separation=min(.15,max(.075,width*.95)))
     def chop_pose(obj):
         target=np.asarray(cutting.top_world,dtype=float)+np.asarray([-.025,-float(obj.aabb.min[1])+.002,0])
         if interleaved:
-            from .dinner_cooking_motion_v6 import set_gripped_chop_pose
+            if natural_motion:
+                from .dinner_work_motion_v9 import set_natural_chop_pose as set_gripped_chop_pose
+                from .dinner_tool_transition_v9 import set_tool_work_transition
+                target=np.asarray(obj.translation,dtype=float).copy()
+                return set_tool_work_transition(env,knife,lambda:set_gripped_chop_pose(env,obj,cutting,
+                    food_position=target,native_time_seconds=float(sim.get_world_time()),grasp_manager=tool_grasp),
+                    float(sim.get_world_time()),tool_grasp,knife_rest)
+            else:
+                from .dinner_cooking_motion_v6 import set_gripped_chop_pose
             target=np.asarray(obj.translation,dtype=float).copy()
             return set_gripped_chop_pose(env,obj,cutting,food_position=target,
                 native_time_seconds=float(sim.get_world_time()),grasp_manager=tool_grasp)
@@ -519,6 +541,19 @@ def _execute(args):
             from .dinner_cooking_motion import set_raised_chop_pose
             return set_raised_chop_pose(env,obj,cutting,food_position=target)
         return set_chop_work_pose(env,obj,cutting,food_position=target)
+
+    def acknowledge_natural_chop(name):
+        if not pose.work_active or getattr(pose,'native_chop_acknowledged',False):return
+        workflow.ack_chop_tool_grasp(dict(object_id=name,native_object_id=int(objects[name].object_id),
+            actor='human',station='chopping_board',same_id_verified=True,
+            tool_native_object_id=int(knife.object_id),food_released=True,
+            food_supported=native_support(name,'chopping_board'),at_station=actual[name]=='chopping_board',
+            tool_grasp_verified=bool(tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id),
+            human_holds_tool=bool(tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id)))
+        pose.native_chop_acknowledged=True
+        chop_motion_records.append(dict(boundary='started',object_id=name,native_object_id=int(objects[name].object_id),
+            native_time_seconds=float(sim.get_world_time()),food_released=True,
+            food_supported=native_support(name,'chopping_board'),audit=pose.audit()))
     def on_event(event):
         nonlocal pose,stir_pose,portion_pose,portion_approach_points
         events.append(event)
@@ -541,7 +576,7 @@ def _execute(args):
                 place(objects[event['object_id']],'chopping_board',event['object_id'])
                 select_tool_hand()
             pose=chop_pose(objects[event['object_id']])
-            if interleaved:
+            if interleaved and not natural_motion:
                 tool_grasp.snap_to_obj(knife.object_id,force=True,keep_T=pose.keep_transform)
                 pose.apply(float(sim.get_world_time()))
                 name=event['object_id']
@@ -557,6 +592,11 @@ def _execute(args):
             last_placed[event['object_id']]=np.asarray(objects[event['object_id']].translation,dtype=float)
             pose_records.append(pose.audit())
         elif event['type'] in ('chop_finished','chop_cancelled'):
+            if natural_motion and interleaved:
+                if pose is not None:
+                    raise RuntimeError('Natural chop ended before actual animated tool return; preserve the failed run')
+                restore_transport_hand()
+                return
             if interleaved and tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id:
                 tool_grasp.desnap(force=True)
             if pose:pose.restore();pose=None
@@ -598,6 +638,8 @@ def _execute(args):
             pot_food.set_stage('ready')
             stove_checks.append(dict(event='meal_ready',native_id=int(pot.object_id),on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)))
         elif event['type']=='portion_cancelled'and soups and portion_pose is not None:
+            if natural_motion:
+                raise RuntimeError('Natural portion cancelled during actual tool work/return; preserve the failed run')
             portion_records.append(dict(boundary='cancelled',object_id=event.get('object_id'),tick=tick,
                 native_time_seconds=float(sim.get_world_time()),audit=portion_pose.audit()))
             if tool_grasp.is_grasped and tool_grasp.snap_idx==ladle.object_id:tool_grasp.desnap(force=True)
@@ -621,7 +663,7 @@ def _execute(args):
         require_human_stir=expanded,stir_after_each_add_seconds=4. if interleaved else 0.,
         human_can_supply_ingredients=interleaved,chop_uses_tool_grasp=interleaved,
         require_serving_handoff=grounded and not soups,require_postcook_cleanup=grounded,
-        serve_in_bowls=soups,shared_postcook_tasks=soups,portion_seconds=12.),
+        serve_in_bowls=soups,shared_postcook_tasks=soups,portion_seconds=2*portion_cycle_seconds,retain_qualified_work_for_release=natural_motion),
         on_event=on_event,private_policy=args.private_policy)
     workflow.bind_native_ids({k:int(objects[k].object_id)for k in(*ingredients,*settings,'meal_pot')})
     if interleaved:workflow.bind_chopping_tool(int(knife.object_id))
@@ -688,6 +730,20 @@ def _execute(args):
             and audit.get('liquid_attached_transform_error_m',float('inf'))<1e-4)
 
     hidden_membership={}
+    def pause_human_for_tool_return():
+        if 'auto_human'not in natural_return_pause:natural_return_pause['auto_human']=workflow._auto_human
+        workflow._auto_human=False
+
+    def resume_human_after_tool_return():
+        if 'auto_human'in natural_return_pause:workflow._auto_human=natural_return_pause.pop('auto_human')
+
+    def finish_natural_tool_return(work,kind):
+        if not work.return_complete or tool_grasp.is_grasped or work.release_audit is None:
+            raise RuntimeError('Tool return needs actual release and completed native retract')
+        tool_transition_records.append(dict(kind=kind,tick=tick,native_time_seconds=float(sim.get_world_time()),audit=work.audit()))
+        work.restore();restore_transport_hand()
+        resume_human_after_tool_return()
+
     def release_stir_pose(boundary,object_id=None):
         nonlocal stir_pose,stir_context
         if stir_pose is None:
@@ -696,6 +752,12 @@ def _execute(args):
         record=dict(boundary=boundary,native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit())
         if interleaved:record.update(stir_context or {},object_id=object_id)
         stir_records.append(record)
+        if natural_motion:
+            if not stir_pose.work_active:raise RuntimeError('Natural stirring ended before actual qualified tool work')
+            stir_pose.begin_return(float(sim.get_world_time()))
+            stir_context['returning']=True
+            pause_human_for_tool_return()
+            return
         if not gm.is_grasped or gm.snap_idx!=ladle.object_id:
             raise RuntimeError('Human lost the actual stirring ladle')
         gm.desnap(force=True);stir_pose.restore();stir_pose=None;stir_context=None
@@ -704,6 +766,12 @@ def _execute(args):
 
     def update_stir_pose():
         nonlocal stir_pose,stir_context
+        if natural_motion and stir_pose is not None and stir_context.get('returning'):
+            stir_pose.apply(float(sim.get_world_time()))
+            if stir_pose.return_complete:
+                finish_natural_tool_return(stir_pose,'stir')
+                stir_pose=None;stir_context=None
+            return
         per_add=interleaved and workflow.stirring_object is not None
         if not expanded or not(workflow.cooking or per_add):
             return
@@ -718,9 +786,16 @@ def _execute(args):
             select_tool_hand()
             before=float(sim.get_world_time())
             if grounded:
-                from .dinner_stir_motion_v7 import set_immersed_ladle_stir_pose
-                stir_pose=set_immersed_ladle_stir_pose(env,pot,ladle,before,gm,
-                    soup_object=pot_food.props[0][0],soup_radius=pot_food.radius,human_uid=1)
+                if natural_motion:
+                    from .dinner_work_motion_v9 import set_natural_stir_pose as set_immersed_ladle_stir_pose
+                    from .dinner_tool_transition_v9 import set_tool_work_transition
+                    stir_pose=set_tool_work_transition(env,ladle,lambda:set_immersed_ladle_stir_pose(env,pot,ladle,
+                        float(sim.get_world_time()),gm,soup_object=pot_food.props[0][0],soup_radius=pot_food.radius,human_uid=1),
+                        before,gm,ladle_rest)
+                else:
+                    from .dinner_stir_motion_v7 import set_immersed_ladle_stir_pose
+                    stir_pose=set_immersed_ladle_stir_pose(env,pot,ladle,before,gm,
+                        soup_object=pot_food.props[0][0],soup_radius=pot_food.radius,human_uid=1)
             elif interleaved:
                 from .dinner_stir_motion_v6 import set_gripped_ladle_stir_pose
                 stir_pose=set_gripped_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,
@@ -730,17 +805,22 @@ def _execute(args):
                 stir_pose=set_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,human_uid=1)
             if float(sim.get_world_time())!=before:
                 raise RuntimeError('Stir pose construction advanced native time')
-            kwargs=dict(keep_T=stir_pose.keep_transform)if interleaved else{}
-            gm.snap_to_obj(ladle.object_id,force=True,**kwargs)
-            if not gm.is_grasped or gm.snap_idx!=ladle.object_id:
-                raise RuntimeError('Human failed to grasp the actual ladle')
-            if interleaved:stir_pose.apply(before)
+            if not natural_motion:
+                kwargs=dict(keep_T=stir_pose.keep_transform)if interleaved else{}
+                gm.snap_to_obj(ladle.object_id,force=True,**kwargs)
+                if not gm.is_grasped or gm.snap_idx!=ladle.object_id:
+                    raise RuntimeError('Human failed to grasp the actual ladle')
+                if interleaved:stir_pose.apply(before)
             stir_context=dict(stage='per_add'if per_add else'final_cook',
                 object_id=workflow.stirring_object if per_add else None)
-            record=dict(boundary='started',native_time_seconds=before,audit=stir_pose.audit())
-            if interleaved:record.update(stir_context)
-            stir_records.append(record)
+            if not natural_motion:
+                record=dict(boundary='started',native_time_seconds=before,audit=stir_pose.audit())
+                if interleaved:record.update(stir_context)
+                stir_records.append(record)
         stir_pose.apply(float(sim.get_world_time()))
+        if natural_motion and stir_pose.work_active and not stir_context.get('work_started_recorded'):
+            record=dict(boundary='started',native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit())
+            record.update(stir_context);stir_records.append(record);stir_context['work_started_recorded']=True
 
     def update_work_evidence():
         name=workflow.washing_object or workflow.chopping_object
@@ -752,6 +832,11 @@ def _execute(args):
             position=np.asarray(obj.translation,dtype=float)
             target=last_placed[name]
             valid=bool(pose and max(errors)<.08 and np.linalg.norm(position-target)<.03)
+            if natural_motion:
+                valid=valid and audit.get('natural_arm_pose_valid')is True
+                if workflow.washing_object:
+                    valid=valid and audit.get('work_motion_valid')is True and pose.work_active
+                    valid=valid and float(sim.get_world_time())-getattr(pose,'native_wash_start_time',float('inf'))>1e-7
             proof=dict(object_id=name,native_object_id=int(obj.object_id),actor='human',
                 station=station,pose_valid=valid,at_station=actual[name]==station,
                 human_holds=bool(gm.is_grasped and gm.snap_idx==obj.object_id),same_id_verified=True)
@@ -786,6 +871,56 @@ def _execute(args):
         name=ready['object_id'];kind=ready['kind'];station=ready['station']
         obj=objects[name];gm=sim.agents_mgr[1].grasp_mgr
         knife_work=interleaved and kind=='chop'
+        if natural_motion and kind=='wash':
+            if pose is None:raise RuntimeError('Natural wash completion lacks its actual entry/return motion')
+            if not pose.return_complete:
+                if pose.work_active:
+                    destination=place(obj,station,name,apply=False)
+                    target=mn.Matrix4(obj.transformation);target.translation=mn.Vector3(destination)
+                    pose.begin_return(float(sim.get_world_time()),target);pause_human_for_tool_return()
+                return
+            audit=pose.last_valid_work_audit
+            supported=native_support(name,station);released=not gm.is_grasped
+            if not audit or audit.get('work_motion_valid')is not True or not released or not supported or actual[name]!=station:
+                raise RuntimeError('Natural wash completion lacks qualified work/current release/current support')
+            from habitat.sims.habitat_simulator.object_state_machine import set_state_of_obj,get_state_of_obj
+            set_state_of_obj(obj,'is_clean',True)
+            transition=pose.audit();release=deepcopy(pose.release_audit)
+            tool_transition_records.append(dict(kind='wash',tick=tick,native_time_seconds=float(sim.get_world_time()),audit=transition))
+            pose.restore();pose=None;resume_human_after_tool_return()
+            last_placed[name]=np.asarray(obj.translation,dtype=float).copy()
+            workflow.finish_work(dict(object_id=name,native_object_id=int(obj.object_id),actor='human',kind=kind,
+                station=station,pose_valid=max(audit['hand_target_distances_m'])<.08 and audit.get('natural_arm_pose_valid')is True,
+                work_motion_verified=audit['work_motion_valid'],human_released=released,supported=supported,
+                at_station=actual[name]==station,same_id_verified=True,native_clean_state=bool(get_state_of_obj(obj,'is_clean')),
+                hands_free=released,last_qualified_work_audit=audit,actual_release=release))
+            return
+        if natural_motion and knife_work:
+            if pose is None:raise RuntimeError('Natural chop completion lacks actual tool transition')
+            if not pose.return_complete:
+                if pose.work_active:
+                    pose.begin_return(float(sim.get_world_time()));pause_human_for_tool_return()
+                return
+            audit=pose.last_valid_work_audit
+            if not audit or audit.get('chop_motion_valid')is not True:
+                raise RuntimeError('Natural chop has no actual positive qualified work observation')
+            released=not gm.is_grasped
+            supported=native_support(name,station)
+            if not released or not supported or actual[name]!=station:
+                raise RuntimeError('Natural chop completion lacks current release/support at the same station')
+            transition=pose.audit()
+            chop_motion_records.append(dict(boundary='finished',object_id=name,native_object_id=int(obj.object_id),
+                native_time_seconds=float(sim.get_world_time()),food_released=True,food_supported=supported,
+                audit=audit,audit_source='last_actual_qualified_work_before_animated_return',tool_return=transition))
+            finish_natural_tool_return(pose,'chop');pose=None
+            workflow.finish_work(dict(object_id=name,native_object_id=int(obj.object_id),actor='human',kind=kind,
+                station=station,pose_valid=max(audit['hand_target_distances_m'])<.08,
+                work_motion_verified=audit['chop_motion_valid'],human_released=released,supported=supported,
+                at_station=actual[name]==station,same_id_verified=True,native_clean_state=True,
+                tool_native_object_id=int(knife.object_id),food_released=True,food_supported=supported,
+                tool_released=released,hands_free=released,last_qualified_work_audit=audit,
+                actual_tool_release=transition['actual_release_audit']))
+            return
         expected=knife.object_id if knife_work else obj.object_id
         if not pose or not gm.is_grasped or gm.snap_idx!=expected:
             raise RuntimeError('Timed work lacks the same held native prop')
@@ -819,6 +954,11 @@ def _execute(args):
 
     def portion_proof(name):
         audit=portion_pose.audit()if portion_pose is not None else{}
+        human_at_station=audit.get('human_at_station')is True
+        if natural_motion:
+            point=np.asarray(sim.agents_mgr[1].articulated_agent.base_pos,dtype=float)
+            human_at_station=all(np.linalg.norm((point-np.asarray(target))[[0,2]])<=1.5
+                for target in(stations['pot'],np.asarray(objects[name].translation,dtype=float)))
         return dict(object_id=name,native_object_id=int(objects[name].object_id),same_id_verified=True,
             actor='human',station='serving_counter',pot_id='meal_pot',pot_native_object_id=int(pot.object_id),
             ladle_native_object_id=int(ladle.object_id),
@@ -826,8 +966,8 @@ def _execute(args):
             ingredients_retained=all(k in hidden_membership for k in ingredients),
             bowl_supported=native_support(name,'serving_counter'),
             bowl_released=all(not sim.agents_mgr[u].grasp_mgr.is_grasped or sim.agents_mgr[u].grasp_mgr.snap_idx!=objects[name].object_id for u in(0,1)),
-            human_at_station=audit.get('human_at_station')is True,
-            ladle_grasped=audit.get('ladle_grasped')is True,
+            human_at_station=bool(human_at_station),
+            ladle_grasped=bool(tool_grasp.is_grasped and tool_grasp.snap_idx==ladle.object_id)if natural_motion else audit.get('ladle_grasped')is True,
             portion_motion_valid=audit.get('portion_motion_valid')is True)
 
     def update_portion_pose():
@@ -862,27 +1002,46 @@ def _execute(args):
             locomotion.step(1,previous,current,dt,carrying=False)
             if portion_approach_points:return
             locomotion.stop(1,carrying=False)
+            if natural_motion and not face_transport_target(1,dict(held=False),
+                    (np.asarray(pot.translation,dtype=float)+np.asarray(objects[name].translation,dtype=float))*.5):return
             select_tool_hand()
-            from .dinner_portion_motion_v8 import set_ladle_portion_pose
+            if natural_motion:
+                from .dinner_work_motion_v9 import set_natural_portion_pose as set_ladle_portion_pose
+            else:
+                from .dinner_portion_motion_v8 import set_ladle_portion_pose
             now=float(sim.get_world_time())
-            portion_pose=set_ladle_portion_pose(env,pot,ladle,objects[name],now,tool_grasp,
-                soup_object=pot_food.props[0][0],cycle_seconds=6.,cycles=2)
+            if natural_motion:
+                from .dinner_tool_transition_v9 import set_tool_work_transition
+                portion_pose=set_tool_work_transition(env,ladle,lambda:set_ladle_portion_pose(env,pot,ladle,objects[name],
+                    float(sim.get_world_time()),tool_grasp,soup_object=pot_food.props[0][0],cycle_seconds=portion_cycle_seconds,cycles=2),
+                    now,tool_grasp,ladle_rest)
+            else:
+                portion_pose=set_ladle_portion_pose(env,pot,ladle,objects[name],now,tool_grasp,
+                    soup_object=pot_food.props[0][0],cycle_seconds=6.,cycles=2)
             if float(sim.get_world_time())!=now:raise RuntimeError('Portion pose construction advanced native time')
-            tool_grasp.snap_to_obj(ladle.object_id,force=True,keep_T=portion_pose.keep_transform)
-            portion_pose.apply(now)
-            portion_records.append(dict(boundary='started',object_id=name,tick=tick,native_time_seconds=now,audit=portion_pose.audit()))
+            if not natural_motion:
+                tool_grasp.snap_to_obj(ladle.object_id,force=True,keep_T=portion_pose.keep_transform)
+                portion_pose.apply(now)
+                portion_records.append(dict(boundary='started',object_id=name,tick=tick,native_time_seconds=now,audit=portion_pose.audit()))
         portion_pose.apply(float(sim.get_world_time()))
+        if natural_motion:
+            if not portion_pose.work_active:return
+            if not getattr(portion_pose,'native_portion_start_recorded',False):
+                portion_records.append(dict(boundary='started',object_id=name,tick=tick,
+                    native_time_seconds=float(sim.get_world_time()),audit=portion_pose.audit()))
+                portion_pose.native_portion_start_recorded=True
+        work_start=portion_pose.work.start_time if natural_motion else portion_pose.start_time
         audit=portion_pose.audit()
         if (not audit['portion_motion_valid']and audit['geometry_and_grasp_valid']and audit['dip_geometric']
                 and audit['stage']=='dip'and audit['cycle_index']==0 and audit['right_hand_delta_m']==0
-                and 0<float(sim.get_world_time())-portion_pose.start_time<=.25
+                and 0<float(sim.get_world_time())-work_start<=.25
                 and not any(r['boundary']=='uncredited_initial_rest'and r['object_id']==name for r in portion_records)):
             portion_records.append(dict(boundary='uncredited_initial_rest',object_id=name,tick=tick,
                 native_time_seconds=float(sim.get_world_time()),credited_work_seconds=0,audit=audit))
-        if float(sim.get_world_time())-portion_pose.start_time>12.5 and not workflow.portion_ready:
+        if float(sim.get_world_time())-work_start>workflow.config.portion_seconds+.5 and not workflow.portion_ready:
             write('portion_failure.json',dict(object_id=name,actual_audit=audit,
                 qualified_seconds=workflow.portion_elapsed_seconds,bowl_support=native_support(name,'serving_counter')))
-            raise RuntimeError('Actual portion trajectory ended without twelve qualified native seconds')
+            raise RuntimeError('Actual portion trajectory ended without the full qualified native duration')
         desired=min(2,int(audit['pour_count']))*.5
         current=bowl_visual.audit(name)['fill_fraction']
         if desired>current:
@@ -898,23 +1057,38 @@ def _execute(args):
         if not soups or not workflow.portion_ready:return
         name=workflow.portioning_bowl
         if portion_pose is None:raise RuntimeError('Portion completion has no actual ladle motion')
-        audit=portion_pose.audit();proof=portion_proof(name)
+        if natural_motion:
+            if not portion_pose.return_complete:
+                if portion_pose.work_active:
+                    portion_pose.begin_return(float(sim.get_world_time()));pause_human_for_tool_return()
+                return
+            audit=portion_pose.last_valid_work_audit
+            if not audit or audit.get('portion_motion_valid')is not True:
+                raise RuntimeError('Natural portion lacks an actual positive qualified motion observation')
+        else:audit=portion_pose.audit()
+        proof=portion_proof(name)
         if int(audit['scoop_count'])<2 or int(audit['pour_count'])<2 or not native_bowl_filled(name):
             raise RuntimeError('Portion completion lacks two actual dips/pours and observed filled bowl')
-        tool_grasp.desnap(force=True);portion_pose.restore();portion_pose=None
+        transition=portion_pose.audit()if natural_motion else None
+        if natural_motion:finish_natural_tool_return(portion_pose,'portion')
+        else:
+            tool_grasp.desnap(force=True);portion_pose.restore()
+        portion_pose=None
         portion_approach_points=None
-        ladle.transformation=ladle_rest;restore_transport_hand()
+        if not natural_motion:ladle.transformation=ladle_rest;restore_transport_hand()
         proof.update(at_station=proof['human_at_station'],portion_motion_verified=audit['portion_motion_valid'],
             native_fill_observed=native_bowl_filled(name),ladle_released=not tool_grasp.is_grasped,
             hands_free=not tool_grasp.is_grasped,native_dip_count=int(audit['scoop_count']),native_pour_count=int(audit['pour_count']))
+        if natural_motion:proof.update(last_qualified_work_audit=audit,actual_tool_release=transition['actual_release_audit'])
         portion_records.append(dict(boundary='finished',object_id=name,tick=tick,
-            native_time_seconds=float(sim.get_world_time()),audit=audit,proof=proof,bowl_visual=bowl_visual.audit(name)))
+            native_time_seconds=float(sim.get_world_time()),audit=audit,proof=proof,bowl_visual=bowl_visual.audit(name),
+            audit_source='last_actual_qualified_work_before_animated_return'if natural_motion else'current_work',tool_return=transition))
         workflow.finish_portion(proof)
 
     def ground_goal(target):
         # Approach the real site from valid navmesh points; no straight-line fallback.
         candidates=[]
-        for radius in (.55,.75,.95,1.15):
+        for radius in ((.30,.40,.55,.75,.95,1.15)if natural_motion else(.55,.75,.95,1.15)):
             for angle in np.linspace(0,2*math.pi,16,endpoint=False):
                 p=sim.pathfinder.snap_point(mn.Vector3(float(target[0]+radius*math.cos(angle)),.18,float(target[2]+radius*math.sin(angle))))
                 a=np.asarray(p,dtype=float)
@@ -926,30 +1100,107 @@ def _execute(args):
     def route(uid,target,max_distance=None):
         agent=sim.agents_mgr[uid].articulated_agent
         start=sim.pathfinder.snap_point(agent.base_pos)
-        best=None
+        best=None;reachable_candidates={}
         for radius,p in ground_goal(target):
             actual_distance=float(np.linalg.norm(p[[0,2]]-np.asarray(target)[[0,2]]))
             if max_distance is not None and actual_distance>max_distance:continue
             path=habitat_sim.ShortestPath();path.requested_start=start;path.requested_end=mn.Vector3(p)
             if sim.pathfinder.find_path(path):
-                score=(abs(actual_distance-.55),float(path.geodesic_distance))
+                score=(abs(actual_distance-(.40 if natural_motion and uid==1 else .55)),float(path.geodesic_distance))
+                if natural_motion and uid==1:
+                    reachable_candidates[tuple(round(float(v),3)for v in p)]=(score,p,[np.asarray(x,dtype=float)for x in path.points])
                 if best is None or score<best[0]:
                     best=(score,[np.asarray(x,dtype=float) for x in path.points])
         if best is None:raise RuntimeError('No path for actor '+str(uid))
+        if natural_motion and uid==1 and not sim.agents_mgr[1].grasp_mgr.is_grasped:
+            # A navmesh point near a counter can still leave a prop beyond the
+            # native arm. Test a bounded set of real approach points as a skill
+            # planning operation, then WALK the selected route. No object,
+            # clock, workflow state or observed frame is advanced by planning.
+            source_obj=next((obj for obj in objects.values()if np.linalg.norm(np.asarray(obj.translation)-np.asarray(target))<.001),None)
+            if source_obj is not None:
+                from .dinner_human_transport_motion_v9 import _state,_apply_state,set_human_pickup_motion
+                original=_state(agent);attempts=[];chosen=None;clock=float(sim.get_world_time())
+                try:
+                    for score,point,path_points in sorted(reachable_candidates.values(),key=lambda x:x[0])[:12]:
+                        _apply_state(agent,original);agent.base_pos=mn.Vector3(point)
+                        delta=np.asarray(target)-np.asarray(point);agent.base_rot=math.atan2(-float(delta[2]),float(delta[0]));agent.update()
+                        try:
+                            plan=set_human_pickup_motion(env,source_obj,clock,sim.agents_mgr[1].grasp_mgr,human_uid=1,hand=0)
+                            attempts.append(dict(stance=point.tolist(),fit=True,duration_seconds=plan.duration_seconds))
+                            chosen=path_points;break
+                        except RuntimeError as error:attempts.append(dict(stance=point.tolist(),fit=False,error=str(error)))
+                finally:_apply_state(agent,original)
+                restored=_state(agent)
+                restoration_error=max(max(abs(restored.base[c][r]-original.base[c][r])for c in range(4)for r in range(4)),
+                    max(abs(a-b)for a,b in zip(restored.joints,original.joints)))
+                clock_delta=float(sim.get_world_time())-clock
+                if abs(clock_delta)>1e-7 or restoration_error>.002:raise RuntimeError('Reachable-approach planning failed to restore its actual actor/clock')
+                events.append(dict(type='native_human_reachable_approach_plan',tick=tick,native_time_seconds=clock,
+                    target=list(target),object_native_id=int(source_obj.object_id),attempts=attempts,
+                    actual_native_clock_advanced=abs(clock_delta)>1e-7,actual_actor_moved_by_planning=restoration_error>.002,
+                    actual_native_clock_delta=clock_delta,actual_pose_restoration_error=restoration_error,
+                    temporary_unobserved_fk_candidate_poses=True))
+                if chosen is None:raise RuntimeError('No bounded actual navmesh approach passed native human pickup planning')
+                return chosen[1:]
         return best[1][1:]
+
+    def natural_human_transport(uid):
+        return uid==1 and getattr(args,'human_motion_profile','legacy')=='natural_v9'
+
+    def update_transport_hold(uid,job):
+        agent=sim.agents_mgr[uid].articulated_agent;obj=objects[job['event']['object_id']]
+        if natural_human_transport(uid):
+            gm=sim.agents_mgr[uid].grasp_mgr
+            if not gm.is_grasped or gm.snap_idx!=obj.object_id:raise RuntimeError('Natural human transport lost same-ID native grasp')
+            keep=job.get('native_keep_transform')
+            if keep is None:raise RuntimeError('Natural human transport has no calibrated actual native grip')
+            if getattr(gm,'_kinematic_mode',False)is True:
+                if not hasattr(gm,'_keep_T'):raise RuntimeError('Unsupported actual native kinematic grasp layout')
+                gm._keep_T=keep
+            gm.update_object_to_grasp()
+        else:
+            obj.translation=agent.ee_transform().translation
+            obj.rotation=job['carry_rotation']
+
+    def face_transport_target(uid,job,target):
+        from .dinner_locomotion_v7 import bounded_heading,wrapped_angle
+        agent=sim.agents_mgr[uid].articulated_agent
+        before=np.asarray(agent.base_pos,dtype=float).copy();delta=np.asarray(target,dtype=float)-before
+        desired=math.atan2(-float(delta[2]),float(delta[0]))
+        agent.base_rot=bounded_heading(float(agent.base_rot),desired,dt,max_yaw_rate=math.pi/2);agent.update()
+        if grounded:locomotion.step(uid,before,before,dt,carrying=job['held'])
+        if job['held']:update_transport_hold(uid,job)
+        if abs(wrapped_angle(desired-float(agent.base_rot)))>.025:return False
+        if grounded:locomotion.stop(uid,carrying=job['held'])
+        if job['held']:update_transport_hold(uid,job)
+        return True
+
+    def carry_after_native_pickup(uid,job):
+        if 'container' in job:
+            log('source_container_open_at_pick',actor_uid=uid,object_id=job['event']['object_id'],
+                container=job['container'],audit=containers[job['container']].audit())
+            job['phase']='pick_hold';job['phase_elapsed']=0.0
+        else:
+            job['phase']='carry';job['points']=route(uid,stations[job['event']['destination']])
 
     def start_native(event):
         nonlocal pose
         uid=0 if event['actor']=='robot' else 1
         if uid in jobs:raise RuntimeError('Actor busy')
-        if uid==1 and pose:pose.restore();pose=None
-        if grounded and locomotion is not None:locomotion.stop(uid,carrying=False)
         obj=objects[event['object_id']]
         grasp=sim.agents_mgr[uid].grasp_mgr
+        keep_work_arms=bool(natural_human_transport(uid)and grasp.is_grasped and grasp.snap_idx==obj.object_id)
+        if uid==1 and pose:
+            if not keep_work_arms:pose.restore()
+            pose=None
+        if grounded and locomotion is not None:locomotion.stop(uid,carrying=keep_work_arms)
         if grasp.is_grasped and grasp.snap_idx!=obj.object_id:raise RuntimeError('Actor already holds another object')
         if uid==1 and grasp.is_grasped and grasp.snap_idx==obj.object_id:
             jobs[uid]=dict(event=event,phase='carry',points=route(uid,stations[event['destination']]),held=True,
                 carry_rotation=mn.Quaternion(obj.rotation.vector,obj.rotation.scalar))
+            if natural_human_transport(uid):
+                jobs[uid]['native_keep_transform']=sim.agents_mgr[uid].articulated_agent.ee_transform(0).inverted()@obj.transformation
         else:
             jobs[uid]=dict(event=event,phase='approach',points=route(uid,obj.translation),held=False)
 
@@ -968,6 +1219,9 @@ def _execute(args):
         grasp=sim.agents_mgr[uid].grasp_mgr
         if grasp.is_grasped:raise RuntimeError('Pickup requires an empty gripper')
         job['carry_rotation']=mn.Quaternion(obj.rotation.vector,obj.rotation.scalar)
+        if natural_human_transport(uid):
+            job['phase']='human_face_pick';job['human_pick_target']=np.asarray(obj.translation,dtype=float).copy()
+            return
         grasp.snap_to_obj(obj.object_id,force=True)
         if not grasp.is_grasped or grasp.snap_idx!=obj.object_id:raise RuntimeError('Native grasp failed')
         workflow.ack_grasp(name,job['event']['actor'],dict(object_id=name,actor=job['event']['actor'],native_object_id=int(obj.object_id),grasp_verified=True,same_id_verified=True,
@@ -987,6 +1241,92 @@ def _execute(args):
         current_grasp=sim.agents_mgr[uid].grasp_mgr
         if job['held'] and (not current_grasp.is_grasped or current_grasp.snap_idx!=obj.object_id):
             raise RuntimeError('Native same-ID ownership was lost during transport')
+        if natural_human_transport(uid)and job['phase']=='human_face_pick':
+            if not face_transport_target(uid,job,job['human_pick_target']):return False
+            from .dinner_human_transport_motion_v9 import set_human_pickup_motion
+            try:
+                motion=set_human_pickup_motion(env,obj,float(sim.get_world_time()),current_grasp,
+                    human_uid=uid,hand=0,grip_world=list(obj.translation))
+            except RuntimeError as error:
+                # Opening an actual door-mounted shelf may change the source
+                # point. Re-approach its CURRENT position with the same native
+                # reach checks; do not teleport or weaken the grasp guard.
+                if job.get('source_reapproaches',0)>=2:raise
+                job['source_reapproaches']=job.get('source_reapproaches',0)+1
+                log('native_human_source_reapproach',object_id=job['event']['object_id'],reason=str(error),attempt=job['source_reapproaches'])
+                job.update(phase='approach',points=route(uid,obj.translation))
+                return False
+            motion.apply(float(sim.get_world_time()));job.update(phase='human_pick_motion',human_transport_motion=motion)
+            log('human_native_pick_motion_started',object_id=job['event']['object_id'],audit=motion.audit())
+            return False
+        if natural_human_transport(uid)and job['phase']=='human_pick_motion':
+            motion=job['human_transport_motion'];motion.apply(float(sim.get_world_time()))
+            if job['held']:update_transport_hold(uid,job)
+            audit=motion.audit()
+            if audit['ready_to_grasp']:
+                original=mn.Matrix4(obj.transformation)
+                current_grasp.snap_to_obj(obj.object_id,force=True,keep_T=motion.keep_transform)
+                force_position=list(obj.translation);job['native_keep_transform']=motion.keep_transform;job['held']=True
+                update_transport_hold(uid,job);motion.acknowledge_grasp()
+                workflow.ack_grasp(job['event']['object_id'],job['event']['actor'],dict(
+                    object_id=job['event']['object_id'],actor=job['event']['actor'],native_object_id=int(obj.object_id),
+                    grasp_verified=True,same_id_verified=True,human_native_motion=motion.audit(),
+                    source_container_open_at_pick=not containers[job['container']].is_closed()if'container'in job else True))
+                actual[job['event']['object_id']]='held_'+str(uid)
+                log('native_grasp',actor_uid=uid,object_id=job['event']['object_id'],native_id=int(obj.object_id),
+                    human_native_motion=motion.audit(),force_snap_intermediate_position=force_position,
+                    net_native_object_displacement_m=float(np.linalg.norm(np.asarray(obj.translation)-np.asarray(original.translation))))
+            if motion.audit()['completed']:
+                log('human_native_pick_motion_finished',object_id=job['event']['object_id'],audit=motion.audit())
+                del job['human_transport_motion'];carry_after_native_pickup(uid,job)
+            return False
+        if natural_human_transport(uid)and job['phase']=='human_face_place':
+            if not face_transport_target(uid,job,job['human_place_position']):return False
+            from .dinner_human_transport_motion_v9 import set_human_place_motion
+            local_grip=obj.transformation.inverted().transform_point(agent.ee_transform(0).translation)
+            desired=mn.Matrix4.from_(obj.rotation.to_matrix(),mn.Vector3(job['human_place_position']))
+            target=desired.transform_point(local_grip)
+            motion=set_human_place_motion(env,obj,list(target),float(sim.get_world_time()),current_grasp,human_uid=uid,hand=0)
+            motion.apply(float(sim.get_world_time()));job.update(phase='human_place_motion',human_transport_motion=motion)
+            update_transport_hold(uid,job)
+            log('human_native_place_motion_started',object_id=job['event']['object_id'],audit=motion.audit())
+            return False
+        if natural_human_transport(uid)and job['phase']=='human_place_motion':
+            motion=job['human_transport_motion'];motion.apply(float(sim.get_world_time()))
+            if job['held']:update_transport_hold(uid,job)
+            audit=motion.audit();name=job['event']['object_id'];destination=job['event']['destination']
+            if audit['ready_to_release']:
+                p=np.asarray(obj.translation,dtype=float).copy()
+                if float(np.linalg.norm(p-job['human_place_position']))>.08:
+                    raise RuntimeError('Natural human lower did not reach actual destination object pose')
+                if name in ingredients and destination in('sink','chopping_board'):
+                    # This is a work handoff with retained native ownership,
+                    # not a fabricated release or helper release ACK.
+                    actual[name]=destination;last_placed[name]=p.copy()
+                    log('native_work_arrival',actor_uid=uid,object_id=name,destination=destination,
+                        held_id=int(current_grasp.snap_idx),position=p.tolist(),human_native_motion=audit)
+                    workflow.finish_transport(job['event']['transport_id'],actual_location=destination,
+                        native_evidence=transport_evidence(uid,job,destination,human_holds=True))
+                    return True
+                current_grasp.desnap(force=True)
+                if current_grasp.is_grasped:raise RuntimeError('Natural human release did not empty the actual hand')
+                if destination!='pot'and not native_support(name,destination):
+                    raise RuntimeError('Natural human release lacks actual native destination support')
+                motion.acknowledge_release();job['held']=False;last_placed[name]=p.copy()
+                if soups and name in soup_bowls:bowl_visual.update(name)
+                if destination=='pot'and name in ingredients:
+                    hidden_membership[name]=dict(native_id=int(obj.object_id),pot_native_id=int(pot.object_id),
+                        actual_release_at_pot=True,position_before_hiding=p.tolist())
+                    hidden.append(hide_ingredient(env,obj.handle));pot_food.set_filled(True,hot=False)
+                actual[name]=destination
+                log('native_release',actor_uid=uid,object_id=name,native_id=int(obj.object_id),
+                    destination=destination,position=p.tolist(),human_native_motion=motion.audit())
+            if motion.audit()['completed']:
+                proof=transport_evidence(uid,job,destination,human_holds=False)
+                log('human_native_place_motion_finished',object_id=name,audit=motion.audit())
+                workflow.finish_transport(job['event']['transport_id'],actual_location=destination,native_evidence=proof)
+                return True
+            return False
         if job['phase']=='waiting_for_container':
             source=job['event']['source']
             if source in container_owners:return False
@@ -995,7 +1335,7 @@ def _execute(args):
             log('container_open_started',actor_uid=uid,container=source,object_id=job['event']['object_id'])
             return False
         if job['phase'] in ('open_hold','pick_hold'):
-            if job['held']:obj.translation=agent.ee_transform().translation
+            if job['held']:update_transport_hold(uid,job)
             job['phase_elapsed']+=dt
             if job['phase_elapsed'] < (.4 if job['phase']=='open_hold' else .3):return False
             if job['phase']=='open_hold':pickup(uid,job)
@@ -1005,7 +1345,7 @@ def _execute(args):
             return False
         if job['phase'] in ('opening','closing'):
             motion=containers[job['container']]
-            if job['held']:obj.translation=agent.ee_transform().translation
+            if job['held']:update_transport_hold(uid,job)
             if not motion.advance(dt):return False
             if job['phase']=='opening':
                 log('container_open_finished',actor_uid=uid,container=job['container'],audit=motion.audit())
@@ -1049,18 +1389,21 @@ def _execute(args):
             if tick%10==0:locomotion_records.append(dict(tick=tick,actor_uid=uid,
                 native_time_seconds=float(sim.get_world_time()),audit=locomotion.audit(uid)))
         if job['held']:
-            obj.translation=agent.ee_transform().translation
-            obj.rotation=job['carry_rotation']
+            update_transport_hold(uid,job)
         if points:return False
         if grounded:locomotion.stop(uid,carrying=job['held'])
         grasp=sim.agents_mgr[uid].grasp_mgr
         if job['phase']=='approach':
             source=job['event']['source']
-            if source in containers:
+            if source in containers and 'container'not in job:
                 job['phase']='waiting_for_container'
             else:pickup(uid,job)
             return False
         name=job['event']['object_id'];destination=job['event']['destination']
+        if natural_human_transport(uid):
+            job['human_place_position']=place(obj,destination,name,apply=False)
+            job['phase']='human_face_place'
+            return False
         if uid==1 and name in ingredients and destination in ('sink','chopping_board'):
             # Keep native ownership for two-hand washing / left-hand chopping.
             p=place(obj,destination,name)
@@ -1157,6 +1500,13 @@ def _execute(args):
 
     try:
         last_frame=frame(record=not args.setup_only);last_frame.save(out/'initial.png')
+        if getattr(args,'motion_showcase',False):
+            from .dinner_motion_showcase_v9 import run_motion_showcase
+            result=run_motion_showcase(env,out,objects=objects,stations=stations,cutting=cutting,pot_food=pot_food,
+                ladle=ladle,select_tool_hand=select_tool_hand,restore_transport_hand=restore_transport_hand,
+                place=place,portion_stance=portion_stance,max_native_seconds=args.seconds)
+            write('result.json',result)
+            return
         if args.setup_only:
             write('result.json',dict(status='setup_only',stations={k:v.tolist() for k,v in stations.items()},food=pot_food.audit()))
             return
@@ -1221,7 +1571,14 @@ def _execute(args):
             update_stir_pose()
             update_portion_pose()
             if pose:
-                if interleaved and workflow.chopping_object:pose.apply(float(sim.get_world_time()))
+                if natural_motion:
+                    pose.apply(float(sim.get_world_time()))
+                    if workflow.chopping_object:acknowledge_natural_chop(workflow.chopping_object)
+                    elif workflow.washing_object and pose.work_active and not getattr(pose,'native_wash_start_recorded',False):
+                        last_placed[workflow.washing_object]=np.asarray(objects[workflow.washing_object].translation,dtype=float).copy()
+                        pose.native_wash_start_recorded=True
+                        pose.native_wash_start_time=float(sim.get_world_time())
+                elif interleaved and workflow.chopping_object:pose.apply(float(sim.get_world_time()))
                 else:pose.apply()
             pot_food.update(tick)
             if soups:bowl_visual.update()
@@ -1232,7 +1589,10 @@ def _execute(args):
                 grasped_by_robot=sim.agents_mgr[0].grasp_mgr.is_grasped and sim.agents_mgr[0].grasp_mgr.snap_idx==objects[washing].object_id
                 work_id=knife.object_id if interleaved and workflow.chopping_object else objects[washing].object_id
                 human_owns=sim.agents_mgr[1].grasp_mgr.is_grasped and sim.agents_mgr[1].grasp_mgr.snap_idx==work_id
-                if distance>.10 or grasped_by_robot or not human_owns:
+                managed_tool_transition=bool(natural_motion and pose is not None and
+                    (workflow.chopping_object or not pose.work_active))
+                intended_wash_transition=bool(managed_tool_transition and workflow.washing_object)
+                if(distance>.10 and not intended_wash_transition)or grasped_by_robot or(not human_owns and not managed_tool_transition):
                     workflow.update_locations({washing:None})
             update_work_evidence()
             if soups and workflow.portioning_bowl is not None:workflow.observe_portion(portion_proof(workflow.portioning_bowl))
@@ -1247,16 +1607,19 @@ def _execute(args):
             if workflow.chopping_object and not (out/'chopping.png').exists():last_frame.save(out/'chopping.png')
             if interleaved and workflow.chopping_object and tick%10==0:
                 name=workflow.chopping_object
-                chop_motion_records.append(dict(boundary='working',object_id=name,native_object_id=int(objects[name].object_id),
+                target_records=tool_transition_records if natural_motion and not pose.work_active else chop_motion_records
+                target_records.append(dict(boundary='working'if target_records is chop_motion_records else'tool_transition',object_id=name,native_object_id=int(objects[name].object_id),
                     native_time_seconds=float(sim.get_world_time()),food_released=tool_grasp.snap_idx!=objects[name].object_id,
                     food_supported=native_support(name,'chopping_board'),audit=pose.audit()))
             if workflow.cooking and not (out/'cooking.png').exists():last_frame.save(out/'cooking.png')
             if stir_pose is not None and tick%20==0:
-                record=dict(boundary='working',tick=tick,native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit())
+                in_transition=bool(natural_motion and not stir_pose.work_active)
+                record=dict(boundary='tool_transition'if in_transition else'working',tick=tick,native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit())
                 if interleaved:record.update(stir_context)
-                stir_records.append(record)
+                if in_transition:tool_transition_records.append(record)
+                else:stir_records.append(record)
                 write('stirring_progress.json',dict(tick=tick,cook_elapsed_seconds=workflow.cook_elapsed_seconds,
-                    required_cook_seconds=workflow.config.cook_seconds,latest=stir_records[-1]))
+                    required_cook_seconds=workflow.config.cook_seconds,latest=record))
                 if not(out/'stirring.png').exists():last_frame.save(out/'stirring.png')
             if 1 in jobs and jobs[1]['event']['object_id'] in settings and not (out/'human_table_setting.png').exists():last_frame.save(out/'human_table_setting.png')
             if 0 in jobs and jobs[0]['event']['object_id']=='meal_pot' and jobs[0]['held'] and not (out/'pot_transport.png').exists():last_frame.save(out/'pot_transport.png')
@@ -1318,6 +1681,7 @@ def _execute(args):
                 model_calls_semantics='Verified neural-policy queries, not LLM text generations',
                 prior_training='Supervised MLP head; backbone frozen; no RL or online optimizer updates')
         write('result.json',dict(status=status,success=workflow.success and supported,
+            human_motion_profile=getattr(args,'human_motion_profile','legacy'),
             scenario_id='dinner_preparation_'+scenario_version,
             mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else'frozen_backbone_sft_head_native_evaluation'if head_mode else 'scripted_teacher_native_collection_no_model' if teacher_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
             workflow=workflow.snapshot(),world_time_seconds=float(sim.get_world_time()),final_native_on_dining_table=supports,
@@ -1334,7 +1698,8 @@ def _execute(args):
     finally:
         if portion_pose is not None:
             if tool_grasp.is_grasped and tool_grasp.snap_idx==ladle.object_id:tool_grasp.desnap(force=True)
-            portion_pose.restore();portion_pose=None;ladle.transformation=ladle_rest
+            portion_pose.restore();portion_pose=None
+            if not natural_motion:ladle.transformation=ladle_rest
         if soups:
             write('portion_motion_audit.json',dict(scenario_id='dinner_preparation_v8',records=portion_records,
                 bowl_native_ids={key:int(objects[key].object_id)for key in soup_bowls},
@@ -1344,7 +1709,7 @@ def _execute(args):
             gm=sim.agents_mgr[1].grasp_mgr
             if gm.is_grasped and ladle is not None and gm.snap_idx==ladle.object_id:gm.desnap(force=True)
             stir_pose.restore()
-            if ladle is not None and ladle_rest is not None:ladle.transformation=ladle_rest
+            if not natural_motion and ladle is not None and ladle_rest is not None:ladle.transformation=ladle_rest
         if expanded:
             write('stirring_audit.json',dict(scenario_id='dinner_preparation_'+scenario_version,records=stir_records,
                 ladle_native_id=None if ladle is None else int(ladle.object_id),model_requests=0))
@@ -1356,8 +1721,12 @@ def _execute(args):
             if tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id:
                 tool_grasp.desnap(force=True)
             if pose:pose.restore();pose=None
-            if not grounded or actual.get('kitchen_knife')!='sink':knife.transformation=knife_rest
+            if not natural_motion and(not grounded or actual.get('kitchen_knife')!='sink'):knife.transformation=knife_rest
             if not tool_grasp.is_grasped:restore_transport_hand()
+        if natural_motion:
+            write('tool_work_transitions_v9.json',dict(records=tool_transition_records,
+                work_time_excludes_pickup_lift_blend_and_return=True,kinematic_regrip_not_contact_physics=True,
+                historical_work_audit_timestamps_preserved=True))
         if grounded and locomotion is not None:
             write('locomotion_audit.json',dict(records=locomotion_records,spot_setup_fit=locomotion.fit_receipt,
                 final=[locomotion.audit(uid)for uid in(0,1)],authored_gait_not_physical_contact_validation=True))

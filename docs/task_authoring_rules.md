@@ -160,3 +160,20 @@ For changing appearances, preserve actual raw pre/post images as well as the
 full video; [dinner's current gate](dinner_meal_cue_run04.md) illustrates why a
 successful scripted rollout does not establish cue readability.
 
+## Animate the actual manipulation boundaries
+
+Reuse the native reach motions for approach, grasp, lift, lower, release and
+retract. Keep the same native object through these phases. An attachment API
+call alone is not a visible pickup, and a position setter is not a placement
+animation. Separate preparation/return time from qualified task work; a finished
+work timer still needs current release and support evidence before committing.
+
+Check shoulders, elbow direction, forearm rotation, wrists and fingers as well
+as endpoint error. Fit a tool's actual blade/bowl landmarks, not just its wrist
+target. Calibrate tool grip from the native palm instead of forcing a generic
+tool rotation through an unnatural arm. Inspect rendered hand closeups and a
+complete rollout; CPU pose tests do not establish visual quality. Version these
+changes as an explicit motion profile and retain earlier replay behavior. The
+[Dinner V9 profile](dinner_human_motion_v9.md) documents this authoring work and
+its remaining validation separately from model evaluation.
+

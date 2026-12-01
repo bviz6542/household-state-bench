@@ -546,7 +546,7 @@ def _execute(args):
             from .dinner_native_model import DinnerNativeModelLoop
             model_loop=DinnerNativeModelLoop(out,port=args.port,model_root=args.model_root,
                 region_anchors=public_stations,native_clock=sim.get_world_time,
-                max_decisions=args.max_decisions)
+                max_decisions=args.max_decisions,protocol_version=getattr(args,'protocol_version','v2'))
         import imageio
         video_name='dinner_qwen.mp4' if qwen_mode else 'dinner_reference.mp4'
         writer=imageio.get_writer(str(out/video_name),fps=10,codec='libx264',quality=7,macro_block_size=1)
@@ -630,7 +630,7 @@ def _execute(args):
         if qwen_mode:
             status='complete' if workflow.success and supported else 'NATIVE_TERMINAL_CHECK_FAILED' if workflow.semantic_complete else 'DECISION_LIMIT' if decision_limit_reached else 'TASK_TIMEOUT'
             model_fields=dict(model_calls=len(model_loop.decisions),optimizer_steps=0,training_steps=0,
-                protocol_version='v2',model_image_count=3,native_source_view_count=4,
+                protocol_version=model_loop.protocol['public_protocol_version'],model_image_count=3,native_source_view_count=4,
                 max_decisions=args.max_decisions,max_native_seconds=args.seconds,
                 inflight_robot_choice_at_terminal=dispatcher.pending,video_file=video_name,
                 invalid_or_rejected_choice_native_step_seconds=dt)

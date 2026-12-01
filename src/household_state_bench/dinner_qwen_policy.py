@@ -24,7 +24,7 @@ ASSISTANCE = 'NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB'
 
 
 def protocol_path(version='v1'):
-    if version not in ('v1', 'v2'):
+    if version not in ('v1', 'v2', 'v3'):
         raise ValueError('Unsupported public Dinner protocol version')
     return Path(__file__).parent/('data/scenarios/dinner_preparation_v4/inference_protocol_'+version+'.json')
 
@@ -39,7 +39,7 @@ def action_catalog(protocol):
     expected = (['SUPPLY_INGREDIENT '+key for key in INGREDIENT_IDS]
                 + ['PLACE_SETTING '+key for key in SETTING_IDS] + ['SERVE_POT', 'WAIT'])
     if (protocol.get('scenario_id') != 'dinner_preparation_v4'
-            or protocol.get('public_protocol_version') not in ('v1', 'v2')
+            or protocol.get('public_protocol_version') not in ('v1', 'v2', 'v3')
             or protocol.get('ingredient_ids') != list(INGREDIENT_IDS)
             or protocol.get('table_setting_ids') != list(SETTING_IDS)
             or protocol.get('pot_id') != 'meal_pot'
@@ -173,6 +173,9 @@ def build_request(sample_dir, feedback, protocol, served_model=SERVED_MODEL, max
     if version == 'v2':
         from .dinner_composite_input import validate_composite_sample
         validate_composite_sample(sample, metadata)
+    elif version == 'v3':
+        from .dinner_native_crop_input import validate_native_crop_sample
+        validate_native_crop_sample(sample, metadata)
     rows = metadata.get('model_images', [])
     if metadata.get('model_image_order') != list(VIEW_ORDER) or len(rows) != 3:
         raise ValueError('Exactly three Dinner images in bird,human,robot order required')

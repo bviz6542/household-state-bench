@@ -57,6 +57,8 @@ def pin(path, expected):
 
 
 def reference_and_camera_gate(config):
+    version=config.get('protocol_version','v2')
+    require(version in ('v2','v3'),'Explicit native Dinner v2/v3 input contract required')
     audit=read(pin(config['reference_audit'],config['reference_audit_sha256']))
     require(audit.get('status')=='PASS' and audit.get('scenario')=='dinner_preparation_v4'
             and audit.get('seed')==REFERENCE_SEED and audit.get('native_reference_only') is True
@@ -64,11 +66,20 @@ def reference_and_camera_gate(config):
             and audit.get('check_count')==10 and set(audit.get('checks',{}))==AUDIT_CHECKS
             and all(v is True for v in audit['checks'].values()),'Complete decoded Dinner run08 native reference PASS required')
     camera=read(pin(config['camera_gate'],config['camera_gate_sha256']))
-    require(camera.get('schema')=='dinner_composite_camera_gate_v1' and camera.get('status')=='PASS'
-            and camera.get('scenario_id')=='dinner_preparation_v4' and camera.get('protocol_version')=='v2'
+    schema='dinner_composite_camera_gate_v1' if version=='v2' else 'dinner_native_crop_camera_gate_v3'
+    require(camera.get('schema')==schema and camera.get('status')=='PASS'
+            and camera.get('scenario_id')=='dinner_preparation_v4' and camera.get('protocol_version')==version
             and camera.get('model_requests')==0 and camera.get('source_view_count')==4 and camera.get('model_image_count')==3
             and camera.get('raw_reference_audit_sha256')==config['reference_audit_sha256']
             and isinstance(camera.get('evidence'),dict) and bool(camera['evidence']), 'Pinned four-source/three-image composite camera review PASS required')
+    if version=='v3':
+        require(camera.get('validation_scope')=='PRELAUNCH_INPUT_PACKAGING_QA'
+                and camera.get('fixed_crop_box')==[200,200,400,400] and camera.get('scale')==3
+                and camera.get('resampling')=='LANCZOS'
+                and camera.get('native_camera_geometry_changed') is False
+                and camera.get('protocol_sha256')==config['source_pins'][
+                    'src/household_state_bench/data/scenarios/dinner_preparation_v4/inference_protocol_v3.json'],
+                'V3 needs its own fixed-crop prelaunch input-packaging review; not a fresh native-task validation')
     return audit,camera
 
 
@@ -84,7 +95,8 @@ def required_sources(repo):
                            ('vendor/prototypes/dinner_preparation_v3','**/*.py')):
         names.update(p.relative_to(repo).as_posix() for p in (repo/folder).glob(pattern) if p.is_file())
     for base in ('benchmark','src/household_state_bench/data'):
-        names.add(base+'/scenarios/dinner_preparation_v4/inference_protocol_v2.json')
+        for version in ('v2','v3'):
+            names.add(base+'/scenarios/dinner_preparation_v4/inference_protocol_'+version+'.json')
     return names
 
 
@@ -108,9 +120,9 @@ def validate_config(config, helper, repo=ROOT):
     require(config.get('runtime_mode')=='existing_cpu_verified' and config.get('model_python')==helper.EXISTING_PYTHON
             and config.get('native_python')==NATIVE_PYTHON,'Use the existing verified model/native interpreters without resolving venv symlinks')
     require(Path(config['model_python']).is_file() and Path(config['native_python']).is_file(),'Existing interpreters missing')
-    require(config.get('port')==PORT and config.get('protocol_version')=='v2'
+    require(config.get('port')==PORT and config.get('protocol_version') in ('v2','v3')
             and config.get('private_policy',POLICY)==POLICY and config.get('max_decisions')==64 and config.get('max_seconds')==500,
-            'One fixed v2 Dinner policy / port8851 / 64 choices / 500 native seconds required')
+            'One explicit v2/v3 Dinner policy / port8851 / 64 choices / 500 native seconds required')
     require(type(config.get('seed')) is int and config['seed']>=0,'A confirmed-unused integer seed is required')
     require(isinstance(config.get('tag'),str) and 0<len(config['tag'])<=100,'Bounded group tag required')
     for key,maximum in (('readiness_timeout_seconds',7200),('server_startup_timeout_seconds',1200),('episode_wall_timeout_seconds',7200)):
@@ -126,7 +138,7 @@ def worker_command(config, binding_path, binding_sha, freeze_path, parent, lock_
     return [config['native_python'],str(Path(config['repo'])/'scripts/run_dinner_qwen_worker.py'),
         '--repo',config['repo'],'--runtime',config['runtime'],'--assets',config['assets'],
         '--out',str(Path(config['output'])/'episode'),'--seed',str(config['seed']),'--port',str(PORT),
-        '--model-root',config['model_root'],'--private-policy',POLICY,'--protocol-version','v2',
+        '--model-root',config['model_root'],'--private-policy',POLICY,'--protocol-version',config.get('protocol_version','v2'),
         '--max-decisions','64','--max-seconds','500','--parent-pid',str(parent['pid']),
         '--parent-start-tick',str(parent['start_tick']),'--parent-lock-fd',str(lock_fd),
         '--parent-binding',str(binding_path),'--parent-binding-sha256',binding_sha,'--source-freeze',str(freeze_path)]
@@ -169,7 +181,7 @@ def verify_worker_binding(args):
     prove_lock_held(canonical)
     expected=dict(out=str(Path(args.out).resolve()),seed=args.seed,port=args.port,protocol_version=args.protocol_version,
                   private_policy=args.private_policy,max_decisions=args.max_decisions,max_seconds=args.max_seconds)
-    require(episode==expected and episode['protocol_version']=='v2' and episode['private_policy']==POLICY
+    require(episode==expected and episode['protocol_version'] in ('v2','v3') and episode['private_policy']==POLICY
             and episode['port']==PORT and episode['max_decisions']==64 and episode['max_seconds']==500,
             'Worker episode/output/seed/protocol/budget differs from parent')
     require(binding['model_root']==str(Path(args.model_root).resolve()),'Worker/model-root mismatch')
@@ -178,7 +190,7 @@ def verify_worker_binding(args):
             'Worker freeze/binding path mismatch')
     freeze=read(freeze_path);source_gate(repo,freeze['source_sha256'])
     for path,expected_sha in freeze['input_sha256'].items():pin(path,expected_sha)
-    require(freeze.get('parent')==parent and freeze.get('seed')==args.seed and freeze.get('protocol_version')=='v2', 'Frozen parent/seed/protocol mismatch')
+    require(freeze.get('parent')==parent and freeze.get('seed')==args.seed and freeze.get('protocol_version')==args.protocol_version, 'Frozen parent/seed/protocol mismatch')
     health=read(pin(binding_path.parent/'server_health_ready.json',binding['server_health_sha256']))
     require(health.get('pid')==server['pid'] and health.get('model')==helper.MODEL and health.get('revision')==helper.REVISION
             and health.get('physical_gpu')==0 and health.get('gpu_uuid')==helper.UUID,'Bound server health differs')
@@ -279,7 +291,7 @@ def run_locked(config,out,helper):
             target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
         freeze_path=out/'launch_freeze.json'
         write_new(freeze_path,dict(schema='dinner_qwen_group_freeze_v1',source_sha256=pins,input_sha256=inputs,parent=parent,
-            seed=config['seed'],private_policy=POLICY,protocol_version='v2',physical_gpu=0,gpu_uuid=helper.UUID,
+            seed=config['seed'],private_policy=POLICY,protocol_version=config['protocol_version'],physical_gpu=0,gpu_uuid=helper.UUID,
             port=PORT,max_decisions=64,max_native_seconds=500,model=helper.MODEL,revision=helper.REVISION,
             model_python=config['model_python'],native_python=config['native_python'],training=False,optimizer_steps=0))
         def stable():
@@ -310,7 +322,7 @@ def run_locked(config,out,helper):
             lock=dict(path=str(lock_path),fd=lock.fileno(),device=stat.st_dev,inode=stat.st_ino),
             server_health_sha256=sha(out/'server_health_ready.json'),source_freeze=dict(path=str(freeze_path),sha256=sha(freeze_path)),
             seed_claim=dict(path=str(claim_path),sha256=sha(claim_path)),model_root=str(Path(config['model_root']).resolve()),
-            episode=dict(out=str(out/'episode'),seed=config['seed'],port=PORT,protocol_version='v2',private_policy=POLICY,max_decisions=64,max_seconds=500),
+            episode=dict(out=str(out/'episode'),seed=config['seed'],port=PORT,protocol_version=config['protocol_version'],private_policy=POLICY,max_decisions=64,max_seconds=500),
             physical_gpu=0,gpu_uuid=helper.UUID)
         write_new(binding_path,binding)
         command=worker_command(config,binding_path,sha(binding_path),freeze_path,parent,lock.fileno())

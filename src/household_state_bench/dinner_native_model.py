@@ -18,19 +18,30 @@ def narrow_camera(record):
 
 class DinnerNativeModelLoop:
     def __init__(self, output, *, port, model_root, region_anchors, native_clock,
-                 max_decisions=64, model=None, protocol=None, exporter=None):
+                 max_decisions=64, model=None, protocol=None, exporter=None, protocol_version='v2'):
         if type(max_decisions) is not int or not 1 <= max_decisions <= 64:
             raise ValueError('Public Dinner decision budget must be in 1..64')
         from .dinner_qwen_policy import LocalDinnerQwen, load_inference_protocol
+        if protocol_version not in ('v2', 'v3'):
+            raise ValueError('Explicit native Dinner v2/v3 protocol required')
+        selected_protocol = protocol if protocol is not None else load_inference_protocol(protocol_version)
+        if selected_protocol.get('public_protocol_version') != protocol_version:
+            raise ValueError('Injected native protocol differs from the bound version')
         if exporter is None:
-            from .dinner_composite_input import export_dinner_composite_input
-            exporter = export_dinner_composite_input
+            if protocol_version == 'v3':
+                from .dinner_native_crop_input import export_dinner_native_crop_input
+                exporter = export_dinner_native_crop_input
+            else:
+                from .dinner_composite_input import export_dinner_composite_input
+                exporter = export_dinner_composite_input
+        if protocol_version == 'v3' and getattr(exporter, 'public_protocol_version', None) != 'v3':
+            raise ValueError('Native v3 requires an explicitly versioned native-v3 exporter')
         self.output = Path(output)
         self.samples = self.output/'model_inputs'
         self.samples.mkdir(exist_ok=False)
         self.clock, self.max_decisions = native_clock, max_decisions
         self.regions = {key: [float(v) for v in point] for key, point in region_anchors.items()}
-        self.protocol = protocol if protocol is not None else load_inference_protocol('v2')
+        self.protocol = selected_protocol
         self.model = model if model is not None else LocalDinnerQwen(port, model_root=model_root)
         self.exporter, self.decisions = exporter, []
 

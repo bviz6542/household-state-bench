@@ -33,13 +33,30 @@ def audit_model_episode(out, result, freeze):
     request_files=list((out/'model_inputs').glob('decision_*/inference_request.json'))
     response_files=list((out/'model_inputs').glob('decision_*/inference_response.json'))
     verified_files=list((out/'model_inputs').glob('decision_*/decision.json'))
+    expected_version=freeze['protocol_version']
+    if expected_version not in ('v2','v3') or result.get('protocol_version')!=expected_version:
+        raise ValueError('Actual result differs from the frozen native protocol')
     input_ok=True
-    for decision in decisions:
+    native_v3_proofs=[]
+    for index,decision in enumerate(decisions):
         sample=out/decision['sample'];meta=read(sample/'metadata.json');reply=read(sample/'decision.json')
-        input_ok &= (meta['protocol_version']=='v2' and meta['native_source_count']==4
+        input_ok &= (meta['protocol_version']==expected_version and meta['native_source_count']==4
             and len(meta['model_images'])==3 and reply['image_groups']==3
             and decision['inference_advanced_native_time'] is False
             and meta['tick']==decision['tick'] and meta['native_time_seconds']==decision['native_time_seconds'])
+        if expected_version=='v3' and index in (0,len(decisions)-1):
+            from household_state_bench.dinner_native_crop_input import validate_native_crop_sample
+            validate_native_crop_sample(sample,meta)
+            native_v3_proofs.append(dict(decision_index=index,metadata_sha256=sha(sample/'metadata.json'),
+                source_v2_metadata_sha256=meta['source_v2']['metadata_sha256'],
+                model_image_sha256=[r['sha256'] for r in meta['model_images']],tick=meta['tick'],
+                native_time_seconds=meta['native_time_seconds'],frame_id_is_next_encoded_slot_not_video_alignment_proof=True))
+    if expected_version=='v3':
+        expected_indices=([0] if len(decisions)==1 else [0,len(decisions)-1]) if decisions else []
+        proof_ok=bool(decisions) and input_ok and [p['decision_index'] for p in native_v3_proofs]==expected_indices
+        write_new(out/'native_v3_first_final_input_proof.json',dict(status='PASS' if proof_ok else 'FAIL',protocol_version='v3',
+            expected_decision_indices=expected_indices,all_saved_decisions_match_frozen_clock_version=bool(input_ok),samples=native_v3_proofs,
+            scope='Actual saved first/final native-v3 input packaging; not new camera geometry or per-pixel video alignment proof.'))
     decoded=0
     reader=imageio.get_reader(str(out/'dinner_qwen.mp4'))
     try:
@@ -72,9 +89,9 @@ def main():
     args=parser.parse_args()
     if os.name!='posix' or os.environ.get('CUDA_VISIBLE_DEVICES')!='0':
         raise RuntimeError('Native model execution requires the authorized Linux physical GPU0 group')
-    if (args.private_policy!='private_dinner_priority_01' or args.protocol_version!='v2'
+    if (args.private_policy!='private_dinner_priority_01' or args.protocol_version not in ('v2','v3')
             or args.max_decisions!=64 or args.max_seconds!=500):
-        raise ValueError('Use the frozen one-policy Dinner v2 public budget')
+        raise ValueError('Use the frozen one-policy Dinner v2/v3 public budget')
     from run_dinner_qwen_pilot import verify_worker_binding
     proof=verify_worker_binding(args)
     repo,out=Path(args.repo).resolve(),Path(args.out).resolve()
@@ -92,7 +109,7 @@ def main():
     freeze=dict(status='FROZEN_BEFORE_NATIVE_IMPORT',scenario='dinner_preparation_v4',seed=args.seed,
         private_policy=args.private_policy,physical_gpu=0,model_requests_at_launch=0,training_steps=0,
         source_sha256=parent_freeze['source_sha256'],parent_binding=proof,
-        parent_freeze_sha256=sha(args.source_freeze),protocol_version='v2',
+        parent_freeze_sha256=sha(args.source_freeze),protocol_version=args.protocol_version,
         runtime=read(args.runtime),asset_manifest_sha256=sha(Path(args.assets)/'manifest.json'),
         timings=dict(wash=5.,chop=4.,cook=8.,control_dt=.1),max_native_seconds=500,max_decisions=64,
         implementation='frozen_qwen27b_three_images_four_native_sources_no_training')
@@ -101,7 +118,8 @@ def main():
     native=argparse.Namespace(repo=str(repo),runtime=args.runtime,assets=args.assets,out=str(out),
         seed=args.seed,private_policy=args.private_policy,seconds=500.,wash_seconds=5.,chop_seconds=4.,
         cook_seconds=8.,setup_only=False,bird_camera='original',stove_closeup_qa=True,
-        robot_controller='frozen_qwen27b',port=args.port,model_root=args.model_root,max_decisions=64)
+        robot_controller='frozen_qwen27b',port=args.port,model_root=args.model_root,max_decisions=64,
+        protocol_version=args.protocol_version)
     def interrupted(signum,frame):
         raise InterruptedError('Owned worker received signal '+str(signum))
     signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)

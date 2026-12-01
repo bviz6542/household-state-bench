@@ -131,6 +131,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         end=np.asarray(floor_request);snapped=np.asarray(snap,dtype=float)
         self.event('native_named_approach_projection_raw',actor_uid=uid,region=region,
             requested_world_from_object_height=authored_end.tolist(),nominal_world=end.tolist(),current_walking_island=island,
+            actual_actor_start_world=np.asarray(w.actor(uid).base_pos,dtype=float).tolist(),
             canonical_sdk_endpoint_world=snapped.tolist(),projection_calls=1,motor_profile=MOTOR_PROFILE)
         record=projected_approach_record(end,snapped)
         self.event('native_named_approach_projection',actor_uid=uid,region=region,target_world=np.asarray(target).tolist(),**record)
@@ -146,7 +147,10 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
             corners=[np.asarray(obj.transformation.transform_point(w.mn.Vector3(x,y,z)))
                 for x in (box.min[0],box.max[0]) for y in (box.min[1],box.max[1]) for z in (box.min[2],box.max[2])]
             added.append(dict(min_world=np.min(corners,axis=0).tolist(),max_world=np.max(corners,axis=0).tolist()))
-        if not path_clear([np.asarray(w.actor(uid).base_pos)]+points,added,radius=CONTROLS['added_fixture_clearance_m']):
+        direct_clear=path_clear([np.asarray(w.actor(uid).base_pos)]+points,added,radius=CONTROLS['added_fixture_clearance_m'])
+        self.event('native_added_fixture_clearance',actor_uid=uid,region=region,boxes=added,
+            inflated_radius_m=CONTROLS['added_fixture_clearance_m'],direct_route_clear=direct_clear)
+        if not direct_clear:
             from .hygiene_actor_routes import static_fixture_route
             fixed=static_fixture_route(self,w.actor(uid).base_pos,snapped,added)
             self.event('native_fixed_fixture_detour',actor_uid=uid,region=region,**fixed)

@@ -171,7 +171,9 @@ class HumanTransportTests(unittest.TestCase):
         base=motion._matrix_snapshot(Matrix());human=SimpleNamespace(hand=(0.,1.,0.),other=(.7,.8,.9))
         human.ee_transform=lambda hand:Matrix(human.hand)
         target=(.2,1.,0.);requests=[];fits=[]
-        def state(actor):return motion.NativePoseState(tuple(actor.hand)+tuple(actor.other),base,base)
+        def state(actor):
+            observed=[list(c)for c in base];observed[3][0]+=getattr(actor,'roundtrip_delta',0.)
+            return motion.NativePoseState(tuple(actor.hand)+tuple(actor.other),base,tuple(tuple(c)for c in observed))
         def apply(actor,pose):actor.hand=pose.joints[:3];actor.other=pose.joints[3:]
         controller=SimpleNamespace(reset=lambda base:None,calculate_stop_pose=lambda:None)
         def sdk_reach(requested,index_hand):
@@ -180,6 +182,7 @@ class HumanTransportTests(unittest.TestCase):
         def prepare(env,requested,uid,**kwargs):
             self.assertIs(kwargs['face_target'],False)
             human.other=(.1,.2,.3)
+            human.roundtrip_delta=1e-6
             return SimpleNamespace(method='actual_sdk_reach',restore=lambda:None,controller=controller,
                 _v9_indices=((0,1,2),()),details={'seed_source':'SDK_bilateral_body_blend'})
         def refine(env,actual_target,**kwargs):
@@ -198,6 +201,48 @@ class HumanTransportTests(unittest.TestCase):
         self.assertEqual(human.other,(.7,.8,.9));self.assertEqual(fitted.joints[3:],(.1,.2,.3))
         self.assertEqual(receipt['balanced_sdk_body_seed']['body_blend_weight'],.5)
         self.assertIs(receipt['balanced_sdk_body_seed']['face_target'],False)
+        self.assertAlmostEqual(receipt['balanced_sdk_body_seed']['measured_root_roundtrip']['maximum_base_matrix_delta'],1e-6)
+        self.assertTrue(receipt['final_root_roundtrip']['canonicalized_to_authoritative'])
+
+    def test_small_native_root_roundtrip_is_measured_and_canonicalized_without_changing_authority(self):
+        base=motion._matrix_snapshot(Matrix());observed=[list(c)for c in base];observed[3][0]=1e-6
+        raw=motion.NativePoseState((1.,2.,3.),base,tuple(tuple(c)for c in observed))
+        canonical,receipt=motion._canonical_root_state(raw,base,'fake_float32_roundtrip')
+        self.assertEqual(canonical.base,base);self.assertEqual(canonical.joints,raw.joints);self.assertEqual(canonical.offset,raw.offset)
+        self.assertEqual(raw.base[3][0],1e-6)
+        self.assertAlmostEqual(receipt['maximum_base_matrix_delta'],1e-6)
+        self.assertTrue(receipt['canonicalized_to_authoritative'])
+        self.assertIn('NOT_CLASSIFIED_AS_FLOAT_ERROR',receipt['cause'])
+
+    def test_real_root_shift_over_existing_two_mm_rejects_with_raw_measured_receipt(self):
+        base=motion._matrix_snapshot(Matrix());observed=[list(c)for c in base];observed[3][0]=.003
+        raw=motion.NativePoseState((1.,2.,3.),base,tuple(tuple(c)for c in observed))
+        with self.assertRaisesRegex(RuntimeError,'existing2mm')as raised:
+            motion._canonical_root_state(raw,base,'actual_excess_shift')
+        receipt=raised.exception.root_receipt
+        self.assertAlmostEqual(receipt['translation_delta_m'],.003)
+        self.assertEqual(receipt['actual_base_columns'][3][0],.003)
+        self.assertFalse(receipt['within_existing_root_envelope']);self.assertFalse(receipt['canonicalized_to_authoritative'])
+        # Combined displacement also obeys the2mm norm, not just per-axis limits.
+        observed[3][0]=.0019;observed[3][2]=.0019
+        with self.assertRaises(RuntimeError):
+            motion._canonical_root_state(motion.NativePoseState(raw.joints,base,tuple(tuple(c)for c in observed)),base,'diagonal_excess')
+
+    def test_early_balanced_seed_failure_still_exposes_actual_root_diagnostic(self):
+        base=motion._matrix_snapshot(Matrix());observed=[list(c)for c in base];observed[3][0]=.003
+        altered=tuple(tuple(c)for c in observed);human=SimpleNamespace(changed=False)
+        def state(actor):return motion.NativePoseState((0.,1.,0.),base,altered if actor.changed else base)
+        def prepare(*args,**kwargs):
+            human.changed=True
+            return SimpleNamespace(details={'seed_source':'SDK_bilateral_body_blend'},restore=lambda:None)
+        def apply(actor,pose):actor.changed=False
+        helper=SimpleNamespace(_sim=lambda env:SimpleNamespace(get_world_time=lambda:0.))
+        with patch.object(motion,'_legacy',return_value=helper),patch.object(motion,'_state',side_effect=state),patch.object(motion,'_apply_state',side_effect=apply),patch('household_state_bench.dinner_work_motion_v9._prepare',side_effect=prepare):
+            with self.assertRaises(RuntimeError)as raised:
+                motion._fit_existing_reach(object(),human,(.2,1.,0.),human_uid=1,hand=0,base=base)
+        receipt=raised.exception.balanced_sdk_body_seed
+        self.assertIsNotNone(receipt);self.assertAlmostEqual(receipt['measured_root_roundtrip']['translation_delta_m'],.003)
+        self.assertEqual(raised.exception.native_mocap_seed_samples,[]);self.assertFalse(human.changed)
 
     def arm_lift_case(self,*,miss=False):
         base=motion._matrix_snapshot(Matrix());handoff=motion.NativePoseState((.2,1.,0.,.7,.8,.9),base,base)

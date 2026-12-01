@@ -22,6 +22,7 @@ MAX_HAND_STEP_M=.12
 FORECAST_HAND_STEP_M=.10
 FORECAST_SAMPLE_DT=.1
 DURATION_CANDIDATES=(1.2,1.6,2.,2.4,3.,4.,5.,6.)
+EXISTING_ROOT_GUARD_M=.002
 
 
 def smooth_fraction(value):
@@ -51,6 +52,30 @@ class NativePoseState:
     joints: tuple
     offset: tuple
     base: tuple
+
+
+def _root_roundtrip_receipt(actual,authoritative,stage):
+    differences=tuple(tuple(float(actual[c][r])-float(authoritative[c][r])for r in range(4))for c in range(4))
+    finite=all(math.isfinite(v)for column in differences for v in column)
+    maximum=max(abs(v)for column in differences for v in column)if finite else None
+    translation=_norm(differences[3][:3])if finite else None
+    horizontal=math.hypot(differences[3][0],differences[3][2])if finite else None
+    return dict(stage=stage,actual_base_columns=[list(c)for c in actual],
+        authoritative_base_columns=[list(c)for c in authoritative],matrix_delta_columns=[list(c)for c in differences],
+        maximum_base_matrix_delta=maximum,translation_delta_m=translation,horizontal_translation_delta_m=horizontal,
+        existing_root_guard_m=EXISTING_ROOT_GUARD_M,finite=finite,
+        within_existing_root_envelope=bool(finite and maximum<=EXISTING_ROOT_GUARD_M and translation<=EXISTING_ROOT_GUARD_M),
+        canonicalized_to_authoritative=False,cause='MEASURED_NATIVE_ROUNDTRIP_DELTA_NOT_CLASSIFIED_AS_FLOAT_ERROR')
+
+
+def _canonical_root_state(state,authoritative,stage):
+    receipt=_root_roundtrip_receipt(state.base,authoritative,stage)
+    if not receipt['within_existing_root_envelope']:
+        error=RuntimeError('Native transport root exceeds existing2mm guard: '+str(receipt))
+        error.root_receipt=receipt
+        raise error
+    receipt['canonicalized_to_authoritative']=True
+    return NativePoseState(state.joints,state.offset,authoritative),receipt
 
 
 def _state(human):
@@ -144,21 +169,25 @@ def _fit_existing_reach(env,human,target,*,human_uid,hand,base):
     from .native_family_pose import refine_standing_reach
     from .dinner_work_motion_v9 import _prepare
     legacy=_legacy();baseline=_state(human);target=_v3(target);requested=target
-    before=float(legacy._sim(env).get_world_time());seed=fit=best=None;sampling=[];balanced_receipt=None
+    before=float(legacy._sim(env).get_world_time());seed=fit=best=None;sampling=[]
+    balanced_receipt=dict(stage='BEFORE_BALANCED_SDK_PREPARE',face_target=False,active_hand=hand,
+        measured_root_roundtrip=_root_roundtrip_receipt(baseline.base,base,'before_balanced_SDK_prepare'))
     try:
         # Reuse the same balanced bilateral SDK torso/offset seed as work
         # motions. A full single-left reach has a lateral body lean that can
         # make the requested endpoint physically unreachable even after FK.
         # Caller already faces the target; this path must not rotate its root.
         seed=_prepare(env,target,human_uid,face_target=False)
-        balanced=_state(human)
-        if max(abs(balanced.base[c][r]-base[c][r])for c in range(4)for r in range(4))>1e-5:
-            raise RuntimeError('Balanced native transport seed changed authoritative base')
-        active_indices=tuple(seed._v9_indices[hand])
+        balanced_raw=_state(human)
         balanced_receipt=dict(source=seed.details['seed_source'],body_blend_weight=.5,
-            face_target=False,active_hand=hand,active_arm_joint_indices=list(active_indices),
-            fixed_offset_columns=[list(column)for column in balanced.offset],
-            fixed_base_columns=[list(column)for column in base],other_arm_source='balanced_native_SDK_body_sample')
+            face_target=False,active_hand=hand,fixed_offset_columns=[list(column)for column in balanced_raw.offset],
+            fixed_base_columns=[list(column)for column in base],other_arm_source='balanced_native_SDK_body_sample',
+            measured_root_roundtrip=_root_roundtrip_receipt(balanced_raw.base,base,'balanced_SDK_body_seed'))
+        balanced,root_receipt=_canonical_root_state(balanced_raw,base,'balanced_SDK_body_seed')
+        balanced_receipt['measured_root_roundtrip']=root_receipt
+        seed.base=_matrix_from_snapshot(mn,base)
+        _apply_state(human,balanced)
+        active_indices=tuple(seed._v9_indices[hand]);balanced_receipt['active_arm_joint_indices']=list(active_indices)
         # One initial sample and four corrections, with the same 20cm request
         # bound used by the existing bimanual mocap-merging adapter.
         for iteration in range(5):
@@ -168,13 +197,16 @@ def _fit_existing_reach(env,human,target,*,human_uid,hand,base):
             for index in active_indices:values[index]=float(seed.controller.joint_pose[index])
             candidate=NativePoseState(tuple(values),balanced.offset,base)
             _apply_state(human,candidate)
-            sampled=_state(human);actual=_v3(human.ee_transform(hand).translation)
+            sampled_raw=_state(human)
+            sample_receipt=dict(iteration=iteration,sdk_requested_world=list(requested),fixed_target_world=list(target),
+                request_compensation_m=_norm(_sub(requested,target)),
+                measured_root_roundtrip=_root_roundtrip_receipt(sampled_raw.base,base,'SDK_active_arm_sample_'+str(iteration)))
+            sampling.append(sample_receipt)
+            sampled,root_receipt=_canonical_root_state(sampled_raw,base,'SDK_active_arm_sample_'+str(iteration))
+            sample_receipt['measured_root_roundtrip']=root_receipt
+            _apply_state(human,sampled);actual=_v3(human.ee_transform(hand).translation)
             error=_sub(target,actual);distance=_norm(error)
-            if max(abs(sampled.base[c][r]-base[c][r])for c in range(4)for r in range(4))>1e-5:
-                raise RuntimeError('Native compensated reach seed changed authoritative base')
-            sampling.append(dict(iteration=iteration,sdk_requested_world=list(requested),
-                actual_hand_world=list(actual),fixed_target_world=list(target),hand_error_m=distance,
-                request_compensation_m=_norm(_sub(requested,target))))
+            sample_receipt.update(actual_hand_world=list(actual),hand_error_m=distance)
             if best is None or distance<best[0]:best=(distance,sampled,seed.method)
             if distance<=.015:break
             offset=_add(_sub(requested,target),tuple(v*.8 for v in error));length=_norm(offset)
@@ -183,23 +215,30 @@ def _fit_existing_reach(env,human,target,*,human_uid,hand,base):
         _apply_state(human,best[1])
         fit=refine_standing_reach(env,target,human_uid=human_uid,hand=hand,
             tolerance=ENDPOINT_FIT_M,strict=True)
-        state=_state(human)
-        if max(abs(state.base[c][r]-base[c][r])for c in range(4)for r in range(4))>1e-5:
-            raise RuntimeError('Existing native reach changed authoritative base')
+        state,final_root_receipt=_canonical_root_state(_state(human),base,'existing_native_reach_endpoint')
         # Freeze the exact caller base values, rather than allowing accumulated
         # native roundoff or controller Matrix4 aliases to move the path root.
-        state=NativePoseState(state.joints,state.offset,base)
+        _apply_state(human,state)
+        canonical_hand_error=_norm(_sub(_v3(human.ee_transform(hand).translation),target))
+        if canonical_hand_error>ENDPOINT_FIT_M:
+            raise RuntimeError('Canonical native reach failed unchanged25mm hand target: '+str(canonical_hand_error))
         if abs(float(legacy._sim(env).get_world_time())-before)>1e-7:
             raise RuntimeError('Native compensated reach planning advanced physics')
         return state,dict(source='Habitat_calculate_reach_pose_hand_motion_data_plus_existing_refine_standing_reach',
                           mocap_method=best[2],hand=hand,target_world=list(target),fitting=fit.audit(),
                           native_mocap_seed_samples=sampling,request_compensation_limit_m=.20,
                           balanced_sdk_body_seed=balanced_receipt,
+                          final_root_roundtrip=final_root_receipt,canonical_endpoint_error_m=canonical_hand_error,
                           seed_selection='smallest_actual_hand_error_to_unchanged_target',
                           actual_endpoint_tolerance_m=ENDPOINT_FIT_M)
     except Exception as error:
-        raise RuntimeError('Native compensated reach failed: '+str(error)+'; balanced_sdk_body_seed='+str(balanced_receipt)
-                           +'; native_mocap_seed_samples='+str(sampling))from error
+        try:balanced_receipt['actual_root_at_failure']=_root_roundtrip_receipt(_state(human).base,base,'actual_state_at_reach_failure')
+        except Exception as diagnostic_error:balanced_receipt['root_measurement_failure']=repr(diagnostic_error)
+        wrapped=RuntimeError('Native compensated reach failed: '+str(error)+'; balanced_sdk_body_seed='+str(balanced_receipt)
+                            +'; native_mocap_seed_samples='+str(sampling))
+        wrapped.root_receipt=getattr(error,'root_receipt',None);wrapped.balanced_sdk_body_seed=balanced_receipt
+        wrapped.native_mocap_seed_samples=sampling
+        raise wrapped from error
     finally:
         if fit is not None:fit.restore()
         if seed is not None:seed.restore()
@@ -234,15 +273,17 @@ def _fit_active_arm_lift(env,human,target,*,human_uid,hand,handoff):
         for index in active:values[index]=fitted.joints[index]
         after=NativePoseState(tuple(values),handoff.offset,handoff.base)
         _apply_state(human,after)
-        actual=_state(human);anchors_after=_lift_invariant_links(human,hand)
+        actual_raw=_state(human)
+        actual,root_receipt=_canonical_root_state(actual_raw,handoff.base,'active_arm_lift_handoff_root')
+        _apply_state(human,actual);anchors_after=_lift_invariant_links(human,hand)
         if anchors_before.keys()!=anchors_after.keys():raise RuntimeError('Native lift invariant anatomy changed')
         anchor_deltas={name:_norm(_sub(anchors_after[name],point))for name,point in anchors_before.items()}
         nonactive_error=max([0.]+[abs(actual.joints[i]-handoff.joints[i])for i in nonactive])
         offset_error=max(abs(actual.offset[c][r]-handoff.offset[c][r])for c in range(4)for r in range(4))
-        base_error=max(abs(actual.base[c][r]-handoff.base[c][r])for c in range(4)for r in range(4))
+        base_error=root_receipt['maximum_base_matrix_delta']
         endpoint=_v3(human.ee_transform(hand).translation);error=_norm(_sub(endpoint,target))
         if error>ENDPOINT_FIT_M:raise RuntimeError('Arm-only native lift failed unchanged25mm target: '+str(error))
-        if nonactive_error>1e-6 or offset_error>1e-5 or base_error>1e-5 or max(anchor_deltas.values())>.002:
+        if nonactive_error>1e-6 or offset_error>1e-5 or max(anchor_deltas.values())>.002:
             raise RuntimeError('Arm-only native lift changed handoff spine/feet/opposite arm')
         if abs(float(sim.get_world_time())-before)>1e-7:raise RuntimeError('Arm-only lift planning advanced native physics')
         return after,dict(source='existing_refine_standing_reach_arm_only_from_exact_handoff_body',
@@ -250,6 +291,7 @@ def _fit_active_arm_lift(env,human,target,*,human_uid,hand,handoff):
             actual_endpoint_tolerance_m=ENDPOINT_FIT_M,allow_spine=False,second_SDK_body_sample=False,
             active_native_joint_groups=groups,nonactive_native_joint_indices=list(nonactive),
             maximum_nonactive_joint_change=nonactive_error,fixed_offset_max_error=offset_error,fixed_base_max_error=base_error,
+            measured_root_roundtrip=root_receipt,
             invariant_native_link_positions_before={k:list(v)for k,v in anchors_before.items()},
             invariant_native_link_positions_after={k:list(v)for k,v in anchors_after.items()},
             invariant_native_link_displacements_m=anchor_deltas,

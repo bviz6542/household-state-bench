@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_post_return_clearance_v19'
+MOTOR_PROFILE = 'hygiene_bounded_multistart_transport_v20'
 
 
 def projected_approach_record(nominal,snapped):
@@ -274,6 +274,20 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         if getattr(actor,'_fix_joint_values',None) is not None:actor.set_fixed_arm_joint_pos(value.copy())
         else:actor.arm_joint_pos=value.copy()
         actor.update()
+
+    def robot_fit(self,target,measure=None):
+        from .hygiene_robot_ik import bounded_fk_fit,BoundedFKError
+        w,np=self.w,self.w.np;actor=w.actor(0);clock=float(w.sim.get_world_time())
+        start=np.asarray(actor.arm_joint_pos,dtype=float).copy();low,high=self.robot_arm_limits(start)
+        measure=measure or (lambda:np.asarray(actor.ee_transform(0).translation))
+        if not hasattr(self,'robot_ik_records'):self.robot_ik_records=[]
+        try:
+            result=bounded_fk_fit(start,low,high,self.command_robot_arm,measure,target,
+                iterations=CONTROLS['ik_iterations'],tolerance=CONTROLS['fit_tolerance_m'])
+        except BoundedFKError as failure:
+            self.robot_ik_records.append(dict(tick=w.tick,**failure.report));w.write('robot_ik_fits.json',self.robot_ik_records);raise
+        self.robot_ik_records.append(dict(tick=w.tick,**result));w.write('robot_ik_fits.json',self.robot_ik_records)
+        if float(w.sim.get_world_time())!=clock:raise RuntimeError('Paused native FK fitting advanced episode time')
 
     def wait(self,ticks):
         for unused in range(ticks):yield

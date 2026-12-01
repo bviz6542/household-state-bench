@@ -21,6 +21,7 @@ SOURCES=set(REFERENCE_SOURCES)|DATA_FILES|{
  'src/household_state_bench/hygiene_provisional_layout.py','src/household_state_bench/native_visual_candidate_v1.py',
  'src/household_state_bench/hygiene_control_pose.py',
  'src/household_state_bench/hygiene_standing_care.py',
+ 'src/household_state_bench/hygiene_robot_ik.py',
  'src/household_state_bench/hygiene_human_reach_v5.py','src/household_state_bench/hygiene_task_visuals.py','src/household_state_bench/hygiene_actor_routes.py','src/household_state_bench/workspace_transitions.py',
  'src/household_state_bench/public_scene_qwen.py','src/household_state_bench/family_qwen_policy.py'}
 

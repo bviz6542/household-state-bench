@@ -10,6 +10,7 @@ from pathlib import Path
 from .exercise_workflow_v2 import ExerciseWorkflowV2, WORK_ITEM, FINAL, parse_action
 from .exercise_motion import Timeline, NativeDeadliftRetarget, PREREQUISITE_FRAMES, rigid_inverse, transform_points, quaternion_slerp_xyzw
 from .exercise_recording_v2 import ExerciseRecorderV2 as ExerciseRecorder, write_json, sha
+from .native_mesh_frames import rigid_inverse as measured_attachment_inverse
 
 
 def native_arm_midpoint_seed(original,lower,upper):
@@ -421,7 +422,7 @@ class ExerciseReferenceV2:
         if job['phase']=='lift_carry':
             u=min(1.,max(0.,(float(w.sim.get_world_time())-job['lift_started'])/.8));v=u*u*(3.-2.*u)
             body=w.mn.Matrix4(job['lift_body']);body.translation+=w.mn.Vector3(0.,.30*v,0.)
-            ee=body@w.native_matrix(rigid_inverse(job['attachment'].K).tolist())
+            ee=body@w.native_matrix(measured_attachment_inverse(job['attachment'].K))
             arm=self.robot_arm_target(w.np.asarray(ee.translation),w.np.asarray(ee.rotation()))
             self.set_robot_arm(arm['end']);self.held_update(0,key,job)
             self.event('native_robot_held_lift',object_id=key,fraction=u,declared_clearance_m=.30,actual_object=w.object_packet(key))
@@ -442,7 +443,7 @@ class ExerciseReferenceV2:
                     job.update(phase='bar_align_above',release_from=w.mn.Matrix4(w.items[key].transformation),
                         release_to=above,release_goal=goal_body,release_started=float(w.sim.get_world_time()))
                     return
-                goal_ee=goal_body@w.native_matrix(rigid_inverse(job['attachment'].K).tolist())
+                goal_ee=goal_body@w.native_matrix(measured_attachment_inverse(job['attachment'].K))
                 job.update(phase='reach_release',arm=self.robot_arm_target(w.np.asarray(goal_ee.translation),w.np.asarray(goal_ee.rotation())),arm_tick=0)
                 self.arm_fit_event(job)
 
@@ -455,7 +456,7 @@ class ExerciseReferenceV2:
         values=quaternion_slerp_xyzw(list(qa.vector)+[qa.scalar],list(qb.vector)+[qb.scalar],v)
         q=w.mn.Quaternion(w.mn.Vector3(values[:3]),values[3])
         body=w.mn.Matrix4.from_(q.to_matrix(),left.translation*(1-v)+right.translation*v)
-        ee=body@w.native_matrix(rigid_inverse(job['attachment'].K).tolist())
+        ee=body@w.native_matrix(measured_attachment_inverse(job['attachment'].K))
         arm=self.robot_arm_target(np.asarray(ee.translation),np.asarray(ee.rotation()),precise=True)
         self.set_robot_arm(arm['end']);job['release_fraction']=u
         self.event('native_bar_cartesian_release_attempt',phase=job['phase'],fraction=u,

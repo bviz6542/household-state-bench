@@ -165,3 +165,11 @@ incorrectly disabled its declared final support-contact branch. The next source
 uses a1ns clock comparison before clamping a due phase to1.0; geometric contact,
 FK and destination tolerances are unchanged. Its failed32.696s recording stays
 failed, and the full raw PNGs remain preserved on the server.
+
+R25 completed all three human works and returned barbell/block. The last towel
+acquisition produced a measured native attachment within the existing native
+1e-5 rigidity contract, then the authored-transform1e-6 inverse rejected that
+same accepted offset. The successor uses the existing measured-native inverse
+for measured attachment K at all three hand-target conversions. It retains raw
+measurements and the original native1e-5 and authored1e-6 contracts; no projection,
+normalization, asset scaling, reflection or destination edit is introduced.

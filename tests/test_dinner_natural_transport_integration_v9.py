@@ -123,7 +123,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
                 self.assertEqual(context['destination_route'](uid,{'object_id':'board','destination':'sink'}),['legacy_route'])
                 route.assert_called_once_with(uid,[1.,.8,2.]);preview.assert_not_called()
 
-    def heading_context(self,anchor_error=0.):
+    def heading_context(self,anchor_error=0.,getter_bias=0.):
         class Agent:
             def __init__(self):self.point=Vector((0.,0.,0.));self.yaw=-.1
             @property
@@ -131,7 +131,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
             @base_pos.setter
             def base_pos(self,p):self.point=Vector((p[0]+anchor_error,p[1],p[2]))
             @property
-            def base_rot(self):return self.yaw
+            def base_rot(self):return self.yaw+getter_bias
             @base_rot.setter
             def base_rot(self,yaw):self.yaw=yaw;self.point=Vector((self.point[0]+.01,self.point[1],self.point[2]-.02))
             def update(self):pass
@@ -159,6 +159,22 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'Walking pose changed the authoritative path root'):
             context['face_transport_target'](1,{'held':False},(1.,0.,0.))
         step.assert_not_called();stop.assert_not_called();hold.assert_not_called()
+
+    def test_measured_sdk_heading_bias_finishes_at_physical_tolerance_and_is_recorded(self):
+        bias=-.000837445
+        context,agent,logs,step,stop,hold=self.heading_context(getter_bias=bias)
+        job={'held':False}
+        self.assertFalse(context['face_transport_target'](1,job,(1.,0.,0.),angular_tolerance=1e-6))
+        self.assertAlmostEqual(job['last_face_control']['actual_error_radians'],-bias)
+        self.assertEqual(tuple(agent.base_pos),(0.,0.,0.))
+        self.assertTrue(context['face_transport_target'](1,job,(1.,0.,0.),angular_tolerance=.001))
+        control=job['last_face_control']
+        self.assertEqual(control['tolerance_radians'],.001)
+        self.assertAlmostEqual(control['actual_yaw'],bias)
+        self.assertAlmostEqual(control['actual_error_radians'],-bias)
+        self.assertGreater(abs(control['actual_error_radians']),1e-6)
+        self.assertLess(abs(control['actual_error_radians']),.001)
+        self.assertEqual(tuple(agent.base_pos),(0.,0.,0.));hold.assert_not_called()
 
     def recovery_context(self,profile='natural_v9'):
         order=[];clock=SimpleNamespace(now=3.)
@@ -233,6 +249,38 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
                 else:
                     context['route'].assert_called_once_with(0,obj.translation)
                     self.assertEqual(context['jobs'][0]['phase'],'approach');route.assert_not_called()
+
+    def test_placement_heading_timeout_records_actual_control_before_any_new_fk_or_route(self):
+        context,obj,gm,motion,factory,module,clock,route,order,old_pose=self.recovery_context()
+        agent=context['sim'].agents_mgr[1].articulated_agent
+        agent.base_pos=(-11.8129158,.1775886,-1.33);agent.base_rot=-3.1
+        write=Mock();place_fk=Mock(side_effect=AssertionError('Unfinished facing must not start placement IK'))
+        context.update(write=write,tick=2150)
+        def not_faced(uid,job,target,angular_tolerance):
+            job['last_face_control']=dict(native_time_seconds=clock.now,desired_yaw=-3.0857933,
+                actual_yaw=agent.base_rot,actual_error_radians=.0142067,tolerance_radians=angular_tolerance)
+            return False
+        face=Mock(side_effect=not_faced);context['face_transport_target']=face
+        job=dict(event={'actor':'human','object_id':'plate_1','destination':'dining_table'},phase='human_face_place',held=True,
+            human_place_position=(1.,.9,2.),human_place_facing_target=(1.,.9,3.),human_place_angular_tolerance=.001)
+        transform=obj.transformation
+        with patch.dict('sys.modules',{'household_state_bench.dinner_human_transport_motion_v9':SimpleNamespace(set_human_place_motion=place_fk)}):
+            self.assertFalse(context['advance'](1,job));write.assert_not_called()
+            clock.now=8.;self.assertFalse(context['advance'](1,job));write.assert_not_called()
+            clock.now=8.001
+            with self.assertRaisesRegex(RuntimeError,'placement facing did not finish within five seconds'):
+                context['advance'](1,job)
+        name,receipt=write.call_args.args
+        self.assertEqual(name,'human_place_facing_failure_v9.json')
+        self.assertAlmostEqual(receipt['elapsed_seconds'],5.001)
+        self.assertEqual(receipt['tick'],2150);self.assertEqual(receipt['actual_base_position'],list(agent.base_pos))
+        self.assertEqual(receipt['last_control'],job['last_face_control'])
+        self.assertEqual(receipt['last_control']['native_time_seconds'],8.001)
+        self.assertEqual(receipt['last_control']['tolerance_radians'],.001)
+        self.assertEqual(face.call_count,3);self.assertIs(obj.transformation,transform)
+        self.assertEqual((gm.is_grasped,gm.snap_idx),(True,83))
+        place_fk.assert_not_called();factory.assert_not_called();route.assert_not_called();context['route'].assert_not_called()
+        gm.snap_to_obj.assert_not_called();gm.desnap.assert_not_called()
 
 
 class QualifiedWashTransportIntegrationTests(unittest.TestCase):

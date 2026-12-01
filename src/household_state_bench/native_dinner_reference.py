@@ -92,6 +92,7 @@ def _execute(args):
     portion_pose=None
     portion_approach_points=None
     portion_facing_plans={}
+    portion_facing_controls={}
     portion_records=[]
     tool_transition_records=[]
     natural_return_pause={}
@@ -1059,8 +1060,16 @@ def _execute(args):
                         portion_facing_plans[name]=plan_legacy_portion_facing(env,pot,objects[name],soup_object=pot_food.props[0][0])
                         write('portion_facing_plans.json',portion_facing_plans)
                     facing=np.asarray(portion_facing_plans[name]['reach_facing_target_world'],dtype=float)
-                if not face_transport_target(1,dict(held=False),facing,
-                        angular_tolerance=.025 if natural_portion else 1e-6):return
+                now=float(sim.get_world_time())
+                control=portion_facing_controls.setdefault(name,dict(held=False,start_native_time_seconds=now))
+                if not face_transport_target(1,control,facing,
+                        angular_tolerance=.025 if natural_portion else .001):
+                    if now-control['start_native_time_seconds']>5.:
+                        write('portion_facing_controls.json',portion_facing_controls)
+                        raise RuntimeError('Native serving facing did not finish within five seconds')
+                    return
+                control.update(completed=True,completed_native_time_seconds=now)
+                write('portion_facing_controls.json',portion_facing_controls)
             select_tool_hand()
             if natural_portion:
                 from .dinner_work_motion_v9 import set_natural_portion_pose as set_ladle_portion_pose
@@ -1318,11 +1327,16 @@ def _execute(args):
         _assert_path_root(uid,before,anchored)
         if grounded:locomotion.step(uid,before,before,dt,carrying=job['held'])
         if job['held']:update_transport_hold(uid,job)
+        job['last_face_control']=dict(native_time_seconds=float(sim.get_world_time()),
+            desired_yaw=desired,commanded_yaw=commanded_yaw,actual_yaw=float(agent.base_rot),
+            actual_error_radians=wrapped_angle(desired-float(agent.base_rot)),tolerance_radians=angular_tolerance)
         # Gait offset affects the SDK's composite yaw getter. Decide whether
         # the command arrived first, then verify its stopped-pose heading.
         if abs(wrapped_angle(desired-commanded_yaw))>angular_tolerance:return False
         if grounded:locomotion.stop(uid,carrying=job['held'])
         if job['held']:update_transport_hold(uid,job)
+        job['last_face_control'].update(actual_yaw=float(agent.base_rot),
+            actual_error_radians=wrapped_angle(desired-float(agent.base_rot)))
         return abs(wrapped_angle(desired-float(agent.base_rot)))<=angular_tolerance
 
     def carry_after_native_pickup(uid,job):
@@ -1449,8 +1463,19 @@ def _execute(args):
                 del job['human_carry_recovery'];carry_after_native_pickup(uid,job)
             return False
         if natural_human_transport(uid)and job['phase']=='human_face_place':
+            now=float(sim.get_world_time());face_start=job.setdefault('human_place_face_start',now)
             if not face_transport_target(uid,job,job.get('human_place_facing_target',job['human_place_position']),
-                angular_tolerance=job.get('human_place_angular_tolerance',.025)):return False
+                angular_tolerance=job.get('human_place_angular_tolerance',.025)):
+                if now-face_start>5.:
+                    write('human_place_facing_failure_v9.json',dict(object_id=job['event']['object_id'],
+                        tick=tick,native_time_seconds=now,elapsed_seconds=now-face_start,
+                        actual_base_position=list(agent.base_pos),last_control=job.get('last_face_control')))
+                    raise RuntimeError('Native human placement facing did not finish within five seconds')
+                return False
+            if job['event']['destination']=='sink'and job['event']['object_id']in ingredients:
+                spec=wash_approach.materials[job['event']['object_id']]
+                if np.linalg.norm(np.asarray(agent.base_pos)-np.asarray(spec.stance_world))>.002:
+                    raise RuntimeError('Placement facing moved the qualified wash stance')
             from .dinner_human_transport_motion_v9 import set_human_place_motion
             local_grip=obj.transformation.inverted().transform_point(agent.ee_transform(0).translation)
             desired=mn.Matrix4.from_(obj.rotation.to_matrix(),mn.Vector3(job['human_place_position']))
@@ -1458,7 +1483,8 @@ def _execute(args):
             motion=set_human_place_motion(env,obj,list(target),float(sim.get_world_time()),current_grasp,human_uid=uid,hand=0)
             motion.apply(float(sim.get_world_time()));job.update(phase='human_place_motion',human_transport_motion=motion)
             update_transport_hold(uid,job)
-            log('human_native_place_motion_started',object_id=job['event']['object_id'],audit=motion.audit())
+            log('human_native_place_motion_started',object_id=job['event']['object_id'],audit=motion.audit(),
+                actual_face_control=job.get('last_face_control'))
             return False
         if natural_human_transport(uid)and job['phase']=='human_place_motion':
             motion=job['human_transport_motion'];motion.apply(float(sim.get_world_time()))
@@ -1576,7 +1602,10 @@ def _execute(args):
                 error=float(np.linalg.norm(np.asarray(agent.base_pos)-np.asarray(spec.stance_world)))
                 if error>.002:raise RuntimeError('Human did not actually walk to the qualified wash stance')
                 job['human_place_facing_target']=np.asarray(agent.base_pos,dtype=float).copy()+np.asarray([math.cos(spec.yaw_radians),0.,-math.sin(spec.yaw_radians)])
-                job['human_place_angular_tolerance']=1e-6
+                # One milliradian is at most1mm at the1m facing reference,
+                # below the existing2mm root and12mm palm attachment gates.
+                # Repeated float32 SDK stop/reapply must not spin forever.
+                job['human_place_angular_tolerance']=.001
             job['phase']='human_face_place'
             return False
         if uid==1 and name in ingredients and destination in ('sink','chopping_board'):

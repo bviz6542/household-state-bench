@@ -8,6 +8,18 @@ from household_state_bench.hygiene_actor_routes import (
 
 
 class CurrentActorRoutes(unittest.TestCase):
+    def test_only_world_fixed_pump_reaching_can_bend_spine(self):
+        from household_state_bench.hygiene_standing_care import care_fit_groups
+        keys=('pelvis','spine1','spine2','spine3','left_collar','left_shoulder','left_elbow','left_wrist','right_collar','right_shoulder','right_elbow','right_wrist','left_hip','left_foot')
+        names={k:i for i,k in enumerate(keys)};reverse={v:k for k,v in names.items()}
+        human=NS(sim_obj=NS(get_link_num_joint_pos=lambda i:4,get_link_joint_pos_offset=lambda i:4*i,get_link_name=lambda i:reverse[i]))
+        for phase in ('cleanser_dispense','moisturizer_dispense'):
+            chosen=[g['name'] for g in care_fit_groups(human,names,phase)]
+            self.assertEqual(chosen[:3],['spine1','spine2','spine3']);self.assertNotIn('left_hip',chosen)
+        for phase in ('face_rub','lotion_rub'):
+            chosen=[g['name'] for g in care_fit_groups(human,names,phase,True)]
+            self.assertEqual(len(chosen),8);self.assertFalse(any('spine' in x or 'foot' in x for x in chosen))
+
     def test_feasible_reference_does_not_mask_the_common_model_grammar(self):
         from household_state_bench.hygiene_task_driver import reference_choice,GRAMMAR
         options=[('RETURN_ITEM','toothpaste'),('RETURN_ITEM','face_towel'),('SUPPLY_ITEM','moisturizer')]

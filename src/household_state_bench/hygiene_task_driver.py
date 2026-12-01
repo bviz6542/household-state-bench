@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_feasible_reference_division_v21'
+MOTOR_PROFILE = 'hygiene_supported_pump_torso_v22'
 REFERENCE_POLICY_PROFILE = 'supply_first_human_floor_towel_cleanup_v1'
 
 
@@ -394,9 +394,9 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         before=float(self.w.sim.get_world_time());start_tick=self.w.tick
         from .hygiene_standing_care import prepare_standing_care
         yield from prepare_standing_care(self)
-        self._care_arm_only=True
+        self._care_arm_only=True;self._care_phase=phase
         try:yield from super().gesture(phase,item)
-        finally:self._care_arm_only=False
+        finally:self._care_arm_only=False;self._care_phase=None
         self.record_work_clock('measured_gesture_phase',phase,before,start_tick)
 
     def human_fit(self,target,measure=None,bilateral=False):

@@ -1,9 +1,19 @@
-"""Authored standing care: fixed floor/base and arm-only work FK.
+"""Authored care: fixed feet/base, torso assist only for supported pumps.
 
 This controls a visual skeleton, not skin contact, support forces or balance.
 Transport keeps the existing full-body native reach. No object pose is edited.
 """
 import math
+
+
+def care_fit_groups(human,names,phase,bilateral=False):
+    from .native_family_pose import _arm_groups
+    if phase in ('cleanser_dispense','moisturizer_dispense'):
+        from .hygiene_human_reach_v5 import transport_fit_groups
+        return transport_fit_groups(human,names,bilateral)
+    groups=_arm_groups(human,names,'left')
+    if bilateral:groups+=_arm_groups(human,names,'right')
+    return groups
 
 
 def floor_anchored_offset(base,convention,offset,delta):
@@ -48,17 +58,19 @@ def fit_care_arms(driver,target,measure=None,bilateral=False):
     w,np=driver.w,driver.w.np;human=w.actor(1);pose=GesturePose(w)
     clock=float(w.sim.get_world_time());before=driver._human_pose_measurement(target)
     measure=measure or (lambda:np.asarray(human.ee_transform(0).translation,dtype=float))
-    names=_named_links(human);groups=_arm_groups(human,names,'left')
-    if bilateral:groups+=_arm_groups(human,names,'right')
+    phase=getattr(driver,'_care_phase',None)
+    names=_named_links(human);groups=care_fit_groups(human,names,phase,bilateral)
+    spine_assist=phase in ('cleanser_dispense','moisturizer_dispense')
     try:
         fit=_solve_fk(pose,groups,measure,target,iterations=CONTROLS['ik_iterations'],tolerance=.003)
         driver.sync_held();actual=np.asarray(measure(),dtype=float)
         error=float(np.max(np.linalg.norm((actual-np.asarray(target)).reshape(-1,3),axis=1)))
-        driver._reach_record(dict(stage='STANDING_CARE_ARM_ONLY_FK',original=before,
+        driver._reach_record(dict(stage='SUPPORTED_PUMP_TORSO_ARM_FK' if spine_assist else 'STANDING_CARE_ARM_ONLY_FK',phase=phase,original=before,
             refined=driver._human_pose_measurement(target),fit=fit,error_m=error,
-            native_mocap_seed_calls=0,leg_spine_root_controls_unchanged=True))
+            native_mocap_seed_calls=0,leg_and_root_controls_unchanged=True,
+            leg_spine_root_controls_unchanged=not spine_assist,spine_assist=spine_assist))
         if not math.isfinite(error) or error>CONTROLS['fit_tolerance_m']:
-            raise RuntimeError('Standing care arm-only same-target FK failed')
+            raise RuntimeError('Standing care same-target FK failed')
         if float(w.sim.get_world_time())!=clock:raise RuntimeError('Hypothetical care FK advanced time')
         return pose
     except BaseException:

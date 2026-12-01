@@ -173,3 +173,12 @@ same accepted offset. The successor uses the existing measured-native inverse
 for measured attachment K at all three hand-target conversions. It retains raw
 measurements and the original native1e-5 and authored1e-6 contracts; no projection,
 normalization, asset scaling, reflection or destination edit is introduced.
+
+R26 reached the last towel carry, where the accepted native float offset still
+carried enough roundoff to cross the existing rigidity bound after composition.
+The next source retains and checks every raw observation. After the original
+native1e-5 gate accepts a measured offset, it constructs a separate proper SO3
+manager command with≤1e-5 elementwise change and verifies≤1e-5 actual application
+change. Mesh geometry and raw measured matrices are untouched. Every later held
+measurement is archived before the held-relative gate. This command construction
+passed the real native3.9 CPU fixture without Env/Simulator/model creation.

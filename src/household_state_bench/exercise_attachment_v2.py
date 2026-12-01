@@ -15,6 +15,22 @@ from .geometry_inspection import multiply,transform
 from .native_mesh_frames import rigid_inverse
 
 
+def rigid_offset_command(measured):
+    """Construct an SO3 command from an already accepted raw native offset.
+
+    Keep the measured input untouched. Native float matrices are accepted by
+    their existing1e-5 contract first; larger scale/shear/reflection is rejected.
+    Only the new manager command is projected, within a1e-5 elementwise budget.
+    """
+    import numpy as np
+    raw=proper(measured);value=np.asarray(raw,dtype=float)
+    u,_,vt=np.linalg.svd(value[:3,:3]);rotation=u@vt
+    require(float(np.linalg.det(rotation))>0,'A reflected measurement cannot form a rigid command')
+    command=value.copy();command[:3,:3]=rotation
+    require(float(np.max(np.abs(command-value)))<=1e-5,'Native offset is outside the fixed command-roundoff budget')
+    return command.tolist()
+
+
 def code_semantics(code):
     """Complete CodeType content, independent of marshal's intern/ref encoding.
 
@@ -182,8 +198,14 @@ class TaskAttachmentV2:
             require(after['native_time'] == before['native_time'], 'Snap critical section advanced time')
             require(pose_within(before['body'], after['body'], BUDGET['acquisition_m'], BUDGET['acquisition_deg']) and
                     pose_within(before['ee'], after['ee'], BUDGET['acquisition_m'], BUDGET['acquisition_deg']), 'Raw acquisition jump exceeded budget')
-            K = proper(multiply(rigid_inverse(after['ee']), after['body']))
-            require(matrix_error(multiply(after['ee'], K), after['body']) <= 1e-5 and self.grip_error(K) <= BUDGET['reach_m'], 'Measured BODY K/grip residual invalid')
+            measured_K = proper(multiply(rigid_inverse(after['ee']), after['body']))
+            require(matrix_error(multiply(after['ee'], measured_K), after['body']) <= 1e-5 and self.grip_error(measured_K) <= BUDGET['reach_m'], 'Measured BODY K/grip residual invalid')
+            K=rigid_offset_command(measured_K)
+            require(self.grip_error(K)<=BUDGET['reach_m'],'Rigid command cannot bypass the native grip gate')
+            self.w.write('attachment_control_'+str(self.object_id)+'.json',dict(
+                raw_measured_K=measured_K,command_K=K,command_max_element_delta=matrix_error(K,measured_K),
+                delta_budget=1e-5,raw_measurement_not_projected=True,
+                construction='SO3_CONTROL_ONLY_AFTER_EXISTING_NATIVE_RAW_RIGIDITY_GATE',asset_geometry_edited=False))
             manager._keep_T = self.w.native_matrix(K)
             self.K = proper(self.w.matrix_rows(manager._keep_T))
             manager.update_object_to_grasp()
@@ -191,6 +213,7 @@ class TaskAttachmentV2:
             self.owners(True)
             require(updated['native_time'] == before['native_time'], 'Offset update advanced time')
             require(pose_within(after['body'], updated['body'], BUDGET['acquisition_m'], BUDGET['acquisition_deg']), 'Initial native update jumped')
+            require(matrix_error(after['body'],updated['body'])<=1e-5,'Rigid offset command changed the measured body beyond its roundoff budget')
             self.check_held()
             return copy.deepcopy(self.K)
         except BaseException:
@@ -207,7 +230,19 @@ class TaskAttachmentV2:
         graph = self.contract.krm_state(self.w.sim, self.object_id)
         require(graph['parent'] is None and not graph['children'], 'Held bar gained a registered relation')
         require(self.K is not None and self.w.matrix_rows(self.manager._keep_T) == self.K, 'Held offset changed')
-        actual_K = proper(multiply(rigid_inverse(self.ee()), self.body()))
+        # Record actual observations before any rigidity gate, including a
+        # failing interval. These matrices are never normalized for evidence.
+        raw_body=self.w.matrix_rows(self.obj.transformation)
+        raw_ee=self.w.matrix_rows(self.w.actor(0).ee_transform(0))
+        try:raw_K=multiply(rigid_inverse(raw_ee),raw_body)
+        except BaseException as error:
+            self.w.write('attachment_raw_gate_error_'+str(self.object_id)+'.json',dict(
+                tick=self.w.tick,raw_body=raw_body,raw_ee=raw_ee,command_K=self.K,error=repr(error)))
+            raise
+        with (self.w.out/'attachment_held_measurements.jsonl').open('a')as stream:
+            stream.write(json.dumps(dict(tick=self.w.tick,native_time=float(self.w.sim.get_world_time()),
+                object_id=self.object_id,raw_body=raw_body,raw_ee=raw_ee,raw_K=raw_K,command_K=self.K))+'\n')
+        actual_K = proper(raw_K)
         require(pose_within(self.K, actual_K, BUDGET['held_m'], BUDGET['held_deg']) and
                 self.grip_error(actual_K) <= BUDGET['reach_m'], 'Actual held-relative/grip residual failed')
 

@@ -1,0 +1,70 @@
+{
+  "schema": "dinner_preparation_v7_motion_bindings_v1",
+  "scenario_id": "dinner_preparation_v7",
+  "status": "DECLARED_PENDING_NATIVE_VALIDATION",
+  "bindings": [
+    {
+      "work": "WASH",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "set_two_hand_wash_pose"
+      ],
+      "behavior": "Reuse actual two-hand held-food sink work."
+    },
+    {
+      "work": "CHOP",
+      "source": "src/household_state_bench/dinner_cooking_motion_v6.py",
+      "symbols": [
+        "set_gripped_chop_pose"
+      ],
+      "behavior": "Reuse actual right-hand knife grasp and released supported food with left support; not physical mesh cutting."
+    },
+    {
+      "work": "STIR_AFTER_ADD_AND_FINAL_COOK",
+      "source": "src/household_state_bench/dinner_stir_motion_v7.py",
+      "proposed_symbols": [
+        "set_gripped_ladle_stir_pose"
+      ],
+      "per_add_intervals": 5,
+      "per_add_seconds": 4.0,
+      "distinct_final_cook_seconds": 25.0,
+      "required_evidence": [
+        "actual native ladle grasp",
+        "actual rendered bowl mesh COM and bounds",
+        "actual transformed pot geometry and liquid surface",
+        "bowl in liquid and inside pot",
+        "actual hand motion and fresh native clock"
+      ],
+      "desired_target_only_is_not_evidence": true,
+      "fluid_dynamics": false
+    },
+    {
+      "work": "HUMAN_AND_ROBOT_WALK",
+      "source": "src/household_state_bench/dinner_locomotion_v7.py",
+      "actors": [
+        "human",
+        "robot"
+      ],
+      "behavior": "Displayed walking joint motion accompanies actual native kinematic route movement; preserve held prop ownership and do not animate a walk while stationary.",
+      "dynamic_balance_or_contact": false
+    },
+    {
+      "work": "POT_HANDOFF_AND_TOOL_CLEANUP",
+      "source": "src/household_state_bench/native_dinner_reference.py",
+      "behavior": "Named human performs actual same-pot stove-to-serving-counter handoff and same-used-knife/board transport to separated sink-side supports. Robot carries only the released serving-counter pot to dining."
+    }
+  ],
+  "cleanup_required_tools": [
+    "kitchen_knife",
+    "cutting_board"
+  ],
+  "ladle_is_supporting_prop_not_terminal_goal": true,
+  "native_pose_or_execution_validated": false,
+  "three_view_readability_validated": false,
+  "new_version_motion_registered": false,
+  "native_runs": 0,
+  "model_runs": 0,
+  "evidence": [],
+  "public_video_operator_detail_inset": false,
+  "operator_detail_raw_sources_separate": true
+}

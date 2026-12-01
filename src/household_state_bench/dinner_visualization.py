@@ -63,13 +63,16 @@ def audit_public_station_projection(stations, camera):
 class DinnerRecorder:
     def __init__(self, sim, objects, jobs, workflow, out, repo, *, ingredients, settings, containers,
                  public_static_stations=None, fixed_bird_geometry=None, stove_closeup_geometry=None,
-                 robot_controller='scripted_reference',scenario_id='dinner_preparation_v4',stir_pose_active=None,work_detail=None):
+                 robot_controller='scripted_reference',scenario_id='dinner_preparation_v4',stir_pose_active=None,work_detail=None,visual_observation=None):
         if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
             raise ValueError('Explicit supported Dinner robot controller required')
         self.robot_controller=robot_controller
         self.scenario_id=scenario_id
         self.stir_pose_active=(lambda:False)if stir_pose_active is None else stir_pose_active
         self.work_detail=work_detail
+        self.visual_observation=visual_observation
+        self._last_v7_sample=None
+        self._handoff_sampled=False
         self._detail_saved_ticks=set()
         self._detail_kinds=set()
         self.sim, self.objects, self.jobs, self.flow = sim, objects, jobs, workflow
@@ -409,6 +412,14 @@ class DinnerRecorder:
                     self._detail_saved_ticks.add((kind,tick));self._detail_kinds.add(kind)
         if float(self.sim.get_world_time()) != before:
             raise RuntimeError('Dinner cameras advanced the native world')
+        if self.visual_observation is not None:
+            camera=deepcopy(capture['cameras']['bird'])
+            camera.update(capture_tick=tick,capture_native_time_seconds=before)
+            observation=self.visual_observation.capture(tick=tick,native_time=before,
+                global_bird_image=capture['frames']['bird'],global_bird_camera=camera)
+            if observation['image']is None:
+                raise RuntimeError('V7 fixed kitchen view not selected; preserve failure instead of substituting a raw image')
+            capture['v7_visual_observation']=observation
         return capture,before,labels
 
     def capture_for_model(self,tick):
@@ -442,6 +453,8 @@ class DinnerRecorder:
         from PIL import ImageDraw
         from .family_visualization import compose_frame, frame_layout, _font
         capture,before,_=self._capture_raw(tick=tick)
+        if self.scenario_id=='dinner_preparation_v7':
+            return self._capture_public_v7(capture,tick=tick,before=before,final_hold=final_hold,record=record)
         self.observe_ready_boundary(capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id,
                                     ready=self.flow.meal_ready, record=record, final_hold=final_hold)
         qwen=self.robot_controller=='frozen_qwen27b'
@@ -508,9 +521,64 @@ class DinnerRecorder:
             self.frame_id += 1
         return image
 
+    def _capture_public_v7(self,capture,*,tick,before,final_hold,record):
+        from PIL import Image,ImageDraw
+        from .family_visualization import compose_frame,frame_layout,_font
+        import textwrap
+        mission='Prepare dinner for two with the person and tidy the work area. Place the meal and tableware on the dining table.'
+        observation=capture['v7_visual_observation']
+        frames=dict(bird=observation['image'],human=capture['frames']['human'],robot=capture['frames']['robot'])
+        current=dict(tick=int(tick),native_time_seconds=before,frame_id=self.frame_id,
+            final_hold=bool(final_hold),robot_action='',human_action='',captions=[mission])
+        image=compose_frame(frames,current,title='Dinner preparation v7 | SCRIPTED REFERENCE')
+        draw=ImageDraw.Draw(image);x,y,w,h=frame_layout()['status']
+        draw.rectangle((x+1,y+1,x+w-1,y+h-1),fill='#192e37')
+        draw.text((x+14,y+12),'MISSION',font=_font(22),fill='#61d7db')
+        for i,line in enumerate(textwrap.wrap(mission,width=47)):
+            draw.text((x+14,y+44+i*24),line,font=_font(17),fill='#e4edf1')
+        draw.text((x+14,221),'KITCHEN | fixed visual source',font=_font(16),fill='#c6d9df')
+        image.paste(observation['raw_kitchen'].resize((480,480),Image.Resampling.LANCZOS),(x+14,245))
+        draw.rectangle((0,1095,image.width,image.height),fill='#101c21')
+        draw.text((16,1120),'One continuous simulation | same-time visual observations',font=_font(19),fill='#bbd0d8')
+        draw.rectangle((0,47,image.width,90),fill='#101c21')
+        draw.text((16,56),'GLOBAL + FIXED KITCHEN | human and robot views',font=_font(19),fill='#bbd0d8')
+        def save_sample(name,packet):
+            destination=self.out/'public_input_samples'/name
+            destination.mkdir(parents=True,exist_ok=False)
+            for key,frame in packet['frames'].items():frame.save(destination/(key+'.png'))
+            packet['raw_global'].save(destination/'source_global_bird.png')
+            packet['raw_kitchen'].save(destination/'source_kitchen.png')
+            metadata=dict(schema='dinner_v7_visual_only_input_sample_v1',tick=packet['tick'],
+                native_time_seconds=packet['time'],frame_id=packet['frame_id'],
+                public_goal=mission,action_candidates=['SUPPLY_INGREDIENT '+k for k in self.ingredients]+
+                    ['PLACE_SETTING '+k for k in self.settings]+['SERVE_POT','WAIT'],
+                selected_image_order=['bird','human','robot'],native_policy_source_views=4,
+                dynamic_text=[],task_status_text_provided=False,contains_demo_overlay=False,
+                model_queries=0,observation=packet['observation'])
+            with(destination/'metadata.json').open('x',encoding='utf-8')as stream:
+                json.dump(metadata,stream,indent=2,allow_nan=False)
+        if record and not final_hold:
+            packet=dict(frames={k:v.copy()for k,v in frames.items()},raw_global=observation['raw_global_bird'].copy(),
+                raw_kitchen=observation['raw_kitchen'].copy(),observation=deepcopy(observation['metadata']),
+                tick=tick,time=before,frame_id=self.frame_id)
+            if tick==0:save_sample('initial',packet)
+            if self.flow.handoff_complete and not self._handoff_sampled:
+                if self._last_v7_sample is not None:save_sample('before_handoff',self._last_v7_sample)
+                save_sample('after_handoff',packet);self._handoff_sampled=True
+            self._last_v7_sample=packet
+        metadata=dict(current,cameras=capture['cameras'],contains_demo_overlay=True,
+            task_status_text_provided=False,model_input=False,model_queries=0,
+            mode='scripted_visual_only_reference',observation=observation['metadata'])
+        if record:
+            self.metadata.write(json.dumps(metadata)+'\n');self.metadata.flush()
+            self.records.append({k:current[k]for k in('tick','native_time_seconds','frame_id','final_hold')})
+            self.frame_id+=1
+        return image
+
     def close(self):
         self.metadata.close()
         if self.work_detail is not None:self.work_detail.close()
+        if self.visual_observation is not None:self.visual_observation.close()
         for visualizer in self.visualizers.values():
             try:
                 visualizer.remove_dbv_agent()

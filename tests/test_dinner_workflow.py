@@ -748,5 +748,254 @@ class DinnerKnifeGraspContracts(unittest.TestCase):
         self.assertFalse(wash._chop_tool_held)
 
 
+class DinnerServingHandoffCleanupContracts(unittest.TestCase):
+    """V7 event/ownership contracts with synthetic adapter packets, not a native run."""
+
+    def cooked(self, *, handoff=True, cleanup=True, bind=True):
+        config = DinnerConfig(ingredients=('tomato_a',), table_settings=('plate_1',), cook_seconds=1.,
+                              require_human_stir=True, chop_uses_tool_grasp=True,
+                              require_serving_handoff=handoff, require_postcook_cleanup=cleanup)
+        flow = DinnerWorkflow(config, initial_locations={'tomato_a': 'pot', 'plate_1': 'dining_table'})
+        flow.bind_native_ids({k: i+1100 for i, k in enumerate(flow.locations)})
+        flow.bind_chopping_tool(1190)
+        if cleanup and bind:
+            flow.bind_cleanup_tools({'kitchen_knife': 1190, 'cutting_board': 1191})
+        flow.washed.add('tomato_a'); flow.chopped.add('tomato_a'); flow.added.add('tomato_a')
+        flow.tick(0)
+        flow.observe_cooking(dict(cooking_proof(flow), **{k: True for k in STIR_EVIDENCE_FIELDS}))
+        flow.tick(1.)
+        self.assertTrue(flow.meal_ready)
+        return flow
+
+    def packet(self, flow, key, **fields):
+        ids = dict(flow._native_ids, **flow._cleanup_ids)
+        return dict(object_id=key, native_object_id=ids[key], same_id_verified=True, **fields)
+
+    def finish_move(self, flow, transfer):
+        key, actor = transfer.object_id, transfer.actor
+        if flow._held[key] is None:
+            flow.ack_grasp(key, actor, self.packet(flow, key, actor=actor, grasp_verified=True,
+                                                 source_container_open_at_pick=True))
+        evidence = self.packet(flow, key, actor=actor,
+            observed=True, arrived=True, destination=transfer.destination, released=True, supported=True,
+            source_container_closed=True)
+        if transfer.destination == 'pot':
+            evidence.update(pot_id=flow.config.meal_container,
+                            pot_native_object_id=flow._native_ids[flow.config.meal_container], added_to_pot_verified=True)
+        flow.finish_transport(transfer.transport_id, native_evidence=evidence)
+
+    def terminal(self, flow):
+        evidence = native_terminal(flow)
+        evidence.update(serving_handoff_verified=True, serving_handoff_pot_native_id=flow._native_ids['meal_pot'],
+                        cleanup_native_object_ids=dict(flow._cleanup_ids),
+                        cleanup_support={k: True for k in flow._cleanup_ids}, cleanup_unheld={k: True for k in flow._cleanup_ids})
+        return evidence
+
+    def finish_handoff(self, flow):
+        flow.tick(0)
+        transfer = next(t for t in flow.pending_transports.values() if t.object_id == 'meal_pot')
+        self.assertEqual((transfer.actor, transfer.source, transfer.destination), ('human', 'pot', 'serving_counter'))
+        self.finish_move(flow, transfer)
+
+    def test_flags_are_strict_and_default_v4_v5_v6_snapshots_do_not_change(self):
+        config = DinnerConfig()
+        self.assertFalse(config.require_serving_handoff)
+        self.assertFalse(config.require_postcook_cleanup)
+        for field in ('require_serving_handoff', 'require_postcook_cleanup'):
+            for value in (None, 0, 1, 'true'):
+                with self.subTest(field=field, value=value), self.assertRaises(WorkflowError):
+                    DinnerConfig(**{field: value})
+        flow = make()
+        self.assertNotIn('handoff_complete', flow.snapshot())
+        self.assertNotIn('cleanup_done', flow.snapshot())
+        with self.assertRaises(WorkflowError):
+            flow.bind_cleanup_tools({'kitchen_knife': 1190, 'cutting_board': 1191})
+
+    def test_cleanup_ids_are_separate_exact_once_and_same_chopping_knife(self):
+        flow = self.cooked(bind=False)
+        # The fixture has already advanced time; late binding must fail.
+        with self.assertRaises(WorkflowError):
+            flow.bind_cleanup_tools({'kitchen_knife': 1190, 'cutting_board': 1191})
+        config = DinnerConfig(require_postcook_cleanup=True, chop_uses_tool_grasp=True)
+        flow = DinnerWorkflow(config)
+        goal_ids = {k: i+1200 for i, k in enumerate(flow.locations)}
+        flow.bind_native_ids(goal_ids); flow.bind_chopping_tool(1290)
+        for mapping in ({'kitchen_knife': 1290}, {'kitchen_knife': 1290, 'cutting_board': 1290},
+                        {'kitchen_knife': 1291, 'cutting_board': 1292},
+                        {'kitchen_knife': 1290, 'cutting_board': 1200}):
+            with self.subTest(mapping=mapping), self.assertRaises(WorkflowError):
+                flow.bind_cleanup_tools(mapping)
+            self.assertEqual(flow._cleanup_ids, {})
+            self.assertEqual(set(flow.locations), set(goal_ids))
+        flow.bind_cleanup_tools({'kitchen_knife': 1290, 'cutting_board': 1291})
+        self.assertEqual(flow._native_ids, goal_ids)
+        self.assertEqual(len(flow._native_ids), 11)
+        with self.assertRaises(WorkflowError):
+            flow.bind_cleanup_tools({'kitchen_knife': 1290, 'cutting_board': 1291})
+
+    def test_cooked_alone_never_offers_robot_pot_before_actual_handoff_ack(self):
+        flow = self.cooked()
+        self.assertEqual(flow.private_next_step()['kind'], 'HANDOFF_POT')
+        self.assertFalse(any(a['object_id'] == 'meal_pot' for a in flow.robot_tasks()))
+        with self.assertRaises(WorkflowError):
+            flow.start_transport('robot', 'meal_pot', 'dining_table')
+        flow.tick(10.)
+        self.assertFalse(flow.handoff_complete)
+        self.assertFalse(flow.meal_served)
+        transfer = next(iter(flow.pending_transports.values()))
+        self.finish_move(flow, transfer)
+        self.assertTrue(flow.handoff_complete)
+        self.assertFalse(flow.meal_served)
+        self.assertEqual(flow.locations['meal_pot'], 'serving_counter')
+        self.assertTrue(any(a['object_id'] == 'meal_pot' for a in flow.robot_tasks()))
+
+    def test_handoff_bad_identity_or_no_release_support_is_atomic(self):
+        flow = self.cooked(); flow.tick(0)
+        transfer = next(iter(flow.pending_transports.values()))
+        flow.ack_grasp('meal_pot', 'human', self.packet(flow, 'meal_pot', actor='human', grasp_verified=True))
+        valid = self.packet(flow, 'meal_pot', actor='human', observed=True, arrived=True,
+                            destination='serving_counter', released=True, supported=True)
+        for field, value in (('native_object_id', 99999), ('released', False), ('supported', False), ('arrived', False)):
+            bad = dict(valid); bad[field] = value
+            with self.subTest(field=field), self.assertRaises(WorkflowError):
+                flow.finish_transport(transfer.transport_id, native_evidence=bad)
+            self.assertFalse(flow.handoff_complete)
+            self.assertFalse(flow.meal_served)
+            self.assertEqual(flow._held['meal_pot'], 'human')
+        self.finish_move(flow, transfer)
+        self.assertEqual(flow.private_audit_log()['events'][-1]['type'], 'meal_handoff_finished')
+
+    def test_human_cleans_actual_tools_while_robot_delivers_same_pot(self):
+        flow = self.cooked()
+        self.finish_handoff(flow)
+        for key, kind in (('kitchen_knife', 'CLEAR_USED_KNIFE'), ('cutting_board', 'CLEAR_USED_BOARD')):
+            self.assertEqual(flow.private_next_step()['kind'], kind)
+            flow.tick(0)
+            human = next(t for t in flow.pending_transports.values() if t.actor == 'human')
+            self.assertEqual((human.object_id, human.destination), (key, 'sink'))
+            if key == 'kitchen_knife':
+                robot = flow.start_transport('robot', 'meal_pot', 'dining_table')
+                self.finish_move(flow, robot)
+                self.assertTrue(flow.meal_served)
+                self.assertFalse(flow.semantic_complete)
+            self.finish_move(flow, human)
+        self.assertEqual(flow.cleanup_done, {'kitchen_knife', 'cutting_board'})
+        self.assertTrue(flow.semantic_complete)
+        self.assertEqual(flow._native_ids['meal_pot'], 1102)
+        self.assertEqual(len(flow._native_ids), 3)
+        self.assertTrue(flow.observe_terminal(self.terminal(flow)))
+        self.assertEqual([e['object_id'] for e in flow.private_audit_log()['events'] if e['type'] == 'cleanup_finished'],
+                         ['kitchen_knife', 'cutting_board'])
+
+    def test_cleanup_cannot_be_done_by_waiting_early_robot_move_or_wrong_tool(self):
+        flow = self.cooked()
+        for actor in ('human', 'robot'):
+            with self.assertRaises(WorkflowError):
+                flow.start_transport(actor, 'kitchen_knife', 'sink')
+        self.finish_handoff(flow); flow.tick(0)
+        transfer = next(t for t in flow.pending_transports.values() if t.object_id == 'kitchen_knife')
+        bad = self.packet(flow, 'kitchen_knife', actor='human', grasp_verified=True)
+        bad['native_object_id'] = 1191
+        with self.assertRaises(WorkflowError):
+            flow.ack_grasp('kitchen_knife', 'human', bad)
+        self.assertIsNone(flow._held['kitchen_knife'])
+        flow.tick(20.)
+        self.assertEqual(flow.cleanup_done, set())
+        self.finish_move(flow, transfer)
+        flow.update_locations({'kitchen_knife': 'chopping_board'})
+        self.assertNotIn('kitchen_knife', flow.cleanup_done)
+
+    def test_current_native_handoff_and_cleanup_terminal_fields_are_required(self):
+        flow = self.cooked(); self.finish_handoff(flow)
+        self.finish_move(flow, flow.start_transport('robot', 'meal_pot', 'dining_table'))
+        for _ in range(2):
+            flow.tick(0)
+            self.finish_move(flow, next(iter(flow.pending_transports.values())))
+        self.assertTrue(flow.semantic_complete)
+        self.assertFalse(flow.observe_terminal(native_terminal(flow)))
+        valid = self.terminal(flow)
+        for mutate in (lambda e: e.update(serving_handoff_verified=False),
+                       lambda e: e.update(serving_handoff_pot_native_id=999),
+                       lambda e: e['cleanup_native_object_ids'].update(kitchen_knife=999),
+                       lambda e: e['cleanup_support'].update(cutting_board=False),
+                       lambda e: e['cleanup_unheld'].update(kitchen_knife=False)):
+            bad = deepcopy(valid); mutate(bad)
+            self.assertFalse(flow.observe_terminal(bad))
+        self.assertTrue(flow.observe_terminal(valid))
+        flow.update_locations({'cutting_board': 'chopping_board'})
+        self.assertFalse(flow.success)
+
+    def test_handoff_only_and_cleanup_only_can_be_enabled_independently(self):
+        handoff = self.cooked(cleanup=False)
+        self.finish_handoff(handoff)
+        self.finish_move(handoff, handoff.start_transport('robot', 'meal_pot', 'dining_table'))
+        self.assertTrue(handoff.semantic_complete)
+        evidence = native_terminal(handoff)
+        evidence.update(serving_handoff_verified=True, serving_handoff_pot_native_id=handoff._native_ids['meal_pot'])
+        self.assertTrue(handoff.observe_terminal(evidence))
+        cleanup = self.cooked(handoff=False)
+        self.assertEqual(cleanup.private_next_step()['kind'], 'CLEAR_USED_KNIFE')
+        self.finish_move(cleanup, cleanup.start_transport('robot', 'meal_pot', 'dining_table'))
+        for _ in range(2):
+            cleanup.tick(0)
+            self.finish_move(cleanup, next(iter(cleanup.pending_transports.values())))
+        self.assertTrue(cleanup.observe_terminal(self.terminal(cleanup)))
+
+    def test_failed_held_handoff_recovers_same_pot_without_faking_delivery(self):
+        flow = self.cooked(); flow.tick(0)
+        transfer = next(iter(flow.pending_transports.values()))
+        flow.ack_grasp('meal_pot', 'human', self.packet(flow, 'meal_pot', actor='human', grasp_verified=True))
+        flow.finish_transport(transfer.transport_id, False,
+            native_evidence=self.packet(flow, 'meal_pot', actor='human', observed=True, held_by='human'))
+        self.assertEqual(flow.locations['meal_pot'], 'held_human')
+        self.assertFalse(flow.handoff_complete)
+        self.assertFalse(flow.meal_served)
+        self.assertEqual(flow.private_next_step()['kind'], 'HANDOFF_POT')
+        flow.tick(0)
+        self.finish_move(flow, next(iter(flow.pending_transports.values())))
+        self.assertTrue(flow.handoff_complete)
+        self.assertFalse(flow.meal_served)
+
+    def test_five_food_sequence_keeps_thirteen_goal_ids_and_requires_handoff_cleanup(self):
+        config = DinnerConfig(ingredients=DinnerHumanStirContracts.INGREDIENTS, wash_seconds=1., chop_seconds=1.,
+                              cook_seconds=25., require_human_stir=True, stir_after_each_add_seconds=4.,
+                              human_can_supply_ingredients=True, require_serving_handoff=True, require_postcook_cleanup=True)
+        flow = DinnerWorkflow(config, private_policy='private_dinner_priority_03')
+        flow.bind_native_ids({k: i+1300 for i, k in enumerate(flow.locations)})
+        task_ids = dict(flow._native_ids)
+        flow.bind_cleanup_tools({'kitchen_knife': 1390, 'cutting_board': 1391})
+        for _ in range(350):
+            flow.tick(0)
+            if not flow._busy_actor('robot') and flow.robot_tasks():
+                choices = flow.robot_tasks()
+                choice = next((c for c in choices if c['object_id'] == 'meal_pot'), choices[0])
+                flow.start_transport(choice['actor'], choice['object_id'], choice['destination'])
+            for transport in list(flow.pending_transports.values()):
+                if transport.actor == 'human' and transport.destination in ('sink', 'chopping_board') and transport.object_id in config.ingredients:
+                    complete_transport(flow, transport, retained=True)
+                else:
+                    self.finish_move(flow, transport)
+            flow.tick(0)
+            if flow._active_work():
+                observe_work(flow)
+            if flow.stirring_object is not None:
+                flow.observe_stir(DinnerPerAddStirContracts.stir_proof(self, flow))
+            if flow.cooking:
+                flow.observe_cooking(dict(cooking_proof(flow), **{k: True for k in STIR_EVIDENCE_FIELDS}))
+            flow.tick(1.)
+            if flow.work_ready:
+                finish_work(flow)
+            if flow.semantic_complete:
+                break
+        self.assertEqual(flow._native_ids, task_ids)
+        self.assertEqual(len(task_ids), 13)
+        self.assertEqual(len(flow.locations), 15)
+        self.assertTrue(flow.semantic_complete)
+        self.assertTrue(flow.observe_terminal(self.terminal(flow)))
+        events = flow.private_audit_log()['events']
+        order = [e['type'] for e in events if e['type'] in ('meal_ready', 'meal_handoff_finished', 'cleanup_finished')]
+        self.assertEqual(order, ['meal_ready', 'meal_handoff_finished', 'cleanup_finished', 'cleanup_finished'])
+
+
 if __name__ == '__main__':
     unittest.main()

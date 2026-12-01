@@ -20,10 +20,11 @@ def _execute(args):
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
     root = Path(args.repo).resolve()
     scenario_version=getattr(args,'scenario_version','v4')
-    if scenario_version not in('v4','v5','v6'):
-        raise ValueError('Explicit Dinner v4/v5/v6 scenario version required')
-    interleaved=scenario_version=='v6'
-    expanded=scenario_version in('v5','v6')
+    if scenario_version not in('v4','v5','v6','v7'):
+        raise ValueError('Explicit versioned Dinner scenario required')
+    grounded=scenario_version=='v7'
+    interleaved=scenario_version in('v6','v7')
+    expanded=scenario_version in('v5','v6','v7')
     robot_controller=getattr(args,'robot_controller','scripted_reference')
     if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
         raise ValueError('Explicit supported Dinner robot controller required')
@@ -80,6 +81,9 @@ def _execute(args):
     stir_records = []
     chop_motion_records=[]
     human_activity_records=[]
+    locomotion=None
+    locomotion_records=[]
+    handoff_records=[]
     writer = None
     decision_loop = None
     decision_limit_reached = False
@@ -212,6 +216,18 @@ def _execute(args):
         obj.motion_type = habitat_sim.physics.MotionType.KINEMATIC
         return obj
 
+    def canonical_work_prop(obj,label):
+        attributes=obj.creation_attributes
+        attributes.compute_COM_from_shape=False
+        attributes.com=mn.Vector3.zero_init()
+        attributes.margin=.002
+        template=sim.get_object_template_manager().register_template(attributes,'dinner_v7_canonical_'+label)
+        replacement=rom.add_object_by_template_id(template)
+        replacement.motion_type=habitat_sim.physics.MotionType.KINEMATIC
+        replacement.transformation=mn.Matrix4(obj.transformation)
+        rom.remove_object_by_id(obj.object_id)
+        return replacement
+
     ingredients = ('tomato_a', 'tomato_b', 'potato')
     settings = ('plate_1','plate_2','spoon_1','spoon_2','napkin_1','napkin_2','bread_side')
     objects = {name:load('potato' if name=='potato' else 'tomato') for name in ingredients}
@@ -231,6 +247,7 @@ def _execute(args):
         objects[name]=rom.add_object_by_template_id(tid)
         objects[name].motion_type=habitat_sim.physics.MotionType.KINEMATIC
     pot = create_open_pot(env,out/'visual_assets/pot',position=[pot_p[0],pot_p[1]+.12,pot_p[2]])
+    if grounded:pot=canonical_work_prop(pot,'pot')
     objects['meal_pot']=pot
     pot_initial=np.asarray(pot.translation,dtype=float).copy()
     pot_food=PotMealVisual(env,pot.handle,out/'visual_assets/food',radius=.125,surface_y=.095)
@@ -245,6 +262,12 @@ def _execute(args):
         ladle=create_ladle(env,out/'visual_assets/ladle',position=(pot_p+np.asarray([.23,.045,-.16])).tolist())
         ladle.rotation=mn.Quaternion.rotation(mn.Rad(-math.pi/2),mn.Vector3.x_axis())
         ladle_rest=mn.Matrix4(ladle.transformation)
+    if grounded:
+        board=canonical_work_prop(board,'board');knife=canonical_work_prop(knife,'knife')
+        ladle=canonical_work_prop(ladle,'ladle')
+        cutting.board=board;cutting.knife=knife
+        stations['chopping_board']=np.asarray(cutting.top_world,dtype=float)
+        knife_rest=mn.Matrix4(knife.transformation);ladle_rest=mn.Matrix4(ladle.transformation)
     # Remove bootstrap bread from view; each displayed item has a declared ID.
     for obj in list(rom.get_objects_by_handle_substring('Bread_5').values()):
         if obj.object_id != objects['bread_side'].object_id:
@@ -266,7 +289,9 @@ def _execute(args):
     last_placed={}
     def place(obj, station, name, source=False):
         p = stations[station].copy()
-        if station in ('fridge','storage','dining_table','input_counter','sink'):
+        if grounded and station=='sink'and name in('kitchen_knife','cutting_board'):
+            p[0]-=.10;p[2]+=-.28 if name=='kitchen_knife'else .25
+        elif station in ('fridge','storage','dining_table','input_counter','sink'):
             ox,oz=offsets[name]
             if station=='sink': ox,oz=(.20, offsets[name][0])
             if station=='storage':ox,oz=source_offsets[name]
@@ -280,6 +305,9 @@ def _execute(args):
     for name in settings: place(objects[name],'storage',name,True)
     actual.update({k:'fridge' for k in ingredients})
     actual.update({k:'storage' for k in settings});actual['meal_pot']='pot'
+    if grounded:
+        objects.update(kitchen_knife=knife,cutting_board=board)
+        actual.update(kitchen_knife='chopping_board',cutting_board='chopping_board')
     storage_bindings={}
     for name in (*ingredients,*settings):
         rec=fridge_rec if name in ingredients else storage_rec
@@ -465,10 +493,12 @@ def _execute(args):
     workflow=DinnerWorkflow(DinnerConfig(ingredients=ingredients,table_settings=settings,
         wash_seconds=args.wash_seconds,chop_seconds=args.chop_seconds,cook_seconds=args.cook_seconds,
         require_human_stir=expanded,stir_after_each_add_seconds=4. if interleaved else 0.,
-        human_can_supply_ingredients=interleaved,chop_uses_tool_grasp=interleaved),
+        human_can_supply_ingredients=interleaved,chop_uses_tool_grasp=interleaved,
+        require_serving_handoff=grounded,require_postcook_cleanup=grounded),
         on_event=on_event,private_policy=args.private_policy)
-    workflow.bind_native_ids({k:int(o.object_id) for k,o in objects.items()})
+    workflow.bind_native_ids({k:int(objects[k].object_id)for k in(*ingredients,*settings,'meal_pot')})
     if interleaved:workflow.bind_chopping_tool(int(knife.object_id))
+    if grounded:workflow.bind_cleanup_tools(dict(kitchen_knife=int(knife.object_id),cutting_board=int(board.object_id)))
     initial_native_ids={k:int(o.object_id) for k,o in objects.items()}
     dispatcher=None
     if decision_mode:
@@ -478,7 +508,8 @@ def _execute(args):
 
     station_handles={'fridge':fridge['handle'],'storage':island['handle'],
         'input_counter':island['handle'],'sink':sink_cab['handle'],
-        'chopping_board':board.handle,'pot':pot.handle,'dining_table':dining['handle']}
+        'chopping_board':board.handle,'pot':pot.handle,'dining_table':dining['handle'],
+        'serving_counter':serving['handle']}
     def native_support(name,station):
         return bool(SimBasedPredicates.is_on_top(sim,[objects[name].handle],[station_handles[station]]).is_satisfied)
 
@@ -496,6 +527,8 @@ def _execute(args):
             return bool(SimBasedPredicates.is_inside(sim,[obj.handle],[parent['handle']]).is_satisfied)
         if source=='pot' and name=='meal_pot':
             return bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)
+        if grounded and source=='serving_counter'and name=='meal_pot':
+            return native_support(name,'serving_counter')
         return False
 
     def transport_evidence(uid,job,destination,human_holds):
@@ -545,7 +578,11 @@ def _execute(args):
                 raise RuntimeError('Human must release the ingredient before grasping the ladle')
             select_tool_hand()
             before=float(sim.get_world_time())
-            if interleaved:
+            if grounded:
+                from .dinner_stir_motion_v7 import set_immersed_ladle_stir_pose
+                stir_pose=set_immersed_ladle_stir_pose(env,pot,ladle,before,gm,
+                    soup_object=pot_food.props[0][0],soup_radius=pot_food.radius,human_uid=1)
+            elif interleaved:
                 from .dinner_stir_motion_v6 import set_gripped_ladle_stir_pose
                 stir_pose=set_gripped_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,
                     human_uid=1,grasp_manager=gm)
@@ -673,6 +710,7 @@ def _execute(args):
         uid=0 if event['actor']=='robot' else 1
         if uid in jobs:raise RuntimeError('Actor busy')
         if uid==1 and pose:pose.restore();pose=None
+        if grounded and locomotion is not None:locomotion.stop(uid,carrying=False)
         obj=objects[event['object_id']]
         grasp=sim.agents_mgr[uid].grasp_mgr
         if grasp.is_grasped and grasp.snap_idx!=obj.object_id:raise RuntimeError('Actor already holds another object')
@@ -687,7 +725,9 @@ def _execute(args):
 
     def pickup(uid,job):
         name=job['event']['object_id'];obj=objects[name]
-        if name=='meal_pot' and (uid!=0 or not workflow.meal_ready):raise RuntimeError('Only Spot may carry the cooked pot')
+        if name=='meal_pot':
+            permitted=workflow.meal_ready and(uid==0 or grounded and uid==1 and job['event']['destination']=='serving_counter')
+            if not permitted:raise RuntimeError('Cooked pot transport requires the correct actor and handoff stage')
         if actual[name] in ('fridge','storage'):
             rec,relative=storage_bindings[name]
             obj.transformation=rec.get_global_transform(sim)@relative
@@ -746,8 +786,20 @@ def _execute(args):
                 job['points']=route(uid,stations[job['event']['destination']])
             return False
         points=job['points'];budget=1.35*dt
-        p=np.asarray(agent.base_pos,dtype=float)
-        while points and budget>0:
+        previous=np.asarray(agent.base_pos,dtype=float).copy()
+        p=previous.copy()
+        if grounded:
+            from .dinner_locomotion_v7 import bounded_heading,wrapped_angle
+            if points:
+                delta=points[0]-p
+                if np.linalg.norm(delta[[0,2]])>.001:
+                    desired=math.atan2(-float(delta[2]),float(delta[0]))
+                    agent.base_rot=bounded_heading(float(agent.base_rot),desired,dt,max_yaw_rate=math.pi/2)
+                    budget=(.85 if uid==1 else 1.)*dt if abs(wrapped_angle(desired-float(agent.base_rot)))<math.radians(12)else 0.
+                    distance=float(np.linalg.norm(delta))
+                    if distance<=budget:p=points.pop(0)
+                    elif budget>0:p=p+delta*(budget/distance)
+        while not grounded and points and budget>0:
             delta=points[0]-p;distance=float(np.linalg.norm(delta))
             if distance<=budget:
                 p=points.pop(0);budget-=distance
@@ -756,10 +808,15 @@ def _execute(args):
             if np.linalg.norm(delta[[0,2]])>.001:
                 agent.base_rot=math.atan2(-float(delta[2]),float(delta[0]))
         agent.base_pos=mn.Vector3(p);agent.update()
+        if grounded:
+            locomotion.step(uid,previous,p,dt,carrying=job['held'])
+            if tick%10==0:locomotion_records.append(dict(tick=tick,actor_uid=uid,
+                native_time_seconds=float(sim.get_world_time()),audit=locomotion.audit(uid)))
         if job['held']:
             obj.translation=agent.ee_transform().translation
             obj.rotation=job['carry_rotation']
         if points:return False
+        if grounded:locomotion.stop(uid,carrying=job['held'])
         grasp=sim.agents_mgr[uid].grasp_mgr
         if job['phase']=='approach':
             source=job['event']['source']
@@ -768,7 +825,7 @@ def _execute(args):
             else:pickup(uid,job)
             return False
         name=job['event']['object_id'];destination=job['event']['destination']
-        if uid==1 and destination in ('sink','chopping_board'):
+        if uid==1 and name in ingredients and destination in ('sink','chopping_board'):
             # Keep native ownership for two-hand washing / left-hand chopping.
             p=place(obj,destination,name)
             log('native_work_arrival',actor_uid=uid,object_id=name,destination=destination,held_id=int(grasp.snap_idx),position=p.tolist())
@@ -786,6 +843,9 @@ def _execute(args):
         actual[name]=destination
         events.append(dict(type='native_release',actor_uid=uid,object_id=name,native_id=int(obj.object_id),destination=destination,position=p.tolist(),tick=tick))
         proof=transport_evidence(uid,job,destination,human_holds=False)
+        if grounded and name=='meal_pot'and destination=='serving_counter':
+            handoff_records.append(dict(tick=tick,native_time_seconds=float(sim.get_world_time()),
+                actor_uid=uid,proof=dict(proof),position=list(obj.translation)))
         if decision_mode and uid==0:
             dispatcher.finish_transport(job['event']['transport_id'],tick=tick,
                 actual_location=destination,native_evidence=proof)
@@ -794,6 +854,9 @@ def _execute(args):
         return True
 
     from .dinner_visualization import DinnerRecorder
+    if grounded:
+        from .dinner_locomotion_v7 import NativeDinnerLocomotion
+        locomotion=NativeDinnerLocomotion(env)
     public_stations={key:list(stations[source]) for key,source in (
         ('fridge','fridge'),('input_counter','input_counter'),('sink','sink'),
         ('chopping_board','chopping_board'),('stove','pot'),('cupboard','storage'),('dining_table','dining_table'))}
@@ -821,11 +884,18 @@ def _execute(args):
         work_detail=WorkDetailRecorder(sim,out/'work_detail',
             dict(chopping_board=stations['chopping_board'],stove=stations['pot'],input_counter=stations['input_counter']),
             dict(knife=int(knife.object_id),pot=int(pot.object_id),ladle=int(ladle.object_id)))
+    visual_observation=None
+    if grounded:
+        from .dinner_visual_observation_v7 import FixedKitchenObservation
+        visual_observation=FixedKitchenObservation(sim,out/'visual_observation',
+            dict(stove=stations['pot'],serving_counter=stations['serving_counter'],
+                input_counter=stations['input_counter'],sink=stations['sink']),initial_pot_native_id=int(pot.object_id))
     recorder= DinnerRecorder(sim, objects, jobs, workflow, out, args.repo,
         ingredients=ingredients, settings=settings, containers=containers,
         robot_controller=robot_controller,scenario_id='dinner_preparation_'+scenario_version,
         stir_pose_active=lambda:stir_pose is not None,
         work_detail=work_detail,
+        visual_observation=visual_observation,
         public_static_stations=public_stations,
         fixed_bird_geometry=public_camera_geometry if use_fixed_bird else None,
         stove_closeup_geometry=public_camera_geometry if use_stove_closeup else None)
@@ -960,6 +1030,15 @@ def _execute(args):
             containers_closed=closed,hands_free={name:not sim.agents_mgr[u].grasp_mgr.is_grasped for u,name in ((0,'robot'),(1,'human'))},
             same_pot_id_verified=int(pot.object_id)==initial_native_ids['meal_pot'],pot_carried_by_robot=pot_carried_by_spot,
             native_jobs_empty=not jobs and not pending_requests,container_claims_empty=not container_owners)
+        if grounded:
+            terminal_evidence['native_object_ids']={k:int(objects[k].object_id)for k in(*ingredients,*settings,'meal_pot')}
+            terminal_evidence.update(serving_handoff_verified=bool(handoff_records)and all(
+                    r['actor_uid']==1 and r['proof']['released']is True and r['proof']['supported']is True
+                    and r['proof']['native_object_id']==int(pot.object_id)for r in handoff_records),
+                serving_handoff_pot_native_id=int(pot.object_id),
+                cleanup_native_object_ids={k:int(objects[k].object_id)for k in('kitchen_knife','cutting_board')},
+                cleanup_support={k:native_support(k,'sink')for k in('kitchen_knife','cutting_board')},
+                cleanup_unheld={k:objects[k].object_id not in held_ids for k in('kitchen_knife','cutting_board')})
         workflow.observe_terminal(terminal_evidence)
         write('terminal_native_evidence.json',terminal_evidence)
         write('ingredient_membership.json',hidden_membership)
@@ -1009,15 +1088,20 @@ def _execute(args):
             write('stirring_audit.json',dict(scenario_id='dinner_preparation_'+scenario_version,records=stir_records,
                 ladle_native_id=None if ladle is None else int(ladle.object_id),model_requests=0))
         if interleaved:
-            write('chop_motion_audit.json',dict(scenario_id='dinner_preparation_v6',records=chop_motion_records,
+            write('chop_motion_audit.json',dict(scenario_id='dinner_preparation_'+scenario_version,records=chop_motion_records,
                 knife_native_id=int(knife.object_id),model_requests=0))
-            write('human_activity.json',dict(scenario_id='dinner_preparation_v6',
+            write('human_activity.json',dict(scenario_id='dinner_preparation_'+scenario_version,
                 records=human_activity_records,final_native_seconds=float(sim.get_world_time())))
             if tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id:
                 tool_grasp.desnap(force=True)
             if pose:pose.restore();pose=None
             knife.transformation=knife_rest
             if not tool_grasp.is_grasped:restore_transport_hand()
+        if grounded and locomotion is not None:
+            write('locomotion_audit.json',dict(records=locomotion_records,spot_setup_fit=locomotion.fit_receipt,
+                final=[locomotion.audit(uid)for uid in(0,1)],authored_gait_not_physical_contact_validation=True))
+            write('serving_handoff_audit.json',dict(records=handoff_records,
+                model_input=False,no_completion_text_sent=True))
         if decision_loop is not None:decision_loop.save(dispatcher)
         if writer:writer.close()
         write('events.json',events)

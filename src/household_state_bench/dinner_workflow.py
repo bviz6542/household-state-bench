@@ -20,6 +20,7 @@ PRIVATE_POLICIES = {
 }
 SETTINGS = ("plate_1", "plate_2", "spoon_1", "spoon_2", "napkin_1", "napkin_2", "bread_side")
 STIR_EVIDENCE_FIELDS = ("human_at_stove", "ladle_grasped", "ladle_in_pot", "stir_motion_valid")
+CLEANUP_TOOLS = ("kitchen_knife", "cutting_board")
 
 
 class WorkflowError(ValueError):
@@ -55,6 +56,8 @@ class DinnerConfig:
     stir_after_each_add_seconds: float = 0.0
     human_can_supply_ingredients: bool = False
     chop_uses_tool_grasp: bool = False
+    require_serving_handoff: bool = False
+    require_postcook_cleanup: bool = False
 
     def __post_init__(self):
         keys = (*self.ingredients, *self.table_settings, self.meal_container)
@@ -66,6 +69,10 @@ class DinnerConfig:
         _need(type(self.require_human_stir) is bool, "require_human_stir must be boolean")
         _need(type(self.human_can_supply_ingredients) is bool, "human_can_supply_ingredients must be boolean")
         _need(type(self.chop_uses_tool_grasp) is bool, "chop_uses_tool_grasp must be boolean")
+        _need(type(self.require_serving_handoff) is bool, "require_serving_handoff must be boolean")
+        _need(type(self.require_postcook_cleanup) is bool, "require_postcook_cleanup must be boolean")
+        if self.require_postcook_cleanup:
+            _need(not set(CLEANUP_TOOLS).intersection(keys), "Cleanup tool names must be separate from task object IDs")
 
 
 @dataclass(frozen=True)
@@ -104,6 +111,9 @@ class DinnerWorkflow:
         self.stirring_object, self.stir_elapsed_seconds = None, 0.0
         self.stirred_after_add = set()
         self.meal_ready = self.meal_served = False
+        self.handoff_complete = False
+        self.cleanup_done = set()
+        self._cleanup_ids, self._cleanup_destination = {}, "sink"
         self.pending_transports = {}
         self._claims = {k: None for k in self.locations}
         self._held = {k: None for k in self.locations}
@@ -141,7 +151,25 @@ class DinnerWorkflow:
 
     def _native(self, key, evidence):
         _need(self._native_ids is not None, "Bind actual native task instance IDs first")
-        _proof(evidence, {"object_id": key, "native_object_id": self._native_ids[key]}, ("same_id_verified",))
+        native_id = self._native_ids.get(key, self._cleanup_ids.get(key))
+        _need(native_id is not None, "Unknown task or cleanup native object ID")
+        _proof(evidence, {"object_id": key, "native_object_id": native_id}, ("same_id_verified",))
+
+    def bind_cleanup_tools(self, mapping, *, destination="sink"):
+        """Bind existing used tools separately from the unchanged task goal IDs."""
+        _need(self.config.require_postcook_cleanup and self._native_ids is not None,
+              "Enable postcook cleanup and bind task IDs first")
+        _need(not self._cleanup_ids and not self.pending_transports and self._active_work() is None and self.time_seconds == 0,
+              "Bind immutable cleanup tool IDs once before execution")
+        _need(isinstance(mapping, dict) and set(mapping) == set(CLEANUP_TOOLS)
+              and all(type(v) is int and v >= 0 and v not in self._native_ids.values() for v in mapping.values())
+              and len(set(mapping.values())) == len(CLEANUP_TOOLS), "Two distinct native cleanup tool IDs required")
+        _need(self._chopping_tool_id is None or mapping["kitchen_knife"] == self._chopping_tool_id,
+              "Cleanup knife must be the actual bound chopping knife")
+        _need(destination in ("sink", "serving_counter"), "Cleanup destination must be sink or serving_counter")
+        self._cleanup_ids, self._cleanup_destination = dict(mapping), destination
+        for key in CLEANUP_TOOLS:
+            self.locations[key], self._claims[key], self._held[key] = "chopping_board", None, None
 
     def bind_chopping_tool(self, native_id):
         """Bind one actual knife outside the task-object/native goal ID set."""
@@ -151,6 +179,8 @@ class DinnerWorkflow:
               "Bind immutable chopping tool once before execution")
         _need(type(native_id) is int and native_id >= 0 and native_id not in self._native_ids.values(),
               "Distinct nonnegative native chopping-tool ID required")
+        _need(not self._cleanup_ids or self._cleanup_ids["kitchen_knife"] == native_id,
+              "Chopping knife must match the bound cleanup knife")
         self._chopping_tool_id = native_id
 
     def _check_locations(self, values):
@@ -166,6 +196,8 @@ class DinnerWorkflow:
                 if value != "pot":
                     self.added.discard(key)
                     self.stirred_after_add.discard(key)
+                if key in self._cleanup_ids and value != self._cleanup_destination:
+                    self.cleanup_done.discard(key)
                 self._change()
         self._validate_active_work()
 
@@ -198,7 +230,17 @@ class DinnerWorkflow:
             if destination == "pot":
                 _need(object_id in self.chopped, "Chop before add")
         elif object_id == self.config.meal_container:
-            _need(actor == "robot" and destination == "dining_table" and self.meal_ready, "Only robot delivers the same cooked pot")
+            human_handoff = (self.config.require_serving_handoff and actor == "human" and destination == "serving_counter"
+                             and self.meal_ready and not self.handoff_complete
+                             and self.locations[object_id] in ("pot", "held_human"))
+            robot_delivery = (actor == "robot" and destination == "dining_table" and self.meal_ready
+                              and (not self.config.require_serving_handoff or self.handoff_complete
+                                   and self.locations[object_id] in ("serving_counter", "held_robot")))
+            _need(human_handoff or robot_delivery, "Cooked pot needs human handoff when configured, then robot dining delivery")
+        elif object_id in self._cleanup_ids:
+            _need(actor == "human" and destination == self._cleanup_destination and self.meal_ready
+                  and (not self.config.require_serving_handoff or self.handoff_complete)
+                  and object_id not in self.cleanup_done, "Human cleanup follows cooked-pot handoff")
         else:
             _need(destination == "dining_table" and self.locations[object_id] != "dining_table", "Setting already placed or wrong destination")
         transfer = Transport("transport_" + str(self._next_transport), actor, object_id,
@@ -208,6 +250,12 @@ class DinnerWorkflow:
         self._claims[object_id] = {"actor": actor, "kind": "transport", "transport_id": transfer.transport_id}
         self._change()
         self._emit("transport_requested", **asdict(transfer))
+        if object_id == self.config.meal_container and actor == "human":
+            self._emit("meal_handoff_started", actor=actor, object_id=object_id,
+                       transport_id=transfer.transport_id, destination=destination)
+        elif object_id in self._cleanup_ids:
+            self._emit("cleanup_started", actor=actor, object_id=object_id,
+                       transport_id=transfer.transport_id, destination=destination)
         return transfer
 
     def ack_grasp(self, object_id, actor, native_evidence):
@@ -223,7 +271,7 @@ class DinnerWorkflow:
         self._held[object_id] = actor
         self._change()
         self._emit("grasp_acknowledged", actor=actor, object_id=object_id,
-                   native_object_id=self._native_ids[object_id])
+                   native_object_id=self._native_ids.get(object_id, self._cleanup_ids.get(object_id)))
 
     def finish_transport(self, transport_id, succeeded=True, *, actual_location=None,
                          native_evidence=None, evidence=None):
@@ -257,8 +305,12 @@ class DinnerWorkflow:
             if transfer.destination == "pot":
                 self.added.add(key)
             self.locations[key] = transfer.destination
-            if key == self.config.meal_container:
+            if key == self.config.meal_container and actor == "robot" and transfer.destination == "dining_table":
                 self.meal_served = True
+            elif key == self.config.meal_container and actor == "human" and transfer.destination == "serving_counter":
+                self.handoff_complete = True
+            elif key in self._cleanup_ids:
+                self.cleanup_done.add(key)
             if actor == "human" and key in self.config.table_settings:
                 self._last_human_kind = "TRANSPORT_UNCLAIMED_SETTING"
             elif actor == "human" and transfer.destination == "pot":
@@ -269,6 +321,12 @@ class DinnerWorkflow:
         self._claims[key] = None
         self._change()
         self._emit("transport_finished", **asdict(transfer), succeeded=bool(succeeded), actual_location=self.locations[key])
+        if succeeded and key == self.config.meal_container and actor == "human":
+            self._emit("meal_handoff_finished", actor=actor, object_id=key, transport_id=transfer.transport_id,
+                       native_object_id=self._native_ids[key], destination=transfer.destination)
+        elif succeeded and key in self._cleanup_ids:
+            self._emit("cleanup_finished", actor=actor, object_id=key, transport_id=transfer.transport_id,
+                       native_object_id=self._cleanup_ids[key], destination=transfer.destination)
         self._validate_active_work()
         if succeeded and key in self.config.ingredients and transfer.destination == "pot" and self.config.stir_after_each_add_seconds > 0:
             self._start_stir(key)
@@ -321,6 +379,18 @@ class DinnerWorkflow:
             if (not self._busy_object(key) and self.locations[key] not in (None, "dining_table")
                     and self._held[key] in (None, "human") and held in (None, key)):
                 actions.append(dict(kind="TRANSPORT_UNCLAIMED_SETTING", object_id=key, destination="dining_table"))
+        key = self.config.meal_container
+        if (self.config.require_serving_handoff and self.meal_ready and not self.handoff_complete
+                and self.locations[key] in ("pot", "held_human") and not self._busy_object(key)
+                and self._held[key] in (None, "human") and held in (None, key)):
+            actions.append(dict(kind="HANDOFF_POT", object_id=key, destination="serving_counter"))
+        if (self.config.require_postcook_cleanup and self.meal_ready
+                and (not self.config.require_serving_handoff or self.handoff_complete)):
+            _need(bool(self._cleanup_ids), "Bind actual cleanup tools before postcook work")
+            for key, kind in zip(CLEANUP_TOOLS, ("CLEAR_USED_KNIFE", "CLEAR_USED_BOARD")):
+                if (key not in self.cleanup_done and self.locations[key] is not None and not self._busy_object(key)
+                        and self._held[key] in (None, "human") and held in (None, key)):
+                    actions.append(dict(kind=kind, object_id=key, destination=self._cleanup_destination))
         return actions
 
     def private_next_step(self):
@@ -328,6 +398,10 @@ class DinnerWorkflow:
         actions = self.enabled_human_actions()
         if not actions:
             return {"kind": "Wait", "reason": "human_busy" if self._busy_actor("human") else "no_available_useful_work"}
+        for kind in ("HANDOFF_POT", "CLEAR_USED_KNIFE", "CLEAR_USED_BOARD"):
+            special = next((a for a in actions if a["kind"] == kind), None)
+            if special is not None:
+                return dict(special)
         priority, ingredients = PRIVATE_POLICIES[self._policy]
         priority = list(priority)
         if self._policy == "private_dinner_priority_03":
@@ -519,6 +593,7 @@ class DinnerWorkflow:
             self.cooking = self.meal_ready = self.meal_served = False
             self.cook_elapsed_seconds = 0.0
             self._cook_observation = None
+            self.handoff_complete = False
             self._change()
             self._emit("cooking_cancelled", reason="prepared_ingredient_membership_changed")
 
@@ -614,16 +689,23 @@ class DinnerWorkflow:
             if not self._busy_object(key) and self.locations[key] not in (None, "dining_table") and held in (None, key) and self._held[key] in (None, "robot"):
                 result.append(dict(verb="transport", actor="robot", object_id=key, destination="dining_table"))
         key = self.config.meal_container
-        if self.meal_ready and not self.meal_served and not self._busy_object(key) and held in (None, key) and self._held[key] in (None, "robot"):
+        available_handoff = (not self.config.require_serving_handoff or self.handoff_complete
+                             and self.locations[key] in ("serving_counter", "held_robot"))
+        if self.meal_ready and not self.meal_served and available_handoff and not self._busy_object(key) and held in (None, key) and self._held[key] in (None, "robot"):
             result.append(dict(verb="transport", actor="robot", object_id=key, destination="dining_table"))
         return result
 
     @property
     def semantic_complete(self):
         return (self._pot_complete() and self._per_add_stirs_complete() and self.meal_ready and self.meal_served
+                and (not self.config.require_serving_handoff or self.handoff_complete) and self._cleanup_complete()
                 and all(self.locations[k] == "dining_table" for k in (*self.config.table_settings, self.config.meal_container))
                 and not self.pending_transports and self._active_work() is None
                 and not any(self._claims.values()) and not any(self._held.values()) and not self._containers and not self._chop_tool_held)
+
+    def _cleanup_complete(self):
+        return (not self.config.require_postcook_cleanup or bool(self._cleanup_ids)
+                and all(k in self.cleanup_done and self.locations[k] == self._cleanup_destination for k in CLEANUP_TOOLS))
 
     def observe_terminal(self, native_evidence):
         """Accept a current adapter audit; returns false for unmet native goals."""
@@ -641,6 +723,16 @@ class DinnerWorkflow:
                  and isinstance(closed, dict) and set(closed) == {"fridge", "storage"} and all(v is True for v in closed.values())
                  and isinstance(hands, dict) and set(hands) == {"robot", "human"} and all(v is True for v in hands.values())
                  and all(e.get(k) is True for k in ("same_pot_id_verified", "pot_carried_by_robot", "native_jobs_empty", "container_claims_empty")))
+        if self.config.require_serving_handoff:
+            valid = (valid and e.get("serving_handoff_verified") is True
+                     and e.get("serving_handoff_pot_native_id") == self._native_ids[self.config.meal_container])
+        if self.config.require_postcook_cleanup:
+            cleanup_support, cleanup_unheld = e.get("cleanup_support"), e.get("cleanup_unheld")
+            valid = (valid and bool(self._cleanup_ids) and e.get("cleanup_native_object_ids") == self._cleanup_ids
+                     and isinstance(cleanup_support, dict) and set(cleanup_support) == set(CLEANUP_TOOLS)
+                     and all(v is True for v in cleanup_support.values())
+                     and isinstance(cleanup_unheld, dict) and set(cleanup_unheld) == set(CLEANUP_TOOLS)
+                     and all(v is True for v in cleanup_unheld.values()))
         self._terminal = {"revision": self._revision, "valid": bool(valid), "evidence": e}
         return self.success
 
@@ -666,6 +758,11 @@ class DinnerWorkflow:
                           stirred_after_add=sorted(self.stirred_after_add))
         if self.config.chop_uses_tool_grasp:
             result.update(chopping_tool_native_id=self._chopping_tool_id, chopping_tool_held=self._chop_tool_held)
+        if self.config.require_serving_handoff:
+            result.update(handoff_complete=self.handoff_complete)
+        if self.config.require_postcook_cleanup:
+            result.update(cleanup_done=sorted(self.cleanup_done), cleanup_native_object_ids=dict(self._cleanup_ids),
+                          cleanup_destination=self._cleanup_destination)
         return result
 
     def private_audit_log(self):

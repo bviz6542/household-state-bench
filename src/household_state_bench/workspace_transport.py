@@ -78,9 +78,11 @@ def robot_plan(w,target):
     if np.isnan(lower).any()or np.isnan(upper).any()or np.any(lower>upper):raise RuntimeError('Invalid native joint limits')
     if getattr(a,'_fix_joint_values',None)is not None:raise RuntimeError('Another fixed-arm controller is active')
     def apply(values):a.arm_joint_pos=values.tolist();a.update();return np.asarray(a.ee_transform(0).translation,dtype=float)
-    canonical=np.asarray(a.params.arm_init_params,dtype=float)
+    sdk=np.asarray(a.params.arm_init_params,dtype=float)
+    canonical=np.asarray([(lo+hi)/2 if math.isfinite(lo)and math.isfinite(hi)else initial
+                          for lo,hi,initial in zip(lower,upper,sdk)],dtype=float)
     if canonical.shape!=original.shape or not np.isfinite(canonical).all()or np.any(canonical<lower)or np.any(canonical>upper):
-        raise RuntimeError('Installed SDK canonical arm initialization must fit actual joint limits')
+        raise RuntimeError('Single joint-midrange initialization must fit actual native joint limits')
     joints=canonical.copy();history=[];final=None;endpoint=None
     try:
         for _ in range(70):
@@ -104,7 +106,7 @@ def robot_plan(w,target):
         w.event('native_robot_FK_plan_diagnostic',target=list(target),errors_m=history,
                 final_error_m=final,scene_clock_advanced=False,planning_only=True,
                 original_joint_positions=original.tolist(),final_planned_joint_positions=joints.tolist(),
-                canonical_joint_positions=canonical.tolist(),solver_initialization_source='Installed SDK params.arm_init_params; single fixed initialization',
+                canonical_joint_positions=canonical.tolist(),solver_initialization_source='One actual joint-limit midpoint vector; SDK default only for unbounded joints, no multistart',
                 final_planned_ee_world=None if endpoint is None else endpoint.tolist(),
                 lower_joint_limits=lower.tolist(),upper_joint_limits=upper.tolist(),
                 derivative='Bound-aware finite differences and constrained free-column DLS; same fixed base and target')

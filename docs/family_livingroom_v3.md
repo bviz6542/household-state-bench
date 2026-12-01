@@ -30,7 +30,7 @@ input slot or return an unpacked input to its original source. No selected
 private human priority is provided to Spot as an answer.
 
 For packing, the person selects any correct item that has actually arrived and
-been released. The person claims the released input, navigates to the chair and attains one final seated pose. An explicitly kinematic PackStart attaches that exact native item from the table to the hand near the bag (actual position change is logged; this does not claim table-pick contact or standing reach). The person then holds that static pose
+been released. The person claims the released input, navigates to the chair and attains one final seated pose. An explicitly kinematic PackStart attaches that exact native item from the table to the hand near the bag (actual position change is logged; this does not claim table-pick contact or standing reach). Within one bag/seated residency, the existing pose is reused after checking current native pose, bag transform and target against its saved readback; it is not reapplied or refitted per item. The person then holds that static pose
 for **30 measured native seconds**. Hand/held-item residuals and ownership must
 remain valid during the interval. This is deliberately stationary packing;
 there is no repeated reaching animation during those thirty seconds. Actual
@@ -191,3 +191,20 @@ reach. Exact-ID native grasp ACK,30 seconds of measured unchanged seated hold,
 release and exact membership are still required before hiding an item. The
 person stays seated until a transport action requires standing. This new
 profile needs its own native validation; previous partial success is not copied.
+
+
+## Reference05 and one pose per bag
+
+Reference05 completed ten item packings and delivered three bags. The first
+seated toiletry-bag hold passed, but rebuilding that same work pose for the next
+item failed the0.08m hand gate. The attempt ended at488.8 native seconds;
+its complete raw trace/video, original source and consumed seed106010004 remain
+preserved. It is not a completed-task or model result.
+
+R6 reuses the already valid pose for consecutive PackItem/FinishBag intervals
+for the same bag while the human remains seated. Current native pose, target
+and bag transform must still match the saved readback within1e-5, and the current
+seated audit must pass. This branch neither reapplies a pose nor reruns FK to
+hide drift. A real human transport clears the cache; a new bag or seat residency
+gets one existing fit. No layout, target, tolerance, duration or canonical-seed
+search was added. A fresh full native reference is required for this version.

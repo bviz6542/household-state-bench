@@ -473,5 +473,13 @@
     "idle": "Remain seated between PackItem/FinishBag or waiting. Restore the first pre-seat standing pose once only when the human actually begins transport. Static sit/stand changes are authored; no transition animation is claimed.",
     "unchanged": "Normal human transport retains native standing reach gates; seated.08m/static1e-5/pack30s/finish2s and all object/seat/layout positions unchanged.",
     "native_validation": "PENDING_FOR_R5"
+  },
+  "stationary_pose_reuse_contract": {
+    "profile": "livingroom_v3_r6_one_pose_per_bag_seated_residency",
+    "reuse": "For the same bag while still seated, reuse the already fitted pose without applying it again or running FK. Check current actual native pose, bag transform and target against the saved readback within1e-5 and require the original current seated-fit audit.",
+    "failure": "Pose drift, changed bag transform or target rejects reuse; no corrective apply/refit/fallback is allowed in this branch. Persist measured checks before rejection.",
+    "invalidate": "Actual human transport clears the seated-pose cache. A new bag or a new seated residency uses one existing fitter call; no seed/target search is added.",
+    "unchanged": "All placements/targets/nativeIDs, .08 seated/.12 standing gates,30sPack/2sFinish, semanticPackStart and firstpreseatstanding restoration remain unchanged.",
+    "native_validation": "PENDING_FOR_R6"
   }
 }

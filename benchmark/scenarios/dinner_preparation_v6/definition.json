@@ -125,13 +125,13 @@
   "schema": "dinner_preparation_v6_definition_v1",
   "scenario_id": "dinner_preparation_v6",
   "title_ko": "저녁상 준비: 재료마다 젓기와 유연한 재료 공급",
-  "status": "DEFINITION_ONLY",
+  "status": "NATIVE_REFERENCE_VALIDATED",
   "native_ready": false,
-  "runtime_implemented_for_this_version": false,
-  "runtime_status": "NATIVE_INTEGRATION_PENDING",
-  "native_runs": 0,
+  "runtime_implemented_for_this_version": true,
+  "runtime_status": "SCRIPTED_REFERENCE_COMPLETE_MODEL_PROTOCOL_PENDING",
+  "native_runs": 3,
   "model_runs": 0,
-  "successful_native_reference_runs": 0,
+  "successful_native_reference_runs": 2,
   "previous_version": "dinner_preparation_v5",
   "supersedes_scope": "New workflow and knife-grasp version. V5 assets/layout are reused, while all v5 evidence and results retain their original meaning.",
   "ultimate_goal": {
@@ -340,7 +340,7 @@
       ]
     },
     "ingredient_collision_margin_m": 0.002,
-    "new_layout_validated": false,
+    "new_layout_validated": true,
     "source_layout_evidence_not_v6_execution": true
   },
   "human_policy": {
@@ -384,5 +384,27 @@
     ],
     "v5_protocol_reusable_without_review": false,
     "warning": "The shared human supply role, knife ownership and per-add stirring change the public task contract. No live/GT model protocol or v6 VLM result is claimed."
+  },
+  "failed_native_reference_attempts": 1,
+  "native_reference_evidence": {
+    "output": "outputs/dinner_v6_motion_run03",
+    "source_commit": "c15df04",
+    "seed": 104690003,
+    "private_policy": "private_dinner_priority_03",
+    "native_seconds": 168.6960000000036,
+    "frames": 1718,
+    "qualified_short_stirs": 5,
+    "short_stir_seconds": 4.0,
+    "separate_final_cook_seconds": 25.0,
+    "human_fridge_supply": [
+      "tomato_b"
+    ],
+    "human_table_settings": [
+      "spoon_1",
+      "plate_2",
+      "bread_side"
+    ],
+    "json_audit": "docs/evidence/dinner_v6_motion_run03/actual/independent_v6_json_audit.json",
+    "scope": "ONE_AUTHORED_HUMAN_POLICY; run02 and run03 differ in ladle/camera implementation, not two human strategies"
   }
 }

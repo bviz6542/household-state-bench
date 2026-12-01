@@ -101,7 +101,13 @@ human scheduler, Qwen interface, external data, and native environment requireme
 pending goal/resource review. Reusing case IDs does not inherit old native
 instance handles, poses, seeds, or results.
 
-The new [dinner v5 motion reference](docs/dinner_v5_motion_reference.md) raises
+The latest [dinner v6 reference](docs/dinner_v6_reference.md) uses actual right-wrist
+knife/ladle grips and authored finger curl, five per-ingredient4-second stirs,
+separate25-second cooking and shared human material/setting transport. Its
+complete scripted reference finished in168.696native seconds/1,718frames,
+with model evaluation0 and operator hand-detail sources explicitly separated.
+
+The previous [dinner v5 motion reference](docs/dinner_v5_motion_reference.md) raises
 the knife hand by 8 cm, adds carrot/onion to five ingredients and requires
 25 seconds of native grasped-ladle stirring. One primary-policy scripted run
 completed in 119 native seconds with a complete 1,221-frame video. V5 model

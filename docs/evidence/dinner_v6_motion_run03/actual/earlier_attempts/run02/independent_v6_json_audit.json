@@ -1,0 +1,31 @@
+{
+  "status": "FAIL",
+  "validation_scope": "V6_SCRIPTED_REFERENCE_JSON_ONLY",
+  "model_requests": 0,
+  "training_steps": 0,
+  "checks": {
+    "required_files_readable": true,
+    "scripted_zero_model_scope": true,
+    "five_foods_and_eight_native_supports": true,
+    "five_add_then_stir_sequences": true,
+    "native_stir_samples_and_separate_cook": false,
+    "actual_right_knife_grasp_and_board_food": true,
+    "human_supply_setting_and_spot_pot": true,
+    "owned_cleanup_and_full_frame_metadata": false
+  },
+  "errors": {
+    "native_stir_samples_and_separate_cook": "Native final cook/readiness clocks disagree",
+    "owned_cleanup_and_full_frame_metadata": "Native recording clock is discontinuous"
+  },
+  "metrics": {
+    "completed_add_stir_pairs": 5
+  },
+  "unverified": {
+    "encoded_video_decode": "NOT_RUN_SEPARATE_REQUIRED",
+    "every_native_frame_motion": "NOT_AVAILABLE_SPARSE_WORKING_SAMPLES",
+    "camera_readability": "REQUIRES_VISUAL_REVIEW",
+    "contact_and_fluid_physics": "NOT_SIMULATED"
+  },
+  "seed": 104690002,
+  "check_count": 8
+}

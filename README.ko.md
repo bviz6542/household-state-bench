@@ -85,7 +85,12 @@ Python 3.10 이상에서 CPU만으로 과제 구조를 확인하고 공개/비�
 - [새 물체의 기하 조사와 native 배치 준비](docs/native_authoring.md)
 - [영상 표시와 모델 입력 경계](docs/visualization_rules.md)
 
-새 [저녁상 v5 동작 참조](docs/dinner_v5_motion_reference.md)는 칼질 오른손을 8cm 높이고,
+최신 [저녁상 v6 참조](docs/dinner_v6_reference.md)는 실제 오른손 칼·국자 그립과 손가락 굽힘,
+재료마다4초 젓기5회·별도25초 조리·사람의 재료/식기 운반을 연결했다.
+전체 native 실행은168.696초·1,718프레임으로 완료했다. 모델 평가0인 scripted 참조이며,
+손 근접 화면과 원본 동작·시간 기록을 보존했다.
+
+이전 [저녁상 v5 동작 참조](docs/dinner_v5_motion_reference.md)는 칼질 오른손을 8cm 높이고,
 당근·양파를 더한 다섯 재료와 실제 국자 젓기 25초를 구현했다. 기본 사람 정책의
 전체 native 실행은 119초·1,221프레임으로 완료했다. 동작 확인용 scripted 영상이며
 v5 모델 평가는 아직 0회다. 기존 Qwen 평가 결과는 아래 v4 조건으로 보존한다.

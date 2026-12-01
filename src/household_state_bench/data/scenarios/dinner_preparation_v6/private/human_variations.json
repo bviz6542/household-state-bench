@@ -1,9 +1,9 @@
 {
   "schema": "dinner_preparation_v6_private_adaptive_priorities_v1",
   "scenario_id": "dinner_preparation_v6",
-  "status": "DECLARED_NOT_NATIVE_EXECUTED_V6",
+  "status": "POLICY03_REFERENCE_EXECUTED_OTHERS_PENDING",
   "policy_count": 3,
-  "native_runs": 0,
+  "native_runs": 2,
   "model_runs": 0,
   "native_setup_runs": 0,
   "native_attempts": 0,
@@ -149,9 +149,9 @@
       "during_final_cooking": "Keep the distinct final25-second stirred cooking phase after all five add-stirs.",
       "human_can_supply_ingredients": true,
       "supply_rule": "Finish current busy work and release its tool. If no processing ingredient is feasible and an unclaimed fridge ingredient is available, perform SUPPLY_INGREDIENT before setting transport. Otherwise use the existing private processing/setting priorities.",
-      "executed": false,
-      "native_reference_runs": 0,
-      "execution_scope": "V6_DECLARED_NOT_NATIVE_EXECUTED",
+      "executed": true,
+      "native_reference_runs": 2,
+      "execution_scope": "Scripted references run02 and run03, not model/generalization evidence",
       "supply_override": {
         "action_kind": "SUPPLY_INGREDIENT",
         "only_when_no_feasible_processing_ingredient": true,
@@ -163,6 +163,9 @@
     }
   ],
   "implementation": "src/household_state_bench/dinner_workflow.py",
-  "native_evidence": [],
+  "native_evidence": [
+    "docs/evidence/dinner_v6_motion_run03/actual/result.json",
+    "docs/evidence/dinner_v6_motion_run03/actual/events.json"
+  ],
   "validation_scope": "NONE_V6_NATIVE_PENDING"
 }

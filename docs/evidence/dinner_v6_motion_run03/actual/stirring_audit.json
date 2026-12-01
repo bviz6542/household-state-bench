@@ -1,0 +1,6455 @@
+{
+  "scenario_id": "dinner_preparation_v6",
+  "records": [
+    {
+      "boundary": "started",
+      "native_time_seconds": 46.799999999999606,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 46.799999999999606,
+        "motion_phase": 0.0,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594524963695,
+            1.1425918388366698,
+            -0.3537175654410013
+          ],
+          [
+            -11.401469206974385,
+            1.3830850162359138,
+            -0.38034616049339787
+          ]
+        ],
+        "bowl_target_world": [
+          -11.372591972351074,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.0,
+        "instantaneous_hand_delta_m": 0.0,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.0,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252949714660645,
+            1.1448434591293335,
+            -0.35915231704711914
+          ],
+          [
+            -11.401726722717285,
+            1.3824530839920044,
+            -0.3807497024536133
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006108332006002569,
+          0.0007927791826154649
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.462596893310547,
+          1.3601189851760864,
+          -0.35533297061920166
+        ],
+        "ladle_grip_world": [
+          -11.462596893310547,
+          1.3601189851760864,
+          -0.35533297061920166
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.371857643127441,
+          1.094867467880249,
+          -0.357333779335022
+        ],
+        "bowl_radial_extent_m": 0.06878089561463091,
+        "bowl_local_height_range_m": [
+          0.05496525764465332,
+          0.09434008598327637
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": false
+      },
+      "stage": "per_add",
+      "object_id": "tomato_b"
+    },
+    {
+      "boundary": "working",
+      "tick": 480,
+      "native_time_seconds": 47.99999999999958,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 47.99999999999958,
+        "motion_phase": 0.374999999999992,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594524963695,
+            1.1425918388366698,
+            -0.3537175654410013
+          ],
+          [
+            -11.456096625492451,
+            1.3830850162359138,
+            -0.3577187472205402
+          ]
+        ],
+        "bowl_target_world": [
+          -11.42721939086914,
+          1.0955917835235596,
+          -0.3320332169532776
+        ],
+        "right_hand_delta_m": 0.015701306820570294,
+        "instantaneous_hand_delta_m": 0.005477498509767454,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252949714660645,
+            1.1448434591293335,
+            -0.35915231704711914
+          ],
+          [
+            -11.45035457611084,
+            1.3832162618637085,
+            -0.3637728691101074
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006108332006002569,
+          0.008345103256965478
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.511519432067871,
+          1.3613368272781372,
+          -0.3386704921722412
+        ],
+        "ladle_grip_world": [
+          -11.511519432067871,
+          1.3613368272781372,
+          -0.3386704921722412
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.42187213897705,
+          1.0957081317901611,
+          -0.3378145098686218
+        ],
+        "bowl_radial_extent_m": 0.059872189673793895,
+        "bowl_local_height_range_m": [
+          0.05584716796875,
+          0.09496378898620605
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "tomato_b"
+    },
+    {
+      "boundary": "working",
+      "tick": 500,
+      "native_time_seconds": 49.99999999999954,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 49.99999999999954,
+        "motion_phase": 0.9999999999999787,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594524963695,
+            1.1425918388366698,
+            -0.3537175654410013
+          ],
+          [
+            -11.401469206974385,
+            1.3830850162359138,
+            -0.38034616049339787
+          ]
+        ],
+        "bowl_target_world": [
+          -11.372591972351074,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.0165870110474525,
+        "instantaneous_hand_delta_m": 0.005594705540682836,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252949714660645,
+            1.1448434591293335,
+            -0.35915231704711914
+          ],
+          [
+            -11.401726722717285,
+            1.3824530839920044,
+            -0.3807497024536133
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006108332006002569,
+          0.0007927791826154649
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.462596893310547,
+          1.3601189851760864,
+          -0.35533297061920166
+        ],
+        "ladle_grip_world": [
+          -11.462596893310547,
+          1.3601189851760864,
+          -0.35533297061920166
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.371857643127441,
+          1.094867467880249,
+          -0.357333779335022
+        ],
+        "bowl_radial_extent_m": 0.06878089561463091,
+        "bowl_local_height_range_m": [
+          0.05496525764465332,
+          0.09434008598327637
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "tomato_b"
+    },
+    {
+      "boundary": "finished",
+      "native_time_seconds": 50.79999999999952,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 50.79999999999952,
+        "motion_phase": 0.24999999999997335,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594524963695,
+            1.1425918388366698,
+            -0.3537175654410013
+          ],
+          [
+            -11.43346879498708,
+            1.3830850162359138,
+            -0.3483461552481891
+          ]
+        ],
+        "bowl_target_world": [
+          -11.40459156036377,
+          1.0955917835235596,
+          -0.3226606249809265
+        ],
+        "right_hand_delta_m": 0.016334451587894053,
+        "instantaneous_hand_delta_m": 0.005493462492832025,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252949714660645,
+            1.1448434591293335,
+            -0.35915231704711914
+          ],
+          [
+            -11.43443775177002,
+            1.3838964700698853,
+            -0.3509098291397095
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006108332006002569,
+          0.002858278921647474
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.49557876586914,
+          1.3620507717132568,
+          -0.32572025060653687
+        ],
+        "ladle_grip_world": [
+          -11.49557876586914,
+          1.3620507717132568,
+          -0.32572025060653687
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.405961036682129,
+          1.0964127779006958,
+          -0.32467612624168396
+        ],
+        "bowl_radial_extent_m": 0.06694846783860013,
+        "bowl_local_height_range_m": [
+          0.05655503273010254,
+          0.09565424919128418
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "tomato_b"
+    },
+    {
+      "boundary": "started",
+      "native_time_seconds": 78.29599999999944,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 78.29599999999944,
+        "motion_phase": 0.0,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.401469197865753,
+            1.3830850162359136,
+            -0.38034617073387267
+          ]
+        ],
+        "bowl_target_world": [
+          -11.372591972351074,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.0,
+        "instantaneous_hand_delta_m": 0.0,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.0,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252930641174316,
+            1.1448508501052856,
+            -0.3591538965702057
+          ],
+          [
+            -11.401729583740234,
+            1.382447600364685,
+            -0.3807508051395416
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006117672496815199,
+          0.0007986418463708884
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.46259880065918,
+          1.3601107597351074,
+          -0.35533416271209717
+        ],
+        "ladle_grip_world": [
+          -11.46259880065918,
+          1.3601107597351074,
+          -0.35533416271209717
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.371856689453125,
+          1.094860315322876,
+          -0.35735949873924255
+        ],
+        "bowl_radial_extent_m": 0.06878307755735351,
+        "bowl_local_height_range_m": [
+          0.05495786666870117,
+          0.09433412551879883
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": false
+      },
+      "stage": "per_add",
+      "object_id": "potato"
+    },
+    {
+      "boundary": "working",
+      "tick": 800,
+      "native_time_seconds": 79.99999999999946,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 79.99999999999946,
+        "motion_phase": 0.5325000000000069,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.464803662892608,
+            1.3830850162359136,
+            -0.38683535821289183
+          ]
+        ],
+        "bowl_target_world": [
+          -11.43592643737793,
+          1.0955917835235596,
+          -0.3611498177051544
+        ],
+        "right_hand_delta_m": 0.012650659442203534,
+        "instantaneous_hand_delta_m": 0.005682186158724971,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252930641174316,
+            1.1448508501052856,
+            -0.3591538965702057
+          ],
+          [
+            -11.461137771606445,
+            1.3831560611724854,
+            -0.3837648630142212
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006117672496815199,
+          0.004782441538590624
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.522310256958008,
+          1.3612056970596313,
+          -0.3587433993816376
+        ],
+        "ladle_grip_world": [
+          -11.522310256958008,
+          1.3612056970596313,
+          -0.3587433993816376
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.432421684265137,
+          1.0956581830978394,
+          -0.35795047879219055
+        ],
+        "bowl_radial_extent_m": 0.06315104025026852,
+        "bowl_local_height_range_m": [
+          0.05579078197479248,
+          0.09495043754577637
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "potato"
+    },
+    {
+      "boundary": "working",
+      "tick": 820,
+      "native_time_seconds": 81.99999999999949,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 81.99999999999949,
+        "motion_phase": 0.15750000000001574,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.415900197621612,
+            1.3830850162359136,
+            -0.353600344727937
+          ]
+        ],
+        "bowl_target_world": [
+          -11.387022972106934,
+          1.0955917835235596,
+          -0.3279148042201996
+        ],
+        "right_hand_delta_m": 0.01702471506596742,
+        "instantaneous_hand_delta_m": 0.005757801893161264,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252930641174316,
+            1.1448508501052856,
+            -0.3591538965702057
+          ],
+          [
+            -11.42182445526123,
+            1.3831583261489868,
+            -0.3605820834636688
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006117672496815199,
+          0.009156794127747404
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.482881546020508,
+          1.3611781597137451,
+          -0.33530449867248535
+        ],
+        "ladle_grip_world": [
+          -11.482881546020508,
+          1.3611781597137451,
+          -0.33530449867248535
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.393040657043457,
+          1.0956135988235474,
+          -0.33537331223487854
+        ],
+        "bowl_radial_extent_m": 0.05920926370948785,
+        "bowl_local_height_range_m": [
+          0.05574309825897217,
+          0.09491539001464844
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "potato"
+    },
+    {
+      "boundary": "finished",
+      "native_time_seconds": 82.2959999999995,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 82.2959999999995,
+        "motion_phase": 0.25000000000001776,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.433468785878448,
+            1.3830850162359136,
+            -0.34834616548866393
+          ]
+        ],
+        "bowl_target_world": [
+          -11.40459156036377,
+          1.0955917835235596,
+          -0.3226606249809265
+        ],
+        "right_hand_delta_m": 0.0158841791046738,
+        "instantaneous_hand_delta_m": 0.005064599801977458,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.09600000000000364,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252930641174316,
+            1.1448508501052856,
+            -0.3591538965702057
+          ],
+          [
+            -11.43440055847168,
+            1.383901596069336,
+            -0.350907564163208
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006117672496815199,
+          0.002845305951880356
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.4955415725708,
+          1.3620561361312866,
+          -0.3257178068161011
+        ],
+        "ladle_grip_world": [
+          -11.4955415725708,
+          1.3620561361312866,
+          -0.3257178068161011
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.405925750732422,
+          1.0964175462722778,
+          -0.32467514276504517
+        ],
+        "bowl_radial_extent_m": 0.06694908860666811,
+        "bowl_local_height_range_m": [
+          0.05655980110168457,
+          0.09565889835357666
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "potato"
+    },
+    {
+      "boundary": "started",
+      "native_time_seconds": 94.39999999999966,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 94.39999999999966,
+        "motion_phase": 0.0,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594525960002,
+            1.1425918388366698,
+            -0.35371740698919907
+          ],
+          [
+            -11.401469179841042,
+            1.3830850162359138,
+            -0.380346190998319
+          ]
+        ],
+        "bowl_target_world": [
+          -11.372591972351074,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.0,
+        "instantaneous_hand_delta_m": 0.0,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.0,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252939224243164,
+            1.1448488235473633,
+            -0.3591514527797699
+          ],
+          [
+            -11.401726722717285,
+            1.382446050643921,
+            -0.38075247406959534
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006112516454954575,
+          0.0007997945329021375
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.462594985961914,
+          1.3601083755493164,
+          -0.3553352653980255
+        ],
+        "ladle_grip_world": [
+          -11.462594985961914,
+          1.3601083755493164,
+          -0.3553352653980255
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.371851921081543,
+          1.0948585271835327,
+          -0.35736626386642456
+        ],
+        "bowl_radial_extent_m": 0.06878818117506284,
+        "bowl_local_height_range_m": [
+          0.05495595932006836,
+          0.09433257579803467
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": false
+      },
+      "stage": "per_add",
+      "object_id": "tomato_a"
+    },
+    {
+      "boundary": "working",
+      "tick": 960,
+      "native_time_seconds": 95.99999999999969,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 95.99999999999969,
+        "motion_phase": 0.5000000000000071,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594525960002,
+            1.1425918388366698,
+            -0.35371740698919907
+          ],
+          [
+            -11.465468355866433,
+            1.3830850162359138,
+            -0.380346190998319
+          ]
+        ],
+        "bowl_target_world": [
+          -11.436591148376465,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.01706134227471713,
+        "instantaneous_hand_delta_m": 0.0059644692033536725,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252939224243164,
+            1.1448488235473633,
+            -0.3591514527797699
+          ],
+          [
+            -11.465456008911133,
+            1.383180856704712,
+            -0.38006559014320374
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006112516454954575,
+          0.0002967737903791991
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.526620864868164,
+          1.3611993789672852,
+          -0.3550531566143036
+        ],
+        "ladle_grip_world": [
+          -11.526620864868164,
+          1.3611993789672852,
+          -0.3550531566143036
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.436605453491211,
+          1.0956947803497314,
+          -0.35426947474479675
+        ],
+        "bowl_radial_extent_m": 0.0670560270068942,
+        "bowl_local_height_range_m": [
+          0.05582475662231445,
+          0.09500384330749512
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "tomato_a"
+    },
+    {
+      "boundary": "working",
+      "tick": 980,
+      "native_time_seconds": 97.99999999999972,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 97.99999999999972,
+        "motion_phase": 0.125000000000016,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594525960002,
+            1.1425918388366698,
+            -0.35371740698919907
+          ],
+          [
+            -11.410840937348366,
+            1.3830850162359138,
+            -0.35771877772546135
+          ]
+        ],
+        "bowl_target_world": [
+          -11.381963729858398,
+          1.0955917835235596,
+          -0.3320332169532776
+        ],
+        "right_hand_delta_m": 0.017224683399469233,
+        "instantaneous_hand_delta_m": 0.005835728642661753,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252939224243164,
+            1.1448488235473633,
+            -0.3591514527797699
+          ],
+          [
+            -11.41751480102539,
+            1.3829548358917236,
+            -0.3643797039985657
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006112516454954575,
+          0.009430023442030722
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.478535652160645,
+          1.3609137535095215,
+          -0.3390690088272095
+        ],
+        "ladle_grip_world": [
+          -11.478535652160645,
+          1.3609137535095215,
+          -0.3390690088272095
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.388559341430664,
+          1.0953952074050903,
+          -0.33953866362571716
+        ],
+        "bowl_radial_extent_m": 0.05861211078853141,
+        "bowl_local_height_range_m": [
+          0.05551910400390625,
+          0.0947256088256836
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "tomato_a"
+    },
+    {
+      "boundary": "finished",
+      "native_time_seconds": 98.39999999999972,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 98.39999999999972,
+        "motion_phase": 0.25000000000001776,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594525960002,
+            1.1425918388366698,
+            -0.35371740698919907
+          ],
+          [
+            -11.433468767853737,
+            1.3830850162359138,
+            -0.34834618575311027
+          ]
+        ],
+        "bowl_target_world": [
+          -11.40459156036377,
+          1.0955917835235596,
+          -0.3226606249809265
+        ],
+        "right_hand_delta_m": 0.016333151504226283,
+        "instantaneous_hand_delta_m": 0.0054937270815248575,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252939224243164,
+            1.1448488235473633,
+            -0.3591514527797699
+          ],
+          [
+            -11.434432029724121,
+            1.3839013576507568,
+            -0.3509098291397095
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006112516454954575,
+          0.0028577183468943682
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.495573043823242,
+          1.362055778503418,
+          -0.32572031021118164
+        ],
+        "ladle_grip_world": [
+          -11.495573043823242,
+          1.362055778503418,
+          -0.32572031021118164
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.405956268310547,
+          1.0964174270629883,
+          -0.3246772885322571
+        ],
+        "bowl_radial_extent_m": 0.06694725551704228,
+        "bowl_local_height_range_m": [
+          0.05655980110168457,
+          0.09565889835357666
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "tomato_a"
+    },
+    {
+      "boundary": "started",
+      "native_time_seconds": 110.39999999999989,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 110.39999999999989,
+        "motion_phase": 0.0,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526235799,
+            1.1425918388366698,
+            -0.3537173631311286
+          ],
+          [
+            -11.401469172330764,
+            1.3830850162359136,
+            -0.38034619944180886
+          ]
+        ],
+        "bowl_target_world": [
+          -11.372591972351074,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.0,
+        "instantaneous_hand_delta_m": 0.0,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.0,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.25294017791748,
+            1.1448509693145752,
+            -0.35915201902389526
+          ],
+          [
+            -11.401726722717285,
+            1.3824412822723389,
+            -0.3807535469532013
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006113593341669639,
+          0.000804150242488752
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.462594032287598,
+          1.3601016998291016,
+          -0.35533514618873596
+        ],
+        "ladle_grip_world": [
+          -11.462594032287598,
+          1.3601016998291016,
+          -0.35533514618873596
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.371847152709961,
+          1.094853162765503,
+          -0.35738056898117065
+        ],
+        "bowl_radial_extent_m": 0.068793667163089,
+        "bowl_local_height_range_m": [
+          0.05495047569274902,
+          0.09432828426361084
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": false
+      },
+      "stage": "per_add",
+      "object_id": "carrot"
+    },
+    {
+      "boundary": "working",
+      "tick": 1120,
+      "native_time_seconds": 111.99999999999991,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 111.99999999999991,
+        "motion_phase": 0.5000000000000071,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526235799,
+            1.1425918388366698,
+            -0.3537173631311286
+          ],
+          [
+            -11.465468348356154,
+            1.3830850162359136,
+            -0.38034619944180886
+          ]
+        ],
+        "bowl_target_world": [
+          -11.436591148376465,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.01706902896275542,
+        "instantaneous_hand_delta_m": 0.005967745600320331,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.25294017791748,
+            1.1448509693145752,
+            -0.35915201902389526
+          ],
+          [
+            -11.465463638305664,
+            1.3831806182861328,
+            -0.3800649642944336
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006113593341669639,
+          0.00029707767452456124
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.526628494262695,
+          1.3611987829208374,
+          -0.3550527095794678
+        ],
+        "ladle_grip_world": [
+          -11.526628494262695,
+          1.3611987829208374,
+          -0.3550527095794678
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.436612129211426,
+          1.095694661140442,
+          -0.35426855087280273
+        ],
+        "bowl_radial_extent_m": 0.06706270775737545,
+        "bowl_local_height_range_m": [
+          0.05582451820373535,
+          0.09500384330749512
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "carrot"
+    },
+    {
+      "boundary": "working",
+      "tick": 1140,
+      "native_time_seconds": 113.99999999999994,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 113.99999999999994,
+        "motion_phase": 0.125000000000016,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526235799,
+            1.1425918388366698,
+            -0.3537173631311286
+          ],
+          [
+            -11.410840929838088,
+            1.3830850162359136,
+            -0.3577187861689512
+          ]
+        ],
+        "bowl_target_world": [
+          -11.381963729858398,
+          1.0955917835235596,
+          -0.3320332169532776
+        ],
+        "right_hand_delta_m": 0.017220958975766035,
+        "instantaneous_hand_delta_m": 0.005834049444127654,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.25294017791748,
+            1.1448509693145752,
+            -0.35915201902389526
+          ],
+          [
+            -11.417505264282227,
+            1.3829540014266968,
+            -0.36437883973121643
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006113593341669639,
+          0.009422676473052186
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.478525161743164,
+          1.3609116077423096,
+          -0.33906739950180054
+        ],
+        "ladle_grip_world": [
+          -11.478525161743164,
+          1.3609116077423096,
+          -0.33906739950180054
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.388545989990234,
+          1.0953941345214844,
+          -0.3395449221134186
+        ],
+        "bowl_radial_extent_m": 0.05861785153064532,
+        "bowl_local_height_range_m": [
+          0.05551791191101074,
+          0.09472513198852539
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "carrot"
+    },
+    {
+      "boundary": "finished",
+      "native_time_seconds": 114.39999999999995,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 114.39999999999995,
+        "motion_phase": 0.25000000000001776,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526235799,
+            1.1425918388366698,
+            -0.3537173631311286
+          ],
+          [
+            -11.433468760343459,
+            1.3830850162359136,
+            -0.3483461941966001
+          ]
+        ],
+        "bowl_target_world": [
+          -11.40459156036377,
+          1.0955917835235596,
+          -0.3226606249809265
+        ],
+        "right_hand_delta_m": 0.01632916526296209,
+        "instantaneous_hand_delta_m": 0.005492344091503963,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.25294017791748,
+            1.1448509693145752,
+            -0.35915201902389526
+          ],
+          [
+            -11.43441390991211,
+            1.383902668952942,
+            -0.3509080111980438
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006113593341669639,
+          0.002850398221594665
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.49555492401123,
+          1.362055778503418,
+          -0.3257182538509369
+        ],
+        "ladle_grip_world": [
+          -11.49555492401123,
+          1.362055778503418,
+          -0.3257182538509369
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.405933380126953,
+          1.096419095993042,
+          -0.32467707991600037
+        ],
+        "bowl_radial_extent_m": 0.06694719859026164,
+        "bowl_local_height_range_m": [
+          0.05656135082244873,
+          0.09566128253936768
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "carrot"
+    },
+    {
+      "boundary": "started",
+      "native_time_seconds": 126.60000000000012,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 126.60000000000012,
+        "motion_phase": 0.0,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526675334,
+            1.1425918388366698,
+            -0.3537172932395075
+          ],
+          [
+            -11.401469160362485,
+            1.3830850162359138,
+            -0.38034621289723425
+          ]
+        ],
+        "bowl_target_world": [
+          -11.372591972351074,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.0,
+        "instantaneous_hand_delta_m": 0.0,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.0,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252922058105469,
+            1.144852638244629,
+            -0.3591536283493042
+          ],
+          [
+            -11.401724815368652,
+            1.382452130317688,
+            -0.38074833154678345
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006120629420755838,
+          0.0007922142866563531
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.462594985961914,
+          1.3601183891296387,
+          -0.3553321957588196
+        ],
+        "ladle_grip_world": [
+          -11.462594985961914,
+          1.3601183891296387,
+          -0.3553321957588196
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.371857643127441,
+          1.094866156578064,
+          -0.35733312368392944
+        ],
+        "bowl_radial_extent_m": 0.06878084960342089,
+        "bowl_local_height_range_m": [
+          0.05496394634246826,
+          0.09433853626251221
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": false
+      },
+      "stage": "per_add",
+      "object_id": "onion"
+    },
+    {
+      "boundary": "working",
+      "tick": 1280,
+      "native_time_seconds": 128.00000000000014,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 128.00000000000014,
+        "motion_phase": 0.4375000000000062,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526675334,
+            1.1425918388366698,
+            -0.3537172932395075
+          ],
+          [
+            -11.463032652183774,
+            1.3830850162359138,
+            -0.3681003492211631
+          ]
+        ],
+        "bowl_target_world": [
+          -11.434155464172363,
+          1.0955917835235596,
+          -0.3424147665500641
+        ],
+        "right_hand_delta_m": 0.016349267379939723,
+        "instantaneous_hand_delta_m": 0.0057137014984388074,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252922058105469,
+            1.144852638244629,
+            -0.3591536283493042
+          ],
+          [
+            -11.457987785339355,
+            1.3831276893615723,
+            -0.3715153932571411
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006120629420755838,
+          0.006092210456085179
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.51915454864502,
+          1.3612059354782104,
+          -0.34645310044288635
+        ],
+        "ladle_grip_world": [
+          -11.51915454864502,
+          1.3612059354782104,
+          -0.34645310044288635
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.429364204406738,
+          1.095625400543213,
+          -0.34564876556396484
+        ],
+        "bowl_radial_extent_m": 0.06136787231342252,
+        "bowl_local_height_range_m": [
+          0.05576050281524658,
+          0.09490275382995605
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "onion"
+    },
+    {
+      "boundary": "working",
+      "tick": 1300,
+      "native_time_seconds": 130.0000000000003,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 130.0000000000003,
+        "motion_phase": 0.06250000000005951,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526675334,
+            1.1425918388366698,
+            -0.3537172932395075
+          ],
+          [
+            -11.403904844566586,
+            1.3830850162359138,
+            -0.3681003492211631
+          ]
+        ],
+        "bowl_target_world": [
+          -11.375027656555176,
+          1.0955917835235596,
+          -0.3424147665500641
+        ],
+        "right_hand_delta_m": 0.012474385583235416,
+        "instantaneous_hand_delta_m": 0.005953037659752223,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252922058105469,
+            1.144852638244629,
+            -0.3591536283493042
+          ],
+          [
+            -11.409420013427734,
+            1.3826531171798706,
+            -0.37222304940223694
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006120629420755838,
+          0.006899295699172142
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.470368385314941,
+          1.3604786396026611,
+          -0.3468535840511322
+        ],
+        "ladle_grip_world": [
+          -11.470368385314941,
+          1.3604786396026611,
+          -0.3468535840511322
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.380060195922852,
+          1.095075249671936,
+          -0.3480772376060486
+        ],
+        "bowl_radial_extent_m": 0.06153994206071264,
+        "bowl_local_height_range_m": [
+          0.055187106132507324,
+          0.09446978569030762
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "onion"
+    },
+    {
+      "boundary": "finished",
+      "native_time_seconds": 130.60000000000036,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 130.60000000000036,
+        "motion_phase": 0.2500000000000755,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526675334,
+            1.1425918388366698,
+            -0.3537172932395075
+          ],
+          [
+            -11.43346874837518,
+            1.3830850162359138,
+            -0.3483462076520255
+          ]
+        ],
+        "bowl_target_world": [
+          -11.40459156036377,
+          1.0955917835235596,
+          -0.3226606249809265
+        ],
+        "right_hand_delta_m": 0.01633550364966874,
+        "instantaneous_hand_delta_m": 0.00549457438768439,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252922058105469,
+            1.144852638244629,
+            -0.3591536283493042
+          ],
+          [
+            -11.43443489074707,
+            1.3839037418365479,
+            -0.3509047329425812
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006120629420755838,
+          0.002854784467224855
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.495575904846191,
+          1.362058162689209,
+          -0.3257150948047638
+        ],
+        "ladle_grip_world": [
+          -11.495575904846191,
+          1.362058162689209,
+          -0.3257150948047638
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.405957221984863,
+          1.0964202880859375,
+          -0.3246685862541199
+        ],
+        "bowl_radial_extent_m": 0.06695600711379053,
+        "bowl_local_height_range_m": [
+          0.05656266212463379,
+          0.09566187858581543
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "per_add",
+      "object_id": "onion"
+    },
+    {
+      "boundary": "started",
+      "native_time_seconds": 130.69600000000037,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 130.69600000000037,
+        "motion_phase": 0.0,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.401469157319871,
+            1.3830850162359138,
+            -0.38034621631791193
+          ]
+        ],
+        "bowl_target_world": [
+          -11.372591972351074,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "right_hand_delta_m": 0.0,
+        "instantaneous_hand_delta_m": 0.0,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.0,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.401731491088867,
+            1.3824384212493896,
+            -0.38075417280197144
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.0008082899082878224
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.46259880065918,
+          1.3600972890853882,
+          -0.3553372919559479
+        ],
+        "ladle_grip_world": [
+          -11.46259880065918,
+          1.3600972890853882,
+          -0.3553372919559479
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.371849060058594,
+          1.0948495864868164,
+          -0.3573931157588959
+        ],
+        "bowl_radial_extent_m": 0.06879137654363518,
+        "bowl_local_height_range_m": [
+          0.05494678020477295,
+          0.09432530403137207
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": false
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1320,
+      "native_time_seconds": 132.00000000000048,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 132.00000000000048,
+        "motion_phase": 0.40750000000003617,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.46021454153618,
+            1.3830850162359138,
+            -0.36277747904946406
+          ]
+        ],
+        "bowl_target_world": [
+          -11.431337356567383,
+          1.0955917835235596,
+          -0.3370918929576874
+        ],
+        "right_hand_delta_m": 0.016026516542922788,
+        "instantaneous_hand_delta_m": 0.005597695777117171,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.454347610473633,
+            1.3831485509872437,
+            -0.36769014596939087
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.007652399167806856
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.515514373779297,
+          1.3612501621246338,
+          -0.3426077961921692
+        ],
+        "ladle_grip_world": [
+          -11.515514373779297,
+          1.3612501621246338,
+          -0.3426077961921692
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.425806999206543,
+          1.0956414937973022,
+          -0.3417842984199524
+        ],
+        "bowl_radial_extent_m": 0.060122940337286136,
+        "bowl_local_height_range_m": [
+          0.05577874183654785,
+          0.09490668773651123
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1340,
+      "native_time_seconds": 134.00000000000065,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 134.00000000000065,
+        "motion_phase": 0.03250000000008946,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.402133868318407,
+            1.3830850162359138,
+            -0.37385702883889277
+          ]
+        ],
+        "bowl_target_world": [
+          -11.37325668334961,
+          1.0955917835235596,
+          -0.3481714427471161
+        ],
+        "right_hand_delta_m": 0.012233027095748607,
+        "instantaneous_hand_delta_m": 0.005997486334254044,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.40567684173584,
+            1.3825315237045288,
+            -0.37623804807662964
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.004304447377934918
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.466585159301758,
+          1.360277771949768,
+          -0.3508433401584625
+        ],
+        "ladle_grip_world": [
+          -11.466585159301758,
+          1.360277771949768,
+          -0.3508433401584625
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.37607479095459,
+          1.0949455499649048,
+          -0.35248762369155884
+        ],
+        "bowl_radial_extent_m": 0.06451612792636487,
+        "bowl_local_height_range_m": [
+          0.05505037307739258,
+          0.09437835216522217
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1360,
+      "native_time_seconds": 136.00000000000082,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 136.00000000000082,
+        "motion_phase": 0.6575000000001427,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.451037333589403,
+            1.3830850162359138,
+            -0.4070920423238476
+          ]
+        ],
+        "bowl_target_world": [
+          -11.422160148620605,
+          1.0955917835235596,
+          -0.3814064562320709
+        ],
+        "right_hand_delta_m": 0.017133037551904155,
+        "instantaneous_hand_delta_m": 0.005914007011019786,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.44509220123291,
+            1.383296251296997,
+            -0.39943960309028625
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.009692731566003164
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.506268501281738,
+          1.3614057302474976,
+          -0.3743741512298584
+        ],
+        "ladle_grip_world": [
+          -11.506268501281738,
+          1.3614057302474976,
+          -0.3743741512298584
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.41659164428711,
+          1.0957869291305542,
+          -0.3735141456127167
+        ],
+        "bowl_radial_extent_m": 0.059053409242491674,
+        "bowl_local_height_range_m": [
+          0.05592489242553711,
+          0.0950479507446289
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1380,
+      "native_time_seconds": 138.000000000001,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 138.000000000001,
+        "motion_phase": 0.28250000000019604,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.439957545381395,
+            1.3830850162359138,
+            -0.3490111008851727
+          ]
+        ],
+        "bowl_target_world": [
+          -11.411080360412598,
+          1.0955917835235596,
+          -0.323325514793396
+        ],
+        "right_hand_delta_m": 0.013212632087440248,
+        "instantaneous_hand_delta_m": 0.005191929598521341,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.438675880432129,
+            1.383652687072754,
+            -0.35389280319213867
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.005078969643048946
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.49982738494873,
+          1.361804485321045,
+          -0.3287297487258911
+        ],
+        "ladle_grip_world": [
+          -11.49982738494873,
+          1.361804485321045,
+          -0.3287297487258911
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.410236358642578,
+          1.0961573123931885,
+          -0.3277475833892822
+        ],
+        "bowl_radial_extent_m": 0.06420661198875942,
+        "bowl_local_height_range_m": [
+          0.05629909038543701,
+          0.0953986644744873
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1400,
+      "native_time_seconds": 140.00000000000117,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 140.00000000000117,
+        "motion_phase": 0.9075000000002493,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.406722949128953,
+            1.3830850162359138,
+            -0.3979149535863598
+          ]
+        ],
+        "bowl_target_world": [
+          -11.377845764160156,
+          1.0955917835235596,
+          -0.37222936749458313
+        ],
+        "right_hand_delta_m": 0.01733209379078036,
+        "instantaneous_hand_delta_m": 0.005841129754824729,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.414021492004395,
+            1.3826351165771484,
+            -0.39121338725090027
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.009918776595738685
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.475005149841309,
+          1.360474705696106,
+          -0.3659166097640991
+        ],
+        "ladle_grip_world": [
+          -11.475005149841309,
+          1.360474705696106,
+          -0.3659166097640991
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.38470458984375,
+          1.0950676202774048,
+          -0.36689355969429016
+        ],
+        "bowl_radial_extent_m": 0.059458034735054004,
+        "bowl_local_height_range_m": [
+          0.05518078804016113,
+          0.09445643424987793
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1420,
+      "native_time_seconds": 142.00000000000134,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 142.00000000000134,
+        "motion_phase": 0.5325000000003026,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.464803622346727,
+            1.3830850162359138,
+            -0.3868354037969311
+          ]
+        ],
+        "bowl_target_world": [
+          -11.43592643737793,
+          1.0955917835235596,
+          -0.3611498177051544
+        ],
+        "right_hand_delta_m": 0.012650716227488737,
+        "instantaneous_hand_delta_m": 0.005683109271976183,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.461140632629395,
+            1.383156418800354,
+            -0.38376402854919434
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.004780788419068693
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.522313117980957,
+          1.3612061738967896,
+          -0.35874247550964355
+        ],
+        "ladle_grip_world": [
+          -11.522313117980957,
+          1.3612061738967896,
+          -0.35874247550964355
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.432425498962402,
+          1.0956584215164185,
+          -0.35794979333877563
+        ],
+        "bowl_radial_extent_m": 0.06315463013164165,
+        "bowl_local_height_range_m": [
+          0.05579113960266113,
+          0.09495055675506592
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1440,
+      "native_time_seconds": 144.0000000000015,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 144.0000000000015,
+        "motion_phase": 0.1575000000003559,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.41590015707573,
+            1.3830850162359138,
+            -0.35360039031197626
+          ]
+        ],
+        "bowl_target_world": [
+          -11.387022972106934,
+          1.0955917835235596,
+          -0.3279148042201996
+        ],
+        "right_hand_delta_m": 0.01703827715735533,
+        "instantaneous_hand_delta_m": 0.005762580750115114,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.421850204467773,
+            1.3831524848937988,
+            -0.3605760931968689
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.009168862891637628
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.482906341552734,
+          1.3611711263656616,
+          -0.33529847860336304
+        ],
+        "ladle_grip_world": [
+          -11.482906341552734,
+          1.3611711263656616,
+          -0.33529847860336304
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.393064498901367,
+          1.0956066846847534,
+          -0.3353808522224426
+        ],
+        "bowl_radial_extent_m": 0.05919069527025737,
+        "bowl_local_height_range_m": [
+          0.05573606491088867,
+          0.0949089527130127
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1460,
+      "native_time_seconds": 146.00000000000168,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 146.00000000000168,
+        "motion_phase": 0.7825000000004092,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.426979945283739,
+            1.3830850162359138,
+            -0.4116813317506512
+          ]
+        ],
+        "bowl_target_world": [
+          -11.398102760314941,
+          1.0955917835235596,
+          -0.3859957456588745
+        ],
+        "right_hand_delta_m": 0.012175941204928417,
+        "instantaneous_hand_delta_m": 0.0062012518660298065,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.429978370666504,
+            1.383359670639038,
+            -0.4077158272266388
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.004979077820955353
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.491101264953613,
+          1.361403226852417,
+          -0.38257914781570435
+        ],
+        "ladle_grip_world": [
+          -11.491101264953613,
+          1.361403226852417,
+          -0.38257914781570435
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.40121841430664,
+          1.0958532094955444,
+          -0.38204678893089294
+        ],
+        "bowl_radial_extent_m": 0.06440052287534105,
+        "bowl_local_height_range_m": [
+          0.055985212326049805,
+          0.09514749050140381
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1480,
+      "native_time_seconds": 148.00000000000185,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 148.00000000000185,
+        "motion_phase": 0.4075000000004625,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.46021454153618,
+            1.3830850162359138,
+            -0.36277747904946406
+          ]
+        ],
+        "bowl_target_world": [
+          -11.431337356567383,
+          1.0955917835235596,
+          -0.3370918929576874
+        ],
+        "right_hand_delta_m": 0.016026516542922788,
+        "instantaneous_hand_delta_m": 0.005597695777117171,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.454347610473633,
+            1.3831485509872437,
+            -0.36769014596939087
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.007652399167806856
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.515514373779297,
+          1.3612501621246338,
+          -0.3426077961921692
+        ],
+        "ladle_grip_world": [
+          -11.515514373779297,
+          1.3612501621246338,
+          -0.3426077961921692
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.425806999206543,
+          1.0956414937973022,
+          -0.3417842984199524
+        ],
+        "bowl_radial_extent_m": 0.060122940337286136,
+        "bowl_local_height_range_m": [
+          0.05577874183654785,
+          0.09490668773651123
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1500,
+      "native_time_seconds": 150.00000000000202,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 150.00000000000202,
+        "motion_phase": 0.03250000000051578,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.402133868318407,
+            1.3830850162359138,
+            -0.37385702883889277
+          ]
+        ],
+        "bowl_target_world": [
+          -11.37325668334961,
+          1.0955917835235596,
+          -0.3481714427471161
+        ],
+        "right_hand_delta_m": 0.012233027095748607,
+        "instantaneous_hand_delta_m": 0.005997486334254044,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.40567684173584,
+            1.3825315237045288,
+            -0.37623804807662964
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.004304447377934918
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.466585159301758,
+          1.360277771949768,
+          -0.3508433401584625
+        ],
+        "ladle_grip_world": [
+          -11.466585159301758,
+          1.360277771949768,
+          -0.3508433401584625
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.37607479095459,
+          1.0949455499649048,
+          -0.35248762369155884
+        ],
+        "bowl_radial_extent_m": 0.06451612792636487,
+        "bowl_local_height_range_m": [
+          0.05505037307739258,
+          0.09437835216522217
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1520,
+      "native_time_seconds": 152.0000000000022,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 152.0000000000022,
+        "motion_phase": 0.6575000000005691,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.451037333589403,
+            1.3830850162359138,
+            -0.4070920423238476
+          ]
+        ],
+        "bowl_target_world": [
+          -11.422160148620605,
+          1.0955917835235596,
+          -0.3814064562320709
+        ],
+        "right_hand_delta_m": 0.017133037551904155,
+        "instantaneous_hand_delta_m": 0.005914007011019786,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.44509220123291,
+            1.383296251296997,
+            -0.39943960309028625
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.009692731566003164
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.506268501281738,
+          1.3614057302474976,
+          -0.3743741512298584
+        ],
+        "ladle_grip_world": [
+          -11.506268501281738,
+          1.3614057302474976,
+          -0.3743741512298584
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.41659164428711,
+          1.0957869291305542,
+          -0.3735141456127167
+        ],
+        "bowl_radial_extent_m": 0.059053409242491674,
+        "bowl_local_height_range_m": [
+          0.05592489242553711,
+          0.0950479507446289
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "working",
+      "tick": 1540,
+      "native_time_seconds": 154.00000000000236,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 154.00000000000236,
+        "motion_phase": 0.28250000000062236,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.439957545381395,
+            1.3830850162359138,
+            -0.3490111008851727
+          ]
+        ],
+        "bowl_target_world": [
+          -11.411080360412598,
+          1.0955917835235596,
+          -0.323325514793396
+        ],
+        "right_hand_delta_m": 0.013212632087440248,
+        "instantaneous_hand_delta_m": 0.005191929598521341,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.10400000000001342,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.438675880432129,
+            1.383652687072754,
+            -0.35389280319213867
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.005078969643048946
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.49982738494873,
+          1.361804485321045,
+          -0.3287297487258911
+        ],
+        "ladle_grip_world": [
+          -11.49982738494873,
+          1.361804485321045,
+          -0.3287297487258911
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.410236358642578,
+          1.0961573123931885,
+          -0.3277475833892822
+        ],
+        "bowl_radial_extent_m": 0.06420661198875942,
+        "bowl_local_height_range_m": [
+          0.05629909038543701,
+          0.0953986644744873
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    },
+    {
+      "boundary": "finished",
+      "native_time_seconds": 155.6960000000025,
+      "audit": {
+        "mode": "native_right_palm_gripped_ladle_stir_v6",
+        "native_time_seconds": 155.6960000000025,
+        "motion_phase": 0.8125000000006661,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "target_hand_world": [
+          [
+            -11.254594526787079,
+            1.1425918388366698,
+            -0.35371727547145027
+          ],
+          [
+            -11.421222613435594,
+            1.3830850162359138,
+            -0.4099103585450848
+          ]
+        ],
+        "bowl_target_world": [
+          -11.392345428466797,
+          1.0955917835235596,
+          -0.3842247724533081
+        ],
+        "right_hand_delta_m": 0.012196165918481838,
+        "instantaneous_hand_delta_m": 0.005640071899734271,
+        "motion_evidence_window_seconds": 0.35,
+        "motion_sample_dt_seconds": 0.09600000000000364,
+        "human_uid": 1,
+        "actual_hand_world": [
+          [
+            -11.252923965454102,
+            1.1448463201522827,
+            -0.3591553568840027
+          ],
+          [
+            -11.426213264465332,
+            1.3831427097320557,
+            -0.4035221040248871
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.006119329262201422,
+          0.0081067701370489
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_grip_world": [
+          -11.487303733825684,
+          1.3611416816711426,
+          -0.37834545969963074
+        ],
+        "ladle_grip_world": [
+          -11.487303733825684,
+          1.3611416816711426,
+          -0.37834545969963074
+        ],
+        "palm_grip_wrist_local": [
+          -0.065,
+          -0.025,
+          0.0
+        ],
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "human_ee_index": 1,
+        "grasped_native_id": 394,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.397340774536133,
+          1.095618486404419,
+          -0.37818053364753723
+        ],
+        "bowl_radial_extent_m": 0.06127733654512147,
+        "bowl_local_height_range_m": [
+          0.05574619770050049,
+          0.0949329137802124
+        ],
+        "human_at_stove": true,
+        "native_clock_matches_sample": true,
+        "actual_keep_transform_matches": true,
+        "keep_transform_probe_error_m": 0.0,
+        "kinematic_keep_transform_adapter": true,
+        "finger_channels": [
+          {
+            "name": "right_index1",
+            "start": 156,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_index2",
+            "start": 160,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_index3",
+            "start": 164,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_middle1",
+            "start": 168,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_middle2",
+            "start": 172,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_middle3",
+            "start": 176,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_pinky1",
+            "start": 180,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_pinky2",
+            "start": 184,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_pinky3",
+            "start": 188,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_ring1",
+            "start": 192,
+            "local_axis": 2,
+            "angle_radians": 1.1
+          },
+          {
+            "name": "right_ring2",
+            "start": 196,
+            "local_axis": 2,
+            "angle_radians": 1.4
+          },
+          {
+            "name": "right_ring3",
+            "start": 200,
+            "local_axis": 2,
+            "angle_radians": 0.7
+          },
+          {
+            "name": "right_thumb1",
+            "start": 204,
+            "local_axis": 0,
+            "angle_radians": 0.65
+          },
+          {
+            "name": "right_thumb2",
+            "start": 208,
+            "local_axis": 2,
+            "angle_radians": 0.6
+          },
+          {
+            "name": "right_thumb3",
+            "start": 212,
+            "local_axis": 2,
+            "angle_radians": 0.45
+          }
+        ],
+        "finger_pose_authored": true,
+        "native_gripper_channels": [],
+        "finger_contact_simulated": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "visual_only": true,
+        "static_pose": false,
+        "original_archive_modified": false,
+        "stir_motion_valid": true
+      },
+      "stage": "final_cook",
+      "object_id": null
+    }
+  ],
+  "ladle_native_id": 394,
+  "model_requests": 0
+}

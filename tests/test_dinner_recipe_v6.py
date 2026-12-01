@@ -88,7 +88,7 @@ class DinnerRecipeV6Tests(unittest.TestCase):
         bindings = load('motion_bindings.json')
         chop = next(row for row in bindings['bindings'] if row['work'] == 'CHOP')
         self.assertTrue(chop['source'].endswith('dinner_cooking_motion_v6.py'))
-        self.assertIn('set_gripped_chop_pose', chop['proposed_symbols'])
+        self.assertIn('set_gripped_chop_pose', chop.get('symbols', chop.get('proposed_symbols', [])))
         self.assertFalse(chop['knife_is_goal_object'])
         self.assertFalse(chop['food_mesh_cutting'])
         self.assertFalse(chop['native_contact_force'])

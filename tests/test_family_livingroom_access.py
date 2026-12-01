@@ -61,15 +61,17 @@ class TableAccessBoundaries(unittest.TestCase):
 
     def test_actual_faced_stance_is_checked_before_unchanged_rigid_solver(self):
         motion=HumanTableAccessPutdown.__new__(HumanTableAccessPutdown);rows=[];model=self.model();root=np.eye(4);root[:3,3]=[-2.749963,1.0775886,-2.862228]
-        motion.w=NS(np=np);motion.human=NS(sim_obj=NS(transformation=root));motion.target=np.eye(4);motion.target[:3,3]=[-2.749963,.355108,-1.812228]
+        motion.w=NS(np=np);motion.human=NS(sim_obj=NS(transformation=root),base_pos=root[:3,3]-[0,.9,0]);motion.target=np.eye(4);motion.target[:3,3]=[-2.749963,.355108,-1.812228]
         motion.attachment=np.eye(4);motion.attachment[:3,3]=-np.asarray([.01897487,.5648983,.00001827])
         def require(condition,message):
             if not condition:raise RuntimeError(message)
         motion.ref=NS(human_table_reach_model=lambda:model,require=require);motion._row=lambda stage,**fields:rows.append(fields)
         with patch('household_state_bench.native_family_livingroom_putdown.HumanHeldTablePutdown._plan_lower',return_value='unchanged_solver') as solver:
-            with self.assertRaisesRegex(RuntimeError,'cannot reach fixed table hand target'):motion._plan_lower()
+            root[2,3]=-3.7;motion.human.base_pos=root[:3,3]-[0,.9,0]
+            with self.assertRaisesRegex(RuntimeError,'exceeds declared body reach envelope'):motion._plan_lower()
             solver.assert_not_called();self.assertFalse(rows[-1]['accepted'])
-            root[2,3]=-2.412228;self.assertEqual(motion._plan_lower(),'unchanged_solver');self.assertTrue(rows[-1]['accepted']);solver.assert_called_once()
+            root[2,3]=-2.862228;motion.human.base_pos=root[:3,3]-[0,.9,0]
+            self.assertEqual(motion._plan_lower(),'unchanged_solver');self.assertTrue(rows[-1]['accepted']);solver.assert_called_once()
 
 
 if __name__=='__main__':unittest.main()

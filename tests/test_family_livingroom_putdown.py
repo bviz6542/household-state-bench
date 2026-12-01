@@ -9,7 +9,8 @@ from unittest.mock import patch
 import numpy as np
 
 from household_state_bench.native_family_livingroom_putdown import (
-    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed,authored_walk_controls,proper_transform_metrics,face_path_foot_envelope,rotation_log,held_rigid_error,solve_held_rigid_fk)
+    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed,authored_walk_controls,proper_transform_metrics,face_path_foot_envelope,rotation_log,held_rigid_error,solve_held_rigid_fk,
+    minimal_forward_shift,plan_full_body_lean,body_root_metrics,declared_body_reach,BODY_LEAN_SPEC,foot_centers)
 from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,native_pose_snapshot
 
 
@@ -20,6 +21,49 @@ def transform(axis,angle,translation):
 
 
 class PutdownBoundaries(unittest.TestCase):
+    def test_r16_single_forward_quadratic_uses_wrist_rigid_target_without_mutating_inputs(self):
+        faced=np.eye(4);faced[1,3]=1.;sdk=faced.copy();sdk[2,3]=.08
+        wrist_target=transform([0,1,0],.3,[0.,1.1,1.]);wrist_to_EE=transform([1,0,0],.1,[.095,-.015,.019])
+        target=wrist_target@wrist_to_EE;direction=np.asarray([0.,0.,2.]);saved=[v.copy() for v in (faced,sdk,target,wrist_to_EE,direction)]
+        model=dict(spine1_origin=[0.,.1,0.],chain_radius_m=.99,wrist_chain_radius_m=.885)
+        planned,audit=plan_full_body_lean(np,faced,sdk,0.,direction,target,wrist_to_EE,model)
+        self.assertTrue(audit['accepted']);self.assertAlmostEqual(audit['one_forward_shift_m'],.05,places=12)
+        np.testing.assert_allclose(audit['target_wrist'],wrist_target,atol=1e-12);self.assertAlmostEqual(planned[2,3],.13,places=12)
+        for current,original in zip((faced,sdk,target,wrist_to_EE,direction),saved):np.testing.assert_array_equal(current,original)
+        # Exactly one quadratic root, with no alternative direction/height.
+        self.assertAlmostEqual(minimal_forward_shift(np,[0,0,0],[.3,0,1.],[0,0,1],.9),1.-math.sqrt(.9**2-.3**2))
+        with self.assertRaises(RuntimeError):minimal_forward_shift(np,[0,0,0],[1.,0,1.],[0,0,1],.9)
+        with self.assertRaises(ValueError):minimal_forward_shift(np,[0,0,0],[0,0,1.],[0,float('nan'),1],.9)
+        moved=wrist_target.copy();moved[2,3]=1.13
+        _,rejected=plan_full_body_lean(np,faced,sdk,0.,direction,moved@wrist_to_EE,wrist_to_EE,model)
+        self.assertFalse(rejected['accepted']);self.assertGreater(rejected['root_metrics']['root_xz_displacement_m'],.25)
+
+    def test_r16_body_cylinder_is_only_necessary_and_all_root_caps_remain_hard(self):
+        model=dict(spine1_origin=[-.004639,.094661,-.021864],chain_radius_m=.966498626020863,base_offset_y=-.9)
+        old_stand=[-2.7499632835388184,.1775885820388794,-2.8622281551361084];hand=[-2.7309884130954742,.920006251335144,-1.812209814786911]
+        self.assertTrue(declared_body_reach(model,old_stand,hand)['accepted'])
+        self.assertFalse(declared_body_reach(model,[old_stand[0],old_stand[1],-3.7],hand)['accepted'])
+        original=np.eye(4);original[1,3]=1.
+        for name,value in (('xz',.25002),('high',.05002),('low',-.10002),('tilt',math.radians(45.01))):
+            current=original.copy()
+            if name=='xz':current[0,3]=value
+            elif name=='tilt':current[:3,:3]=transform([1,0,0],value,[0,0,0])[:3,:3]
+            else:current[1,3]+=value
+            with self.subTest(name=name):self.assertFalse(body_root_metrics(np,current,original)['accepted'])
+        bad=original.copy();bad[0,0]=float('nan')
+        with self.assertRaises(ValueError):body_root_metrics(np,bad,original)
+
+    def test_r16_measured_foot_step_and_unchanged_absolute_floor_reject_without_repair(self):
+        def feet(x=0.,y=.01):return [dict(link=side+'_foot',min_world=[x,y,0.],max_world=[x+.1,y+.05,.1]) for side in ('left','right')]
+        motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);root=np.eye(4)
+        motion.w=NS(np=np);motion.human=NS(sim_obj=NS(transformation=root));motion.body_reference_root=root.copy();motion.body_reference_feet=foot_centers(feet())
+        rows=[];motion._row=lambda stage,**kw:rows.append(dict(stage=stage,**kw))
+        motion._verify_body_and_step(feet(.30));self.assertTrue(rows[-1]['foot_step_verified'])
+        with self.assertRaisesRegex(RuntimeError,'small foot-step'):motion._verify_body_and_step(feet(.30002))
+        motion.full_body_motion=True;motion.floor_y=0.;motion.lean_path_foot_bounds=face_path_foot_envelope([feet()]*9)
+        with self.assertRaises(RuntimeError):motion._verify_feet(feet(y=-.006))
+        self.assertFalse(rows[-1]['predicates']['left']['absolute_floor'])
+
     def test_r14_rotation_log_identity_small_and_pi_are_finite_signed_and_proper_only(self):
         axis=np.asarray([1.,-2.,3.]);axis/=np.linalg.norm(axis)
         for angle in (0.,1e-9,.4,math.pi-1e-8,math.pi):

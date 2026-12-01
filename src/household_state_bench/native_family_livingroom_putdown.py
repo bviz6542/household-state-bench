@@ -9,8 +9,65 @@ import math
 from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01,_rigid_matrix,_matrix_quaternion,_quaternion_matrix
 from .family_livingroom_config import FACE_SECONDS,HUMAN_PUTDOWN_RETRACT_SECONDS,TRANSPORT_PUTDOWN_SECONDS
 
-PROFILE='R14_SINGLE_SPATIAL_RIGID_FK_TABLE_PUTDOWN'
+PROFILE='R16_DECLARED_FULL_BODY_LEAN_AND_SINGLE_RIGID_FK_TABLE_PUTDOWN'
 WALK_PROFILE='R12_ABSOLUTE_AUTHORED_HUMAN_WALK_CONTROLS_NOT_MEASUREMENT_NORMALIZATION'
+BODY_LEAN_SPEC=dict(root_xz_max_m=.25,root_y_min_m=-.10,root_y_max_m=.05,root_tilt_max_degrees=45.,
+    foot_xz_step_max_m=.30,planned_chain_margin_m=.015,native_readback_tolerance=1e-5)
+
+
+def declared_body_reach(model,candidate,target_hand):
+    p,e=[tuple(float(v) for v in values) for values in (candidate,target_hand)]
+    if any(len(v)!=3 or not all(math.isfinite(x) for x in v) for v in (p,e)):raise ValueError('Finite native stand and hand target required')
+    root_y=p[1]-model['base_offset_y'];low=root_y+BODY_LEAN_SPEC['root_y_min_m'];high=root_y+BODY_LEAN_SPEC['root_y_max_m']
+    horizontal=max(math.hypot(e[0]-p[0],e[2]-p[2])-BODY_LEAN_SPEC['root_xz_max_m'],0.)
+    vertical=max(low-e[1],e[1]-high,0.);distance=math.hypot(horizontal,vertical)
+    radius=model['chain_radius_m']+math.sqrt(sum(float(x)**2 for x in model['spine1_origin']))
+    return dict(accepted=distance<=radius,candidate=list(p),target_hand=list(e),optimistic_required_m=distance,chain_radius_m=model['chain_radius_m'],
+        declared_root_to_EE_radius_m=radius,body_motion_spec=dict(BODY_LEAN_SPEC),rule='Necessary distance to declared root-translation cylinder plus full spine1-offset sphere; not a pose guarantee',planning_margin_m=0.)
+
+
+def minimal_forward_shift(np,pivot,target,direction,radius):
+    p,e,d=[np.asarray(x,dtype=float) for x in (pivot,target,direction)]
+    if any(x.shape!=(3,) or not np.isfinite(x).all() for x in (p,e,d)) or not math.isfinite(radius) or radius<=0 or abs(float(d[1]))>1e-8 or np.linalg.norm(d)<1e-8:raise ValueError('Finite planar authored shift inputs required')
+    d=d/np.linalg.norm(d);v=e-p;c=float(np.dot(v,v)-radius*radius)
+    if c<=0:return 0.
+    along=float(np.dot(v,d));discriminant=along*along-c
+    if discriminant<0 or along+math.sqrt(discriminant)<0:raise RuntimeError('Single forward shift cannot reach declared chain sphere')
+    return max(0.,along-math.sqrt(discriminant))
+
+
+def body_root_metrics(np,root,reference,tolerance=0.):
+    a=np.asarray(_rigid_matrix(np.asarray(root).tolist(),'body root'));b=np.asarray(_rigid_matrix(np.asarray(reference).tolist(),'faced root'))
+    delta=a[:3,3]-b[:3,3];xz=float(np.linalg.norm(delta[[0,2]]));tilt=math.acos(max(-1.,min(1.,float(a[1,1])/float(np.linalg.norm(a[:3,1])))))
+    ok=xz<=BODY_LEAN_SPEC['root_xz_max_m']+tolerance and BODY_LEAN_SPEC['root_y_min_m']-tolerance<=delta[1]<=BODY_LEAN_SPEC['root_y_max_m']+tolerance and tilt<=math.radians(BODY_LEAN_SPEC['root_tilt_max_degrees'])+tolerance
+    return dict(accepted=bool(ok),root_delta_world=delta.tolist(),root_xz_displacement_m=xz,root_tilt_radians=tilt,body_motion_spec=dict(BODY_LEAN_SPEC),measurement_tolerance=tolerance)
+
+
+def plan_full_body_lean(np,faced_root,sdk_root,yaw_delta,forward,target_EE,wrist_to_EE,model):
+    original=np.asarray(_rigid_matrix(np.asarray(faced_root).tolist(),'faced root'));planned=np.asarray(_rigid_matrix(np.asarray(sdk_root).tolist(),'one SDK body root'))
+    target_EE=np.asarray(_rigid_matrix(np.asarray(target_EE).tolist(),'fixed target EE'));wrist_to_EE=np.asarray(_rigid_matrix(np.asarray(wrist_to_EE).tolist(),'actual wrist-to-EE'))
+    c,s=math.cos(yaw_delta),math.sin(yaw_delta);turn=np.asarray([[c,0,s],[0,1,0],[-s,0,c]])
+    planned[:3,:3]=turn@planned[:3,:3] # Keep the SDK translation/pitch/roll; only world yaw is corrected once.
+    target_wrist=target_EE@np.linalg.inv(wrist_to_EE);pivot=(planned@np.r_[model['spine1_origin'],1.])[:3]
+    wrist_radius=model['wrist_chain_radius_m']-BODY_LEAN_SPEC['planned_chain_margin_m'];distance=minimal_forward_shift(np,pivot,target_wrist[:3,3],forward,wrist_radius)
+    direction=np.asarray(forward,dtype=float).copy();direction/=np.linalg.norm(direction);planned[:3,3]+=distance*direction
+    pivot=(planned@np.r_[model['spine1_origin'],1.])[:3];metrics=body_root_metrics(np,planned,original)
+    ee_distance=float(np.linalg.norm(target_EE[:3,3]-pivot));wrist_distance=float(np.linalg.norm(target_wrist[:3,3]-pivot))
+    reach=ee_distance<=model['chain_radius_m']-BODY_LEAN_SPEC['planned_chain_margin_m']+1e-10 and wrist_distance<=wrist_radius+1e-10
+    audit=dict(one_yaw_correction_radians=yaw_delta,one_forward_shift_m=distance,target_EE=target_EE.tolist(),actual_wrist_to_EE=wrist_to_EE.tolist(),target_wrist=target_wrist.tolist(),
+        planned_spine1_pivot=pivot.tolist(),planned_EE_distance_m=ee_distance,planned_wrist_distance_m=wrist_distance,nominal_EE_radius_m=model['chain_radius_m'],nominal_wrist_radius_m=model['wrist_chain_radius_m'],
+        planned_reach_verified=reach,root_metrics=metrics,planned_root=planned.tolist(),candidate_or_seed_retries=0,physical_footplant_or_force_validated=False,accepted=metrics['accepted'] and reach)
+    return planned,audit
+
+
+def foot_centers(feet):
+    result={}
+    for side in ('left','right'):
+        rows=[r for r in feet if side in r['link']]
+        low=[min(float(r['min_world'][i]) for r in rows) for i in range(3)];high=[max(float(r['max_world'][i]) for r in rows) for i in range(3)]
+        if not all(math.isfinite(x) for x in low+high):raise ValueError('Finite actual foot proxy centers required')
+        result[side]=[(a+b)/2 for a,b in zip(low,high)]
+    return result
 
 
 def rotation_log(np,rotation):
@@ -329,7 +386,7 @@ class HumanHeldTablePutdown:
         w.items[self.key].transformation=native_matrix(w.mn,actual.tolist())
 
     def _plan_lower(self):
-        from .native_family_pose import _joint_groups,_arm_groups,_feet_geometry,_urdf_visual_boxes
+        from .native_family_pose import _joint_groups,_arm_groups,_feet_geometry,_urdf_visual_boxes,_world_transform
         w,np=self.w,self.w.np;controller=w.walk;clock=float(w.sim.get_world_time());before=self._state()
         saved=self._controller_snapshot()
         pose=_JointPose(w,self.human);target_EE=self.target@np.linalg.inv(self.attachment);original_root=np.asarray(self.human.sim_obj.transformation).copy()
@@ -341,12 +398,31 @@ class HumanHeldTablePutdown:
             controller.calculate_reach_pose(w.mn.Vector3(target_EE[:3,3]),index_hand=0)
             sdk_seed=dict(joints=[float(v) for v in controller.joint_pose],offset=np.asarray(controller.obj_transform_offset).tolist(),base=np.asarray(controller.obj_transform_base).tolist())
             groups=_joint_groups(self.human,[self.names[n] for n in ('spine1','spine2','spine3')])+_arm_groups(self.human,self.names,'left')
-            seed_control,seed_audit=root_preserving_joint_seed(np,before,sdk_seed,groups)
-            self._apply(seed_control);pose=_JointPose(w,self.human);self.follow_held();seed=self._state()
-            seed_root=np.asarray(self.human.sim_obj.transformation);root_error=float(np.max(np.abs(seed_root-original_root)))
-            self._row('ONE_NATIVE_JOINT_SEED_ROOT_PRESERVED',original=before,original_root_transform=original_root.tolist(),
-                sdk_controller_output_not_applied=sdk_seed,applied_native_joint_seed=seed,actual_seed_root_transform=seed_root.tolist(),root_error=root_error,seed_audit=seed_audit)
-            if not math.isfinite(root_error) or root_error>1e-5:raise RuntimeError('Native joint seed changed the already faced root frame')
+            q=np.asarray(sdk_seed['joints'],dtype=float)
+            if q.shape!=np.asarray(before['joints']).shape or not np.isfinite(q).all() or np.any(np.abs(np.linalg.norm(q.reshape(-1,4),axis=1)-1.)>1e-5):raise RuntimeError('One full native SDK joint seed is invalid')
+            _rigid_matrix(sdk_seed['offset'],'one SDK full-body offset')
+            self._apply(dict(before,joints=sdk_seed['joints'],offset=sdk_seed['offset']));self.follow_held()
+            sdk_root=np.asarray(self.human.sim_obj.transformation).copy();sdk_body=body_forward_measurement(w,self.human,self.names)
+            wrist_node=self.human.sim_obj.get_link_scene_node(self.names['left_wrist']);ee_node=self.human.sim_obj.get_link_scene_node(self.names['left_index1'])
+            wrist=np.asarray(_world_transform(wrist_node)).copy();ee_world=np.asarray(_world_transform(ee_node)).copy();ee_api=np.asarray(self.human.ee_transform(0))
+            wrist_to_EE=np.linalg.inv(wrist)@ee_world;relative_api=np.linalg.inv(np.asarray(wrist_node.transformation))@ee_api
+            frame_errors=dict(EE_api_vs_world=float(np.max(np.abs(ee_api-ee_world))),relative_api_vs_world=float(np.max(np.abs(relative_api-wrist_to_EE))))
+            self._row('ACTUAL_WRIST_EE_FRAME_BINDING',wrist19_api=np.asarray(wrist_node.transformation).tolist(),wrist19_world=wrist.tolist(),EE20_api=ee_api.tolist(),EE20_world=ee_world.tolist(),
+                actual_wrist_to_EE=wrist_to_EE.tolist(),errors=frame_errors,accepted=all(math.isfinite(v) and v<=1e-5 for v in frame_errors.values()))
+            if not all(math.isfinite(v) and v<=1e-5 for v in frame_errors.values()):raise RuntimeError('Native wrist/EE coordinate-frame mismatch; no assumed conversion')
+            yaw_delta=facing_delta(sdk_body['forward_world'],toward)
+            model=self.ref.human_table_reach_model()
+            self._row('ONE_FULL_SDK_BODY_SEED_BEFORE_ACCEPTANCE',original=before,faced_root=original_root.tolist(),sdk_controller_output=sdk_seed,
+                actual_sdk_root=sdk_root.tolist(),actual_sdk_body=sdk_body,actual_wrist_transform=wrist.tolist(),actual_wrist_to_EE=wrist_to_EE.tolist(),target_EE=target_EE.tolist(),body_motion_spec=dict(BODY_LEAN_SPEC))
+            planned_root,body_plan=plan_full_body_lean(np,original_root,sdk_root,yaw_delta,toward,target_EE,wrist_to_EE,model)
+            self._row('ONE_ANALYTIC_FULL_BODY_LEAN_PLAN',plan=body_plan)
+            if not body_plan['accepted']:raise RuntimeError('One authored body plan exceeds declared root or wrist/EE bounds')
+            offset=np.asarray(self.human.offset_transform_base)@np.linalg.inv(np.asarray(before['base']))@planned_root
+            self._apply(dict(before,joints=sdk_seed['joints'],offset=offset.tolist()));pose=_JointPose(w,self.human);self.follow_held();seed=self._state()
+            self.full_body_motion=True;self.body_reference_root=original_root;self.body_reference_feet=foot_centers(self.feet_face)
+            metrics=body_root_metrics(np,np.asarray(self.human.sim_obj.transformation),original_root,BODY_LEAN_SPEC['native_readback_tolerance'])
+            self._row('APPLIED_DECLARED_FULL_BODY_SEED',actual_seed=seed,actual_root=np.asarray(self.human.sim_obj.transformation).tolist(),root_metrics=metrics,body_plan=body_plan)
+            if not metrics['accepted'] or np.max(np.abs(np.asarray(seed['base'])-np.asarray(before['base'])))>1e-5:raise RuntimeError('Declared body seed violated fixed base anchor or root bounds')
             # One actual held spatial6D target; root/feet/facing/bend remain
             # unchanged independent gates, including the original3markers.
             fit=solve_held_rigid_fk(pose,groups,lambda:np.asarray(self.human.ee_transform(0))@self.attachment,self.target,iterations=80)
@@ -358,17 +434,32 @@ class HumanHeldTablePutdown:
                 face_torso_lean_radians=self.face_lean,endpoint_torso_lean_radians=lean,body=body,physical_floor_y=self.floor_y)
             if not endpoint['accepted'] or np.max(np.abs(np.asarray(end['base'])-np.asarray(before['base'])))>1e-4:raise RuntimeError('Held table endpoint pose/base/positive5degreebend gate failed')
             self.bend=end;self.feet_bend=_feet_geometry(self.human,self.names,self.floor_geometry)
+            foot_samples=[]
             for i in range(9):
                 state=self._interpolate(self.face,self.bend,i/8.,1.);self._apply(state);self.follow_held();feet=_feet_geometry(self.human,self.names,self.floor_geometry)
+                minima=foot_minima(feet);floor_pass=all(y>=self.floor_y-.005 for y in minima.values())
                 self._row('PAUSED_FIXED_NINE_BEND_PATH_SAMPLES',fraction=i/8.,feet=feet,body=body_forward_measurement(w,self.human,self.names),
-                    actual_object_transform=np.asarray(w.items[self.key].transformation).tolist())
-                self._verify_feet(feet)
+                    actual_object_transform=np.asarray(w.items[self.key].transformation).tolist(),absolute_floor_verified=floor_pass,authored_weight_shift=True,physical_footplant_validated=False)
+                if not floor_pass:raise RuntimeError('Declared full-body path sample failed unchanged floor gate')
+                self._verify_body_and_step(feet);foot_samples.append(feet)
+            self.lean_path_foot_bounds=face_path_foot_envelope(foot_samples)
+            self._row('DECLARED_WEIGHT_SHIFT_FOOT_PATH_ENVELOPE',path_foot_y_bounds=self.lean_path_foot_bounds,reverse_retract_uses_same_path=True,body_motion_spec=dict(BODY_LEAN_SPEC))
         except BaseException as failure:
             self._row('PAUSED_HELD_BEND_PLAN_FAILED',error=repr(failure),actual_state=self._state(),actual_object_transform=np.asarray(w.items[self.key].transformation).tolist(),fallback=False)
+            try:self.ref.capture('body_plan_failure_tick_%06d'%w.tick,record=False)
+            except BaseException as capture_error:self._row('BODY_PLAN_FAILURE_CAPTURE_ERROR',error=repr(capture_error),primary_error=repr(failure))
             raise
         finally:
             self._restore_planning(before,saved,'PAUSED_HELD_BEND_RESTORE_READBACK');self.follow_held()
             if float(w.sim.get_world_time())!=clock:raise RuntimeError('Paused held placement planning advanced native time')
+
+    def _verify_body_and_step(self,feet):
+        np=self.w.np;metrics=body_root_metrics(np,np.asarray(self.human.sim_obj.transformation),self.body_reference_root,BODY_LEAN_SPEC['native_readback_tolerance'])
+        current=foot_centers(feet);distance={side:float(np.linalg.norm((np.asarray(current[side])-np.asarray(self.body_reference_feet[side]))[[0,2]])) for side in current}
+        steps=all(d<=BODY_LEAN_SPEC['foot_xz_step_max_m']+BODY_LEAN_SPEC['native_readback_tolerance'] for d in distance.values())
+        self._row('ACTUAL_DECLARED_WEIGHT_SHIFT_BOUNDS',root_metrics=metrics,foot_reference_centers=self.body_reference_feet,foot_current_centers=current,
+            foot_xz_displacement_m=distance,foot_step_verified=steps,physical_footplant_or_force_validated=False)
+        if not metrics['accepted'] or not steps:raise RuntimeError('Declared full-body root or small foot-step bound failed')
 
     def _verify_feet(self,feet,face=False):
         try:
@@ -376,13 +467,16 @@ class HumanHeldTablePutdown:
             if face:
                 if not hasattr(self,'face_path_foot_bounds'):raise ValueError('Fixed FACE path envelope has not been measured')
                 bounds=self.face_path_foot_bounds
+            elif getattr(self,'full_body_motion',False):
+                if not hasattr(self,'lean_path_foot_bounds'):raise ValueError('Full-body fixed path envelope has not been measured')
+                bounds=self.lean_path_foot_bounds
             else:
                 a,b=foot_minima(self.feet_face),foot_minima(self.feet_bend)
                 bounds={side:[min(a[side],b[side]),max(a[side],b[side])] for side in current}
             predicates={side:dict(absolute_floor=value>=self.floor_y-.005,relative_lower=value>=bounds[side][0]-.02,
                 relative_upper=value<=bounds[side][1]+.04) for side,value in current.items()}
             accepted=all(all(row.values()) for row in predicates.values())
-            self._row('FOOT_ENVELOPE_BRANCHES',scope='FIXED_FACE_PATH' if face else 'UNCHANGED_BEND_RETRACT_ENDPOINTS',physical_floor_y=self.floor_y,
+            self._row('FOOT_ENVELOPE_BRANCHES',scope='FIXED_FACE_PATH' if face else 'FULLBODY_FIXED_PATH' if getattr(self,'full_body_motion',False) else 'UNCHANGED_BEND_RETRACT_ENDPOINTS',physical_floor_y=self.floor_y,
                 feet=feet,foot_minima=current,reference_y_bounds=bounds,absolute_floor_margin_m=.005,relative_lower_margin_m=.02,relative_upper_margin_m=.04,
                 predicates=predicates,accepted=accepted)
         except (KeyError,TypeError,ValueError) as error:
@@ -416,6 +510,7 @@ class HumanHeldTablePutdown:
         if not math.isfinite(anchor_error) or anchor_error>1e-4:raise RuntimeError('Human table-putdown moved fixed ground anchor')
         self._verify_feet(feet,face=self.stage=='FACE_TABLE')
         if self.stage!='FACE_TABLE':
+            if getattr(self,'full_body_motion',False):self._verify_body_and_step(feet)
             if not math.isfinite(cosine) or cosine<.85:raise RuntimeError('Human turned away from table before release/retraction completed')
         if self.stage=='FACE_TABLE' and elapsed+1e-9>=FACE_SECONDS:
             self._plan_lower();self.last_actual=native_pose_snapshot(self.human);self.stage='HELD_BEND_LOWER';self.stage_started=now;self.lower_started=now

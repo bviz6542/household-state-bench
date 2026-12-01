@@ -8,6 +8,15 @@ from household_state_bench.hygiene_actor_routes import (
 
 
 class CurrentActorRoutes(unittest.TestCase):
+    def test_transport_spine_assist_excludes_pelvis_and_legs(self):
+        from household_state_bench.hygiene_human_reach_v5 import transport_fit_groups
+        names={name:i for i,name in enumerate(('pelvis','spine1','spine2','spine3','left_collar','left_shoulder','left_elbow','left_wrist','left_hip','left_knee','left_foot'))}
+        reverse={v:k for k,v in names.items()}
+        human=NS(sim_obj=NS(get_link_num_joint_pos=lambda i:4,get_link_joint_pos_offset=lambda i:4*i,get_link_name=lambda i:reverse[i]))
+        groups=transport_fit_groups(human,names)
+        self.assertEqual([g['name'] for g in groups],['spine1','spine2','spine3','left_collar','left_shoulder','left_elbow','left_wrist'])
+        with self.assertRaises(ValueError):transport_fit_groups(human,{k:v for k,v in names.items() if k!='spine2'})
+
     def test_spot_motion_reads_just_one_actual_effector(self):
         calls=[]
         def ee(index):

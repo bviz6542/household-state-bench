@@ -10,7 +10,22 @@ from copy import deepcopy
 from .hygiene_reference import CONTROLS,standing_visual_feet_valid
 from .native_mesh_frames import native_rows
 
-HUMAN_REACH_PROFILE='hygiene_native_transport_seed_stable_care_v13'
+HUMAN_REACH_PROFILE='hygiene_native_transport_spine_care_v18'
+
+
+def transport_fit_groups(human,names,bilateral=False):
+    """The torso may bend for transport; pelvis/legs stay at the native seed.
+
+    The pinned humanoid's spine chain is above its pelvis and outside both foot
+    branches. Low basket placement must not be limited to a straight torso and
+    arm length. Standing care deliberately retains its separate arm-only fit.
+    """
+    from .native_family_pose import _arm_groups,_joint_groups
+    required=('spine1','spine2','spine3')
+    if any(name not in names for name in required):raise ValueError('Exact native three-spine chain required')
+    groups=_joint_groups(human,[names[name] for name in required])+_arm_groups(human,names,'left')
+    if bilateral:groups+=_arm_groups(human,names,'right')
+    return groups
 
 
 def side_proxy_minima(feet):
@@ -89,11 +104,10 @@ class HygieneHumanReachV5:
 
     def human_fit(self,target,measure=None,bilateral=False):
         from .hygiene_gestures import GesturePose
-        from .native_family_pose import _named_links,_arm_groups,_solve_fk
+        from .native_family_pose import _named_links,_solve_fk
         w,np=self.w,self.w.np;human=w.actor(1);pose=GesturePose(w);clock=float(w.sim.get_world_time())
         measure=measure or (lambda:np.asarray(human.ee_transform(0).translation,dtype=float))
-        groups=_arm_groups(human,_named_links(human),'left')
-        if bilateral:groups+=_arm_groups(human,_named_links(human),'right')
+        groups=transport_fit_groups(human,_named_links(human),bilateral)
         # These are the exact fields changed/rebound by the pinned reset,
         # calculate_stop_pose and calculate_reach_pose source; restore aliases.
         saved={k:getattr(self.walk,k) for k in ('obj_transform_offset','obj_transform_base','joint_pose','prev_orientation')}

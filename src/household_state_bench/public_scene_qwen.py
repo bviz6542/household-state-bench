@@ -10,6 +10,7 @@ from pathlib import Path
 import time
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 from .family_qwen_policy import SERVED_MODEL
 
@@ -108,6 +109,8 @@ class PublicSceneQwenClient:
             save(folder/'decision.json', result)
             return result
         except BaseException as error:
+            if isinstance(error, HTTPError):
+                (folder/'response_error_bytes.json').write_bytes(error.read())
             save(folder/'error.json', dict(error=repr(error), request_index=self.count,
                  wall_seconds=time.monotonic()-started, retry=False, output_repaired=False))
             raise

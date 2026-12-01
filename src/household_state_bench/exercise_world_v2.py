@@ -163,7 +163,7 @@ class ExerciseWorldV2:
             actor = self.actor(uid).sim_obj
             own.add(int(actor.object_id)); own.update(int(x) for x in getattr(actor, 'link_object_ids', {}))
         for zone, point in zones.items():
-            origin = self.mn.Vector3(float(point[0]), 3., float(point[2]))
+            origin = self.mn.Vector3(float(point[0]), float(self.layout['floor_y'])+1., float(point[2]))
             hits = self.sim.cast_ray(self.hs.geo.Ray(origin, self.mn.Vector3(0,-1,0))).hits
             hit = next((h for h in hits if int(h.object_id) not in own), None)
             row = dict(declared_point=list(point), ray_origin=list(origin), expected_kind='stage_floor',
@@ -171,7 +171,7 @@ class ExerciseWorldV2:
                        actual_point=None if hit is None else [float(x) for x in hit.point])
             rows[zone] = row
             self.write('initial_floor_binding.json', dict(status='PARTIAL', zones=rows, search=False))
-            if hit is None or int(hit.object_id) != -1:
+            if hit is None or int(hit.object_id) != -1 or abs(float(hit.point[1])-float(self.layout['floor_y'])) > .10:
                 raise RuntimeError('Declared single floor point is missing/blocked: '+zone)
             heights.append(float(hit.point[1])); self.layout['support_ids'][zone] = [int(hit.object_id)]
         if max(heights)-min(heights) > .015:

@@ -418,12 +418,25 @@ class LivingroomReference(FamilyReference):
         if uid!=1 or job['destination'] not in ('active_bag_slot','bag_waiting_slot','input_slot_0','input_slot_1'):return self.route(uid,target)
         w=self.w;clock=float(w.sim.get_world_time());object_target,_=self.transport_target(job);hand=(w.np.asarray(object_target)@w.np.r_[self.local_grip(job['key']),1.])[:3]
         model=self.human_table_reach_model();count=[0]
+        obstacles=[]
+        for name,obj in (('table',w.ready_table),('chair',w.chair)):
+            lo,hi=w.rotated_bounds(obj);position=w.np.asarray(obj.translation)
+            obstacles.append(dict(kind=name,native_id=int(obj.object_id),min_world=(lo+position).tolist(),max_world=(hi+position).tolist()))
+        w.append_evidence('human_table_access_candidates.jsonl',dict(tick=w.tick,native_time_seconds=clock,stage='GUARDED_ROUTE_CURRENT_GEOMETRY',object_id=job['key'],
+            current_actor_start_base=list(w.actor(uid).base_pos),target_hand=hand.tolist(),target_object_transform=w.np.asarray(object_target).tolist(),
+            chain_radius_m=model['chain_radius_m'],spine_horizontal_radius_m=model['spine1_horizontal_radius'],urdf_sha256=model['urdf_sha256'],
+            legacy_inflated_path_radius_m=.25,actual_added_obstacles=obstacles,path_validity_not_inferred=True))
         def guard(candidate):
             row=optimistic_human_table_reach(model,candidate,hand);count[0]+=1
             w.append_evidence('human_table_access_candidates.jsonl',dict(tick=w.tick,native_time_seconds=clock,stage='FINITE_NATIVE_CANDIDATE_NECESSARY_BOUND',
                 candidate_index=count[0],object_id=job['key'],destination=job['destination'],urdf_sha256=model['urdf_sha256'],**row))
             return row['accepted']
-        points=self.route(uid,target,candidate_guard=guard);selected=optimistic_human_table_reach(model,points[-1],hand)
+        try:points=self.route(uid,target,candidate_guard=guard)
+        except BaseException as error:
+            w.append_evidence('human_table_access_candidates.jsonl',dict(tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),stage='GUARDED_NATIVE_ROUTE_FAILED',
+                object_id=job['key'],error=repr(error),eligible_reach_candidate_checks=count[0],target_hand=hand.tolist(),actual_added_obstacles=obstacles,automatic_retry=False))
+            raise
+        selected=optimistic_human_table_reach(model,points[-1],hand)
         w.append_evidence('human_table_access_candidates.jsonl',dict(tick=w.tick,native_time_seconds=clock,stage='SELECTED_NATIVE_ROUTE_STAND',object_id=job['key'],
             destination=job['destination'],path=[p.tolist() for p in points],urdf_sha256=model['urdf_sha256'],**selected))
         self.require(selected['accepted'] and float(w.sim.get_world_time())==clock,'Guarded human table route target changed or advanced native time')

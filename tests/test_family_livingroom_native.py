@@ -25,6 +25,29 @@ def fixture():
 
 
 class LivingroomAdapterBoundaries(unittest.TestCase):
+    def test_common_visual_top_goal_all_bags_and_no_alternate_rule_fallback(self):
+        rule=json.loads((ROOT/'benchmark/scenarios/family_travel_livingroom_v3/layout.json').read_text(encoding='utf-8'))['slots']['bag_work']['packing_target_rule']
+        world=FamilyLivingroomWorld.__new__(FamilyLivingroomWorld);world.np=np
+        world.layout=dict(slots=dict(bag_work=dict(packing_target_rule=rule)))
+        bags=['backpack','suitcase','lunch_cooler','toiletry_bag']
+        world.items={bag:NS(translation=np.asarray([i,.3+i,-i]),lo=np.asarray([-.3,-.02*(i+1),-.2]),hi=np.asarray([.3,.10+.12*i,.2])) for i,bag in enumerate(bags)}
+        world.rotated_bounds=lambda obj:(obj.lo,obj.hi)
+        for bag in bags:
+            obj=world.items[bag];target=world.packing_target(bag);lo,hi=obj.lo+obj.translation,obj.hi+obj.translation
+            np.testing.assert_allclose(target,[hi[0]-.025,hi[1]+.02,(lo[2]+hi[2])/2])
+            self.assertGreater(target[1],hi[1]);self.assertNotAlmostEqual(target[1],lo[1]+min(.18,(hi[1]-lo[1])/2))
+        # Missing legacy/unknown/altered rules must not silently choose a new
+        # angle, bottom-relative height, per-bag target, or alternate threshold.
+        for altered in ({},dict(rule,y_from_visual_bottom='min(.18,visual_height/2)'),dict(rule,y_from_visual_top_m=.03),dict(rule,edge='world_x_min')):
+            world.layout['slots']['bag_work']['packing_target_rule']=altered
+            with self.assertRaises(ValueError):world.packing_target('lunch_cooler')
+        world.layout['slots']['bag_work']['packing_target_rule']=rule
+        world.items['backpack'].hi[0]=float('nan')
+        with self.assertRaises(ValueError):world.packing_target('backpack')
+        ref,job,human,gm,clock=self.fake_hold();evidence=ref.hold_evidence(job)
+        self.assertEqual(evidence['goal_semantics'],'VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE')
+        self.assertEqual(ref.evidence_rows[-1]['goal_semantics'],evidence['goal_semantics'])
+
     def test_failure_result_preserves_primary_error_with_numpy_job_target(self):
         with fixture() as path:
             world=FamilyLivingroomWorld.__new__(FamilyLivingroomWorld);world.out=path;world.tick=4;world.sim=NS(get_world_time=lambda:.4)

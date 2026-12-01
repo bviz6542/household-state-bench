@@ -20,7 +20,8 @@ from .native_family_world import FamilyWorld
 from .native_family_reference import FamilyReference
 from .family_workflow import BAG_MEMBERS
 
-VERSION='family_livingroom_table10_static_hold_v3_r2_native_readback'
+VERSION='family_livingroom_table10_static_hold_v3_r3_visual_top_proxy'
+GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
 STATIC_POSE_TOLERANCE=1e-5
 LAYOUT='benchmark/scenarios/family_travel_livingroom_v3/layout.json'
 NATIVE_SOURCE_FILES=(
@@ -217,9 +218,18 @@ class FamilyLivingroomWorld(FamilyWorld):
         return self.mn.Matrix4.from_(rotation.to_matrix(),self.mn.Vector3(point))
 
     def packing_target(self,bag):
+        # One common authored interaction proxy for every bag, not a measured
+        # physical opening/interior. Missing/legacy/alternate rules never fall
+        # back to a lower target or a different per-bag height.
+        rule=self.layout['slots']['bag_work']['packing_target_rule']
+        allowed=dict(reference='current_visual_AABB',edge='world_x_max',edge_inset_m=.025,
+            y_from_visual_top_m=.02,z='world_z_center',semantic='authored_packing_interaction_proxy_not_verified_opening')
+        if set(rule)!=set(allowed)|{'source'} or any(rule[k]!=v for k,v in allowed.items()) or not isinstance(rule['source'],str) or not rule['source'].strip():
+            raise ValueError('Only the declared common visual-top packing proxy rule is supported')
         obj=self.items[bag];lo,hi=self.rotated_bounds(obj);p=self.np.asarray(obj.translation,dtype=float)
         lo,hi=lo+p,hi+p
-        return self.np.asarray([hi[0]-.025,lo[1]+min(.18,(hi[1]-lo[1])/2),(lo[2]+hi[2])/2])
+        if not self.np.isfinite(lo).all() or not self.np.isfinite(hi).all() or self.np.any(hi<=lo):raise ValueError('Current finite positive visual bounds required')
+        return self.np.asarray([hi[0]-rule['edge_inset_m'],hi[1]+rule['y_from_visual_top_m'],(lo[2]+hi[2])/2])
 
     def layout_audit(self):
         rows={}
@@ -354,12 +364,12 @@ class LivingroomReference(FamilyReference):
             expected_item_native_id=self.initial_ids[key],expected_bag_native_id=self.initial_ids[bag],work_support_native_id=support_id,
             bag_supported=support,actual_bag_transform=bag_transform,actual_ee_world=hands,bag_target_world=target,hand_error_m=hand_error,
             pose_audit=audit,actual_native_pose=current,static_reference_id=job.get('static_reference_id'),static_comparison=comparison,
-            subpredicates=gates,measurement_errors=errors,accepted=all(gates.values()),drift_correction_applied=False)
+            subpredicates=gates,measurement_errors=errors,accepted=all(gates.values()),drift_correction_applied=False,goal_semantics=GOAL_SEMANTICS)
         w.append_evidence('static_hold_measurements.jsonl',row)
         self.require(all(gates.values()),'Current seated static pose/hand-in-bag/support failed; persisted subpredicates')
         return self.evidence(key,bag_id=bag,bag_native_id=bag_id,work_pose_valid=gates['pose_fit'],seated_pose_verified=gates['pose_fit'],
             static_hold_verified=gates['static_pose'],hold_interval_verified=gates['static_pose'],bag_released_at_table=support,grasp_verified=held and gates['grasp_native_id'],
-            hand_in_bag_verified=gates['hand_in_bag'],measured_hand_error_m=hand_error,pose_audit=audit)
+            hand_in_bag_verified=gates['hand_in_bag'],measured_hand_error_m=hand_error,pose_audit=audit,goal_semantics=GOAL_SEMANTICS)
 
     def snapshot_static_reference(self,job):
         w=self.w;pose=job['pose'];snapshot=native_pose_snapshot(w.actor(1));validation=compare_native_pose(snapshot,snapshot)

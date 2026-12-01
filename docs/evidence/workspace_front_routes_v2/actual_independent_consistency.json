@@ -1,0 +1,214 @@
+{
+  "kind": "workspace_front_routes_v2_actual_independent_consistency_v1",
+  "status": "EVIDENCE_CONSISTENT_BLOCKED_FRONT_POINT_GATES",
+  "created_utc": "2026-12-01T01:29:55.154733+00:00",
+  "scope": "NEW87 actual-v2 evidence only; no old actual/source/CPU audit rerun",
+  "actual_result_status": "COMPLETE_WITH_BLOCKED_POINTS",
+  "task_success": false,
+  "native_ready": false,
+  "plan_sha256": "08dac31705bb8c7f4897e00050a48e6754e738dbc85122ce00c959e2d6f42ef6",
+  "operator_sha256": "8cd4c01d231f5bf125648f807578f60ac3a379fbc6b039942b904491d49ac17b",
+  "contract_sha256": "e0167bf9b479f17dce5d8613cde7cd3e95d59b707ca6df35d4244bb5bac5e532",
+  "final_plan_review_sha256": "9347a6894651c82b08c30f57299b5849857324ae9bfea16c0ee2ce744009dcb9",
+  "source_control_links": {
+    "source18_and_constructor_copy3_task_snapshot_hashes_match_plan": true,
+    "output_source_snapshot20_matches_old17_plus_copy3": true,
+    "runtime_and_external_bytes_not_reopened_here": true,
+    "source_readiness_is_not_task_success": true
+  },
+  "execution": {
+    "parent_pid": 3916272,
+    "native_pid": 3916285,
+    "owned_native_wait_returncode": 0,
+    "both_PIDs_absent_at_observation": true,
+    "exit_observed_unix": 1796088397.31748,
+    "shared_flock_reported": "AVAILABLE_AT_OBSERVATION",
+    "owned_environment_closed": true,
+    "close_attempted": true,
+    "seed": 104720004,
+    "seed_disposition": "CONSUMED_BY_ONE_OBSERVED_ENV_CONSTRUCTION",
+    "ledger_records_preserved": [
+      "RESERVED_BEFORE_POPEN_NOT_PROOF_OF_ENV_INITIALIZATION",
+      "RESERVED_BEFORE_ENV_NOT_INIT_PROOF"
+    ],
+    "workspace_constructor_calls": 1,
+    "environment_constructor_calls": 1,
+    "initial_actor_placements": "SOURCE_CONSTRUCTOR_PATH_COMPLETED_INITIAL_PLACEMENTS_OCCURRED",
+    "query_explicit_step_calls": 0,
+    "model_calls": 0,
+    "pose_fits": 0
+  },
+  "route_measurements": {
+    "actor": "human",
+    "start_snap_calls": 1,
+    "endpoint_snap_calls": 5,
+    "rows": [
+      {
+        "kind": "prepare_laptop",
+        "station": "old_desk",
+        "saved_xz_error_m": 6.408691444192982e-08,
+        "independently_recomputed_xz_error_m": 6.408691444192982e-08,
+        "tolerance_m": 0.04,
+        "gate_pass": true,
+        "path_status": "PATH_FOUND",
+        "geodesic_distance": 0.0
+      },
+      {
+        "kind": "install_keyboard",
+        "station": "new_desk",
+        "saved_xz_error_m": 0.7723489671098636,
+        "independently_recomputed_xz_error_m": 0.7723489671098636,
+        "tolerance_m": 0.04,
+        "gate_pass": false,
+        "path_status": "NOT_ATTEMPTED_FRONT_SNAP_GATE",
+        "geodesic_distance": null
+      },
+      {
+        "kind": "install_mouse",
+        "station": "new_desk",
+        "saved_xz_error_m": 0.44807381652832184,
+        "independently_recomputed_xz_error_m": 0.4480738165283219,
+        "tolerance_m": 0.04,
+        "gate_pass": false,
+        "path_status": "NOT_ATTEMPTED_FRONT_SNAP_GATE",
+        "geodesic_distance": null
+      },
+      {
+        "kind": "configure_laptop",
+        "station": "new_desk",
+        "saved_xz_error_m": 0.23332860274504363,
+        "independently_recomputed_xz_error_m": 0.23332860274504366,
+        "tolerance_m": 0.04,
+        "gate_pass": false,
+        "path_status": "NOT_ATTEMPTED_FRONT_SNAP_GATE",
+        "geodesic_distance": null
+      },
+      {
+        "kind": "typing",
+        "station": "new_desk",
+        "saved_xz_error_m": 0.23332860274504363,
+        "independently_recomputed_xz_error_m": 0.23332860274504366,
+        "tolerance_m": 0.04,
+        "gate_pass": false,
+        "path_status": "NOT_ATTEMPTED_FRONT_SNAP_GATE",
+        "geodesic_distance": null
+      }
+    ],
+    "path_found_rows": 1,
+    "blocked_front_point_rows": 4,
+    "nontrivial_path_found_rows": 0,
+    "interpretation": "prepare_laptop has identical start/end and 0m geodesic path. Four new-desk front points exceed the fixed .04m XZ snap gate; their path queries were not attempted, so they are not NO_PATH or disconnection observations."
+  },
+  "query_phase_invariance": {
+    "raw_before_after_bytes_equal": true,
+    "before_sha256": "cdc0e0eb4b1f1b7c5d7248e5c9fba9836e74c8b52ec785e4819e0a6e9e6aad6a",
+    "after_sha256": "cdc0e0eb4b1f1b7c5d7248e5c9fba9836e74c8b52ec785e4819e0a6e9e6aad6a",
+    "recorded_JSON_equal": true,
+    "unchanged_observed_fields": [
+      "native_time",
+      "tick",
+      "objects",
+      "actors",
+      "workflow",
+      "events",
+      "work_samples",
+      "pose_records",
+      "jobs",
+      "frames"
+    ],
+    "time_before_after": [
+      0.0,
+      0.0
+    ],
+    "tick_before_after": [
+      0,
+      0
+    ],
+    "frames_before_after": [
+      0,
+      0
+    ],
+    "workflow_work_or_claims_or_jobs": false,
+    "scope_limit": "Observed actor root/base/joints/grasp, object transforms, workflow/jobs/events/pose records and clock are identical across the query phase. Initial constructor placements precede this baseline; this is not an assertion that Env construction or the whole simulator had no internal changes."
+  },
+  "navmesh_evidence": {
+    "save_calls": 1,
+    "save_returned": true,
+    "size_bytes": 26484,
+    "sha256": "62bdf24b644cd40e9be655d362353760e1319081d0dfd09ce728af9ce80f727f",
+    "settings_measured_fields": 17,
+    "override_disagreements": [],
+    "complete_runtime_settings_reconstruction_claimed": false,
+    "SDK_files_match_plan3": true,
+    "SDK_C_descriptors_checked": 7,
+    "SDKpreflight_Env0_is_preconstruction_stage_only": true,
+    "native_navmesh_reloaded_or_requeried_here": false
+  },
+  "world_close_bookkeeping": {
+    "output_status": "SETUP_ONLY",
+    "success": false,
+    "tick": 0,
+    "video_frames": 0,
+    "completed_work": [],
+    "current_native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "all_four_current_objects_unheld_on_old_desk": true,
+    "note": "SETUP_ONLY is the unchanged WorkspaceWorld.close bookkeeping. The dedicated native_child diagnostic result is the route-measurement authority; neither result claims task completion."
+  },
+  "transport": {
+    "verification_path": "build/workspace_front_routes_operator_v2/actual_PC_verification.json",
+    "verification_sha256": "8d5cc0a4a0e3d87336cd4243d51eb97c6d23575ae2ed5b0efd6417438447adc5",
+    "reported_status": "CRC_ALL87SHA_PASS",
+    "archive_sha256": "40051ddf4d2da7a29fa8c56b68405f7fabe8e6d81140f7f4219791d710a71203",
+    "archive_bytes": 650402,
+    "payload_files": 87,
+    "CRC_and_extraction_repeated": false
+  },
+  "evidence_sha256": {
+    "operator/prospective_plan.json": "08dac31705bb8c7f4897e00050a48e6754e738dbc85122ce00c959e2d6f42ef6",
+    "operator/operator_contract.json": "e0167bf9b479f17dce5d8613cde7cd3e95d59b707ca6df35d4244bb5bac5e532",
+    "operator/manual_parent.py": "8cd4c01d231f5bf125648f807578f60ac3a379fbc6b039942b904491d49ac17b",
+    "operator/final_plan_review.json": "9347a6894651c82b08c30f57299b5849857324ae9bfea16c0ee2ce744009dcb9",
+    "operator/parent_source_review.json": "6473ed15134bcee043c00ec86760e27eb5678d8e34252419b5f89ae3445f2335",
+    "operator/probe_source_review.json": "3ca5f76a5e8a773cf6599411efd079e809a0d93b3d3c051468eb0bcd258d9524",
+    "operator/native_child/result.json": "bd35ba8098ca0600ed597799b31551edacb212cd8dbe5d7694dc34b408f92b28",
+    "operator/native_child/routes.json": "97a67e25a241adf97013b573a2a8214cfc84952723583eac961de7bff1cfb04e",
+    "operator/native_child/before.json": "cdc0e0eb4b1f1b7c5d7248e5c9fba9836e74c8b52ec785e4819e0a6e9e6aad6a",
+    "operator/native_child/after.json": "cdc0e0eb4b1f1b7c5d7248e5c9fba9836e74c8b52ec785e4819e0a6e9e6aad6a",
+    "operator/native_child/navmesh_settings.json": "dfae8f5a85ab31a6600a88359fbaa733cbe171512201b885e567a61b0e7fad52",
+    "operator/native_child/navmesh_export.json": "b0ae96d2cc4f7a4e75ab597bf8bd7ffba2b19cfb2c8aabaa88f5ab2215539367",
+    "operator/native_child/sdk_preflight.json": "d4496827a5d9ba236f789b3b654b9ae137dba9b0361ac288d9cdd109bc4d03a0",
+    "operator/launch.json": "b96493e419118be0da3e04025b319bf6211f2a09401709dc27624def348face2",
+    "operator/parent_control.json": "41fbec0dd2f774ae866bf2c20ea23595ed583cbcc80e63405a46fe680fd4ea6f",
+    "operator/owned_exit.json": "465ce31e8ca3c5b55941ce5485de4d528c88e17386a7a95b519b47ac8ebfcf7a",
+    "operator/root_exit_observation.json": "cda16f4f705840b66a26ccb6b7b3473ef04c99abb7d6ffc7e435abbd77767440",
+    "seed_ledgers/global_seed_104720004.json": "eb9c44e80289058f8d533481b895b49cc98ba0a252006e770788f3d3444491aa",
+    "seed_ledgers/task_seed_104720004.json": "5b121d7b0bf0140387d6026415274deb20c4a02ea3403c9f7e3b52c5754a0a6d",
+    "output/result.json": "ed97ae4d066ebc685657ec1179a7376338d26de4f9df4eb5c4be4a3ef407649a"
+  },
+  "findings": [],
+  "limits": [
+    "The four fixed front-point gates failed in this one unchanged layout/seed; no alternative point, heading/radius search or path query for those rejected points was run. This does not establish task/scene infeasibility.",
+    "No new pose fit, work ACK, completed task, model inference or full-reference video exists in this diagnostic. Process returncode0 means the bounded diagnostic completed with preserved negative measurements.",
+    "Raw before/after equality is for the saved observed query-phase state. The saved navmesh and settings are not proof of collision-free humanoid traversal, hand reach or all-route success.",
+    "Actual resource/FD/exit statements are linked recorded observations; this PC review did not scan processes or acquire a kernel lock."
+  ],
+  "supporting_second_look": {
+    "reviewer": "exercise_input_gate_review",
+    "result": "All five saved gate flags agree with coordinate arithmetic; no binding or interpretation blocker found.",
+    "activity": "JSON reads and arithmetic only"
+  },
+  "activity": {
+    "new_actual_JSON_and_hash_links_only": true,
+    "author_tests_or_old_audits": 0,
+    "SDK_native_or_model_calls": 0,
+    "SSH": 0,
+    "fcntl_calls": 0,
+    "source_edits": 0,
+    "CRC_repeated": 0
+  }
+}

@@ -40,11 +40,12 @@ class DinnerWorkerAuditTests(unittest.TestCase):
         write(sample/'decision.json',dict(image_groups=3))
         return out
 
-    def audit(self,out):
+    def audit(self,out,expected_version='v2',result_version='v2',model_calls=1):
         module=ModuleType('imageio.v2');module.get_reader=lambda path:Reader()
         parent=ModuleType('imageio');parent.v2=module
         with patch.dict(sys.modules,{'imageio':parent,'imageio.v2':module}):
-            return worker.audit_model_episode(out,dict(model_calls=1,frames=2,optimizer_steps=0),{'source_sha256':{}})
+            return worker.audit_model_episode(out,dict(model_calls=model_calls,frames=2,optimizer_steps=0,protocol_version=result_version),
+                {'source_sha256':{},'protocol_version':expected_version})
 
     def test_actual_four_source_field_and_recorded_response_are_required(self):
         result=self.audit(self.fixture())
@@ -56,6 +57,17 @@ class DinnerWorkerAuditTests(unittest.TestCase):
         result=self.audit(self.fixture(missing_response=True))
         self.assertEqual(result['status'],'FAIL')
         self.assertFalse(result['checks']['verified_responses_match_decisions'])
+
+    def test_actual_result_must_match_frozen_input_version(self):
+        with self.assertRaisesRegex(ValueError,'frozen native protocol'):
+            self.audit(self.fixture(),expected_version='v3',result_version='v2')
+
+    def test_zero_responses_cannot_produce_native_v3_input_proof_pass(self):
+        out=self.fixture();(out/'model_decisions.json').write_text('[]',encoding='utf-8')
+        audit=self.audit(out,expected_version='v3',result_version='v3',model_calls=0)
+        proof=json.loads((out/'native_v3_first_final_input_proof.json').read_text(encoding='utf-8'))
+        self.assertEqual(proof['status'],'FAIL');self.assertEqual(proof['samples'],[])
+        self.assertEqual(audit['status'],'FAIL')
 
 
 if __name__=='__main__':unittest.main()

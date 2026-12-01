@@ -158,3 +158,10 @@ measured floor; lateral travel, other surfaces and deeper penetration remain
 blocked. Every such landing contact is counted separately in the sweep log.
 This is an explicit Place-contact contract, not proof of contact forces or a
 continuous swept volume. No native successful complete reference is claimed yet.
+
+R24's actual Cartesian lowering reached micrometre hand residuals, but the due
+0.8s native phase evaluated just below1.0 after floating subtraction. That
+incorrectly disabled its declared final support-contact branch. The next source
+uses a1ns clock comparison before clamping a due phase to1.0; geometric contact,
+FK and destination tolerances are unchanged. Its failed32.696s recording stays
+failed, and the full raw PNGs remain preserved on the server.

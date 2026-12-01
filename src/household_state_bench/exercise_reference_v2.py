@@ -65,6 +65,14 @@ def current_human_camera_target(base_position,hand_position):
     return result
 
 
+def native_phase_fraction(elapsed,duration):
+    """Recognize a due native phase despite sub-nanosecond float subtraction."""
+    if not math.isfinite(elapsed)or not math.isfinite(duration)or duration<=0:
+        raise ValueError('Finite elapsed time and positive phase duration required')
+    if elapsed>=duration-1e-9:return 1.
+    return min(1.,max(0.,elapsed/duration))
+
+
 class ExerciseReferenceV2:
     def __init__(self, world, private_policy='block_first', max_seconds=240.):
         self.w, self.flow = world, ExerciseWorkflowV2(private_policy)
@@ -310,7 +318,7 @@ class ExerciseReferenceV2:
                 landing_contacts+=sum(1 for h in relevant if arriving_contact(h))
                 blocking=[h for h in relevant if not departing_contact(h) and not arriving_contact(h)]
                 if blocking:
-                    self.event('bar_sweep_blocked',start=start.tolist(),end=end.tolist(),hits=[dict(id=int(h.object_id),distance=float(h.ray_distance),point=list(h.point)) for h in blocking],departure_zone=departure_zone)
+                    self.event('bar_sweep_blocked',start=start.tolist(),end=end.tolist(),hits=[dict(id=int(h.object_id),distance=float(h.ray_distance),point=list(h.point)) for h in blocking],departure_zone=departure_zone,landing_zone=landing_zone)
                 self.require(not blocking,'Full2.2m carried bar sampled sweep obstructed; no route/size fallback')
         self.transport_rows.append({'tick':w.tick,'object_id':key,'retained_shaft_length_m':2.2,
             'subdivisions':8,'sample_points':len(points),'actual_native_rays':rays,'obstruction':False,
@@ -441,7 +449,7 @@ class ExerciseReferenceV2:
     def advance_bar_release(self,job):
         """Keep the bar clear while aligning, then lower vertically via actual FK."""
         w,np=self.w,self.w.np
-        u=min(1.,max(0.,(float(w.sim.get_world_time())-job['release_started'])/.8));v=u*u*(3.-2.*u)
+        u=native_phase_fraction(float(w.sim.get_world_time())-job['release_started'],.8);v=u*u*(3.-2.*u)
         left,right=job['release_from'],job['release_to']
         qa=w.mn.Quaternion.from_matrix(left.rotation());qb=w.mn.Quaternion.from_matrix(right.rotation())
         values=quaternion_slerp_xyzw(list(qa.vector)+[qa.scalar],list(qb.vector)+[qb.scalar],v)
@@ -449,7 +457,10 @@ class ExerciseReferenceV2:
         body=w.mn.Matrix4.from_(q.to_matrix(),left.translation*(1-v)+right.translation*v)
         ee=body@w.native_matrix(rigid_inverse(job['attachment'].K).tolist())
         arm=self.robot_arm_target(np.asarray(ee.translation),np.asarray(ee.rotation()),precise=True)
-        self.set_robot_arm(arm['end']);job['release_fraction']=u;self.held_update(0,'barbell',job)
+        self.set_robot_arm(arm['end']);job['release_fraction']=u
+        self.event('native_bar_cartesian_release_attempt',phase=job['phase'],fraction=u,
+            intended_body=w.matrix_rows(body),final_vertical_landing_enabled=job['phase']=='bar_lower_vertical' and u==1.)
+        self.held_update(0,'barbell',job)
         self.event('native_bar_cartesian_release',phase=job['phase'],fraction=u,
             intended_body=w.matrix_rows(body),actual_object=w.object_packet('barbell'))
         if u<1.:return

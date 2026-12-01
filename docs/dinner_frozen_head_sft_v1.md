@@ -1,5 +1,9 @@
 # Dinner: a small frozen-Qwen imitation prototype
 
+> Historical exploratory experiment, outside the current benchmark and
+> inference-only improvement scope. These are learned-head results, not the
+> behavior of the unmodified Qwen27B. See [current scope](research_scope.md).
+
 Three real native scripted-teacher episodes completed before training. Each
 uses the same v3 observations, twelve actions, 64-choice/500-native-second
 budgets, one-second WAIT, cameras, skills and human FSM as the neural pilots.

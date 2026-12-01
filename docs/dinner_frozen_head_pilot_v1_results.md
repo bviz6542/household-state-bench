@@ -1,5 +1,9 @@
 # Dinner: imitation completes the training condition, then fails to recover
 
+> Historical exploratory experiment, outside the current benchmark and
+> inference-only improvement scope. Do not attribute these learned-head
+> outcomes to unmodified Qwen27B. See [current scope](research_scope.md).
+
 The frozen-Qwen action head completed its policy01 native task in eight actual
 neural queries. In the heldout authored policy03 example it ended at the same
 64-choice limit, repeating rejected actions. Both were live closed-loop runs,

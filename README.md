@@ -1,5 +1,11 @@
 # Household State Bench
 
+**Current objective:** benchmark unmodified pretrained VLMs, diagnose their
+collaboration failures, and improve observation/memory/planning at inference
+time without SFT/RL or weight training. See [research scope](docs/research_scope.md)
+and the [original-Qwen27B presentation summary](docs/class_presentation_summary.ko.md).
+Earlier learned-head experiments remain historical exploratory records.
+
 A visual human–robot collaboration benchmark under development. Task goals,
 resources and human-policy variations are being aligned for Qwen evaluation.
 The current family-trip definition is a four-bag packing workflow with human

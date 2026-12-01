@@ -1,5 +1,11 @@
 # Project working rules
 
+- Follow the current [research scope](docs/research_scope.md): benchmark and
+  diagnose unmodified pretrained VLMs, then improve inference without SFT/RL/
+  LoRA or learned-head training. Existing training experiments are historical
+  and excluded from the main presentation. The user's newer scope overrides
+  earlier training authorization.
+
 - Read `docs/task_authoring_rules.md`, `docs/visualization_rules.md`,
   `docs/family_inference_protocol.md`, and `docs/templates/task_checklist.json`.
   The versioned family scenario is a worked structural example, not a mandate

@@ -1,0 +1,71 @@
+{
+  "status": "AUTHOR_CPU_READY",
+  "source_map_path": "build/family_livingroom_r19/private_policy_source_map_v19.json",
+  "source_map_sha256": "72cea4d976fee9f45a6f7efe4459d5b5e3f9c124c6be7aec04a5fb2e4b4ee46b",
+  "behavior_source_sha256": {
+    "src/household_state_bench/family_livingroom_workflow.py": "abb79854acf8acb67a1b5811f37bf14a9b28c8852d92ce4a5a71b7ebe8049109",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a"
+  },
+  "unchanged_body_source_sha256": {
+    "scripts/run_family_livingroom_reference.py": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+    "src/household_state_bench/native_family_livingroom.py": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+    "src/household_state_bench/native_family_livingroom_putdown.py": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+    "src/household_state_bench/native_family_reference.py": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0"
+  },
+  "unchanged_public_source_sha256": {
+    "src/household_state_bench/family_livingroom_inputs.py": "38dc3e6da24409d346a0b37ff73c5c31847f894c9aa65e36fc44f1329654bf6c",
+    "scripts/prepare_family_livingroom_protocol.py": "69eef46a2210cf6a51cb1d537e9fad67db8684e9f930a7d13c82bc5f321a37c4",
+    "benchmark/scenarios/family_travel_livingroom_v3/inference_protocol.json": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/inference_protocol.json": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935"
+  },
+  "unchanged_legacy_source_sha256": {
+    "src/household_state_bench/family_workflow.py": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7"
+  },
+  "test_source_sha256": {
+    "tests/test_family_livingroom_workflow.py": "316b8321e622de8ddefca2004346267f58658def59a02e8ea6f22054ed065c1f"
+  },
+  "source_delta_vs_frozen_R18": [
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+    "src/household_state_bench/family_livingroom_workflow.py"
+  ],
+  "policy": "private_priority_05",
+  "selection_scope": "NEW_DEVELOPMENT_REFERENCE_CONDITION_SELECTED_AFTER_PRESERVED_PRIVATE04_FULL18_RUNTIME_ERROR",
+  "semantic_delta": "05 inherits04 allwaitingpromotionsdeferRobot. Additionally private selector skips SupplyBag\u2192activework while CURRENT waiting slot reserved/occupied. Uniformall4; roomsource\u2192waiting remains preferred/legal. Original01-04 unchanged, enabled/directclaim/ACK/robot/public/body gates unchanged.",
+  "changed_methods": [
+    "private_next_step"
+  ],
+  "catalog_delta": "Only fifthrowadded; firstfour+othermetadata unchanged, packagedexact.",
+  "validation": {
+    "tests": 2,
+    "seconds": 0.017,
+    "returncode": 0,
+    "tool_chunk_id": "f64f2c",
+    "old_tests_repeated": 0,
+    "scope": "All4bag queues reserved+released, source\u2192waiting/noqueue positive anddirecthumanclaim legal;04 unchanged sample; purecooperative12Pack4bagcomplete robotpromotion>0/human0; privacy.",
+    "synthetic_adapter_attestations": true,
+    "actual_Habitat_validated": false
+  },
+  "global_native_ready": false,
+  "known_limit": "Observed waiting pregrasp and source-to-work body-cap failures retained. Thisrolepreference isnotphysicsrepair, failurefallback, uniqueoptimalGT, humanalone05 or efficiencygain.",
+  "next_execution": {
+    "reference": "reference19",
+    "candidate_seed": 106040013,
+    "private_policy": "private_priority_05",
+    "seed_reserved": false,
+    "new_short": false,
+    "prerequisite": "ROOT explicitunchangedR17body4/posefunctionscope actualclosedproof; no oldwholefullsuccess transfer."
+  },
+  "execution": {
+    "Env": 0,
+    "SDK": 0,
+    "SSH": 0,
+    "model": 0,
+    "training": 0,
+    "stage": 0,
+    "freeze": 0,
+    "Popen": 0
+  },
+  "independent_peer": "SOLEbenchmark_runtime pending; authornotselfapprove."
+}

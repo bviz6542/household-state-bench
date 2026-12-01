@@ -1,0 +1,27 @@
+{
+  "status": "ROOT_FULL_ONLY_OPERATOR_SOURCE_PASS",
+  "operator_source_sha256": {
+    "prepare_packet_v19.py": "f4227774e8eca86e7093984133fb33d0e9730412da98a1da201caaba2679e97f",
+    "stage_and_freeze_v19.py": "7c9df75d4ea59a5f55e644b9298b5b92de66fb68e9291f35470253b520253c7b",
+    "freeze_full_v19.py": "5f3348bdbc079842acfee5b56d52a9449d6a48ffaa47cd8947fcbd20073fcd06",
+    "manual_launch_reference_v19.py": "81439e9905898430e51f65d32cc3bf5e34cc02bdc9361df77abecf00516bd11a",
+    "export_closed_case_v19.py": "75402e9f06afa0f39539209e0ec7d8250122f7a65025c5cea260589510f86637"
+  },
+  "operator_author_sha256": "422f888c993860639d69b3ea42ca8e71dd8cfd6e23a5541531bbd193d14bc69c",
+  "operator_peer_sha256": "2e12d273b214fd2a73ea4f9961acf1dabfe9709bfa9968d47419be9905b5ff7f",
+  "behavioral_ROOT_sha256": "0187325db563efd06f875093f2b4c5cd3a2f6f225c058518223396129db7b4c3",
+  "packet_sha256": "b2b9ac4d71bac0677191b0dac356bfd43a99f5f284bcaa6ed3fe7f693f088026",
+  "ROOT_changed_family_tests": 107,
+  "ROOT_test_log_sha256": "d75bcb5c2ed58c9f69e5f2a606574588b31ad46e69d14b5ad503c7a9bf298203",
+  "review": [
+    "Full-only fresh source_v19/reference19/private05/106040013; packet delta3 and body4/11 unchanged.",
+    "Current-queue-first PRIVATE reference preference only; original01-04, public33 and native capabilities unchanged. Both human pickup/placement errors remain unsupported, global native_ready=false.",
+    "CPU freeze validates old closed pose FUNCTION scope and exact component/math controls; no new short/model or old task success transfer.",
+    "Manual parent lock and owner/GPU0 admission retained. Known parent-close child-reacquire gap fail-closed, no automatic retry or unrelated signal.",
+    "Closed exporter preserves ERROR/PID absence/cleanup. All old failed seeds/raw/source remain immutable."
+  ],
+  "production_edits": 0,
+  "operators_executed_here": 0,
+  "Env": 0,
+  "model": 0
+}

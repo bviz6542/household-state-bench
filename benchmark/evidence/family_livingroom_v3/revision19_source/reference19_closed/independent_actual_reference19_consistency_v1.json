@@ -1,0 +1,261 @@
+{
+  "status": "EVIDENCE_CONSISTENT_CURRENT_TERMINAL_AND_OWNED_CLOSE_PASS",
+  "scope": "NEW R19 scripted-reference/private05 current semantic terminal plus actual owned close. Raw pending-close status is preserved; no model or all-action readiness result.",
+  "case": {
+    "pid": 946156,
+    "seed": 106040013,
+    "Env_initializations": 1,
+    "tick": 3184,
+    "native_seconds": 318.4000000000075,
+    "frames": 3185,
+    "model_calls": 0,
+    "raw_status_unchanged": "CURRENT_TERMINAL_PENDING_OWNED_CLOSE",
+    "raw_error": null
+  },
+  "closure_authority": {
+    "environment_close_called": true,
+    "environment_close_error": null,
+    "actual_process_absent": true,
+    "same_plan_launch_export_exit": true,
+    "pending_close_raw_record_not_rewritten": true,
+    "signals_to_other_processes": 0
+  },
+  "links": {
+    "plan_sha256": "180bde64c444fb3914cdcf690a20080d351bc785c308f99f550655c0dca4fa19",
+    "behavior3_sha256": {
+      "src/household_state_bench/family_livingroom_workflow.py": "abb79854acf8acb67a1b5811f37bf14a9b28c8852d92ce4a5a71b7ebe8049109",
+      "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a",
+      "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a"
+    },
+    "unchanged_body4_sha256": {
+      "scripts/run_family_livingroom_reference.py": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+      "src/household_state_bench/native_family_livingroom.py": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+      "src/household_state_bench/native_family_livingroom_putdown.py": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+      "src/household_state_bench/native_family_reference.py": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0"
+    },
+    "private_policy_plan_and_actual": "private_priority_05",
+    "actual_body_VERSION_remains_R17": true,
+    "existing_extractor_output_sha256": "a27594b200e20280ce9f00c5c4d8a2c6b93b4da66a88211bb82c1d020823bc7d",
+    "extractor_rerun": false
+  },
+  "transport_reused": {
+    "receipt_sha256": "1142dc135826a4790a0af3d7b2d408fc38109766cc209f5174c16a9b88a3174f",
+    "archive_sha256": "690c84b930f3802e3f095312b15f5f5360442be3d60220062094a5389278fe9c",
+    "archive_bytes": 145605558,
+    "files": 323,
+    "previous_CPU_decode_frames": 3185,
+    "video_sha256": "af3768bd491c4a6df1efaf24b1f0190244fa9fdeb70d26281d40a13a64e8b06a",
+    "CRC_SHA_decode_repeated": false
+  },
+  "current_terminal": {
+    "bags": [
+      {
+        "bag": "backpack",
+        "native_id": 373,
+        "member_object_ids": [
+          "crayons",
+          "handheld_game",
+          "reading_book"
+        ],
+        "member_native_ids": [
+          375,
+          376,
+          374
+        ],
+        "floor_y": 0.0,
+        "bottom_y": 0.0020000000949949026,
+        "floor_supported": true,
+        "entrance_center_error_m": 7.644281176000421e-07,
+        "finish_native_s": 87.29599999999957,
+        "deliver_native_s": 93.29599999999965,
+        "deliver_actor": "human"
+      },
+      {
+        "bag": "suitcase",
+        "native_id": 377,
+        "member_object_ids": [
+          "hand_towel",
+          "hat",
+          "sneaker"
+        ],
+        "member_native_ids": [
+          379,
+          378,
+          380
+        ],
+        "floor_y": 0.03700554370880127,
+        "bottom_y": 0.03900548815727234,
+        "floor_supported": true,
+        "entrance_center_error_m": 1.9221920295391794e-07,
+        "finish_native_s": 184.29600000000494,
+        "deliver_native_s": 191.60000000000556,
+        "deliver_actor": "human"
+      },
+      {
+        "bag": "lunch_cooler",
+        "native_id": 381,
+        "member_object_ids": [
+          "chocolate_bar",
+          "raisin_chocolate",
+          "snack_cup"
+        ],
+        "member_native_ids": [
+          383,
+          384,
+          382
+        ],
+        "floor_y": 0.0,
+        "bottom_y": 0.0020000000949949026,
+        "floor_supported": true,
+        "entrance_center_error_m": 5.741879735681912e-07,
+        "finish_native_s": 311.69600000000787,
+        "deliver_native_s": 318.2960000000075,
+        "deliver_actor": "robot"
+      },
+      {
+        "bag": "toiletry_bag",
+        "native_id": 385,
+        "member_object_ids": [
+          "boxed_cleanser",
+          "boxed_moisturizer",
+          "conditioner_tube"
+        ],
+        "member_native_ids": [
+          387,
+          388,
+          386
+        ],
+        "floor_y": 0.03766214847564697,
+        "bottom_y": 0.03966214880347252,
+        "floor_supported": true,
+        "entrance_center_error_m": 3.9320999426437395e-07,
+        "finish_native_s": 257.00000000001097,
+        "deliver_native_s": 262.2960000000107,
+        "deliver_actor": "human"
+      }
+    ],
+    "exact_semantic_memberships": {
+      "backpack": true,
+      "suitcase": true,
+      "lunch_cooler": true,
+      "toiletry_bag": true
+    },
+    "all16_live_native_ids_equal_initial": true,
+    "bag_pair_overlaps": [],
+    "both_native_hands_empty": true,
+    "both_tracked_hands_empty": true,
+    "all_slots_empty": true,
+    "pending_jobs": 0,
+    "current_complete": true,
+    "memberships_are_semantic_not_physical_bag_interior": true
+  },
+  "observed_work_and_roles": {
+    "actual_packs": 12,
+    "Pack_native_seconds_each": 5,
+    "Finish_events": 4,
+    "Finish_native_seconds_each": 2,
+    "entrance_delivery_ACKs": 4,
+    "accepted_current_pose15finger_rows": 612,
+    "rows_include_initial_measurements_not612_intervals": true,
+    "completed_human_held_table_putdowns": 7,
+    "robot_waiting_to_work_sameID_origin_clearances": [
+      {
+        "bag": "suitcase",
+        "native_id": 377,
+        "native_s": 110.6959999999999
+      },
+      {
+        "bag": "toiletry_bag",
+        "native_id": 385,
+        "native_s": 191.0000000000055
+      },
+      {
+        "bag": "lunch_cooler",
+        "native_id": 381,
+        "native_s": 274.60000000000997
+      }
+    ],
+    "successful_transport_release_counts": [
+      {
+        "actor": "human",
+        "kind": "DeliverBag",
+        "count": 3
+      },
+      {
+        "actor": "human",
+        "kind": "SupplyBag",
+        "count": 3
+      },
+      {
+        "actor": "human",
+        "kind": "SupplyItem",
+        "count": 4
+      },
+      {
+        "actor": "robot",
+        "kind": "DeliverBag",
+        "count": 1
+      },
+      {
+        "actor": "robot",
+        "kind": "ReturnItem",
+        "count": 1
+      },
+      {
+        "actor": "robot",
+        "kind": "SupplyBag",
+        "count": 4
+      },
+      {
+        "actor": "robot",
+        "kind": "SupplyItem",
+        "count": 9
+      }
+    ],
+    "role_counts_are_actions_not_unique_objects": true
+  },
+  "prefetch_predicates_preserved": {
+    "strict_dispatch_previous_active_before_oldFinish": 0,
+    "strict_robot_count": 0,
+    "separate_release_time_named_current_active_before_laterFinish": 3,
+    "strict_otherbag_item_release_during_actualPack": 0,
+    "interpretation": "Dispatch-bound previous_active=None comparisons remain null/strict0. Separate release-time currentactive names yield observedlaterFinish3. No substitution or efficiency/causal interpretation."
+  },
+  "component_and_independence_limits": {
+    "raw_native_ready": false,
+    "all33_action_preconditions_validated": false,
+    "own_hand_source_not_self_approved": true,
+    "ROOT_hand_peer_sha256": "a8215907bfcc794dd9ae2429ecc0f34873ab10614d11ab77e13c02c92166e40d",
+    "new_current_native_pose_readbacks_verified_without_hand_source_selfreview": true,
+    "ROOT_video_RGB_review_separate": true
+  },
+  "limits": [
+    "One development reference condition/private05/seed, not generalization, learned-policy performance or comparative efficiency.",
+    "Successful semantic membership/kinematic sameID/surface checks do not establish cloth packing, force/contact, physical footplant, balance, collision-free skin or optical gaze.",
+    "All33 actions/negativepreconditions/other privatepolicies remain outside this observed trajectory; raw nativeReadyfalse is preserved.",
+    "No oldaudit/test/CRC/decode/SDK/native/SSH/source edits or extractor rerun."
+  ],
+  "selected_new_raw_sha256": {
+    "control/prospective_reference_v19.json": "180bde64c444fb3914cdcf690a20080d351bc785c308f99f550655c0dca4fa19",
+    "export_manifest.json": "bf75e834cf20ccc73c89a1221f874844cf63d13eb7ab10d253eebefacf6ec8fa",
+    "episode/result.json": "61367e8fd9e69fdb43a182bcb4e27b752b31ac250700497391dfbae3424517df",
+    "episode/terminal_native_audit.json": "4366e0613bf3f2ec2a4be72ee82959e06d7aadcdb843243e436af97e6df136a3",
+    "episode/events.json": "4bd90b2cfc8739fa29ea32003608310c28786eea7c022586b5971174ba204318",
+    "episode/origin_slot_clearance.jsonl": "41917425978f8dd141783a6ba2faa22190a858505e5cb66ca34428dee337c71d",
+    "episode/static_hold_measurements.jsonl": "573ff93320101b1c1d30610d6a0e10b6974ec54ba9822d1d9a71dce00c6ff9a3",
+    "episode/owned_cleanup.json": "bc6aee8f80d96ad7daba028aa5044c3b3bcc1ae05308ed0abcf8ad612c15c18f",
+    "control/owned_exit_reference19_v1.json": "229e6eb729c8de004e2e8b60dde69530eebd8fb8ce5bbb90fbcef77318cd6709"
+  },
+  "findings": [],
+  "authority_precedence": {
+    "final_authority": "result.json tick3184/native318.4 + current terminal_native_audit + owned_cleanup + export owned_exit.",
+    "stale_progress_snapshot": {
+      "path": "episode/progress.json",
+      "sha256": "dbc83b222fade7cc6149e541a2457bcc9ad0c8bcc814b6e561e31717cc8c788b",
+      "tick": 3180,
+      "native_time_seconds": 318.0000000000075,
+      "not_final_or_failure_authority": true
+    },
+    "raw_progress_and_pending_close_status_preserved": true
+  }
+}

@@ -42,6 +42,8 @@ class HygieneHumanReachV4:
             ee_link_metadata=[dict(index=i,link=int(link),name=human.sim_obj.get_link_name(int(link))) for i,link in enumerate(human.params.ee_links)],
             shoulder_world={k:_link_position(human,v).tolist() for k,v in names.items() if 'shoulder' in k or 'collar' in k},
             root=native_rows(human.sim_obj.transformation),base=native_rows(human.base_transformation),offset=native_rows(human.offset_transform),
+            actual_grasp_ids={str(uid):int(w.grasp(uid).snap_idx) if w.grasp(uid).is_grasped else None for uid in (0,1)},
+            owned_tool_poses={item:dict(native_id=int(w.items[item].object_id),body=native_rows(w.items[item].transformation)) for item,unused in self.attachments.values()},
             feet=_feet_geometry(human,names,_urdf_visual_boxes(w.runtime['humanoid_urdf'])),physical_foot_contact=False)
 
     def _reach_record(self,row):
@@ -69,7 +71,7 @@ class HygieneHumanReachV4:
             self.walk.reset(w.mn.Matrix4(pose.base));self.walk.calculate_stop_pose()
             self.walk.calculate_reach_pose(w.mn.Vector3(seed),index_hand=0)
             record['seed_calls']=1
-            pose.joints=list(self.walk.joint_pose);pose.offset=w.mn.Matrix4(self.walk.obj_transform_offset);pose.base=w.mn.Matrix4(self.walk.obj_transform_base);pose.apply()
+            pose.joints=list(self.walk.joint_pose);pose.offset=w.mn.Matrix4(self.walk.obj_transform_offset);pose.base=w.mn.Matrix4(self.walk.obj_transform_base);pose.apply();self.sync_held()
             record.update(stage='NATIVE_MOCAP_SEED',seed=self._human_pose_measurement(target));self._reach_record(dict(record))
             fit=_solve_fk(pose,groups,measure,target,iterations=CONTROLS['ik_iterations'],tolerance=.012)
             actual=np.asarray(measure(),dtype=float);error=float(np.max(np.linalg.norm((actual-np.asarray(target)).reshape(-1,3),axis=1)))
@@ -84,7 +86,7 @@ class HygieneHumanReachV4:
             except BaseException as read_error:record['failure_measurement_error']=repr(read_error)
             try:self._reach_record(dict(record))
             except BaseException as log_error:w.events.append(dict(kind='human_reach_failure_logging_error',error=repr(log_error),primary_error=repr(error)))
-            pose.restore()
+            pose.restore();self.sync_held()
             raise
         finally:
             for key,value in saved.items():setattr(self.walk,key,value)
@@ -121,7 +123,7 @@ class HygieneHumanReachV4:
         if uid!=1:
             yield from super().reach(uid,target,measure,bilateral);return
         w,np=self.w,self.w.np;pose=self.human_fit(target,measure,bilateral)
-        end=(list(pose.joints),w.mn.Matrix4(pose.offset),w.mn.Matrix4(pose.base));pose.restore()
+        end=(list(pose.joints),w.mn.Matrix4(pose.offset),w.mn.Matrix4(pose.base));pose.restore();self.sync_held()
         yield from self._body_transition(pose,*end,'ENTER_NATIVE_REACH')
         actual=np.asarray(measure() if measure else w.actor(1).ee_transform(0).translation,dtype=float)
         error=float(np.max(np.linalg.norm((actual-np.asarray(target)).reshape(-1,3),axis=1)))

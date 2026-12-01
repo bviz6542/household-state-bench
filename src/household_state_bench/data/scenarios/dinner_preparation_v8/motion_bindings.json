@@ -1,0 +1,88 @@
+{
+  "schema": "dinner_preparation_v8_motion_bindings_v1",
+  "scenario_id": "dinner_preparation_v8",
+  "status": "DECLARED_PENDING_NATIVE_VALIDATION",
+  "bindings": [
+    {
+      "work": "WASH",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "set_two_hand_wash_pose"
+      ]
+    },
+    {
+      "work": "CHOP",
+      "source": "src/household_state_bench/dinner_cooking_motion_v6.py",
+      "symbols": [
+        "set_gripped_chop_pose"
+      ]
+    },
+    {
+      "work": "STIR_AFTER_ADD_AND_FINAL_COOK",
+      "source": "src/household_state_bench/dinner_stir_motion_v7.py",
+      "symbols": [
+        "set_immersed_ladle_stir_pose"
+      ],
+      "per_add_intervals": 5,
+      "per_add_seconds": 4.0,
+      "distinct_final_cook_seconds": 25.0
+    },
+    {
+      "work": "PORTION_SOUP",
+      "source": "src/household_state_bench/dinner_portion_motion_v8.py",
+      "symbols": [
+        "set_ladle_portion_pose"
+      ],
+      "scoops_per_bowl": 2,
+      "seconds_per_scoop": 6.0,
+      "bowl_count": 2,
+      "actual_grasp_dip_and_bowl_target_pour_required": true,
+      "fill_updates_only_on_new_verified_pour": true
+    },
+    {
+      "work": "BOWL_AND_LIQUID_VISUALS",
+      "source": "src/household_state_bench/dinner_bowls_v8.py",
+      "symbols": [
+        "SoupBowlVisuals",
+        "write_soup_bowl_assets"
+      ],
+      "fill_stages": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "native_bowl_and_all_insert_ids_stable": true,
+      "visual_fill_is_not_task_ack": true
+    },
+    {
+      "work": "HUMAN_AND_ROBOT_WALK",
+      "source": "src/household_state_bench/dinner_locomotion_v7.py",
+      "symbols": [
+        "NativeDinnerLocomotion"
+      ],
+      "actors": [
+        "human",
+        "robot"
+      ],
+      "dynamic_balance_or_contact": false
+    },
+    {
+      "work": "SHARED_DELIVERY_AND_CLEANUP",
+      "source": "src/household_state_bench/native_dinner_reference.py",
+      "allowed_actors": [
+        "human",
+        "robot"
+      ],
+      "no_fixed_owner": true
+    }
+  ],
+  "native_pose_or_execution_validated": false,
+  "three_view_readability_validated": false,
+  "new_version_motion_registered": false,
+  "physical_contact_validated": false,
+  "native_runs": 0,
+  "model_runs": 0,
+  "evidence": [],
+  "operator_detail_raw_sources_separate": true,
+  "public_video_operator_detail_inset": false
+}

@@ -22,7 +22,7 @@ def main():
     parser.add_argument('--wash-seconds', type=float, default=5.)
     parser.add_argument('--chop-seconds', type=float, default=4.)
     parser.add_argument('--cook-seconds', type=float, default=None)
-    parser.add_argument('--scenario-version',default='v4',choices=['v4','v5','v6','v7'])
+    parser.add_argument('--scenario-version',default='v4',choices=['v4','v5','v6','v7','v8'])
     parser.add_argument('--setup-only', action='store_true')
     parser.add_argument('--tool-geometry-qa',action='store_true',help='Save actual drawable/body frames and skeleton setup for operator inspection')
     parser.add_argument('--bird-camera', default='original', choices=['original', 'fixed_public_v1'],
@@ -37,9 +37,9 @@ def main():
     if args.tool_geometry_qa and not args.setup_only:
         raise ValueError('Geometry QA is a setup-only engineering probe, never a task rollout')
     if args.cook_seconds is None:
-        args.cook_seconds=25. if args.scenario_version in('v5','v6','v7') else 8.
+        args.cook_seconds=25. if args.scenario_version in('v5','v6','v7','v8') else 8.
     scenario_id='dinner_preparation_'+args.scenario_version
-    if args.scenario_version in('v5','v6','v7')and args.robot_controller!='scripted_reference':
+    if args.scenario_version in('v5','v6','v7','v8')and args.robot_controller!='scripted_reference':
         raise ValueError('Expanded Dinner currently supports native scripted references only; its model protocol is pending')
     if not all(math.isfinite(x) and x > 0 for x in (args.seconds,args.wash_seconds,args.chop_seconds,args.cook_seconds)):
         raise ValueError('Use finite positive native-time limits and authored durations')
@@ -100,6 +100,9 @@ def main():
         v6_mechanics=None if args.scenario_version!='v6'else dict(stir_after_each_add_seconds=4.,
             human_can_supply_ingredients=True,chop_uses_tool_grasp=True,tool_ee=1),
         v7_mechanics=None if args.scenario_version!='v7'else dict(require_serving_handoff=True,
+            require_postcook_cleanup=True,rendered_liquid_contact_required=True,walking=True,visual_only_observation=True),
+        v8_mechanics=None if args.scenario_version!='v8'else dict(serve_in_bowls=True,shared_postcook_tasks=True,
+            pot_stays_on_stove=True,portion_seconds_per_bowl=12.,scoops_per_bowl=2,initial_empty_bowls='serving_counter',
             require_postcook_cleanup=True,rendered_liquid_contact_required=True,walking=True,visual_only_observation=True),
         setup_only=args.setup_only, bird_camera=args.bird_camera, stove_closeup_qa=args.stove_closeup_qa,
         tool_geometry_qa=args.tool_geometry_qa,

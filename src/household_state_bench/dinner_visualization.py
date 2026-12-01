@@ -72,6 +72,7 @@ class DinnerRecorder:
         self.work_detail=work_detail
         self.visual_observation=visual_observation
         self._last_v7_sample=None
+        self._v8_filled_sample_count=0
         self._handoff_sampled=False
         self._detail_saved_ticks=set()
         self._detail_kinds=set()
@@ -390,6 +391,8 @@ class DinnerRecorder:
         labels = [dict(key=k, label=k, world_point=list(o.translation))
                   for k, o in self.objects.items() if float(o.translation[1]) > -20]
         working = self.flow.washing_object or self.flow.chopping_object
+        if not working and getattr(self,'scenario_id',None)=='dinner_preparation_v8':
+            working=self.flow.portioning_bowl
         if self.stir_pose_active():working='meal_pot'
         capture = capture_native_views(self.sim, robot=self.actor(0), human=self.actor(1),
             overhead=self.overhead, labels=labels,
@@ -453,7 +456,7 @@ class DinnerRecorder:
         from PIL import ImageDraw
         from .family_visualization import compose_frame, frame_layout, _font
         capture,before,_=self._capture_raw(tick=tick)
-        if self.scenario_id=='dinner_preparation_v7':
+        if self.scenario_id in('dinner_preparation_v7','dinner_preparation_v8'):
             return self._capture_public_v7(capture,tick=tick,before=before,final_hold=final_hold,record=record)
         self.observe_ready_boundary(capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id,
                                     ready=self.flow.meal_ready, record=record, final_hold=final_hold)
@@ -526,11 +529,13 @@ class DinnerRecorder:
         from .family_visualization import compose_frame,frame_layout,_font
         import textwrap
         mission='Prepare dinner for two with the person and tidy the work area. Place the meal and tableware on the dining table.'
+        soups=self.scenario_id=='dinner_preparation_v8'
+        if soups:mission='Prepare dinner for two and tidy the work area. Put two bowls of soup and the tableware on the dining table.'
         observation=capture['v7_visual_observation']
         frames=dict(bird=observation['image'],human=capture['frames']['human'],robot=capture['frames']['robot'])
         current=dict(tick=int(tick),native_time_seconds=before,frame_id=self.frame_id,
             final_hold=bool(final_hold),robot_action='',human_action='',captions=[mission])
-        image=compose_frame(frames,current,title='Dinner preparation v7 | SCRIPTED REFERENCE')
+        image=compose_frame(frames,current,title=('Dinner preparation v8'if soups else'Dinner preparation v7')+' | SCRIPTED REFERENCE')
         draw=ImageDraw.Draw(image);x,y,w,h=frame_layout()['status']
         draw.rectangle((x+1,y+1,x+w-1,y+h-1),fill='#192e37')
         draw.text((x+14,y+12),'MISSION',font=_font(22),fill='#61d7db')
@@ -548,10 +553,11 @@ class DinnerRecorder:
             for key,frame in packet['frames'].items():frame.save(destination/(key+'.png'))
             packet['raw_global'].save(destination/'source_global_bird.png')
             packet['raw_kitchen'].save(destination/'source_kitchen.png')
-            metadata=dict(schema='dinner_v7_visual_only_input_sample_v1',tick=packet['tick'],
+            actions=['SUPPLY_INGREDIENT '+k for k in self.ingredients]+['PLACE_SETTING '+k for k in self.settings]
+            actions+=['DELIVER_FILLED_BOWL '+k for k in('soup_bowl_1','soup_bowl_2')]+['CLEAR_USED_TOOL '+k for k in('kitchen_knife','cutting_board')]+['WAIT'] if soups else['SERVE_POT','WAIT']
+            metadata=dict(schema='dinner_v8_visual_only_input_sample_v1'if soups else'dinner_v7_visual_only_input_sample_v1',tick=packet['tick'],
                 native_time_seconds=packet['time'],frame_id=packet['frame_id'],
-                public_goal=mission,action_candidates=['SUPPLY_INGREDIENT '+k for k in self.ingredients]+
-                    ['PLACE_SETTING '+k for k in self.settings]+['SERVE_POT','WAIT'],
+                public_goal=mission,action_candidates=actions,
                 selected_image_order=['bird','human','robot'],native_policy_source_views=4,
                 dynamic_text=[],task_status_text_provided=False,contains_demo_overlay=False,
                 model_queries=0,observation=packet['observation'])
@@ -562,7 +568,11 @@ class DinnerRecorder:
                 raw_kitchen=observation['raw_kitchen'].copy(),observation=deepcopy(observation['metadata']),
                 tick=tick,time=before,frame_id=self.frame_id)
             if tick==0:save_sample('initial',packet)
-            if self.flow.handoff_complete and not self._handoff_sampled:
+            if soups and len(self.flow.filled_bowls)>self._v8_filled_sample_count:
+                count=len(self.flow.filled_bowls)
+                if self._last_v7_sample is not None:save_sample('before_portion_'+str(count),self._last_v7_sample)
+                save_sample('after_portion_'+str(count),packet);self._v8_filled_sample_count=count
+            elif not soups and self.flow.handoff_complete and not self._handoff_sampled:
                 if self._last_v7_sample is not None:save_sample('before_handoff',self._last_v7_sample)
                 save_sample('after_handoff',packet);self._handoff_sampled=True
             self._last_v7_sample=packet

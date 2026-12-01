@@ -1,0 +1,322 @@
+"""Two actual-wrist ladle scoop/pour cycles into one native serving bowl.
+
+The runner owns approach, EE1 snap/desnap, clock, workflow and visual fills.
+This helper changes human joints and asks the actual GM to maintain its fixed
+grip. Native drawable frames compensate OBJ recentering; no per-frame tool
+teleport, food mutation or fluid/contact simulation is performed here.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+from dataclasses import dataclass, field
+import math
+
+from .dinner_cooking_motion import (
+    _legacy, _v3, _add, _sub, _mul, _norm, _unit, _matvec,
+    _native_transform, alignment_rotation, interpolate_joints, BOWL_CENTER_LOCAL,
+)
+from .dinner_cooking_motion_v6 import (
+    PALM_GRIP_WRIST_LOCAL, _refine_right_wrist, _finger_curl, _matmul, _transpose,
+)
+from .dinner_stir_motion_v6 import LADLE_IN_WRIST_ROTATION, ladle_grip_geometry, _point
+from .dinner_stir_motion_v7 import (
+    bind_native_drawable_frame, soup_upper_triangles, immersed_bowl_target,
+    bowl_mesh_vertices, bowl_liquid_evidence, _transform_distance,
+)
+from .dinner_locomotion_v7 import _matrix_snapshot, _matrix_from_snapshot
+
+KEY_PHASES = (0., .10, .22, .36, .50, .60, .68, .78, .90, 1.)
+BOWL_OPENING_INNER_RADIUS_M = .092
+
+
+def portion_clock(elapsed, *, cycle_seconds=6., cycles=2):
+    if (not math.isfinite(elapsed) or elapsed < -1e-7 or not math.isfinite(cycle_seconds)
+            or cycle_seconds < 5. or type(cycles) is not int or cycles != 2):
+        raise ValueError('Two bounded six-second-scale cycles and nonnegative time required')
+    elapsed=max(0.,elapsed); complete=elapsed>=cycle_seconds*cycles-1e-7
+    cycle=min(cycles-1,int(elapsed/cycle_seconds))
+    phase=1. if complete else (elapsed-cycle*cycle_seconds)/cycle_seconds
+    stage='complete' if complete else 'dip' if phase<.22 else 'lift' if phase<.36 else 'transfer' if phase<.60 else 'pour' if phase<.82 else 'return'
+    return dict(cycle_index=cycle, cycle_number=cycle+1, phase=phase,
+                stage=stage, complete=complete, duration_seconds=cycle_seconds*cycles)
+
+
+def _axis_rotation(axis, angle):
+    x,y,z=_unit(axis);c,s=math.cos(angle),math.sin(angle);v=1.-c
+    return ((x*x*v+c,x*y*v-z*s,x*z*v+y*s),
+            (y*x*v+z*s,y*y*v+c,y*z*v-x*s),
+            (z*x*v-y*s,z*y*v+x*s,z*z*v+c))
+
+
+def portion_grip_geometry(bowl_world, actor_right, *, tilt_radians=0., palm_grip=PALM_GRIP_WRIST_LOCAL):
+    """Rotate the real ladle about its bowl centre while retaining the palm grip."""
+    if not math.isfinite(tilt_radians) or not 0<=tilt_radians<=math.radians(80):
+        raise ValueError('A bounded zero-to-80-degree pour tilt is required')
+    base=ladle_grip_geometry(bowl_world,actor_right,palm_grip=palm_grip)
+    rotation=_matmul(_axis_rotation(actor_right,tilt_radians),base['ladle_rotation'])
+    wrist_rotation=_matmul(rotation,_transpose(LADLE_IN_WRIST_ROTATION))
+    grip=_sub(_v3(bowl_world),_matvec(rotation,BOWL_CENTER_LOCAL))
+    return dict(bowl=_v3(bowl_world),right=_sub(grip,_matvec(wrist_rotation,_v3(palm_grip))),
+                wrist_rotation=wrist_rotation,grip=grip,ladle_rotation=rotation,
+                tilt_radians=tilt_radians)
+
+
+def portion_key_targets(dip_world, opening_world):
+    """Ten predeclared Cartesian targets; one identical cycle is repeated twice."""
+    dip,opening=_v3(dip_world),_v3(opening_world)
+    high=max(dip[1]+.185,opening[1]+.16)
+    lifted=(dip[0],high,dip[2]); middle=((dip[0]+opening[0])*.5,high,(dip[2]+opening[2])*.5)
+    hover=(opening[0],opening[1]+.11,opening[2]);pour=(opening[0],opening[1]+.065,opening[2])
+    return tuple(dict(phase=phase,bowl_world=point,tilt_radians=math.radians(tilt))
+        for phase,point,tilt in zip(KEY_PHASES,
+            (dip,_add(dip,(.008,0.,0.)),dip,lifted,middle,hover,pour,pour,middle,dip),
+            (0.,0.,0.,0.,0.,25.,60.,70.,0.,0.)))
+
+
+def _segment(phase):
+    phase=max(0.,min(1.,float(phase)))
+    for index in range(len(KEY_PHASES)-1):
+        if phase<=KEY_PHASES[index+1]:
+            return index,(phase-KEY_PHASES[index])/(KEY_PHASES[index+1]-KEY_PHASES[index])
+    return len(KEY_PHASES)-2,1.
+
+
+def _lerp(a,b,alpha):return tuple(x*(1.-alpha)+y*alpha for x,y in zip(a,b))
+
+
+def opening_pour_evidence(center, ladle_up, opening, *, inner_radius=BOWL_OPENING_INNER_RADIUS_M):
+    center,up,opening=_v3(center),_unit(ladle_up),_v3(opening)
+    radial=math.hypot(center[0]-opening[0],center[2]-opening[2]);height=center[1]-opening[1]
+    tilt=math.acos(max(-1.,min(1.,up[1])))
+    return dict(pour_center_radial_error_m=radial,pour_center_height_above_opening_m=height,
+        ladle_bowl_tilt_radians=tilt,
+        pour_geometric=bool(radial<=inner_radius-.040 and .025<=height<=.145 and math.radians(40)<=tilt<=math.radians(100)))
+
+
+@dataclass
+class PortionCrossings:
+    """Counts actual valid observations once per cycle; audit never increments."""
+    scooped: set=field(default_factory=set)
+    poured: set=field(default_factory=set)
+    events: list=field(default_factory=list)
+    def observe(self,cycle,stage,*,valid,dip_geometric,pour_geometric,native_time):
+        if type(cycle)is not int or cycle not in (0,1):raise ValueError('Unknown portion cycle')
+        if not valid:return
+        if stage=='dip' and dip_geometric and cycle not in self.scooped:
+            self.scooped.add(cycle);self.events.append(dict(kind='scoop',cycle=cycle,native_time_seconds=native_time))
+        if stage=='pour' and pour_geometric and cycle in self.scooped and cycle not in self.poured:
+            self.poured.add(cycle);self.events.append(dict(kind='pour',cycle=cycle,native_time_seconds=native_time))
+
+
+def _native_bowl_opening(bowl, mesh_to_body):
+    """Simple upright concave bowl: actual visual bounds top is opening proxy."""
+    points=[]
+    for node in bowl.visual_scene_nodes:
+        transform=node.absolute_transformation
+        transform=transform()if callable(transform)else transform
+        box=node.cumulative_bb
+        points.extend(_point(transform,(x,y,z))for x in(box.min[0],box.max[0])
+                      for y in(box.min[1],box.max[1])for z in(box.min[2],box.max[2]))
+    if not points:raise RuntimeError('Serving bowl native drawable bounds unavailable')
+    low=tuple(min(p[i]for p in points)for i in range(3));high=tuple(max(p[i]for p in points)for i in range(3))
+    radius=min(high[0]-low[0],high[2]-low[2])*.5
+    world=bowl.transformation@mesh_to_body
+    up=_sub(_point(world,(0.,1.,0.)),_point(world,(0.,0.,0.)))
+    if up[1]<.999 or not .09<=radius<=.12 or not .065<=high[1]-low[1]<=.09:
+        raise RuntimeError('Expected the upright v8 handle-free native serving bowl geometry')
+    return ((low[0]+high[0])*.5,high[1],(low[2]+high[2])*.5),dict(
+        source='native_visual_cumulative_bounds_top_opening_proxy_for_simple_handle_free_bowl',
+        actual_world_bounds=[list(low),list(high)],outer_radius_m=radius,
+        authored_inner_opening_radius_m=BOWL_OPENING_INNER_RADIUS_M,
+        authored_model_opening_y_m=.078,native_body_COM_used_as_opening=False)
+
+
+@dataclass
+class LadlePortionPose:
+    env: object=field(repr=False)
+    pose: object=field(repr=False)
+    pot: object=field(repr=False)
+    ladle: object=field(repr=False)
+    bowl: object=field(repr=False)
+    soup: object=field(repr=False)
+    grasp_manager: object=field(repr=False)
+    keyframes: tuple=field(repr=False)
+    targets: tuple=field(repr=False)
+    spherical_starts: tuple
+    left_target: tuple
+    actor_right: tuple
+    start_time: float
+    keep_transform: object=field(repr=False)
+    ladle_frame: object=field(repr=False)
+    soup_frame: object=field(repr=False)
+    bowl_frame: object=field(repr=False)
+    triangles: tuple=field(repr=False)
+    opening_world: tuple
+    frame_receipts: dict=field(repr=False)
+    fixed_base: tuple=field(repr=False)
+    fixed_offset: tuple=field(repr=False)
+    finger_channels: tuple=field(default=(),repr=False)
+    ik_receipts: tuple=field(default=(),repr=False)
+    cycle_seconds: float=6.
+    cycles: int=2
+    crossings: object=field(default_factory=PortionCrossings,init=False,repr=False)
+    _sample: dict=field(default_factory=dict,init=False,repr=False)
+    _last_time: object=field(default=None,init=False,repr=False)
+    _last_hand: object=field(default=None,init=False,repr=False)
+    _recent: list=field(default_factory=list,init=False,repr=False)
+    _kinematic_keep_adapter: bool=field(default=False,init=False,repr=False)
+
+    def apply(self,native_time_seconds=None):
+        import magnum as mn
+        legacy=_legacy();sim=legacy._sim(self.env)
+        now=float(sim.get_world_time()if native_time_seconds is None else native_time_seconds)
+        if (not math.isfinite(now)or now<self.start_time-1e-7
+                or(self._last_time is not None and(now<self._last_time-1e-7 or now-self._last_time>.25+1e-7))):
+            raise RuntimeError('Portion motion requires consecutive monotone native samples <=0.25 seconds')
+        gm=self.grasp_manager
+        if int(gm.ee_index)!=1 or not gm.is_grasped or gm.snap_idx!=self.ladle.object_id:
+            raise RuntimeError('Portion motion requires the actual right EE1 ladle grasp')
+        clock=portion_clock(now-self.start_time,cycle_seconds=self.cycle_seconds,cycles=self.cycles)
+        index,alpha=_segment(clock['phase'])
+        self.pose.joints=interpolate_joints(self.keyframes[index],self.keyframes[index+1],alpha,self.spherical_starts)
+        self.pose.base=_matrix_from_snapshot(mn,self.fixed_base);self.pose.offset=_matrix_from_snapshot(mn,self.fixed_offset)
+        self.pose.apply()
+        if getattr(gm,'_kinematic_mode',False)is True:
+            if not hasattr(gm,'_keep_T'):raise RuntimeError('Unknown native kinematic keep-transform layout')
+            gm._keep_T=self.keep_transform;self._kinematic_keep_adapter=True
+        gm.update_object_to_grasp()
+        hand=_v3(legacy._measure_hands(self.pose.human)[1]);dt=0. if self._last_time is None else now-self._last_time
+        if self._last_time is not None and abs(dt)<1e-7:
+            delta=self._sample.get('right_hand_delta_m',0.);dt=self._sample.get('motion_sample_dt_seconds',0.)
+        else:
+            self._recent=[(t,p)for t,p in self._recent if 0<=now-t<=.5]
+            delta=max([0. if self._last_hand is None else _norm(_sub(hand,self._last_hand))]
+                      +[_norm(_sub(hand,p))for _,p in self._recent])
+            self._recent.append((now,hand));self._last_time,self._last_hand=now,hand
+        target_bowl=_lerp(self.targets[index]['bowl_world'],self.targets[index+1]['bowl_world'],alpha)
+        target_right=_lerp(self.targets[index]['right'],self.targets[index+1]['right'],alpha)
+        self._sample=dict(mode='native_right_wrist_ladle_portion_v8',native_time_seconds=now,
+            **clock,target_hand_world=[list(self.left_target),list(target_right)],
+            bowl_target_world=list(target_bowl),right_hand_delta_m=delta,motion_sample_dt_seconds=dt,
+            keyframe_count=len(self.keyframes),static_pose=False)
+        evidence=self.audit()
+        # A real initial dip can count at t=0, but motion_valid still requires
+        # positive measured time/motion. A stage timer alone never counts work.
+        self.crossings.observe(clock['cycle_index'],clock['stage'],valid=evidence['geometry_and_grasp_valid'],
+            dip_geometric=evidence['dip_geometric'],pour_geometric=evidence['pour_geometric'],native_time=now)
+        return self
+
+    def audit(self):
+        result=deepcopy(self._sample)
+        if not result:return result
+        legacy=_legacy();sim=legacy._sim(self.env);human=self.pose.human;gm=self.grasp_manager
+        hands=tuple(_v3(p)for p in legacy._measure_hands(human));mesh=self.ladle.transformation@self.ladle_frame
+        center=_point(mesh,BOWL_CENTER_LOCAL);grip=_point(mesh,(0.,0.,0.));palm=_point(human.ee_transform(1),PALM_GRIP_WRIST_LOCAL)
+        soup_world=self.soup.transformation@self.soup_frame;inverse=soup_world.inverted()
+        actual_points=[_point(mesh,p)for p in bowl_mesh_vertices()]
+        liquid=bowl_liquid_evidence([_point(inverse,p)for p in actual_points],_point(inverse,center),self.triangles)
+        pot_inverse=self.pot.transformation.inverted();pot_points=[_point(pot_inverse,p)for p in actual_points]
+        pot_radial=max(math.hypot(p[0],p[2])for p in pot_points)
+        pot_low,pot_high=min(p[1]for p in pot_points),max(p[1]for p in pot_points)
+        inside_pot=bool(pot_radial<=.135 and pot_low>=-.106 and pot_high<=.122)
+        up=_sub(_point(mesh,(0.,1.,0.)),_point(mesh,(0.,0.,0.)))
+        opening,opening_receipt=_native_bowl_opening(self.bowl,self.bowl_frame)
+        pouring=opening_pour_evidence(center,up,opening)
+        hand_errors=[_norm(_sub(hands[i],result['target_hand_world'][i]))for i in(0,1)]
+        center_error=_norm(_sub(center,result['bowl_target_world']));grip_error=_norm(_sub(grip,palm))
+        fresh=abs(float(sim.get_world_time())-result['native_time_seconds'])<.01
+        actual_keep=getattr(gm,'_keep_T',None);keep_error=None if actual_keep is None else _transform_distance(actual_keep,self.keep_transform)
+        keep_matches=keep_error is not None and keep_error<1e-5
+        frames_match=True
+        for obj,bound in((self.ladle,self.ladle_frame),(self.soup,self.soup_frame),(self.bowl,self.bowl_frame)):
+            live,_=bind_native_drawable_frame(obj);frames_match=frames_match and _transform_distance(live,bound)<1e-5
+        actual_base=_matrix_snapshot(human.base_transformation)
+        base_error=max(abs(actual_base[c][r]-self.fixed_base[c][r])for c in range(4)for r in range(4))
+        opening_error=_norm(_sub(opening,self.opening_world))
+        human_position=_v3(human.base_pos)
+        pot_center=_point(self.pot.transformation,(0.,0.,0.));soup_center=_point(soup_world,(0.,0.,0.))
+        station_distances={name:math.hypot(human_position[0]-point[0],human_position[2]-point[2])
+            for name,point in(('pot',pot_center),('soup',soup_center),('serving_bowl',opening))}
+        at_station=bool(all(distance<=1.5 for distance in station_distances.values()))
+        grasped=bool(int(gm.ee_index)==1 and gm.is_grasped and gm.snap_idx==self.ladle.object_id)
+        geometry_valid=bool(fresh and keep_matches and frames_match and base_error<.002 and opening_error<.002
+            and at_station and grasped and grip_error<.025 and center_error<.075 and max(hand_errors)<.08)
+        moving=bool(result['right_hand_delta_m']>1e-5 and 0<result['motion_sample_dt_seconds']<=.25+1e-7)
+        result.update(liquid);result.update(pouring)
+        result.update(scoop_count=len(self.crossings.scooped),pour_count=len(self.crossings.poured),
+            native_dip_count=len(self.crossings.scooped),native_pour_count=len(self.crossings.poured),
+            crossing_events=deepcopy(self.crossings.events),cycle_scoop_observed=result['cycle_index']in self.crossings.scooped,
+            cycle_pour_observed=result['cycle_index']in self.crossings.poured,
+            actual_hand_world=[list(p)for p in hands],hand_target_distances_m=hand_errors,
+            ladle_bowl_world=list(center),bowl_center_target_error_m=center_error,
+            right_hand_grip_distance_m=grip_error,ladle_grasped=grasped,human_ee_index=int(gm.ee_index),
+            ladle_native_id=int(self.ladle.object_id),grasped_native_id=gm.snap_idx,
+            serving_bowl_native_id=int(self.bowl.object_id),serving_bowl_opening_world=list(opening),
+            serving_bowl_opening_measurement=opening_receipt,serving_bowl_opening_drift_m=opening_error,
+            human_base_position=list(human_position),human_at_station=at_station,
+            human_to_pot_horizontal_m=station_distances['pot'],human_to_soup_horizontal_m=station_distances['soup'],
+            human_to_serving_bowl_horizontal_m=station_distances['serving_bowl'],station_distance_limit_m=1.5,
+            dip_geometric=liquid['liquid_contact_valid'] and inside_pot,bowl_inside_pot=inside_pot,
+            bowl_pot_radial_extent_m=pot_radial,bowl_pot_local_height_range_m=[pot_low,pot_high],
+            native_clock_matches_sample=fresh,
+            actual_keep_transform_matches=keep_matches,keep_transform_probe_error_m=keep_error,
+            actual_drawable_frames_match_binding=frames_match,drawable_frame_bindings=deepcopy(self.frame_receipts),
+            fixed_human_root_max_matrix_error=base_error,geometry_and_grasp_valid=geometry_valid,
+            portion_motion_valid=geometry_valid and moving,
+            finger_channels=deepcopy(list(self.finger_channels)),finger_pose_authored=bool(self.finger_channels),
+            kinematic_keep_transform_adapter=self._kinematic_keep_adapter,visual_only=True,
+            food_fill_modified_by_helper=False,fluid_simulated=False,physical_contact_simulated=False)
+        return result
+
+    def restore(self):
+        """Caller desnaps the ladle first, then restores/parks its own objects."""
+        self.pose.restore()
+
+
+def set_ladle_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manager,*,soup_object,
+                          human_uid=1,cycle_seconds=6.,cycles=2):
+    """One bowl, two scoops. Snap empty right EE1 with returned keep_transform."""
+    import magnum as mn
+    legacy=_legacy();sim=legacy._sim(env);human=legacy._human(sim,human_uid)
+    if isinstance(bowl,(list,tuple)):raise ValueError('One actual serving bowl per portion work is required')
+    now=float(native_time_seconds);portion_clock(0.,cycle_seconds=cycle_seconds,cycles=cycles)
+    if not math.isfinite(now)or now<0 or abs(float(sim.get_world_time())-now)>.01:raise ValueError('Actual current native time required')
+    if int(grasp_manager.ee_index)!=1 or grasp_manager.is_grasped:raise RuntimeError('Prepare portion with empty right EE1 manager')
+    pot,ladle,bowl,soup=(legacy._object(env,obj)for obj in(pot,ladle,bowl,soup_object))
+    ladle_frame,ladle_receipt=bind_native_drawable_frame(ladle)
+    soup_frame,soup_receipt=bind_native_drawable_frame(soup)
+    bowl_frame,bowl_receipt=bind_native_drawable_frame(bowl)
+    opening,opening_receipt=_native_bowl_opening(bowl,bowl_frame)
+    triangles=soup_upper_triangles();soup_world=soup.transformation@soup_frame
+    dip=_point(soup_world,immersed_bowl_target(0.,triangles))
+    targets=portion_key_targets(dip,opening)
+    center=_mul(_add(dip,opening),.5)
+    provisional=legacy.set_human_work_pose(env,center,human_uid=human_uid,face_target=True,allow_manual_fallback=False)
+    right=_v3(legacy._right_axis(human));provisional.restore()
+    left=_add(_add(center,_mul(right,-.18)),(0.,.055,0.))
+    initial=portion_grip_geometry(dip,right);first=None
+    try:
+        first=legacy._merge_pose(env,center,[left,initial['right']],human_uid=human_uid,face_target=True,correction_rounds=4)
+        fixed_base=_matrix_snapshot(first.base);fixed_offset=_matrix_snapshot(first.offset)
+        frames=[];receipts=[];geometries=[];fingers=[]
+        for target in targets:
+            geometry=portion_grip_geometry(target['bowl_world'],right,tilt_radians=target['tilt_radians'])
+            first.base=_matrix_from_snapshot(mn,fixed_base);first.offset=_matrix_from_snapshot(mn,fixed_offset);first.apply()
+            receipt=_refine_right_wrist(first,geometry['right'],geometry['wrist_rotation'],first.details['chain_info'])
+            values,fingers=_finger_curl(first.joints,human.sim_obj,legacy._quaternion_increment)
+            if receipt['final_position_error_m']>.060:
+                raise RuntimeError('Native portion keyframe wrist target exceeds60mm: '+str(receipt))
+            frames.append(tuple(float(v)for v in values));receipts.append(receipt)
+            geometries.append(dict(target,right=geometry['right']))
+        starts=tuple(int(human.sim_obj.get_link_joint_pos_offset(link))for link in human.sim_obj.get_link_ids()
+            if int(human.sim_obj.get_link_num_joint_pos(link))==4)
+        first.joints=list(frames[0]);first.base=_matrix_from_snapshot(mn,fixed_base);first.offset=_matrix_from_snapshot(mn,fixed_offset);first.apply()
+        keep=_native_transform(LADLE_IN_WRIST_ROTATION,PALM_GRIP_WRIST_LOCAL)@ladle_frame.inverted()
+        if abs(float(sim.get_world_time())-now)>1e-7:raise RuntimeError('Portion IK construction advanced native time')
+        return LadlePortionPose(env,first,pot,ladle,bowl,soup,grasp_manager,tuple(frames),tuple(geometries),starts,
+            left,right,now,keep,ladle_frame,soup_frame,bowl_frame,triangles,opening,
+            dict(ladle=ladle_receipt,soup=soup_receipt,bowl=bowl_receipt,opening=opening_receipt),fixed_base,fixed_offset,
+            tuple(fingers),tuple(receipts),cycle_seconds,cycles)
+    except BaseException:
+        if first is not None:first.restore()
+        raise

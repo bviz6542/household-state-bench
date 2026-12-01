@@ -20,11 +20,12 @@ def _execute(args):
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
     root = Path(args.repo).resolve()
     scenario_version=getattr(args,'scenario_version','v4')
-    if scenario_version not in('v4','v5','v6','v7'):
+    if scenario_version not in('v4','v5','v6','v7','v8'):
         raise ValueError('Explicit versioned Dinner scenario required')
-    grounded=scenario_version=='v7'
-    interleaved=scenario_version in('v6','v7')
-    expanded=scenario_version in('v5','v6','v7')
+    soups=scenario_version=='v8'
+    grounded=scenario_version in('v7','v8')
+    interleaved=scenario_version in('v6','v7','v8')
+    expanded=scenario_version in('v5','v6','v7','v8')
     robot_controller=getattr(args,'robot_controller','scripted_reference')
     if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
         raise ValueError('Explicit supported Dinner robot controller required')
@@ -84,6 +85,9 @@ def _execute(args):
     locomotion=None
     locomotion_records=[]
     handoff_records=[]
+    portion_pose=None
+    portion_records=[]
+    bowl_visual=None
     writer = None
     decision_loop = None
     decision_limit_reached = False
@@ -187,6 +191,10 @@ def _execute(args):
     board_f=nearest('cabinet',-12.325,-.453)
     board_p,board_rec=surface(board_f)
     board_p[0]= -12.32;board_p[2]=-.48
+    if soups:
+        # Public, fixed counter next to the stove: no completion-dependent move.
+        # The two initially empty bowls are placed here, not fetched implicitly.
+        serving_p=np.asarray([pot_p[0]-.64,float(board_p[1]),pot_p[2]])
     storage_rec,sp=exact_interior(island,'cabinet0007_shelf_')
     storage_p=np.asarray(sp,dtype=float)
     fridge_motion=ContainerMotion(env,fridge,receptacle=fridge_rec,duration=.7)
@@ -268,6 +276,14 @@ def _execute(args):
         cutting.board=board;cutting.knife=knife
         stations['chopping_board']=np.asarray(cutting.top_world,dtype=float)
         knife_rest=mn.Matrix4(knife.transformation);ladle_rest=mn.Matrix4(ladle.transformation)
+    soup_bowls=('soup_bowl_1','soup_bowl_2') if soups else ()
+    if soups:
+        from .dinner_bowls_v8 import SoupBowlVisuals
+        bowl_visual=SoupBowlVisuals(env,out/'visual_assets/soup_bowls',
+            initial_positions={key:(serving_p+np.asarray([0,.012,z])).tolist()
+                for key,z in zip(soup_bowls,(-.17,.17))})
+        objects.update(bowl_visual.bowls)
+        labels.update(soup_bowl_1='국그릇 1',soup_bowl_2='국그릇 2')
     # Remove bootstrap bread from view; each displayed item has a declared ID.
     for obj in list(rom.get_objects_by_handle_substring('Bread_5').values()):
         if obj.object_id != objects['bread_side'].object_id:
@@ -279,6 +295,7 @@ def _execute(args):
                'spoon_1':(-.23,.08),'spoon_2':(.23,.08),
                'napkin_1':(-.23,.26),'napkin_2':(.23,.26),'bread_side':(0,.29),
                'meal_pot':(0,0)}
+    if soups:offsets.update(soup_bowl_1=(-.23,-.47),soup_bowl_2=(.23,-.47))
     if expanded:
         from .dinner_recipe_v5 import INGREDIENT_OFFSETS
         offsets.update(INGREDIENT_OFFSETS)
@@ -291,6 +308,8 @@ def _execute(args):
         p = stations[station].copy()
         if grounded and station=='sink'and name in('kitchen_knife','cutting_board'):
             p[0]-=.10;p[2]+=-.28 if name=='kitchen_knife'else .25
+        elif soups and station=='serving_counter'and name in soup_bowls:
+            p[2]+=-.17 if name==soup_bowls[0] else .17
         elif station in ('fridge','storage','dining_table','input_counter','sink'):
             ox,oz=offsets[name]
             if station=='sink': ox,oz=(.20, offsets[name][0])
@@ -303,11 +322,15 @@ def _execute(args):
         return p
     for name in ingredients: place(objects[name],'fridge',name,True)
     for name in settings: place(objects[name],'storage',name,True)
+    for name in soup_bowls:place(objects[name],'serving_counter',name)
     actual.update({k:'fridge' for k in ingredients})
     actual.update({k:'storage' for k in settings});actual['meal_pot']='pot'
     if grounded:
         objects.update(kitchen_knife=knife,cutting_board=board)
         actual.update(kitchen_knife='chopping_board',cutting_board='chopping_board')
+    if soups:
+        actual.update({key:'serving_counter' for key in soup_bowls})
+        bowl_visual.update()
     storage_bindings={}
     for name in (*ingredients,*settings):
         rec=fridge_rec if name in ingredients else storage_rec
@@ -382,6 +405,25 @@ def _execute(args):
                     absolute=matrix(agent.sim_obj.get_link_scene_node(link).absolute_transformation))for link in agent.sim_obj.get_link_ids()])
         write('tool_geometry_qa.json',dict(objects=receipt,skeletons=skeletons,native_time_seconds=float(sim.get_world_time()),
             visual_stage='filled_engineering_geometry_only_no_semantic_progress',model_requests=0))
+        if soups:
+            from .dinner_portion_motion_v8 import set_ladle_portion_pose
+            probes={}
+            for key in soup_bowls:
+                select_tool_hand()
+                probe=set_ladle_portion_pose(env,pot,ladle,objects[key],float(sim.get_world_time()),tool_grasp,
+                    soup_object=pot_food.props[0][0],cycle_seconds=6.,cycles=2)
+                tool_grasp.snap_to_obj(ladle.object_id,force=True,keep_T=probe.keep_transform)
+                probe.apply(float(sim.get_world_time()));samples=[probe.audit()]
+                for _ in range(121):
+                    sim.step_physics(dt);probe.apply(float(sim.get_world_time()));samples.append(probe.audit())
+                probes[key]=dict(samples=samples,final=probe.audit(),
+                    positive_samples_all_valid=all(a['portion_motion_valid']for a in samples[1:]))
+                tool_grasp.desnap(force=True);probe.restore();ladle.transformation=ladle_rest;restore_transport_hand()
+            write('portion_setup_geometry.json',dict(scope='SETUP_NATIVE_MOTION_PROBE_NOT_TASK_OR_MODEL',
+                model_requests=0,physics_steps=242,probes=probes,
+                initial_bowl_support={key:bool(SimBasedPredicates.is_on_top(sim,[objects[key].handle],[board_f['handle']]).is_satisfied)for key in soup_bowls}))
+            if not all(x['positive_samples_all_valid']and x['final']['scoop_count']==2 and x['final']['pour_count']==2 for x in probes.values()):
+                raise RuntimeError('Bounded native portion probe failed actual trajectory or two dip/pour crossings')
 
     pending_requests=[]
     def wash_pose(obj):
@@ -400,7 +442,7 @@ def _execute(args):
             return set_raised_chop_pose(env,obj,cutting,food_position=target)
         return set_chop_work_pose(env,obj,cutting,food_position=target)
     def on_event(event):
-        nonlocal pose,stir_pose
+        nonlocal pose,stir_pose,portion_pose
         events.append(event)
         if event['type']=='transport_requested':
             pending_requests.append(event)
@@ -477,6 +519,11 @@ def _execute(args):
                 restore_transport_hand()
             pot_food.set_stage('ready')
             stove_checks.append(dict(event='meal_ready',native_id=int(pot.object_id),on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)))
+        elif event['type']=='portion_cancelled'and soups and portion_pose is not None:
+            portion_records.append(dict(boundary='cancelled',object_id=event.get('object_id'),tick=tick,
+                native_time_seconds=float(sim.get_world_time()),audit=portion_pose.audit()))
+            if tool_grasp.is_grasped and tool_grasp.snap_idx==ladle.object_id:tool_grasp.desnap(force=True)
+            portion_pose.restore();portion_pose=None;ladle.transformation=ladle_rest;restore_transport_hand()
         elif (event['type']=='transport_finished' and event.get('succeeded') is True
               and event.get('object_id')=='meal_pot' and event.get('destination')=='dining_table'):
             pot_food.set_stage('served')
@@ -494,11 +541,15 @@ def _execute(args):
         wash_seconds=args.wash_seconds,chop_seconds=args.chop_seconds,cook_seconds=args.cook_seconds,
         require_human_stir=expanded,stir_after_each_add_seconds=4. if interleaved else 0.,
         human_can_supply_ingredients=interleaved,chop_uses_tool_grasp=interleaved,
-        require_serving_handoff=grounded,require_postcook_cleanup=grounded),
+        require_serving_handoff=grounded and not soups,require_postcook_cleanup=grounded,
+        serve_in_bowls=soups,shared_postcook_tasks=soups,portion_seconds=12.),
         on_event=on_event,private_policy=args.private_policy)
     workflow.bind_native_ids({k:int(objects[k].object_id)for k in(*ingredients,*settings,'meal_pot')})
     if interleaved:workflow.bind_chopping_tool(int(knife.object_id))
     if grounded:workflow.bind_cleanup_tools(dict(kitchen_knife=int(knife.object_id),cutting_board=int(board.object_id)))
+    if soups:
+        workflow.bind_serving_bowls({key:int(objects[key].object_id)for key in soup_bowls},
+            ladle_native_id=int(ladle.object_id),initial_locations={key:'serving_counter'for key in soup_bowls})
     initial_native_ids={k:int(o.object_id) for k,o in objects.items()}
     dispatcher=None
     if decision_mode:
@@ -509,7 +560,7 @@ def _execute(args):
     station_handles={'fridge':fridge['handle'],'storage':island['handle'],
         'input_counter':island['handle'],'sink':sink_cab['handle'],
         'chopping_board':board.handle,'pot':pot.handle,'dining_table':dining['handle'],
-        'serving_counter':serving['handle']}
+        'serving_counter':board_f['handle'] if soups else serving['handle']}
     def native_support(name,station):
         return bool(SimBasedPredicates.is_on_top(sim,[objects[name].handle],[station_handles[station]]).is_satisfied)
 
@@ -529,6 +580,8 @@ def _execute(args):
             return bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)
         if grounded and source=='serving_counter'and name=='meal_pot':
             return native_support(name,'serving_counter')
+        if soups and source in('serving_counter','chopping_board'):
+            return native_support(name,source)
         return False
 
     def transport_evidence(uid,job,destination,human_holds):
@@ -546,7 +599,14 @@ def _execute(args):
             source_container_closed=(job.get('source_closed_at_departure')is True if interleaved else
                 containers[e['source']].is_closed())if e['source']in containers else True,
             source_container_currently_closed=containers[e['source']].is_closed()if e['source']in containers else True,
-            source_closed_departure_tick=job.get('source_closed_departure_tick'))
+            source_closed_departure_tick=job.get('source_closed_departure_tick'),
+            **({'native_fill_observed':native_bowl_filled(name)}if soups else{}))
+
+    def native_bowl_filled(name):
+        if name not in soup_bowls:return False
+        audit=bowl_visual.audit(name)
+        return bool(audit['fill_fraction']==1. and audit.get('liquid_geometry_inside_visual_bowl')is True
+            and audit.get('liquid_attached_transform_error_m',float('inf'))<1e-4)
 
     hidden_membership={}
     def release_stir_pose(boundary,object_id=None):
@@ -678,6 +738,69 @@ def _execute(args):
             work_motion_verified=audit.get('chop_motion_valid')is True)
         workflow.finish_work(proof)
 
+    def portion_proof(name):
+        audit=portion_pose.audit()if portion_pose is not None else{}
+        return dict(object_id=name,native_object_id=int(objects[name].object_id),same_id_verified=True,
+            actor='human',station='serving_counter',pot_id='meal_pot',pot_native_object_id=int(pot.object_id),
+            ladle_native_object_id=int(ladle.object_id),
+            pot_on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied),
+            ingredients_retained=all(k in hidden_membership for k in ingredients),
+            bowl_supported=native_support(name,'serving_counter'),
+            bowl_released=all(not sim.agents_mgr[u].grasp_mgr.is_grasped or sim.agents_mgr[u].grasp_mgr.snap_idx!=objects[name].object_id for u in(0,1)),
+            human_at_station=audit.get('human_at_station')is True,
+            ladle_grasped=audit.get('ladle_grasped')is True,
+            portion_motion_valid=audit.get('portion_motion_valid')is True)
+
+    def update_portion_pose():
+        nonlocal portion_pose
+        if not soups or workflow.portioning_bowl is None:return
+        name=workflow.portioning_bowl
+        if portion_pose is None:
+            if 1 in jobs or any(e['actor']=='human'for e in pending_requests):return
+            if pose is not None or stir_pose is not None or tool_grasp.is_grasped:
+                raise RuntimeError('Portioning requires the released cooking tool and an idle human')
+            select_tool_hand()
+            from .dinner_portion_motion_v8 import set_ladle_portion_pose
+            now=float(sim.get_world_time())
+            portion_pose=set_ladle_portion_pose(env,pot,ladle,objects[name],now,tool_grasp,
+                soup_object=pot_food.props[0][0],cycle_seconds=6.,cycles=2)
+            if float(sim.get_world_time())!=now:raise RuntimeError('Portion pose construction advanced native time')
+            tool_grasp.snap_to_obj(ladle.object_id,force=True,keep_T=portion_pose.keep_transform)
+            portion_pose.apply(now)
+            portion_records.append(dict(boundary='started',object_id=name,tick=tick,native_time_seconds=now,audit=portion_pose.audit()))
+        portion_pose.apply(float(sim.get_world_time()))
+        audit=portion_pose.audit()
+        if float(sim.get_world_time())-portion_pose.start_time>12.5 and not workflow.portion_ready:
+            write('portion_failure.json',dict(object_id=name,actual_audit=audit,
+                qualified_seconds=workflow.portion_elapsed_seconds,bowl_support=native_support(name,'serving_counter')))
+            raise RuntimeError('Actual portion trajectory ended without twelve qualified native seconds')
+        desired=min(2,int(audit['pour_count']))*.5
+        current=bowl_visual.audit(name)['fill_fraction']
+        if desired>current:
+            if desired-current>.5:raise RuntimeError('A serving visual cannot skip a native observed scoop')
+            bowl_visual.set_fill_fraction(name,desired)
+            portion_records.append(dict(boundary='native_pour',object_id=name,tick=tick,
+                native_time_seconds=float(sim.get_world_time()),audit=audit,bowl_visual=bowl_visual.audit(name)))
+        if tick%5==0:portion_records.append(dict(boundary='working',object_id=name,tick=tick,
+            native_time_seconds=float(sim.get_world_time()),audit=audit))
+
+    def commit_ready_portion():
+        nonlocal portion_pose
+        if not soups or not workflow.portion_ready:return
+        name=workflow.portioning_bowl
+        if portion_pose is None:raise RuntimeError('Portion completion has no actual ladle motion')
+        audit=portion_pose.audit();proof=portion_proof(name)
+        if int(audit['scoop_count'])<2 or int(audit['pour_count'])<2 or not native_bowl_filled(name):
+            raise RuntimeError('Portion completion lacks two actual dips/pours and observed filled bowl')
+        tool_grasp.desnap(force=True);portion_pose.restore();portion_pose=None
+        ladle.transformation=ladle_rest;restore_transport_hand()
+        proof.update(at_station=proof['human_at_station'],portion_motion_verified=audit['portion_motion_valid'],
+            native_fill_observed=native_bowl_filled(name),ladle_released=not tool_grasp.is_grasped,
+            hands_free=not tool_grasp.is_grasped,native_dip_count=int(audit['scoop_count']),native_pour_count=int(audit['pour_count']))
+        portion_records.append(dict(boundary='finished',object_id=name,tick=tick,
+            native_time_seconds=float(sim.get_world_time()),audit=audit,proof=proof,bowl_visual=bowl_visual.audit(name)))
+        workflow.finish_portion(proof)
+
     def ground_goal(target):
         # Approach the real site from valid navmesh points; no straight-line fallback.
         candidates=[]
@@ -726,6 +849,7 @@ def _execute(args):
     def pickup(uid,job):
         name=job['event']['object_id'];obj=objects[name]
         if name=='meal_pot':
+            if soups:raise RuntimeError('V8 pot stays on the stove; transport filled bowls instead')
             permitted=workflow.meal_ready and(uid==0 or grounded and uid==1 and job['event']['destination']=='serving_counter')
             if not permitted:raise RuntimeError('Cooked pot transport requires the correct actor and handoff stage')
         if actual[name] in ('fridge','storage'):
@@ -837,6 +961,7 @@ def _execute(args):
         grasp.desnap(force=True)
         if grasp.is_grasped:raise RuntimeError('Native release failed')
         p=place(obj,destination,name)
+        if soups and name in soup_bowls:bowl_visual.update(name)
         if destination=='pot' and name in ingredients:
             hidden_membership[name]=dict(native_id=int(obj.object_id),pot_native_id=int(pot.object_id),
                 actual_release_at_pot=True,position_before_hiding=p.tolist())
@@ -912,6 +1037,7 @@ def _execute(args):
         elif workflow.washing_object:key=('wash',name,'sink')
         elif workflow.chopping_object:key=('chop',name,'chopping_board')
         elif stir_pose is not None:key=('stir',stir_context['object_id'],stir_context['stage'])
+        elif soups and workflow.portioning_bowl is not None:key=('portion',workflow.portioning_bowl,'serving_counter')
         elif workflow.stirring_object is not None or workflow.cooking:key=('tool_setup',workflow.stirring_object,'pot')
         else:
             feasible=workflow.enabled_human_actions()
@@ -960,6 +1086,10 @@ def _execute(args):
                     options=workflow.robot_tasks()
                     if options:
                         chosen=next((x for x in options if x['object_id']=='meal_pot'),options[0])
+                        if soups and workflow.meal_ready:
+                            # An example scheduling preference, never an action mask or capability restriction.
+                            chosen=next((x for x in options if x['object_id']in soup_bowls and x['destination']=='dining_table'),
+                                next((x for x in options if x['object_id']=='cutting_board'),chosen))
                         if interleaved and chosen['object_id']!='meal_pot':
                             human_fetching=any(e['actor']=='human'and e['source']=='fridge'
                                 and e['destination']=='input_counter'for e in pending_requests)
@@ -979,10 +1109,12 @@ def _execute(args):
                     objects[name].transformation=rec.get_global_transform(sim)@relative
             sim.step_physics(dt)
             update_stir_pose()
+            update_portion_pose()
             if pose:
                 if interleaved and workflow.chopping_object:pose.apply(float(sim.get_world_time()))
                 else:pose.apply()
             pot_food.update(tick)
+            if soups:bowl_visual.update()
             # Bind active work to the actual native ingredient position.
             washing=workflow.washing_object or workflow.chopping_object
             if washing is not None:
@@ -993,8 +1125,10 @@ def _execute(args):
                 if distance>.10 or grasped_by_robot or not human_owns:
                     workflow.update_locations({washing:None})
             update_work_evidence()
+            if soups and workflow.portioning_bowl is not None:workflow.observe_portion(portion_proof(workflow.portioning_bowl))
             workflow.tick(dt);tick+=1
             commit_ready_work()
+            commit_ready_portion()
             record_human_activity()
             last_frame=frame(record=True);writer.append_data(np.asarray(last_frame));frame_count+=1
             if tick%50==0:
@@ -1019,6 +1153,7 @@ def _execute(args):
             if workflow.meal_served and not (out/'serving.png').exists():last_frame.save(out/'serving.png')
         from habitat_llm.agent.env.evaluation.predicate_wrappers import SimBasedPredicates
         supports={name:bool(SimBasedPredicates.is_on_top(sim,[objects[name].handle],[dining['handle']]).is_satisfied) for name in (*settings,'meal_pot')}
+        if soups:supports={name:native_support(name,'dining_table')for name in(*settings,*soup_bowls)}
         pot_carried_by_spot=any(e['type']=='native_release' and e['actor_uid']==0 and e['object_id']=='meal_pot' and e['destination']=='dining_table' for e in events)
         human_settings=[e['object_id'] for e in events if e['type']=='native_release' and e['actor_uid']==1 and e['object_id'] in settings and e['destination']=='dining_table']
         both_empty=not any(sim.agents_mgr[u].grasp_mgr.is_grasped for u in (0,1))
@@ -1041,10 +1176,16 @@ def _execute(args):
                 cleanup_native_object_ids={k:int(objects[k].object_id)for k in('kitchen_knife','cutting_board')},
                 cleanup_support={k:native_support(k,'sink')for k in('kitchen_knife','cutting_board')},
                 cleanup_unheld={k:objects[k].object_id not in held_ids for k in('kitchen_knife','cutting_board')})
+        if soups:
+            terminal_evidence.update(bowl_native_object_ids={key:int(objects[key].object_id)for key in soup_bowls},
+                filled_bowl_ids=[key for key in soup_bowls if bowl_visual.audit(key)['fill_fraction']==1.],
+                pot_on_stove_verified=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied),
+                pot_native_object_id=int(pot.object_id))
         workflow.observe_terminal(terminal_evidence)
         write('terminal_native_evidence.json',terminal_evidence)
         write('ingredient_membership.json',hidden_membership)
         supported=all(supports.values()) and pot_carried_by_spot and len(stove_checks)==2 and all(x['on_stove'] for x in stove_checks) and all(closed.values()) and both_empty and not container_owners
+        if soups:supported=all(supports.values())and terminal_evidence['pot_on_stove_verified']and not pot_carried_by_spot and len(stove_checks)==2 and all(x['on_stove']for x in stove_checks)and all(closed.values())and both_empty and not container_owners
         last_frame.save(out/'final.png')
         for _ in range(30):writer.append_data(np.asarray(frame(final_hold=True,record=True)));frame_count+=1
         status='complete' if workflow.success and supported else 'placement_check_failed' if workflow.semantic_complete else 'deadline'
@@ -1081,6 +1222,14 @@ def _execute(args):
             video=dict(continuous=True,cuts=0,speed_multiplier=1,fps=10,simulation_frames=tick,initial_frames=1,final_hold_frames=30),
             abstractions=['procedural open pot and napkins','rigid vegetables consumed into pot','timer cooking and schematic soup/steam','kinematic navmesh transport, native grasp ownership'],**model_fields))
     finally:
+        if portion_pose is not None:
+            if tool_grasp.is_grasped and tool_grasp.snap_idx==ladle.object_id:tool_grasp.desnap(force=True)
+            portion_pose.restore();portion_pose=None;ladle.transformation=ladle_rest
+        if soups:
+            write('portion_motion_audit.json',dict(scenario_id='dinner_preparation_v8',records=portion_records,
+                bowl_native_ids={key:int(objects[key].object_id)for key in soup_bowls},
+                model_requests=0,semantic_liquid_not_fluid_physics=True))
+            write('bowl_visual_audit.json',{key:bowl_visual.audit(key)for key in soup_bowls})
         if stir_pose is not None:
             gm=sim.agents_mgr[1].grasp_mgr
             if gm.is_grasped and ladle is not None and gm.snap_idx==ladle.object_id:gm.desnap(force=True)

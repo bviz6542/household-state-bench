@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "template_id": "household_task_authoring_checklist_v1",
+  "task_id": "dinner_preparation_v8",
+  "task_version": "8",
+  "stage": "DEFINITION_ONLY",
+  "allowed_stages": [
+    "DEFINITION_ONLY",
+    "CPU_CONTRACT_TESTED",
+    "NATIVE_LAYOUT_VALIDATED",
+    "NATIVE_REFERENCE_VALIDATED",
+    "MODEL_EVALUATED"
+  ],
+  "native_ready": false,
+  "allowed_check_statuses": [
+    "PENDING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
+  "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Describe intended household outcome, object-to-goal mapping and explicit semantic abstractions."
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "14 ordinary payloads (5 foods+7 settings+2 bowls) + 2 cleanup tools =16 goal objects. Stove pot and ladle are two working props:18 logical interactables. Base recipe binding13 includes pot; additional bowls2 and cleanup2 are separate. Four decorative liquid props do not add logical task objects."
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Preserve originals, attribution and preparation modifications."
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Verify actual original concave bowl render, explicit outer collision hull, COM0/margin2mm, initial counter support, liquid insert internal margin/attachment and current nine dining supports. Native V8 runs0."
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Include seated human work pose, staged/finished prop reach and robot transport clearances."
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Human cooks and portions two scoops of6seconds per bowl. Either actor may deliver either full bowl or clear either used knife/board; reference preferences are not fixed capability masks."
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Scoop ACK requires actual native ladle grasp/dip/pour plus qualified time. Only a new verified scoop may advance0→.5→1. Both actors share current claims for full-bowl delivery and cleanup."
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Timers or visibility changes alone never complete work; distinguish semantic contents from simulated interiors."
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Freeze bird/human/robot camera definitions, visibility and object readability."
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "V8 static mission/identity3-view observations only; no READY/progress/fill counters/next-action/private future text. New shared-action model protocol is pending."
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate factual assistance and privileged diagnostics; save presentation overlays separately from raw model inputs."
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate intentions from execution; freeze assets/layout/source/seed/private policy/timings/cameras and link actual process exit."
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Verify meaningful invalid transitions and evidence gates without claiming native execution."
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Require two full stable-ID bowls plus seven settings released on dining, same used knife/board on sink-side supports and the same pot still on stove. No V7 run is V8 evidence."
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate reference from model results; do not claim training, reward learning or held-out generalization without evidence."
+    }
+  ]
+}

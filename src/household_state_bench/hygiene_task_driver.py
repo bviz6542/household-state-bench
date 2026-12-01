@@ -14,14 +14,14 @@ import shutil
 import sys
 
 from .hygiene_reference import HygieneReference, CONTROLS, ROBOT_API_SOURCE_SHA256, HUMAN_API_SOURCE_SHA256, current_terminal_valid
-from .hygiene_workflow import ITEMS, MAP, NEEDS, PRIOR, POLICIES, ContractError
+from .hygiene_workflow import ITEMS, MAP, NEEDS, PRIOR, POLICIES, WORKS, ContractError
 from .hygiene_protocol import prompt, parse_action
 from .native_mesh_frames import native_rows
 from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_open_front_fixture_routes_v16'
+MOTOR_PROFILE = 'hygiene_circle_clearance_and_aftercare_egress_v17'
 
 
 def projected_approach_record(nominal,snapped):
@@ -67,7 +67,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         self.jobs={};self.actions={0:'WAIT',1:'WAIT'};self.attachments={};self.pose_records=[]
         self.access={0:None,1:None};self.motion_rows={};self.private_decisions=[];self.phase=None;self.finished=False
         self.own_feedback=[];self.robot_job=None;self.model_decisions=[];self.model_count=0
-        self.actual_work_clocks=[]
+        self.actual_work_clocks=[];self.aftercare_cleared=False
         modules={'mobile_manipulator.py':'habitat.articulated_agents.mobile_manipulator',
           'robots/spot_robot.py':'habitat.articulated_agents.robots.spot_robot',
           'manipulator.py':'habitat.articulated_agents.manipulator',
@@ -114,7 +114,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         """One fixed final approach with bounded observed-actor avoidance.
 
         The final goal uses the existing single SDK projection. A blocked actor
-        may use two fixed geometric waypoint sides, each checked on the actual
+        may use two fixed geometric waypoint sides and eight radial points on the actual
         navmesh, against fixtures and the current human clearance. This changes
         its walking route, never its final goal, object poses or task layout.
         """
@@ -122,6 +122,8 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         w,np=self.w,self.w.np;offsets=w.layout.get('approach_offsets_m',{})
         park=uid==0 and region=='internal_robot_initial_park'
         if park:end=np.asarray(w.work_center)+np.asarray(w.layout['robot_initial_offset_m'])
+        elif uid==1 and region=='internal_after_care_standby':
+            end=np.asarray(w.work_center)+np.asarray(w.layout['human_initial_offset_m'])+np.asarray([0.,0.,1.])
         else:
             if region not in offsets or str(uid) not in offsets[region]:raise RuntimeError('Explicit named actor approach missing: '+region)
             end=np.asarray(target)+np.asarray(offsets[region][str(uid)])
@@ -322,6 +324,15 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
             if item:self.actions[1]='self_fetch '+item;self.start_transport(1,'SUPPLY_ITEM',item);return
         item=next((i for a,i in self.flow.private_helpful_actions() if a=='RETURN_ITEM'),None)
         if item:self.start_transport(1,'RETURN_ITEM',item)
+        elif set(WORKS)<=self.flow.completed and not self.aftercare_cleared:
+            self.jobs[1]=self.leave_care_area();self.access[1]=dict(operation='aftercare_step_back')
+
+    def leave_care_area(self):
+        # Finish any self-return first, then physically clear the shared counter
+        # while a claimed robot cleanup is still running. No task credit here.
+        yield from self.nav(1,self.w.work_center,'internal_after_care_standby')
+        self.aftercare_cleared=True
+        self.event('human_aftercare_workstation_cleared',actual_base_world=list(self.w.actor(1).base_pos),task_credit=False)
 
     def ensure_tool(self,item):
         while self.flow.support[item]!=MAP[item][1]:

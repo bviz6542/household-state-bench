@@ -86,5 +86,28 @@ class CurrentActorRoutes(unittest.TestCase):
         self.assertIsNone(result['selected_index'])
         self.assertTrue(all(not r['accepted'] for r in result['trials']))
 
+    def test_wall_rejects_rear_vertices_but_open_side_still_connects(self):
+        driver=self.world()
+        def snap(p,island=-1):
+            p=np.asarray(p).copy()
+            # A counter wall clips both rectangular rear corners. Independently
+            # valid lateral vertices must remain usable without moving the goal.
+            p[0]=max(p[0],-.5)
+            return p
+        driver.w.sim.pathfinder.snap_point=snap
+        start=[-.46,0,0];goal=[1,0,0];other=[0,0,0]
+        result=plan_actor_detour(driver,start,goal,other,[])
+        self.assertEqual(result['selected_method'],'eight_radial_native_graph')
+        self.assertEqual(result['points'][-1],goal)
+        route=[start]+result['points']
+        self.assertTrue(all(segment_clear(a,b,other,.45) for a,b in zip(route,route[1:])))
+        self.assertEqual(len(result['radial_candidates']),8)
+        self.assertTrue(all(not r['accepted'] for r in result['trials']))
+
+    def test_occupied_final_goal_is_not_replaced_by_a_free_radial_point(self):
+        result=plan_actor_detour(self.world(),[-1,0,0],[.1,0,0],[0,0,0],[])
+        self.assertIsNone(result['points'])
+        self.assertEqual(result['fixed_final_destination'],[.1,0,0])
+
 
 if __name__=='__main__':unittest.main()

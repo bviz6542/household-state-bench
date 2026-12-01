@@ -96,7 +96,7 @@ class TransitionBoundaries(unittest.TestCase):
         w.interactions = InteractionLeases(); w.interactions.items['laptop'] = dict(native_id=40, phase='ENTER')
         w.transition = dict(index=8, direction='ENTRY', path=dict(N=8))
         w.sim = SimpleNamespace(get_world_time=lambda: 1.)
-        w.world_start = 0.; w.tick = 8; w.work_samples = []
+        w.world_start = 0.; w.max_seconds = 180.; w.tick = 8; w.work_samples = []
         w.observation = lambda: state
         w.validate_work_endpoint = lambda kind: None
         w.start_work_measurement = lambda kind: None

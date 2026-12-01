@@ -236,12 +236,12 @@ class WorkspaceTransitionWorld(WorkspaceWorld):
         if original_error is not None: raise original_error
         if clock.timed_out: raise TimeoutError('Timed-out planning cannot produce work ACK')
         if entry:
-            require_remaining(float(self.sim.get_world_time()), self.world_start, intervals=path['N'],
+            require_remaining(float(self.sim.get_world_time()), self.world_start, deadline=self.max_seconds, intervals=path['N'],
                               work_seconds=self.flow.durations[job['work_kind']], reserve_exit=True)
             job['entry_snapshot'] = snapshot
             for key, value in payload.items(): setattr(self, key, value)
         else:
-            require_remaining(float(self.sim.get_world_time()), self.world_start, intervals=path['N'])
+            require_remaining(float(self.sim.get_world_time()), self.world_start, deadline=self.max_seconds, intervals=path['N'])
         # Paired-frame alpha0 application must preserve the already visible
         # restored F/q/anchor. It does not consume or skip an actual interval.
         alpha0 = self._apply_state(path['states'][0])
@@ -328,7 +328,7 @@ class WorkspaceTransitionWorld(WorkspaceWorld):
                 clock.check('exit_resume_before_real_interval', restoration=True)
         elif job['phase'] == 'WORK':
             remaining_work = max(0., self.flow.work['duration']-self.flow.work['elapsed'])
-            require_remaining(float(self.sim.get_world_time()), self.world_start,
+            require_remaining(float(self.sim.get_world_time()), self.world_start, deadline=self.max_seconds,
                               work_seconds=remaining_work, reserve_exit=True)
             self.validate_work_endpoint(job['work_kind']); self.apply_work_motion()
         return False
@@ -342,7 +342,7 @@ class WorkspaceTransitionWorld(WorkspaceWorld):
             if transition['index'] == transition['path']['N']:
                 if transition['direction'] == 'ENTRY':
                     self.validate_work_endpoint(job['work_kind'])
-                    require_remaining(float(self.sim.get_world_time()), self.world_start,
+                    require_remaining(float(self.sim.get_world_time()), self.world_start, deadline=self.max_seconds,
                         work_seconds=self.flow.durations[job['work_kind']], reserve_exit=True)
                     # This measured interval was ENTER, not work. Advance the
                     # common clock before installing the newly started timer.
@@ -367,7 +367,7 @@ class WorkspaceTransitionWorld(WorkspaceWorld):
             due = self.flow.advance(elapsed, self.observation())
             if self.flow.work is None: raise RuntimeError('Native work invalidated; lease/job retained')
             if due:
-                require_remaining(float(self.sim.get_world_time()), self.world_start, reserve_exit=True)
+                require_remaining(float(self.sim.get_world_time()), self.world_start, deadline=self.max_seconds, reserve_exit=True)
                 ack = self.native_work_ack(); self.flow.commit_work(self.observation(), ack)
                 self.event('work_native_ACK', kind=job['work_kind'], item=ack['item'], native_id=ack['native_id'],
                            hand_errors_m=self.hand_distances(), native_motion_measurement=ack, success=True)
@@ -391,15 +391,15 @@ class WorkspaceTransitionWorld(WorkspaceWorld):
     def _run_intervals(self):
         from .workspace_transport import held_update
         while not self.runtime_terminal():
-            require_remaining(float(self.sim.get_world_time()), self.world_start, intervals=1)
+            require_remaining(float(self.sim.get_world_time()), self.world_start, deadline=self.max_seconds, intervals=1)
             before = float(self.sim.get_world_time())
             self.schedule()
             for uid, job in list(self.jobs.items()):
-                require_remaining(float(self.sim.get_world_time()), self.world_start, intervals=1)
+                require_remaining(float(self.sim.get_world_time()), self.world_start, deadline=self.max_seconds, intervals=1)
                 if self.advance_job(uid, job): del self.jobs[uid]
                 if float(self.sim.get_world_time()) != before: raise RuntimeError('Command-side clock advance before native interval')
             idle = [uid for uid in (0, 1) if uid not in self.jobs and not (uid == 1 and self.interactions.human_busy(self.jobs, self.flow, self.transition))]
-            require_remaining(float(self.sim.get_world_time()), self.world_start, intervals=1)
+            require_remaining(float(self.sim.get_world_time()), self.world_start, deadline=self.max_seconds, intervals=1)
             elapsed = self.step_native(before)
             interval = dict(kind='ACTUAL_INTERVAL', tick=self.tick, elapsed_native=elapsed,
                 status='POST_STEP_VALIDATION_PENDING', phase=self.jobs.get(1, {}).get('phase'),

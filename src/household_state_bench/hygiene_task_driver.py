@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_observed_motion_aware_wait_v12'
+MOTOR_PROFILE = 'hygiene_motion_aware_routes_standing_care_v13'
 
 
 def projected_approach_record(nominal,snapped):
@@ -327,8 +327,18 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
 
     def gesture(self,phase,item=None):
         before=float(self.w.sim.get_world_time());start_tick=self.w.tick
-        yield from super().gesture(phase,item)
+        from .hygiene_standing_care import prepare_standing_care
+        yield from prepare_standing_care(self)
+        self._care_arm_only=True
+        try:yield from super().gesture(phase,item)
+        finally:self._care_arm_only=False
         self.record_work_clock('measured_gesture_phase',phase,before,start_tick)
+
+    def human_fit(self,target,measure=None,bilateral=False):
+        if getattr(self,'_care_arm_only',False):
+            from .hygiene_standing_care import fit_care_arms
+            return fit_care_arms(self,target,measure,bilateral)
+        return super().human_fit(target,measure,bilateral)
 
     def human_work(self,work):
         before=float(self.w.sim.get_world_time());start_tick=self.w.tick

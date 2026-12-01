@@ -10,7 +10,7 @@ from copy import deepcopy
 from .hygiene_reference import CONTROLS,standing_visual_feet_valid
 from .native_mesh_frames import native_rows
 
-HUMAN_REACH_PROFILE='hygiene_native_reach_mocap_seed_once_v5'
+HUMAN_REACH_PROFILE='hygiene_native_transport_seed_stable_care_v13'
 
 
 def side_proxy_minima(feet):

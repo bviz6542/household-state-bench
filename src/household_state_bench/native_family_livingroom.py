@@ -19,8 +19,9 @@ import sys
 from .native_family_world import FamilyWorld
 from .native_family_reference import FamilyReference
 from .family_workflow import BAG_MEMBERS
+from .family_livingroom_config import PACK_SECONDS,PACK_VISIBLE_HOLD_SECONDS,PACK_LOWER_SECONDS,FINISH_SECONDS,TRANSPORT_PUTDOWN_SECONDS,pack_visual_phase,timing_config
 
-VERSION='family_livingroom_table10_static_hold_v3_r6_same_bag_pose_reuse'
+VERSION='family_livingroom_table10_r7_visible_air_gaze_rim_smooth_lower_5s'
 GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
 GRASP_PROFILE='PROPS12_VISUAL_AABB_TOP_CENTER_BAGS4_ORIGINAL_70_PERCENT'
 PACK_START_PROFILE='KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH'
@@ -30,6 +31,7 @@ NATIVE_SOURCE_FILES=(
  'scripts/run_family_livingroom_reference.py',
  'src/household_state_bench/__init__.py','src/household_state_bench/native_family_livingroom.py',
  'src/household_state_bench/family_livingroom_workflow.py','src/household_state_bench/family_livingroom_inputs.py',
+ 'src/household_state_bench/family_livingroom_config.py','src/household_state_bench/family_livingroom_motion.py','src/household_state_bench/native_family_livingroom_visual.py',
  'src/household_state_bench/native_family_world.py','src/household_state_bench/native_family_reference.py',
  'src/household_state_bench/native_family_pose.py','src/household_state_bench/family_workflow.py',
  'src/household_state_bench/native_runtime_adapter.py','src/household_state_bench/family_navigation.py',
@@ -155,8 +157,8 @@ class FamilyLivingroomWorld(FamilyWorld):
         self.runtime=json.loads(Path(runtime_path).read_text(encoding='utf-8'));self.runtime.update(output=str(self.out),object_template_dirs=[])
         self.write('runtime_paths.json',self.runtime);self.write('livingroom_layout.json',self.layout)
         self.write('run_config.json',dict(version=VERSION,seed=int(seed),scene_init='EMPTY_KNOWN_HOUSE_NEW_INITIAL_LAYOUT',
-            no_ready_side_table_spawn=True,no_existing_dining_chair_removal=True,pack_seconds=30.,finish_seconds=2.,
-            static_authored_sit_stand=True,arm_interpolation=False,physical_bag_interior_or_force=False,model_calls=0,native_ready=False,
+            no_ready_side_table_spawn=True,no_existing_dining_chair_removal=True,**timing_config(),
+            static_authored_sit_stand=True,arm_interpolation='LEFT_ARM_PACK_LOWER_ONLY',physical_bag_interior_or_force=False,model_calls=0,native_ready=False,
             grasp_anchor_profile=GRASP_PROFILE,grasp_anchor_rule='Props12 local visual-AABB top center; bags4 original centerXZ/Y70%; no clearance/fallback/search',
             pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse=True))
         snapshot=self.out/'source_snapshot';snapshot.mkdir();self.source_rows=[]
@@ -267,7 +269,7 @@ class LivingroomReference(FamilyReference):
         import imageio.v2 as imageio
         from .family_livingroom_workflow import LivingRoomFamilyWorkflow
         from .family_livingroom_inputs import load_protocol
-        self.w=world;self.flow=LivingRoomFamilyWorkflow(private_policy,30.,2.);self.members=BAG_MEMBERS
+        self.w=world;self.flow=LivingRoomFamilyWorkflow(private_policy,PACK_SECONDS,FINISH_SECONDS);self.members=BAG_MEMBERS
         self.initial_ids={k:int(v.object_id) for k,v in world.items.items()};self.flow.bind_native_ids(self.initial_ids)
         self.max_seconds=float(max_seconds);self.native_start=float(world.sim.get_world_time())
         if not math.isfinite(self.max_seconds) or self.max_seconds<=0:raise ValueError('Explicit finite positive native deadline required')
@@ -277,7 +279,7 @@ class LivingroomReference(FamilyReference):
         self.source_surface=world.source_surfaces;self.protocol=load_protocol();self.robot_client=None;self.robot_feedback=[];self.decisions=[];self.model_requests=0
         self.writer=imageio.get_writer(str(world.out/'family_livingroom_reference.mp4'),fps=10,codec='libx264',quality=7,macro_block_size=1)
         self.metadata=(world.out/'frame_metadata.jsonl').open('x',encoding='utf-8');(world.out/'raw_frames').mkdir();(world.out/'model_input_samples').mkdir()
-        self._last_captured_tick=-1
+        self._last_captured_tick=-1;self.probe_mode=False;self.probe_result=None
 
     def evidence(self,key,actor='human',**fields):
         return dict(object_id=key,actor=actor,native_id=int(self.w.items[key].object_id),measurement_source='native_adapter',same_id_verified=int(self.w.items[key].object_id)==self.initial_ids[key],
@@ -318,35 +320,77 @@ class LivingroomReference(FamilyReference):
         if zone.startswith('source_'):return w.np.asarray(w.source_placements[key].translation,dtype=float)
         x,z=w.entry_centers[key];return w.np.asarray([x,w.entry_floor_y[key],z])
 
+    def transport_target(self,job):
+        w,key,zone=self.w,job['key'],job['destination'];original=w.mn.Matrix4(w.items[key].transformation)
+        try:
+            if zone=='active_bag_slot':return w.mn.Matrix4(w.work_transform(key)),'work'
+            if zone.startswith('input_slot_'):w.place_center(key,'work',slot_offset(w.layout,zone),rotation=w.mn.Quaternion());surface='work'
+            elif zone.startswith('source_'):w.items[key].transformation=w.source_placements[key];surface=w.source_surfaces[key]
+            else:self.place_entry(key);surface=None
+            return w.mn.Matrix4(w.items[key].transformation),surface
+        finally:w.items[key].transformation=original
+
+    def begin_transport_putdown(self,uid,job):
+        w=self.w;clock=float(w.sim.get_world_time());target,surface=self.transport_target(job)
+        if float(w.sim.get_world_time())!=clock:raise RuntimeError('Putdown target authoring advanced native time')
+        self.desnap(uid,job['key']);job['held']=False
+        job.update(phase='released_putdown',putdown_started=clock,putdown_start=w.np.asarray(w.items[job['key']].transformation).tolist(),putdown_target=w.np.asarray(target).tolist(),putdown_surface=surface)
+        self.event('RELEASED_KINEMATIC_PLACEMENT_STARTED',actor_uid=uid,object_id=job['key'],native_id=int(w.items[job['key']].object_id),
+            start_transform=job['putdown_start'],target_transform=job['putdown_target'],duration_seconds=TRANSPORT_PUTDOWN_SECONDS,
+            pure_release_ACK=False,lease_retained=True,physical_contact_or_hand_tracking=False)
+
+    def advance_transport_putdown(self,uid,job):
+        from .family_livingroom_motion import interpolate_rigid_transform
+        w=self.w;key=job['key'];elapsed=float(w.sim.get_world_time())-job['putdown_started']
+        self.require(self.holder(key) is None and not w.grasp(uid).is_grasped and int(w.items[key].object_id)==self.initial_ids[key],'Released putdown native ownership/ID changed')
+        rows=interpolate_rigid_transform(job['putdown_start'],job['putdown_target'],elapsed,TRANSPORT_PUTDOWN_SECONDS)
+        columns=[w.mn.Vector4(*[rows[r][c] for r in range(4)]) for c in range(4)]
+        w.items[key].transformation=w.mn.Matrix4(*columns)
+        error=float(w.np.max(w.np.abs(w.np.asarray(w.items[key].transformation)-w.np.asarray(rows))))
+        w.append_evidence('transport_putdown_measurements.jsonl',dict(tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),object_id=key,actor_uid=uid,
+            native_id=int(w.items[key].object_id),elapsed_seconds=elapsed,rows=rows,actual_transform=w.np.asarray(w.items[key].transformation).tolist(),matrix_roundtrip_error=error,
+            released=True,lease_retained=True,physical_contact_or_hand_tracking=False))
+        self.require(error<=1e-5,'Native putdown matrix roundtrip mismatch')
+        if elapsed+1e-9<TRANSPORT_PUTDOWN_SECONDS:return False
+        job['putdown_motion_verified']=True;job['putdown_verified_time']=float(w.sim.get_world_time())
+        if self.probe_mode and job.get('probe_no_task_ACK'):
+            supported=w.supported(key,job['putdown_surface']) if job['putdown_surface'] is not None else self.floor_audit(key)['floor_supported']
+            self.require(supported,'Visual placement prerequisite destination support failed')
+            self.event('VISUAL_PLACEMENT_PREREQUISITE_NO_TASK_ACK',object_id=key,elapsed_seconds=elapsed,support_verified=supported,task_success_evaluated=False)
+        else:self.release_transport(uid,job)
+        return True
+
     def release_transport(self,uid,job):
         w,key,zone=self.w,job['key'],job['destination'];before=list(w.items[key].translation)
-        released=self.desnap(uid,key);job['held']=False
-        if zone=='active_bag_slot':w.items[key].transformation=w.work_transform(key);surface='work'
-        elif zone.startswith('input_slot_'):w.place_center(key,'work',slot_offset(w.layout,zone),rotation=w.mn.Quaternion());surface='work'
-        elif zone.startswith('source_'):w.items[key].transformation=w.source_placements[key];surface=w.source_surfaces[key]
-        else:self.place_entry(key);surface=None
+        self.require(job['phase']=='released_putdown','Final putdown ACK requires its actual motion phase')
+        elapsed=float(w.sim.get_world_time())-job['putdown_started'];surface=job['putdown_surface']
+        self.require(job.get('putdown_motion_verified') is True and job.get('putdown_verified_time')==float(w.sim.get_world_time()),'Final release ACK needs current verified trajectory endpoint')
+        released=not w.grasp(uid).is_grasped and self.holder(key) is None
+        self.require(released and elapsed+1e-9>=TRANSPORT_PUTDOWN_SECONDS,'Actual released putdown duration not reached')
         supported=self.floor_audit(key)['floor_supported'] if surface is None else w.supported(key,surface)
         self.require(supported,'Current released destination support failed')
         support_id='entrance_floor' if surface is None else int(w.surfaces[surface].object_id)
-        evidence=self.evidence(key,'human' if uid else 'robot',zone=zone,released=released,hand_empty=not w.grasp(uid).is_grasped,support_verified=supported,support_id=support_id)
+        evidence=self.evidence(key,'human' if uid else 'robot',zone=zone,released=released,hand_empty=not w.grasp(uid).is_grasped,support_verified=supported,support_id=support_id,
+            putdown_motion_verified=True,putdown_started_native_time_seconds=job['putdown_started'],measured_putdown_seconds=elapsed)
         if job['kind']=='DeliverBag':evidence.update(committed_member_ids=list(self.member_ids[key]),contents_retained=self.contents_retained(key));self.delivered.add(key)
         self.flow.ack_release(key,evidence['actor'],zone,evidence)
         self.event('native_transport_release',actor_uid=uid,object_id=key,kind=job['kind'],destination=zone,native_id=int(w.items[key].object_id),support_verified=supported,
             before_position=before,after_position=list(w.items[key].translation),kinematic_endpoint_placement=True,physical_force_place=False)
 
     def advance_transport(self,uid,job):
+        if job['phase']=='released_putdown':return self.advance_transport_putdown(uid,job)
         arrived=self.move(uid,job['points']);self.update_held(uid,job)
         if not arrived:return False
         if job['phase']=='approach':
             if uid==1:self.reach(self.grip_world(job['key']))
             self.grasp(uid,job['key'],job);job.update(phase='carry',points=self.route(uid,self.destination(job)));return False
-        self.release_transport(uid,job);return True
+        self.begin_transport_putdown(uid,job);return False
 
     def seated_pose(self,bag):
-        from .native_family_pose import set_seated_pose
-        target=self.w.packing_target(bag);yaw=math.atan2(-float(target[2]-self.w.seat_world[2]),float(target[0]-self.w.seat_world[0]))
-        pose=set_seated_pose(self.w.env,1,self.w.seat_world,target,hand_targets=[target,target+self.w.np.asarray([0,0,.055])],
-            facing_yaw=yaw,floor_y=self.w.floor_y,urdf_path=self.w.runtime['humanoid_urdf'])
+        from .native_family_livingroom_visual import create_visual_pose,visual_targets
+        w=self.w;lo,hi=w.rotated_bounds(w.items[bag]);position=w.np.asarray(w.items[bag].translation)
+        heights=[float((w.rotated_bounds(w.items[item])[1]-w.rotated_bounds(w.items[item])[0])[1]) for item in self.members[bag]]
+        targets=visual_targets(lo+position,hi+position,heights);pose=create_visual_pose(w,bag,targets);target=w.packing_target(bag)
         audit=pose.audit();self.pose_records.append(dict(tick=self.w.tick,kind='ONE_STATIC_SEATED_HOLD',bag=bag,audit=audit))
         self.require(audit['packing_work_pose_fit'],'Actual static seated bag-target fit failed; no alternate pose')
         return pose,target
@@ -364,7 +408,7 @@ class LivingroomReference(FamilyReference):
                 if a.shape!=shape or b.shape!=shape or not w.np.isfinite(a).all() or not w.np.isfinite(b).all():raise ValueError('Finite same-shaped cached/current values required')
                 return float(w.np.max(w.np.abs(a-b)))
             current=read('current_native_pose',lambda:native_pose_snapshot(w.actor(1)))
-            comparison=compare_native_pose(cache['native_readback'],current or {})
+            comparison=compare_native_pose(cache['pose'].expected_native_snapshot(),current or {})
             bag_transform=read('current_bag_transform',lambda:w.np.asarray(w.items[bag].transformation,dtype=float).tolist())
             target=read('current_target_world',lambda:w.np.asarray(w.packing_target(bag),dtype=float).tolist())
             transform_error=read('bag_transform_error',lambda:delta(cache['bag_transform'],bag_transform,(4,4)))
@@ -378,6 +422,10 @@ class LivingroomReference(FamilyReference):
                 cached_target_world=cache['target'],target_error=target_error,pose_audit=audit,subpredicates=gates,measurement_errors=errors,accepted=all(gates.values()),
                 did_apply_pose=False,did_run_FK=False,drift_correction_applied=False))
             self.require(all(gates.values()),'Same-bag seated pose/target/bag changed; no refit or drift correction fallback')
+            if cache['pose'].alpha!=0.:
+                cache['pose'].reset_air_empty_hand()
+                w.append_evidence('seated_pose_cache_measurements.jsonl',dict(stage='DECLARED_EMPTY_HAND_KNOWN_LOWER_TO_AIR_RESET',bag=bag,tick=w.tick,
+                    native_time_seconds=float(w.sim.get_world_time()),did_run_FK=False,did_apply_pose=True,drift_correction_applied=False,actual_native_pose=native_pose_snapshot(w.actor(1))))
             return cache['pose'],w.np.asarray(cache['target'],dtype=float).copy()
         # A different bag, or a new seated period after real transport, gets
         # exactly one new fit. The first pre-seat restoration handle is separate.
@@ -394,37 +442,50 @@ class LivingroomReference(FamilyReference):
 
     def hold_evidence(self,job):
         w,bag=self.w,job['bag'];key=job['key'];held=job['kind']=='PackItem';errors={}
+        phase=job.get('visual_phase','VISIBLE_HOLD') if held else 'FINISH_STATIC'
         def measure(name,call):
             try:return call()
             except Exception as error:errors[name]=repr(error);return None
         audit=measure('pose_audit',job['pose'].audit)
         current=measure('actual_native_pose',lambda:native_pose_snapshot(w.actor(1)))
-        comparison=compare_native_pose(job.get('static_reference',{}),current or {})
+        expected_pose=job['pose'].expected_native_snapshot() if phase=='LOWERING' else job.get('static_reference',{})
+        comparison=compare_native_pose(expected_pose,current or {})
         actual_id=measure('grasp_native_id',lambda:int(w.grasp(1).snap_idx) if w.grasp(1).is_grasped else None)
         expected=self.initial_ids[key] if held else None
         item_id=measure('item_native_id',lambda:int(w.items[key].object_id));bag_id=measure('bag_native_id',lambda:int(w.items[bag].object_id))
         support_id=measure('work_support_native_id',lambda:int(w.surfaces['work'].object_id))
         hands=measure('actual_ee_world',lambda:[[float(v) for v in w.actor(1).ee_transform(i).translation] for i in (0,1)])
-        target=measure('bag_target_world',lambda:[float(v) for v in w.packing_target(bag)])
+        target=measure('declared_hand_target_world',lambda:[float(v) for v in job['pose'].hand_targets[0]])
         hand_error=measure('hand_error_m',lambda:float(w.np.linalg.norm(w.np.asarray(hands[0])-w.np.asarray(target)))) if hands is not None and target is not None else None
         support=measure('bag_work_support',lambda:bool(w.supported(bag,'work')))
         bag_transform=measure('actual_bag_transform',lambda:w.np.asarray(w.items[bag].transformation,dtype=float).tolist())
-        gates=dict(pose_fit=bool(audit and audit.get('packing_work_pose_fit')),static_pose=comparison['static_hold_verified'],
+        visual=measure('visual_work_evidence',lambda:job['pose'].visual_evidence(key)) if held else None
+        gaze=bool(audit and audit.get('gaze',{}).get('gaze_at_bag_verified'));rim=bool(audit and audit.get('support_hand_at_bag_verified'))
+        bottom=None if visual is None else visual['item_visual_min_world'][1]
+        monotonic=phase!='LOWERING' or bottom is not None and bottom<=job.get('last_item_bottom_y',bottom)+.003
+        phase_valid=not held or bool(visual and (visual['item_air_pose_verified'] if phase=='VISIBLE_HOLD' else visual['controlled_lowering_verified'] and visual['body_and_support_static_verified']))
+        gates=dict(pose_fit=bool(audit and audit.get('packing_work_pose_fit')),expected_pose=comparison['static_hold_verified'],gaze_at_bag=gaze,support_hand_at_bag=rim,
             bag_support=support is True,hand_in_bag=hand_error is not None and math.isfinite(hand_error) and hand_error<=.12,
             grasp_native_id='grasp_native_id' not in errors and actual_id==expected,
             item_native_id=item_id==self.initial_ids[key],bag_native_id=bag_id==self.initial_ids[bag],
-            measurements_available=not errors and support_id is not None)
+            measurements_available=not errors and support_id is not None,visual_phase_valid=phase_valid,item_lowering_monotonic=monotonic)
         row=dict(tick=w.tick,measured_native_time_seconds=float(w.sim.get_world_time()),kind=job['kind'],object_id=key,bag_id=bag,
             expected_hand_native_id=expected,actual_hand_native_id=actual_id,item_native_id=item_id,bag_native_id=bag_id,
             expected_item_native_id=self.initial_ids[key],expected_bag_native_id=self.initial_ids[bag],work_support_native_id=support_id,
             bag_supported=support,actual_bag_transform=bag_transform,actual_ee_world=hands,bag_target_world=target,hand_error_m=hand_error,
             pose_audit=audit,actual_native_pose=current,static_reference_id=job.get('static_reference_id'),static_comparison=comparison,
-            subpredicates=gates,measurement_errors=errors,accepted=all(gates.values()),drift_correction_applied=False,goal_semantics=GOAL_SEMANTICS)
+            subpredicates=gates,measurement_errors=errors,accepted=all(gates.values()),drift_correction_applied=False,goal_semantics=GOAL_SEMANTICS,
+            visual_phase=phase,visual_evidence=visual,whole_pose_static=phase!='LOWERING')
         w.append_evidence('static_hold_measurements.jsonl',row)
         self.require(all(gates.values()),'Current seated static pose/hand-in-bag/support failed; persisted subpredicates')
+        if bottom is not None:job['last_item_bottom_y']=bottom
         return self.evidence(key,bag_id=bag,bag_native_id=bag_id,work_pose_valid=gates['pose_fit'],seated_pose_verified=gates['pose_fit'],
-            static_hold_verified=gates['static_pose'],hold_interval_verified=gates['static_pose'],bag_released_at_table=support,grasp_verified=held and gates['grasp_native_id'],
-            hand_in_bag_verified=gates['hand_in_bag'],measured_hand_error_m=hand_error,pose_audit=audit,goal_semantics=GOAL_SEMANTICS)
+            static_hold_verified=phase!='LOWERING' and gates['expected_pose'],hold_interval_verified=phase!='LOWERING' and gates['expected_pose'],
+            work_interval_verified=gates['expected_pose'],bag_released_at_table=support,grasp_verified=held and gates['grasp_native_id'],
+            hand_in_bag_verified=gates['hand_in_bag'],measured_hand_error_m=hand_error,pose_audit=audit,goal_semantics=GOAL_SEMANTICS,
+            visual_phase=phase,gaze_at_bag_verified=gaze,support_hand_at_bag_verified=rim,item_air_pose_verified=bool(visual and visual['item_air_pose_verified']),
+            controlled_lowering_verified=bool(visual and visual['controlled_lowering_verified']),body_and_support_static_verified=bool(visual and visual['body_and_support_static_verified']),
+            lowering_completed_verified=bool(visual and visual['lowering_completed_verified']))
 
     def snapshot_static_reference(self,job):
         w=self.w;pose=job['pose'];snapshot=native_pose_snapshot(w.actor(1));validation=compare_native_pose(snapshot,snapshot)
@@ -494,22 +555,31 @@ class LivingroomReference(FamilyReference):
                 w.write('idle_seated_restore_reference.json',dict(tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),
                     scope='First actual pre-seat native readback retained across subsequent seated work',joints=list(joints),
                     offset=w.np.asarray(offset).tolist(),base=w.np.asarray(base).tolist(),physical_sit_stand_animation=False))
-            if job['kind']=='PackItem':self.seated_pack_grasp(job)
+            if job['kind']=='PackItem':job['pose'].prepare_lowering(job['key']);self.seated_pack_grasp(job)
             self.snapshot_static_reference(job)
             evidence=self.hold_evidence(job)
             if job['kind']=='PackItem':evidence['packing_started_observed']=True;self.flow.start_pack(job['key'],evidence)
             else:evidence['finish_started_observed']=True;self.flow.start_finish(job['bag'],evidence)
-            job.update(phase='static_hold',hold_started=float(w.sim.get_world_time()),bag_transform=w.mn.Matrix4(w.items[job['bag']].transformation))
+            job.update(phase='seated_work',hold_started=float(w.sim.get_world_time()),bag_transform=w.mn.Matrix4(w.items[job['bag']].transformation))
             self.work_target=job['target'];return False
         return False
 
     def after_native_interval(self,job):
-        if job['phase']!='static_hold':return False
-        w=self.w;self.update_held(1,job);evidence=self.hold_evidence(job)
+        if job['phase']!='seated_work':return False
+        w=self.w;elapsed=float(w.sim.get_world_time())-job['hold_started']
+        if job['kind']=='PackItem':
+            job['visual_phase']='LOWERING' if 'lower_started' in job else 'VISIBLE_HOLD'
+            alpha=max(0.,min(1.,(float(w.sim.get_world_time())-job['lower_started'])/PACK_LOWER_SECONDS)) if 'lower_started' in job else 0.
+            if abs(alpha-job['pose'].alpha)>1e-12:job['pose'].apply_alpha(alpha)
+        self.update_held(1,job);evidence=self.hold_evidence(job)
         self.require(w.np.max(w.np.abs(w.np.asarray(w.items[job['bag']].transformation)-w.np.asarray(job['bag_transform'])))<=1e-5,'In-place bag moved during human work')
         self.flow.advance_native_time(float(w.sim.get_world_time()),evidence)
-        elapsed=float(w.sim.get_world_time())-job['hold_started'];required=30. if job['kind']=='PackItem' else 2.
-        if elapsed+1e-9<required:return False
+        if job['kind']=='PackItem' and 'lower_started' not in job and elapsed+1e-9>=PACK_VISIBLE_HOLD_SECONDS:
+            job['lower_started']=float(w.sim.get_world_time())
+            self.event('VISIBLE_HOLD_CREDITED_BEGIN_LOWER_NEXT_INTERVAL',object_id=job['key'],observed_visible_seconds=elapsed,
+                nominal_visible_seconds=PACK_VISIBLE_HOLD_SECONDS,lower_start_native_time_seconds=job['lower_started'])
+        required=PACK_SECONDS if job['kind']=='PackItem' else FINISH_SECONDS
+        if elapsed+1e-9<required or job['kind']=='PackItem' and not evidence['lowering_completed_verified']:return False
         if job['kind']=='PackItem':
             released=self.desnap(1,job['key']);job['held']=False
             evidence.update(item_id=job['key'],packing_motion_verified=True,human_release_verified=released,hand_empty=not w.grasp(1).is_grasped,grasp_verified=False)
@@ -518,7 +588,8 @@ class LivingroomReference(FamilyReference):
             self.packed.add(job['key']);self.member_ids[job['bag']].append(job['key'])
             obj=w.items[job['key']];obj.collidable=False;obj.translation=w.mn.Vector3(0,-1000-int(obj.object_id),0)
             self.flow.ack_hidden(job['key'],receipt,self.evidence(job['key'],hidden_after_commit=float(obj.translation[1])<-20))
-            self.event('STATIC_PACK_COMMITTED_THEN_HIDDEN',object_id=job['key'],bag=job['bag'],native_id=int(obj.object_id),actual_postgrasp_hold_seconds=elapsed,semantic_membership=True,physical_bag_interior=False)
+            self.event('VISIBLE_PACK_LOWER_RELEASE_COMMITTED_THEN_HIDDEN',object_id=job['key'],bag=job['bag'],native_id=int(obj.object_id),actual_postgrasp_work_seconds=elapsed,
+                nominal_pack_seconds=PACK_SECONDS,native_quantum_overrun_seconds=max(0.,elapsed-PACK_SECONDS),semantic_membership=True,physical_bag_interior=False)
         else:
             bag=job['bag'];evidence.update(zone='active_bag_slot',mark_ready_motion_verified=True,hand_empty=not w.grasp(1).is_grasped,support_verified=w.supported(bag,'work'),
                 support_id=int(w.surfaces['work'].object_id),committed_member_ids=list(self.member_ids[bag]),contents_retained=self.contents_retained(bag))
@@ -605,17 +676,17 @@ class LivingroomReference(FamilyReference):
         w=self.w;views=w.capture_now(self.work_target);clock=float(w.sim.get_world_time())
         current=dict(tick=w.tick,native_time_seconds=clock,frame_id=w.frames,robot_action=self.action(0),human_action=self.action(1),captions=[],current_objects=[])
         human=self.jobs.get(1,{})
-        sample='initial' if w.tick==0 else ('hold_'+human['kind']+'_'+human['key'] if human.get('phase')=='static_hold' else None)
+        sample='initial' if w.tick==0 else ('hold_'+human['kind']+'_'+human['key'] if human.get('phase')=='seated_work' else None)
         if snapshot=='final':sample='final'
-        if sample is not None and sample not in self.input_samples:
+        if not self.probe_mode and sample is not None and sample not in self.input_samples:
             export_input(w.out/'model_input_samples'/sample,views,current,self.protocol,font_path=w.font,provenance=dict(cameras=views['cameras'],same_native_tick=True));self.input_samples.add(sample)
         progress=self.flow.current_progress()
         demo=dict(bags=[dict(id=b,label=b,packed_count=progress['committed_counts'][b],required_count=3,ready=b in self.finished,released_at_entrance=b in self.delivered) for b in self.members],
             both_hands_free=all(not w.grasp(uid).is_grasped for uid in (0,1)),pending_transport=bool(self.jobs))
         viewer=dict(current,captions=['Authored static seated hold: semantic packing, not cloth or physical bag interior.',
             'Pack start explicitly attaches the same-ID table item to the seated hand; no standing-reach/contact claim.',
-            'No arm interpolation; sit/stand and tool transport are kinematic authoring abstractions.'])
-        image=w.compose(views,viewer,demo,size=(1600,1200),font_path=w.font,title='Family living-room packing | '+('QWEN27B' if self.robot_client else 'SCRIPTED REFERENCE'),
+            'R7 left-arm lowering uses an authored fixed path; transport putdown is released kinematic visual placement.'])
+        image=w.compose(views,viewer,demo,size=(1600,1200),font_path=w.font,title=('VISUAL POSE PREREQUISITE / TASK SUCCESS NOT EVALUATED' if self.probe_mode else 'Family living-room packing | '+('QWEN27B' if self.robot_client else 'SCRIPTED REFERENCE')),
             mode='model_evaluation' if self.robot_client else 'scripted_reference')
         if record:
             self.require(w.tick==self._last_captured_tick+1,'Uncut video must capture each actual tick exactly once')
@@ -671,13 +742,109 @@ class LivingroomReference(FamilyReference):
             raise
         finally:self.write_result()
 
+    def run_visual_pose_probe(self):
+        """Twelve explicit authored fixtures, not a task rollout or policy test."""
+        w=self.w;self.probe_mode=True;self.probe_result=dict(status='RUNNING',task_success_evaluated=False,fixtures=[])
+        original={key:w.mn.Matrix4(obj.transformation) for key,obj in w.items.items()};human=w.actor(1)
+        actor_original=(list(human.sim_obj.joint_positions),w.mn.Matrix4(human.offset_transform),w.mn.Matrix4(human.base_transformation))
+        actor_snapshot=native_pose_snapshot(human);flow_before=self.flow.private_audit_log();summaries=[];completed=False;current_fixture=None
+        try:
+            self.capture('visual_probe_initial')
+            for bag,members in self.members.items():
+                w.items[bag].transformation=w.work_transform(bag);self.current_seated_cache=None;self.idle_seated_pose=None
+                for item in members:
+                    current_fixture=dict(bag=bag,item=item)
+                    w.place_center(item,'work',slot_offset(w.layout,'input_slot_0'),rotation=w.mn.Quaternion())
+                    item_supported,bag_supported=w.supported(item,'work'),w.supported(bag,'work')
+                    w.append_evidence('visual_probe_intervals.jsonl',dict(stage='AUTHORED_FIXTURE_DECLARED_BEFORE_FIT',item=item,bag=bag,tick=w.tick,
+                        native_time_seconds=float(w.sim.get_world_time()),item_native_id=int(w.items[item].object_id),bag_native_id=int(w.items[bag].object_id),
+                        item_actual_transform=w.np.asarray(w.items[item].transformation).tolist(),bag_actual_transform=w.np.asarray(w.items[bag].transformation).tolist(),
+                        item_supported=item_supported,bag_supported=bag_supported,work_support_native_id=int(w.surfaces['work'].object_id),
+                        actor_before_fit=native_pose_snapshot(human),pure_task_ACK=False,task_success_evaluated=False))
+                    self.require(item_supported and bag_supported,'Authored probe fixture requires actual table support')
+                    pose,target=self.seated_work_pose(bag)
+                    if self.idle_seated_pose is None:self.idle_seated_pose=pose
+                    pose.prepare_lowering(item)
+                    gm=w.grasp(1);self.require(not gm.is_grasped,'Probe human must start empty handed')
+                    before=list(w.items[item].translation);rotation=w.items[item].rotation
+                    gm.snap_to_obj(self.initial_ids[item],force=True)
+                    self.require(gm.is_grasped and int(gm.snap_idx)==self.initial_ids[item],'Visual probe actual same-ID native attachment absent')
+                    job=dict(kind='VisualPoseProbe',key=item,bag=bag,phase='seated_work',held=True,carry_yaw=float(human.base_rot),carry_rotation=w.mn.Quaternion(rotation.vector,rotation.scalar))
+                    self.jobs={1:job};self.update_held(1,job);self.work_target=target
+                    started=float(w.sim.get_world_time());phase='VISIBLE_HOLD';lower_started=None;visible_credit=0.;lower_credit=0.;last_bottom=None
+                    fixture_name=bag+'_'+item;self.capture('fixture_'+fixture_name+'_start',record=False)
+                    w.append_evidence('visual_probe_intervals.jsonl',dict(stage='AUTHORED_FIXTURE_START',item=item,bag=bag,native_id=self.initial_ids[item],tick=w.tick,
+                        native_time_seconds=started,original_table_position=before,current_object_position=list(w.items[item].translation),explicit_kinematic_fixture=True,pure_task_ACK=False))
+                    while True:
+                        before_clock=float(w.sim.get_world_time());w.sim.step_physics(w.dt);now=float(w.sim.get_world_time());dt=actual_elapsed(before_clock,now);w.tick+=1
+                        if phase=='LOWERING':pose.apply_alpha(max(0.,min(1.,(now-lower_started)/PACK_LOWER_SECONDS)))
+                        self.update_held(1,job);visual=pose.visual_evidence(item)
+                        same_id=gm.is_grasped and int(gm.snap_idx)==self.initial_ids[item] and int(w.items[item].object_id)==self.initial_ids[item]
+                        bottom=visual['item_visual_min_world'][1];monotonic=phase!='LOWERING' or last_bottom is None or bottom<=last_bottom+.003
+                        valid=bool(same_id and visual['gaze_at_bag_verified'] and visual['support_hand_at_bag_verified'] and
+                            (visual['item_air_pose_verified'] if phase=='VISIBLE_HOLD' else visual['controlled_lowering_verified'] and visual['body_and_support_static_verified'] and monotonic))
+                        if phase=='VISIBLE_HOLD':visible_credit+=dt
+                        else:lower_credit+=dt
+                        w.append_evidence('visual_probe_intervals.jsonl',dict(stage='ACTUAL_NATIVE_INTERVAL',item=item,bag=bag,tick=w.tick,native_time_seconds=now,
+                            actual_interval_seconds=dt,elapsed_seconds=now-started,phase=phase,whole_pose_static=phase=='VISIBLE_HOLD',visible_seconds=visible_credit,
+                            lower_seconds=lower_credit,same_native_id=same_id,item_lowering_monotonic=monotonic,visual=visual,accepted=valid,pure_task_ACK=False))
+                        self.require(valid,'Visual pose prerequisite failed current gaze/rim/air/lower/native-ID checks')
+                        last_bottom=bottom;self.capture()
+                        if phase=='VISIBLE_HOLD' and visible_credit+1e-9>=PACK_VISIBLE_HOLD_SECONDS:phase='LOWERING';lower_started=now
+                        elif phase=='LOWERING' and lower_credit+1e-9>=PACK_LOWER_SECONDS and visual['lowering_completed_verified']:break
+                    elapsed=float(w.sim.get_world_time())-started
+                    summaries.append(dict(bag=bag,item=item,native_id=self.initial_ids[item],status='VISUAL_POSE_PREREQUISITE_PASS',visible_seconds=visible_credit,
+                        lower_seconds=lower_credit,total_native_seconds=elapsed,nominal_seconds=PACK_SECONDS,native_quantum_overrun_seconds=max(0.,elapsed-PACK_SECONDS),task_success_evaluated=False))
+                    if len(summaries)==1:
+                        job.update(kind='VisualPlacementProbe',destination='input_slot_0',probe_no_task_ACK=True)
+                        self.begin_transport_putdown(1,job)
+                        while True:
+                            before_clock=float(w.sim.get_world_time());w.sim.step_physics(w.dt);actual_elapsed(before_clock,float(w.sim.get_world_time()));w.tick+=1
+                            done=self.advance_transport_putdown(1,job);self.capture()
+                            if done:break
+                    else:gm.desnap(force=True)
+                    self.require(not gm.is_grasped,'Actual probe release absent')
+                    self.capture('fixture_'+fixture_name+'_end',record=False);self.jobs={}
+                    w.items[item].transformation=original[item]
+                if self.idle_seated_pose is not None:self.idle_seated_pose.restore()
+                self.idle_seated_pose=None;self.current_seated_cache=None;w.items[bag].transformation=original[bag]
+            self.require(self.flow.private_audit_log()==flow_before,'Visual prerequisite mutated task workflow')
+            completed=True
+        except BaseException as error:
+            self.error=repr(error)
+            try:self.capture('visual_probe_failure',record=w.tick==self._last_captured_tick+1)
+            except BaseException as capture_error:self.event('visual_probe_failure_capture_error',error=repr(capture_error),primary_error=self.error)
+            raise
+        finally:
+            cleanup_errors=[]
+            try:
+                gm=w.grasp(1)
+                if gm.is_grasped:gm.desnap(force=True)
+                for key,transform in original.items():w.items[key].transformation=transform
+                human.set_joint_transform(*actor_original);human.update()
+                restored=compare_native_pose(actor_snapshot,native_pose_snapshot(human))
+                if not restored['static_hold_verified']:cleanup_errors.append(dict(actor_restore=restored))
+                object_restore={key:dict(native_id=int(w.items[key].object_id),same_id=int(w.items[key].object_id)==self.initial_ids[key],
+                    transform_error=float(w.np.max(w.np.abs(w.np.asarray(w.items[key].transformation)-w.np.asarray(transform))))) for key,transform in original.items()}
+                if any(not r['same_id'] or not math.isfinite(r['transform_error']) or r['transform_error']>1e-5 for r in object_restore.values()):cleanup_errors.append(dict(object_restore=object_restore))
+                w.write('visual_probe_restoration.json',dict(actor=restored,objects=object_restore,physical_sit_stand_animation=False))
+            except BaseException as cleanup_error:cleanup_errors.append(repr(cleanup_error))
+            self.jobs={};self.probe_result=dict(status='VISUAL_POSE_PREREQUISITE_PASS' if completed and not cleanup_errors else 'ERROR',fixtures=summaries,
+                completed_fixtures=len(summaries),required_fixtures=12,task_success_evaluated=False,pure_workflow_unchanged=self.flow.private_audit_log()==flow_before,
+                cleanup_errors=cleanup_errors,error=self.error,current_fixture=current_fixture,model_calls=0,frames=len(self.frame_records))
+            w.write('visual_pose_probe.json',self.probe_result)
+            if cleanup_errors and not self.error:self.error='Visual probe restoration: '+repr(cleanup_errors)
+            self.write_result()
+        return self.probe_result
+
     def write_result(self):
         scalar_job_fields={'kind','key','bag','phase','held','destination','start_tick','hold_started','remaining','start_native_time','public_action','wait_outcome','wait_success','wait_detail'}
-        self.w.write('result.json',dict(version=VERSION,status='ERROR' if self.error else 'CURRENT_TERMINAL_PENDING_OWNED_CLOSE' if self.terminal_native else 'INCOMPLETE',
+        self.w.write('result.json',dict(version=VERSION,status='ERROR' if self.error else self.probe_result['status'] if self.probe_result else 'CURRENT_TERMINAL_PENDING_OWNED_CLOSE' if self.terminal_native else 'INCOMPLETE',
             error=self.error,controller='qwen27b' if self.robot_client else 'scripted_reference',model_calls=self.model_requests if self.robot_client else 0,
             tick=self.w.tick,native_time_seconds=float(self.w.sim.get_world_time()),frame_count=len(self.frame_records),private_progress=self.flow.current_progress(),pending_jobs={str(u):{k:v for k,v in j.items() if k in scalar_job_fields} for u,j in self.jobs.items()},
-            native_ready=False,physical_bag_interior_or_force=False,arm_interpolation=False,semantic_pack_seconds=30.,finish_in_place_seconds=2.,
-            pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse=True))
+            native_ready=False,physical_bag_interior_or_force=False,arm_interpolation='LEFT_ARM_PACK_LOWER_ONLY',semantic_pack_seconds=PACK_SECONDS,finish_in_place_seconds=FINISH_SECONDS,
+            pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse='KNOWN_AIR_AND_LOWER_ENDPOINTS',
+            timing=timing_config(),visual_pose_probe=self.probe_result))
 
     def close(self):
         errors=[]

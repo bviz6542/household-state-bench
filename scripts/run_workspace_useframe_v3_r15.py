@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 SHARED = Path('/home/users/junwoojung/household-state-bench')
-TASK = SHARED/'task_worktrees/workspace-useframe-v3-r14'
+TASK = SHARED/'task_worktrees/workspace-useframe-v3-r15'
 GROUP = SHARED/'outputs/operator_records/workspace_useframe_v3_r15'
 UUID = 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
 NATIVE = '/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python'

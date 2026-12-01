@@ -57,6 +57,21 @@ def fixture():
 
 
 class FixedRouteBoundaries(unittest.TestCase):
+    def test_partial_constructor_does_not_claim_placements_not_attempted(self):
+        outcome = dict(workspace_constructor_calls=0, constructor_initial_actor_placements='NOT_REACHED')
+        class PartialWorld:
+            def __init__(self, *args):
+                self.synthetic_actor_placements = 2
+                self.state_at_constructor_entry = outcome['constructor_initial_actor_placements']
+                raise RuntimeError('Synthetic failure after initial placements')
+        world = PartialWorld.__new__(PartialWorld)
+        with self.assertRaisesRegex(RuntimeError, 'after initial placements'):
+            M.initialize_unchanged_world(world, 'repo', 'runtime', 'out', 1, outcome)
+        self.assertEqual(world.synthetic_actor_placements, 2)
+        self.assertEqual(world.state_at_constructor_entry, 'CONSTRUCTOR_IN_PROGRESS_PLACEMENTS_UNCONFIRMED')
+        self.assertEqual(outcome['workspace_constructor_calls'], 1)
+        self.assertEqual(outcome['constructor_initial_actor_placements'], 'UNKNOWN_CONSTRUCTOR_DID_NOT_RETURN')
+
     def test_nonfinite_and_displaced_points_saved_all_five_no_alternatives(self):
         world, pf = fixture()
         emitted = []

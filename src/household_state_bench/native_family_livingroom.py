@@ -11,6 +11,7 @@ import importlib.util
 import json
 import math
 import numbers
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -19,7 +20,8 @@ from .native_family_world import FamilyWorld
 from .native_family_reference import FamilyReference
 from .family_workflow import BAG_MEMBERS
 
-VERSION='family_livingroom_table10_static_hold_v3'
+VERSION='family_livingroom_table10_static_hold_v3_r2_native_readback'
+STATIC_POSE_TOLERANCE=1e-5
 LAYOUT='benchmark/scenarios/family_travel_livingroom_v3/layout.json'
 NATIVE_SOURCE_FILES=(
  'scripts/run_family_livingroom_reference.py',
@@ -54,6 +56,65 @@ def recordable(value):
     raise TypeError('Unrecordable native care/packing evidence: '+type(value).__name__)
 
 
+def native_pose_snapshot(human):
+    """Copy actual native state; never substitute the pose control arguments."""
+    import numpy as np
+    obj=human.sim_obj;groups=[]
+    for link in obj.get_link_ids():
+        count=int(obj.get_link_num_joint_pos(link))
+        if count:
+            groups.append(dict(link_id=int(link),name=str(obj.get_link_name(link)),
+                start=int(obj.get_link_joint_pos_offset(link)),count=count))
+    return dict(native_actor_id=int(obj.object_id),joint_groups=groups,
+        joints=[float(v) for v in obj.joint_positions],
+        offset=np.asarray(human.offset_transform,dtype=float).tolist(),
+        base=np.asarray(human.base_transformation,dtype=float).tolist(),
+        matrix_encoding='numpy.asarray(native Matrix4); actual-to-actual same encoding')
+
+
+def compare_native_pose(reference,current):
+    """Same-pose readback comparison, with native spherical q/-q equivalence.
+
+    The original 1e-5 component tolerance remains fixed. Unit-norm checks prevent
+    normalization from accepting scaled/zero quaternions; scalar joint positions
+    and both actual native transforms retain their direct component comparison.
+    """
+    import numpy as np
+    tol=STATIC_POSE_TOLERANCE
+    result=dict(tolerance=tol,static_hold_verified=False,errors=[],quaternion_errors=[])
+    try:
+        if reference['native_actor_id']!=current['native_actor_id']:raise ValueError('Native actor ID changed')
+        if reference['joint_groups']!=current['joint_groups']:raise ValueError('Actual native joint topology changed')
+        a,b=(np.asarray(s['joints'],dtype=float) for s in (reference,current))
+        if a.ndim!=1 or not len(a) or a.shape!=b.shape or not np.isfinite(a).all() or not np.isfinite(b).all():raise ValueError('Finite equal native joint vectors required')
+        used=set();errors=[]
+        for g in reference['joint_groups']:
+            start,count=int(g['start']),int(g['count']);indices=set(range(start,start+count))
+            if start<0 or count<=0 or start+count>len(a) or used.intersection(indices):raise ValueError('Invalid native joint slice')
+            used.update(indices)
+            if count!=4:continue
+            q,r=a[start:start+4],b[start:start+4];qn,rn=float(np.linalg.norm(q)),float(np.linalg.norm(r))
+            if not all(math.isfinite(n) and abs(n-1.)<=tol for n in (qn,rn)):raise ValueError('Native quaternion is not unit length within fixed tolerance')
+            q,r=q/qn,r/rn
+            error=min(float(np.max(np.abs(q-r))),float(np.max(np.abs(q+r))))
+            result['quaternion_errors'].append(dict(link_id=g['link_id'],name=g['name'],start=start,antipodal_equivalent_error=error,
+                reference_norm=qn,current_norm=rn));errors.append(error)
+        quaternion_indices={i for g in reference['joint_groups'] if g['count']==4 for i in range(g['start'],g['start']+4)}
+        scalar_indices=[i for i in range(len(a)) if i not in quaternion_indices]
+        result['scalar_joint_error']=float(np.max(np.abs(a[scalar_indices]-b[scalar_indices]))) if scalar_indices else 0.
+        result['joint_error']=max(errors+[result['scalar_joint_error']])
+        for name in ('offset','base'):
+            x,y=(np.asarray(s[name],dtype=float) for s in (reference,current))
+            if x.shape!=(4,4) or y.shape!=(4,4) or not np.isfinite(x).all() or not np.isfinite(y).all():raise ValueError('Finite native '+name+' Matrix4 required')
+            result[name+'_error']=float(np.max(np.abs(x-y)))
+        result['joint_unchanged']=result['joint_error']<=tol
+        result['offset_unchanged']=result['offset_error']<=tol
+        result['base_unchanged']=result['base_error']<=tol
+        result['static_hold_verified']=all(result[k] for k in ('joint_unchanged','offset_unchanged','base_unchanged'))
+    except (KeyError,TypeError,ValueError,OverflowError) as error:result['errors'].append(repr(error))
+    return result
+
+
 def slot_offset(layout,destination):
     key={'active_bag_slot':'bag_work','input_slot_0':'input_0','input_slot_1':'input_1'}[destination]
     value=layout['slots'][key]['offset_xz_m']
@@ -64,6 +125,12 @@ def slot_offset(layout,destination):
 class FamilyLivingroomWorld(FamilyWorld):
     def write(self,name,data):
         (self.out/name).write_text(json.dumps(recordable(data),ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+
+    def append_evidence(self,name,data):
+        # Each sampled interval reaches disk before its gate can raise. Append
+        # avoids rewriting an increasingly large pose history every 0.1 seconds.
+        with (self.out/name).open('a',encoding='utf-8') as stream:
+            stream.write(json.dumps(recordable(data),ensure_ascii=False,allow_nan=False)+'\n');stream.flush();os.fsync(stream.fileno())
 
     def __init__(self,repo,runtime_path,out,seed,layout_path=None):
         import numpy as np
@@ -190,7 +257,7 @@ class LivingroomReference(FamilyReference):
         self.initial_ids={k:int(v.object_id) for k,v in world.items.items()};self.flow.bind_native_ids(self.initial_ids)
         self.max_seconds=float(max_seconds);self.native_start=float(world.sim.get_world_time())
         if not math.isfinite(self.max_seconds) or self.max_seconds<=0:raise ValueError('Explicit finite positive native deadline required')
-        self.jobs={};self.events=[];self.pose_records=[];self.frame_records=[];self.walk_samples=[]
+        self.jobs={};self.events=[];self.pose_records=[];self.static_references=[];self.frame_records=[];self.walk_samples=[]
         self.packed=set();self.finished=set();self.delivered=set();self.supplied=set();self.member_ids={b:[] for b in BAG_MEMBERS}
         self.work_target=None;self.last_frame=None;self.input_samples=set();self.error=None;self.terminal_native=None
         self.source_surface=world.source_surfaces;self.protocol=load_protocol();self.robot_client=None;self.robot_feedback=[];self.decisions=[];self.model_requests=0
@@ -261,20 +328,48 @@ class LivingroomReference(FamilyReference):
         return pose,target
 
     def hold_evidence(self,job):
-        w,bag=self.w,job['bag'];audit=job['pose'].audit();key=job['key'];held=job['kind']=='PackItem'
-        human=w.actor(1);pose=job['pose']
-        static=bool(w.np.max(w.np.abs(w.np.asarray(human.sim_obj.joint_positions)-w.np.asarray(pose.joints)))<=1e-5
-            and w.np.max(w.np.abs(w.np.asarray(human.offset_transform)-w.np.asarray(pose.offset)))<=1e-5
-            and w.np.max(w.np.abs(w.np.asarray(human.base_transformation)-w.np.asarray(pose.base)))<=1e-5)
-        actual_id=int(w.grasp(1).snap_idx) if w.grasp(1).is_grasped else None
+        w,bag=self.w,job['bag'];key=job['key'];held=job['kind']=='PackItem';errors={}
+        def measure(name,call):
+            try:return call()
+            except Exception as error:errors[name]=repr(error);return None
+        audit=measure('pose_audit',job['pose'].audit)
+        current=measure('actual_native_pose',lambda:native_pose_snapshot(w.actor(1)))
+        comparison=compare_native_pose(job.get('static_reference',{}),current or {})
+        actual_id=measure('grasp_native_id',lambda:int(w.grasp(1).snap_idx) if w.grasp(1).is_grasped else None)
         expected=self.initial_ids[key] if held else None
-        self.require(actual_id==expected,'Static hold actual native hand ID differs')
-        hand_error=float(w.np.linalg.norm(w.np.asarray(w.actor(1).ee_transform(0).translation)-w.packing_target(bag)))
-        support=w.supported(bag,'work');pose_valid=bool(audit['packing_work_pose_fit'])
-        self.require(pose_valid and static and support and hand_error<=.12,'Current seated static pose/hand-in-bag/support failed')
-        return self.evidence(key,bag_id=bag,bag_native_id=self.initial_ids[bag],work_pose_valid=pose_valid,seated_pose_verified=pose_valid,
-            static_hold_verified=static,hold_interval_verified=static,bag_released_at_table=support,grasp_verified=held and actual_id==expected,
-            hand_in_bag_verified=hand_error<=.12,measured_hand_error_m=hand_error,pose_audit=audit)
+        item_id=measure('item_native_id',lambda:int(w.items[key].object_id));bag_id=measure('bag_native_id',lambda:int(w.items[bag].object_id))
+        support_id=measure('work_support_native_id',lambda:int(w.surfaces['work'].object_id))
+        hands=measure('actual_ee_world',lambda:[[float(v) for v in w.actor(1).ee_transform(i).translation] for i in (0,1)])
+        target=measure('bag_target_world',lambda:[float(v) for v in w.packing_target(bag)])
+        hand_error=measure('hand_error_m',lambda:float(w.np.linalg.norm(w.np.asarray(hands[0])-w.np.asarray(target)))) if hands is not None and target is not None else None
+        support=measure('bag_work_support',lambda:bool(w.supported(bag,'work')))
+        bag_transform=measure('actual_bag_transform',lambda:w.np.asarray(w.items[bag].transformation,dtype=float).tolist())
+        gates=dict(pose_fit=bool(audit and audit.get('packing_work_pose_fit')),static_pose=comparison['static_hold_verified'],
+            bag_support=support is True,hand_in_bag=hand_error is not None and math.isfinite(hand_error) and hand_error<=.12,
+            grasp_native_id='grasp_native_id' not in errors and actual_id==expected,
+            item_native_id=item_id==self.initial_ids[key],bag_native_id=bag_id==self.initial_ids[bag],
+            measurements_available=not errors and support_id is not None)
+        row=dict(tick=w.tick,measured_native_time_seconds=float(w.sim.get_world_time()),kind=job['kind'],object_id=key,bag_id=bag,
+            expected_hand_native_id=expected,actual_hand_native_id=actual_id,item_native_id=item_id,bag_native_id=bag_id,
+            expected_item_native_id=self.initial_ids[key],expected_bag_native_id=self.initial_ids[bag],work_support_native_id=support_id,
+            bag_supported=support,actual_bag_transform=bag_transform,actual_ee_world=hands,bag_target_world=target,hand_error_m=hand_error,
+            pose_audit=audit,actual_native_pose=current,static_reference_id=job.get('static_reference_id'),static_comparison=comparison,
+            subpredicates=gates,measurement_errors=errors,accepted=all(gates.values()),drift_correction_applied=False)
+        w.append_evidence('static_hold_measurements.jsonl',row)
+        self.require(all(gates.values()),'Current seated static pose/hand-in-bag/support failed; persisted subpredicates')
+        return self.evidence(key,bag_id=bag,bag_native_id=bag_id,work_pose_valid=gates['pose_fit'],seated_pose_verified=gates['pose_fit'],
+            static_hold_verified=gates['static_pose'],hold_interval_verified=gates['static_pose'],bag_released_at_table=support,grasp_verified=held and gates['grasp_native_id'],
+            hand_in_bag_verified=gates['hand_in_bag'],measured_hand_error_m=hand_error,pose_audit=audit)
+
+    def snapshot_static_reference(self,job):
+        w=self.w;pose=job['pose'];snapshot=native_pose_snapshot(w.actor(1));validation=compare_native_pose(snapshot,snapshot)
+        row=dict(reference_id=len(self.static_references),tick=w.tick,measured_native_time_seconds=float(w.sim.get_world_time()),bag=job['bag'],
+            actual_native_readback=snapshot,actual_validation=validation,reference_scope='Applied seated pose actual native readback, not control arguments',
+            control_arguments=dict(joints=list(pose.joints),offset=w.np.asarray(pose.offset,dtype=float).tolist(),base=w.np.asarray(pose.base,dtype=float).tolist()),
+            pose_audit=pose.audit(),drift_correction_applied=False)
+        self.static_references.append(row);w.write('static_pose_references.json',self.static_references)
+        self.require(validation['static_hold_verified'] and row['pose_audit']['packing_work_pose_fit'],'Actual applied native static reference invalid')
+        job['static_reference'],job['static_reference_id']=snapshot,row['reference_id']
 
     def start_pack_job(self,item,bag):
         item_state=self.flow.object_state(item);bag_state=self.flow.object_state(bag)
@@ -294,6 +389,7 @@ class LivingroomReference(FamilyReference):
         if job['phase']=='to_seat':
             if job.get('points') and not self.move(1,job['points']):self.update_held(1,job);return False
             self.update_held(1,job);job['pose'],job['target']=self.seated_pose(job['bag']);self.update_held(1,job)
+            self.snapshot_static_reference(job)
             evidence=self.hold_evidence(job)
             if job['kind']=='PackItem':evidence['packing_started_observed']=True;self.flow.start_pack(job['key'],evidence)
             else:evidence['finish_started_observed']=True;self.flow.start_finish(job['bag'],evidence)
@@ -449,9 +545,11 @@ class LivingroomReference(FamilyReference):
             return self.terminal_native
         except BaseException as error:
             self.error=repr(error)
-            if self.w.tick==self._last_captured_tick+1:
-                try:self.capture('failure_current')
-                except BaseException as capture_error:self.event('failure_capture_error',error=repr(capture_error),primary_error=self.error)
+            # A pre-physics pose failure can change the paused view at the same
+            # already-recorded tick. Preserve that raw triplet without adding a
+            # duplicate video frame; only the sole missing interval is recorded.
+            try:self.capture('failure_current',record=self.w.tick==self._last_captured_tick+1)
+            except BaseException as capture_error:self.event('failure_capture_error',error=repr(capture_error),primary_error=self.error)
             raise
         finally:self.write_result()
 

@@ -10,7 +10,7 @@ import uuid
 
 import numpy as np
 
-from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,actual_elapsed,recordable
+from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,actual_elapsed,recordable,native_pose_snapshot
 from household_state_bench.family_qwen_policy import feedback_prompt
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -35,15 +35,53 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
 
     def fake_hold(self):
         ref=LivingroomReference.__new__(LivingroomReference)
-        human=NS(sim_obj=NS(joint_positions=np.asarray([0.,0.,0.,1.])),offset_transform=np.eye(4),base_transformation=np.eye(4),ee_transform=lambda i:NS(translation=np.zeros(3)))
+        human=NS(sim_obj=NS(object_id=77,joint_positions=np.asarray([0.,0.,0.,1.]),get_link_ids=lambda:[0],get_link_num_joint_pos=lambda link:4,
+            get_link_joint_pos_offset=lambda link:0,get_link_name=lambda link:'left_wrist'),offset_transform=np.eye(4),base_transformation=np.eye(4),ee_transform=lambda i:NS(translation=np.zeros(3)))
         gm=NS(is_grasped=True,snap_idx=41)
         pose=NS(joints=[0.,0.,0.,1.],offset=np.eye(4),base=np.eye(4),audit=lambda:dict(packing_work_pose_fit=True))
         clock=[29.9];items={'item':NS(object_id=41),'bag':NS(object_id=42,transformation=np.eye(4))}
-        ref.w=NS(np=np,actor=lambda uid:human,grasp=lambda uid:gm,items=items,supported=lambda *args:True,packing_target=lambda bag:np.zeros(3),
-            sim=NS(get_world_time=lambda:clock[0]),dt=30.,write=lambda *args:None,tick=299)
+        ref.evidence_rows=[];ref.static_references=[]
+        ref.w=NS(np=np,actor=lambda uid:human,grasp=lambda uid:gm,items=items,surfaces={'work':NS(object_id=142)},supported=lambda *args:True,packing_target=lambda bag:np.zeros(3),
+            sim=NS(get_world_time=lambda:clock[0]),dt=30.,write=lambda *args:None,append_evidence=lambda name,row:ref.evidence_rows.append(row),tick=299)
         ref.initial_ids={'item':41,'bag':42}
-        job=dict(kind='PackItem',key='item',bag='bag',phase='static_hold',pose=pose,hold_started=0.,bag_transform=np.eye(4))
+        job=dict(kind='PackItem',key='item',bag='bag',phase='static_hold',pose=pose,hold_started=0.,bag_transform=np.eye(4),static_reference=native_pose_snapshot(human),static_reference_id=0)
         return ref,job,human,gm,clock
+
+    def test_native_antipodal_readback_preserves_actual_reference_not_controls(self):
+        ref,job,human,gm,clock=self.fake_hold()
+        job['pose'].joints=[0.,0.,0.,-1.]
+        ref.snapshot_static_reference(job)
+        self.assertEqual(job['static_reference']['joints'],[0.,0.,0.,1.])
+        self.assertEqual(ref.static_references[0]['control_arguments']['joints'],[0.,0.,0.,-1.])
+        human.sim_obj.joint_positions[:]*=-1
+        self.assertTrue(ref.hold_evidence(job)['static_hold_verified'])
+        row=ref.evidence_rows[-1]
+        self.assertTrue(row['accepted']);self.assertEqual(row['static_comparison']['joint_error'],0.)
+        self.assertEqual(row['actual_hand_native_id'],41);self.assertFalse(row['drift_correction_applied'])
+
+    def test_actual_unit_orientation_drift_rejected_after_measurements_persist(self):
+        ref,job,human,gm,clock=self.fake_hold()
+        human.sim_obj.joint_positions[:]=[np.sin(.001),0.,0.,np.cos(.001)]
+        with self.assertRaisesRegex(RuntimeError,'persisted subpredicates'):ref.hold_evidence(job)
+        row=ref.evidence_rows[-1]
+        self.assertFalse(row['accepted']);self.assertFalse(row['subpredicates']['static_pose'])
+        self.assertGreater(row['static_comparison']['joint_error'],1e-5)
+        self.assertTrue(row['subpredicates']['pose_fit']);self.assertTrue(row['subpredicates']['bag_support'])
+        self.assertEqual(row['actual_ee_world'],[[0.,0.,0.],[0.,0.,0.]])
+        self.assertEqual(row['work_support_native_id'],142);self.assertEqual(row['measurement_errors'],{})
+
+    def test_prephysics_failure_captures_paused_raw_without_duplicate_video_tick(self):
+        ref=LivingroomReference.__new__(LivingroomReference);seen=[]
+        ref.w=NS(tick=0,sim=NS(get_world_time=lambda:0.));ref.native_start=0.;ref.max_seconds=1.;ref.jobs={};ref.error=None
+        ref.flow=NS(current_progress=lambda:dict(complete=False));ref._last_captured_tick=-1;ref.write_result=lambda:None
+        def capture(snapshot=None,record=True):
+            seen.append((snapshot,record,ref.w.tick))
+            if record:ref._last_captured_tick=ref.w.tick
+        def fail():raise RuntimeError('Paused static gate failed')
+        ref.capture=capture;ref.schedule=fail
+        with self.assertRaisesRegex(RuntimeError,'Paused static gate failed'):ref.run()
+        self.assertEqual(seen,[('initial',True,0),('failure_current',False,0)])
+        self.assertIn('Paused static gate failed',ref.error)
 
     def test_static_hold_needs_current_same_id_and_unchanged_native_pose(self):
         ref,job,human,gm,clock=self.fake_hold()

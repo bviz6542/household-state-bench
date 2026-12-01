@@ -1,0 +1,36 @@
+{
+  "status": "ROOT_GEOMETRIC_BOUND_ANALYTICS_PASS_NO_SIM",
+  "source_sha256": {
+    "src/household_state_bench/native_family_livingroom.py": "7219228386a2d8da4182e4847296678aedd35e7d2559973f8eff9e6a2feb5020",
+    "src/household_state_bench/native_family_reference.py": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0",
+    "src/household_state_bench/native_family_livingroom_putdown.py": "a736b55d0acbba5cbd834df79673830e8079e280cc6440febd97b46a023d153c"
+  },
+  "constructed_sphere_points": 1071,
+  "max_lower_bound_excess_m": 1.8041124150158794e-16,
+  "old14_stance_rejected": {
+    "accepted": false,
+    "candidate": [
+      -2.7499632835388184,
+      0.1775885581970215,
+      -2.8622281551361084
+    ],
+    "target_hand": [
+      -2.7309884131,
+      0.9200062513,
+      -1.8122098148
+    ],
+    "optimistic_required_m": 1.0583382257387624,
+    "chain_radius_m": 0.966498626020863,
+    "spine_horizontal_radius_m": 0.022350722963698513,
+    "optimistic_spine_y": 1.1722495581970214,
+    "rule": "Yaw-independent necessary serial-chain distance; no pose/FK query, not sufficiency",
+    "planning_margin_m": 0.0
+  },
+  "URDF_sha256": "beefa71417e13eadf0e93a9689581d7ffec37586d062bb8118fda6f840f8c536",
+  "shared_default_module_AST_unchanged": true,
+  "actual_walking_move_AST_unchanged": true,
+  "scope": "Analyticnecessaryexacttargetbound, not actualFK feasibility or completeness of tolerated8mm region",
+  "SDK": 0,
+  "Env": 0,
+  "model": 0
+}

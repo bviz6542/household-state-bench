@@ -1,0 +1,174 @@
+{
+  "status": "SOURCE_BOUND_FIXED_STANCE_UNREACHABLE",
+  "scope": "One saved R14 suitcase waiting-slot placement; closedraw/URDF/installed SDK source arithmetic only, no native replay or optimization",
+  "inputs": {
+    "human_table_putdown.jsonl": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr14f\\episode\\human_table_putdown.jsonl",
+      "sha256": "866037d6bf0245c7b2c548c01f903a40588f84c87a7c3481a1ca677c85b02f36"
+    },
+    "events.json": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr14f\\episode\\events.json",
+      "sha256": "6ae745e5ab6f6010333e59e5abab6b4fd789954d0f03ed7eefd2156f8c082638"
+    },
+    "result.json": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr14f\\episode\\result.json",
+      "sha256": "cb734859ccc0efbb5cbb17102a0b41c489b7a254d68a770ad6ae893a1934bf86"
+    }
+  },
+  "urdf": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-living-room-flow\\build\\family_livingroom_r7\\female_0.urdf",
+    "sha256": "beefa71417e13eadf0e93a9689581d7ffec37586d062bb8118fda6f840f8c536"
+  },
+  "native_EE_mapping": {
+    "actual_link20": [
+      {
+        "link_id": 20,
+        "name": "left_index1",
+        "start": 80,
+        "count": 4
+      }
+    ],
+    "pinned_KinematicHumanoid_ee_links": [
+      20,
+      39
+    ],
+    "ee_offset": [
+      0,
+      0,
+      0
+    ],
+    "native_EE_API": "get_link_scene_node(ee_links[index]).transformation with ee_offset0; no extension/stretch controls"
+  },
+  "derivation": [
+    "Inherited update_held puts fixed local_grip g at actualEEorigin eachcarrytick. Frozen A=inv(EE)*Object therefore inv(A).translation=g, so desiredEEtarget=targetObjectT*g independent of EEorientation.",
+    "Allowed spine1 rotation pivots at its fixed root-relative URDForigin; all downstream joint rotations preserve segment lengths. Sum of seven offsets is a universal point reach upperbound, before orientation/joint-limit restrictions.",
+    "Recorded fixedrootF gives nominal spine1pivot. Required XZdistance alone exceeds totalchain, so noheight oroptimizerchange can solve this stance."
+  ],
+  "segments": [
+    {
+      "joint": "spine2",
+      "parent": "spine1",
+      "child": "spine2",
+      "xyz": [
+        0.007671,
+        0.116565,
+        -0.006639
+      ],
+      "length_m": 0.11700563997944714
+    },
+    {
+      "joint": "spine3",
+      "parent": "spine2",
+      "child": "spine3",
+      "xyz": [
+        -0.003799,
+        0.043077,
+        0.022548
+      ],
+      "length_m": 0.04876958718299756
+    },
+    {
+      "joint": "left_collar",
+      "parent": "spine3",
+      "child": "left_collar",
+      "xyz": [
+        0.047234,
+        0.106019,
+        -0.013225
+      ],
+      "length_m": 0.11681600807252404
+    },
+    {
+      "joint": "left_shoulder",
+      "parent": "left_collar",
+      "child": "left_shoulder",
+      "xyz": [
+        0.083111,
+        0.041498,
+        -0.021713
+      ],
+      "length_m": 0.09539903927189206
+    },
+    {
+      "joint": "left_elbow",
+      "parent": "left_shoulder",
+      "child": "left_elbow",
+      "xyz": [
+        0.264716,
+        -0.055787,
+        -0.02549
+      ],
+      "length_m": 0.27172870684747313
+    },
+    {
+      "joint": "left_wrist",
+      "parent": "left_elbow",
+      "child": "left_wrist",
+      "xyz": [
+        0.219188,
+        0.005863,
+        0.002282
+      ],
+      "length_m": 0.21927827443000367
+    },
+    {
+      "joint": "left_index1",
+      "parent": "left_wrist",
+      "child": "left_index1",
+      "xyz": [
+        0.094514,
+        -0.014671,
+        0.018931
+      ],
+      "length_m": 0.0975013702365254
+    }
+  ],
+  "maximum_joint_origin_chain_m": 0.966498626020863,
+  "local_grip": [
+    0.018974870443344116,
+    0.5648983180522918,
+    1.8268823623657227e-05
+  ],
+  "target_EE_world": [
+    -2.7309884130954742,
+    0.920006251335144,
+    -1.812209814786911
+  ],
+  "fixed_spine1_pivot_world": [
+    -2.754752646670871,
+    1.1722495588244737,
+    -2.884059711115717
+  ],
+  "required_horizontal_m": 1.0721133051396659,
+  "required_full3D_m": 1.1013871368554542,
+  "nominal_impossibility_margin_m": 0.10561467911880285,
+  "yaw_independent_candidate_guard": {
+    "spine1_origin": [
+      -0.004639,
+      0.094661,
+      -0.021864
+    ],
+    "spine_horizontal_radius_m": 0.022350722963698513,
+    "base_offset_y": -0.9,
+    "formula": "hypot(max(norm((targetEE-candidateBase).xz)-rho,0), targetEE.y-(candidateBase.y+.9+spine1origin.y)) <= chainRadius",
+    "R14_optimistic_required_m": 1.058338231425621,
+    "nominal_radius_m": 0.966498626020863,
+    "rejected": true
+  },
+  "frame_scope": {
+    "assumption": "URDF joint-pivot mapping and unscaled rigid bone geometry, consistent with suppliedURDF/native linknames; this is not a new native COM-frame calibration.",
+    "hip_or_neck_scene_nodes_used_as_pivots": false,
+    "link_frame_caveat": "If SDK node20 is a collision COM frame rather than URDFjoint origin, sourcefinger center offset=.015128m; even granting the entirefinger collisionbox radius as extension still leaves gap.",
+    "finger_full_collision_geometry_extension_m": 0.0349702001859805,
+    "margin_after_finger_geometry_extension_m": 0.07064447893282234,
+    "root_collision_XZ_halfdiag_m": 0.014142135623730952,
+    "margin_after_finger_and_root_box_XZ_allowance_m": 0.05650234330909139
+  },
+  "optimizer_finding": "New solver reduced rotation but retainedtranslation error; this note proves a geometric necessarycondition failure at this stance, not that the optimizer has no other defects.",
+  "recommended_minimal_change": "Optional candidate_guard before inherited route candidate append/direct, defaultNone for all existing callers. Supply guard onlyhuman/tablecarry. Reject impossible far directcandidate soexistingcloser-detuorgraph is considered. Keep all actual walking/pathclearance/heldendpoint/feet/facing/support gates, no forcedpose/teleport/seedretry.",
+  "limits": [
+    "Guard is necessary not sufficient for full pose/orientation/contact reach",
+    "Before nextfullEnv, ROOT source-reviewed PathFinder-only same-house check should show a guarded clear route/stand candidate",
+    "No currentmodel/native outcome or changedsource approval claimed"
+  ]
+}

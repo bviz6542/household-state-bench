@@ -1,0 +1,110 @@
+{
+  "status": "SCOPED_SOURCE_READY_AND_CLOSED_FAILURE_EVIDENCE_ONLY",
+  "scenario": "family_travel_livingroom_v3",
+  "source_commit": "bf0636e804bcd80d399757a84437a7d3abcbfcd2",
+  "current_revision": "R15_SOURCE_READY_FULL_NATIVE_PENDING_AT_THIS_UPDATE",
+  "current_full_reference_success_claimed": false,
+  "model_result_claimed": false,
+  "learning": false,
+  "previous_evidence": "R8 complete reference and R11 component results remain scoped historical facts; no current full success transfer.",
+  "transport_pass_is_not_task_success": true,
+  "copies": [
+    {
+      "path": "revision15_source/human_table_access_author_readiness_v15.json",
+      "sha256": "9db273aa1a64c42266eab6fef4d6c6f9aa5e42c6b3ddb7b5624c7e3ab461a7d8",
+      "bytes": 4257,
+      "original_reference": "build/family_livingroom_r15/human_table_access_author_readiness_v15.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "revision15_source/native_human_table_access_root_review_v15.json",
+      "sha256": "b4f57d9556c1d9d966637644b454d44f55a433161acb5fad1787c3ded849f303",
+      "bytes": 10927,
+      "original_reference": "build/family_livingroom_r15/native_human_table_access_root_review_v15.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "revision15_source/operator_author_readiness_v15.json",
+      "sha256": "dcb71a1e6e698ae296adeced21527e531bba9d159503d88a2563f2b7b5e3031f",
+      "bytes": 3238,
+      "original_reference": "build/family_livingroom_r15/operator_author_readiness_v15.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "revision15_source/human_table_access_source_peer_v15.json",
+      "sha256": "dc36c7f05d7ccf52edf640e90f457b74315e52cee2515997c02f72c9d3c6dce2",
+      "bytes": 4186,
+      "original_reference": "build/r15/human_table_access_source_peer_v15.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "revision15_source/root_geometric_access_math_v15.json",
+      "sha256": "a953a9f180a1b44d3011c76e6560b741b06158ea1f239856714bd84babe14ce4",
+      "bytes": 1504,
+      "original_reference": "build/family_livingroom_r15/root_geometric_access_math_v15.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "revision15_source/actual_reference14_reach_bound_v1.json",
+      "sha256": "48e46f50368760ac215b0ba499c1b71455aeb5567a561d7864db4f09bba7851f",
+      "bytes": 6429,
+      "original_reference": "build/family_livingroom_r15/actual_reference14_reach_bound_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "revision15_source/operator_root_source_review_v15.json",
+      "sha256": "b2281e5fba83d3cae523010192de717f33382835d585cc60ecd587e14899d73f",
+      "bytes": 1691,
+      "original_reference": "build/family_livingroom_r15/operator_root_source_review_v15.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "revision15_source/root_family_software_regression_v15.json",
+      "sha256": "171b733f39d316a72a42e8312104c1d9698cfa81cdeed348fdcc0c4823a96f51",
+      "bytes": 690,
+      "original_reference": "build/family_livingroom_r15/root_family_software_regression_v15.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_failures_r13_r14/reference13_PC_verification_v1.json",
+      "sha256": "19aab87f77dd921f1d65714981dec3b92c1c843e65bdf8dfe6096f8fae5b72e5",
+      "bytes": 458,
+      "original_reference": "HRI/artifacts/family_livingroom_reference13/PC_verification_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_failures_r13_r14/actual_reference13_receipt_v1.json",
+      "sha256": "616d45c911af181d1149099e88d6864b146c63e33c353b3cffb36eec45e96b64",
+      "bytes": 322,
+      "original_reference": "HRI/artifacts/family_livingroom_reference13/actual_reference13_receipt_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_failures_r13_r14/reference14_PC_verification_v1.json",
+      "sha256": "cb7f71db618527ef8290ba0e6693aa476498a749be4f1bfe51075b9476f63434",
+      "bytes": 458,
+      "original_reference": "HRI/artifacts/family_livingroom_reference14/PC_verification_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_failures_r13_r14/actual_reference14_receipt_v1.json",
+      "sha256": "943e0b6780cc773ca68477ea54a79e9fb5292cc8aa7f66a346df6ef63850edda",
+      "bytes": 322,
+      "original_reference": "HRI/artifacts/family_livingroom_reference14/actual_reference14_receipt_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_failures_r13_r14/actual_reference13_consistency_v1.json",
+      "sha256": "2b71bf73691f0f9b463d640426606f3069382842ae64b21e2d69a0952b795050",
+      "bytes": 7131,
+      "original_reference": "build/family_livingroom_r13/actual_reference13_consistency_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    }
+  ],
+  "limits": [
+    "No video/ZIP/weight/scene payload copied.",
+    "No old experiment audit, solver/model/native run or software-test rerun.",
+    "Source/math/software PASS is not actual route/FK/full-reference or model success.",
+    "Frozen32source files, definition/checklist/layout/protocol and all packaged JSON remained untouched."
+  ]
+}

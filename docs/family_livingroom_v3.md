@@ -1,7 +1,21 @@
 # Family travel: living-room packing v3
 
-R11 actual component validation passed: 32 slot checks, 12 distinct bag pairs, twelve five-second packing fixtures and both toward/away held table placements. This is a component probe, not a completed task. The following full R11 run stopped after walking at tick144 because its measured base frame was nonrigid. R12 adds task-local absolute walking controls while retaining the prior layout, timed work and strict native gates; its fresh full reference remains pending. See `benchmark/evidence/family_livingroom_v3/revision12_source/` and `visual_probe11/`.
+R15 is source-ready; its full native reference is **PENDING** at this evidence update. No current R15 task success or Qwen27B result is reported. The exact small source/review records are in [revision15_source](../benchmark/evidence/family_livingroom_v3/revision15_source/copy_manifest_v1.json). Frozen runtime/configuration files are unchanged by this documentation update.
 
+| Evidence | Observed scope and outcome |
+| --- | --- |
+| R11 component probe | **PASS:** 12 packing fixtures, 32 slot checks, 12 distinct bag pairs and two toward/away held placements. This is a component result, not a complete task. |
+| Full R11 | **ERROR**, tick144: walking/base-frame validity check. |
+| Full R12 | **ERROR**, tick314: FACE foot-path envelope check after valid walking. |
+| Full R13 | **ERROR**, tick277: held-placement endpoint remained outside the marker/orientation gates. |
+| Full R14 | **ERROR**, tick317: fixed table stance could not reach the required hand target. |
+| Full R15 | Source, analytical and operator reviews ready; actual full execution **PENDING**. |
+
+The saved R14 stance required a hand target **1.0721m away in XZ**, beyond the pinned URDF spine1-to-EE chain upper bound of **0.9665m**. This is a [fixed-stance reach diagnosis](../benchmark/evidence/family_livingroom_v3/revision15_source/actual_reference14_reach_bound_v1.json), not a replay or proof that another stance will work. R15 adds a necessary exact-target reach filter to existing human table-route candidates; the shared optional guard defaults to `None` for other callers. A candidate that passes this filter can still fail actual navigation, pose/orientation, feet, support or release checks.
+
+Only unchanged R11 **geometry and packing-hand** evidence is reused. The changed held solver and new table-access path have no transferred native PASS; their current actual gates must pass in the fresh full run. The [ROOT source review](../benchmark/evidence/family_livingroom_v3/revision15_source/native_human_table_access_root_review_v15.json), [independent access review](../benchmark/evidence/family_livingroom_v3/revision15_source/human_table_access_source_peer_v15.json) and [operator review](../benchmark/evidence/family_livingroom_v3/revision15_source/operator_root_source_review_v15.json) are source evidence. The [1071-point geometric check](../benchmark/evidence/family_livingroom_v3/revision15_source/root_geometric_access_math_v15.json) is analytical and not a native feasibility result.
+
+The appropriate shared-family software regression on `bf0636e` passed **220 tests, zero skipped** ([record](../benchmark/evidence/family_livingroom_v3/revision15_source/root_family_software_regression_v15.json)). This is a software check, with no model/native execution. Full R13/R14 [closed failure receipts](../benchmark/evidence/family_livingroom_v3/closed_failures_r13_r14/reference14_PC_verification_v1.json) retain their ERROR outcomes; transport/video integrity PASS does not mean task success. Earlier R8 completion and R11 component facts below remain scoped history.
 
 ## R9: staged preparation and human table placement — native validation pending
 
@@ -18,9 +32,9 @@ object while bending, releases after actual endpoint/support checks, and retract
 empty before another task may turn/depart. Nominal phases are0.4/0.6/0.4seconds.
 The left packing hand has an authored mild15-joint curl. Camera direction uses
 current native hip/neck geometry rather than a scalar root-angle approximation.
-All these new behaviors and the single two-lane layout candidate require new
-combined visual/geometry prerequisites and a full native reference. R8 below
-remains immutable prior evidence, not automatic R9 success.
+R11 supplies component evidence for the layout and packing poses. Current
+table access and held-motion changes still require the fresh full native
+reference above. R8 remains immutable prior evidence, not current success.
 
 ## Historical five-second profile — R8 reference validated
 

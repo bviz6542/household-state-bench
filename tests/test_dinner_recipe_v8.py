@@ -92,5 +92,40 @@ class DinnerRecipeV8Tests(unittest.TestCase):
         self.assertEqual(old['task_instance_count'],15)
         self.assertNotIn('soup_bowl_1',old['payload_object_ids'])
 
+    def test_single_verified_reference_keeps_setup_attempts_roles_and_readiness_separate(self):
+        definition=load('definition.json')
+        if definition['runtime_status']!='ONE_POLICY03_NATIVE_REFERENCE_VERIFIED_MODEL_PROTOCOL_PENDING':return
+        self.assertEqual(definition['status'],'NATIVE_REFERENCE_VALIDATED')
+        self.assertFalse(definition['native_ready'])
+        self.assertEqual(definition['model_runs'],0)
+        self.assertEqual(definition['model_evaluation']['declared_public_action_candidate_count'],17)
+        self.assertEqual((definition['engineering_attempt_count'],definition['native_setup_attempt_count'],definition['native_reference_runs']),(6,5,1))
+        self.assertEqual(definition['successful_setup_attempt_count']+definition['failed_setup_attempt_count'],5)
+        self.assertEqual(definition['successful_native_reference_runs'],1)
+        self.assertEqual(definition['failed_native_reference_runs'],0)
+        audit=definition['independent_json_audit']
+        self.assertEqual((audit['status'],audit['passed'],audit['total']),('PASS',6,6))
+        run=definition['native_reference_evidence']
+        self.assertEqual((run['source_commit'],run['seed']),('449e3bc',104720002))
+        self.assertTrue(run['same_pot_stays_on_stove'])
+        self.assertFalse(run['full_run_initial_rest_used'])
+        self.assertEqual(run['qualified_seconds_per_bowl'],12.)
+        transports=run['observed_shared_transports']
+        self.assertTrue(transports['assignments_are_observations_not_fixed_permissions'])
+        self.assertEqual({row['actor'] for row in transports['bowl_deliveries']},{'human','robot'})
+        self.assertEqual({row['actor'] for row in transports['tool_cleanups']},{'robot'})
+        self.assertFalse(definition['roles']['bowl_or_cleanup_fixed_actor_is_success_predicate'])
+        private=load('private/human_variations.json')
+        self.assertEqual([row['variant_id']for row in private['policies']if row['executed']],['private_dinner_priority_03'])
+        self.assertEqual(sum(row['native_reference_runs']for row in private['policies']),1)
+        self.assertFalse(private['all_declared_policies_executed'])
+        self.assertTrue(load('motion_bindings.json')['native_pose_or_execution_validated'])
+        self.assertFalse(load('motion_bindings.json')['three_view_readability_validated'])
+        self.assertFalse(load('external_asset_manifest.json')['rights_review_complete'])
+        self.assertFalse(load('external_asset_manifest.json')['physical_contact_validated'])
+        if definition['video_decode']['status']=='RUNNING':
+            self.assertIsNone(definition['video_decode']['decoded_frames'])
+            self.assertIsNone(definition['video_decode']['exit_code'])
+
 
 if __name__=='__main__':unittest.main()

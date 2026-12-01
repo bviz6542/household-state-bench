@@ -1,11 +1,11 @@
 {
   "schema": "dinner_preparation_v8_private_adaptive_priorities_v1",
   "scenario_id": "dinner_preparation_v8",
-  "status": "DECLARED_NOT_NATIVE_EXECUTED_V8",
+  "status": "POLICY03_REFERENCE_EXECUTED_ONCE_OTHERS_PENDING",
   "policy_count": 3,
-  "native_runs": 0,
+  "native_runs": 6,
   "model_runs": 0,
-  "native_attempts": 0,
+  "native_attempts": 6,
   "train_test_partition": null,
   "all_declared_policies_executed": false,
   "declared_intents_are_not_observed_execution": true,
@@ -221,12 +221,64 @@
         "human",
         "robot"
       ],
-      "executed": false,
-      "native_reference_runs": 0,
-      "execution_scope": "V8_DECLARED_NOT_NATIVE_EXECUTED"
+      "executed": true,
+      "native_reference_runs": 1,
+      "execution_scope": "ONE_SUCCESSFUL_V8_RUN01_SCRIPTED_REFERENCE_NOT_MODEL_OR_GENERALIZATION",
+      "successful_reference_source_commit": "449e3bc",
+      "successful_reference_seed": 104720002
     }
   ],
   "implementation": "src/household_state_bench/dinner_workflow.py",
-  "native_evidence": [],
-  "validation_scope": "NONE_V8_NATIVE_PENDING"
+  "native_evidence": [
+    "docs/evidence/dinner_v8_reference_run01/actual/result.json",
+    "docs/evidence/dinner_v8_reference_run01/actual/events.json",
+    "docs/dinner_v8_reference.md"
+  ],
+  "validation_scope": "Only policy03 executed as one successful full V8 reference. Both actors can deliver bowls and clear tools; the robot happened to clear both tools in this example.",
+  "native_setup_attempt_count": 5,
+  "successful_setup_attempt_count": 1,
+  "failed_setup_attempt_count": 4,
+  "native_reference_runs": 1,
+  "successful_native_reference_runs": 1,
+  "failed_native_reference_runs": 0,
+  "engineering_attempt_count": 6,
+  "native_setup_runs": 5,
+  "executed_policy_count": 1,
+  "observed_run01_transports": {
+    "bowl_deliveries": [
+      {
+        "object_id": "soup_bowl_1",
+        "native_id": 394,
+        "actor": "robot",
+        "release_native_seconds": 263.1,
+        "destination": "dining_table"
+      },
+      {
+        "object_id": "soup_bowl_2",
+        "native_id": 398,
+        "actor": "human",
+        "release_native_seconds": 272.5,
+        "destination": "dining_table"
+      }
+    ],
+    "tool_cleanups": [
+      {
+        "object_id": "cutting_board",
+        "native_id": 395,
+        "actor": "robot",
+        "release_native_seconds": 245.9,
+        "destination": "sink"
+      },
+      {
+        "object_id": "kitchen_knife",
+        "native_id": 392,
+        "actor": "robot",
+        "release_native_seconds": 250.1,
+        "destination": "sink"
+      }
+    ],
+    "assignments_are_observations_not_fixed_permissions": true
+  },
+  "earlier_attempt_evidence": "docs/evidence/dinner_v8_reference_run01/earlier_attempts",
+  "native_runs_semantics": "Five setup engineering attempts plus one full policy03 reference; not six human policies or six task-performance trials."
 }

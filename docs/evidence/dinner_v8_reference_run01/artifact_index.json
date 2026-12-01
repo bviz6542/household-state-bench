@@ -1,0 +1,127 @@
+{
+  "schema": "dinner_v8_external_artifacts_v1",
+  "source_run": "pro6000:/home/users/junwoojung/household-state-bench/outputs/dinner_v8_reference_run01",
+  "source_commit": "449e3bc",
+  "seed": 104720002,
+  "mode": "SCRIPTED_REFERENCE_NOT_QWEN",
+  "model_requests": 0,
+  "training_steps": 0,
+  "video": {
+    "local": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-travel-reference\\build\\dinner-reference\\v8-serving\\run01\\dinner_v8_actual.mp4",
+    "downloads": "C:/Users/mraz9/Downloads/hri-dinner-v8-shared-serving-20261202-v1.mp4",
+    "bytes": 73639042,
+    "native_seconds": 272.6,
+    "frames": 2757,
+    "fps": 10,
+    "continuous": true,
+    "cuts": 0
+  },
+  "raw_inputs": [
+    {
+      "file": "public_input_samples/after_portion_1/bird.png",
+      "bytes": 636300
+    },
+    {
+      "file": "public_input_samples/after_portion_1/human.png",
+      "bytes": 329835
+    },
+    {
+      "file": "public_input_samples/after_portion_1/robot.png",
+      "bytes": 312919
+    },
+    {
+      "file": "public_input_samples/after_portion_1/source_global_bird.png",
+      "bytes": 580586
+    },
+    {
+      "file": "public_input_samples/after_portion_1/source_kitchen.png",
+      "bytes": 397611
+    },
+    {
+      "file": "public_input_samples/after_portion_2/bird.png",
+      "bytes": 634481
+    },
+    {
+      "file": "public_input_samples/after_portion_2/human.png",
+      "bytes": 324030
+    },
+    {
+      "file": "public_input_samples/after_portion_2/robot.png",
+      "bytes": 325957
+    },
+    {
+      "file": "public_input_samples/after_portion_2/source_global_bird.png",
+      "bytes": 580664
+    },
+    {
+      "file": "public_input_samples/after_portion_2/source_kitchen.png",
+      "bytes": 394860
+    },
+    {
+      "file": "public_input_samples/before_portion_1/bird.png",
+      "bytes": 635544
+    },
+    {
+      "file": "public_input_samples/before_portion_1/human.png",
+      "bytes": 257448
+    },
+    {
+      "file": "public_input_samples/before_portion_1/robot.png",
+      "bytes": 297163
+    },
+    {
+      "file": "public_input_samples/before_portion_1/source_global_bird.png",
+      "bytes": 580803
+    },
+    {
+      "file": "public_input_samples/before_portion_1/source_kitchen.png",
+      "bytes": 396274
+    },
+    {
+      "file": "public_input_samples/before_portion_2/bird.png",
+      "bytes": 633663
+    },
+    {
+      "file": "public_input_samples/before_portion_2/human.png",
+      "bytes": 277898
+    },
+    {
+      "file": "public_input_samples/before_portion_2/robot.png",
+      "bytes": 322694
+    },
+    {
+      "file": "public_input_samples/before_portion_2/source_global_bird.png",
+      "bytes": 580997
+    },
+    {
+      "file": "public_input_samples/before_portion_2/source_kitchen.png",
+      "bytes": 393361
+    },
+    {
+      "file": "public_input_samples/initial/bird.png",
+      "bytes": 633536
+    },
+    {
+      "file": "public_input_samples/initial/human.png",
+      "bytes": 327535
+    },
+    {
+      "file": "public_input_samples/initial/robot.png",
+      "bytes": 268040
+    },
+    {
+      "file": "public_input_samples/initial/source_global_bird.png",
+      "bytes": 580314
+    },
+    {
+      "file": "public_input_samples/initial/source_kitchen.png",
+      "bytes": 394082
+    }
+  ],
+  "compression": "Large JSON and JSONL preserved byte-for-byte inside deterministic gzip; small raw JSON unchanged",
+  "known_visible_overlap_seconds": [
+    245,
+    253,
+    272
+  ]
+}

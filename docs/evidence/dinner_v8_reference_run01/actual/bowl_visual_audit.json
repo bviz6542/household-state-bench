@@ -1,0 +1,78 @@
+{
+  "soup_bowl_1": {
+    "bowl_id": "soup_bowl_1",
+    "bowl_native_id": 394,
+    "fill_fraction": 1.0,
+    "bowl_position": [
+      -7.0402398109436035,
+      0.7700004577636719,
+      -8.140949249267578
+    ],
+    "liquid_prop_id": 397,
+    "liquid_prop_ids": {
+      "0.5": 396,
+      "1.0": 397
+    },
+    "collision_margin_m": 0.002,
+    "collision_bounds_min": [
+      -0.10399999469518661,
+      -0.0020000003278255463,
+      -0.10399999469518661
+    ],
+    "collision_bounds_max": [
+      0.10399999469518661,
+      0.07999999821186066,
+      0.10399999469518661
+    ],
+    "visual_semantic_fill_not_fluid": true,
+    "physical_contact_validated": false,
+    "geometry_source_module": "src/household_state_bench/dinner_bowls_v8.py",
+    "asset_manifest": "/home/users/junwoojung/household-state-bench/outputs/dinner_v8_reference_run01/visual_assets/soup_bowls/manifest.json",
+    "bowl_internal_liquid_margin_m": 0.0019996200012647736,
+    "liquid_attached_transform_error_m": 0.0,
+    "liquid_geometry_inside_visual_bowl": true,
+    "liquid_surface_world": [
+      -7.0402398109436035,
+      0.8330004215240479,
+      -8.140949249267578
+    ]
+  },
+  "soup_bowl_2": {
+    "bowl_id": "soup_bowl_2",
+    "bowl_native_id": 398,
+    "fill_fraction": 1.0,
+    "bowl_position": [
+      -6.580239772796631,
+      0.7700004577636719,
+      -8.140949249267578
+    ],
+    "liquid_prop_id": 400,
+    "liquid_prop_ids": {
+      "0.5": 399,
+      "1.0": 400
+    },
+    "collision_margin_m": 0.002,
+    "collision_bounds_min": [
+      -0.10399999469518661,
+      -0.0020000003278255463,
+      -0.10399999469518661
+    ],
+    "collision_bounds_max": [
+      0.10399999469518661,
+      0.07999999821186066,
+      0.10399999469518661
+    ],
+    "visual_semantic_fill_not_fluid": true,
+    "physical_contact_validated": false,
+    "geometry_source_module": "src/household_state_bench/dinner_bowls_v8.py",
+    "asset_manifest": "/home/users/junwoojung/household-state-bench/outputs/dinner_v8_reference_run01/visual_assets/soup_bowls/manifest.json",
+    "bowl_internal_liquid_margin_m": 0.0019996200012647736,
+    "liquid_attached_transform_error_m": 0.0,
+    "liquid_geometry_inside_visual_bowl": true,
+    "liquid_surface_world": [
+      -6.580239772796631,
+      0.8330004215240479,
+      -8.140949249267578
+    ]
+  }
+}

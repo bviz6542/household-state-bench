@@ -1,7 +1,7 @@
 {
   "schema": "dinner_preparation_v8_asset_manifest_v1",
   "scenario_id": "dinner_preparation_v8",
-  "status": "NEW_ORIGINAL_BOWL_ASSETS_NATIVE_PENDING",
+  "status": "ONE_NATIVE_REFERENCE_ASSET_BINDING_AND_LAYOUT_VERIFIED",
   "reused_food_asset_manifest": "../dinner_preparation_v5/external_asset_manifest.json",
   "reused_payload_root": "assets/payloads/dinner_preparation_v5/files",
   "food_source_module": "src/household_state_bench/dinner_recipe_v5.py",
@@ -50,10 +50,29 @@
   "native_bowl_and_insert_ids_stable": true,
   "prior_native_evidence_transferred_to_v8": false,
   "source_food_grid_and_dimensions_unchanged": true,
-  "native_layout_validated": false,
-  "native_grasp_motion_validated": false,
+  "native_layout_validated": true,
+  "native_grasp_motion_validated": true,
   "rights_review_complete": false,
   "physical_contact_validated": false,
-  "native_runs": 0,
-  "model_runs": 0
+  "native_runs": 6,
+  "model_runs": 0,
+  "native_setup_attempt_count": 5,
+  "successful_setup_attempt_count": 1,
+  "failed_setup_attempt_count": 4,
+  "native_reference_runs": 1,
+  "successful_native_reference_runs": 1,
+  "failed_native_reference_runs": 0,
+  "engineering_attempt_count": 6,
+  "observed_bowl_native_ids": {
+    "soup_bowl_1": 394,
+    "soup_bowl_2": 398
+  },
+  "observed_stove_pot_native_id": 386,
+  "observed_cleanup_native_ids": {
+    "kitchen_knife": 392,
+    "cutting_board": 395
+  },
+  "evidence_directory": "docs/evidence/dinner_v8_reference_run01/actual",
+  "earlier_attempt_evidence": "docs/evidence/dinner_v8_reference_run01/earlier_attempts",
+  "validation_scope": "Actual run01 same-ID counter bowls, staged soup visuals, current dining supports and shared cleanup; original concave render with outer grasp hull and semantic fill, not physical cavity/fluid/contact or rights certification."
 }

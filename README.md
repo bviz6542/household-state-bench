@@ -101,7 +101,14 @@ human scheduler, Qwen interface, external data, and native environment requireme
 pending goal/resource review. Reusing case IDs does not inherit old native
 instance handles, poses, seeds, or results.
 
-The latest [dinner v7 reference](docs/dinner_v7_reference.md) corrects actual rendered
+The latest [dinner v8 reference](docs/dinner_v8_reference.md) portions soup into two
+bowls while the pot stays on the stove. Either partner may deliver bowls or clear
+tools; the actual reference has one delivery by each partner. One scripted run
+completed272.6native seconds and2,757uncut frames. All six JSON checks and full
+decode pass, with no model evaluation. Visible human/Spot path overlap remains
+unresolved, so this is not a collision-free or general-ready release.
+
+The historical [dinner v7 reference](docs/dinner_v7_reference.md) corrects actual rendered
 ladle immersion, uses the human's physical pot handoff as a visual completion cue,
 adds post-cooking tool cleanup, and synchronizes human/Spot walking joints with
 travel. One scripted reference completed 260 native seconds and 2,631 uncut frames.

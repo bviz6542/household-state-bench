@@ -1,0 +1,24 @@
+{
+  "render_asset": "soup_bowl.obj",
+  "collision_asset": "soup_bowl_collision.obj",
+  "mass": 0.18,
+  "is_collidable": true,
+  "margin": 0.002,
+  "compute_COM_from_shape": false,
+  "COM": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "requires_lighting": true,
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "front": [
+    0,
+    0,
+    -1
+  ]
+}

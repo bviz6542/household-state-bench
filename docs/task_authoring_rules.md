@@ -15,6 +15,14 @@ State explicitly which processes are semantic abstractions: rigid closed bags,
 for example, do not provide simulated cloth, zippers or verified interior fit.
 Do not require one unique robot answer when several actions can help.
 
+Declare **capability** separately from a private controller's **preference**.
+When either partner can carry a completed dish or clear a used tool, both must
+have that action subject to the same current ownership and physical guards.
+One reference's division of labour is not a permanent actor assignment or the
+only complementary-action GT. Test a swapped allocation without changing the
+ultimate goal. Use visible state changes, such as ladling soup into a released
+bowl, as completion cues when dynamic readiness text is intentionally withheld.
+
 List the native capabilities each transition needs, its prerequisites, the
 acknowledgement that commits it, how it blocks/fails and what is logged. A label,
 elapsed timer, hidden object or oracle state edit never independently completes

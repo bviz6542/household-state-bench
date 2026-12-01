@@ -1,0 +1,29 @@
+{
+  "schema": "dinner_v8_actual_sample_visual_review_v1",
+  "scope": "Qualitative sampled-frame review by root and a separate assistant; not human labels or full contact certification",
+  "model_requests": 0,
+  "images": [
+    "operator_review_frames/at_235.png",
+    "operator_review_frames/at_240.png",
+    "operator_review_frames/at_245.png",
+    "operator_review_frames/at_253.png",
+    "operator_review_frames/at_272.png",
+    "public_input_samples/after_portion_1/source_kitchen.png",
+    "public_input_samples/after_portion_2/source_kitchen.png"
+  ],
+  "observations": {
+    "actual_ladle_enters_soup_visible": true,
+    "pour_and_empty_to_filled_bowl_visible": true,
+    "large_caption_overlap_seen": false,
+    "known_human_spot_visual_overlap_seconds": [
+      245,
+      253,
+      272
+    ]
+  },
+  "limits": [
+    "Some view regions remain occluded by actors",
+    "Static sample review does not certify smooth walking or physics contact",
+    "Scripted reference is not a VLM perception result"
+  ]
+}

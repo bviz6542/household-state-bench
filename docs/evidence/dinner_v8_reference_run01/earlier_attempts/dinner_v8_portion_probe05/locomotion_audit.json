@@ -1,0 +1,303 @@
+{
+  "records": [],
+  "spot_setup_fit": null,
+  "final": [
+    {
+      "actor_uid": 0,
+      "native_time_seconds": 48.39999999999957,
+      "base_position": [
+        -10.500622749328613,
+        0.177588552236557,
+        -2.599376678466797
+      ],
+      "base_yaw": -1.5111901760101318,
+      "moving": false,
+      "actual_path_distance_m": 0.0,
+      "distance_driven": true,
+      "physical_contact_validated": false,
+      "gait_sample_distance_with_turn_arc_m": 0.0,
+      "turn_arc_radius_m": 0.18,
+      "gait_kind": "authored_native_FK_diagonal_trot",
+      "scope": "Authored kinematic presentation; not a learned policy or locomotion benchmark",
+      "gait_phase": 0.0,
+      "gait_distance_with_turn_arc_m": 0.0,
+      "leg_joint_positions": [
+        0.0,
+        0.699999988079071,
+        -1.5,
+        0.0,
+        0.699999988079071,
+        -1.5,
+        0.0,
+        0.699999988079071,
+        -1.5,
+        0.0,
+        0.699999988079071,
+        -1.5
+      ],
+      "original_leg_joint_positions": [
+        0.0,
+        0.699999988079071,
+        -1.5,
+        0.0,
+        0.699999988079071,
+        -1.5,
+        0.0,
+        0.699999988079071,
+        -1.5,
+        0.0,
+        0.699999988079071,
+        -1.5
+      ],
+      "standing_leg_joint_positions": [
+        0.0,
+        0.7,
+        -1.5,
+        0.0,
+        0.7,
+        -1.5,
+        0.0,
+        0.7,
+        -1.5,
+        0.0,
+        0.7,
+        -1.5
+      ],
+      "foot_plane_reference_y": 0.177588552236557,
+      "foot_plane_reference": "Current path-root/navmesh height; not a ray-certified contact surface",
+      "native_leg_groups": {
+        "fl": {
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "links": [
+            8,
+            9,
+            10
+          ],
+          "names": [
+            "fl.hip",
+            "fl.uleg",
+            "fl.lleg"
+          ]
+        },
+        "fr": {
+          "indices": [
+            3,
+            4,
+            5
+          ],
+          "links": [
+            11,
+            12,
+            13
+          ],
+          "names": [
+            "fr.hip",
+            "fr.uleg",
+            "fr.lleg"
+          ]
+        },
+        "hl": {
+          "indices": [
+            6,
+            7,
+            8
+          ],
+          "links": [
+            14,
+            15,
+            16
+          ],
+          "names": [
+            "hl.hip",
+            "hl.uleg",
+            "hl.lleg"
+          ]
+        },
+        "hr": {
+          "indices": [
+            9,
+            10,
+            11
+          ],
+          "links": [
+            17,
+            18,
+            19
+          ],
+          "names": [
+            "hr.hip",
+            "hr.uleg",
+            "hr.lleg"
+          ]
+        }
+      },
+      "native_feet": {
+        "fl": {
+          "link": 10,
+          "name": "fl.lleg",
+          "marker_scope": "native_last_leg_link_bounds_proxy",
+          "hierarchy_api_available": false,
+          "world_point": [
+            -10.331174850463867,
+            0.11676585674285889,
+            -2.2576866149902344
+          ],
+          "height_above_path_root_m": -0.06082269549369812
+        },
+        "fr": {
+          "link": 13,
+          "name": "fr.lleg",
+          "marker_scope": "native_last_leg_link_bounds_proxy",
+          "hierarchy_api_available": false,
+          "world_point": [
+            -10.662456512451172,
+            0.11318278312683105,
+            -2.237916946411133
+          ],
+          "height_above_path_root_m": -0.06440576910972595
+        },
+        "hl": {
+          "link": 16,
+          "name": "hl.lleg",
+          "marker_scope": "native_last_leg_link_bounds_proxy",
+          "hierarchy_api_available": false,
+          "world_point": [
+            -10.366661071777344,
+            0.11676585674285889,
+            -2.8523287773132324
+          ],
+          "height_above_path_root_m": -0.06082269549369812
+        },
+        "hr": {
+          "link": 19,
+          "name": "hr.lleg",
+          "marker_scope": "native_last_leg_link_bounds_proxy",
+          "hierarchy_api_available": false,
+          "world_point": [
+            -10.697942733764648,
+            0.11318278312683105,
+            -2.832559108734131
+          ],
+          "height_above_path_root_m": -0.06440576910972595
+        }
+      },
+      "setup_fit": null
+    },
+    {
+      "actor_uid": 1,
+      "native_time_seconds": 48.39999999999957,
+      "base_position": [
+        -11.718332290649414,
+        0.1775885820388794,
+        -1.0073708295822144
+      ],
+      "base_yaw": -2.746429399647985,
+      "moving": false,
+      "actual_path_distance_m": 0.0,
+      "distance_driven": true,
+      "physical_contact_validated": false,
+      "gait_sample_distance_with_turn_arc_m": 0.0,
+      "turn_arc_radius_m": 0.18,
+      "gait_kind": "native_humanoid_walk_mocap",
+      "scope": "Authored kinematic presentation; not a learned policy or locomotion benchmark",
+      "native_lower_body_channels": [
+        {
+          "link": 0,
+          "name": "left_hip",
+          "start": 0,
+          "count": 4
+        },
+        {
+          "link": 1,
+          "name": "left_knee",
+          "start": 4,
+          "count": 4
+        },
+        {
+          "link": 2,
+          "name": "left_ankle",
+          "start": 8,
+          "count": 4
+        },
+        {
+          "link": 3,
+          "name": "left_foot",
+          "start": 12,
+          "count": 4
+        },
+        {
+          "link": 4,
+          "name": "right_hip",
+          "start": 16,
+          "count": 4
+        },
+        {
+          "link": 5,
+          "name": "right_knee",
+          "start": 20,
+          "count": 4
+        },
+        {
+          "link": 6,
+          "name": "right_ankle",
+          "start": 24,
+          "count": 4
+        },
+        {
+          "link": 7,
+          "name": "right_foot",
+          "start": 28,
+          "count": 4
+        }
+      ],
+      "native_walk_mocap_frame": 0,
+      "native_feet_and_ankles": {
+        "left_ankle": {
+          "link": 2,
+          "joint_origin_world": [
+            -11.558548927307129,
+            0.27334728837013245,
+            -0.9791874289512634
+          ],
+          "joint_origin_height_above_path_root_m": 0.09575870633125305,
+          "sole_or_contact_point": false
+        },
+        "left_foot": {
+          "link": 3,
+          "joint_origin_world": [
+            -11.636157989501953,
+            0.2459487020969391,
+            -0.9015889167785645
+          ],
+          "joint_origin_height_above_path_root_m": 0.06836012005805969,
+          "sole_or_contact_point": false
+        },
+        "right_ankle": {
+          "link": 6,
+          "joint_origin_world": [
+            -11.631020545959473,
+            0.2798379957675934,
+            -1.0912806987762451
+          ],
+          "joint_origin_height_above_path_root_m": 0.10224941372871399,
+          "sole_or_contact_point": false
+        },
+        "right_foot": {
+          "link": 7,
+          "joint_origin_world": [
+            -11.730975151062012,
+            0.23937980830669403,
+            -1.100144863128662
+          ],
+          "joint_origin_height_above_path_root_m": 0.061791226267814636,
+          "sole_or_contact_point": false
+        }
+      }
+    }
+  ],
+  "authored_gait_not_physical_contact_validation": true
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "dinner_v8_original_soup_bowl_assets_v1",
+  "source_module": "src/household_state_bench/dinner_bowls_v8.py",
+  "original_project_geometry": true,
+  "external_meshes_used": false,
+  "units": "metres",
+  "terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
+  "origin": "bottom center; no handle/spout or ornament above opening",
+  "outer_radius_m": 0.102,
+  "opening_y_m": 0.078,
+  "inner_opening_radius_m": 0.092,
+  "render_has_open_concave_interior": true,
+  "collision": "closed outer grasp hull; no physical cavity/contact/fluid simulation",
+  "configs": {
+    "soup_bowl": {
+      "render_asset": "soup_bowl.obj",
+      "collision_asset": "soup_bowl_collision.obj",
+      "mass": 0.18,
+      "is_collidable": true,
+      "margin": 0.002,
+      "compute_COM_from_shape": false,
+      "COM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "requires_lighting": true,
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "front": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "soup_half": {
+      "render_asset": "soup_half.obj",
+      "collision_asset": "soup_half.obj",
+      "mass": 0.001,
+      "is_collidable": false,
+      "margin": 0.002,
+      "compute_COM_from_shape": false,
+      "COM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "requires_lighting": true,
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "front": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "soup_full": {
+      "render_asset": "soup_full.obj",
+      "collision_asset": "soup_full.obj",
+      "mass": 0.001,
+      "is_collidable": false,
+      "margin": 0.002,
+      "compute_COM_from_shape": false,
+      "COM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "requires_lighting": true,
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "front": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "insert_stages": {
+    "0.5": {
+      "center_y_m": 0.037,
+      "radius_m": 0.06992307692307692
+    },
+    "1.0": {
+      "center_y_m": 0.061,
+      "radius_m": 0.08545
+    }
+  },
+  "insert_instances_per_bowl": 2,
+  "insert_ids_precreated_and_stable": true,
+  "native_layout_validated": false
+}

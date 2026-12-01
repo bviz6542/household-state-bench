@@ -9,12 +9,14 @@ import json
 import math
 
 from .workspace_transitions import TOL, rigid
+from .workspace_workflow import WorkspaceWorkflow
 
 MUTABLE_FIELDS = {'obj_transform_offset', 'obj_transform_base', 'joint_pose',
                   'prev_orientation', 'walk_mocap_frame'}
 CONSTANT_FIELDS = {'base_offset', 'motion_fps', 'dist_per_step_size',
                    'min_angle_turn', 'turning_step_amount', 'threshold_rotate_not_move',
                    '_hand_names', 'vpose_info', 'walk_motion', 'stop_pose', 'hand_processed_data'}
+FLOW_FIELDS = {'policy', 'durations', 'native_ids', 'claims', 'events', 'completed_work', 'work', 'time'}
 
 
 def content(value):
@@ -53,6 +55,46 @@ def adapter_reference_digest(key, value):
     return digest(dict(human_identity=id(value.human), controller_identity=id(value.controller),
         fields={name: getattr(value, name) for name in ('method', 'joints', 'offset', 'base',
                 'original_joints', 'original_offset', 'original_base', 'target', 'uid', 'details')}))
+
+
+def flow_digest(flow):
+    """Typed pure workflow inventory, including its explicit sorted-set view.
+
+    WorkspaceWorkflow.snapshot covers native_ids/claims/work/time/completed_work;
+    policy, durations and complete event history are additionally fingerprinted.
+    Generic set/opaque serialization is deliberately still unsupported.
+    """
+    if type(flow) is not WorkspaceWorkflow or set(vars(flow)) != FLOW_FIELDS:
+        raise RuntimeError('Unknown workspace workflow type/field inventory')
+    if type(flow.completed_work) is not set or any(type(kind) is not str for kind in flow.completed_work):
+        raise RuntimeError('Explicit workspace completed-work set required')
+    return digest(dict(snapshot=flow.snapshot(), policy=flow.policy, durations=flow.durations, events=flow.events))
+
+
+def jobs_digest(world):
+    """Exact job semantics plus one explicit private retained-snapshot slot.
+
+    A PlanningSnapshot is never passed to the generic numeric/cache serializer
+    or traversed through its world. Its exact owner/job identity and immutable
+    native target are checked instead. Every other opaque job value still fails.
+    """
+    packet = {}
+    for uid, job in world.jobs.items():
+        if type(job) is not dict: raise ValueError('Explicit job dictionary required')
+        semantic = {key: value for key, value in job.items() if key != 'entry_snapshot'}
+        if 'entry_snapshot' in job:
+            saved = job['entry_snapshot']
+            if (uid != 1 or job.get('type') != 'work_transition'
+                    or type(saved) is not PlanningSnapshot or saved.world is not world
+                    or saved.human_job is not job or saved.human_job_key != job.get('key')
+                    or saved.human_job_kind != job.get('work_kind')
+                    or id(saved.native) != saved.native_identity or digest(saved.native) != saved.native_digest):
+                raise RuntimeError('Retained entry snapshot owner/job/native target binding changed')
+            semantic['entry_snapshot'] = dict(kind='private_PlanningSnapshot_identity',
+                identity=id(saved), world_identity=id(world), job_identity=id(job),
+                native_identity=saved.native_identity, native_sha256=saved.native_digest)
+        packet[uid] = semantic
+    return digest(packet)
 
 
 def copy_typed(value):
@@ -142,6 +184,10 @@ class PlanningSnapshot:
 
     def __init__(self, world):
         self.world = world; self.native = native_state(world)
+        self.native_identity = id(self.native); self.native_digest = digest(self.native)
+        self.human_job = world.jobs.get(1)
+        self.human_job_key = self.human_job.get('key') if self.human_job is not None else None
+        self.human_job_kind = self.human_job.get('work_kind') if self.human_job is not None else None
         actor = world.actor(1)
         self.native_original = (list(actor.sim_obj.joint_positions),
                                 world.mn.Matrix4(actor.offset_transform),
@@ -168,7 +214,7 @@ class PlanningSnapshot:
 
     def adapter_packet(self):
         w = self.world
-        return dict(flow=digest(dict(vars(w.flow))), jobs=digest(w.jobs),
+        return dict(flow=flow_digest(w.flow), jobs=jobs_digest(w),
                     leases=digest(w.interactions.items), pending=digest(w.interactions.pending),
                     items={k: rigid(o.transformation).tolist() for k, o in {**w.items, **w.context}.items()},
                     actor0=rigid(w.actor(0).sim_obj.transformation).tolist(),

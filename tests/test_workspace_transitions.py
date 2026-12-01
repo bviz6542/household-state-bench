@@ -151,7 +151,7 @@ class SnapshotBoundaries(unittest.TestCase):
             stop_pose=SimpleNamespace(joints=[np.float32(0), np.float32(0), np.float32(0), np.float32(1)], root_transform=identity.copy()))
         controller.joint_pose = controller.stop_pose.joints  # meaningful cache alias
         world = SimpleNamespace(walk=controller, mn=SimpleNamespace(Matrix4=lambda x: np.asarray(x).copy()),
-            flow=SimpleNamespace(events=[], policy='private', durations={'work': 1.}), jobs={1: dict(phase='PLAN', key='laptop')},
+            flow=WorkspaceWorkflow(), jobs={1: dict(phase='PLAN', key='laptop')},
             interactions=InteractionLeases(), items={}, context={}, tick=4, events=[], work_samples=[],
             sim=SimpleNamespace(get_world_time=lambda: 2.), actor=lambda uid: actor,
             grasp=lambda uid: SimpleNamespace(snap_idx=None))
@@ -193,6 +193,45 @@ class SnapshotBoundaries(unittest.TestCase):
             w.flow.events.append({'event': 'forbidden_ACK'})
             with self.assertRaises(RuntimeError): snapshot.restore(PlanningClock(lambda row: None))
             self.assertEqual(w.flow.events, [{'event': 'forbidden_ACK'}])
+
+    def test_retained_entry_snapshot_survives_work_ack_into_exit_transaction(self):
+        w, actor, packet = self.make_world()
+        state = obs(); w.flow = WorkspaceWorkflow(durations={kind: .1 for kind in WORK_ITEM})
+        w.flow.bind(state['native_ids'])
+        job = w.jobs[1]; job.update(type='work_transition', work_kind='prepare_laptop', phase='PLAN')
+        w.interactions.items['laptop'] = dict(owner='human', native_id=40, phase='PLAN')
+        with patch('household_state_bench.workspace_transition_state.native_state', packet), \
+             patch('household_state_bench.workspace_transition_state.controllers', lambda w: [('self.walk', w.walk)]), \
+             patch('household_state_bench.workspace_transition_state.sensor_nodes', lambda w: {}):
+            entry = PlanningSnapshot(w)
+            job['entry_snapshot'] = entry
+            job['phase'] = 'WORK'; w.interactions.items['laptop']['phase'] = 'WORK'
+            w.flow.start_work('prepare_laptop', state); w.flow.advance(.1, state)
+            w.flow.commit_work(state, dict(measurement_source='native_adapter', actor='human', item='laptop',
+                native_id=40, samples=3, max_joint_component_change=.01, max_native_link_rotation_change=.01))
+            job['phase'] = 'EXIT_PLAN'; w.interactions.items['laptop']['phase'] = 'EXIT'
+            exit_snapshot = PlanningSnapshot(w)  # the independently found failing boundary
+            actor.set_joint_transform([0., 0., .1, .99], np.eye(4), np.eye(4))
+            w.walk.joint_pose = [1., 0., 0., 0.]
+            exit_snapshot.restore(PlanningClock(lambda row: None))
+            self.assertIs(w.jobs[1]['entry_snapshot'], entry)
+            self.assertEqual(job['phase'], 'EXIT_PLAN')
+            self.assertIn('prepare_laptop', w.flow.completed_work)
+            self.assertIn('laptop', w.interactions.items)
+            w.flow.unclassified_mutable = []
+            with self.assertRaises(RuntimeError): exit_snapshot.adapter_packet()
+            del w.flow.unclassified_mutable
+            job['phase'] = 'unexpected_phase'
+            with self.assertRaises(RuntimeError): exit_snapshot.restore(PlanningClock(lambda row: None))
+            job['phase'] = 'EXIT_PLAN'
+            job['entry_snapshot'] = exit_snapshot
+            with self.assertRaises(RuntimeError): exit_snapshot.restore(PlanningClock(lambda row: None))
+            job['entry_snapshot'] = entry
+            entry.native['q'][0] = .1
+            with self.assertRaises(RuntimeError): exit_snapshot.adapter_packet()
+            entry.native['q'][0] = 0.
+            job['other_opaque_value'] = entry
+            with self.assertRaises(ValueError): exit_snapshot.adapter_packet()
 
 
 if __name__ == '__main__': unittest.main()

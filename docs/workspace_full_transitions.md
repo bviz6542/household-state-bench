@@ -45,6 +45,19 @@ native pose values and typed controller references are restored in finally,
 then read back with 1e-5 numeric tolerance and exact key/ID/container/cache rules.
 Unknown fields or changed immutable buffers fail closed. This is an explicit
 checked inventory, not an opaque whole-Simulator snapshot or exact-resume claim.
+The retained ENTRY snapshot has one private typed job slot: the fingerprint
+checks its exact class, world and human-job identity, unchanged item/work kind,
+and creation-time native-target identity/digest. Every ordinary job field is
+still fingerprinted. The generic serializer does not accept PlanningSnapshot
+or other opaque values and never follows a snapshot back into its world. This
+allows the WORK-ACKed job to enter an EXIT transaction without weakening
+ownership, semantic mutation detection or restore checks.
+The pure workflow has its own exact eight-field inventory. Its explicit
+`snapshot()` sorts `completed_work` while retaining native IDs, claims, work and
+time; policy, durations and full event history are fingerprinted alongside it.
+Unknown workflow fields fail closed. The generic serializer still rejects sets
+and opaque objects. A simplified earlier CPU flow double had missed this real
+workflow set; the failed successor boundary and its source bytes are preserved.
 
 The monotonic planning clock includes the snapshot inventory, endpoint and one
 path. Cooperative checks enforce 60 seconds and a separate 10-second restoration

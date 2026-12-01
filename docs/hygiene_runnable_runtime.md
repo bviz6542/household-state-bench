@@ -23,6 +23,18 @@ and current-terminal checks remain. A far projection may subsequently fail the
 original reach check. Both reference and Qwen must pin this same new motor
 profile and use a fresh case/root/paired seed, retaining the v1 failed attempt.
 
+Clock successor `hygiene_measured_native_intervals_v3` requests the same 0.1
+physics seconds but counts only the actual finite positive native clock delta.
+The retained v2 attempt advanced 0.096 seconds on its first call; equating the
+request with elapsed time was an implementation error. Each step records both
+clocks and requested/actual durations, and the uncut timeline checks frame times
+against those measured intervals. Eight gesture paths and four work ACK gates
+are unchanged; their actual elapsed spans are recorded independently of the
+requested duration. A video frame remains a 10fps presentation frame, not proof
+that native time advanced exactly 0.1 seconds. Zero/backward/nonfinite native
+progress is rejected. No old source, failed case, video or consumed seed is
+relabelled or retried.
+
 Reference mode uses the existing adaptive human and robot heuristic. Qwen mode
 replaces only the robot choice. Both execute actual navigation, bounded FK,
 no-force same-ID native acquisition, measured fixed EE attachment and release
@@ -65,7 +77,7 @@ ROOT main manifest. `control_repository` is the shared checkout. Output is
 exactly fresh `TASK_ROOT/outputs/<case_id>`, never reused.
 
 `hygiene_task_<mode>.mp4` records one frame at native tick zero and every actual
-0.1-second control tick, with no final hold or omitted interval. Raw three-view
+control interval, with no final hold or omitted interval. Raw three-view
 inputs and viewer overlays remain separate. `frame_metadata.jsonl`, model
 responses/token IDs, actual gesture samples, current support measurements and
 workflow events align choices/ACKs to native time. Result becomes

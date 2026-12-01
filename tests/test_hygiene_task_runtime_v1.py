@@ -2,6 +2,7 @@
 import ast
 import copy
 import hashlib
+import io
 import json
 from pathlib import Path
 import sys
@@ -13,7 +14,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from household_state_bench.hygiene_task_world import hypothesis_anchor,numeric_json,approach_offsets,needs_failure_frame
+from household_state_bench.hygiene_task_world import HygieneTaskWorld,hypothesis_anchor,numeric_json,approach_offsets,needs_failure_frame,measured_native_interval,measured_frame_timeline
 from household_state_bench.hygiene_task_driver import GRAMMAR,model_sample,HygieneTaskDriver,projected_approach_record,MOTOR_PROFILE
 from household_state_bench.hygiene_task_plan import SOURCES
 from household_state_bench.hygiene_workflow import HygieneWorkflow,ITEMS
@@ -31,6 +32,27 @@ def fixture_folder():
 
 
 class TaskBoundaries(unittest.TestCase):
+    def test_v3_quantized_actual_time_drives_timeline_and_nonadvance_refuses(self):
+        world=HygieneTaskWorld.__new__(HygieneTaskWorld);world.tick=0;world.dt=.1;world.native_intervals=[];world.native_clock_log=io.StringIO()
+        actual_clock=[0.];requests=[];journal={}
+        def native_step(request):requests.append(request);actual_clock[0]+=.096
+        world.sim=SimpleNamespace(get_world_time=lambda:actual_clock[0],step_physics=native_step)
+        world.write=lambda name,row:journal.update({name:row})
+        self.assertEqual(world.step(),.096);self.assertEqual(world.tick,1);self.assertEqual(requests,[.1])
+        self.assertEqual(journal['native_step_last_attempt.json']['native_after_seconds'],.096)
+        interval=world.native_intervals[0]
+        self.assertEqual(interval['elapsed_native_seconds'],.096)
+        rows=[dict(tick=i,frame_index=i,final_hold=False,native_time_seconds=t,capture_time_before=t,capture_time_after=t,
+            cameras=dict(bird={},human={},robot={}),model_images=['bird','human','robot'],same_native_state_three_images=True,
+            model_input_is_viewer_frame=False,input_metadata_sha256='1'*64,viewer_png_sha256='2'*64) for i,t in enumerate((0.,.096))]
+        receipt=measured_frame_timeline(rows,[interval],1)
+        self.assertEqual(receipt['actual_elapsed_native_seconds'],.096)
+        self.assertEqual(receipt['requested_seconds'],.1)
+        bad=copy.deepcopy(rows);bad[1]['native_time_seconds']=.1;bad[1]['capture_time_before']=.1;bad[1]['capture_time_after']=.1
+        with self.assertRaises(ValueError):measured_frame_timeline(bad,[interval],1)
+        for after in (0.,-.01,float('nan'),float('inf')):
+            with self.assertRaises(RuntimeError):measured_native_interval(0.,after,.1)
+
     def test_v2_canonical_endpoint_is_finite_recorded_and_not_a_reach_claim(self):
         row=projected_approach_record([1,1,1],[3,0,1])
         self.assertEqual(row['canonical_sdk_endpoint_world'],[3.,0.,1.])

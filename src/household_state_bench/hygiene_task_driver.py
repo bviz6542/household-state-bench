@@ -65,6 +65,7 @@ class HygieneTaskDriver(HygieneReference):
         self.jobs={};self.actions={0:'WAIT',1:'WAIT'};self.attachments={};self.pose_records=[]
         self.access={0:None,1:None};self.motion_rows={};self.private_decisions=[];self.phase=None;self.finished=False
         self.own_feedback=[];self.robot_job=None;self.model_decisions=[];self.model_count=0
+        self.actual_work_clocks=[]
         modules={'mobile_manipulator.py':'habitat.articulated_agents.mobile_manipulator',
           'robots/spot_robot.py':'habitat.articulated_agents.robots.spot_robot',
           'manipulator.py':'habitat.articulated_agents.manipulator',
@@ -270,6 +271,23 @@ class HygieneTaskDriver(HygieneReference):
     def supported_work(self,item,phase):
         yield from self.ensure_tool(item)
         yield from super().supported_work(item,phase)
+
+    def gesture(self,phase,item=None):
+        before=float(self.w.sim.get_world_time());start_tick=self.w.tick
+        yield from super().gesture(phase,item)
+        self.record_work_clock('measured_gesture_phase',phase,before,start_tick)
+
+    def human_work(self,work):
+        before=float(self.w.sim.get_world_time());start_tick=self.w.tick
+        yield from super().human_work(work)
+        self.record_work_clock('complete_authored_work',work,before,start_tick)
+
+    def record_work_clock(self,kind,name,before,start_tick):
+        from .hygiene_task_world import measured_native_interval
+        after=float(self.w.sim.get_world_time());ticks=self.w.tick-start_tick
+        actual=measured_native_interval(before,after,ticks*self.w.dt)
+        row=dict(kind=kind,name=name,start_tick=start_tick,end_tick=self.w.tick,**actual)
+        self.actual_work_clocks.append(row);self.w.write('actual_work_clocks.json',self.actual_work_clocks)
 
     def run(self):
         while self.w.tick<self.budget:

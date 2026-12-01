@@ -1,0 +1,48 @@
+"""Bounded current-actor avoidance for the shared care motor interface."""
+import math
+
+def segment_clear(a,b,center,radius):
+    ax,az=float(a[0]),float(a[2]);dx,dz=float(b[0])-ax,float(b[2])-az
+    u=max(0.,min(1.,((float(center[0])-ax)*dx+(float(center[2])-az)*dz)/max(dx*dx+dz*dz,1e-12)))
+    return math.hypot(ax+u*dx-float(center[0]),az+u*dz-float(center[2]))+1e-8>=radius
+
+def detour_vertices(start,goal,other,clearance,side):
+    if side not in (-1,1) or not math.isfinite(clearance) or clearance<=0:
+        raise ValueError('Positive fixed clearance and one declared side required')
+    if any(len(p)!=3 or not all(math.isfinite(float(v)) for v in p) for p in (start,goal,other)):
+        raise ValueError('Finite current native positions required')
+    dx,dz=goal[0]-start[0],goal[2]-start[2];length=math.hypot(dx,dz)
+    if length<1e-8:raise ValueError('Nonzero declared route direction required')
+    dx,dz=dx/length,dz/length;nx,nz=-dz*side,dx*side;r=clearance+.15
+    return [[other[0]+r*(-dx+nx),start[1],other[2]+r*(-dz+nz)],
+            [other[0]+r*( dx+nx),start[1],other[2]+r*( dz+nz)]]
+
+def plan_robot_detour(driver,start,goal,other,added):
+    from .family_navigation import path_clear
+    from .hygiene_reference import CONTROLS
+    w,np=driver.w,driver.w.np;clock=float(w.sim.get_world_time());r=CONTROLS['actor_clearance_m'];trials=[];accepted=[]
+    for side in (1,-1):
+        row=dict(side=side,requested_waypoints=detour_vertices(start,goal,other,r,side),accepted=False)
+        points=[];position=np.asarray(start,dtype=float);failure=None
+        snaps=[np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(p)),dtype=float) for p in row['requested_waypoints']]
+        row['actual_snapped_waypoints']=[p.tolist() for p in snaps]
+        if any(not np.isfinite(p).all() or np.linalg.norm((p-np.asarray(q))[[0,2]])>.04 for p,q in zip(snaps,row['requested_waypoints'])):failure='Fixed detour vertex is outside nearby navmesh'
+        if failure is None:
+            for endpoint in snaps+[np.asarray(goal,dtype=float)]:
+                path=w.hs.ShortestPath();path.requested_start=w.mn.Vector3(position);path.requested_end=w.mn.Vector3(endpoint)
+                if not w.sim.pathfinder.find_path(path):failure='No static navmesh route';break
+                segment=[np.asarray(p,dtype=float) for p in path.points[1:]]
+                if any(not np.isfinite(p).all() for p in segment):failure='Nonfinite native path';break
+                points.extend(segment);position=endpoint
+        route=[np.asarray(start)]+points
+        if failure is None and not all(segment_clear(a,b,other,r) for a,b in zip(route,route[1:])):failure='Native route intersects actual other-actor clearance'
+        if failure is None and not path_clear(route,added,radius=CONTROLS['added_fixture_clearance_m']):failure='Native route intersects added fixture'
+        if failure is None:
+            length=sum(float(np.linalg.norm(b-a)) for a,b in zip(route,route[1:]));row.update(accepted=True,length_m=length,points=[p.tolist() for p in points]);accepted.append((length,len(trials),points))
+        row['rejection']=failure;trials.append(row)
+    if float(w.sim.get_world_time())!=clock:raise RuntimeError('Read-only route planning advanced native time')
+    selected=min(accepted,key=lambda x:(x[0],x[1])) if accepted else None
+    return dict(trials=trials,selected_index=selected[1] if selected else None,
+        points=[p.tolist() for p in selected[2]] if selected else None,
+        observed_other_actor_position=list(other),clearance_m=r,pose_changed=False,
+        fixed_final_destination=list(goal),candidate_sides=2,actual_native_seconds=clock)

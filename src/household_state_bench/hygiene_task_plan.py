@@ -19,7 +19,7 @@ SOURCES=set(REFERENCE_SOURCES)|DATA_FILES|{
  'scripts/run_hygiene_task_v1.py','src/household_state_bench/hygiene_task_world.py',
  'src/household_state_bench/hygiene_task_driver.py','src/household_state_bench/hygiene_task_plan.py',
  'src/household_state_bench/hygiene_provisional_layout.py','src/household_state_bench/native_visual_candidate_v1.py',
- 'src/household_state_bench/hygiene_human_reach_v5.py','src/household_state_bench/hygiene_task_visuals.py','src/household_state_bench/workspace_transitions.py',
+ 'src/household_state_bench/hygiene_human_reach_v5.py','src/household_state_bench/hygiene_task_visuals.py','src/household_state_bench/hygiene_actor_routes.py','src/household_state_bench/workspace_transitions.py',
  'src/household_state_bench/public_scene_qwen.py','src/household_state_bench/family_qwen_policy.py'}
 
 
@@ -35,7 +35,7 @@ def validate(repo,plan_path,digest):
     if sha(plan_path)!=digest:raise ValueError('Frozen case-plan raw SHA differs')
     p=read(plan_path)
     if p.get('kind')!='hygiene_task_runtime_v1' or p.get('profile')!=PROFILE:raise ValueError('Explicit new task-local runtime profile required')
-    if p.get('motor_profile')!=MOTOR_PROFILE:raise ValueError('Explicit one-projection v2 motor profile required')
+    if p.get('motor_profile')!=MOTOR_PROFILE:raise ValueError('Explicit current-actor-aware motor profile required')
     if p.get('clock_profile')!=CLOCK_PROFILE:raise ValueError('Explicit measured-native-interval v3 clock profile required')
     if p.get('human_reach_profile')!=HUMAN_REACH_PROFILE:raise ValueError('Explicit native authored reach seed and transition envelope v5 required')
     if p.get('camera_profile')!=CAMERA_PROFILE:raise ValueError('Both arms require explicit current-geometry camera selection v4')

@@ -67,12 +67,12 @@ def export_inputs(out, views, current, *, condition='identity_captioned', font_p
     out = Path(out); out.mkdir(parents=True, exist_ok=False)
     raw = clean['views']; files = {}
     for name in ('bird', 'human', 'robot'):
-        path = out/(name+'.png'); raw[name].save(path); files[name] = path.name
+        path = out/(name+'.png'); raw[name].save(path,compress_level=1); files[name] = path.name
     label_records=[]
     if condition != 'raw_vision':
         labelled, label_records = caption_bird_identities(views,
             object_ids=ITEMS+tuple(SUPPORT_CATALOG)+('human','robot'), font_path=font_path)
-        labelled.save(out/'model_bird.png'); files['bird'] = 'model_bird.png'
+        labelled.save(out/'model_bird.png',compress_level=1); files['bird'] = 'model_bird.png'
     text = prompt()
     if condition == 'current_caption':
         facts = {k:v for k,v in clean['public_current'].items() if k in

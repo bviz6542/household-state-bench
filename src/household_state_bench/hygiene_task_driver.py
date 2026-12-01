@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_named_approach_projection_once_v2'
+MOTOR_PROFILE = 'hygiene_named_approach_actor_avoidance_v9'
 
 
 def projected_approach_record(nominal,snapped):
@@ -111,12 +111,12 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         return super().event(kind,**fields)
 
     def nav(self,uid,target,region):
-        """Follow one SDK-projected named approach with all original movement gates.
+        """One fixed final approach with bounded observed-actor avoidance.
 
-        The original v1 4cm-nearness rejection is not used under this NEW motor
-        profile: its nominal point is an authored station hint, and one SDK
-        snap result defines the real route endpoint. There is no second snap,
-        pose/angle/radius search or direct actor placement at that endpoint.
+        The final goal uses the existing single SDK projection. A blocked Spot
+        may use two fixed geometric waypoint sides, each checked on the actual
+        navmesh, against fixtures and the current human clearance. This changes
+        its walking route, never its final goal, object poses or task layout.
         """
         if uid==1:yield from self.return_to_standing()
         w,np=self.w,self.w.np;offsets=w.layout.get('approach_offsets_m',{})
@@ -147,13 +147,28 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         self.event('native_route',actor_uid=uid,region=region,nominal_world=record['nominal_world'],
             canonical_sdk_endpoint_world=record['canonical_sdk_endpoint_world'],points=[p.tolist() for p in points],motor_profile=MOTOR_PROFILE)
         actor=w.actor(uid);self.actions[uid]='WALK toward '+region
+        blocked_ticks=0;detours=0
         while points:
+            if uid==1 and getattr(self,'robot_access_detour',False):
+                self.actions[uid]='WAIT letting Spot pass';self.event('observed_wait',actor_uid=uid,reason='current_robot_collision_detour',duration_seconds=w.dt)
+                yield;continue
             position=np.asarray(actor.base_pos,dtype=float);delta=points[0]-position;distance=float(np.linalg.norm(delta))
             amount=min(distance,CONTROLS['nav_speed_m_per_s']*w.dt);candidate=position+delta*(amount/max(distance,1e-9))
             other=np.asarray(w.actor(1-uid).base_pos,dtype=float)
             if np.linalg.norm(candidate[[0,2]]-other[[0,2]])<CONTROLS['actor_clearance_m']:
+                blocked_ticks+=1
+                if uid==0 and blocked_ticks>=3 and detours<2:
+                    from .hygiene_actor_routes import plan_robot_detour
+                    route=plan_robot_detour(self,position,snapped,other,added)
+                    self.event('native_current_actor_detour',actor_uid=uid,region=region,**route)
+                    detours+=1
+                    if route['points']:
+                        points=[np.asarray(p,dtype=float) for p in route['points']];self.robot_access_detour=True;blocked_ticks=0
+                        continue
+                if uid==0 and blocked_ticks>=30:raise RuntimeError('No bounded current-actor detour; retain blocked navigation evidence')
                 self.actions[uid]='WAIT occupied actor access';self.event('observed_wait',actor_uid=uid,reason='other_actor_current_footprint',duration_seconds=w.dt)
                 yield;continue
+            blocked_ticks=0
             if distance>1e-8:
                 self.actions[uid]='WALK toward '+region;actor.base_rot=math.atan2(-float(delta[2]),float(delta[0]))
                 actor.base_pos=w.mn.Vector3(candidate);actor.update()
@@ -162,6 +177,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
                 base=w.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.translate_and_rotate_with_gait(amount,0.)
                 actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update()
             self.sync_held();yield
+        if uid==0:self.robot_access_detour=False
         delta=np.asarray(target)-np.asarray(actor.base_pos)
         actor.base_rot=float(w.layout['robot_yaw_radians']) if park else math.atan2(-float(delta[2]),float(delta[0]))
         actor.update();self.sync_held()

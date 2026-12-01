@@ -319,7 +319,7 @@ class HygieneTaskWorld(HygieneWorld):
         viewer=copy.deepcopy(current);viewer['captions']=['Authored kinematic care motion; no fluid/skin/oral/force proof.',
             'Observed work ACKs: '+', '.join(sorted(self.flow.completed)) if self.flow else 'INITIALIZATION INCOMPLETE']
         frame=compose_frame(viewer_views(views),viewer,title='After-work hygiene | '+('SCRIPTED REFERENCE' if self.plan['mode']=='reference' else 'QWEN27B'),font_path=self.font)
-        image=self.out/'frames'/('%06d.png'%self.tick);frame.save(image);self.writer.append_data(self.np.asarray(frame))
+        image=self.out/'frames'/('%06d.png'%self.tick);frame.save(image,compress_level=1);self.writer.append_data(self.np.asarray(frame))
         row=dict(tick=self.tick,native_time_seconds=before,frame_index=self.frame_count,capture_time_before=before,capture_time_after=before,
             cameras=views['cameras'],model_images=raw['model_images'],input_metadata_sha256=hashlib.sha256((folder/'metadata.json').read_bytes()).hexdigest(),
             prompt_sha256=raw['hashes']['prompt.txt'],viewer_png_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),same_native_state_three_images=True,model_input_is_viewer_frame=False,final_hold=False)

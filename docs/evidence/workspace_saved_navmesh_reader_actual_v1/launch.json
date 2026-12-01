@@ -1,0 +1,78 @@
+{
+  "parent_pid": 3962346,
+  "created_unix": 1796090773.705448,
+  "plan_sha256": "d0144676c4ad97149580688c237ff809caa2f4680d9312454ac4eef27b34c3fd",
+  "contract_sha256": "0fc85fd15d84a17cb06b1d8ba9ae19688f02b9e67cd2b1d2e1b9a35e1674dad6",
+  "operator_review_sha256": "b04f174ab1fc40491efc15e42a30cab219e2b483cb29b2316dcb683685d2e1d8",
+  "parent_control_sha256": "ce9761928d0f55e70a5d640be9ab2d2482579a433a78bcf69e76dedae20142b1",
+  "command_template": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "-B",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-navmesh-reader-v1/scripts/read_workspace_saved_navmesh_geometry_v1.py",
+    "--plan",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_navmesh_reader_v1/prospective_plan.json",
+    "--plan-sha256",
+    "{PLAN_SHA256}",
+    "--parent-control",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_navmesh_reader_v1/parent_control.json",
+    "--parent-lock-fd",
+    "{PARENT_LOCK_FD}",
+    "--execute"
+  ],
+  "actual_command": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "-B",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-navmesh-reader-v1/scripts/read_workspace_saved_navmesh_geometry_v1.py",
+    "--plan",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_navmesh_reader_v1/prospective_plan.json",
+    "--plan-sha256",
+    "d0144676c4ad97149580688c237ff809caa2f4680d9312454ac4eef27b34c3fd",
+    "--parent-control",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_navmesh_reader_v1/parent_control.json",
+    "--parent-lock-fd",
+    "3",
+    "--execute"
+  ],
+  "inherited_fd": 3,
+  "resource_gate": {
+    "owner": {
+      "status": "RELEASED",
+      "tag": "dinner_qwen27b_native_crop_v3_pilot_v1",
+      "pid": null,
+      "parent": null,
+      "server": null,
+      "native": null,
+      "last_parent": {
+        "pid": 3952868,
+        "start_tick": 56582431,
+        "argv": [
+          "/usr/bin/python3",
+          "/home/users/junwoojung/household-state-bench/scripts/run_dinner_qwen_pilot.py",
+          "--config",
+          "/home/users/junwoojung/household-state-bench/outputs/operator_records/dinner_qwen27b_native_crop_v3_pilot_v1_config.json"
+        ]
+      },
+      "output": "/home/users/junwoojung/household-state-bench/outputs/dinner_qwen27b_native_crop_v3_pilot_v1",
+      "cleanup_errors": []
+    },
+    "matching_owned_jobs": [],
+    "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+    "free_MiB": 97247,
+    "signals": 0
+  },
+  "native_environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/lib",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+  },
+  "seed": null,
+  "episode_constructor_calls": 0,
+  "actual_returncode": 0,
+  "owned_pid_absent": true,
+  "pid": 3962353,
+  "child_started_unix": 1796090773.706652,
+  "shared_OFD_inherited": true,
+  "finished_unix": 1796090775.4870372
+}

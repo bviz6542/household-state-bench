@@ -1,0 +1,83 @@
+{
+  "kind": "workspace_saved_navmesh_reader_independent_frozen_plan_review_v1",
+  "status": "PASS",
+  "scope": "workspace_saved_navmesh_geometry_frozen_plan_and_operator_bindings",
+  "created_utc": "2026-12-01T02:04:55.221889+00:00",
+  "operator_sha256": "790937d7bee4e7e63eaf8de82828d4c8d7d082d78886665da2a7319d1836ab4e",
+  "plan_sha256": "d0144676c4ad97149580688c237ff809caa2f4680d9312454ac4eef27b34c3fd",
+  "contract_sha256": "0fc85fd15d84a17cb06b1d8ba9ae19688f02b9e67cd2b1d2e1b9a35e1674dad6",
+  "plan_path": "build/workspace_saved_navmesh_reader_operator_v1/frozen_controls_snapshot/prospective_plan.json",
+  "parent_source_review": {
+    "sha256": "3c185715a78c2d143ef9e61ce354d5a6d3253944380b3fbd629698d5be2170ef",
+    "scope": "workspace_saved_navmesh_geometry_parent_source_only",
+    "status": "PASS"
+  },
+  "child_source_review": {
+    "sha256": "c0a1b0b884348810dd1096f67e2f93dcb4dea3492d4198e48768709b401ee407",
+    "scope": "workspace_saved_navmesh_geometry_source_only",
+    "status": "PASS"
+  },
+  "source_sha256": {
+    "scripts/read_workspace_saved_navmesh_geometry_v1.py": "1c944a6e268722815c4c96ae29b9612246a17b7a3a58591c85581041251b57dd"
+  },
+  "fixed_input": {
+    "path": "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_front_routes_v2/native_child/recomputed_layout.navmesh",
+    "sha256": "62bdf24b644cd40e9be655d362353760e1319081d0dfd09ce728af9ce80f727f",
+    "size_bytes": 26484
+  },
+  "checks": {
+    "all6_fixed_file_plan_fields_equal_filled_contract": true,
+    "exact2_parent_controls_and_no_guessed_PID_FD": true,
+    "parent_child_source_and_review_bytes_match": true,
+    "one_source_deployment_row_and_copied_child_hash_match": true,
+    "POSIX_four_valued_pairs_plus_execute_template_exact": true,
+    "CVD0_nativeLD_NOUSERSITE_EGL_environment_exact": true,
+    "input_export_metadata_matches_fixed62bdf_26484_and_original_metadata_hash": true,
+    "copied_old_SDK3_exact_file_map_matches_child_and_reviewed_parent_constants": true,
+    "CPU_freeze_RC0_exact_plan_hash_noSDK_or_Popen": true,
+    "seed_None_no_seed_inventory_ledger_or_runtime_dataset_Env_plan": true,
+    "prior_PC_CRC_ALL11SHA_PASS_reused_not_reexecuted": true
+  },
+  "linked_raw_controls_sha256": {
+    "operator_contract.json": "0fc85fd15d84a17cb06b1d8ba9ae19688f02b9e67cd2b1d2e1b9a35e1674dad6",
+    "manual_parent.py": "790937d7bee4e7e63eaf8de82828d4c8d7d082d78886665da2a7319d1836ab4e",
+    "parent_source_review.json": "3c185715a78c2d143ef9e61ce354d5a6d3253944380b3fbd629698d5be2170ef",
+    "source_review.json": "c0a1b0b884348810dd1096f67e2f93dcb4dea3492d4198e48768709b401ee407",
+    "deployment_manifest.json": "d080c79ef4c180a15089364ebf8920dc5b1ede88a045c540ce4610dcfe5dcb6c",
+    "deployment_receipt.json": "b4d0989488b78ef88c2ca765437277073357af1f498ec885a58a8dc86239de7b",
+    "input_export_evidence.json": "b0ae96d2cc4f7a4e75ab597bf8bd7ffba2b19cfb2c8aabaa88f5ab2215539367",
+    "native_sdk_evidence.json": "d4496827a5d9ba236f789b3b654b9ae137dba9b0361ac288d9cdd109bc4d03a0",
+    "cpu_freeze_record.json": "34e632041fa2a106d6e9b5ef17e07528c1c5cd6ac810a0ef4fe4d864a6f47416"
+  },
+  "interpretation_limits": [
+    "The reused nativeSDK evidence confirms prior loaded3 files/class and old pre-Env descriptors only. It does not verify the new load_nav_mesh/build vertices/build indices descriptors or any reader success; the child must perform those actual pre-constructor gates.",
+    "The copied navmesh export metadata links the exact preserved artifact; no navmesh load/SDK/API/old87 study audit was performed in this review.",
+    "The seed is explicitlyNone. This is a fixed saved-file extraction, not a new scene/Env/episode experiment, with no runtimef17 or seed-ledger requirement.",
+    "Actual parent PID, child PID, inheritedFD/inode/device, current physicalGPU0 UUID/freeMiB/no-owned-job resource evidence and sharedOFD exist only at the later reviewed manual launch. They are not guessed into this plan.",
+    "The parent must again pass exact-file/source/plan checks under shared EX|NB flock and retain its sharedOFD across child pass_fds and exact ownedwait. Closing only preserves any surviving child lease; actual ownedexit is later evidence.",
+    "No triangulation, original failure-cause, collision/reach, tasksuccess or native_ready result exists from CPUfreeze/source binding.",
+    "Explicit callgraph zero-constructor statements are not runtime-wide import-side-effect instrumentation."
+  ],
+  "transport_evidence": {
+    "path": "build/workspace_saved_navmesh_reader_operator_v1/frozen_controls_PC_verification.json",
+    "sha256": "ce0e8c11f2d14c3ddd22ed9b931911438f784fa523e13ecef4ade83de62bb867",
+    "status": "CRC_ALL11SHA_PASS",
+    "archive_sha256": "446f0b0d7168cf2041ac6564e1d019822fdda1e4693a1bb0f6819c2636f06d95",
+    "reported_archive_bytes": 22376,
+    "CRC_repeated": false
+  },
+  "findings": [],
+  "activity": {
+    "new_exact_control_bindings_JSON_only": true,
+    "author_tests_or_old_actual_audits": 0,
+    "SDK_native_model_Env_calls": 0,
+    "SSH": 0,
+    "fcntl_or_kernel_calls": 0,
+    "Popen": 0,
+    "source_edits": 0,
+    "seed_reservations": 0,
+    "CRC_repeated": 0
+  },
+  "native_ready": false,
+  "actual_reader_performed": false
+}

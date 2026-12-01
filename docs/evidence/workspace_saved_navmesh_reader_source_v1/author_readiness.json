@@ -1,0 +1,89 @@
+{
+  "kind": "workspace_saved_navmesh_reader_author_readiness_v1",
+  "status": "DRAFT_CPU_SOURCE_READY_PENDING_INDEPENDENT_REVIEW",
+  "created_utc": "2026-12-01T01:42:11.464235+00:00",
+  "commit": "1f0cd3ce678aaf4020494a6c640e028571f365e9",
+  "branch": "codex/workspace-reference",
+  "source_sha256": {
+    "scripts/read_workspace_saved_navmesh_geometry_v1.py": "1c944a6e268722815c4c96ae29b9612246a17b7a3a58591c85581041251b57dd"
+  },
+  "test_sha256": "ed95f0173cfd5d8e0d023c21cc20c70bad27211dc49b58e5be017b434b4af411",
+  "source_bytes": 13352,
+  "skeleton": {
+    "path": "build/workspace_saved_navmesh_reader_source_v1/prospective_plan_skeleton.json",
+    "sha256": "959331ce73744fdec08cf01ec0f24015ae90061166e541cf2c814391bfaca3a5",
+    "seed": null,
+    "status": "DRAFT_NOT_REVIEWED_OR_FROZEN"
+  },
+  "fixed_input": {
+    "path": "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_front_routes_v2/native_child/recomputed_layout.navmesh",
+    "sha256": "62bdf24b644cd40e9be655d362353760e1319081d0dfd09ce728af9ce80f727f",
+    "size_bytes": 26484
+  },
+  "historical_export_metadata": {
+    "path": "build/wsfront2/operator/native_child/navmesh_export.json",
+    "sha256": "b0ae96d2cc4f7a4e75ab597bf8bd7ffba2b19cfb2c8aabaa88f5ab2215539367",
+    "scope": "Existing fixed-file save receipt only; old actual87 audit not repeated and no native reader result created."
+  },
+  "SDK3_provenance": {
+    "path": "build/wsfront2/operator/native_child/sdk_preflight.json",
+    "sha256": "d4496827a5d9ba236f789b3b654b9ae137dba9b0361ac288d9cdd109bc4d03a0",
+    "old_class_file_proof_reused": true,
+    "new_load_or_build_descriptors_verified": false
+  },
+  "official_primary_API_reference": {
+    "url": "https://aihabitat.org/docs/habitat-sim/habitat_sim.nav.PathFinder.html",
+    "read_utc": "2026-12-01T01:42:11.482650+00:00",
+    "use": "Design signatures only: one load, triangulated vertices and triangle indices; omitted island argument means all islands. This current documentation is not installed0.3.3 API proof."
+  },
+  "scope": {
+    "PathFinder_constructor_attempt_budget": 1,
+    "load_nav_mesh_calls": 1,
+    "build_navmesh_vertices_calls": 1,
+    "build_navmesh_vertex_indices_calls": 1,
+    "input_hash_before_after_required": true,
+    "new_snap_pathfinder_query_calls": 0,
+    "rebuild_navmesh_or_radius_changes": 0,
+    "scene_Env_Simulator_renderer_constructor_calls": 0,
+    "episode_or_RNG_seed": null,
+    "model_calls": 0,
+    "meaning": "Saved navigation triangulation only, for later CPU drawing; no original failure-cause, reach, collision, task or new-scene result."
+  },
+  "checks": {
+    "new_pure_validator_tests": 3,
+    "tests_status": "PASS",
+    "cases": [
+      "Exact numeric geometry/triangle order copied without repair",
+      "Nonfinite vertices and out-of-range/negative/bool/float/incomplete indices rejected",
+      "DRAFT and any episode/RNGseed refused"
+    ],
+    "Python39_AST": "PASS_GRAMMAR_ONLY_NOT_ACTUAL_NATIVE39",
+    "git_diff_cached_check": "PASS_NEW2_ONLY",
+    "SDK_Habitat_Magnum_Torch_imported": false
+  },
+  "future_gate": [
+    "Independent exact one-source reader review, fixed-file plan and separately reviewed ROOT manual parent; draft has no auto freeze/launcher/watcher/retry.",
+    "Actual Linux native3.9/nooverlay, exactSDK3 files/class/requiredC descriptors; missing or substituted method fails before PathFinder construction. No API fallback.",
+    "ROOT current physicalGPU0 UUID/owner/free4GiB/global kernel lease; inherited same-OFD FD and live parent control must match source/plan/operator/contract. Parent wait and owned exit remain separate future evidence.",
+    "One fresh output, no seed, original file SHA/size before and after must equal fixed62bdf2/26484; changed/unavailable input returns error. No source file is rewritten."
+  ],
+  "limits": [
+    "Only explicit source callgraph constructors are counted; this CPU authoring is not a runtime-wide import-side-effect/constructor trap.",
+    "No actual installed reader descriptor/load/build success, navmesh coordinates, picture, scene readiness or failed-task cause is claimed.",
+    "Geometry JSON and result are exclusive new files; errors retain counters/source links and input-after check; no documented PathFinder close API is invented, owning process exit must be observed."
+  ],
+  "activity": {
+    "source_main_invocations": 0,
+    "actual_SDK_or_PathFinder_imports_or_calls": 0,
+    "SDK_native_Env_GPU_renderer_model_SSH_runs": 0,
+    "fcntl_or_kernel_lock_calls": 0,
+    "old_tests_or_actual_audits_repeated": 0,
+    "new_pure_tests": 3,
+    "seed_reservations": 0,
+    "plan_freezes": 0,
+    "parent_or_launcher_authored": 0,
+    "push": 0
+  },
+  "native_ready": false,
+  "launch_authorized": false
+}

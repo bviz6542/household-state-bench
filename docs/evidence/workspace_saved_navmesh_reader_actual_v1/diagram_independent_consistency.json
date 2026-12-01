@@ -1,0 +1,144 @@
+{
+  "kind": "workspace_navmesh_v3_diagram_independent_consistency_v1",
+  "status": "DIAGRAM_ONLY_CONSISTENT",
+  "created_utc": "2026-12-01T02:26:40.078199+00:00",
+  "scope": "New CPU plot source/receipt/image/data links and display-only arithmetic; no native or prior actual audit repeated",
+  "source": {
+    "path": "build/workspace_saved_navmesh_reader_operator_v1/plot_saved_geometry_once_v3.py",
+    "sha256": "dc31a33b6d96ea113d6503636175fab053b252907095bc0de3cee34b64923978"
+  },
+  "receipt": {
+    "path": "build/workspace_navmesh_visual_diagnosis_v3/receipt.json",
+    "sha256": "ad2e1afb98c9f4b3d60c11a67515e7231c62e5ed6c93a0cad4087409f091e669"
+  },
+  "image": {
+    "path": "build/workspace_navmesh_visual_diagnosis_v3/saved_navmesh_frontpoints.png",
+    "sha256": "026d34eefdd09df7ee94ffbcb3ecf486fe279227838e8bbeb52a2c230ccd214d",
+    "dimensions_px": [
+      2250,
+      1200
+    ],
+    "visually_inspected": true
+  },
+  "data_links_sha256": {
+    "source_geometry_sha256": "0a60b3cb1bb6e8e86342bd0772aea5dc6a9888bd50b3bde50bac8dac7c037e0f",
+    "source_routes_sha256": "97a67e25a241adf97013b573a2a8214cfc84952723583eac961de7bff1cfb04e",
+    "source_state_sha256": "cdc0e0eb4b1f1b7c5d7248e5c9fba9836e74c8b52ec785e4819e0a6e9e6aad6a"
+  },
+  "display_checks": {
+    "height_band_reference_y_m": 0.177588552236557,
+    "max_vertex_height_deviation_m": 0.05,
+    "filter_scope": "DISPLAY_ONLY_XZ_projection; not a navmesh rebuild, actor radius change or physical floor/contact criterion",
+    "floor_band_triangles": 325,
+    "other_elevation_triangles": 11,
+    "sum_matches_all336": true,
+    "both_partitions_drawn": true,
+    "five_raw_endpoint_rows_four_display_groups": true,
+    "only_combined_labels": [
+      "configure_laptop",
+      "typing"
+    ],
+    "display_groups": [
+      {
+        "labels": [
+          "prepare_laptop"
+        ],
+        "requested_xyz": [
+          -7.100240230560303,
+          0.18,
+          -7.04595
+        ],
+        "snap_xyz": [
+          -7.100240230560303,
+          0.177588552236557,
+          -7.045949935913086
+        ],
+        "gate_pass_from_prior_raw": true,
+        "display_displacement_m": "0.000"
+      },
+      {
+        "labels": [
+          "install_keyboard"
+        ],
+        "requested_xyz": [
+          -2.74099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "snap_xyz": [
+          -3.5129165649414062,
+          0.177588552236557,
+          -1.4116697311401367
+        ],
+        "gate_pass_from_prior_raw": false,
+        "display_displacement_m": "0.772"
+      },
+      {
+        "labels": [
+          "install_mouse"
+        ],
+        "requested_xyz": [
+          -2.36099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "snap_xyz": [
+          -1.9129161834716797,
+          0.177588552236557,
+          -1.437209963798523
+        ],
+        "gate_pass_from_prior_raw": false,
+        "display_displacement_m": "0.448"
+      },
+      {
+        "labels": [
+          "configure_laptop",
+          "typing"
+        ],
+        "requested_xyz": [
+          -3.28099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "snap_xyz": [
+          -3.5129165649414062,
+          0.177588552236557,
+          -1.4116697311401367
+        ],
+        "gate_pass_from_prior_raw": false,
+        "display_displacement_m": "0.233"
+      }
+    ],
+    "arrow_semantics": "Requested endpoint to recorded SDK snap displacement only; not actual actor motion or a new path",
+    "body_markers": "Saved old_desk/new_desk/workspace_chair translation origins only, not collision/obstacle extents",
+    "PASS_label_scope": "prepare_laptop original.04m snap gate only; figure explicitly says start=end/no walking"
+  },
+  "visual_observations": [
+    "Private geometry diagnostic / not model input title and query-displacement / body-origin footer are readable.",
+    "Overview retains both the blue selected-height-band and grey other-elevation projections; new-desk inset labels keyboard .772, mouse .448, configure+typing .233m and raw snap circles.",
+    "No line depicts an actual walking trajectory, hand reach, object transport or a successful household task."
+  ],
+  "findings": [],
+  "limits": [
+    "Saved navmesh triangulation and its complement are not measured obstacle footprints or causal proof of the blocked front-point gates. A body origin is not a mesh center, support footprint or obstacle boundary.",
+    "The display selects triangles whose three recorded vertex heights are within.05m of fixed_start_snap.y. That band is a visualization choice, not proof of a collision-floor or foot-contact surface.",
+    "No new SDK load, native geometry extraction, snap/path query, environment/model operation, plot renderer or old23/87 semantic audit was rerun. This check reads the stored JSON only for new display partition/grouping arithmetic and hash links.",
+    "The plot remains private diagnostic data, cause_inferred/task_success/model_input false. It does not validate a future layout or full reference."
+  ],
+  "supporting_second_look": {
+    "reviewer": "exercise_input_gate_review",
+    "result": "No content/source contradiction found; text-only, no execution."
+  },
+  "activity": {
+    "new_image_view_and_diagram_JSON_source_reads_only": true,
+    "new_display_arithmetic_only": true,
+    "renderer_or_sdk_reexecution": 0,
+    "old_actual_audits_or_tests": 0,
+    "SDK_native_SSH_model": 0,
+    "source_or_image_edits": 0
+  },
+  "cause_inferred": false,
+  "task_success": false,
+  "model_input": false,
+  "native_ready": false
+}

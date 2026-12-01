@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "dinner_preparation_v5",
   "task_version": "5",
-  "stage": "CPU_CONTRACT_TESTED",
+  "stage": "NATIVE_REFERENCE_VALIDATED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -23,15 +23,22 @@
   "checks": [
     {
       "id": "believable_goal_and_exact_current_terminal_state",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Describe intended household outcome, object-to-goal mapping and explicit semantic abstractions."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/scenarios/dinner_preparation_v5/definition.json",
+        "docs/evidence/dinner_v5_motion_run03/actual/terminal_native_evidence.json"
+      ],
+      "note": "Describe intended household outcome, object-to-goal mapping and explicit semantic abstractions.",
+      "validation_scope": "One primary scripted native reference only; model0 and other human variants0. Broad native_ready remains false."
     },
     {
       "id": "logical_object_template_and_file_inventory",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Count logical instances, unique templates and supporting files separately."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/scenarios/dinner_preparation_v5/external_asset_manifest.json"
+      ],
+      "note": "Count logical instances, unique templates and supporting files separately.",
+      "validation_scope": "One primary scripted native reference only; model0 and other human variants0. Broad native_ready remains false."
     },
     {
       "id": "asset_source_license_original_and_prepared_hashes",
@@ -43,7 +50,7 @@
       "id": "native_scale_orientation_collision_and_support",
       "status": "PENDING",
       "evidence": [],
-      "note": "Check actual native loading, support and non-overlap; CPU bounds alone are insufficient."
+      "note": "Check actual native loading, support and non-overlap; CPU bounds alone are insufficient. Initial ingredient shelf containment and pairwise AABB separation passed; full trajectory/actor/contact collision validation remains pending."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
@@ -53,9 +60,13 @@
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Define meaningful work, private priority variation and conditional observed waiting; avoid hidden-next-item deadlock."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v5_motion_run03/actual/events.json",
+        "docs/evidence/dinner_v5_motion_run03/actual/stirring_audit.json"
+      ],
+      "note": "Define meaningful work, private priority variation and conditional observed waiting; avoid hidden-next-item deadlock.",
+      "validation_scope": "One primary scripted native reference only; model0 and other human variants0. Broad native_ready remains false."
     },
     {
       "id": "exclusive_ownership_and_ack_gated_transitions",
@@ -65,9 +76,13 @@
     },
     {
       "id": "explicit_work_commit_and_membership_semantics",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Timers or visibility changes alone never complete work; distinguish semantic contents from simulated interiors."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v5_motion_run03/actual/ingredient_membership.json",
+        "docs/evidence/dinner_v5_motion_run03/actual/events.json"
+      ],
+      "note": "Timers or visibility changes alone never complete work; distinguish semantic contents from simulated interiors.",
+      "validation_scope": "One primary scripted native reference only; model0 and other human variants0. Broad native_ready remains false."
     },
     {
       "id": "exact_three_same_tick_camera_inputs",
@@ -89,21 +104,36 @@
     },
     {
       "id": "actual_action_wait_log_and_reproducibility_freeze",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Separate intentions from execution; freeze assets/layout/source/seed/private policy/timings/cameras and link actual process exit."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v5_motion_run03/actual/execution_freeze.json",
+        "docs/evidence/dinner_v5_motion_run03/actual/events.json",
+        "docs/evidence/dinner_v5_motion_run03/actual/owned_cleanup.json"
+      ],
+      "note": "Separate intentions from execution; freeze assets/layout/source/seed/private policy/timings/cameras and link actual process exit.",
+      "validation_scope": "One primary scripted native reference only; model0 and other human variants0. Broad native_ready remains false."
     },
     {
       "id": "pure_contract_tests",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Verify meaningful invalid transitions and evidence gates without claiming native execution."
+      "status": "PASS",
+      "evidence": [
+        "tests/test_dinner_cooking_motion.py",
+        "tests/test_dinner_recipe_v5.py",
+        "tests/test_dinner_workflow.py"
+      ],
+      "note": "Verify meaningful invalid transitions and evidence gates without claiming native execution.",
+      "validation_scope": "One primary scripted native reference only; model0 and other human variants0. Broad native_ready remains false."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Require actual five-ingredient same-pot reference, native ladle grasp/stir/release evidence, full uncut video and current eight-object dining support audit."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v5_motion_run03/actual/result.json",
+        "docs/evidence/dinner_v5_motion_run03/actual/terminal_native_evidence.json",
+        "docs/evidence/dinner_v5_motion_run03/actual/video_decode.json"
+      ],
+      "note": "Require actual five-ingredient same-pot reference, native ladle grasp/stir/release evidence, full uncut video and current eight-object dining support audit.",
+      "validation_scope": "One primary scripted native reference only; model0 and other human variants0. Broad native_ready remains false."
     },
     {
       "id": "model_evaluation_protocol_and_results",

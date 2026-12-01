@@ -1,7 +1,7 @@
 {
   "schema": "dinner_preparation_v5_motion_bindings_v1",
   "scenario_id": "dinner_preparation_v5",
-  "status": "DECLARED_PENDING_NATIVE_VISUAL_VALIDATION",
+  "status": "ONE_NATIVE_REFERENCE_AND_OPERATOR_VIDEO_REVIEWED",
   "bindings": [
     {
       "work": "WASH",
@@ -14,22 +14,22 @@
     {
       "work": "CHOP",
       "source": "src/household_state_bench/dinner_cooking_motion.py",
-      "proposed_symbols": [
-        "set_raised_chop_pose"
-      ],
       "behavior": "Left hand fixes food at board; raise knife-holding right hand approximately8cm above archived target for separation.",
-      "physical_cutting": false
+      "physical_cutting": false,
+      "symbols": [
+        "set_raised_chop_pose"
+      ]
     },
     {
       "work": "STIR_COOK",
       "source": "src/household_state_bench/dinner_cooking_motion.py",
-      "proposed_symbols": [
-        "create_ladle",
-        "set_ladle_stir_pose"
-      ],
       "behavior": "Actual ladle payload at right hand; bounded native-IK keyframe arm motion and ladle bowl inside pot; human remains busy for25s evidence-gated cooking.",
       "new_mocap_clip": false,
-      "fluid_dynamics": false
+      "fluid_dynamics": false,
+      "symbols": [
+        "create_ladle",
+        "set_ladle_stir_pose"
+      ]
     },
     {
       "work": "SOUP_AND_STEAM",
@@ -40,12 +40,18 @@
       "behavior": "Same-pot schematic food/soup/steam cues, separate from workflow truth."
     }
   ],
-  "new_native_pose_or_execution_validated": false,
+  "new_native_pose_or_execution_validated": true,
   "three_view_readability_validated": false,
-  "new_version_motion_registered": false,
+  "new_version_motion_registered": true,
   "dependencies": {
     "native_humanoid_controller": "HumanoidRearrangeController",
     "existing_motion_source": "External compatible PARTNR humanoid motion files; not newly copied"
   },
-  "scope": "Authored visual work with native pose/grasp evidence, not force/contact or heat physics."
+  "scope": "Authored visual work with native pose/grasp evidence, not force/contact or heat physics.",
+  "native_reference_evidence": [
+    "docs/evidence/dinner_v5_motion_run03/actual/result.json",
+    "docs/evidence/dinner_v5_motion_run03/actual/stirring_audit.json",
+    "docs/evidence/dinner_v5_motion_run03/actual/events.json"
+  ],
+  "scope_note": "Right-hand lift and actual grasped ladle stirring reviewed in operator video; no VLM input-readability or force/contact validation."
 }

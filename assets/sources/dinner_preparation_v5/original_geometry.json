@@ -1,0 +1,16 @@
+{
+  "source": "Original project-generated geometry; no new external model download",
+  "terms": "Repository LICENSE.md applies; private research collaboration, no repository-wide open-source grant",
+  "generation_source_commit": "eced8f1",
+  "generators": [
+    "src/household_state_bench/dinner_recipe_v5.py",
+    "src/household_state_bench/dinner_cooking_motion.py"
+  ],
+  "payload_root": "assets/payloads/dinner_preparation_v5/files",
+  "generated_in_actual_native_run": "outputs/dinner_v5_motion_run03",
+  "small_food_collision_margin_m": 0.002,
+  "notes": [
+    "The ladle is a kinematic noncolliding work prop, not fluid/contact physics.",
+    "No prior third-party v4 meshes are newly redistributed."
+  ]
+}

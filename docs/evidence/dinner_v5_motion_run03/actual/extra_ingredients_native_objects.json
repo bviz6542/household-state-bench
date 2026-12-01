@@ -1,0 +1,43 @@
+{
+  "native_instantiation_only": true,
+  "native_layout_validated": false,
+  "native_grasp_validated": false,
+  "objects": {
+    "carrot": {
+      "handle": "dinner_v5_carrot_:0000",
+      "native_id": 376,
+      "collision_min_m": [
+        -0.04515314847230911,
+        -0.02464214898645878,
+        -0.02298794873058796
+      ],
+      "collision_max_m": [
+        0.0888468399643898,
+        0.02135785110294819,
+        0.023012051358819008
+      ],
+      "motion_type": "KINEMATIC",
+      "collidable": true,
+      "same_id_payload": true,
+      "collision_margin_m": 0.002
+    },
+    "onion": {
+      "handle": "dinner_v5_onion_:0000",
+      "native_id": 377,
+      "collision_min_m": [
+        -0.03799999877810478,
+        -0.036423053592443466,
+        -0.03700000047683716
+      ],
+      "collision_max_m": [
+        0.03799999877810478,
+        0.036576952785253525,
+        0.03700000047683716
+      ],
+      "motion_type": "KINEMATIC",
+      "collidable": true,
+      "same_id_payload": true,
+      "collision_margin_m": 0.002
+    }
+  }
+}

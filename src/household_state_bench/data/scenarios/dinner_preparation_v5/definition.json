@@ -3,11 +3,11 @@
   "scenario_id": "dinner_preparation_v5",
   "case_id": "9502",
   "title_ko": "저녁상 준비: 다섯 재료 손질과 국자 젓기",
-  "status": "CPU_CONTRACT_TESTED",
+  "status": "NATIVE_REFERENCE_VALIDATED",
   "native_ready": false,
   "runtime_implemented_for_this_version": true,
-  "runtime_status": "NATIVE_REFERENCE_IMPLEMENTED_NOT_EXECUTED",
-  "native_runs": 0,
+  "runtime_status": "ONE_PRIMARY_NATIVE_REFERENCE_COMPLETE_MODEL_PROTOCOL_PENDING",
+  "native_runs": 3,
   "model_runs": 0,
   "supersedes_scope": "New visual/recipe/timing version; v4 baseline inputs, sources and results retain their original meaning.",
   "previous_version": "dinner_preparation_v4",
@@ -333,5 +333,23 @@
     ],
     "v4_protocol_reusable_without_change": false,
     "warning": "Five supply IDs require a versioned fourteen-action protocol/exporter/dispatcher review; no v5 VLM result is claimed."
+  },
+  "successful_native_reference_runs": 1,
+  "failed_pre_task_attempts": 2,
+  "native_reference_evidence": {
+    "output": "outputs/dinner_v5_motion_run03",
+    "seed": 104680003,
+    "source_commit": "eced8f1",
+    "private_human_policy": "private_dinner_priority_01",
+    "actual_native_seconds": 119.0,
+    "video_frames": 1221,
+    "model_requests": 0,
+    "training_steps": 0,
+    "results": "docs/evidence/dinner_v5_motion_run03/actual/result.json",
+    "limitations": [
+      "One scripted human priority only; other two not executed for v5",
+      "Sampled native work evidence; full collision/contact/heat/fluid physics unvalidated",
+      "New14-action model protocol/exporter/dispatcher remains pending"
+    ]
   }
 }

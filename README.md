@@ -101,6 +101,12 @@ human scheduler, Qwen interface, external data, and native environment requireme
 pending goal/resource review. Reusing case IDs does not inherit old native
 instance handles, poses, seeds, or results.
 
+The new [dinner v5 motion reference](docs/dinner_v5_motion_reference.md) raises
+the knife hand by 8 cm, adds carrot/onion to five ingredients and requires
+25 seconds of native grasped-ladle stirring. One primary-policy scripted run
+completed in 119 native seconds with a complete 1,221-frame video. V5 model
+evaluation remains zero; the original Qwen evaluation below retains v4 conditions.
+
 The separate [dinner v4 workflow](docs/dinner_preparation.md) now has a complete
 primary-policy scripted reference: three ingredients washed, chopped and added,
 the same pot delivered and eight dining objects supported, 79.8 native seconds,

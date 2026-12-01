@@ -1,4 +1,4 @@
-"""Dinner v4 native scripted reference adapted from the exact archived v3 runner.
+"""Versioned Dinner v4/v5 native reference adapted from the archived v3 runner.
 
 Provenance: vendor/prototypes/dinner_preparation_v3/SOURCE_MANIFEST.json.
 New adaptive human policies, physical ACK gates, independent seed/source freeze,
@@ -15,7 +15,7 @@ import sys
 
 
 def _execute(args):
-    """Execute a separately frozen v4 reference; archived v3 sources stay immutable."""
+    """Execute a separately frozen version; archived v3 sources stay immutable."""
     if os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
     root = Path(args.repo).resolve()

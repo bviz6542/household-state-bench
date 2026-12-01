@@ -108,6 +108,12 @@ class SurfaceControllerTests(unittest.TestCase):
         sys.path.insert(0,str(ROOT/'src'))
         from household_state_bench import dinner_surface_probe as probe
         plan_path=ROOT/'configs/dinner_surface_probe_v1.plan.json';plan=CTRL.read(plan_path)
+        required=[ROOT/case['local_source_dir']/name for case in plan['cases']
+            for name in('metadata.json','model_bird.png','human.png','robot.png')]
+        if not any(path.exists()or path.is_symlink()for path in required):
+            self.skipTest('External native media unavailable in fresh clone: all 16 source files are absent')
+        missing=[str(path)for path in required if not path.is_file()]
+        self.assertFalse(missing,'Partial external native media fixture; missing required files: '+', '.join(missing))
         repo=self.base/'actual_repo';repo.mkdir()
         annotations=[]
         for case in plan['cases']:

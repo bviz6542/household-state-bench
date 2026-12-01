@@ -38,12 +38,11 @@ kinematic animation, not captured mocap. Native retargeting preserves that time
 axis and measured body/hand/foot deviations on the actual humanoid; it does not
 copy21XYZ markers into native quaternion slots or resize anatomy/equipment.
 
-The implemented CPU contract and explicit native driver are new. **R19 validated
-all169 declared native samples, both robot supplies and actual BlockStretch.
-R20 also reached actual bar recovery, then stopped at initial source-floor sweep
-roundoff. TowelWipe and complete cleanup remain unvalidated.** `native_ready`
-remains false. CPU tests and successful
-references from other tasks do not supply that missing evidence.
+**R28의 전체 참조 시연이 완료됐다.** 사람의 세 작업과 로봇의 두 공급·세 회수,
+현재 정리 위치·받침·빈손·남은 작업 없음까지 통과했다. 원본은 56.4초,
+564프레임이며 전체 디코딩·원시 정합성과 주요 화면을 ROOT가 확인했다.
+[완료 증거와 원본 영상 위치](exercise_reference_r28.md)를 참조한다.
+Qwen27B 실행과 나머지 인간 변형은 아직 검증하지 않았다.
 
 The current root-operated entry point and measured ground/frame corrections are
 documented in [exercise_reference_v2.md](exercise_reference_v2.md). Older launch
@@ -54,7 +53,8 @@ actual same-ID hand alignment and foot/support checks. Torso targets use native
 adjacent landmark lengths; hip-to-head direction is checked within 45 degrees.
 Absolute torso-marker offsets are recorded as diagnostics. Earlier failures stay
 failed under their original 0.18m marker contract. R19/R20 executed the V18
-contract; these partial executions do not establish a complete reference.
+contract; those historical partial executions remain partial. The later R28
+complete-reference evidence is linked above and does not relabel earlier failures.
 
 ## Intended flow
 

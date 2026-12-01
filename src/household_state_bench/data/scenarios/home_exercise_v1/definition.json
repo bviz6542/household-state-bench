@@ -3,13 +3,13 @@
   "scenario_id": "home_exercise_v1",
   "task_version": "1.1-draft-native-anatomy",
   "case_id": null,
-  "stage": "CPU_CONTRACT_TESTED",
-  "native_ready": false,
+  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "native_ready": true,
   "title_ko": "집에서 바벨 운동을 하는 동안 다음 기구 준비와 사용 기구 정리 돕기",
   "authority": {
     "user_request": "Continue the existing large-barbell deadlift assets/motion; prepare the next equipment while the person exercises and clear released used equipment.",
     "historical_placeholder_is_not_final_goal": true,
-    "scope_choices": "Three-work exercise session with original bar/time axis, native adjacent torso segment lengths, same-ID hand/foot/support gates and a declared hip-to-head direction contract. Current full reference remains pending."
+    "scope_choices": "One complete block_first scripted reference validated on the fixed layout; other private variants and Qwen evaluation remain unexecuted."
   },
   "ultimate_goal": {
     "ko": "사람이 바벨 데드리프트 3회와 블록 스트레칭·수건 닦기를 마치는 동안 로봇이 다음 도구 준비와 사용한 기구 회수를 보조하고, 끝에는 기구와 사용 수건을 정해진 보관처에 정리한다.",
@@ -121,11 +121,11 @@
     }
   },
   "initial_layout": {
-    "status": "NATIVE_UNVALIDATED",
+    "status": "NATIVE_VALIDATED_SINGLE_REFERENCE",
     "source_house": "existing installed 102817140 scaffold proposed",
     "world_poses": null,
     "region_bounds": null,
-    "seed": null,
+    "seed": 107100023,
     "exact_layout_required_before_native": true,
     "required_fields": [
       "scene_transform_rows",
@@ -139,7 +139,9 @@
       "lift_region_xz",
       "overhead"
     ],
-    "no_alternative_pose_surface_template_or_scale_search_after_failure": true
+    "no_alternative_pose_surface_template_or_scale_search_after_failure": true,
+    "layout_file": "layout_v20.json",
+    "observed_layout": "docs/evidence/exercise_reference_native_r28/layout.frozen.json"
   },
   "human_work": {
     "finite_vocabulary": [
@@ -194,9 +196,10 @@
   "model_protocol": "inference_protocol.json",
   "motion_bindings": "motion_bindings.json",
   "evidence_stage": {
-    "actual_new_native_runs": 0,
+    "successful_complete_native_references": 1,
     "actual_new_model_runs": 0,
-    "new_training_runs": 0
+    "new_training_runs": 0,
+    "history": "All failed native attempts retain their own immutable artifacts; this successful run does not relabel them."
   },
   "semantic_limits": [
     "Original body/bar data are authored positional references and must be retargeted to the real humanoid; do not claim exact original Cartesian motion on a different rig.",
@@ -219,5 +222,8 @@
     "knee_target_tolerance_m": 0.18,
     "torso_marker_position_residuals": "Recorded diagnostics; not a mocap-accuracy success metric",
     "historical_results_not_relabeled": true
-  }
+  },
+  "native_reference_evidence": "docs/evidence/exercise_reference_native_r28/scope.json",
+  "native_ready_scope": "Single scripted block_first reference and fixed layout only; model execution readiness is a separate gate.",
+  "model_execution_ready": false
 }

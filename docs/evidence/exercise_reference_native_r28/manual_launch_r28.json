@@ -1,0 +1,20 @@
+{
+  "status": "ONE_PROCESS_CREATED_KERNEL_ADMISSION_PENDING",
+  "pid": 834142,
+  "launch_unix": 1796158693.8525472,
+  "plan_sha256": "f9635322564b4b75276e94f650ba0c14be3d2327089fd8c1dbbd60b037058728",
+  "command": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference-v28/scripts/run_exercise_reference_v5.py",
+    "--plan",
+    "/home/users/junwoojung/household-state-bench/outputs/operator_records/exercise_reference_v5/plan_r28.json",
+    "--plan-sha",
+    "f9635322564b4b75276e94f650ba0c14be3d2327089fd8c1dbbd60b037058728",
+    "--execute"
+  ],
+  "automatic_retry": false,
+  "model_calls": 0,
+  "Env_in_parent": 0,
+  "seed_reserved_in_parent": false,
+  "admission_authority": "Child acquires one blocking kernel flock, then fresh UUID/free/owner checks before ledger/Env"
+}

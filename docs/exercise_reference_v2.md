@@ -1,5 +1,12 @@
 # Exercise v2 execution successor
 
+**Current outcome:** [R28 complete native reference](exercise_reference_r28.md)
+passed all three human works, five robot transports and the current terminal
+state. Its uncut 564-frame movie fully decodes; ROOT raw/selected-frame review
+passed. Qwen exercise execution and other private variants are NOT_ATTEMPTED.
+The development notes below preserve earlier prospective and failed-run states;
+their “pending” statements describe those historical revisions.
+
 ## Current exercise completion work (December 2, KST)
 
 The dedicated root launcher is `scripts/run_exercise_reference_v5.py`; its

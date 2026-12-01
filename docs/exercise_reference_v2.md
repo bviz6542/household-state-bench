@@ -26,6 +26,9 @@ The current authored corrections are:
   so changing a walking destination cannot move props to a different height;
 - copy the walking controller’s Matrix4 input, preventing its internal forward
   update from translating the admitted human path a second time;
+- preserve native path XZ coordinates while its final human leg reaches the
+  measured support height; a thin rug changes physical support without changing
+  the already built navigation map;
 - depict towel reach, raise, wiping, lowering and recovery as separate measured
   native phases. A released towel stays reserved until the observed completion;
 - archive all same-tick public views separately from the viewer-only progress.

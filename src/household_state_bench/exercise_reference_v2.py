@@ -96,10 +96,19 @@ class ExerciseReferenceV2:
                     pp=[w.np.asarray(x,dtype=float) for x in leg.points]
                     self.require(path_clear(pp,[box],radius=.25),'Declared detour still enters active exercise region')
                     points.extend(pp if not points else pp[1:])
+        control=[x.copy() for x in (points[1:] or [snapped])]
+        if uid==1:
+            # Navmesh Y is not the authored humanoid sole/support convention.
+            # Preserve every native XZ point. The final physical leg reaches
+            # the already measured zone height (including the thin rug).
+            control[-1][1]=target[1]
         if hasattr(self,'route_rows'):
             self.route_rows.append({'uid':uid,'start':start.tolist(),'target':target.tolist(),
-                'points':[x.tolist() for x in points],'native_geodesic_distance':float(path.geodesic_distance)})
-        return points[1:] or [snapped]
+                'points':[x.tolist() for x in points],
+                'returned_actor_control_points':[x.tolist() for x in control],
+                'human_final_support_height_retained':uid==1,
+                'native_geodesic_distance':float(path.geodesic_distance)})
+        return control
 
     def move(self, uid, points):
         w,np=self.w,self.w.np;a=w.actor(uid)

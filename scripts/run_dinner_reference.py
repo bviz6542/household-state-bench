@@ -65,6 +65,8 @@ def main():
                         help='Isolate one operator-only motion without replaying completed stages')
     parser.add_argument('--natural-portion-calibration',action='store_true',
                         help='Setup-only bounded native serving-stance calibration for natural_v9')
+    parser.add_argument('--dining-placement-qa',action='store_true',
+                        help='Setup-only native two-bowl placement check; not a task or model trial')
     args = parser.parse_args()
     if args.human_motion_profile!='legacy'and args.scenario_version!='v8':
         raise ValueError('Natural human motion currently binds the unchanged V8 task only')
@@ -73,8 +75,11 @@ def main():
     if args.human_motion_profile=='natural_v9'and not args.setup_only and not args.wash_stance_plan:
         raise ValueError('A full revised reference requires a measured wash approach proposal')
     if args.portion_motion_profile=='legacy'and(args.human_motion_profile!='natural_v9'or(args.setup_only and not(
-            args.motion_showcase and args.motion_showcase_stage=='portion'))):
+            (args.motion_showcase and args.motion_showcase_stage=='portion')or args.dining_placement_qa))):
         raise ValueError('A serving-only legacy override needs a full revised reference or its isolated serving showcase')
+    if args.dining_placement_qa and(not args.setup_only or args.human_motion_profile!='natural_v9'
+            or args.motion_showcase or args.natural_portion_calibration or args.tool_geometry_qa):
+        raise ValueError('Dining placement QA is a separate setup-only natural_v9 primitive check')
     if args.motion_showcase and(not args.setup_only or args.human_motion_profile!='natural_v9' or args.tool_geometry_qa):
         raise ValueError('Showcase requires setup-only natural_v9 and separate tool geometry QA')
     if args.motion_showcase_stage!='all'and not args.motion_showcase:

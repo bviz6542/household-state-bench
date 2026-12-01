@@ -93,6 +93,8 @@ def _execute(args):
     portion_approach_points=None
     portion_facing_plans={}
     portion_facing_controls={}
+    dining_positions={}
+    dining_position_audits=[]
     portion_records=[]
     tool_transition_records=[]
     natural_return_pause={}
@@ -1269,10 +1271,81 @@ def _execute(args):
     def transport_destination_position(uid,event):
         if natural_human_transport(uid)and event['destination']=='sink'and event['object_id']in ingredients:
             return wash_handoff_target(event['object_id'])
+        if event['transport_id']in dining_positions:
+            return np.asarray(dining_positions[event['transport_id']],dtype=float).copy()
         return place(objects[event['object_id']],event['destination'],event['object_id'],apply=False)
 
+    def dining_geometry(event):
+        """Current tabletop/payload/occupancy only; no actor role or future plan."""
+        transform=dining_rec.get_global_transform(sim);bounds=dining_rec.bounds
+        corners=[list(transform.transform_point(mn.Vector3(x,y,z)))for x in(bounds.min[0],bounds.max[0])
+            for y in(bounds.min[1],bounds.max[1])for z in(bounds.min[2],bounds.max[2])]
+        def offsets(obj):
+            box=obj.collision_shape_aabb
+            return [list(obj.transformation.transform_vector(mn.Vector3(x,y,z)))for x in(box.min[0],box.max[0])
+                for y in(box.min[1],box.max[1])for z in(box.min[2],box.max[2])]
+        def occupied_row(key,obj,point):
+            pts=np.asarray(offsets(obj))+np.asarray(point)
+            return dict(key=key,bounds=[[float(pts[:,0].min()),float(pts[:,2].min())],
+                                       [float(pts[:,0].max()),float(pts[:,2].max())]])
+        occupied=[occupied_row(key,obj,obj.translation)for key,obj in objects.items()
+            if key!=event['object_id']and actual.get(key)=='dining_table']
+        for job in jobs.values():
+            other=job['event']
+            if other['destination']=='dining_table'and other['transport_id']!=event['transport_id']:
+                occupied.append(occupied_row('reserved:'+other['transport_id'],objects[other['object_id']],
+                    transport_destination_position(0 if other['actor']=='robot'else 1,other)))
+        return corners,offsets(objects[event['object_id']]),occupied
+
+    def verify_table_release(name,event):
+        from .dinner_table_placement_v9 import table_candidates
+        corners,payload,occupied=dining_geometry(event);point=list(objects[name].translation)
+        valid=any(np.linalg.norm(np.asarray(row['position'])-np.asarray(point))<1e-7
+            for row in table_candidates(corners,point,payload,occupied))
+        if not valid:raise RuntimeError('Actual bowl release is outside the free tabletop footprint')
+        receipt=dict(object_id=name,native_object_id=int(objects[name].object_id),
+            actual_released_position=point,table_footprint_and_clearance_valid=True,occupied=occupied,
+            semantic_task_or_actor_assignment_modified=False)
+        dining_position_audits.append(dict(boundary='native_release',**receipt))
+        write('dining_placement_audit_v9.json',dining_position_audits)
+        return receipt
+
     def destination_route(uid,event):
-        if not natural_human_transport(uid):return route(uid,stations[event['destination']])
+        if(natural_motion and event['destination']=='dining_table'and event['object_id']in soup_bowls
+                and event['transport_id']not in dining_positions):
+            from .dinner_table_placement_v9 import table_candidates
+            corners,payload,occupied=dining_geometry(event)
+            nominal=place(objects[event['object_id']],'dining_table',event['object_id'],apply=False)
+            candidates=table_candidates(corners,list(nominal),payload,occupied)
+            def rank(row):
+                point=np.asarray(row['position']);snap=np.asarray(sim.pathfinder.snap_point(mn.Vector3(point[0],.18,point[2])))
+                distance=float(np.linalg.norm((point-snap)[[0,2]]))if np.isfinite(snap).all()else float('inf')
+                return distance,float(np.linalg.norm(point-nominal))
+            attempts=[]
+            for row in sorted(candidates,key=rank)[:12]:
+                point=np.asarray(row['position'],dtype=float)
+                try:
+                    if natural_human_transport(uid):
+                        obj=objects[event['object_id']];agent=sim.agents_mgr[uid].articulated_agent
+                        keep=agent.ee_transform(0).inverted()@obj.transformation
+                        path=route(uid,point,place_keep=keep,place_object=obj)
+                    else:path=route(uid,point)
+                except RuntimeError as error:
+                    if not str(error).startswith(('No bounded actual navmesh approach','No path for actor')):raise
+                    attempts.append(dict(position=point.tolist(),accepted=False,error=str(error)[:300]));continue
+                dining_positions[event['transport_id']]=point.tolist()
+                attempts.append(dict(position=point.tolist(),accepted=True))
+                dining_position_audits.append(dict(boundary='reserved',transport_id=event['transport_id'],actor=event['actor'],
+                    object_id=event['object_id'],nominal_position=nominal.tolist(),selected_position=point.tolist(),
+                    footprint_bounds=row['footprint_bounds'],occupied=occupied,candidate_count=len(candidates),attempts=attempts))
+                write('dining_placement_audit_v9.json',dining_position_audits)
+                return path
+            write('dining_placement_failure_v9.json',dict(object_id=event['object_id'],candidate_count=len(candidates),
+                nominal_position=nominal.tolist(),occupied=occupied,attempts=attempts))
+            raise RuntimeError('No bounded free tabletop position passed native placement approach')
+        if not natural_human_transport(uid):
+            target=transport_destination_position(uid,event)if event['transport_id']in dining_positions else stations[event['destination']]
+            return route(uid,target)
         obj=objects[event['object_id']];agent=sim.agents_mgr[uid].articulated_agent
         position=transport_destination_position(uid,event)
         if event['destination']=='sink'and event['object_id']in ingredients:
@@ -1507,6 +1580,8 @@ def _execute(args):
                 if current_grasp.is_grasped:raise RuntimeError('Natural human release did not empty the actual hand')
                 if destination!='pot'and not native_support(name,destination):
                     raise RuntimeError('Natural human release lacks actual native destination support')
+                if natural_motion and destination=='dining_table'and name in soup_bowls:
+                    verify_table_release(name,job['event'])
                 motion.acknowledge_release();job['held']=False;last_placed[name]=p.copy()
                 if soups and name in soup_bowls:bowl_visual.update(name)
                 if destination=='pot'and name in ingredients:
@@ -1617,7 +1692,12 @@ def _execute(args):
             return True
         grasp.desnap(force=True)
         if grasp.is_grasped:raise RuntimeError('Native release failed')
-        p=place(obj,destination,name)
+        if job['event']['transport_id']in dining_positions:
+            p=transport_destination_position(uid,job['event']);obj.translation=mn.Vector3(p);last_placed[name]=p.copy()
+        else:p=place(obj,destination,name)
+        if natural_motion and destination=='dining_table'and name in soup_bowls:
+            if not native_support(name,destination):raise RuntimeError('Bowl placement lacks actual native table support')
+            verify_table_release(name,job['event'])
         if soups and name in soup_bowls:bowl_visual.update(name)
         if destination=='pot' and name in ingredients:
             hidden_membership[name]=dict(native_id=int(obj.object_id),pot_native_id=int(pot.object_id),
@@ -1704,6 +1784,14 @@ def _execute(args):
 
     try:
         last_frame=frame(record=not args.setup_only);last_frame.save(out/'initial.png')
+        if getattr(args,'dining_placement_qa',False):
+            from .dinner_table_placement_probe_v9 import run_table_placement_probe
+            result=run_table_placement_probe(env,out,objects=objects,stations=stations,place=place,actual=actual,
+                destination_route=destination_route,transport_destination_position=transport_destination_position,
+                native_support=native_support,frame=lambda:frame(record=False),table_release_check=verify_table_release,
+                max_native_seconds=args.seconds)
+            write('result.json',result)
+            return
         if getattr(args,'natural_portion_calibration',False):
             from .dinner_portion_calibration_v9 import calibrate_natural_portion
             result=calibrate_natural_portion(env,out,objects=objects,pot_food=pot_food,ladle=ladle,gm=tool_grasp,

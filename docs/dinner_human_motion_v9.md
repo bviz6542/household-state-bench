@@ -83,3 +83,21 @@ rim, tool immersion and qualified-work gates remain unchanged and remeasure the
 actual state. This relaxes the newly authored paused-planning consistency check,
 not the existing manipulation or work criteria. A short serving connection must
 pass before another complete rollout.
+
+Serving connection21 passed121 positive physical samples, two scoops/pours and
+the animated return. Attempt109 then completed all preparation, both filled
+bowls, both cleanup transports and the robot's first bowl delivery. The human
+picked up the second bowl but could not reach its fixed far-table slot: the
+closest tested navigable stance was1.379m away and the hand fit missed by337mm.
+This is a placement-skill failure, not a failed cooking motion or model trial.
+
+Revised bowl placement uses the unchanged goal region, **on the dining table**,
+instead of requiring that unreachable fixed coordinate. Both actors use the
+same bounded free-slot candidates from the actual tabletop bounds, current
+payload footprint, placed items and other active transport reservations. The
+human must still pass its native route and25mm reach checks. The chosen point
+is frozen for that transport, and the actual released footprint, empty hand and
+native table support are checked without correcting a human-released object.
+The seven setting positions and actor permissions remain unchanged. A separate
+staged two-bowl pickup/place probe precedes the next full run; its explicit actor
+setup is not evidence of walking or whole-task success.

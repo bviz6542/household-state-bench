@@ -581,8 +581,8 @@ class WorkspaceWorld:
     def write(self, name, value):
             (self.out / name).write_text(json.dumps(value, indent=2, ensure_ascii=False, default=str) + '\n', encoding='utf-8')
 
-    def event(self, kind, **fields):
-            self.events.append({'type': kind, 'tick': self.tick,
+    def event(self, event_type, **fields):
+            self.events.append({'type': event_type, 'tick': self.tick,
                                 'world_time': float(self.sim.get_world_time()) if hasattr(self, 'sim') else 0., **fields})
 
     def actor(self, uid):

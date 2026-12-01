@@ -146,3 +146,15 @@ any upward clearance was requested. The next successor ends that control phase
 after grasp and starts lifting on the next actual native interval. The original
 upward-only source-contact gate is restored; no downward-contact allowance is
 retained. R20/R21 failures and their consumed seeds remain unchanged.
+
+R22 passed the initial grasp/lift and actual towel reach/face-wipe poses, then
+stopped during bar placement: linear interpolation of arm joints pitched one
+bar end through the floor midway to a reachable endpoint. The next prospective
+controller aligns the held bar0.30m above the unchanged destination for0.8s,
+then lowers vertically for0.8s, fitting the actual full6D hand pose each interval.
+That path uses tighter0.2mm/0.0002-Frobenius FK acceptance. The final vertical
+landing alone may touch the exact declared destination support within3mm of its
+measured floor; lateral travel, other surfaces and deeper penetration remain
+blocked. Every such landing contact is counted separately in the sweep log.
+This is an explicit Place-contact contract, not proof of contact forces or a
+continuous swept volume. No native successful complete reference is claimed yet.

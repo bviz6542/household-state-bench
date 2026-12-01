@@ -44,6 +44,14 @@ def human_observed_action(state,job):
     return (job or {}).get('kind','WAIT')
 
 
+def vertical_landing_contact(start,end,floor_y,final_interval):
+    """A final vertical Place may touch its exact declared support surface."""
+    if final_interval is not True:return False
+    if not all(math.isfinite(float(v))for v in (*start,*end,floor_y)):return False
+    return (end[1]<start[1] and abs(end[1]-floor_y)<=.003
+            and math.hypot(end[0]-start[0],end[2]-start[2])<=.003)
+
+
 class ExerciseReferenceV2:
     def __init__(self, world, private_policy='block_first', max_seconds=240.):
         self.w, self.flow = world, ExerciseWorkflowV2(private_policy)
@@ -155,7 +163,7 @@ class ExerciseReferenceV2:
     def grip_world(self,key):
         return self.w.np.asarray(self.w.items[key].transformation.transform_point(self.w.mn.Vector3(self.grip_local_body(key))))
 
-    def robot_arm_target(self,target,orientation=None):
+    def robot_arm_target(self,target,orientation=None,*,precise=False):
         """Bounded actual scalar arm FK fit; no hardcoded joint-name/index map."""
         w,np=self.w,self.w.np;a=w.actor(0)
         original=np.asarray(a.arm_joint_pos,dtype=float).copy();joints=original.copy()
@@ -183,7 +191,7 @@ class ExerciseReferenceV2:
                 actual=measure(joints);error=desired-actual;history.append(float(np.linalg.norm(error)))
                 pe=float(np.linalg.norm(np.asarray(a.ee_transform(0).translation)-target))
                 re=0. if orientation is None else float(np.linalg.norm(np.asarray(a.ee_transform(0).rotation())-orientation))
-                if pe<=.005 and re<=.007:break
+                if pe<=(.00002 if precise else .005) and re<=(.00002 if precise else .007):break
                 columns=[]
                 for index in range(len(joints)):
                     trial=joints.copy()
@@ -198,7 +206,7 @@ class ExerciseReferenceV2:
                 accepted=False
                 for fraction in (1.,.5,.25):
                     trial=np.clip(joints+step*fraction,lower,upper)
-                    if np.linalg.norm(desired-measure(trial))<history[-1]-1e-7:
+                    if np.linalg.norm(desired-measure(trial))<history[-1]-(1e-10 if precise else 1e-7):
                         joints=trial;accepted=True;break
                 if not accepted:break
             measure(joints)
@@ -209,9 +217,11 @@ class ExerciseReferenceV2:
                 stream.write(json.dumps(dict(tick=w.tick,target=np.asarray(target).tolist(),actual_ee=list(a.ee_transform(0).translation),
                     base_position=list(a.base_pos),base_yaw=float(a.base_rot),final_error_m=final_error,rotation_matrix_error=rotation_error,
                     target_rotation=None if orientation is None else orientation.tolist(),actual_rotation=np.asarray(a.ee_transform(0).rotation()).tolist(),
+                    precision_profile='BAR_CARTESIAN_0P2MM_0P0002FROB' if precise else 'REGULAR_NATIVE_ARM',
                     original_joints=original.tolist(),solver_seed=solver_seed.tolist(),solver_initialization='ONE_NATIVE_FINITE_LIMIT_MIDPOINT_NO_MULTISTART',
                     end_joints=joints.tolist(),actual_end_joint_readback=[float(v) for v in a.arm_joint_pos],history=history,lower=lower.tolist(),upper=upper.tolist()))+'\n')
-            self.require(final_error<=.075 and rotation_error<=.014,'Robot hand cannot reach exact object/release pose')
+            self.require(final_error<=(.0002 if precise else .075) and rotation_error<=(.0002 if precise else .014),
+                         'Robot hand cannot reach exact object/release pose')
             return {'start':original,'end':joints.copy(),'history':history,'final_error_m':final_error,
                     'actual_lower_limits':lower.copy(),'actual_upper_limits':upper.copy()}
         finally:measure(original)
@@ -233,7 +243,11 @@ class ExerciseReferenceV2:
     def held_update(self,uid,key,job):
         w=self.w;gm=w.grasp(uid);obj=w.items[key]
         if uid==0:
-            before=w.mn.Matrix4(obj.transformation);job['attachment'].update();self.sweep(key,before,obj.transformation,uid,departure_zone=job['source'] if job.get('phase')=='lift_carry' else None);return
+            before=w.mn.Matrix4(obj.transformation);job['attachment'].update()
+            self.sweep(key,before,obj.transformation,uid,
+                departure_zone=job['source'] if job.get('phase')=='lift_carry' else None,
+                landing_zone=job['target'] if job.get('phase')=='bar_lower_vertical' and job.get('release_fraction')==1. else None)
+            return
         self.require(gm.is_grasped and int(gm.snap_idx)==int(obj.object_id),'Lost actual same-ID grasp')
         rotation=w.mn.Quaternion.rotation(w.mn.Rad(float(w.actor(uid).base_rot)-job['grasp_yaw']),w.mn.Vector3.y_axis())*job['grasp_rotation']
         previous=w.mn.Matrix4(obj.transformation)
@@ -243,7 +257,7 @@ class ExerciseReferenceV2:
         gm._keep_T=w.actor(uid).ee_transform(0).inverted()@obj.transformation
         gm.update_object_to_grasp()
 
-    def sweep(self,key,before,after,uid,departure_zone=None):
+    def sweep(self,key,before,after,uid,departure_zone=None,landing_zone=None):
         """Bounded actual native ray sweep of full retained object's box/shaft.
 
         Eight subdivisions of each control interval plus8box corners and17shaft
@@ -266,7 +280,7 @@ class ExerciseReferenceV2:
             q=w.mn.Quaternion(w.mn.Vector3(values[:3]),float(values[3]))
             t=before.translation*(1-float(alpha))+after.translation*float(alpha)
             matrices.append(w.mn.Matrix4.from_(q.to_matrix(),t))
-        rays=0
+        rays=0;landing_contacts=0
         for a,b in zip(matrices,matrices[1:]):
             for point in points:
                 start=np.asarray(a.transform_point(point));end=np.asarray(b.transform_point(point));delta=end-start;length=float(np.linalg.norm(delta))
@@ -276,12 +290,18 @@ class ExerciseReferenceV2:
                     return (departure_zone is not None and int(h.object_id) in w.layout['support_ids'][departure_zone]
                         and abs(float(start[1])-w.floor_heights[departure_zone])<=.003
                         and float(h.ray_distance)<=.003 and delta[1]>0 and end[1]>=start[1])
-                blocking=[h for h in hits if float(h.ray_distance)<=length+.002 and int(h.object_id) not in ignored and not departing_contact(h)]
+                def arriving_contact(h):
+                    return (landing_zone is not None and int(h.object_id)in w.layout['support_ids'][landing_zone]
+                        and vertical_landing_contact(start,end,w.floor_heights[landing_zone],True))
+                relevant=[h for h in hits if float(h.ray_distance)<=length+.002 and int(h.object_id)not in ignored]
+                landing_contacts+=sum(1 for h in relevant if arriving_contact(h))
+                blocking=[h for h in relevant if not departing_contact(h) and not arriving_contact(h)]
                 if blocking:
                     self.event('bar_sweep_blocked',start=start.tolist(),end=end.tolist(),hits=[dict(id=int(h.object_id),distance=float(h.ray_distance),point=list(h.point)) for h in blocking],departure_zone=departure_zone)
                 self.require(not blocking,'Full2.2m carried bar sampled sweep obstructed; no route/size fallback')
         self.transport_rows.append({'tick':w.tick,'object_id':key,'retained_shaft_length_m':2.2,
             'subdivisions':8,'sample_points':len(points),'actual_native_rays':rays,'obstruction':False,
+            'final_vertical_landing_support_contacts':landing_contacts,'landing_zone':landing_zone,
             'continuous_convex_sweep_or_force_collision_proof':False})
 
     def grasp(self,uid,key,job,*,bilateral=False):
@@ -351,6 +371,8 @@ class ExerciseReferenceV2:
             self.flow.observe_wait('robot',w.last_native_elapsed,'No currently unclaimed useful supply/clear',
                                    {'actor':'robot','native_interval_observed':True});return
         job=self.robot_job;key=job['key']
+        if job['phase'] in ('bar_align_above','bar_lower_vertical'):
+            self.advance_bar_release(job);return
         if job['phase']=='approach':
             if not self.move(0,job['route']):return
             job['phase']='face_grasp'
@@ -374,15 +396,7 @@ class ExerciseReferenceV2:
                 # into its source before any upward clearance is requested.
                 return
             else:
-                pose=w.layout['destinations'][job['target']][key]
-                expected=w.np.asarray(pose['position']);actual=w.np.asarray(w.items[key].translation)
-                self.require(w.np.linalg.norm(expected-actual)<=.08,'Release pose residual too large; no pose snap correction')
-                self.release(0,key);support=w.supported(key,job['target'])
-                self.require(support['verified'],'Released prop lacks declared current support')
-                self.flow.ack_transport_release('robot',key,job['target'],dict(actor='robot',object_id=key,zone=job['target'],
-                    same_native_id=True,released=True,supported=True,hand_empty=True,route_verified=job['route_verified']))
-                self.event('robot_action_completed',action=job['action'],object_id=key,support=support,
-                           actual_object=w.object_packet(key));self.feedback.append({'action':job['action']+' '+key,'success':True});self.robot_job=None;return
+                self.finish_robot_release(job);return
         if job['phase']=='lift_carry':
             u=min(1.,max(0.,(float(w.sim.get_world_time())-job['lift_started'])/.8));v=u*u*(3.-2.*u)
             body=w.mn.Matrix4(job['lift_body']);body.translation+=w.mn.Vector3(0.,.30*v,0.)
@@ -402,9 +416,46 @@ class ExerciseReferenceV2:
                 goal_body=w.mn.Matrix4.from_(q.to_matrix(),w.mn.Vector3(pose['position']))
                 if not self.robot_face(goal_body.translation):
                     self.held_update(0,key,job);return
+                if key=='barbell':
+                    above=w.mn.Matrix4(goal_body);above.translation+=w.mn.Vector3(0.,.30,0.)
+                    job.update(phase='bar_align_above',release_from=w.mn.Matrix4(w.items[key].transformation),
+                        release_to=above,release_goal=goal_body,release_started=float(w.sim.get_world_time()))
+                    return
                 goal_ee=goal_body@w.native_matrix(rigid_inverse(job['attachment'].K).tolist())
                 job.update(phase='reach_release',arm=self.robot_arm_target(w.np.asarray(goal_ee.translation),w.np.asarray(goal_ee.rotation())),arm_tick=0)
                 self.arm_fit_event(job)
+
+    def advance_bar_release(self,job):
+        """Keep the bar clear while aligning, then lower vertically via actual FK."""
+        w,np=self.w,self.w.np
+        u=min(1.,max(0.,(float(w.sim.get_world_time())-job['release_started'])/.8));v=u*u*(3.-2.*u)
+        left,right=job['release_from'],job['release_to']
+        qa=w.mn.Quaternion.from_matrix(left.rotation());qb=w.mn.Quaternion.from_matrix(right.rotation())
+        values=quaternion_slerp_xyzw(list(qa.vector)+[qa.scalar],list(qb.vector)+[qb.scalar],v)
+        q=w.mn.Quaternion(w.mn.Vector3(values[:3]),values[3])
+        body=w.mn.Matrix4.from_(q.to_matrix(),left.translation*(1-v)+right.translation*v)
+        ee=body@w.native_matrix(rigid_inverse(job['attachment'].K).tolist())
+        arm=self.robot_arm_target(np.asarray(ee.translation),np.asarray(ee.rotation()),precise=True)
+        self.set_robot_arm(arm['end']);job['release_fraction']=u;self.held_update(0,'barbell',job)
+        self.event('native_bar_cartesian_release',phase=job['phase'],fraction=u,
+            intended_body=w.matrix_rows(body),actual_object=w.object_packet('barbell'))
+        if u<1.:return
+        if job['phase']=='bar_align_above':
+            job.update(phase='bar_lower_vertical',release_from=w.mn.Matrix4(w.items['barbell'].transformation),
+                release_to=job['release_goal'],release_started=float(w.sim.get_world_time()),release_fraction=0.)
+            return
+        self.finish_robot_release(job)
+
+    def finish_robot_release(self,job):
+        w=self.w;key=job['key'];pose=w.layout['destinations'][job['target']][key]
+        expected=w.np.asarray(pose['position']);actual=w.np.asarray(w.items[key].translation)
+        self.require(w.np.linalg.norm(expected-actual)<=.08,'Release pose residual too large; no pose snap correction')
+        self.release(0,key);support=w.supported(key,job['target'])
+        self.require(support['verified'],'Released prop lacks declared current support')
+        self.flow.ack_transport_release('robot',key,job['target'],dict(actor='robot',object_id=key,zone=job['target'],
+            same_native_id=True,released=True,supported=True,hand_empty=True,route_verified=job['route_verified']))
+        self.event('robot_action_completed',action=job['action'],object_id=key,support=support,
+            actual_object=w.object_packet(key));self.feedback.append({'action':job['action']+' '+key,'success':True});self.robot_job=None
 
     def robot_face(self,target):
         w=self.w;a=w.actor(0);delta=w.np.asarray(target)-w.np.asarray(a.base_pos)

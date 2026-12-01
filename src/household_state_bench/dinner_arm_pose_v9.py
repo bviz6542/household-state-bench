@@ -121,7 +121,7 @@ def urdf_hand_axes(path,side):
                 source='actual_URDF_zero_RPY_bone_geometry',finger_axes_are_not_guessed_local_Z=True)
 
 
-def bounded_thumb_opposition(spec,grip_wrist_local):
+def bounded_thumb_opposition(spec,grip_wrist_local,*,maximum_angles=(.60,.45,.25)):
     """Small absolute URDF-rest rotations toward the measured cylinder grip.
 
     Each axis is derived from that thumb bone and its actual target in the
@@ -129,8 +129,10 @@ def bounded_thumb_opposition(spec,grip_wrist_local):
     This geometric presentation does not certify skin/handle contact.
     """
     offsets=tuple(_v(v) for v in spec['thumb_rest_offsets']); target=_v(grip_wrist_local)
+    caps=tuple(float(v)for v in maximum_angles)
+    if len(caps)!=3 or not all(math.isfinite(v)and 0<=v<=1.2 for v in caps):raise ValueError('Three bounded finite thumb angles <=1.2 radians required')
     position=(0.,0.,0.); parent=(0.,0.,0.,1.); receipts=[]
-    for i,cap in enumerate((.60,.45,.25)):
+    for i,cap in enumerate(caps):
         position=_add(position,_qrotate(parent,offsets[i]))
         bone=offsets[min(i+1,2)]; wanted=_qrotate(_qi(parent),_sub(target,position))
         direction,desired=_unit(bone),_unit(wanted); cross=_cross(direction,desired)
@@ -145,7 +147,15 @@ def bounded_thumb_opposition(spec,grip_wrist_local):
         estimated_tip_to_grip_m=_norm(_sub(tip,target)),physical_finger_contact_validated=False)
 
 
-def natural_palm_frame(human,side='right',*,urdf_path=None,grip_fraction=None):
+def natural_palm_frame(human,side='right',*,urdf_path=None,grip_fraction=None,palmar_offset_m=None,grip_mode=None):
+    """Measured wrist/MCP frame, optionally an authored proximal-finger pocket.
+
+    tool_cylinder extrapolates slightly past the middle MCP toward curled
+    proximal fingers. It does not certify skin or shaft contact. The default,
+    food-grip fraction and transport callers retain their prior geometry.
+    """
+    if grip_mode not in (None,'tool_cylinder')or(grip_mode=='tool_cylinder'and side!='right'):
+        raise ValueError('Explicit right-hand tool_cylinder mode or unchanged default required')
     names=_names(human); wrist=names[side+'_wrist']; origin=_position(human,wrist)
     points={f:_position(human,names[side+'_'+f+'1']) for f in ('index','middle','pinky','thumb')}
     distal=_unit(_sub(points['middle'],origin)); across=_sub(points['index'],points['pinky'])
@@ -154,13 +164,16 @@ def natural_palm_frame(human,side='right',*,urdf_path=None,grip_fraction=None):
     expected=(_mv(rotation,urdf_hand_axes(urdf_path,side)['palmar_normal_wrist_local']) if urdf_path is not None
               else _sub(points['thumb'],origin))
     if _dot(normal,expected)<0: normal=_mul(normal,-1.); across=_mul(across,-1.)
-    fraction=(.90 if side=='right' else .55)if grip_fraction is None else float(grip_fraction)
-    if not math.isfinite(fraction) or not 0<=fraction<=1:raise ValueError('Palm grip fraction must be finite and within wrist-to-MCP segment')
-    grip=_add(_add(origin,_mul(_sub(points['middle'],origin),fraction)),_mul(normal,.012))
+    fraction=(1.02 if grip_mode=='tool_cylinder'else .90 if side=='right'else .55)if grip_fraction is None else float(grip_fraction)
+    offset=(.023 if grip_mode=='tool_cylinder'else .012)if palmar_offset_m is None else float(palmar_offset_m)
+    if not math.isfinite(fraction) or not 0<=fraction<=1.1:raise ValueError('Palm grip fraction must be finite and within 0..1.1 MCP lengths')
+    if not math.isfinite(offset)or not 0<=offset<=.035:raise ValueError('Bounded finite palmar offset within 0..0.035m required')
+    grip=_add(_add(origin,_mul(_sub(points['middle'],origin),fraction)),_mul(normal,offset))
     return dict(wrist_link_id=wrist,wrist_world=list(origin),mcp_world={k:list(v) for k,v in points.items()},
         distal_world=list(distal),palmar_normal_world=list(normal),across_world=list(across),grip_world=list(grip),
         grip_wrist_local=list(_mv(_transpose(rotation),_sub(grip,origin))),
-        grip_middle_MCP_fraction=fraction,grip_palmar_offset_m=.012,
+        grip_middle_MCP_fraction=fraction,grip_palmar_offset_m=offset,grip_mode=grip_mode,
+        grip_landmark_scope='Authored proximal-finger pocket; not skin/handle contact'if grip_mode else'Measured MCP-relative palm landmark; not skin/handle contact',
         source='actual_native_wrist_and_MCP_landmarks',physical_finger_contact_validated=False)
 
 
@@ -207,7 +220,8 @@ def _preset_fingers(pose,reference,modes):
     obj=pose.human.sim_obj; receipts=[]
     active=set(reference['active_ee_links'])
     for hand,mode in (modes or {}).items():
-        if hand not in (0,1) or mode not in ('preserve','support','tool_grip','food_grip','open'): raise ValueError('Named bounded hand mode required')
+        if hand not in (0,1) or mode not in ('preserve','support','tool_grip','tool_cylinder','food_grip','open'): raise ValueError('Named bounded hand mode required')
+        if mode=='tool_cylinder'and hand!=1:raise ValueError('Explicit right-hand authored cylinder preset required')
         side='left' if hand==0 else 'right'
         if mode in ('preserve','support'):
             receipts.append(dict(side=side,mode=mode,source='natural_SDK_seed_preserved',applied=[]));continue
@@ -217,13 +231,14 @@ def _preset_fingers(pose,reference,modes):
             link=reference['names'][name];start=int(obj.get_link_joint_pos_offset(link))
             if int(obj.get_link_num_joint_pos(link))!=4: raise ValueError('Actual spherical native finger joint required')
             if link in active: skipped.append(name);continue
-            number=int(name[-1]); angle=({'tool_grip':(.80,1.00,.50),'food_grip':(.45,.65,.35),'open':(.12,.12,.08)}[mode])[number-1]
+            number=int(name[-1]); angle=({'tool_grip':(.80,1.00,.50),'tool_cylinder':(.95,1.30,.75),'food_grip':(.45,.65,.35),'open':(.12,.12,.08)}[mode])[number-1]
             pose.joints[start:start+4]=list(_axis_q(axis,angle))
             applied.append(dict(name=name,start=start,axis=list(axis),absolute_angle_radians=angle))
         thumb=None
-        if mode=='food_grip' or(mode=='tool_grip' and side=='right'):
+        if mode=='food_grip' or(mode in('tool_grip','tool_cylinder')and side=='right'):
             thumb=bounded_thumb_opposition(spec,natural_palm_frame(pose.human,side,urdf_path=reference['urdf_path'],
-                grip_fraction=.8 if mode=='food_grip'else None)['grip_wrist_local'])
+                grip_fraction=.8 if mode=='food_grip'else None,grip_mode='tool_cylinder'if mode=='tool_cylinder'else None)['grip_wrist_local'],
+                maximum_angles=(.90,.55,.35)if mode=='tool_cylinder'else(.60,.45,.25))
             for channel in thumb['channels']:
                 name=side+'_thumb'+str(channel['number']);link=reference['names'][name]
                 if link in active: skipped.append(name);continue

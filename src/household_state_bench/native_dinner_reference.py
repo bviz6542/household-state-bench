@@ -25,7 +25,8 @@ def _execute(args):
         raise ValueError('Explicit versioned Dinner scenario required')
     soups=scenario_version=='v8'
     natural_motion=getattr(args,'human_motion_profile','legacy')=='natural_v9'
-    portion_cycle_seconds=8. if natural_motion else 6.
+    natural_portion=natural_motion and getattr(args,'portion_motion_profile','match_human')!='legacy'
+    portion_cycle_seconds=8. if natural_portion else 6.
     grounded=scenario_version in('v7','v8')
     interleaved=scenario_version in('v6','v7','v8')
     expanded=scenario_version in('v5','v6','v7','v8')
@@ -90,6 +91,7 @@ def _execute(args):
     handoff_records=[]
     portion_pose=None
     portion_approach_points=None
+    portion_facing_plans={}
     portion_records=[]
     tool_transition_records=[]
     natural_return_pause={}
@@ -384,7 +386,7 @@ def _execute(args):
         normal/=np.linalg.norm(normal[[0,2]])
         if np.dot(normal[[0,2]],(input_p-center)[[0,2]])<0:normal=-normal
         candidates={}
-        for radius in(.45,.6,.8,1.):
+        for radius in((.25,.35,.45,.6,.8,1.)if natural_motion else(.45,.6,.8,1.)):
             for angle in np.linspace(0.,2*math.pi,16,endpoint=False):
                 desired=center+np.asarray([radius*math.cos(angle),0.,radius*math.sin(angle)]);desired[1]=.18
                 point=np.asarray(sim.pathfinder.snap_point(mn.Vector3(desired)),dtype=float)
@@ -395,13 +397,15 @@ def _execute(args):
                 score=(float(worst),-float(np.dot((point-center)[[0,2]],normal[[0,2]])))
                 candidates[key]=(score,point)
         if not candidates:raise RuntimeError('No public serving stance candidates on actual native navmesh')
-        return [p for _,p in sorted(candidates.values(),key=lambda x:x[0])][:8]
+        return [p for _,p in sorted(candidates.values(),key=lambda x:x[0])][:(12 if natural_motion else 8)]
 
     stance_calibration=None
     if soups and getattr(args,'portion_stance_plan',None):
         stance_calibration=json.loads(Path(args.portion_stance_plan).read_text())
         if stance_calibration.get('schema')!='dinner_v8_native_portion_stance_calibration_v1'or set(stance_calibration['stances'])!=set(soup_bowls):
             raise RuntimeError('Invalid native serving stance calibration')
+        if natural_portion and not args.setup_only and stance_calibration.get('human_motion_profile')!='natural_v9':
+            raise RuntimeError('Natural serving needs its own validated stance; a legacy reach plan is insufficient')
         if np.linalg.norm(np.asarray(stance_calibration['pot_world_position'])-np.asarray(pot.translation))>1e-4:
             raise RuntimeError('Serving calibration pot geometry differs from this actual layout')
         for key in soup_bowls:
@@ -515,7 +519,7 @@ def _execute(args):
 
     pending_requests=[]
     def wash_pose(obj):
-        target=sink_p.copy();target[1]-=.06 if natural_motion else .12
+        target=sink_p.copy();target[1]-=.02 if natural_motion else .12
         width=max(float(obj.aabb.size()[0]),float(obj.aabb.size()[2]))
         if natural_motion:
             from .dinner_work_motion_v9 import set_supported_wash_pose
@@ -1002,10 +1006,18 @@ def _execute(args):
             locomotion.step(1,previous,current,dt,carrying=False)
             if portion_approach_points:return
             locomotion.stop(1,carrying=False)
-            if natural_motion and not face_transport_target(1,dict(held=False),
-                    (np.asarray(pot.translation,dtype=float)+np.asarray(objects[name].translation,dtype=float))*.5):return
-            select_tool_hand()
             if natural_motion:
+                facing=(np.asarray(pot.translation,dtype=float)+np.asarray(objects[name].translation,dtype=float))*.5
+                if not natural_portion:
+                    if name not in portion_facing_plans:
+                        from .dinner_portion_motion_v8 import plan_legacy_portion_facing
+                        portion_facing_plans[name]=plan_legacy_portion_facing(env,pot,objects[name],soup_object=pot_food.props[0][0])
+                        write('portion_facing_plans.json',portion_facing_plans)
+                    facing=np.asarray(portion_facing_plans[name]['reach_facing_target_world'],dtype=float)
+                if not face_transport_target(1,dict(held=False),facing,
+                        angular_tolerance=.025 if natural_portion else 1e-6):return
+            select_tool_hand()
+            if natural_portion:
                 from .dinner_work_motion_v9 import set_natural_portion_pose as set_ladle_portion_pose
             else:
                 from .dinner_portion_motion_v8 import set_ladle_portion_pose
@@ -1163,7 +1175,7 @@ def _execute(args):
             obj.translation=agent.ee_transform().translation
             obj.rotation=job['carry_rotation']
 
-    def face_transport_target(uid,job,target):
+    def face_transport_target(uid,job,target,angular_tolerance=.025):
         from .dinner_locomotion_v7 import bounded_heading,wrapped_angle
         agent=sim.agents_mgr[uid].articulated_agent
         before=np.asarray(agent.base_pos,dtype=float).copy();delta=np.asarray(target,dtype=float)-before
@@ -1171,7 +1183,7 @@ def _execute(args):
         agent.base_rot=bounded_heading(float(agent.base_rot),desired,dt,max_yaw_rate=math.pi/2);agent.update()
         if grounded:locomotion.step(uid,before,before,dt,carrying=job['held'])
         if job['held']:update_transport_hold(uid,job)
-        if abs(wrapped_angle(desired-float(agent.base_rot)))>.025:return False
+        if abs(wrapped_angle(desired-float(agent.base_rot)))>angular_tolerance:return False
         if grounded:locomotion.stop(uid,carrying=job['held'])
         if job['held']:update_transport_hold(uid,job)
         return True
@@ -1500,11 +1512,19 @@ def _execute(args):
 
     try:
         last_frame=frame(record=not args.setup_only);last_frame.save(out/'initial.png')
+        if getattr(args,'natural_portion_calibration',False):
+            from .dinner_portion_calibration_v9 import calibrate_natural_portion
+            result=calibrate_natural_portion(env,out,objects=objects,pot_food=pot_food,ladle=ladle,gm=tool_grasp,
+                select_tool_hand=select_tool_hand,restore_transport_hand=restore_transport_hand,
+                candidate_provider=portion_stance_candidates,soup_bowls=list(soup_bowls),max_native_seconds=args.seconds)
+            write('result.json',result)
+            return
         if getattr(args,'motion_showcase',False):
             from .dinner_motion_showcase_v9 import run_motion_showcase
             result=run_motion_showcase(env,out,objects=objects,stations=stations,cutting=cutting,pot_food=pot_food,
                 ladle=ladle,select_tool_hand=select_tool_hand,restore_transport_hand=restore_transport_hand,
-                place=place,portion_stance=portion_stance,max_native_seconds=args.seconds)
+                place=place,portion_stance=portion_stance,max_native_seconds=args.seconds,
+                selected_stage=getattr(args,'motion_showcase_stage','all'),portion_motion_profile=getattr(args,'portion_motion_profile','match_human'))
             write('result.json',result)
             return
         if args.setup_only:
@@ -1682,6 +1702,7 @@ def _execute(args):
                 prior_training='Supervised MLP head; backbone frozen; no RL or online optimizer updates')
         write('result.json',dict(status=status,success=workflow.success and supported,
             human_motion_profile=getattr(args,'human_motion_profile','legacy'),
+            portion_motion_profile='natural_v9'if natural_portion else'legacy',
             scenario_id='dinner_preparation_'+scenario_version,
             mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else'frozen_backbone_sft_head_native_evaluation'if head_mode else 'scripted_teacher_native_collection_no_model' if teacher_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
             workflow=workflow.snapshot(),world_time_seconds=float(sim.get_world_time()),final_native_on_dining_table=supports,

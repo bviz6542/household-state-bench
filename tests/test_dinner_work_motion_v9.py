@@ -1,5 +1,6 @@
 """V9 target/guard contracts; native anatomy and RGB quality need real probes."""
 import math
+from copy import deepcopy
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -50,6 +51,37 @@ class NaturalWorkGeometryTests(unittest.TestCase):
 
 
 class NaturalWorkGuardTests(unittest.TestCase):
+    def wash_audit(self,*,wrist_y=.92,elbow_y=1.03,palm_y=.88,missing_left=False):
+        wash=object.__new__(work.SupportedWashPose)
+        wash.pose=SimpleNamespace(human=object(),uid=1);wash.food=SimpleNamespace(translation=(0.,.88,0.),object_id=9)
+        wash.gm=SimpleNamespace(is_grasped=True,snap_idx=9);wash.targets=[(0.,.88,0.),(.1,.88,0.)]
+        wash.contact_specs={};wash.basin_y=.9;wash.phase='work';wash._sample_time=1.
+        wash.last_valid_work_audit=None;wash.release_audit=None;wash.env=object()
+        arms=dict(natural_arm_pose_valid=True,sides=[dict(side=side,wrist_world=[x,wrist_y,0.],elbow_world=[x,elbow_y,0.])
+            for side,x in(('left',0.),('right',.1))if not(missing_left and side=='left')],
+            attachment_targets=[dict(index=0,actual_world=[x,palm_y,0.])for x in(0.,.1)])
+        legacy=SimpleNamespace(_measure_hands=lambda human:wash.targets,_sim=lambda env:SimpleNamespace(get_world_time=lambda:1.))
+        def palm(human,side,**kwargs):return dict(mcp_world={'index':[0.,.89,0.]},grip_world=[0.,palm_y,0.])
+        with patch.object(work,'_legacy',return_value=legacy),patch('household_state_bench.dinner_arm_pose_v9.audit_natural_arms',return_value=deepcopy(arms)),patch('household_state_bench.dinner_arm_pose_v9.natural_palm_frame',side_effect=palm):
+            return wash.audit()
+
+    def test_actual_wash_wrist_or_elbow_below_rim_fails_despite_good_anatomy_and_palms(self):
+        passed=self.wash_audit()
+        self.assertTrue(passed['work_motion_valid']);self.assertTrue(passed['elbows_and_wrists_above_counter_rim'])
+        self.assertAlmostEqual(passed['minimum_elbow_wrist_rim_clearance_m'],.02)
+        self.assertEqual(set(passed['actual_mcp_world']),{'left','right'})
+        self.assertEqual(passed['palm_contact_rim_clearance_m'],[-.020000000000000018]*2)
+        for options in ({'wrist_y':.885},{'elbow_y':.905},{'missing_left':True}):
+            failed=self.wash_audit(**options)
+            self.assertTrue(failed['natural_arm_pose_valid']);self.assertTrue(failed['both_palm_contacts_inside_basin'])
+            self.assertFalse(failed['work_motion_valid']);self.assertFalse(failed['elbows_and_wrists_above_counter_rim'])
+        self.assertIn('not full capsule collision',passed['rim_guard_scope'])
+
+    def test_clear_wash_sleeves_cannot_replace_actual_palms_inside_basin(self):
+        failed=self.wash_audit(palm_y=.91)
+        self.assertTrue(failed['elbows_and_wrists_above_counter_rim']);self.assertFalse(failed['both_palm_contacts_inside_basin'])
+        self.assertFalse(failed['work_motion_valid'])
+
     def test_invalid_anatomy_cannot_keep_any_physical_work_guard_true(self):
         result = dict(chop_motion_valid=True,stir_motion_valid=True,portion_motion_valid=True,
                       geometry_and_grasp_valid=True,hand_target_distances_m=[.01,.02],target_hand_world=[[0,0,0],[1,0,0]])

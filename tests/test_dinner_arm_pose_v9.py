@@ -277,8 +277,32 @@ class NaturalArmsV9(unittest.TestCase):
         self.assertEqual(len([v for v in row['finger_channels']if 'thumb'in v['name']]),6)
         arm.refine_natural_arms(pose,targets,seed_joints=seed,finger_modes={0:'food_grip',1:'food_grip'},urdf_path=urdf,iterations=2)
         np.testing.assert_allclose(first,pose.joints,atol=1e-10)
-        for bad in (-.1,1.1,float('nan')):
+        for bad in (-.1,1.11,float('nan')):
             with self.assertRaises(ValueError):arm.natural_palm_frame(pose.human,grip_fraction=bad)
+    def test_explicit_cylinder_grip_is_absolute_bounded_and_preserves_default_food_and_arms(self):
+        pose=Pose();seed=list(pose.joints);urdf=pose.human.urdf();targets=self.targets(pose)
+        default=arm.natural_palm_frame(pose.human,'right',urdf_path=urdf)
+        food=arm.natural_palm_frame(pose.human,'right',urdf_path=urdf,grip_fraction=.8)
+        cylinder=arm.natural_palm_frame(pose.human,'right',urdf_path=urdf,grip_mode='tool_cylinder')
+        self.assertEqual((default['grip_middle_MCP_fraction'],default['grip_palmar_offset_m']),(.9,.012))
+        self.assertEqual((food['grip_middle_MCP_fraction'],food['grip_palmar_offset_m']),(.8,.012))
+        self.assertEqual((cylinder['grip_middle_MCP_fraction'],cylinder['grip_palmar_offset_m']),(1.02,.023))
+        self.assertFalse(cylinder['physical_finger_contact_validated'])
+        row=arm.refine_natural_arms(pose,targets,seed_joints=seed,finger_modes={0:'food_grip',1:'tool_cylinder'},urdf_path=urdf,iterations=2)
+        first=list(pose.joints);self.assertTrue(row['natural_arm_pose_valid'])
+        np.testing.assert_allclose([v['absolute_angle_radians']for v in row['finger_channels']if 'right_index'in v['name']],[.95,1.30,.75])
+        for side,caps in (('left',[.60,.45,.25]),('right',[.90,.55,.35])):
+            thumb=[v for v in row['finger_channels']if side+'_thumb'in v['name']]
+            self.assertEqual([v['maximum_angle_radians']for v in thumb],caps)
+            self.assertTrue(all(0<=v['absolute_angle_radians']<=v['maximum_angle_radians']for v in thumb))
+            for part in ('shoulder','elbow','wrist'):
+                start=pose.human.names[side+'_'+part]*4
+                self.assertEqual(first[start:start+4],seed[start:start+4])
+        arm.refine_natural_arms(pose,targets,seed_joints=seed,finger_modes={0:'food_grip',1:'tool_cylinder'},urdf_path=urdf,iterations=2)
+        np.testing.assert_allclose(first,pose.joints,atol=1e-10)
+        self.assertEqual(pose._v9_arm_reference['limits'],arm.ArmLimits())
+        for kwargs in ({'grip_fraction':1.11},{'palmar_offset_m':.036},{'grip_mode':'tool_cylinder','side':'left'}):
+            with self.assertRaises(ValueError):arm.natural_palm_frame(pose.human,**kwargs)
 
 
 if __name__=='__main__': unittest.main()

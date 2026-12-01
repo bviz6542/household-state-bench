@@ -36,12 +36,26 @@ def main():
     parser.add_argument('--wait-for-gpu0',action='store_true',help='Wait on the shared kernel lock before any native import or seed claim')
     parser.add_argument('--portion-stance-plan',help='Native-validated fixed-layout V8 human stance calibration JSON')
     parser.add_argument('--human-motion-profile',default='legacy',choices=['legacy','natural_v9'])
+    parser.add_argument('--portion-motion-profile',default='match_human',choices=['match_human','legacy'],
+                        help='A full revised-preparation reference can retain validated legacy serving motions')
     parser.add_argument('--motion-showcase',action='store_true',help='Operator-only bounded human motion engineering render, not a task trial')
+    parser.add_argument('--motion-showcase-stage',default='all',choices=['all','preparation','pickup_place','wash','chop','stir','portion'],
+                        help='Isolate one operator-only motion without replaying completed stages')
+    parser.add_argument('--natural-portion-calibration',action='store_true',
+                        help='Setup-only bounded native serving-stance calibration for natural_v9')
     args = parser.parse_args()
     if args.human_motion_profile!='legacy'and args.scenario_version!='v8':
         raise ValueError('Natural human motion currently binds the unchanged V8 task only')
+    if args.portion_motion_profile=='legacy'and(args.human_motion_profile!='natural_v9'or(args.setup_only and not(
+            args.motion_showcase and args.motion_showcase_stage=='portion'))):
+        raise ValueError('A serving-only legacy override needs a full revised reference or its isolated serving showcase')
     if args.motion_showcase and(not args.setup_only or args.human_motion_profile!='natural_v9' or args.tool_geometry_qa):
         raise ValueError('Showcase requires setup-only natural_v9 and separate tool geometry QA')
+    if args.motion_showcase_stage!='all'and not args.motion_showcase:
+        raise ValueError('A selected motion stage is an operator-only showcase option')
+    if args.natural_portion_calibration and(not args.setup_only or args.human_motion_profile!='natural_v9'
+            or args.motion_showcase or args.tool_geometry_qa or args.portion_stance_plan):
+        raise ValueError('Natural serving calibration needs a fresh setup-only natural_v9 run')
     if args.human_motion_profile=='natural_v9'and args.tool_geometry_qa:
         raise ValueError('Use motion-showcase for the natural profile; the legacy geometry calibration keeps its original timings')
     if args.tool_geometry_qa and not args.setup_only:
@@ -124,10 +138,13 @@ def main():
         v7_mechanics=None if args.scenario_version!='v7'else dict(require_serving_handoff=True,
             require_postcook_cleanup=True,rendered_liquid_contact_required=True,walking=True,visual_only_observation=True),
         v8_mechanics=None if args.scenario_version!='v8'else dict(serve_in_bowls=True,shared_postcook_tasks=True,
-            pot_stays_on_stove=True,portion_seconds_per_bowl=16. if args.human_motion_profile=='natural_v9'else 12.,scoops_per_bowl=2,initial_empty_bowls='serving_counter',
+            pot_stays_on_stove=True,portion_seconds_per_bowl=16. if args.human_motion_profile=='natural_v9'and args.portion_motion_profile!='legacy'else 12.,scoops_per_bowl=2,initial_empty_bowls='serving_counter',
             require_postcook_cleanup=True,rendered_liquid_contact_required=True,walking=True,visual_only_observation=True),
         setup_only=args.setup_only, bird_camera=args.bird_camera, stove_closeup_qa=args.stove_closeup_qa,
         tool_geometry_qa=args.tool_geometry_qa,human_motion_profile=args.human_motion_profile,motion_showcase=args.motion_showcase,
+        portion_motion_profile=args.portion_motion_profile,
+        motion_showcase_stage=args.motion_showcase_stage,
+        natural_portion_calibration=args.natural_portion_calibration,
         max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,
         pid=os.getpid(), implementation='scripted_current_gt_teacher_no_model'if args.robot_controller=='scripted_teacher'else'scripted_kinematic_native_reference',
         robot_controller=args.robot_controller,protocol_version=args.protocol_version,max_decisions=args.max_decisions,

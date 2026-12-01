@@ -9,7 +9,9 @@ from pathlib import Path
 
 
 def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
-                        select_tool_hand,restore_transport_hand,place,portion_stance,max_native_seconds=120.):
+                        select_tool_hand,restore_transport_hand,place,portion_stance,max_native_seconds=120.,selected_stage='all',
+                        portion_motion_profile='match_human'):
+    requested_stages=motion_stages(selected_stage)
     import numpy as np
     import magnum as mn
     import imageio
@@ -27,7 +29,8 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
     def save():
         (out/'human_motion_showcase.json').write_text(json.dumps(dict(
             mode='OPERATOR_STAGED_MOTION_AUTHORING_NOT_TASK_OR_MODEL',model_requests=0,training_steps=0,
-            explicit_setup_repositioning=True,frames=frames,stages=stages,records=records),indent=2))
+            explicit_setup_repositioning=True,requested_stages=list(requested_stages),portion_motion_profile=portion_motion_profile,
+            frames=frames,stages=stages,records=records),indent=2))
     def setup(target,stance=None,work_kind=None):
         nonlocal cameras
         if gm.is_grasped:gm.desnap(force=True)
@@ -101,7 +104,7 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
     food=objects['tomato_a'];knife=cutting.knife
     tool_rests=[(obj,mn.Matrix4(obj.transformation))for obj in(knife,ladle)]
     try:
-        for kind in ('pickup_place','wash','chop','stir','portion'):
+        for kind in requested_stages:
             row=dict(stage=kind,start_frame=frames);stages.append(row);active=None
             work_final=None
             try:
@@ -135,7 +138,7 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
                         if active.audit()['completed']:break
                     if not active.audit()['completed']:raise RuntimeError('Place did not complete real release gate')
                 elif kind=='wash':
-                    target=np.asarray(stations['sink']).copy();target[1]-=.06
+                    target=np.asarray(stations['sink']).copy();target[1]-=.02
                     setup(target);food.translation=mn.Vector3(target);gm.snap_to_obj(food.object_id,force=True)
                     active=set_supported_wash_pose(env,food,target,grasp_manager=gm,basin_counter_y=float(stations['sink'][1]))
                     hold(kind,active,3.,False)
@@ -154,8 +157,24 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
                     setup(stations['pot']);select_tool_hand();pot_food.set_filled(True,hot=False)
                     work_final=tool_work(kind,ladle,lambda:set_natural_stir_pose(env,objects['meal_pot'],ladle,float(sim.get_world_time()),gm,soup_object=pot_food.props[0][0],soup_radius=pot_food.radius),6.4)
                 else:
+                    pot_food.set_filled(True,hot=False);pot_food.update(frames)
                     bowl=objects['soup_bowl_1'];setup(stations['pot'],portion_stance('soup_bowl_1'));select_tool_hand()
-                    work_final=tool_work(kind,ladle,lambda:set_natural_portion_pose(env,objects['meal_pot'],ladle,bowl,float(sim.get_world_time()),gm,soup_object=pot_food.props[0][0],cycle_seconds=8.,cycles=2),16.1)
+                    midpoint=(np.asarray(objects['meal_pot'].translation)+np.asarray(bowl.translation))*.5
+                    delta=midpoint-np.asarray(human.base_pos);human.base_rot=math.atan2(-float(delta[2]),float(delta[0]));human.update()
+                    if portion_motion_profile=='legacy':
+                        from .dinner_portion_motion_v8 import set_ladle_portion_pose,plan_legacy_portion_facing
+                        facing=plan_legacy_portion_facing(env,objects['meal_pot'],bowl,soup_object=pot_food.props[0][0])
+                        (out/'portion_facing_plan.json').write_text(json.dumps(facing,indent=2))
+                        delta=np.asarray(facing['reach_facing_target_world'])-np.asarray(human.base_pos)
+                        human.base_rot=math.atan2(-float(delta[2]),float(delta[0]));human.update()
+                        factory=lambda:set_ladle_portion_pose(env,objects['meal_pot'],ladle,bowl,float(sim.get_world_time()),gm,
+                            soup_object=pot_food.props[0][0],cycle_seconds=6.,cycles=2)
+                        duration=12.1
+                    else:
+                        factory=lambda:set_natural_portion_pose(env,objects['meal_pot'],ladle,bowl,float(sim.get_world_time()),gm,
+                            soup_object=pot_food.props[0][0],cycle_seconds=8.,cycles=2)
+                        duration=16.1
+                    work_final=tool_work(kind,ladle,factory,duration)
                 row.update(status='RENDERED_REQUIRES_VISUAL_REVIEW',final=work_final if work_final is not None else None if active is None else active.audit(),
                     transition_final=None if active is None else active.audit())
             except Exception as error:
@@ -170,4 +189,14 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
         for visualizer in visualizers:visualizer.remove_dbv_agent()
         save()
     return dict(status='MOTION_ENGINEERING_RENDERED',human_motion_profile='natural_v9',task_trials=0,model_requests=0,frames=frames,
-                all_stages_rendered=all(r['status']=='RENDERED_REQUIRES_VISUAL_REVIEW'for r in stages))
+                requested_stages=list(requested_stages),
+                all_stages_rendered=len(requested_stages)==5 and all(r['status']=='RENDERED_REQUIRES_VISUAL_REVIEW'for r in stages),
+                all_requested_stages_rendered=all(r['status']=='RENDERED_REQUIRES_VISUAL_REVIEW'for r in stages))
+
+
+def motion_stages(selected_stage):
+    stages=('pickup_place','wash','chop','stir','portion')
+    if selected_stage=='all':return stages
+    if selected_stage=='preparation':return stages[:-1]
+    if selected_stage not in stages:raise ValueError('Unknown operator-only motion stage')
+    return (selected_stage,)

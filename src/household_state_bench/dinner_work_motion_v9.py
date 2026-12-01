@@ -6,7 +6,6 @@ New target geometry and bounded anatomical IK require native video inspection;
 these helpers are authored kinematics, not force/contact or fluid simulation.
 """
 from copy import deepcopy
-from dataclasses import fields
 import math
 
 from .dinner_cooking_motion import (
@@ -46,14 +45,48 @@ def natural_chop_geometry(food_position, actor_right, phase, *, palm_grip=PALM_G
     grip = _sub(edge, _matvec(rotation, _sub(KNIFE_EDGE_LOCAL, KNIFE_GRIP_LOCAL)))
     wrist_rotation = _matmul(rotation, _transpose(tool_in_wrist_rotation))
     wrist = _sub(grip, _matvec(wrist_rotation, palm_grip))
-    left = _add(_add(_add(food, _mul(right, -.060)), _mul(forward, -.040)), (0., .025, 0.))
+    left = _add(_add(_add(food, _mul(right, -.080)), _mul(forward, -.060)), (0., .025, 0.))
     return dict(left=left, right=wrist, wrist_rotation=wrist_rotation, edge=edge, grip=grip,
                 knife_rotation=rotation, lift=lift, blade_pitch_radians=CHOP_PITCH_RADIANS,
                 attachments=[dict(local_point=_add(palm_grip,_matvec(tool_in_wrist_rotation,_sub(KNIFE_EDGE_LOCAL,KNIFE_GRIP_LOCAL))),
                                   target_world=edge,weight=1.5,tolerance_m=.012)])
 
 
-def natural_ladle_geometry(bowl_world, actor_right, seed_wrist_rotation, *, tilt_radians=0., palm_grip=PALM_GRIP_WRIST_LOCAL,constrain_up=False):
+def _absolute_ladle_rotation(rotation, axis, world_tilt_radians):
+    """Smallest signed rotation about the authored axis with this world tilt."""
+    angle=float(world_tilt_radians)
+    if not math.isfinite(angle) or not 0 <= angle <= math.pi:
+        raise ValueError('Finite absolute ladle world tilt in zero-to-pi required')
+    up=_matvec(rotation,(0.,1.,0.));axis=_unit(axis)
+    base=math.acos(max(-1.,min(1.,up[1])))
+    if abs(angle-base)<1e-10:return rotation,0.,base
+    projection=sum(a*b for a,b in zip(axis,up));constant=axis[1]*projection
+    cosine=up[1]-constant;sine=_cross(axis,up)[1];radius=math.hypot(cosine,sine)
+    wanted=math.cos(angle)-constant
+    if radius<1e-12 or abs(wanted)>radius+1e-10:
+        raise ValueError('Absolute world tilt is unreachable about the authored ladle axis')
+    phase=math.atan2(sine,cosine);arc=math.acos(max(-1.,min(1.,wanted/radius)))
+    candidates=[]
+    for solution in (phase-arc,phase+arc):
+        signed=(solution+math.pi)%(2*math.pi)-math.pi
+        if abs(signed)<=math.radians(80)+1e-10:candidates.append(signed)
+    if not candidates:raise ValueError('Absolute world tilt needs more than the unchanged80-degree relative envelope')
+    relative=min(candidates,key=lambda value:(abs(value),value<0))
+    return _matmul(_axis_rotation(axis,relative),rotation),relative,base
+
+
+def portion_world_tilt_radians(neutral_world_radians, archived_relative_radians):
+    """Keep the neutral cup unchanged; map the old0..70 path to world65 peak."""
+    neutral=float(neutral_world_radians);relative=float(archived_relative_radians)
+    peak=math.radians(65.);old_peak=math.radians(70.)
+    if not math.isfinite(neutral) or not 0<=neutral<=peak+1e-10:
+        raise ValueError('Natural portion neutral cup already exceeds the authored65-degree world peak')
+    if not math.isfinite(relative) or not 0<=relative<=old_peak+1e-10:
+        raise ValueError('Archived portion phase tilt must remain within zero-to70 degrees')
+    return neutral+max(0.,peak-neutral)*min(1.,relative/old_peak)
+
+
+def natural_ladle_geometry(bowl_world, actor_right, seed_wrist_rotation, *, tilt_radians=0., palm_grip=PALM_GRIP_WRIST_LOCAL,constrain_up=False,world_tilt_radians=None):
     """Use the seed's handle twist, moving the grip toward the person's front."""
     bowl, right = _v3(bowl_world), _unit(actor_right)
     if not math.isfinite(tilt_radians) or not 0 <= tilt_radians <= math.radians(80):
@@ -64,7 +97,15 @@ def natural_ladle_geometry(bowl_world, actor_right, seed_wrist_rotation, *, tilt
     grip = _add(_add(bowl, horizontal), (0., math.sqrt(length*length-_norm(horizontal)**2), 0.))
     seed_tool = _matmul(seed_wrist_rotation, LADLE_IN_WRIST_ROTATION)
     rotation = _matmul(alignment_rotation(_matvec(seed_tool, BOWL_CENTER_LOCAL), _sub(bowl, grip)), seed_tool)
-    if tilt_radians:rotation = _matmul(_axis_rotation(right, tilt_radians), rotation)
+    absolute_receipt=None
+    if world_tilt_radians is not None:
+        if tilt_radians:raise ValueError('Choose relative or absolute ladle tilt, not both')
+        rotation,resolved,neutral=_absolute_ladle_rotation(rotation,right,world_tilt_radians)
+        actual=math.acos(max(-1.,min(1.,_matvec(rotation,(0.,1.,0.))[1])))
+        absolute_receipt=dict(neutral_world_tilt_radians=neutral,requested_world_tilt_radians=float(world_tilt_radians),
+            computed_target_world_tilt_radians=actual,resolved_relative_tilt_radians=resolved,
+            native_execution_measured=False)
+    elif tilt_radians:rotation = _matmul(_axis_rotation(right, tilt_radians), rotation)
     grip = _sub(bowl, _matvec(rotation, BOWL_CENTER_LOCAL))
     wrist_rotation = _matmul(rotation, _transpose(LADLE_IN_WRIST_ROTATION))
     attachments=[dict(local_point=_add(palm_grip,_matvec(LADLE_IN_WRIST_ROTATION,BOWL_CENTER_LOCAL)),target_world=bowl,weight=1.5,tolerance_m=.008)]
@@ -72,8 +113,43 @@ def natural_ladle_geometry(bowl_world, actor_right, seed_wrist_rotation, *, tilt
         marker=_add(BOWL_CENTER_LOCAL,(0.,.05,0.))
         attachments.append(dict(local_point=_add(palm_grip,_matvec(LADLE_IN_WRIST_ROTATION,marker)),
                                 target_world=_add(bowl,_matvec(rotation,(0.,.05,0.))),weight=1.0,tolerance_m=.012))
-    return dict(bowl=bowl, right=_sub(grip, _matvec(wrist_rotation, palm_grip)), grip=grip,
+    result=dict(bowl=bowl, right=_sub(grip, _matvec(wrist_rotation, palm_grip)), grip=grip,
                 wrist_rotation=wrist_rotation, ladle_rotation=rotation, tilt_radians=tilt_radians,attachments=attachments)
+    if absolute_receipt is not None:result['absolute_world_tilt']=absolute_receipt
+    return result
+
+
+def portion_reachability_precheck(human, geometries):
+    """Read actual native bones/active EEs; reject only a necessary bound fail."""
+    from .dinner_arm_pose_v9 import _names,_position
+    names=_names(human);rows=[];failures=[]
+    for hand,side in enumerate(('left','right')):
+        shoulder,elbow,wrist=(_position(human,names[side+'_'+part])for part in ('shoulder','elbow','wrist'))
+        upper=_norm(_sub(elbow,shoulder));lower=_norm(_sub(wrist,elbow))
+        active=_v3(human.ee_transform(hand).translation);offset=_norm(_sub(active,wrist))
+        # This is the existing IK hand tolerance, plus1mm numerical allowance.
+        # A target just outside bone reach may still be within that tolerance.
+        limit=upper+lower+offset+.055+.001;targets=[]
+        for index,geometry in enumerate(geometries):
+            target=_v3(geometry[side]);distance=_norm(_sub(target,shoulder));margin=limit-distance
+            targets.append(dict(index=index,target_world=list(target),distance_m=distance,margin_m=margin,passes=margin>=0.))
+        worst=min(targets,key=lambda item:item['margin_m'])
+        row=dict(side=side,shoulder_world=list(shoulder),elbow_world=list(elbow),wrist_world=list(wrist),
+            upper_arm_length_m=upper,forearm_length_m=lower,actual_wrist_to_active_EE_m=offset,
+            active_EE_link_id=int(human.params.ee_links[hand]),active_EE_link_name=human.sim_obj.get_link_name(human.params.ee_links[hand]),
+            existing_hand_tolerance_m=.055,numerical_allowance_m=.001,necessary_reach_limit_m=limit,
+            worst=worst,targets=targets)
+        rows.append(row)
+        if worst['margin_m']<0:failures.append(dict(side=side,**worst,necessary_reach_limit_m=limit))
+    receipt=dict(method='actual_named_native_bones_plus_actual_active_EE_offset_and_existing_hand_tolerance',
+        keyframe_count=len(geometries),all_targets_pass=not failures,sides=rows,
+        necessary_condition_only=True,anatomy_tool_or_contact_pass_not_implied=True,physics_steps=0)
+    if failures:
+        import json
+        error=RuntimeError('Natural portion reachability precheck failed: '+json.dumps(failures,separators=(',',':')))
+        error.reachability_receipt=receipt
+        raise error
+    return receipt
 
 
 def supported_wash_targets(food_position, actor_right, *, food_half_height=.035, hand_separation=.12):
@@ -278,7 +354,7 @@ def set_natural_chop_pose(env, targetobj, station, *, native_time_seconds, grasp
     try:
         if palm_grip_local is None:
             from .dinner_arm_pose_v9 import natural_palm_frame
-            palm_grip_local = _v3(natural_palm_frame(human,'right',urdf_path=pose._v9_urdf)['grip_wrist_local'])
+            palm_grip_local = _v3(natural_palm_frame(human,'right',urdf_path=pose._v9_urdf,grip_mode='tool_cylinder')['grip_wrist_local'])
         right = _v3(legacy._right_axis(human)); geometries = [natural_chop_geometry(position,right,i/keyframes,palm_grip=palm_grip_local) for i in range(keyframes)]
         from .dinner_arm_pose_v9 import refine_natural_arms
         first=geometries[0]
@@ -290,7 +366,7 @@ def set_natural_chop_pose(env, targetobj, station, *, native_time_seconds, grasp
         wrist_target=first['right'];calibration=[]
         for calibration_index in range(5):
             fit=refine_natural_arms(pose,[first['left'],wrist_target],seed_joints=sdk_seed,
-                finger_modes={0:'food_grip',1:'tool_grip'},urdf_path=pose._v9_urdf)
+                finger_modes={0:'food_grip',1:'tool_cylinder'},urdf_path=pose._v9_urdf)
             actual_rotation=_rotation_of(human.ee_transform(1))
             next_target=_sub(first['grip'],_matvec(actual_rotation,palm_grip_local))
             delta=_norm(_sub(next_target,wrist_target))
@@ -304,7 +380,7 @@ def set_natural_chop_pose(env, targetobj, station, *, native_time_seconds, grasp
         tool_rotation=_matmul(_transpose(_rotation_of(human.ee_transform(1))),geometries[0]['knife_rotation'])
         geometries=[natural_chop_geometry(position,right,i/keyframes,palm_grip=palm_grip_local,
                     tool_in_wrist_rotation=tool_rotation)for i in range(keyframes)]
-        frames,starts,receipts,references=_frames(pose,geometries,fingers={0:'food_grip',1:'tool_grip'},frozen_seed=sdk_seed)
+        frames,starts,receipts,references=_frames(pose,geometries,fingers={0:'food_grip',1:'tool_cylinder'},frozen_seed=sdk_seed)
         keep = _native_transform(tool_rotation,_sub(palm_grip_local,_matvec(tool_rotation,KNIFE_GRIP_LOCAL)))
         work = NaturalChopPose(env,pose,food,knife,grasp_manager,frames,starts,position,right,now,keep,
                                finger_channels=tuple(receipts[0].get('finger_channels',())),ik_receipts=receipts,period=period_seconds,palm_grip_local=palm_grip_local)
@@ -330,14 +406,14 @@ def set_natural_stir_pose(env, pot, ladle, native_time_seconds, grasp_manager, *
     try:
         if palm_grip_local is None:
             from .dinner_arm_pose_v9 import natural_palm_frame
-            palm_grip_local = _v3(natural_palm_frame(human,'right',urdf_path=pose._v9_urdf)['grip_wrist_local'])
+            palm_grip_local = _v3(natural_palm_frame(human,'right',urdf_path=pose._v9_urdf,grip_mode='tool_cylinder')['grip_wrist_local'])
         right = _v3(legacy._right_axis(human)); forward = _unit(_cross((0.,1.,0.),right))
         left = _add(_add(_add(center,_mul(right,-.17)),_mul(forward,-.07)),(0.,.035,0.))
         initial_bowl = _point(soup_world,immersed_bowl_target(0.,triangles,depth=immersion_depth))
         initial = natural_ladle_geometry(initial_bowl,right,_rotation_of(human.ee_transform(1)),palm_grip=palm_grip_local)
         _raw_seed(pose,[left,initial['right']]); seed_rotation = _rotation_of(human.ee_transform(1))
         geometries = [dict(natural_ladle_geometry(_point(soup_world,immersed_bowl_target(i/keyframes,triangles,depth=immersion_depth)),right,seed_rotation,palm_grip=palm_grip_local),left=left) for i in range(keyframes)]
-        frames,starts,receipts,references = _frames(pose,geometries,fingers={0:'support',1:'tool_grip'})
+        frames,starts,receipts,references = _frames(pose,geometries,fingers={0:'support',1:'tool_cylinder'})
         keep = _native_transform(LADLE_IN_WRIST_ROTATION,palm_grip_local)@ladle_frame.inverted()
         work = NaturalStirPose(env,pose,pot,ladle,soup,grasp_manager,frames,starts,left,right,now,keep,
             ladle_frame,soup_frame,triangles,dict(ladle=lr,soup=sr),finger_channels=tuple(receipts[0].get('finger_channels',())),
@@ -346,28 +422,66 @@ def set_natural_stir_pose(env, pot, ladle, native_time_seconds, grasp_manager, *
     except BaseException:pose.restore();raise
 
 
+def _portion_geometry_template(env,pot,ladle,bowl,native_time_seconds,grasp_manager,*,soup_object,human_uid,cycle_seconds,cycles):
+    """Read V8's Cartesian/layout data without its legacy IK or hidden facing."""
+    from .dinner_portion_motion_v8 import portion_grip_geometry
+    legacy=_legacy();sim=legacy._sim(env);human=legacy._human(sim,human_uid)
+    now=_clock_required(sim,native_time_seconds);portion_clock(0.,cycle_seconds=cycle_seconds,cycles=cycles)
+    if isinstance(bowl,(tuple,list)):raise ValueError('One actual serving bowl per portion work is required')
+    _tool_required(human,grasp_manager)
+    root_before=_matrix_snapshot(human.base_transformation)
+    position_before=_v3(human.base_pos)
+    pot,ladle,bowl,soup=(legacy._object(env,obj)for obj in(pot,ladle,bowl,soup_object))
+    native_ids=[int(obj.object_id)for obj in(pot,ladle,bowl,soup)]
+    transforms_before=[_matrix_snapshot(obj.transformation)for obj in(pot,ladle,bowl,soup)]
+    ladle_frame,lr=bind_native_drawable_frame(ladle);soup_frame,sr=bind_native_drawable_frame(soup)
+    bowl_frame,br=bind_native_drawable_frame(bowl)
+    opening,opening_receipt=_native_bowl_opening(bowl,bowl_frame)
+    triangles=soup_upper_triangles();soup_world=soup.transformation@soup_frame
+    dip=_point(soup_world,immersed_bowl_target(0.,triangles));targets=portion_key_targets(dip,opening)
+    center=_mul(_add(dip,opening),.5)
+    right=_v3(legacy._right_axis(human))  # Caller already faced the public work area.
+    left=_add(_add(center,_mul(right,-.18)),(0.,.055,0.))
+    initial=portion_grip_geometry(dip,right);reach_center=_mul(_add(left,initial['right']),.5)
+    if (_matrix_snapshot(human.base_transformation)!=root_before or _v3(human.base_pos)!=position_before
+            or float(sim.get_world_time())!=now or grasp_manager.is_grasped
+            or native_ids!=[int(obj.object_id)for obj in(pot,ladle,bowl,soup)]
+            or transforms_before!=[_matrix_snapshot(obj.transformation)for obj in(pot,ladle,bowl,soup)]):
+        raise RuntimeError('Geometry-only portion template mutated native root, objects, clock or grasp')
+    return dict(pot=pot,ladle=ladle,bowl=bowl,soup=soup,start_time=now,targets=targets,
+        left_target=left,actor_right=right,reach_center=reach_center,initial_right_target=initial['right'],
+        ladle_frame=ladle_frame,soup_frame=soup_frame,bowl_frame=bowl_frame,triangles=triangles,opening_world=opening,
+        frame_receipts=dict(ladle=lr,soup=sr,bowl=br,opening=opening_receipt,
+            preparation=dict(source='geometry_only_native_bindings_and_archived_Cartesian_knots_no_legacy_IK',
+                initial_human_base_position=list(position_before),reach_facing_target_world=list(reach_center),
+                left_target_world=list(left),initial_right_wrist_target_world=list(initial['right']),
+                actor_right_source='actual_current_caller_faced_native_root',hidden_facing_applied=False,
+                root_position_owned_by_caller=True,root_and_object_and_clock_mutated=False,physics_steps=0)))
+
+
 def set_natural_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manager,*,soup_object,human_uid=1,cycle_seconds=8.,cycles=2):
-    """Use V8's immutable two-cycle path and crossing guards with natural arms."""
-    from .dinner_portion_motion_v8 import set_ladle_portion_pose
+    """Use V8's Cartesian path and crossing guards, without its legacy IK."""
     from .dinner_arm_pose_v9 import natural_palm_frame
-    old = set_ladle_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manager,soup_object=soup_object,
-                                human_uid=human_uid,cycle_seconds=cycle_seconds,cycles=cycles)
-    old_pose=old.pose
-    center=old_pose.target
-    old_pose.restore()
-    pose=_prepare(env,center,human_uid,face_target=False)
+    data=_portion_geometry_template(env,pot,ladle,bowl,native_time_seconds,grasp_manager,soup_object=soup_object,
+        human_uid=human_uid,cycle_seconds=cycle_seconds,cycles=cycles)
+    left_target,actor_right=data['left_target'],data['actor_right']
+    pose=_prepare(env,data['reach_center'],human_uid,face_target=False)
     try:
-        # The old helper supplies Cartesian paths/drawable bindings only. Its
-        # optimized arms never become this skill's anatomical SDK reference.
-        _raw_seed(pose,[old.left_target,old.targets[0]['right']]); seed_rotation = _rotation_of(pose.human.ee_transform(1))
-        palm=_v3(natural_palm_frame(pose.human,'right',urdf_path=pose._v9_urdf)['grip_wrist_local'])
+        _raw_seed(pose,[left_target,data['initial_right_target']]); seed_rotation = _rotation_of(pose.human.ee_transform(1))
+        palm=_v3(natural_palm_frame(pose.human,'right',urdf_path=pose._v9_urdf,grip_mode='tool_cylinder')['grip_wrist_local'])
         dense=[]
-        for left,right_target in zip(old.targets,old.targets[1:]):
+        for left,right_target in zip(data['targets'],data['targets'][1:]):
             dense.extend((left,dict(phase=(left['phase']+right_target['phase'])/2,
                 bowl_world=tuple((a+b)/2 for a,b in zip(left['bowl_world'],right_target['bowl_world'])),
                 tilt_radians=(left['tilt_radians']+right_target['tilt_radians'])/2)))
-        dense.append(old.targets[-1])
-        geometries = [dict(natural_ladle_geometry(t['bowl_world'],old.actor_right,seed_rotation,tilt_radians=t['tilt_radians'],palm_grip=palm,constrain_up=True),left=old.left_target) for t in dense]
+        dense.append(data['targets'][-1])
+        def portion_geometries(rotation,palm_local):
+            neutral=natural_ladle_geometry(dense[0]['bowl_world'],actor_right,rotation,palm_grip=palm_local)
+            base_angle=math.acos(max(-1.,min(1.,_matvec(neutral['ladle_rotation'],(0.,1.,0.))[1])))
+            return [dict(natural_ladle_geometry(t['bowl_world'],actor_right,rotation,
+                world_tilt_radians=portion_world_tilt_radians(base_angle,t['tilt_radians']),
+                palm_grip=palm_local,constrain_up=True),left=left_target)for t in dense]
+        geometries=portion_geometries(seed_rotation,palm)
         def workspace_bounds(values):
             lower=tuple(min(g['right'][axis]for g in values)for axis in range(3))
             upper=tuple(max(g['right'][axis]for g in values)for axis in range(3))
@@ -380,16 +494,15 @@ def set_natural_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manage
         # the provisional human before every balanced-body SDK preparation.
         for calibration_index in range(2):
             pose.restore()
-            body_center=tuple((a+b)/2 for a,b in zip(old.left_target,neutral_right))
+            body_center=tuple((a+b)/2 for a,b in zip(left_target,neutral_right))
             pose=_prepare(env,body_center,human_uid,face_target=False)
-            neutral_sdk_seed=_raw_seed(pose,[old.left_target,neutral_right])
+            neutral_sdk_seed=_raw_seed(pose,[left_target,neutral_right])
             seed_rotation=_rotation_of(pose.human.ee_transform(1))
-            palm=_v3(natural_palm_frame(pose.human,'right',urdf_path=pose._v9_urdf)['grip_wrist_local'])
-            geometries=[dict(natural_ladle_geometry(t['bowl_world'],old.actor_right,seed_rotation,
-                tilt_radians=t['tilt_radians'],palm_grip=palm,constrain_up=True),left=old.left_target)for t in dense]
+            palm=_v3(natural_palm_frame(pose.human,'right',urdf_path=pose._v9_urdf,grip_mode='tool_cylinder')['grip_wrist_local'])
+            geometries=portion_geometries(seed_rotation,palm)
             bounds=workspace_bounds(geometries); center_delta=_norm(_sub(bounds[2],neutral_right))
             samples.append(dict(index=calibration_index,body_center_world=list(body_center),
-                requested_neutral_hand_world=[list(old.left_target),list(neutral_right)],
+                requested_neutral_hand_world=[list(left_target),list(neutral_right)],
                 actual_neutral_hand_world=[list(p)for p in _legacy()._measure_hands(pose.human)],
                 recomputed_right_wrist_bounds_world=[list(bounds[0]),list(bounds[1])],
                 recomputed_center_delta_m=center_delta,SDK_seed_correction=deepcopy(pose.details['SDK_shared_root_seed_correction'])))
@@ -400,7 +513,7 @@ def set_natural_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manage
             seed_source='original_SDK_reach_request_compensation_no_unconstrained_FK',
             provisional_right_wrist_bounds_world=[list(provisional_bounds[0]),list(provisional_bounds[1])],
             final_right_wrist_bounds_world=[list(bounds[0]),list(bounds[1])],
-            reference_right_wrist_world=list(neutral_right),left_support_world=list(old.left_target),
+            reference_right_wrist_world=list(neutral_right),left_support_world=list(left_target),
             final_workspace_center_world=list(bounds[2]),reference_to_final_center_m=center_delta,
             original_SDK_seed_joints=list(neutral_sdk_seed),actual_palm_grip_wrist_local=list(palm),
             actual_seed_wrist_rotation=[list(row)for row in seed_rotation],SDK_samples=samples,
@@ -408,9 +521,21 @@ def set_natural_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manage
             fixed_offset_columns=[list(c)for c in _matrix_snapshot(pose.offset)],
             reference_frozen_before_anatomical_optimization=True,anatomical_limits_unchanged=True,
             public_authored_skill_path_only=True,human_future_policy_used=False)
+        tilt_authoring=dict(method='neutral_world_angle_plus_phase_fraction_of_remaining_angle_to65_degrees',
+            authored_world_peak_degrees=65.,archived_relative_peak_degrees=70.,
+            neutral_world_angle_degrees=math.degrees(geometries[0]['absolute_world_tilt']['neutral_world_tilt_radians']),
+            targets=[dict(index=i,phase=t['phase'],archived_relative_degrees=math.degrees(t['tilt_radians']),
+                requested_world_degrees=math.degrees(g['absolute_world_tilt']['requested_world_tilt_radians']),
+                computed_target_world_degrees=math.degrees(g['absolute_world_tilt']['computed_target_world_tilt_radians']),
+                resolved_relative_degrees=math.degrees(g['absolute_world_tilt']['resolved_relative_tilt_radians']))for i,(t,g)in enumerate(zip(dense,geometries))],
+            actual_native_execution_measured=False,existing_physical_pour_guard_degrees=[40.,100.])
+        reachability=portion_reachability_precheck(pose.human,geometries)
         pose.details['neutral_workspace_reference']=deepcopy(neutral_reference)
-        frames,starts,receipts,references = _frames(pose,geometries,fingers={0:'support',1:'tool_grip'},frozen_seed=neutral_sdk_seed)
-        receipts=(dict(receipts[0],neutral_workspace_reference=deepcopy(neutral_reference)),)+receipts[1:]
+        pose.details['portion_world_tilt_authoring']=deepcopy(tilt_authoring)
+        pose.details['portion_reachability_precheck']=deepcopy(reachability)
+        frames,starts,receipts,references = _frames(pose,geometries,fingers={0:'support',1:'tool_cylinder'},frozen_seed=neutral_sdk_seed)
+        receipts=(dict(receipts[0],neutral_workspace_reference=deepcopy(neutral_reference),
+            portion_world_tilt_authoring=deepcopy(tilt_authoring),portion_reachability_precheck=deepcopy(reachability)),)+receipts[1:]
         if _norm(_sub(geometries[0]['right'],geometries[-1]['right']))<1e-8:
             # Identical Cartesian start/end of the two-cycle skill must also
             # share an identical native pose, avoiding a redundant-IK branch
@@ -418,15 +543,23 @@ def set_natural_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manage
             frames=frames[:-1]+frames[:1]
             receipts=receipts[:-1]+(dict(receipts[0],closed_cycle_reuses_first_native_pose=True),)
             references[-1]=deepcopy(references[0])
-        arguments = {field.name:getattr(old,field.name) for field in fields(LadlePortionPose) if field.init}
-        arguments.update(pose=pose,keyframes=frames,spherical_starts=starts,ik_receipts=receipts,
+        arguments=dict(env=env,pose=pose,pot=data['pot'],ladle=data['ladle'],bowl=data['bowl'],soup=data['soup'],
+            grasp_manager=grasp_manager,start_time=data['start_time'],left_target=left_target,actor_right=actor_right,
+            ladle_frame=data['ladle_frame'],soup_frame=data['soup_frame'],bowl_frame=data['bowl_frame'],
+            triangles=data['triangles'],opening_world=data['opening_world'],cycle_seconds=cycle_seconds,cycles=cycles,
+            keyframes=frames,spherical_starts=starts,ik_receipts=receipts,
             finger_channels=tuple(receipts[0].get('finger_channels',())),targets=tuple(dict(t,right=g['right'],attachments=g['attachments'])for t,g in zip(dense,geometries)),
             key_phases=tuple(t['phase']for t in dense))
-        arguments.update(palm_grip_local=palm,keep_transform=_native_transform(LADLE_IN_WRIST_ROTATION,palm)@old.ladle_frame.inverted(),
+        arguments.update(palm_grip_local=palm,keep_transform=_native_transform(LADLE_IN_WRIST_ROTATION,palm)@data['ladle_frame'].inverted(),
                          fixed_base=_matrix_snapshot(pose.base),fixed_offset=_matrix_snapshot(pose.offset),
-                         frame_receipts=dict(old.frame_receipts,neutral_workspace_reference=deepcopy(neutral_reference)))
+                         frame_receipts=dict(data['frame_receipts'],neutral_workspace_reference=deepcopy(neutral_reference),
+                             portion_world_tilt_authoring=deepcopy(tilt_authoring),portion_reachability_precheck=deepcopy(reachability)))
+        if abs(float(pose._v9_sim.get_world_time())-data['start_time'])>1e-7:
+            raise RuntimeError('Natural portion preparation advanced or mismatched native time')
         work=_install(NaturalPortionPose(**arguments),references,receipts,seed_rotation=seed_rotation)
         work.neutral_workspace_reference=deepcopy(neutral_reference)
+        work.portion_world_tilt_authoring=deepcopy(tilt_authoring)
+        work.portion_reachability_precheck=deepcopy(reachability)
         return work
     except BaseException:pose.restore();raise
 
@@ -517,14 +650,30 @@ class SupportedWashPose:
         self.phase='return';return self
 
     def audit(self):
-        from .dinner_arm_pose_v9 import audit_natural_arms
+        from .dinner_arm_pose_v9 import audit_natural_arms,natural_palm_frame
         actual = [_v3(p)for p in _legacy()._measure_hands(self.pose.human)]; food = _v3(self.food.translation)
         arms = audit_natural_arms(self.pose,hand_targets=self.targets,attachment_targets=self.contact_specs)
         errors = [_norm(_sub(p,t))for p,t in zip(actual,self.targets)]
         held = bool(self.gm.is_grasped and self.gm.snap_idx==self.food.object_id)
         palms=[row['actual_world']for row in arms['attachment_targets']if row['index']==0]
         in_basin=len(palms)==2 and all(p[1]<self.basin_y for p in palms)
-        valid = arms.get('natural_arm_pose_valid')is True and held and max(errors)<.08 and in_basin
+        # A valid centerline/anatomy envelope alone does not stop the sleeve
+        # entering the counter. Keep actual wrists/cuffs AND elbows above the
+        # rim while measured palm contacts remain inside the shallow basin.
+        named={row['side']:row for row in arms.get('sides',[])if row.get('side')in('left','right')}
+        rim_rows=[]
+        for side in ('left','right'):
+            row=named.get(side,{})
+            for part in ('elbow','wrist'):
+                point=row.get(part+'_world')
+                clearance=None if point is None else float(point[1])-self.basin_y
+                rim_rows.append(dict(side=side,part=part,actual_world=point,clearance_m=clearance,
+                    clear=bool(clearance is not None and math.isfinite(clearance)and clearance>=.01)))
+        rim_clear=all(row['clear']for row in rim_rows)
+        minimum=min((row['clearance_m']for row in rim_rows if row['clearance_m']is not None),default=None)
+        palm_frames={side:natural_palm_frame(self.pose.human,side,grip_fraction=.8,
+            urdf_path=getattr(self.pose,'_v9_urdf',None))for side in('left','right')}
+        valid = arms.get('natural_arm_pose_valid')is True and held and max(errors)<.08 and in_basin and rim_clear
         valid=valid and self.work_active
         return dict(mode='natural_bimanual_side_grip_wash_v9',human_uid=self.pose.uid,
             actual_hand_world=[list(p)for p in actual],target_hand_world=[list(p)for p in self.targets],
@@ -532,6 +681,13 @@ class SupportedWashPose:
             food_native_id=int(self.food.object_id),human_holds_food=held,work_motion_valid=valid,
             hands_below_food=[p[1]<food[1]for p in actual],hands_below_counter_surface=[p[1]<self.basin_y for p in actual],
             actual_palm_contact_world=palms,both_palm_contacts_inside_basin=in_basin,
+            counter_rim_y=self.basin_y,required_elbow_wrist_rim_clearance_m=.01,
+            actual_elbow_wrist_rim_clearance=rim_rows,minimum_elbow_wrist_rim_clearance_m=minimum,
+            elbows_and_wrists_above_counter_rim=rim_clear,
+            actual_mcp_world={side:frame['mcp_world']for side,frame in palm_frames.items()},
+            actual_measured_palm_world={side:frame['grip_world']for side,frame in palm_frames.items()},
+            palm_contact_rim_clearance_m=[float(point[1])-self.basin_y for point in palms],
+            rim_guard_scope='Named elbow/wrist center height and measured palm points; not full capsule collision or skin visibility',
             natural_arms=arms,natural_arm_pose_valid=arms.get('natural_arm_pose_valid')is True and self.work_active,
             native_time_seconds=self._sample_time,native_clock_matches_sample=abs(float(_legacy()._sim(self.env).get_world_time())-self._sample_time)<.01,
             phase=self.phase,work_active=self.work_active,return_complete=self.return_complete,

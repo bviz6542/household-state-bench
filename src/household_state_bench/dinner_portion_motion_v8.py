@@ -314,8 +314,52 @@ class LadlePortionPose:
         self.pose.restore()
 
 
+def plan_legacy_portion_facing(env,pot,bowl,*,soup_object,human_uid=1):
+    """Plan the original second facing target; restore every temporary SDK pose."""
+    legacy=_legacy();sim=legacy._sim(env);human=legacy._human(sim,human_uid)
+    clock=float(sim.get_world_time());root=_matrix_snapshot(human.base_transformation)
+    offset=_matrix_snapshot(human.offset_transform);joints=tuple(float(v)for v in human.sim_obj.joint_positions)
+    managers=tuple(sim.agents_mgr[human_uid].grasp_mgrs)
+    grasp_before=tuple((bool(g.is_grasped),g.snap_idx,int(g.ee_index))for g in managers)
+    pot,bowl,soup=(legacy._object(env,obj)for obj in(pot,bowl,soup_object))
+    objects=(pot,bowl,soup);identities=tuple(int(obj.object_id)for obj in objects)
+    transforms=tuple(_matrix_snapshot(obj.transformation)for obj in objects)
+    soup_frame,soup_receipt=bind_native_drawable_frame(soup);bowl_frame,bowl_receipt=bind_native_drawable_frame(bowl)
+    opening,opening_receipt=_native_bowl_opening(bowl,bowl_frame)
+    triangles=soup_upper_triangles();dip=_point(soup.transformation@soup_frame,immersed_bowl_target(0.,triangles))
+    center=_mul(_add(dip,opening),.5);provisional=None
+    try:
+        provisional=legacy.set_human_work_pose(env,center,human_uid=human_uid,face_target=True,allow_manual_fallback=False)
+        right=_v3(legacy._right_axis(human))
+    finally:
+        if provisional is not None:provisional.restore()
+    root_after=_matrix_snapshot(human.base_transformation);offset_after=_matrix_snapshot(human.offset_transform)
+    root_error=max(abs(a-b)for ac,bc in zip(root,root_after)for a,b in zip(ac,bc))
+    offset_error=max(abs(a-b)for ac,bc in zip(offset,offset_after)for a,b in zip(ac,bc))
+    joint_after=tuple(float(v)for v in human.sim_obj.joint_positions)
+    joint_error=float('inf')if len(joints)!=len(joint_after)else max([abs(a-b)for a,b in zip(joints,joint_after)]+[0.])
+    clock_delta=float(sim.get_world_time())-clock
+    object_error=max(abs(a-b)for before,obj in zip(transforms,objects)for ac,bc in zip(before,_matrix_snapshot(obj.transformation))for a,b in zip(ac,bc))
+    grasp_after=tuple((bool(g.is_grasped),g.snap_idx,int(g.ee_index))for g in managers)
+    if (max(root_error,offset_error,joint_error,object_error)>1e-6 or abs(clock_delta)>1e-7
+            or identities!=tuple(int(obj.object_id)for obj in objects)or grasp_after!=grasp_before):
+        raise RuntimeError('Legacy portion facing plan did not restore native root/pose/objects/clock/grasp: '+str(
+            dict(root_error=root_error,offset_error=offset_error,joint_error=joint_error,object_error=object_error,clock_delta=clock_delta)))
+    left=_add(_add(center,_mul(right,-.18)),(0.,.055,0.))
+    initial=portion_grip_geometry(dip,right);reach_center=_mul(_add(left,initial['right']),.5)
+    return dict(reach_facing_target_world=list(reach_center),target_world=list(reach_center),reach_center_world=list(reach_center),center_world=list(center),
+        actor_right_world=list(right),dip_world=list(dip),opening_world=list(opening),left_target_world=list(left),
+        initial_right_wrist_target_world=list(initial['right']),
+        receipt=dict(scope='paused_original_SDK_facing_plan_not_timed_work_or_IK_trajectory',
+            native_time_seconds=clock,native_clock_delta_seconds=clock_delta,root_restoration_max_matrix_error=root_error,
+            offset_restoration_error=offset_error,joint_restoration_error=joint_error,object_restoration_error=object_error,
+            original_root_columns=[list(c)for c in root],temporary_pose_restored=True,grasp_state_unchanged=True,
+            caller_must_bounded_face_target=True,legacy37_keyframe_IK_called=False,physics_steps=0,
+            native_ids=list(identities),soup_binding=soup_receipt,bowl_binding=bowl_receipt,opening_binding=opening_receipt))
+
+
 def set_ladle_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manager,*,soup_object,
-                          human_uid=1,cycle_seconds=6.,cycles=2):
+                          human_uid=1,cycle_seconds=6.,cycles=2,face_target=True):
     """One bowl, two scoops. Snap empty right EE1 with returned keep_transform."""
     import magnum as mn
     legacy=_legacy();sim=legacy._sim(env);human=legacy._human(sim,human_uid)
@@ -332,7 +376,7 @@ def set_ladle_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manager,
     dip=_point(soup_world,immersed_bowl_target(0.,triangles))
     targets=portion_key_targets(dip,opening)
     center=_mul(_add(dip,opening),.5)
-    provisional=legacy.set_human_work_pose(env,center,human_uid=human_uid,face_target=True,allow_manual_fallback=False)
+    provisional=legacy.set_human_work_pose(env,center,human_uid=human_uid,face_target=face_target,allow_manual_fallback=False)
     right=_v3(legacy._right_axis(human));provisional.restore()
     left=_add(_add(center,_mul(right,-.18)),(0.,.055,0.))
     initial=portion_grip_geometry(dip,right);first=None
@@ -342,7 +386,7 @@ def set_ladle_portion_pose(env,pot,ladle,bowl,native_time_seconds,grasp_manager,
     reach_center=_mul(_add(left,initial['right']),.5)
     initial_base_position=_v3(human.base_pos)
     try:
-        first=legacy._merge_pose(env,reach_center,[left,initial['right']],human_uid=human_uid,face_target=True,correction_rounds=4)
+        first=legacy._merge_pose(env,reach_center,[left,initial['right']],human_uid=human_uid,face_target=face_target,correction_rounds=4)
         fixed_base=_matrix_snapshot(first.base);fixed_offset=_matrix_snapshot(first.offset)
         frames=[];receipts=[];geometries=[];fingers=[]
         for key_index,target in enumerate(targets):

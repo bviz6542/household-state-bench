@@ -10,7 +10,7 @@ from .hygiene_reference_plan import REFERENCE_SOURCES, _external_inputs
 from .hygiene_provisional_layout import DATA_FILES, META_SHA, LAUNCH_SHA, PREDICATE_SHA
 from .hygiene_workflow import POLICIES
 from .hygiene_task_driver import MOTOR_PROFILE
-from .hygiene_task_world import CLOCK_PROFILE
+from .hygiene_task_world import CLOCK_PROFILE,CAMERA_PROFILE
 from .hygiene_human_reach_v4 import HUMAN_REACH_PROFILE
 
 GPU_UUID='GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
@@ -38,6 +38,7 @@ def validate(repo,plan_path,digest):
     if p.get('motor_profile')!=MOTOR_PROFILE:raise ValueError('Explicit one-projection v2 motor profile required')
     if p.get('clock_profile')!=CLOCK_PROFILE:raise ValueError('Explicit measured-native-interval v3 clock profile required')
     if p.get('human_reach_profile')!=HUMAN_REACH_PROFILE:raise ValueError('Explicit native authored reach seed v4 required')
+    if p.get('camera_profile')!=CAMERA_PROFILE:raise ValueError('Both arms require explicit current-geometry camera selection v4')
     if p.get('mode') not in ('reference','qwen') or p.get('physical_gpu')!=0 or p.get('gpu_uuid')!=GPU_UUID:raise ValueError('Mode / physical GPU0 UUID differs')
     if p.get('private_policy') not in POLICIES or p.get('observation_condition') not in ('identity_captioned','raw_vision'):raise ValueError('Frozen human policy/current-only observation condition required')
     for key in ('seed','control_budget','model_choice_budget'):

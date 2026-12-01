@@ -14,7 +14,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from household_state_bench.hygiene_task_world import HygieneTaskWorld,hypothesis_anchor,numeric_json,approach_offsets,needs_failure_frame,measured_native_interval,measured_frame_timeline
+from household_state_bench.hygiene_task_world import HygieneTaskWorld,hypothesis_anchor,numeric_json,approach_offsets,needs_failure_frame,measured_native_interval,measured_frame_timeline,camera_ray_clear
 from household_state_bench.hygiene_task_driver import GRAMMAR,model_sample,HygieneTaskDriver,projected_approach_record,MOTOR_PROFILE
 from household_state_bench.hygiene_task_plan import SOURCES
 from household_state_bench.hygiene_workflow import HygieneWorkflow,ITEMS
@@ -33,6 +33,12 @@ def fixture_folder():
 
 
 class TaskBoundaries(unittest.TestCase):
+    def test_v4_current_camera_ray_rejects_wall_but_not_target_actor(self):
+        self.assertTrue(camera_ray_clear(2.,[dict(object_id=42,ray_distance=.3)],{42}))
+        self.assertFalse(camera_ray_clear(2.,[dict(object_id=99,ray_distance=.3)],{42}))
+        self.assertTrue(camera_ray_clear(2.,[dict(object_id=99,ray_distance=2.2)],{42}))
+        self.assertFalse(camera_ray_clear(0.,[],{42}))
+
     def test_v4_one_native_seed_preserves_same_transfer_target_and_api(self):
         import numpy as np
         actual=np.asarray([[0.,0.,0.],[.1,0.,0.],[0.,.1,0.]])

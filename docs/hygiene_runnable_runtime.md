@@ -52,6 +52,15 @@ Original 2.5cm hand/target and visual-foot/floor gates remain. These are authore
 kinematic motions, with force, skin contact, anatomical safety and foot planting
 unvalidated. Both policy arms must pin this same new profile with a fresh case.
 
+Camera profile `hygiene_current_geometry_fixed_candidates_v4` supplies a
+task-local current-native ray callback to the unchanged shared fixed candidate
+selector, using the existing exercise rule. Hits on the current target actor
+are excluded; an intervening current wall/fixture rejects that candidate.
+Selected candidates, all attempts and raw ray checks are recorded. It does not
+change actors/objects, use future state or annotate hidden GT. If every fixed
+candidate is obstructed, the selector's honest blocked-fallback flag remains;
+ray clearance is not a claim that every face/tool pixel is unobstructed.
+
 Reference mode uses the existing adaptive human and robot heuristic. Qwen mode
 replaces only the robot choice. Both execute actual navigation, bounded FK,
 no-force same-ID native acquisition, measured fixed EE attachment and release

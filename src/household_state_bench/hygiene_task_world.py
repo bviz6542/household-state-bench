@@ -20,6 +20,16 @@ from .native_mesh_frames import native_rows, rigid_inverse
 
 PROFILE = 'hygiene_task_geometry_hypothesis_v1'
 CLOCK_PROFILE = 'hygiene_measured_native_intervals_v3'
+CAMERA_PROFILE = 'hygiene_current_geometry_fixed_candidates_v4'
+
+
+def camera_ray_clear(distance,hits,allowed_ids):
+    if not math.isfinite(float(distance)) or distance<1e-8:return False
+    for hit in hits:
+        ray_distance=float(hit['ray_distance'])
+        if not math.isfinite(ray_distance):raise RuntimeError('Nonfinite actual camera obstruction distance')
+        if ray_distance<distance-.10 and int(hit['object_id']) not in allowed_ids:return False
+    return True
 
 
 def measured_native_interval(before,after,requested):
@@ -123,7 +133,7 @@ class HygieneTaskWorld(HygieneWorld):
         self.repo,self.out=Path(repo).resolve(),Path(out).resolve();self.out.mkdir(parents=True,exist_ok=False)
         self.np,self.mn,self.hs=np,mn,hs;self.plan=plan;self.profile=PROFILE
         self.tick,self.dt,self.events,self.visualizers=0,.1,[],{}
-        self.native_intervals=[];self.native_clock_log=None
+        self.native_intervals=[];self.native_clock_log=None;self.camera_ray_log=None
         self.items,self.fixtures,self.region,self.frame_bindings,self.frame_diagnostics={},{},{},{},{}
         self.authored_sources={};self.writer=None;self.frame_log=None;self.frame_rows=[];self.frame_count=0
         self.flow=None;self.public_robot_feedback=[];self.component=False
@@ -284,9 +294,24 @@ class HygieneTaskWorld(HygieneWorld):
         labels += [dict(key=k,label=k,world_point=v['anchor'].tolist()) for k,v in self.region.items()]
         labels += [dict(key=k,label=k,world_point=list(self.actor(uid).base_pos)) for uid,k in ((0,'robot'),(1,'human'))]
         target=self.head_point().tolist() if hasattr(self,'head_link') else (self.np.asarray(self.actor(1).base_pos)+[0,1.3,0]).tolist()
-        views=capture_native_views(self.sim,robot=actor(0),human=actor(1),overhead=overhead,labels=labels,human_work_target=target,visualizers=self.visualizers)
+        ray_records=[]
+        def clear(eye,aim,actor_name):
+            delta=self.np.asarray(aim,dtype=float)-self.np.asarray(eye,dtype=float);distance=float(self.np.linalg.norm(delta))
+            own=self.actor(0 if actor_name=='robot' else 1).sim_obj
+            allowed={int(own.object_id)}|{int(x) for x in getattr(own,'link_object_ids',{})}
+            if distance<1e-8:return False
+            hits=self.sim.cast_ray(self.hs.geo.Ray(self.mn.Vector3(eye),self.mn.Vector3(delta/distance))).hits
+            raw=[dict(object_id=int(h.object_id),ray_distance=float(h.ray_distance)) for h in hits]
+            accepted=camera_ray_clear(distance,raw,allowed)
+            ray_records.append(dict(actor=actor_name,eye=list(eye),target=list(aim),ray_length_m=distance,
+                current_actor_allowed_ids=sorted(allowed),hits=raw,clear=accepted))
+            return accepted
+        views=capture_native_views(self.sim,robot=actor(0),human=actor(1),overhead=overhead,labels=labels,human_work_target=target,visualizers=self.visualizers,occlusion_test=clear)
         self.visualizers=views['visualizers']
         if float(self.sim.get_world_time())!=before:raise RuntimeError('Capture changed native time')
+        if self.camera_ray_log is None:self.camera_ray_log=(self.out/'camera_visibility_rays.jsonl').open('x',encoding='utf-8')
+        self.camera_ray_log.write(json.dumps(numeric_json(dict(tick=self.tick,native_time_seconds=before,camera_profile=CAMERA_PROFILE,
+            selected={k:dict(candidate=v.get('candidate'),clear=v.get('clear'),visibility_attempts=v.get('visibility_attempts')) for k,v in views['cameras'].items()},checks=ray_records)))+'\n');self.camera_ray_log.flush()
         current=dict(tick=self.tick,native_time_seconds=before,robot_action=action,human_action=phase or 'observed idle',captions=[])
         folder=self.out/'inputs'/('%06d'%self.tick);raw=export_inputs(folder,views,current,condition=self.plan['observation_condition'])
         viewer=copy.deepcopy(current);viewer['captions']=['Authored kinematic care motion; no fluid/skin/oral/force proof.',
@@ -300,7 +325,7 @@ class HygieneTaskWorld(HygieneWorld):
 
     def close(self):
         errors=[]
-        for name in ('writer','frame_log','native_clock_log'):
+        for name in ('writer','frame_log','native_clock_log','camera_ray_log'):
             try:
                 value=getattr(self,name,None)
                 if value is not None:value.close()

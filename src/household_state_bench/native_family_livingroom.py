@@ -20,14 +20,54 @@ from .native_family_world import FamilyWorld
 from .native_family_reference import FamilyReference
 from .family_workflow import BAG_MEMBERS
 from .family_livingroom_config import PACK_SECONDS,PACK_VISIBLE_HOLD_SECONDS,PACK_LOWER_SECONDS,FINISH_SECONDS,TRANSPORT_PUTDOWN_SECONDS,pack_visual_phase,timing_config
-from .native_family_livingroom_putdown import PROFILE as HUMAN_TABLE_PUTDOWN_PROFILE,WALK_PROFILE as HUMAN_WALK_PROFILE
+from .native_family_livingroom_putdown import PROFILE as HUMAN_TABLE_PUTDOWN_PROFILE,WALK_PROFILE as HUMAN_WALK_PROFILE,HumanHeldTablePutdown
 
-VERSION='family_livingroom_table10_r12_absolute_authored_human_walk'
+VERSION='family_livingroom_table10_r15_reach_bounded_table_access'
 GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
 GRASP_PROFILE='PROPS12_VISUAL_AABB_TOP_CENTER_BAGS4_ORIGINAL_70_PERCENT'
 PACK_START_PROFILE='KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH'
+HUMAN_TABLE_ACCESS_PROFILE='R15_NECESSARY_CHAIN_GUARDED_REAL_WALK_TABLE_ACCESS'
 STATIC_POSE_TOLERANCE=1e-5
 LAYOUT='benchmark/scenarios/family_travel_livingroom_v3/layout.json'
+
+
+def load_human_table_reach_model(path):
+    """Exact unchanged URDF serial-chain necessary bound, not a pose planner."""
+    import xml.etree.ElementTree as ET
+    path=Path(path);document=ET.parse(path).getroot();names=('spine1','spine2','spine3','left_collar','left_shoulder','left_elbow','left_wrist','left_index1')
+    parents=('pelvis',)+names[:-1];rows=[]
+    for name,parent in zip(names,parents):
+        joint=document.find("joint[@name='"+name+"']")
+        if joint is None or joint.find('parent').get('link')!=parent or joint.find('child').get('link')!=name:raise ValueError('Exact native humanoid torso/left-hand chain required')
+        origin=joint.find('origin');xyz=[float(v) for v in origin.get('xyz').split()];rpy=[float(v) for v in origin.get('rpy','0 0 0').split()]
+        if len(xyz)!=3 or len(rpy)!=3 or not all(math.isfinite(v) for v in xyz+rpy) or any(abs(v)>1e-12 for v in rpy):raise ValueError('Finite unrotated original native joint origins required')
+        rows.append(dict(name=name,origin=xyz,length_m=math.sqrt(sum(v*v for v in xyz))))
+    radius=sum(r['length_m'] for r in rows[1:]);spine=rows[0]['origin']
+    return dict(urdf_path=str(path),urdf_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),spine1_origin=spine,
+        spine1_horizontal_radius=math.hypot(spine[0],spine[2]),chain_radius_m=radius,base_offset_y=-.9,segments=rows[1:],necessary_not_sufficient=True)
+
+
+def optimistic_human_table_reach(model,candidate,target_hand):
+    p,e=[tuple(float(v) for v in a) for a in (candidate,target_hand)]
+    if any(len(a)!=3 or not all(math.isfinite(v) for v in a) for a in (p,e)):raise ValueError('Finite native candidate and fixed hand target required')
+    horizontal=math.hypot(e[0]-p[0],e[2]-p[2]);best_horizontal=max(horizontal-model['spine1_horizontal_radius'],0.)
+    spine_y=p[1]-model['base_offset_y']+model['spine1_origin'][1];required=math.hypot(best_horizontal,e[1]-spine_y)
+    return dict(accepted=required<=model['chain_radius_m'],candidate=list(p),target_hand=list(e),optimistic_required_m=required,
+        chain_radius_m=model['chain_radius_m'],spine_horizontal_radius_m=model['spine1_horizontal_radius'],optimistic_spine_y=spine_y,
+        rule='Yaw-independent necessary serial-chain distance; no pose/FK query, not sufficiency',planning_margin_m=0.)
+
+
+class HumanTableAccessPutdown(HumanHeldTablePutdown):
+    def _plan_lower(self):
+        w,np=self.w,self.w.np;model=self.ref.human_table_reach_model();root=np.asarray(self.human.sim_obj.transformation)
+        target_hand=(self.target@np.linalg.inv(self.attachment))[:3,3];pivot=(root@np.r_[model['spine1_origin'],1.])[:3]
+        distance=float(np.linalg.norm(target_hand-pivot));accepted=math.isfinite(distance) and distance<=model['chain_radius_m']
+        self._row('ACTUAL_FACED_STANCE_SERIAL_CHAIN_BOUND',actual_root_transform=root.tolist(),spine1_pivot=pivot.tolist(),target_hand=target_hand.tolist(),
+            required_distance_m=distance,chain_radius_m=model['chain_radius_m'],accepted=accepted,necessary_not_sufficient=True,urdf_sha256=model['urdf_sha256'])
+        self.ref.require(accepted,'Actual faced human stance cannot reach fixed table hand target; no IK/pose retry')
+        return super()._plan_lower()
+
+
 NATIVE_SOURCE_FILES=(
  'scripts/run_family_livingroom_reference.py',
  'src/household_state_bench/__init__.py','src/household_state_bench/native_family_livingroom.py',
@@ -163,7 +203,7 @@ class FamilyLivingroomWorld(FamilyWorld):
             static_authored_sit_stand=True,arm_interpolation='PACK_LEFT_ARM_AND_HELD_HUMAN_TABLE_FULL_BODY',physical_bag_interior_or_force=False,model_calls=0,native_ready=False,
             grasp_anchor_profile=GRASP_PROFILE,grasp_anchor_rule='Props12 local visual-AABB top center; bags4 original centerXZ/Y70%; no clearance/fallback/search',
             pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse=True,
-            human_table_putdown_profile=HUMAN_TABLE_PUTDOWN_PROFILE,human_walk_profile=HUMAN_WALK_PROFILE,bag_capacity=dict(work=1,waiting=1,input=2)))
+            human_table_putdown_profile=HUMAN_TABLE_PUTDOWN_PROFILE,human_walk_profile=HUMAN_WALK_PROFILE,human_table_access_profile=HUMAN_TABLE_ACCESS_PROFILE,bag_capacity=dict(work=1,waiting=1,input=2)))
         snapshot=self.out/'source_snapshot';snapshot.mkdir();self.source_rows=[]
         for relative in NATIVE_SOURCE_FILES:
             source=self.repo/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
@@ -364,6 +404,31 @@ class LivingroomReference(FamilyReference):
                 current_slots=current['slots'],human_current_job={k:v for k,v in self.jobs.get(1,{}).items() if k in ('kind','key','bag','phase')},
                 prefetch_before_active_finish=bool(active and active not in current['finished_bags']),evidence_scope='Actual dispatch/current ACK state only; not planned future success')
 
+    def human_table_reach_model(self):
+        if not hasattr(self,'_table_reach_model'):
+            human=self.w.actor(1);params=human.params
+            self.require(int(params.ee_links[0])==20 and human.sim_obj.get_link_name(20).lower()=='left_index1'
+                and self.w.np.linalg.norm(self.w.np.asarray(params.ee_offset[0]))<=1e-12
+                and self.w.np.max(self.w.np.abs(self.w.np.asarray(params.base_offset)-self.w.np.asarray([0.,-.9,0.])))<=1e-5,'Pinned native left-hand/root frame mapping differs')
+            self._table_reach_model=load_human_table_reach_model(self.w.runtime['humanoid_urdf'])
+        return self._table_reach_model
+
+    def route_transport_destination(self,uid,job):
+        target=self.destination(job)
+        if uid!=1 or job['destination'] not in ('active_bag_slot','bag_waiting_slot','input_slot_0','input_slot_1'):return self.route(uid,target)
+        w=self.w;clock=float(w.sim.get_world_time());object_target,_=self.transport_target(job);hand=(w.np.asarray(object_target)@w.np.r_[self.local_grip(job['key']),1.])[:3]
+        model=self.human_table_reach_model();count=[0]
+        def guard(candidate):
+            row=optimistic_human_table_reach(model,candidate,hand);count[0]+=1
+            w.append_evidence('human_table_access_candidates.jsonl',dict(tick=w.tick,native_time_seconds=clock,stage='FINITE_NATIVE_CANDIDATE_NECESSARY_BOUND',
+                candidate_index=count[0],object_id=job['key'],destination=job['destination'],urdf_sha256=model['urdf_sha256'],**row))
+            return row['accepted']
+        points=self.route(uid,target,candidate_guard=guard);selected=optimistic_human_table_reach(model,points[-1],hand)
+        w.append_evidence('human_table_access_candidates.jsonl',dict(tick=w.tick,native_time_seconds=clock,stage='SELECTED_NATIVE_ROUTE_STAND',object_id=job['key'],
+            destination=job['destination'],path=[p.tolist() for p in points],urdf_sha256=model['urdf_sha256'],**selected))
+        self.require(selected['accepted'] and float(w.sim.get_world_time())==clock,'Guarded human table route target changed or advanced native time')
+        job['table_hand_target']=hand.tolist();return points
+
     def grasp(self,uid,key,job):
         gm,obj=self.w.grasp(uid),self.w.items[key]
         self.require(not gm.is_grasped and self.holder(key) is None,'Native hand/object ownership conflict')
@@ -442,8 +507,10 @@ class LivingroomReference(FamilyReference):
         w=self.w;clock=float(w.sim.get_world_time());target,surface=self.transport_target(job)
         if float(w.sim.get_world_time())!=clock:raise RuntimeError('Putdown target authoring advanced native time')
         if uid==1 and job['destination'] in ('active_bag_slot','bag_waiting_slot','input_slot_0','input_slot_1'):
-            from .native_family_livingroom_putdown import HumanHeldTablePutdown
-            job['human_table_motion']=HumanHeldTablePutdown(self,job,target,surface);job.update(phase='human_table_putdown',putdown_surface=surface)
+            hand=(w.np.asarray(target)@w.np.r_[self.local_grip(job['key']),1.])[:3];arrival=optimistic_human_table_reach(self.human_table_reach_model(),w.actor(1).base_pos,hand)
+            w.append_evidence('human_table_access_candidates.jsonl',dict(tick=w.tick,native_time_seconds=clock,stage='ACTUAL_WALK_ARRIVAL_NECESSARY_BOUND',object_id=job['key'],**arrival))
+            self.require(arrival['accepted'],'Actual walking arrival cannot reach fixed table hand target')
+            job['human_table_motion']=HumanTableAccessPutdown(self,job,target,surface);job.update(phase='human_table_putdown',putdown_surface=surface)
             self.work_target=w.np.asarray(target.translation,dtype=float).copy()
             self.event('HUMAN_HELD_TABLE_PUTDOWN_STARTED',object_id=job['key'],native_id=int(w.items[job['key']].object_id),pure_release_ACK=False)
             return
@@ -524,7 +591,7 @@ class LivingroomReference(FamilyReference):
         if not arrived:return False
         if job['phase']=='approach':
             if uid==1:self.reach(self.grip_world(job['key']))
-            self.grasp(uid,job['key'],job);job.update(phase='carry',points=self.route(uid,self.destination(job)));return False
+            self.grasp(uid,job['key'],job);job.update(phase='carry',points=self.route_transport_destination(uid,job));return False
         self.begin_transport_putdown(uid,job);return False
 
     def seated_pose(self,bag):
@@ -1039,7 +1106,7 @@ class LivingroomReference(FamilyReference):
             tick=self.w.tick,native_time_seconds=float(self.w.sim.get_world_time()),frame_count=len(self.frame_records),private_progress=self.flow.current_progress(),pending_jobs={str(u):{k:v for k,v in j.items() if k in scalar_job_fields} for u,j in self.jobs.items()},
             native_ready=False,physical_bag_interior_or_force=False,arm_interpolation='PACK_LEFT_ARM_AND_HELD_HUMAN_TABLE_FULL_BODY',semantic_pack_seconds=PACK_SECONDS,finish_in_place_seconds=FINISH_SECONDS,
             pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse='KNOWN_AIR_AND_LOWER_ENDPOINTS',
-            timing=timing_config(),human_table_putdown_profile=HUMAN_TABLE_PUTDOWN_PROFILE,human_walk_profile=HUMAN_WALK_PROFILE,bag_capacity=dict(work=1,waiting=1,input=2),visual_pose_probe=self.probe_result))
+            timing=timing_config(),human_table_putdown_profile=HUMAN_TABLE_PUTDOWN_PROFILE,human_walk_profile=HUMAN_WALK_PROFILE,human_table_access_profile=HUMAN_TABLE_ACCESS_PROFILE,bag_capacity=dict(work=1,waiting=1,input=2),visual_pose_probe=self.probe_result))
 
     def close(self):
         errors=[]

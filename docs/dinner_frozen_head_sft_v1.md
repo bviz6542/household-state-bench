@@ -51,8 +51,8 @@ The frozen backbone and frozen trained head select the unmasked argmax; the
 teacher, evaluator and human future are unavailable. No generation tokens or
 optimizer steps occur during evaluation. Actual task outcomes must come from
 these live native episodes; the training numbers above cannot substitute for
-them. At this document's creation those episodes are running/queued, with no
-completed head-policy outcome yet.
+them. The [completed live outcomes](dinner_frozen_head_pilot_v1_results.md) are
+now one training-condition success and one heldout authored-example failure.
 
 Pro outputs are `outputs/dinner_teacher_and_head_v1`,
 `outputs/dinner_frozen_head_human01_pilot_v1` and

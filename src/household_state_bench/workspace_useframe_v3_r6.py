@@ -365,7 +365,7 @@ class WorkspaceUseFrameWorld(WorkspaceTransitionWorld):
                 outcome='INVALID_OUTPUT', success=False, detail='Raw output rejected; literal actual WAIT: '+str(error)); return
         if parsed == ('WAIT',):
             self.robot_pending = dict(action=action, start=start, remaining=self.wait_intervals,
-                outcome='WAIT_COMPLETED', success=True, detail='Actual ten control intervals; measured elapsed retained'); return
+                outcome='WAIT_COMPLETED', success=True, detail='Actual thirty control intervals; measured elapsed retained'); return
         claims_before = deepcopy(self.flow.claims); jobs_before = set(self.jobs)
         try: self.start_transport(0, parsed[1])
         except (ValueError, RuntimeError) as error:

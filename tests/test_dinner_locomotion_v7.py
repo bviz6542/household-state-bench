@@ -4,10 +4,12 @@ import importlib
 import math
 from pathlib import Path
 import unittest
+from types import SimpleNamespace
 
 from household_state_bench.dinner_locomotion_v7 import (
     horizontal_distance, wrapped_angle, bounded_heading, trot_foot_offset,
-    lower_body_slices, merge_lower_body, _leg_label,
+    lower_body_slices, merge_lower_body, _leg_label, NativeDinnerLocomotion,
+    _assert_path_root,
 )
 
 
@@ -20,7 +22,59 @@ class NativeSkeletonDouble:
     def get_link_joint_pos_offset(self, link):return (link-1)*4 if link else 0
 
 
+class MatrixDouble:
+    def __init__(self, *columns):
+        self.columns = [list(column) for column in columns]
+    def __getitem__(self, column):return self.columns[column]
+
+
+class AliasingControllerDouble:
+    joint_pose = [2.]
+    obj_transform_offset = None
+    def reset(self, base):self.obj_transform_base=base
+    def translate_and_rotate_with_gait(self, distance, yaw):
+        self.obj_transform_base.columns[3][0]+=distance
+    def calculate_stop_pose(self):
+        # Deliberately mutate the retained reset input to exercise stop's
+        # ownership boundary too; actual SDK stop currently only changes joints.
+        self.obj_transform_base.columns[3][0]+=10.
+
+
+class HumanActorDouble:
+    base_rot = 0.
+    def __init__(self):
+        self.base_transformation=MatrixDouble((1,0,0,0),(0,1,0,0),(0,0,1,0),(1,0,0,1))
+        self.sim_obj=SimpleNamespace(joint_positions=[1.])
+    @property
+    def base_pos(self):return self.base_transformation.columns[3][:3]
+    def set_joint_transform(self, joints, offset, base):
+        self.base_transformation=base;self.sim_obj.joint_positions=joints
+    def update(self):pass
+
+
 class DinnerLocomotionV7Tests(unittest.TestCase):
+    def test_sdk_reset_alias_cannot_change_authoritative_step_or_stop_root(self):
+        actor=HumanActorDouble();motion=NativeDinnerLocomotion.__new__(NativeDinnerLocomotion)
+        motion.mn=SimpleNamespace(Matrix4=MatrixDouble,Vector4=lambda column:tuple(column))
+        motion.sim=SimpleNamespace(get_world_time=lambda:0.)
+        motion.human_uid=1;motion.robot_uid=0;motion.controller=AliasingControllerDouble()
+        motion.distance={1:0.};motion.gait_distance={1:0.};motion.moving={1:False}
+        motion.last_yaw={1:0.};motion.last={};motion.human_lower=[]
+        motion._actor=lambda uid:actor;motion.audit=lambda uid:dict(base_position=actor.base_pos)
+        for previous,current in (((.9,0,0),(1,0,0)),((1,0,0),(1.1,0,0))):
+            actor.base_transformation.columns[3][:3]=list(current)
+            result=motion.step(1,previous,current,.1)
+            self.assertEqual(result['base_position'],list(current))
+        motion.stop(1)
+        self.assertEqual(actor.base_pos,[1.1,0.,0.])
+        self.assertFalse(motion.moving[1])
+        self.assertNotEqual(motion.controller.obj_transform_base.columns[3][0],actor.base_pos[0])
+
+    def test_root_guard_keeps_two_mm_threshold_and_includes_diagnostic_values(self):
+        _assert_path_root(1,(0,0,0),(.0019,0,0))
+        with self.assertRaisesRegex(RuntimeError,r'uid=1 expected=.* actual='):
+            _assert_path_root(1,(0,0,0),(.0021,0,0))
+
     def test_actual_horizontal_distance_ignores_bob_but_not_root_motion(self):
         self.assertAlmostEqual(horizontal_distance((0, 0, 0), (3, 9, 4)), 5.)
         self.assertEqual(horizontal_distance((1, 0, 2), (1, .03, 2)), 0.)

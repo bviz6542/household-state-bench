@@ -88,6 +88,23 @@ def _world(node):
     return value() if callable(value) else value
 
 
+def _matrix_snapshot(matrix):
+    """Immutable native-column values: the SDK reset retains its input alias."""
+    return tuple(tuple(float(matrix[column][row]) for row in range(4))
+                 for column in range(4))
+
+
+def _matrix_from_snapshot(mn, snapshot):
+    return mn.Matrix4(*(mn.Vector4(column) for column in snapshot))
+
+
+def _assert_path_root(uid, expected, actual):
+    expected, actual = _point(expected), _point(actual)
+    if horizontal_distance(actual, expected) > .002:
+        raise RuntimeError('Walking pose changed the authoritative path root: '
+                           'uid='+str(uid)+' expected='+str(expected)+' actual='+str(actual))
+
+
 def _sole_marker(native_object, link):
     """Freeze a real mesh-bounds bottom point in its native link frame."""
     import magnum as mn
@@ -257,21 +274,25 @@ class NativeDinnerLocomotion:
         if distance < 1e-6 and abs(delta_yaw)<1e-5:
             self.stop(uid, carrying=carrying)
             return self.audit(uid)
-        before=float(self.sim.get_world_time());base=self.mn.Matrix4(actor.base_transformation)
+        before=float(self.sim.get_world_time());base=_matrix_snapshot(actor.base_transformation)
         self.distance[uid]+=distance
         # Turning is actual root motion too. It can animate a turn, while a
         # blocked root with neither displacement nor yaw never runs in place.
         self.gait_distance[uid]+=distance+.18*abs(delta_yaw)
         if uid==self.human_uid:
             if not self.moving[uid]:
-                self.controller.reset(base)
+                self.controller.reset(_matrix_from_snapshot(self.mn,base))
             # The SDK advances its mocap frame only for nonzero forward_delta.
             # Sampling an angular arc animates an actual in-place root turn;
             # its internal translation is discarded in favour of ``base``.
             self.controller.translate_and_rotate_with_gait(distance+.18*abs(delta_yaw),delta_yaw)
             walking=list(self.controller.joint_pose)
             joints=merge_lower_body(list(actor.sim_obj.joint_positions),walking,self.human_lower) if carrying else walking
-            actor.set_joint_transform(joints,self.controller.obj_transform_offset,base);actor.update()
+            # reset stores the supplied Matrix4 by reference, and translate
+            # mutates its translation in-place. Rebuild from immutable values,
+            # never apply that controller-owned (now translated) root.
+            actor.set_joint_transform(joints,self.controller.obj_transform_offset,
+                                      _matrix_from_snapshot(self.mn,base));actor.update()
         else:
             if self.spot_frames is None:self._fit_spot()
             phase=(self.gait_distance[uid]/self.stride)%1.;position=phase*self.frame_count;index=int(position)%self.frame_count
@@ -279,8 +300,7 @@ class NativeDinnerLocomotion:
             actor.leg_joint_pos=[a*(1-alpha)+b*alpha for a,b in zip(self.spot_frames[index],self.spot_frames[(index+1)%self.frame_count])]
             actor.update()
         self.last_yaw[uid]=yaw;self.moving[uid]=True
-        if horizontal_distance(actor.base_pos,current_position)>.002:
-            raise RuntimeError('Walking pose changed the authoritative path root')
+        _assert_path_root(uid,current_position,actor.base_pos)
         if abs(float(self.sim.get_world_time())-before)>1e-7:
             raise RuntimeError('Walking pose advanced native time')
         self.last[uid]=dict(actual_step_distance_m=distance,actual_yaw_delta_radians=delta_yaw,
@@ -290,12 +310,18 @@ class NativeDinnerLocomotion:
     def stop(self, uid, *, carrying=False):
         if uid not in self.distance:raise ValueError('Unknown actor')
         actor=self._actor(uid)
+        expected=_point(actor.base_pos);before=float(self.sim.get_world_time())
         if uid==self.human_uid:
-            base=self.mn.Matrix4(actor.base_transformation);self.controller.reset(base);self.controller.calculate_stop_pose()
+            base=_matrix_snapshot(actor.base_transformation)
+            self.controller.reset(_matrix_from_snapshot(self.mn,base));self.controller.calculate_stop_pose()
             joints=merge_lower_body(list(actor.sim_obj.joint_positions),list(self.controller.joint_pose),self.human_lower) if carrying else list(self.controller.joint_pose)
-            actor.set_joint_transform(joints,self.controller.obj_transform_offset,base);actor.update()
+            actor.set_joint_transform(joints,self.controller.obj_transform_offset,
+                                      _matrix_from_snapshot(self.mn,base));actor.update()
         else:
             actor.leg_joint_pos=list(self.leg_rest);actor.update()
+        _assert_path_root(uid,expected,actor.base_pos)
+        if abs(float(self.sim.get_world_time())-before)>1e-7:
+            raise RuntimeError('Stopping pose advanced native time')
         self.moving[uid]=False;self.last_yaw[uid]=float(actor.base_rot)
         self.last[uid]=dict(actual_step_distance_m=0.,carrying=bool(carrying))
 

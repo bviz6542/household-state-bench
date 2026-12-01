@@ -790,6 +790,8 @@ def _execute(args):
         p=previous.copy()
         if grounded:
             from .dinner_locomotion_v7 import bounded_heading,wrapped_angle
+            while points and np.linalg.norm(points[0][[0,2]]-p[[0,2]])<=.001:
+                p=points.pop(0)
             if points:
                 delta=points[0]-p
                 if np.linalg.norm(delta[[0,2]])>.001:
@@ -1095,7 +1097,7 @@ def _execute(args):
             if tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id:
                 tool_grasp.desnap(force=True)
             if pose:pose.restore();pose=None
-            knife.transformation=knife_rest
+            if not grounded or actual.get('kitchen_knife')!='sink':knife.transformation=knife_rest
             if not tool_grasp.is_grasped:restore_transport_hand()
         if grounded and locomotion is not None:
             write('locomotion_audit.json',dict(records=locomotion_records,spot_setup_fit=locomotion.fit_receipt,

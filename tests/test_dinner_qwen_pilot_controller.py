@@ -57,6 +57,20 @@ class DinnerControllerTests(unittest.TestCase):
                           ('--parent-binding-sha256','a'*64),('--private-policy',CTRL.POLICY)]:
             self.assertEqual(argv[argv.index(key)+1],value)
 
+    def test_existing_three_private_policies_are_preserved_in_argv_with_primary_default(self):
+        config=dict(native_python='/native/.habitat/bin/python',repo='/repo',runtime='/runtime.json',assets='/assets',
+                    output='/repo/outputs/new',seed=104630003,model_root='/model',protocol_version='v3')
+        self.assertEqual(CTRL.selected_private_policy(config),CTRL.POLICY)
+        for policy in sorted(CTRL.PRIVATE_POLICIES):
+            with self.subTest(policy=policy):
+                argv=CTRL.worker_command(dict(config,private_policy=policy),Path('/binding.json'),'a'*64,Path('/freeze.json'),{'pid':11,'start_tick':22},17)
+                self.assertEqual(argv[argv.index('--private-policy')+1],policy)
+                self.assertEqual(argv[argv.index('--protocol-version')+1],'v3')
+                self.assertEqual(argv[argv.index('--max-decisions')+1],'64')
+        for policy in ('private_dinner_priority_04','',None,True):
+            with self.subTest(policy=policy),self.assertRaisesRegex(RuntimeError,'Unknown private'):
+                CTRL.worker_command(dict(config,private_policy=policy),Path('/binding.json'),'a'*64,Path('/freeze.json'),{'pid':11,'start_tick':22},17)
+
     def test_lock_probe_uses_only_new_fd_and_requires_contention(self):
         flags=SimpleNamespace(LOCK_EX=2,LOCK_NB=4,LOCK_UN=8,flock=Mock(side_effect=BlockingIOError))
         fake_os=SimpleNamespace(open=Mock(return_value=99),close=Mock(),O_RDWR=2)
@@ -69,7 +83,8 @@ class DinnerControllerTests(unittest.TestCase):
         self.assertEqual([c.args[0]for c in flags.flock.call_args_list],[99,99]);fake_os.close.assert_called_once_with(99)
 
     def binding_fixture(self):
-        repo=self.base/'repo';repo.mkdir()
+        index=getattr(self,'binding_count',0);self.binding_count=index+1
+        repo=self.base/('r%03d'%index);repo.mkdir()
         for relative in CTRL.required_sources(repo):
             p=repo/relative;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('{}'if p.suffix=='.json'else'# frozen CPU fixture\n')
         pins={relative:CTRL.sha(repo/relative)for relative in CTRL.required_sources(repo)}
@@ -79,7 +94,7 @@ class DinnerControllerTests(unittest.TestCase):
         parent=dict(pid=101,start_tick=201,argv=['/existing/python','controller.py','--config','frozen.json'])
         server=dict(pid=102,start_tick=202,argv=['/existing/python','serve_family_qwen.py','--port','8851'])
         runtime=group/'runtime.json';runtime.write_text('{}')
-        freeze=group/'launch_freeze.json';freeze.write_text(json.dumps(dict(source_sha256=pins,input_sha256={str(runtime):CTRL.sha(runtime)},parent=parent,seed=104630001,protocol_version='v2')))
+        freeze=group/'launch_freeze.json';freeze.write_text(json.dumps(dict(source_sha256=pins,input_sha256={str(runtime):CTRL.sha(runtime)},parent=parent,seed=104630001,protocol_version='v2',private_policy=CTRL.POLICY)))
         health=group/'server_health_ready.json';health.write_text(json.dumps(dict(pid=102,model='MODEL',revision='REV',physical_gpu=0,gpu_uuid='GPU0')))
         claim=group/'claim.json';claim.write_text(json.dumps(dict(seed=104630001,parent=parent,episode_output=str(group/'episode'))))
         episode=dict(out=str(group/'episode'),seed=104630001,port=8851,protocol_version='v2',private_policy=CTRL.POLICY,max_decisions=64,max_seconds=500)
@@ -120,6 +135,20 @@ class DinnerControllerTests(unittest.TestCase):
         with patch.object(CTRL,'load_helper',return_value=helper),patch.object(CTRL,'os',fake_os),patch.object(CTRL,'prove_lock_held')as lock_probe:
             with self.assertRaisesRegex(RuntimeError,'direct child.*refusing adoption'):CTRL.verify_worker_binding(args)
             lock_probe.assert_not_called()
+
+    def test_variant_is_bound_across_parent_freeze_episode_and_native_argv(self):
+        for policy in ('private_dinner_priority_02','private_dinner_priority_03'):
+            with self.subTest(policy=policy):
+                args,helper,fake_os,binding,path,runtime=self.binding_fixture()
+                args.private_policy=policy;binding['episode']['private_policy']=policy
+                freeze=Path(args.source_freeze);record=CTRL.read(freeze);record['private_policy']=policy
+                freeze.write_text(json.dumps(record));binding['source_freeze']['sha256']=CTRL.sha(freeze)
+                path.write_text(json.dumps(binding));args.parent_binding_sha256=CTRL.sha(path)
+                with patch.object(CTRL,'load_helper',return_value=helper),patch.object(CTRL,'os',fake_os),patch.object(CTRL,'prove_lock_held',return_value=True):
+                    self.assertEqual(CTRL.verify_worker_binding(args)['episode']['private_policy'],policy)
+                    record['private_policy']=CTRL.POLICY;freeze.write_text(json.dumps(record))
+                    binding['source_freeze']['sha256']=CTRL.sha(freeze);path.write_text(json.dumps(binding));args.parent_binding_sha256=CTRL.sha(path)
+                    with self.assertRaisesRegex(RuntimeError,'Frozen.*private-policy'):CTRL.verify_worker_binding(args)
 
     def test_cleanup_wait_keeps_group_unreleased_until_both_owned_children_exit(self):
         events=[]

@@ -31,6 +31,7 @@ class DinnerWorkerAuditTests(unittest.TestCase):
               dict(tick=1,native_time_seconds=.1,frame_id=1,final_hold=False)]
         (out/'frame_metadata.jsonl').write_text('\n'.join(json.dumps(row)for row in rows),encoding='utf-8')
         write(out/'owned_cleanup.json',{'owned_environment_closed':True})
+        write(out/'private_policy_binding.json',dict(private_policy='private_dinner_priority_01',native_argument_private_policy='private_dinner_priority_01'))
         write(out/'model_decisions.json',[dict(sample='model_inputs/decision_0000',tick=0,
             native_time_seconds=0.,inference_advanced_native_time=False)])
         write(sample/'metadata.json',dict(protocol_version='v2',native_source_count=4,
@@ -40,12 +41,12 @@ class DinnerWorkerAuditTests(unittest.TestCase):
         write(sample/'decision.json',dict(image_groups=3))
         return out
 
-    def audit(self,out,expected_version='v2',result_version='v2',model_calls=1):
+    def audit(self,out,expected_version='v2',result_version='v2',model_calls=1,private_policy='private_dinner_priority_01'):
         module=ModuleType('imageio.v2');module.get_reader=lambda path:Reader()
         parent=ModuleType('imageio');parent.v2=module
         with patch.dict(sys.modules,{'imageio':parent,'imageio.v2':module}):
             return worker.audit_model_episode(out,dict(model_calls=model_calls,frames=2,optimizer_steps=0,protocol_version=result_version),
-                {'source_sha256':{},'protocol_version':expected_version})
+                {'source_sha256':{},'protocol_version':expected_version,'private_policy':private_policy})
 
     def test_actual_four_source_field_and_recorded_response_are_required(self):
         result=self.audit(self.fixture())
@@ -68,6 +69,17 @@ class DinnerWorkerAuditTests(unittest.TestCase):
         proof=json.loads((out/'native_v3_first_final_input_proof.json').read_text(encoding='utf-8'))
         self.assertEqual(proof['status'],'FAIL');self.assertEqual(proof['samples'],[])
         self.assertEqual(audit['status'],'FAIL')
+
+    def test_audit_requires_native_launch_policy_to_match_frozen_variant(self):
+        for policy in ('private_dinner_priority_02','private_dinner_priority_03'):
+            with self.subTest(policy=policy):
+                out=self.fixture();binding=out/'private_policy_binding.json'
+                binding.write_text(json.dumps(dict(private_policy=policy,native_argument_private_policy=policy)),encoding='utf-8')
+                audit=self.audit(out,private_policy=policy)
+                self.assertEqual(audit['status'],'PASS');self.assertEqual(audit['private_policy'],policy)
+                binding.write_text(json.dumps(dict(private_policy=policy,native_argument_private_policy='private_dinner_priority_01')),encoding='utf-8')
+                audit=self.audit(out,private_policy=policy)
+                self.assertEqual(audit['status'],'FAIL');self.assertFalse(audit['checks']['private_policy_launch_bound'])
 
 
 if __name__=='__main__':unittest.main()

@@ -17,6 +17,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = 'private_dinner_priority_01'
+PRIVATE_POLICIES = frozenset(('private_dinner_priority_01','private_dinner_priority_02','private_dinner_priority_03'))
 PORT = 8851
 REFERENCE_SEED = 104620011
 NATIVE_PYTHON = '/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python'
@@ -43,6 +44,12 @@ def sha(path):
 def write_new(path, value):
     with Path(path).open('x',encoding='utf-8') as stream:
         json.dump(value,stream,ensure_ascii=False,indent=2,allow_nan=False);stream.write('\n')
+
+
+def selected_private_policy(config):
+    policy=config.get('private_policy',POLICY)
+    require(isinstance(policy,str) and policy in PRIVATE_POLICIES,'Unknown private Dinner human policy')
+    return policy
 
 
 def load_helper():
@@ -121,8 +128,8 @@ def validate_config(config, helper, repo=ROOT):
             and config.get('native_python')==NATIVE_PYTHON,'Use the existing verified model/native interpreters without resolving venv symlinks')
     require(Path(config['model_python']).is_file() and Path(config['native_python']).is_file(),'Existing interpreters missing')
     require(config.get('port')==PORT and config.get('protocol_version') in ('v2','v3')
-            and config.get('private_policy',POLICY)==POLICY and config.get('max_decisions')==64 and config.get('max_seconds')==500,
-            'One explicit v2/v3 Dinner policy / port8851 / 64 choices / 500 native seconds required')
+            and selected_private_policy(config) in PRIVATE_POLICIES and config.get('max_decisions')==64 and config.get('max_seconds')==500,
+            'One allowlisted v2/v3 Dinner policy / port8851 / 64 choices / 500 native seconds required')
     require(type(config.get('seed')) is int and config['seed']>=0,'A confirmed-unused integer seed is required')
     require(isinstance(config.get('tag'),str) and 0<len(config['tag'])<=100,'Bounded group tag required')
     for key,maximum in (('readiness_timeout_seconds',7200),('server_startup_timeout_seconds',1200),('episode_wall_timeout_seconds',7200)):
@@ -138,7 +145,7 @@ def worker_command(config, binding_path, binding_sha, freeze_path, parent, lock_
     return [config['native_python'],str(Path(config['repo'])/'scripts/run_dinner_qwen_worker.py'),
         '--repo',config['repo'],'--runtime',config['runtime'],'--assets',config['assets'],
         '--out',str(Path(config['output'])/'episode'),'--seed',str(config['seed']),'--port',str(PORT),
-        '--model-root',config['model_root'],'--private-policy',POLICY,'--protocol-version',config.get('protocol_version','v2'),
+        '--model-root',config['model_root'],'--private-policy',selected_private_policy(config),'--protocol-version',config.get('protocol_version','v2'),
         '--max-decisions','64','--max-seconds','500','--parent-pid',str(parent['pid']),
         '--parent-start-tick',str(parent['start_tick']),'--parent-lock-fd',str(lock_fd),
         '--parent-binding',str(binding_path),'--parent-binding-sha256',binding_sha,'--source-freeze',str(freeze_path)]
@@ -181,7 +188,7 @@ def verify_worker_binding(args):
     prove_lock_held(canonical)
     expected=dict(out=str(Path(args.out).resolve()),seed=args.seed,port=args.port,protocol_version=args.protocol_version,
                   private_policy=args.private_policy,max_decisions=args.max_decisions,max_seconds=args.max_seconds)
-    require(episode==expected and episode['protocol_version'] in ('v2','v3') and episode['private_policy']==POLICY
+    require(episode==expected and episode['protocol_version'] in ('v2','v3') and episode['private_policy'] in PRIVATE_POLICIES
             and episode['port']==PORT and episode['max_decisions']==64 and episode['max_seconds']==500,
             'Worker episode/output/seed/protocol/budget differs from parent')
     require(binding['model_root']==str(Path(args.model_root).resolve()),'Worker/model-root mismatch')
@@ -190,7 +197,8 @@ def verify_worker_binding(args):
             'Worker freeze/binding path mismatch')
     freeze=read(freeze_path);source_gate(repo,freeze['source_sha256'])
     for path,expected_sha in freeze['input_sha256'].items():pin(path,expected_sha)
-    require(freeze.get('parent')==parent and freeze.get('seed')==args.seed and freeze.get('protocol_version')==args.protocol_version, 'Frozen parent/seed/protocol mismatch')
+    require(freeze.get('parent')==parent and freeze.get('seed')==args.seed and freeze.get('protocol_version')==args.protocol_version
+            and freeze.get('private_policy')==args.private_policy, 'Frozen parent/seed/protocol/private-policy mismatch')
     health=read(pin(binding_path.parent/'server_health_ready.json',binding['server_health_sha256']))
     require(health.get('pid')==server['pid'] and health.get('model')==helper.MODEL and health.get('revision')==helper.REVISION
             and health.get('physical_gpu')==0 and health.get('gpu_uuid')==helper.UUID,'Bound server health differs')
@@ -252,6 +260,7 @@ def wait_for_owned_exits(worker, server, *, prior_error=None, cleanup_errors=(),
 
 def run_locked(config,out,helper):
     import fcntl
+    policy=selected_private_policy(config)
     records=helper.BASE/'outputs/operator_records';records.mkdir(parents=True,exist_ok=True)
     lock_path=records/'pro6000_gpu0.lock';lock=lock_path.open('a+');owner=records/'gpu0_current_owner.json'
     deadline=time.monotonic()+config['readiness_timeout_seconds']
@@ -291,7 +300,7 @@ def run_locked(config,out,helper):
             target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
         freeze_path=out/'launch_freeze.json'
         write_new(freeze_path,dict(schema='dinner_qwen_group_freeze_v1',source_sha256=pins,input_sha256=inputs,parent=parent,
-            seed=config['seed'],private_policy=POLICY,protocol_version=config['protocol_version'],physical_gpu=0,gpu_uuid=helper.UUID,
+            seed=config['seed'],private_policy=policy,protocol_version=config['protocol_version'],physical_gpu=0,gpu_uuid=helper.UUID,
             port=PORT,max_decisions=64,max_native_seconds=500,model=helper.MODEL,revision=helper.REVISION,
             model_python=config['model_python'],native_python=config['native_python'],training=False,optimizer_steps=0))
         def stable():
@@ -322,7 +331,7 @@ def run_locked(config,out,helper):
             lock=dict(path=str(lock_path),fd=lock.fileno(),device=stat.st_dev,inode=stat.st_ino),
             server_health_sha256=sha(out/'server_health_ready.json'),source_freeze=dict(path=str(freeze_path),sha256=sha(freeze_path)),
             seed_claim=dict(path=str(claim_path),sha256=sha(claim_path)),model_root=str(Path(config['model_root']).resolve()),
-            episode=dict(out=str(out/'episode'),seed=config['seed'],port=PORT,protocol_version=config['protocol_version'],private_policy=POLICY,max_decisions=64,max_seconds=500),
+            episode=dict(out=str(out/'episode'),seed=config['seed'],port=PORT,protocol_version=config['protocol_version'],private_policy=policy,max_decisions=64,max_seconds=500),
             physical_gpu=0,gpu_uuid=helper.UUID)
         write_new(binding_path,binding)
         command=worker_command(config,binding_path,sha(binding_path),freeze_path,parent,lock.fileno())
@@ -333,10 +342,16 @@ def run_locked(config,out,helper):
         worker_id=helper.wait_child_identity(worker,command);write_new(out/'worker_process.json',worker_id);publish('RUNNING_ONE_DINNER_EPISODE')
         worker.wait(timeout=config['episode_wall_timeout_seconds']);stable()
         result=helper.read(out/'episode/result.json');cleanup=helper.read(out/'episode/owned_cleanup.json')
+        model_audit=helper.read(out/'episode/model_episode_audit.json')
+        require(model_audit.get('status')=='PASS' and model_audit.get('private_policy')==policy
+                and model_audit.get('checks',{}).get('private_policy_launch_bound') is True,
+                'Worker audit does not bind the selected private human policy')
         classification=classify_result(worker.returncode,result,cleanup)
         task=dict(classification=classification,returncode=worker.returncode,status=result.get('status'),
                   evaluation_status=result.get('evaluation_status'),success=result.get('success'),model_calls=result['model_calls'],
-                  max_decisions=64,max_native_seconds=500,private_policy=POLICY,seed=config['seed'],output=str(out/'episode'))
+                  max_decisions=64,max_native_seconds=500,private_policy=policy,seed=config['seed'],output=str(out/'episode'),
+                  policy_specific_full_reference_validated=policy==POLICY,
+                  reference_scope='Primary-policy reference and shared camera geometry; other policies are exploratory closed-loop pilots.')
         write_new(out/'episode_summary.json',task)
     except BaseException as failure:error=repr(failure)
     finally:

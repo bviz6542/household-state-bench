@@ -65,7 +65,10 @@ def audit_model_episode(out, result, freeze):
             decoded+=1
     finally:reader.close()
     cleanup=read(out/'owned_cleanup.json')
+    policy_binding=read(out/'private_policy_binding.json')
     checks=dict(native_owned_environment_closed=cleanup.get('owned_environment_closed') is True,
+        private_policy_launch_bound=(policy_binding.get('private_policy')==freeze['private_policy']
+            and policy_binding.get('native_argument_private_policy')==freeze['private_policy']),
         source_snapshots_preserved=all(sha(out/'source_snapshot'/rel)==expected
             for rel,expected in freeze['source_sha256'].items()),
         verified_responses_match_decisions=len(decisions)==len(request_files)==len(response_files)==len(verified_files)==result['model_calls'],
@@ -74,7 +77,7 @@ def audit_model_episode(out, result, freeze):
         continuous_native_ticks=continuity['status']=='METADATA_CONTINUITY_PASS',
         no_optimizer=result['optimizer_steps']==0)
     return dict(status='PASS' if all(checks.values()) else 'FAIL',checks=checks,decoded_frames=decoded,
-        continuity=continuity,model_calls=len(decisions),training_steps=0,optimizer_steps=0,
+        continuity=continuity,model_calls=len(decisions),training_steps=0,optimizer_steps=0,private_policy=freeze['private_policy'],
         scope='Recorded input/response/native-clock attestations, source snapshots, closure and full video decode; not full contact physics or pixel-to-codec equivalence.')
 
 
@@ -89,10 +92,10 @@ def main():
     args=parser.parse_args()
     if os.name!='posix' or os.environ.get('CUDA_VISIBLE_DEVICES')!='0':
         raise RuntimeError('Native model execution requires the authorized Linux physical GPU0 group')
-    if (args.private_policy!='private_dinner_priority_01' or args.protocol_version not in ('v2','v3')
+    from run_dinner_qwen_pilot import PRIVATE_POLICIES, POLICY, verify_worker_binding
+    if (args.private_policy not in PRIVATE_POLICIES or args.protocol_version not in ('v2','v3')
             or args.max_decisions!=64 or args.max_seconds!=500):
-        raise ValueError('Use the frozen one-policy Dinner v2/v3 public budget')
-    from run_dinner_qwen_pilot import verify_worker_binding
+        raise ValueError('Use one allowlisted private human policy and the frozen Dinner v2/v3 public budget')
     proof=verify_worker_binding(args)
     repo,out=Path(args.repo).resolve(),Path(args.out).resolve()
     if not out.is_relative_to(repo/'outputs') or out.exists():
@@ -120,6 +123,10 @@ def main():
         cook_seconds=8.,setup_only=False,bird_camera='original',stove_closeup_qa=True,
         robot_controller='frozen_qwen27b',port=args.port,model_root=args.model_root,max_decisions=64,
         protocol_version=args.protocol_version)
+    write_new(out/'private_policy_binding.json',dict(schema='dinner_native_private_policy_binding_v1',
+        private_policy=freeze['private_policy'],native_argument_private_policy=native.private_policy,
+        primary_reference_policy=POLICY,policy_specific_full_reference_validated=native.private_policy==POLICY,
+        scope='Exact launch argument passed to the existing native workflow; not proof of policy-specific feasibility or model generalization.'))
     def interrupted(signum,frame):
         raise InterruptedError('Owned worker received signal '+str(signum))
     signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)

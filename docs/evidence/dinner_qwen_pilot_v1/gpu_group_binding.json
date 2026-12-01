@@ -1,0 +1,59 @@
+{
+  "schema": "dinner_qwen_gpu_group_binding_v1",
+  "repo": "/home/users/junwoojung/household-state-bench",
+  "parent": {
+    "pid": 3868862,
+    "start_tick": 56011900,
+    "argv": [
+      "/home/users/junwoojung/hri-proactive-poc-20261126/.venv/bin/python",
+      "/home/users/junwoojung/household-state-bench/scripts/run_dinner_qwen_pilot.py",
+      "--config",
+      "/home/users/junwoojung/household-state-bench/outputs/operator_records/dinner_qwen27b_pilot_v1_config.json"
+    ]
+  },
+  "server": {
+    "pid": 3868868,
+    "start_tick": 56011930,
+    "argv": [
+      "/home/users/junwoojung/hri-proactive-poc-20261126/.venv/bin/python",
+      "/home/users/junwoojung/household-state-bench/scripts/serve_family_qwen.py",
+      "--repo",
+      "/home/users/junwoojung/household-state-bench",
+      "--model-root",
+      "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "--port",
+      "8851",
+      "--startup-record",
+      "/home/users/junwoojung/household-state-bench/outputs/dinner_qwen27b_pilot_v1/server_startup.json",
+      "--max-image-pixels",
+      "1048576"
+    ]
+  },
+  "lock": {
+    "path": "/home/users/junwoojung/household-state-bench/outputs/operator_records/pro6000_gpu0.lock",
+    "fd": 3,
+    "device": 1792,
+    "inode": 2405718101
+  },
+  "server_health_sha256": "ba868677a0c37a476943ea9608d3312cc714bb55f0dacb6c3f5f0603a654296c",
+  "source_freeze": {
+    "path": "/home/users/junwoojung/household-state-bench/outputs/dinner_qwen27b_pilot_v1/launch_freeze.json",
+    "sha256": "21b1cdafacd37c34b0d91ecdb3596b7404d9fb2459191eb255da6d1dd987028a"
+  },
+  "seed_claim": {
+    "path": "/home/users/junwoojung/household-state-bench/outputs/operator_records/dinner_seeds/104630001.json",
+    "sha256": "3dd5b77cb05ee2ae295356a89977ac1f8eff71bb8a5bb96678f5cfefd179a745"
+  },
+  "model_root": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "episode": {
+    "out": "/home/users/junwoojung/household-state-bench/outputs/dinner_qwen27b_pilot_v1/episode",
+    "seed": 104630001,
+    "port": 8851,
+    "protocol_version": "v2",
+    "private_policy": "private_dinner_priority_01",
+    "max_decisions": 64,
+    "max_seconds": 500
+  },
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8"
+}

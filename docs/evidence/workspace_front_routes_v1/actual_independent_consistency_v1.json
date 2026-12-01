@@ -1,0 +1,348 @@
+{
+  "schema": "workspace_front_routes_actual_independent_consistency_v1",
+  "status": "EVIDENCE_CONSISTENT_INSTRUMENTATION_ERROR",
+  "reviewed_utc": "2026-12-01T00:57:49.280932+00:00",
+  "scope": "One NEW81-payload front-route attempt: selected raw/source/control/SDK/seed/exit links only. No prior49/63 audit, tests or native repetition.",
+  "diagnostic_status": "ERROR",
+  "world_status": "ERROR",
+  "error": "AttributeError(\"'SpotRobot' object has no attribute 'offset_transform'\")",
+  "classification": "Actor-state snapshot API assumption failed after completed initialization and before the new route-query baseline; not a navmesh endpoint/pose/task-performance failure.",
+  "run": {
+    "parent_pid": 3890832,
+    "native_pid": 3890842,
+    "actual_native_returncode": 1,
+    "seed": 104720003,
+    "seed_disposition": "CONSUMED by observed successful Env constructor/reset; raw ledgers preserve their earlier RESERVED states.",
+    "workspace_constructor_calls": 1,
+    "Env_constructor_calls": 1,
+    "Env_constructor_returned": true,
+    "interface_reset_completed": true,
+    "constructor_initial_actor_placements": "SOURCE_CONSTRUCTOR_PATH_COMPLETED_INITIAL_PLACEMENTS_OCCURRED",
+    "query_phase_fixed_start_snaps": 0,
+    "query_phase_endpoint_snaps": 0,
+    "query_phase_path_calls": 0,
+    "query_phase_navmesh_save_calls": 0,
+    "query_phase_pose_fits": 0,
+    "tick": 0,
+    "native_time_seconds": 0.0,
+    "video_frames": 0,
+    "work_ACKs": 0,
+    "model_calls": 0,
+    "optimizer_steps": 0
+  },
+  "observed_boundary": {
+    "primary_before_snapshot_error": "AttributeError(\"'SpotRobot' object has no attribute 'offset_transform'\")",
+    "finally_after_snapshot_error": "AttributeError(\"'SpotRobot' object has no attribute 'offset_transform'\")",
+    "persisted_before_snapshot": false,
+    "persisted_after_snapshot": false,
+    "query_invariance_measured": false,
+    "absent_diagnostic_files": [
+      "before.json",
+      "after.json",
+      "routes.json",
+      "navmesh_settings.json",
+      "navmesh_export.json",
+      "recomputed_layout.navmesh"
+    ],
+    "constructor_fixed_route_events": [
+      {
+        "type": "fixed_front_route",
+        "tick": 0,
+        "world_time": 0.0,
+        "actor": "human",
+        "station": "old_desk",
+        "declared": [
+          -7.100240230560303,
+          0.18,
+          -7.04595
+        ],
+        "actual_navmesh_point": [
+          -7.100240230560303,
+          0.177588552236557,
+          -7.045949935913086
+        ],
+        "geodesic_distance": 4.731109142303467
+      },
+      {
+        "type": "fixed_front_route",
+        "tick": 0,
+        "world_time": 0.0,
+        "actor": "robot",
+        "station": "old_desk",
+        "declared": [
+          -6.660240173339844,
+          0.18,
+          -7.04595
+        ],
+        "actual_navmesh_point": [
+          -6.660240173339844,
+          0.177588552236557,
+          -7.045949935913086
+        ],
+        "geodesic_distance": 10.08532428741455
+      }
+    ],
+    "scope": "Constructor recomputes layout/navmesh and performs its original two initial actor placements before this failed baseline. Zero diagnostic query calls does not mean no constructor snap/path query or actor initialization occurred."
+  },
+  "controls": {
+    "plan_sha256": "8c0387e8373a23787d0a89d5bc47439c8b8fcf6e32649fb79552a439dcdef10e",
+    "contract_sha256": "0362f603c8b07d65f937bd2ea57185b4ea6631168caf56d27937b3b895251313",
+    "operator_sha256": "cf6235edb0163c79667e175a2d474b7096f7c265b69e6dd566dc96e597a403ff",
+    "final_plan_peer_sha256": "cd243ac1d086add9281ccc89dab890b4f797750c23c3120959b3d80f24d9df55",
+    "parent_source_peer_sha256": "d5c9576fdc818d3b9d53abe68a5478ef02f7e0d2732d04986cb55b65db469c65",
+    "probe_source_peer_sha256": "93d84e320a17625f83ce84ed3cd09b341f6fc3639fe103c53670883924925795",
+    "workspace_source_peer_sha256": "67d6efc0ef840988ee36e64b39d5f6b99795ba61da91f79a691003d41affb998",
+    "source18_and_copy_only3_match_captured_bytes": true,
+    "source18": {
+      "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+      "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+      "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+      "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+      "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+      "scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+      "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+      "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+      "src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+      "src/household_state_bench/workspace_pose.py": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+      "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+      "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+      "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "scripts/probe_workspace_front_routes_v1.py": "d2dde0a313b8efdb2d92df8fdba5d732a27fbf2ce2467e4453d5bb22eec74b48"
+    },
+    "copy_only3": {
+      "src/household_state_bench/workspace_evidence.py": "54ec42a487115516d23a6a38a4bde5233239609718b19e1e683b1aa20fdc8910",
+      "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+      "scripts/run_workspace_audit.py": "363ffa95d27b2d72cb9400a8c018ff624a8e4e84c587bc4e889c38f0d4a7a78e"
+    },
+    "parent_control_SHA_matches_launch": true,
+    "parentPID_and_dynamic_FD3_argument_match": true,
+    "shared_OFD_inherited_recorded": true
+  },
+  "SDK_preflight": {
+    "status": "SDK_DESCRIPTORS_AND_EXACT_FILES_PASS_NO_ENV",
+    "source_class_file_check_stage_Env_calls": 0,
+    "module_file_rows": 3,
+    "module_file_path_SHA_rows_match_plan": true,
+    "required_C_backed_descriptor_rows": 7,
+    "descriptors": [
+      {
+        "owner": "PathFinder",
+        "attribute": "snap_point",
+        "type": "builtins.instancemethod",
+        "c_backed": true
+      },
+      {
+        "owner": "PathFinder",
+        "attribute": "find_path",
+        "type": "builtins.instancemethod",
+        "c_backed": true
+      },
+      {
+        "owner": "PathFinder",
+        "attribute": "save_nav_mesh",
+        "type": "builtins.instancemethod",
+        "c_backed": true
+      },
+      {
+        "owner": "ShortestPath",
+        "attribute": "requested_start",
+        "type": "builtins.property",
+        "c_backed": true
+      },
+      {
+        "owner": "ShortestPath",
+        "attribute": "requested_end",
+        "type": "builtins.property",
+        "c_backed": true
+      },
+      {
+        "owner": "ShortestPath",
+        "attribute": "points",
+        "type": "builtins.property",
+        "c_backed": true
+      },
+      {
+        "owner": "ShortestPath",
+        "attribute": "geodesic_distance",
+        "type": "builtins.property",
+        "c_backed": true
+      }
+    ],
+    "optional_settings_class_property": "EXPOSED",
+    "actual_runtime_settings_not_collected": true,
+    "interpretation": "This pre-Env proof passed; it did not test SpotRobot offset_transform or instantiate the five queries. Env1 happened afterward."
+  },
+  "current_recorded_state": {
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "initial_final_object_audit_equal": true,
+    "current_native_ids_unchanged": true,
+    "raw_supports": {
+      "laptop": "old_desk",
+      "keyboard": "old_desk",
+      "mouse": "old_desk",
+      "usb_cable": "old_desk"
+    },
+    "raw_stable": {
+      "laptop": true,
+      "keyboard": true,
+      "mouse": true,
+      "usb_cable": true
+    },
+    "all_recorded_holders_none": true,
+    "claims": {},
+    "active_work": null,
+    "completed_work": [],
+    "whole_actor_world_invariant_NOT_claimed": true
+  },
+  "seed_ledger_links": {
+    "global_record": {
+      "path": "seed_ledgers/global_seed_104720003.json",
+      "sha256": "53e23fd2ece2e8a86addf6407199498e5dcf9378c6941c4c711753bef17fc70d",
+      "raw_status": "RESERVED_BEFORE_POPEN_NOT_PROOF_OF_ENV_INITIALIZATION"
+    },
+    "task_record": {
+      "path": "seed_ledgers/task_seed_104720003.json",
+      "sha256": "5c5c6b0fbfded29577cbf593d3e99768f52fc904f9e67112eb2917f5bb8a25e5",
+      "raw_status": "RESERVED_BEFORE_ENV_NOT_INIT_PROOF"
+    },
+    "same_plan_seed_parent_and_nativePID_links": true,
+    "ledger_reservation_alone_not_Env_proof": true
+  },
+  "cleanup": {
+    "owned_environment_closed": true,
+    "close_attempted": true,
+    "actual_rc1_and_native_absence": true,
+    "parent_and_native_absent_at_ROOT_postcheck": true,
+    "postcheck_unix": 1796086308.2138395,
+    "shared_flock_at_postcheck": "AVAILABLE_AT_OBSERVATION",
+    "signals": 0
+  },
+  "raw_links": {
+    "operator/prospective_plan.json": {
+      "sha256": "8c0387e8373a23787d0a89d5bc47439c8b8fcf6e32649fb79552a439dcdef10e",
+      "bytes": 9411
+    },
+    "operator/manual_parent.py": {
+      "sha256": "cf6235edb0163c79667e175a2d474b7096f7c265b69e6dd566dc96e597a403ff",
+      "bytes": 16086
+    },
+    "operator/operator_contract.json": {
+      "sha256": "0362f603c8b07d65f937bd2ea57185b4ea6631168caf56d27937b3b895251313",
+      "bytes": 9417
+    },
+    "operator/final_plan_review.json": {
+      "sha256": "cd243ac1d086add9281ccc89dab890b4f797750c23c3120959b3d80f24d9df55",
+      "bytes": 9755
+    },
+    "operator/parent_source_review.json": {
+      "sha256": "d5c9576fdc818d3b9d53abe68a5478ef02f7e0d2732d04986cb55b65db469c65",
+      "bytes": 13038
+    },
+    "operator/probe_source_review.json": {
+      "sha256": "93d84e320a17625f83ce84ed3cd09b341f6fc3639fe103c53670883924925795",
+      "bytes": 8823
+    },
+    "operator/workspace_source_review.json": {
+      "sha256": "67d6efc0ef840988ee36e64b39d5f6b99795ba61da91f79a691003d41affb998",
+      "bytes": 9673
+    },
+    "operator/parent_control.json": {
+      "sha256": "d8324eb502f678237edb60b118692d78492ad3786b3a0fb7046e54edfa098982",
+      "bytes": 1183
+    },
+    "operator/launch.json": {
+      "sha256": "621d7bdacff4475fcde419f770b8cc8cec095b33358cc5464f79f514b4660f33",
+      "bytes": 3115
+    },
+    "operator/owned_exit.json": {
+      "sha256": "a01b43e13a070f46cedb40658543c008758504c089de110ca75af3f558f6f449",
+      "bytes": 237
+    },
+    "operator/root_exit_observation.json": {
+      "sha256": "76ed638c8c358e0700f4de97640a7e928d5e71d606d64f0592fcc9855d16d23f",
+      "bytes": 548
+    },
+    "operator/native.log": {
+      "sha256": "e65585004ce7785e05384a563c32e03a185676a618d609350b0191626fd39e2f",
+      "bytes": 2058
+    },
+    "operator/native_child/result.json": {
+      "sha256": "ebd78ba56ecfb19075b4f5d83889af206b9d4bc747f30af6bc797db913c5c4e0",
+      "bytes": 947
+    },
+    "operator/native_child/sdk_preflight.json": {
+      "sha256": "d4496827a5d9ba236f789b3b654b9ae137dba9b0361ac288d9cdd109bc4d03a0",
+      "bytes": 5032
+    },
+    "output/result.json": {
+      "sha256": "31925839f9e14b333e0f76baad01850806313ccc1cf71c24e98c2e3f075f3a1e",
+      "bytes": 4339
+    },
+    "output/initial_geometry.json": {
+      "sha256": "706190763b0230714bc9c3bceb65b44f53f705efdc93c8ec80faa457a3c60548",
+      "bytes": 15897
+    },
+    "output/events.json": {
+      "sha256": "291244abff4546ee320ba185b9053cdaf5fce701110624f42e6dfa61eee9adc0",
+      "bytes": 729
+    },
+    "output/run_config.json": {
+      "sha256": "0567ca745b905896e0330e0e3f4f42386f5969df0e8f53872994c533abc5eafc",
+      "bytes": 8280
+    },
+    "output/native_step_clock.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "output/native_work_samples.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "output/private_workflow_events.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "seed_ledgers/global_seed_104720003.json": {
+      "sha256": "53e23fd2ece2e8a86addf6407199498e5dcf9378c6941c4c711753bef17fc70d",
+      "bytes": 481
+    },
+    "seed_ledgers/task_seed_104720003.json": {
+      "sha256": "5c5c6b0fbfded29577cbf593d3e99768f52fc904f9e67112eb2917f5bb8a25e5",
+      "bytes": 189
+    }
+  },
+  "transport": {
+    "receipt_path": "build/workspace_front_routes_operator_v1/actual_PC_verification.json",
+    "receipt_sha256": "6701eb60a24a9ce7fd17c49ab5406d10a46cb1170cd386eb4c3cbc8cb06642fa",
+    "archive_sha256": "4f6d3e815d8e69ca1a6984f49a7f9aa6fc61e73add499e7629c190962bed7b20",
+    "archive_bytes": 618182,
+    "payload_files": 81,
+    "ROOT_CRC_all81SHA_PASS_reused": true,
+    "CRC_or_full_transport_repeated": false
+  },
+  "limitations": [
+    "No before/after baseline snapshot exists, so neither successful query invariance nor its violation was measured. The repeated SpotRobot.offset_transform error is an instrumentation/API compatibility failure.",
+    "All five diagnostic endpoints remain NOT_REACHED; no blocked-point classification, current navmesh export, route-clearance or heading/fit conclusion is available from this attempt. Existing constructor route events are separate initialization evidence.",
+    "The actor offset assumption failed before the first query, but source/SDK/Env initialization and original initial placements are real. The new failure cannot be described as Env0 or an unconsumed seed.",
+    "The old workspace output and authoritative new diagnostic both report ERROR. Owned Env closure/process exit do not promote either task or geometry success.",
+    "Captured source and SDK metadata links are checked without importing or querying SDK classes, running source tests, reading remote processes or repeating earlier actual audits. A corrected diagnostic would require a separately reviewed successor/fresh plan and seed."
+  ],
+  "activity": {
+    "new_tests": 0,
+    "old_actual49_63_or_source_audits_repeated": 0,
+    "SDK_native_Env_model_GPU_SSH_runs": 0,
+    "source_or_raw_edits": 0,
+    "seed_reservations": 0
+  },
+  "findings": [],
+  "native_ready": false
+}

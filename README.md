@@ -33,7 +33,10 @@ remains `native_ready=false`. The [image-based Qwen pilot](docs/family_qwen_pilo
 completed 192 calls and 0/3 tasks; a separate [privileged current-state diagnostic](docs/family_native_state_diagnostic_v2_results.md)
 also completed 192 calls and 0/3 tasks. No training occurred. A new
 [public-mechanics control](docs/family_public_rules_v1_results.md) also completed
-192 calls and 0/3 tasks. Together these are 576 evaluation calls, zero training;
+192 calls and 0/3 tasks. The [joint rules/current-state control](docs/family_joint_information_v1_results.md)
+completed another 192 calls and 0/3 tasks; its first episode delivered two bags,
+which is partial progress, not task success. The four conditions total 768
+evaluation calls and twelve decision-limit failures, with zero training;
 they are small diagnostic pilots, not general benchmark estimates.
 Six additional [selected-frame state queries](docs/family_observation_probe_v1_results.md)
 returned responses, all rejected by the strict JSON format rule. Their raw bag
@@ -95,8 +98,21 @@ instance handles, poses, seeds, or results.
 The separate [dinner v4 workflow](docs/dinner_preparation.md) now has a complete
 primary-policy scripted reference: three ingredients washed, chopped and added,
 the same pot delivered and eight dining objects supported, 79.8 native seconds,
-829 decoded frames and ten independent checks. Dinner VLM/training runs remain
-zero; observable cooking completion and the model interface are still being prepared.
+829 decoded frames and ten independent checks. The [raw cooking-cue review](docs/dinner_raw_cue_run05_observation.md)
+found insufficient visibility; a [setup-only fixed-camera search](docs/dinner_camera_selection_run06.md)
+passed no candidates. An [additional fixed stove source](docs/dinner_stove_closeup_run07_08.md)
+shows the change in operator QA. The subsequent [v2 composite](docs/dinner_qwen_v2_pilot.md)
+uses three model images from four native sources. Its [first actual Qwen episode](docs/dinner_qwen_pilot_v1_results.md)
+made 64 calls and completed 0/1 tasks: three ingredients delivered, one rejected
+repeat supply and 60 WAIT choices. The full 763-frame recording and eight
+provenance/video checks passed. Dinner training remains zero and general release
+is still `native_ready=false`. A separate [four-frame surface probe](docs/dinner_surface_probe_v1_results.md)
+returned SMOOTH_SURFACE on all four images, including two coloured-piece
+references, so the task failure is not established as a pure planning deficit.
+With a [predeclared fixed-center crop](docs/dinner_surface_crop_probe_v1_results.md),
+the same four questions instead returned PIECES/SMOOTH/PIECES/SMOOTH, matching
+the nonblind assistant references. This selected-frame result changes no task
+score; a native action-policy comparison remains to be run.
 
 ## Preserved final-state contract (`--legacy`)
 

@@ -52,9 +52,11 @@
         "docs/evidence/three_task_source_v1/origin_result.json",
         "docs/evidence/three_task_source_v1/origin_template_frame_diagnostics.json",
         "docs/evidence/exercise_origin_v2/result.json",
-        "docs/evidence/exercise_origin_v2/actual_independent_consistency_v1.json"
+        "docs/evidence/exercise_origin_v2/actual_independent_consistency_v1.json",
+        "docs/evidence/exercise_origin_v3/result.json",
+        "docs/evidence/exercise_origin_v3/actual_independent_consistency_v1.json"
       ],
-      "note": "Two distinct consumed native attempts preserved. Latest native Bullet object was rejected by exact-base SDK guard before node/body/M/bounds collection; not geometry impossible. Remaining three templates NOT_ATTEMPTED, FRAME_BOUND and anchor readiness false."
+      "note": "Three distinct consumed native diagnostics preserved. Latest collected native15nodes and32range endpoints, then missing Range3D.is_empty stopped before candidates. Point bounds remain unresolved, no structural/geometry impossibility claim. Remaining3templates NOT_ATTEMPTED, FRAME_BOUND/anchor readiness false."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
@@ -132,7 +134,7 @@
     }
   ],
   "latest_native_prerequisite_attempt": {
-    "seed": 104700001,
+    "seed": 104700002,
     "status": "UNSUPPORTED_FRAME_BINDING",
     "native_ready": false,
     "model_calls": 0,

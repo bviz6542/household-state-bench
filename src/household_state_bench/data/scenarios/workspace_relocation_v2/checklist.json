@@ -58,9 +58,10 @@
       "status": "BLOCKED",
       "evidence": [
         "docs/evidence/workspace_setup_v1/manifest.json",
-        "docs/evidence/workspace_pose_gate_v1/manifest.json"
+        "docs/evidence/workspace_pose_gate_v1/manifest.json",
+        "docs/evidence/workspace_heading_once_v1/manifest.json"
       ],
-      "note": "Original setup104720000 and separate unchanged-gate diagnostic104720001 remain ERROR. New diagnostic measured body cosine .753857<.8, front/up pass and paused hand errors1.5/6.7mm. This is not full pose/transport/foot proof. Baseline heading comparison1 must not rescue the gate."
+      "note": "Three native setup/diagnostic Envs preserved, zero work ACKs/full references/videos. New one-yaw/refit first hypothetical prepare_laptop passes unchanged gates; next install_keyboard fixed approach fails before pose. Exact failing snap/navmesh was not saved. Full entry/exit and all remaining layout/work still unvalidated."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
@@ -130,9 +131,10 @@
       "status": "BLOCKED",
       "evidence": [
         "docs/evidence/workspace_setup_v1/manifest.json",
-        "docs/evidence/workspace_pose_gate_v1/manifest.json"
+        "docs/evidence/workspace_pose_gate_v1/manifest.json",
+        "docs/evidence/workspace_heading_once_v1/manifest.json"
       ],
-      "note": "Two actual setup/diagnostic Envs returned, but zero work ACKs/full references/videos. First work-pose facing gate blocked both; preserve consumed seeds/raw. A new paused alignment method cannot run as a full reference until bounded transitions/feet and full flow are validated."
+      "note": "Three native setup/diagnostic Envs preserved, zero work ACKs/full references/videos. New one-yaw/refit first hypothetical prepare_laptop passes unchanged gates; next install_keyboard fixed approach fails before pose. Exact failing snap/navmesh was not saved. Full entry/exit and all remaining layout/work still unvalidated."
     },
     {
       "id": "model_evaluation_protocol_and_results",
@@ -142,11 +144,15 @@
     }
   ],
   "latest_native_attempt": {
-    "seed": 104720001,
-    "scope": "paused unchanged-predicate diagnostic",
+    "seed": 104720002,
+    "scope": "paused one-yaw/refit endpoint prerequisite",
     "status": "ERROR",
+    "first_hypothetical_endpoint": "PASS",
     "native_ready": false,
-    "evidence": "docs/evidence/workspace_pose_gate_v1/manifest.json",
-    "prior_failed_seed": 104720000
+    "evidence": "docs/evidence/workspace_heading_once_v1/manifest.json",
+    "prior_failed_seeds": [
+      104720000,
+      104720001
+    ]
   }
 }

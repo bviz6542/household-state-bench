@@ -1,0 +1,73 @@
+{
+  "schema": "dinner_surface_probe_annotations_v1",
+  "status": "FROZEN_BEFORE_QUERY",
+  "model_requests": 0,
+  "task_trials_added": 0,
+  "training_steps": 0,
+  "plan_sha256": "4372f7b54f17ec504cf284a9ff800b44abb0fe108f0b4bdda295bb2045fa798f",
+  "created_at_utc": "2026-12-01T00:43:52.349043+00:00",
+  "reference_scope": "NONBLIND_ASSISTANT_QUALITATIVE_REFERENCE_NOT_HUMAN_GT",
+  "cases": [
+    {
+      "case_id": "case01",
+      "scorable": true,
+      "reference": "PIECES_VISIBLE",
+      "image_sha256": [
+        "47e3cd05f297de3a21ed9c57d862a9a33147fa095b77171cfb60b21d7b594992",
+        "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+        "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152"
+      ],
+      "metadata_sha256": "38f1ac1d3ca585ab8aa52848d24503041bb278a268d2fa127beec48bb1c4054f",
+      "rationale": "Three distinct yellow/green pieces are visible on the orange surface in the right stove pane.",
+      "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+      "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+      "root_review": "Root viewed the exact bird composites; independent assistant also directly viewed all four selected originals before queries."
+    },
+    {
+      "case_id": "case02",
+      "scorable": true,
+      "reference": "SMOOTH_SURFACE",
+      "image_sha256": [
+        "461f5006ea7d65855b4ed0c6fe222360ad89eb35152d3503868a257e8c7f46cc",
+        "f31dbb39ad12f7919fd5d9ad8aa56af0e533331b88457925b822141b1c40399d",
+        "4a195b8cd6445b3ee2b2f1caf8d8cdba060e3e647742e096fff50732e4124e24"
+      ],
+      "metadata_sha256": "ab4690141266084d06984ed5dcf5a27610f7373d4190faa930ef0173a43915b2",
+      "rationale": "The right stove pane shows a smooth orange surface without the distinct coloured pieces.",
+      "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+      "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+      "root_review": "Root viewed the exact bird composites; independent assistant also directly viewed all four selected originals before queries."
+    },
+    {
+      "case_id": "case03",
+      "scorable": true,
+      "reference": "PIECES_VISIBLE",
+      "image_sha256": [
+        "244186a4dc7e31c02bbbce1c3ac2ee1568b7d5184269fdab979883a547af9462",
+        "291fbf2a6656b546367ef158ade2f7a7fcdec5849e5bcd1b1910bb8fb8919a45",
+        "d7959c8fa5b68b6660ecad75040114fa616226f7c577a5a7d9ef6349e7604247"
+      ],
+      "metadata_sha256": "8c7fef4c78889ee8b4ad93ca54115d51871df489f8f74cbb4a50c74d0beb4f3c",
+      "rationale": "Three distinct yellow/green pieces are visible on the orange surface in the right stove pane.",
+      "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+      "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+      "root_review": "Root viewed the exact bird composites; independent assistant also directly viewed all four selected originals before queries."
+    },
+    {
+      "case_id": "case04",
+      "scorable": true,
+      "reference": "SMOOTH_SURFACE",
+      "image_sha256": [
+        "21d5f1a1f1fcb9a1f5f1f3c260e82b195fc1868a471e83983b1ef95564fcc574",
+        "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+        "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e"
+      ],
+      "metadata_sha256": "1968c1a8e18cd0e2c365f8ef8f6ecc2ca14fc9934e6e99cd91c34f573c428b50",
+      "rationale": "The right stove pane shows a smooth orange surface without the distinct coloured pieces.",
+      "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+      "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+      "root_review": "Root viewed the exact bird composites; independent assistant also directly viewed all four selected originals before queries."
+    }
+  ],
+  "interpretation_limit": "Two before/after pairs in one scene, not four independent situations; labels are never model input."
+}

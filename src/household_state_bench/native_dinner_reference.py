@@ -19,6 +19,10 @@ def _execute(args):
     if os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
     root = Path(args.repo).resolve()
+    robot_controller=getattr(args,'robot_controller','scripted_reference')
+    if robot_controller not in ('scripted_reference','frozen_qwen27b'):
+        raise ValueError('Explicit supported Dinner robot controller required')
+    qwen_mode=robot_controller=='frozen_qwen27b'
     from .dinner_native_bootstrap import prepare_archive_runtime
     bootstrap_root = prepare_archive_runtime(root, args.runtime, args.out)
     assets, out = Path(args.assets).resolve(), Path(args.out).resolve()
@@ -52,6 +56,8 @@ def _execute(args):
     dt = .1
     pose = None
     writer = None
+    model_loop = None
+    decision_limit_reached = False
     actual = {}
     labels = {'tomato_a':'토마토 1', 'tomato_b':'토마토 2', 'potato':'감자',
               'bread_side':'빵', 'meal_pot':'수프가 담긴 냄비',
@@ -263,12 +269,33 @@ def _execute(args):
         wash_seconds=args.wash_seconds,chop_seconds=args.chop_seconds,cook_seconds=args.cook_seconds),on_event=on_event,private_policy=args.private_policy)
     workflow.bind_native_ids({k:int(o.object_id) for k,o in objects.items()})
     initial_native_ids={k:int(o.object_id) for k,o in objects.items()}
+    dispatcher=None
+    if qwen_mode:
+        from .dinner_qwen_actions import DinnerActionDispatcher
+        dispatcher=DinnerActionDispatcher(workflow,dt_seconds=dt,
+            on_feedback=lambda row:events.append(dict(type='robot_action_feedback',tick=row['tick_end'],**row)))
 
     station_handles={'fridge':fridge['handle'],'storage':island['handle'],
         'input_counter':island['handle'],'sink':sink_cab['handle'],
         'chopping_board':board.handle,'pot':pot.handle,'dining_table':dining['handle']}
     def native_support(name,station):
         return bool(SimBasedPredicates.is_on_top(sim,[objects[name].handle],[station_handles[station]]).is_satisfied)
+
+    def native_holder(actor):
+        gm=sim.agents_mgr[0 if actor=='robot' else 1].grasp_mgr
+        if not gm.is_grasped:return None
+        matches=[key for key,obj in objects.items() if int(obj.object_id)==int(gm.snap_idx)]
+        return matches[0] if len(matches)==1 else 'unregistered_native_object_'+str(gm.snap_idx)
+
+    def native_at_source(name,source):
+        obj=objects[name]
+        if int(obj.object_id)!=initial_native_ids[name]:return False
+        if source in ('fridge','storage'):
+            parent=fridge if source=='fridge' else island
+            return bool(SimBasedPredicates.is_inside(sim,[obj.handle],[parent['handle']]).is_satisfied)
+        if source=='pot' and name=='meal_pot':
+            return bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)
+        return False
 
     def transport_evidence(uid,job,destination,human_holds):
         e=job['event'];name=e['object_id'];obj=objects[name]
@@ -471,15 +498,42 @@ def _execute(args):
             pot_food.set_filled(True,hot=False)
         actual[name]=destination
         events.append(dict(type='native_release',actor_uid=uid,object_id=name,native_id=int(obj.object_id),destination=destination,position=p.tolist(),tick=tick))
-        workflow.finish_transport(job['event']['transport_id'],actual_location=destination,native_evidence=transport_evidence(uid,job,destination,human_holds=False))
+        proof=transport_evidence(uid,job,destination,human_holds=False)
+        if qwen_mode and uid==0:
+            dispatcher.finish_transport(job['event']['transport_id'],tick=tick,
+                actual_location=destination,native_evidence=proof)
+        else:
+            workflow.finish_transport(job['event']['transport_id'],actual_location=destination,native_evidence=proof)
         return True
 
     from .dinner_visualization import DinnerRecorder
+    public_stations={key:list(stations[source]) for key,source in (
+        ('fridge','fridge'),('input_counter','input_counter'),('sink','sink'),
+        ('chopping_board','chopping_board'),('stove','pot'),('cupboard','storage'),('dining_table','dining_table'))}
+    public_camera_geometry=None
+    use_fixed_bird=getattr(args,'bird_camera','original') == 'fixed_public_v1'
+    use_stove_closeup=getattr(args,'stove_closeup_qa',False)
+    if use_fixed_bird or use_stove_closeup:
+        # One actual native dining support, with all eight transformed bounds
+        # corners. Contents points use the public asset plane at setup, never a
+        # workflow readiness/progress flag or future human action.
+        transform=dining_rec.get_global_transform(sim)
+        lower,upper=dining_rec.bounds.min,dining_rec.bounds.max
+        corners=[list(transform.transform_point(mn.Vector3(x,y,z)))
+                 for x in (lower[0],upper[0]) for y in (lower[1],upper[1]) for z in (lower[2],upper[2])]
+        plane=[(0.,float(pot_food.surface_y),0.)]+[
+            (.075*math.cos(i*math.pi/4),float(pot_food.surface_y),.075*math.sin(i*math.pi/4))
+            for i in range(8)]
+        public_camera_geometry=dict(station_anchors=public_stations,
+            dining_receptacles=[dict(id=dining_rec.unique_name,world_corners=corners)],
+            pot_contents_points=[list(pot.transformation.transform_point(mn.Vector3(point))) for point in plane],
+            pot_native_id=int(pot.object_id))
     recorder= DinnerRecorder(sim, objects, jobs, workflow, out, args.repo,
         ingredients=ingredients, settings=settings, containers=containers,
-        public_static_stations={key:list(stations[source]) for key,source in (
-            ('fridge','fridge'),('input_counter','input_counter'),('sink','sink'),
-            ('chopping_board','chopping_board'),('stove','pot'),('cupboard','storage'),('dining_table','dining_table'))})
+        robot_controller=robot_controller,
+        public_static_stations=public_stations,
+        fixed_bird_geometry=public_camera_geometry if use_fixed_bird else None,
+        stove_closeup_geometry=public_camera_geometry if use_stove_closeup else None)
     def frame(final_hold=False,record=False):
         return recorder.capture(tick=tick, final_hold=final_hold,record=record)
 
@@ -488,16 +542,37 @@ def _execute(args):
         if args.setup_only:
             write('result.json',dict(status='setup_only',stations={k:v.tolist() for k,v in stations.items()},food=pot_food.audit()))
             return
+        if qwen_mode:
+            from .dinner_native_model import DinnerNativeModelLoop
+            model_loop=DinnerNativeModelLoop(out,port=args.port,model_root=args.model_root,
+                region_anchors=public_stations,native_clock=sim.get_world_time,
+                max_decisions=args.max_decisions)
         import imageio
-        writer=imageio.get_writer(str(out/'dinner_reference.mp4'),fps=10,codec='libx264',quality=7,macro_block_size=1)
+        video_name='dinner_qwen.mp4' if qwen_mode else 'dinner_reference.mp4'
+        writer=imageio.get_writer(str(out/video_name),fps=10,codec='libx264',quality=7,macro_block_size=1)
         writer.append_data(np.asarray(last_frame));frame_count+=1
-        while tick*dt<args.seconds and not workflow.semantic_complete:
+        while (float(sim.get_world_time()) if qwen_mode else tick*dt)<args.seconds and not workflow.semantic_complete:
             workflow.tick(0)
+            if qwen_mode and dispatcher.pending is not None and dispatcher.pending['kind']=='wait':
+                wait=dispatcher.pending
+                if tick>=wait['minimum_end_tick'] and float(sim.get_world_time())-wait['native_time_start']+1e-3>=1.:
+                    dispatcher.finish_wait(tick=tick,native_time_seconds=float(sim.get_world_time()))
             if 0 not in jobs and not any(e['actor']=='robot' for e in pending_requests):
-                options=workflow.robot_tasks()
-                if options:
-                    chosen=next((x for x in options if x['object_id']=='meal_pot'),options[0])
-                    workflow.start_transport(chosen['actor'],chosen['object_id'],chosen['destination'])
+                if qwen_mode:
+                    if dispatcher.pending is None:
+                        if model_loop.exhausted:
+                            decision_limit_reached=True
+                            break
+                        model_loop.choose(tick=tick,recorder=recorder,dispatcher=dispatcher,
+                            event_prefix_length=len(events),dispatch_kwargs=dict(actual_locations=dict(actual),
+                                native_held_object=native_holder,native_at_source=native_at_source,
+                                robot_busy=False,moving_object_ids=[job['event']['object_id'] for job in jobs.values()]+[
+                                    event['object_id'] for event in pending_requests]))
+                else:
+                    options=workflow.robot_tasks()
+                    if options:
+                        chosen=next((x for x in options if x['object_id']=='meal_pot'),options[0])
+                        workflow.start_transport(chosen['actor'],chosen['object_id'],chosen['destination'])
             while pending_requests:start_native(pending_requests.pop(0))
             finished=[]
             for uid,job in list(jobs.items()):
@@ -550,8 +625,17 @@ def _execute(args):
         supported=all(supports.values()) and pot_carried_by_spot and len(stove_checks)==2 and all(x['on_stove'] for x in stove_checks) and all(closed.values()) and both_empty and not container_owners
         last_frame.save(out/'final.png')
         for _ in range(30):writer.append_data(np.asarray(frame(final_hold=True,record=True)));frame_count+=1
-        write('result.json',dict(status='complete' if workflow.success and supported else 'placement_check_failed' if workflow.semantic_complete else 'deadline',success=workflow.success and supported,
-            mode='scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
+        status='complete' if workflow.success and supported else 'placement_check_failed' if workflow.semantic_complete else 'deadline'
+        model_fields={}
+        if qwen_mode:
+            status='complete' if workflow.success and supported else 'NATIVE_TERMINAL_CHECK_FAILED' if workflow.semantic_complete else 'DECISION_LIMIT' if decision_limit_reached else 'TASK_TIMEOUT'
+            model_fields=dict(model_calls=len(model_loop.decisions),optimizer_steps=0,training_steps=0,
+                protocol_version='v2',model_image_count=3,native_source_view_count=4,
+                max_decisions=args.max_decisions,max_native_seconds=args.seconds,
+                inflight_robot_choice_at_terminal=dispatcher.pending,video_file=video_name,
+                invalid_or_rejected_choice_native_step_seconds=dt)
+        write('result.json',dict(status=status,success=workflow.success and supported,
+            mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
             workflow=workflow.snapshot(),world_time_seconds=float(sim.get_world_time()),final_native_on_dining_table=supports,
             same_cooking_and_serving_pot_native_id=int(pot.object_id),cooking_stove_checks=stove_checks,pot_carried_by_spot=pot_carried_by_spot,
             human_table_settings=human_settings,both_actors_empty_handed=both_empty,source_containers_closed=closed,container_audits={k:m.audit() for k,m in containers.items()},
@@ -559,8 +643,9 @@ def _execute(args):
             objects={k:dict(handle=v.handle,native_id=int(v.object_id),position=list(v.translation),location=actual[k]) for k,v in objects.items()},
             human_poses=pose_records,pot_visual=pot_food.audit(),cutting_station=cutting.audit(),frames=frame_count,
             video=dict(continuous=True,cuts=0,speed_multiplier=1,fps=10,simulation_frames=tick,initial_frames=1,final_hold_frames=30),
-            abstractions=['procedural open pot and napkins','rigid vegetables consumed into pot','timer cooking and schematic soup/steam','kinematic navmesh transport, native grasp ownership']))
+            abstractions=['procedural open pot and napkins','rigid vegetables consumed into pot','timer cooking and schematic soup/steam','kinematic navmesh transport, native grasp ownership'],**model_fields))
     finally:
+        if model_loop is not None:model_loop.save(dispatcher)
         if writer:writer.close()
         write('events.json',events)
         recorder.close()

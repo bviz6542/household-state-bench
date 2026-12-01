@@ -1,0 +1,283 @@
+{
+  "schema": "workspace_route_failure_readonly_diagnosis_v1",
+  "status": "RECONSTRUCTED_DECLARED_SECOND_TARGET_ACTUAL_SNAP_CAUSE_UNRESOLVED",
+  "scope": "Source/data-only route diagnosis of NEW63 snapshot; separate actual consistency review not repeated.",
+  "seed": 104720002,
+  "seed_status": "HISTORICAL_CONSUMED_ERROR_NO_RETRY",
+  "source_and_data_sha256": {
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/source_snapshot/src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/source_snapshot/benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/source_snapshot/src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/source_snapshot/scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/initial_geometry.json": "706190763b0230714bc9c3bceb65b44f53f705efdc93c8ec80faa457a3c60548",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/initial_layout_audit.json": "6d7e7bc97f3101460f43bf0ac72f522aca2a593ce7c183d882ae472e7fc6b17d",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/result.json": "91a4a72bb6f836051867907685739eaf3179ef9bf4265b5d12099d86911168e9",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/failure.json": "4f310071f11c8c40853d772e8cbaf7254b3d4ebbc4d86818dbc1a491f8816baf",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/events.json": "3c5af4035b1ff860b84d15a0a4704ddf7f4ffa57d09d56dd7409afe9cbb27c96",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/run_config.json": "b93e232c12bc33f117e4d0d8f4b6b2b9a46f1b44117da3bf6bf6f71737662755",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/native_runtime_versions.json": "58c60e80147fb6ad79cb1b749e27a455ed18890f53cd3019d69f4996352ce1f3",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/runtime_paths.json": "2ce5ca5e28c57444cbf83aa08ff72435e43d9c5a5bf621f8b30bcdf3b14ba93c",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/scene_scaffold.json.gz": "3c4c1c4534f2d55573218ed43556fcbbebe64c44d88d62953260b031227a7b5a",
+    "build/wshead1/outputs/operator_records/workspace_heading_once_v1/native.log": "e6b177deb6c47109715e146df8ca8aa9798b69f53476356a0a2b080f272afcec",
+    "build/wshead1/manifest.json": "485f1b33141edc4eee086082f9e77d1d22a42a917dc508dbde3046676fa4bcfa"
+  },
+  "source_functions": {
+    "__init__": {
+      "line": 31,
+      "end_line": 200,
+      "source_segment_sha256": "dceac29aee7a9e5daeeaa4c51d75079befe4197d24fa0a8a3b49e13ca50b5cf5"
+    },
+    "destination": {
+      "line": 250,
+      "end_line": 251,
+      "source_segment_sha256": "6e7bc5e75cc405d6d366c09bb9ef663237d26665e589ec3a2821773ece6aa2aa"
+    },
+    "setup_probe": {
+      "line": 486,
+      "end_line": 511,
+      "source_segment_sha256": "715698439256ebd2110dea74a38646d4890ef301f6313165c4fbacf7878031e6"
+    },
+    "route": {
+      "line": 601,
+      "end_line": 612,
+      "source_segment_sha256": "59ad18ba08aa36ca418e1f2d4769a7b3bd1569d825125f2dfd88263174e02ead"
+    },
+    "set_ground": {
+      "line": 614,
+      "end_line": 619,
+      "source_segment_sha256": "81f73f658477b9ad658f69c51a2275b2b102866948294941d823d2a77c3fe28a"
+    },
+    "focus": {
+      "line": 640,
+      "end_line": 651,
+      "source_segment_sha256": "7474d27f8c52d4e4057c8fc346ecbe958f5878bffb5ffe085bd764f9da49306b"
+    },
+    "release_pose": {
+      "line": 799,
+      "end_line": 813,
+      "source_segment_sha256": "dc34f7cb6075f176cfa885bade0ba2fd56bd908b8baa7f52ab063765e160b3cb"
+    }
+  },
+  "actual_boundary": {
+    "result_status": "ERROR",
+    "tick": 0,
+    "native_time_seconds": 0.0,
+    "completed_hypothetical_pose_kinds": [
+      "prepare_laptop"
+    ],
+    "exception": "RuntimeError('Single declared front approach is not on navmesh; no angle/radius search')",
+    "traceback_function": "WorkspaceWorld.route",
+    "traceback_line": 607,
+    "intended_second_kind": "install_keyboard",
+    "intended_item_native_id": 376,
+    "no_keyboard_pose_attempt": true,
+    "not_a_failed_keyboard_FK_or_work_ACK": true
+  },
+  "all_five_declared_frontpoints_cpu_reconstruction": [
+    {
+      "order": 1,
+      "kind": "prepare_laptop",
+      "item": "laptop",
+      "focus_world_xyz_m": [
+        -7.100240230560303,
+        0.7852999935625121,
+        -7.520950031280518
+      ],
+      "focus_station": "old_desk",
+      "route_nearest_station": "old_desk",
+      "xz_distance_to_station_centers_m": {
+        "old_desk": 0.3264967447630594,
+        "new_desk": 6.89926918138346
+      },
+      "declared_front_world_xyz_m": [
+        -7.100240230560303,
+        0.18,
+        -7.04595
+      ],
+      "derivation_only_not_new_native_measurement": true,
+      "raw_route_status": "SUCCESS_EVENT_PRESENT",
+      "actual_failed_snap_point": null,
+      "actual_failed_xz_snap_distance_m": null
+    },
+    {
+      "order": 2,
+      "kind": "install_keyboard",
+      "item": "keyboard",
+      "focus_world_xyz_m": [
+        -2.74099,
+        0.7842999935625121,
+        -1.91221
+      ],
+      "focus_station": "new_desk",
+      "route_nearest_station": "new_desk",
+      "xz_distance_to_station_centers_m": {
+        "old_desk": 7.051374472406072,
+        "new_desk": 0.20518284528683192
+      },
+      "declared_front_world_xyz_m": [
+        -2.74099,
+        0.18,
+        -1.4372099999999999
+      ],
+      "derivation_only_not_new_native_measurement": true,
+      "raw_route_status": "REJECTION_BEFORE_EVENT",
+      "actual_failed_snap_point": null,
+      "actual_failed_xz_snap_distance_m": null
+    },
+    {
+      "order": 3,
+      "kind": "install_mouse",
+      "item": "mouse",
+      "focus_world_xyz_m": [
+        -2.36099,
+        0.7842999935625121,
+        -1.83221
+      ],
+      "focus_station": "new_desk",
+      "route_nearest_station": "new_desk",
+      "xz_distance_to_station_centers_m": {
+        "old_desk": 7.340756796822792,
+        "new_desk": 0.56859475903318
+      },
+      "declared_front_world_xyz_m": [
+        -2.36099,
+        0.18,
+        -1.4372099999999999
+      ],
+      "derivation_only_not_new_native_measurement": true,
+      "raw_route_status": "NOT_ATTEMPTED",
+      "actual_failed_snap_point": null,
+      "actual_failed_xz_snap_distance_m": null
+    },
+    {
+      "order": 4,
+      "kind": "configure_laptop",
+      "item": "laptop",
+      "focus_world_xyz_m": [
+        -3.28099,
+        0.7852999935625121,
+        -2.01221
+      ],
+      "focus_station": "new_desk",
+      "route_nearest_station": "new_desk",
+      "xz_distance_to_station_centers_m": {
+        "old_desk": 6.669103684161763,
+        "new_desk": 0.40311288741492735
+      },
+      "declared_front_world_xyz_m": [
+        -3.28099,
+        0.18,
+        -1.4372099999999999
+      ],
+      "derivation_only_not_new_native_measurement": true,
+      "raw_route_status": "NOT_ATTEMPTED",
+      "actual_failed_snap_point": null,
+      "actual_failed_xz_snap_distance_m": null
+    },
+    {
+      "order": 5,
+      "kind": "typing",
+      "item": "laptop",
+      "focus_world_xyz_m": [
+        -3.28099,
+        0.7852999935625121,
+        -2.01221
+      ],
+      "focus_station": "new_desk",
+      "route_nearest_station": "new_desk",
+      "xz_distance_to_station_centers_m": {
+        "old_desk": 6.669103684161763,
+        "new_desk": 0.40311288741492735
+      },
+      "declared_front_world_xyz_m": [
+        -3.28099,
+        0.18,
+        -1.4372099999999999
+      ],
+      "derivation_only_not_new_native_measurement": true,
+      "raw_route_status": "NOT_ATTEMPTED",
+      "actual_failed_snap_point": null,
+      "actual_failed_xz_snap_distance_m": null
+    }
+  ],
+  "second_target_explanation": {
+    "focus_is_hypothetical_destination_not_current_old_desk_keyboard": true,
+    "destination_anchor_new_desk_xz_m": [
+      0.14,
+      0.15
+    ],
+    "focus_y_rule": "new_desk top + .024; hypothetical destination +.003 is overwritten by focus y assignment",
+    "front_rule": "[focus.x, .18, nearest_station.center.z + .625]",
+    "route_station_selection": "nearest center in xz, not hard-coded by kind",
+    "fixed_original_threshold_m": 0.04,
+    "threshold_is_xz_distance_only": true,
+    "finite_all_xyz_also_required": true,
+    "no_angle_radius_search": true
+  },
+  "cannot_conclude": [
+    "The raw failed snap xyz and its xz distance were not saved. The OR gate can mean a nonfinite snap or a finite snap displaced by >.04m; these cannot be distinguished.",
+    "find_path and its start/end/geodesic/points were not reached for the failed second route, because the frontpoint snap gate raises first.",
+    "The last successful human route endpoint is recorded, but no dedicated raw actor base pose/start snap at the failed second call is recorded; do not substitute inferred coordinates for that missing measurement.",
+    "No proof identifies a wall, chair, desk, island or radius as the rejection cause; no obstacle attribution follows from the desired point alone."
+  ],
+  "navmesh_provenance_gap": {
+    "scene_id": "102817140",
+    "custom_navmesh_recomputed_after_custom_static_layout": true,
+    "source_recompute_settings_explicit": {
+      "agent_radius": 0.25,
+      "agent_height": 1.5,
+      "agent_max_climb": 0.2,
+      "include_static_objects": true,
+      "remaining_settings": "SDK set_defaults values not serialized"
+    },
+    "recompute_source_lines": [
+      183,
+      186
+    ],
+    "runtime_version_recorded": "habitat_sim 0.3.3; Python3.9.23; numpy1.26.4",
+    "new_navmesh_serialized_file_in_snapshot": false,
+    "manifest_navmesh_named_rows": [],
+    "no_claim_whole_scene_navmesh_closure_rehashed": true,
+    "original_house_navmesh_not_equivalent": "The exact runtime pathfinder is recomputed after original furniture is hidden and task desks/chair/context are added. A preserved original scene navmesh alone does not reproduce this pathfinder.",
+    "standalone_PathFinder_API_exact_source_available_in_reviewed_packet": false,
+    "zeroEnv_exact_replay_currently_supported": false
+  },
+  "minimal_deterministic_preflight_proposal": {
+    "status": "DESIGN_ONLY_NOT_APPROVAL_OR_IMPLEMENTATION",
+    "preferred_if_exact_custom_navmesh_is_future_preserved": "After separately pinning installed PathFinder standalone construction/load/serialization binding source or stub, an exact dumped custom-layout navmesh could be loaded by CPU PathFinder without Env; current evidence lacks both the dump and those binding pins. Do not invent API calls or reuse original navmesh as equivalent.",
+    "current_minimum_exact_alternative": "A separately reviewed/frozen one-shot read-only layout-accessibility prerequisite must recreate the same fixed scene/layout and same exact custom navmesh settings using the known initializer/recompute path. This needs Env initialization; no motor, step, grasp, pose or task work is required. Query each of the five fixed frontpoints exactly once and preserve every outcome, no coordinate/angle/radius/seed search.",
+    "known_source_supported_operations": [
+      "sim.recompute_navmesh(sim.pathfinder, settings)",
+      "sim.pathfinder.snap_point(magnum.Vector3(desired))",
+      "habitat_sim.ShortestPath requested_start/requested_end",
+      "sim.pathfinder.find_path(path)"
+    ],
+    "preserve_before_each_gate": [
+      "kind/order/item/station and exact desired xyz",
+      "all NavMeshSettings actually applied and layout/source/SDK pins",
+      "raw snap xyz including nonfinite representation",
+      "finite flags and exact xz displacement against unchanged .04m threshold",
+      "actual actor base xyz, raw start snap and finite flags",
+      "whether find_path was attempted; requested start/end, returned bool, geodesic and every path point when available",
+      "world clock before/after and unchanged-world assertion"
+    ],
+    "all_five_query_policy": "Five declared queries are independent measurements in fixed setup_probe order. Preserve failed snap outcomes and mark path NOT_ATTEMPTED for that query; do not change pose or try alternatives. ROOT must explicitly freeze all-five versus first-failure collection policy before launch.",
+    "scope_limit": "Endpoint snap/path connectivity in the custom navmesh is not full-body clearance, actual transport reach, footplant, grasp/release, human work, video or full-reference success.",
+    "original_geometry_threshold_radius_seed_unchanged_by_this_note": true
+  },
+  "execution": {
+    "new_cpu_arithmetic_only": true,
+    "author_tests_rerun": 0,
+    "actual_consistency_audit_repeated": 0,
+    "SDK_imports": 0,
+    "Env_initializations": 0,
+    "native_steps": 0,
+    "SSH_calls": 0,
+    "GPU_model_calls": 0,
+    "source_edits": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0
+  },
+  "native_ready": false,
+  "full_reference_ready": false
+}

@@ -1,0 +1,61 @@
+"""CPU audit rejects ghost generations and incomplete viewer recording."""
+import importlib.util
+import json
+from pathlib import Path
+import sys
+from types import ModuleType
+import unittest
+from unittest.mock import patch
+import uuid
+
+ROOT=Path(__file__).resolve().parents[1]
+spec=importlib.util.spec_from_file_location('dinner_worker_audit_test',ROOT/'scripts/run_dinner_qwen_worker.py')
+worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
+
+
+class Reader:
+    def __iter__(self):
+        from types import SimpleNamespace
+        yield SimpleNamespace(shape=(1200,1600,3))
+        yield SimpleNamespace(shape=(1200,1600,3))
+    def close(self):pass
+
+
+class DinnerWorkerAuditTests(unittest.TestCase):
+    def fixture(self,missing_response=False):
+        out=ROOT/'build'/'test-dinner-worker-audit'/uuid.uuid4().hex
+        sample=out/'model_inputs/decision_0000';sample.mkdir(parents=True)
+        self.addCleanup(__import__('shutil').rmtree,out)
+        def write(path,value):path.write_text(json.dumps(value),encoding='utf-8')
+        rows=[dict(tick=0,native_time_seconds=0.,frame_id=0,final_hold=False),
+              dict(tick=1,native_time_seconds=.1,frame_id=1,final_hold=False)]
+        (out/'frame_metadata.jsonl').write_text('\n'.join(json.dumps(row)for row in rows),encoding='utf-8')
+        write(out/'owned_cleanup.json',{'owned_environment_closed':True})
+        write(out/'model_decisions.json',[dict(sample='model_inputs/decision_0000',tick=0,
+            native_time_seconds=0.,inference_advanced_native_time=False)])
+        write(sample/'metadata.json',dict(protocol_version='v2',native_source_count=4,
+            model_images=[{}, {}, {}],tick=0,native_time_seconds=0.))
+        write(sample/'inference_request.json',{})
+        if not missing_response:write(sample/'inference_response.json',{})
+        write(sample/'decision.json',dict(image_groups=3))
+        return out
+
+    def audit(self,out):
+        module=ModuleType('imageio.v2');module.get_reader=lambda path:Reader()
+        parent=ModuleType('imageio');parent.v2=module
+        with patch.dict(sys.modules,{'imageio':parent,'imageio.v2':module}):
+            return worker.audit_model_episode(out,dict(model_calls=1,frames=2,optimizer_steps=0),{'source_sha256':{}})
+
+    def test_actual_four_source_field_and_recorded_response_are_required(self):
+        result=self.audit(self.fixture())
+        self.assertTrue(result['checks']['three_images_four_sources_and_paused_clock'])
+        self.assertTrue(result['checks']['verified_responses_match_decisions'])
+        self.assertEqual(result['decoded_frames'],2)
+
+    def test_authored_request_and_claimed_decision_cannot_stand_in_for_missing_response(self):
+        result=self.audit(self.fixture(missing_response=True))
+        self.assertEqual(result['status'],'FAIL')
+        self.assertFalse(result['checks']['verified_responses_match_decisions'])
+
+
+if __name__=='__main__':unittest.main()

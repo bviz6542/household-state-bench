@@ -1,0 +1,101 @@
+{
+  "kind": "workspace_front_routes_v2_independent_source_review_v1",
+  "status": "PASS",
+  "scope": "workspace_front_routes_source_only",
+  "created_utc": "2026-12-01T01:01:19.830866+00:00",
+  "author_commit": "61c9707",
+  "source_sha256": {
+    "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+    "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+    "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+    "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+    "scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+    "src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+    "src/household_state_bench/workspace_pose.py": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+    "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+    "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+    "scripts/probe_workspace_front_routes_v2.py": "96370710841acc543566c26ec69758546d1870462d67a26567548948eeb042df"
+  },
+  "runtime_source_pin_count": 18,
+  "author_readiness": {
+    "path": "build/workspace_front_routes_source_v2/author_readiness.json",
+    "sha256": "4a83faee74a557bf1a4e6dc91c822f7240f669b09b04371542e41a2adafead38",
+    "author_reported_new4_tests_PASS": true,
+    "author_tests_not_reexecuted": true
+  },
+  "new_file_pins": {
+    "scripts/probe_workspace_front_routes_v2.py": "96370710841acc543566c26ec69758546d1870462d67a26567548948eeb042df",
+    "tests/test_workspace_front_routes_v2.py": "c0663a66d73ac92ca81ce409942427b6a5dad2ffac5f47049b2eeb1a46d4ebcf"
+  },
+  "carried_forward_source_review": {
+    "path": "build/workspace_front_routes_source_v1/independent_source_review_v2.json",
+    "sha256": "93d84e320a17625f83ce84ed3cd09b341f6fc3639fe103c53670883924925795",
+    "scope": "Only unchanged positive source observations; no old author tests or actual-data audit repeated"
+  },
+  "actual_installed_source_only_pins": {
+    "build/pro6000_native_robot_API_source_v2/robots/spot_robot.py": "b598110a269842c359660c827b0db3c9b23b6b07a3eeb82db0db6ca152b66e09",
+    "build/pro6000_native_robot_API_source_v2/mobile_manipulator.py": "46601ffce891818acface219bb34b14477cc1a1480db3709d3626ad54b76aa29",
+    "build/workspace_setup_operator_v1/heading_API_sources_v1/kinematic_humanoid.py": "14403bb58ea3661db12046c438fa58f1e164ca9c555358e950f344ea3c8e8f5e"
+  },
+  "delta_checks": {
+    "actual_source18_worktree_bytes_match_readiness": true,
+    "new_helper": "actor_state",
+    "old_functions_changed": [
+      "world_state",
+      "verify_plan"
+    ],
+    "verify_plan_difference": "Only v1-to-v2 frozen kind/output namespace strings; AST equals old after reversing those literals.",
+    "world_state_difference": "Replace old unconditional humanoid-offset actor loop with two explicit actor_state calls; named objects/current clock/tick/root/base/joints/grasp/workflow/jobs/events/frames remain snapshotted.",
+    "all_other_functions_AST_unchanged": true,
+    "fixed_query_gate_functions_AST_identical": [
+      "declared_front",
+      "snap_gate",
+      "inspect_five",
+      "require_invariant"
+    ],
+    "main_AST_identical_including_nested_exception_close": true,
+    "new_namespace": "Separate workspace-front-routes-v2 task root, workspace_front_routes_v2 group/output, SELF and plan kind. Existing failed v1 root/source/seed not rewritten.",
+    "old_v1_script_d2dde0_preserved": true,
+    "python39_AST": "PASS_SYNTAX_ONLY_NOT_NATIVE39_INTERPRETER",
+    "new_test_source_reviewed_not_executed": 4
+  },
+  "actor_role_contract": {
+    "uid0": "Frozen SpotRobot role: actual class module.qualname, native root, base, all native joints, is_grasped and exact snap_idx remain mandatory reads. No fallback/default for those required fields. Humanoid-only offset is explicitly null+NOT_APPLICABLE_TO_PINNED_SPOT_ROBOT_ROLE, not an invented identity or a claim about every robot class.",
+    "uid1": "Frozen KinematicHumanoid role: same required state plus actual offset_transform mandatory. Missing humanoid offset raises rather than silently using null/identity. Matrix lists are copied via ndarray.tolist before JSON roundtrip invariance.",
+    "unknown_role": "Other role IDs reject before world actor/grasp access. world_state calls only literal uid0/uid1.",
+    "API_support": "Pinned SpotRobot and MobileManipulator source expose base/native articulated state without declaring humanoid offset_transform; pinned KinematicHumanoid owns offset_transform and overrides base_transformation to compose it. Source-only agreement is not future actual loaded-class or anatomical pose proof.",
+    "recorded_class": "Snapshot includes actual actor class. Query invariance covers that string. No new actor constructor/controller/pose setter introduced."
+  },
+  "exception_and_authority": {
+    "snapshot_error": "Before/after snapshot errors propagate into ERROR/error metadata. Unchanged nested finally still attempts world.close(setup_only=True) when env exists even if snapshot/invariance fails; result and local-lock/shared-FD cleanup follow. Missing human property cannot become a partial PASS.",
+    "partial_constructor": "Unchanged helper distinguishes NOT_REACHED/in-progress/UNKNOWN partial constructor/normal return. No old failure relabeled no Env attempt.",
+    "locks": "Inherited shared FD/inode+EX|NB and task-local lock unchanged; only local lock is unlocked. Shared inherited OFD is close-only. A separate reviewed v2 parent remains necessary.",
+    "SDK_inputs": "External10/source18/copy3/runtime/seed/SDK descriptor-file gates unchanged; native imports remain explicit CLI. Role snapshot fix bypasses no pre-Env/constructor gate.",
+    "scope": "Five fixed frontpoint queries, common start, unchanged .04m gate/order/layout. Constructor initial actor placements remain distinct. Measured phase has no actor motion, pose fit, native step, work ACK, search, model or task-success authority. COMPLETE_WITH_BLOCKED_POINTS stays negative geometry evidence.",
+    "old_actual": "Failed v1 seed104720003/archive4f6d3e preserved per author readiness; actual raw audit not repeated. No successful query or route result inferred from this source fix."
+  },
+  "findings": [],
+  "future_requirements": [
+    "Bind this exact source18 map to separate v2 parent and frozen plan; no old v1 control/parent/plan reuse as execution authority.",
+    "ROOT supplies fresh global local+remote seed inventory, isolated deployment/runtime/out/records, actual SDK map and final independent operator/plan review. No new seed/plan authored here.",
+    "Actual owned job/GPU0 UUID/free4GiB/shared flock/no overlay/owned-close/exit evidence remain runtime gates."
+  ],
+  "activity": {
+    "source_edits": 0,
+    "author_tests_reexecuted": 0,
+    "old_actual_audits_repeated": 0,
+    "SDK_Env_model_GPU_SSH_calls": 0,
+    "main_or_kernel_lock_calls": 0,
+    "new_seed_or_plan": 0
+  },
+  "native_ready": false,
+  "launch_authorized": false
+}

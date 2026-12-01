@@ -1,0 +1,97 @@
+{
+  "kind": "hygiene_provisional_layout_independent_source_review_v2",
+  "status": "PASS",
+  "scope": "hygiene_provisional_layout_source_and_input_gates",
+  "created_utc": "2026-12-01T01:48:43.354611+00:00",
+  "author_commit": "f141bc87fa1de346ea91f6d766cd7b7160ead6c5",
+  "source_sha256": {
+    "scripts/probe_hygiene_provisional_layout_v1.py": "d4e9a48e37494a0fa09c610e9941c005665b32287227a91ec8886212e9beba22",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/hygiene_provisional_layout.py": "2dc148900db9c99936ec16b08024e777407f9e17c4beedf4a38d204e603830d2",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/native_visual_candidate_v1.py": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf"
+  },
+  "selected_data_sha256": {
+    "assets/after_work_hygiene_v1.json": "c75274cfe1417afdf82c040d72bea802fa7416c389615a9637bcfa55adfb19c4",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/after_work_hygiene_v1/definition.json": "857b8006452ff4944cc3b35de726a38dacb06d76a6b01e71a19a89b56d5f5505",
+    "benchmark/scenarios/after_work_hygiene_v1/layout_candidate_v2.json": "0c4f4e3a04f80f530aeb8badd2a519417795893f41a5bc1e7505ff9e675710ea",
+    "benchmark/scenarios/after_work_hygiene_v1/layout_candidate_v2_geometry_sanity.json": "3120f67772e6e25ac07930ed542f37ad5774c9f5cf4ad3aa203fa2765c200895"
+  },
+  "source_pin_count": 7,
+  "selected_data_pin_count": 5,
+  "author_readiness": {
+    "path": "build/hygiene_provisional_layout_source_v1/author_readiness_v2.json",
+    "sha256": "d15e2aa59ad9114c1cd23446cc001c70ecee787164919c89516667221d83e638"
+  },
+  "predecessor_review": {
+    "path": "build/hygiene_provisional_layout_source_v1/independent_source_review_v1.json",
+    "sha256": "4301134a20ca468a5576bae47add5cb8e5862fba214e2ae765f796c6cc9f98aa",
+    "status": "CHANGES_REQUESTED",
+    "preserved": true,
+    "superseded_for_exact_successor_only": true
+  },
+  "authored_file_sha256": {
+    "src/household_state_bench/hygiene_provisional_layout.py": "2dc148900db9c99936ec16b08024e777407f9e17c4beedf4a38d204e603830d2",
+    "scripts/probe_hygiene_provisional_layout_v1.py": "d4e9a48e37494a0fa09c610e9941c005665b32287227a91ec8886212e9beba22",
+    "tests/test_hygiene_provisional_layout.py": "34ed723ac1fa9d2092847467e3b4e585bd41ab96a1d97039a4993b305827f258",
+    "docs/hygiene_provisional_layout.md": "c2f5e12b90a62730f8e7b82e86812851303a6dd79a7e9dc38a11b3177d90478d"
+  },
+  "resolved_findings": [
+    {
+      "id": "INDEPENDENT_DATA_MAP_NOT_BOUND",
+      "status": "RESOLVED",
+      "evidence": "preflight now calls validate_source_review on the hashed independent report. That gate requires status PASS/exact scope plus exact Python7 source_sha256 AND exact selected_data_sha2565 equality with the already checked plan/file pins. Missing/stale/extra independent data rows reject. Original layout-design and candidate-source gates remain. The new changed-file+plan/unchanged-review regression source checks this case; not executed again."
+    },
+    {
+      "id": "FLOOR_RAW_REQUEST_ALIASED",
+      "status": "RESOLVED",
+      "evidence": "run_layout calls floor_snap_record immediately after the same one snap. The helper makes independent requested=list(point) and snapped=list(snap), before authored point[1] changes. Later mutable target/snap buffers cannot rewrite original raw coordinates. No extra snap, geometry correction, search or changed offset is introduced. New alias regression source covers mutation of both buffers; not executed again."
+    }
+  ],
+  "delta_checks": {
+    "actual_Python7_and_selected_data5_bytes_match": true,
+    "selected_data5_identical_to_old_review": true,
+    "only_changed_runtime_file": "src/household_state_bench/hygiene_provisional_layout.py",
+    "other6_Python_sources_unchanged": true,
+    "new_helpers": [
+      "floor_snap_record",
+      "validate_source_review"
+    ],
+    "only_existing_functions_AST_changed": [
+      "preflight",
+      "run_layout"
+    ],
+    "old5_test_method_AST_unchanged": true,
+    "new_author2_regression_sources_reviewed_not_run": true,
+    "affected_module_and_test_Python39_AST": "PASS_GRAMMAR_ONLY",
+    "old_worker_d4e9_unchanged": true
+  },
+  "carried_forward": {
+    "reference_sha256": "4301134a20ca468a5576bae47add5cb8e5862fba214e2ae765f796c6cc9f98aa",
+    "scope": "Unchanged positive source/input observations only; old design, source authority, support predicates and original data audits not reopened or rerun.",
+    "A_world_from_source_times_inverse_M_placement": "UNCHANGED",
+    "fixed11_templates_13_regions_support_predicates": "UNCHANGED",
+    "strict8ce_and_visual23b_originals": "UNCHANGED",
+    "FRAME_BOUND_anchor_action_native_semantic_prerequisite_flags": "UNCHANGED_FALSE",
+    "initialization_cleanup_and_no_model_or_public_future_input_boundary": "UNCHANGED"
+  },
+  "skeleton": {
+    "path": "build/hygiene_provisional_layout_source_v1/prospective_plan_skeleton_v2.json",
+    "sha256": "8414f3188f9e48501a708882d9b236bbc3b6acf4d252d0779a62b174c74d03f8"
+  },
+  "findings": [],
+  "remaining_gate": "Exact source+input approval only. DRAFT runtime/seed/output/nulls remain non-executable; separate reviewed manual parent, ROOT exact inputs/frozen prospective plan, fresh physicalGPU0 owner/UUID/kernellease and actual evidence are still required.",
+  "activity": {
+    "source_edits": 0,
+    "new_or_old_author_tests_executed": 0,
+    "old5_tests_or_actual_data_audits_repeated": 0,
+    "SDK_native_Env_GPU_model_SSH_calls": 0,
+    "main_or_lock_calls": 0,
+    "seed_layout_runtime_parent_plan_or_freeze": 0
+  },
+  "native_ready": false,
+  "launch_authorized": false
+}

@@ -75,6 +75,23 @@ free-text caption: derive these strings from actual current observations and
 ACKs. Model prompts must not receive the archived reference's target-state
 screens or the display-only progress panel.
 
+## Explicit multi-camera model composites
+
+The default helpers above keep three native views. A versioned condition may
+instead use three model images from more than three native cameras, as in the
+[Dinner v2 composite](dinner_qwen_v2_pilot.md). Record both counts explicitly.
+Keep every raw source, actual camera matrix, equal native capture time and SHA;
+store the composite separately with panel rectangles and resize/crop transforms.
+Never call a composite raw bird or assign one world projection to all panels.
+Literal place labels and declared identity grounding are permitted; readiness,
+progress, future human plans and recommended actions remain excluded.
+
+Freeze public setup camera/crop rules independently of readiness. Validate the
+final model-processed pixels as well as the raw camera geometry. Assistant
+readability is not proof of VLM recognition: [Dinner's four-question probe](dinner_surface_probe_v1_results.md)
+did not distinguish the selected coloured-piece inputs. A new crop condition
+needs a new schema and separate evidence, not an overwrite of prior inputs.
+
 ## Complete recording and provenance
 
 Record the initial state (tick 0) or first control tick and every subsequent

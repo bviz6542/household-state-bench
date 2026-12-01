@@ -1,0 +1,96 @@
+{
+  "schema": "dinner_surface_crop_probe_annotations_v1",
+  "status": "FROZEN_BEFORE_QUERY",
+  "model_requests": 0,
+  "task_trials_added": 0,
+  "training_steps": 0,
+  "plan_sha256": "8f5c837fcfc7c5da8a617754b8e68d5d8eee09b4dcc9c5016565b5416e14b27d",
+  "created_at_utc": "2026-12-01T01:25:04.206779+00:00",
+  "reference_scope": "NONBLIND_ASSISTANT_QUALITATIVE_REFERENCE_NOT_HUMAN_GT",
+  "cases": [
+    {
+      "case_id": "case01",
+      "image_sha256": [
+        "846198d85e7a184a08a27c75fce4197e2a892baf83a25828fa340d884c3b5d66",
+        "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+        "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152"
+      ],
+      "metadata_sha256": "42993893c8e5790d5a3f33a7264c33871e0dbfbf915825c20f4856814380fd0e",
+      "scorable": true,
+      "reference": "PIECES_VISIBLE",
+      "evidence_views": [
+        "bird"
+      ],
+      "rationale": "Three distinct yellow/green pieces are visible on the orange surface in the right stove pane.",
+      "annotator": "assistant",
+      "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+      "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+      "direct_original_model_bird_viewed": true,
+      "frozen_before_queries": true,
+      "root_review": "Root directly viewed this exact derived model_bird PNG before any crop queries. The prior independent assistant viewed the originals; no independent or blind review of derived crops is claimed."
+    },
+    {
+      "case_id": "case02",
+      "image_sha256": [
+        "adbece7dd2036a77558159a91a56eb321d7deb7fbad9b37cbb5cf2d8c921defa",
+        "f31dbb39ad12f7919fd5d9ad8aa56af0e533331b88457925b822141b1c40399d",
+        "4a195b8cd6445b3ee2b2f1caf8d8cdba060e3e647742e096fff50732e4124e24"
+      ],
+      "metadata_sha256": "f0efbf121c75af1a7a98c42ba3eb04d9aa7516da03a563251be7bac34645425a",
+      "scorable": true,
+      "reference": "SMOOTH_SURFACE",
+      "evidence_views": [
+        "bird"
+      ],
+      "rationale": "The right stove pane shows a smooth orange surface without the distinct coloured pieces.",
+      "annotator": "assistant",
+      "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+      "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+      "direct_original_model_bird_viewed": true,
+      "frozen_before_queries": true,
+      "root_review": "Root directly viewed this exact derived model_bird PNG before any crop queries. The prior independent assistant viewed the originals; no independent or blind review of derived crops is claimed."
+    },
+    {
+      "case_id": "case03",
+      "image_sha256": [
+        "ed49566f80b3e7b04915cc81dbed334b474c7b04eaf23c407677721ca07f8357",
+        "291fbf2a6656b546367ef158ade2f7a7fcdec5849e5bcd1b1910bb8fb8919a45",
+        "d7959c8fa5b68b6660ecad75040114fa616226f7c577a5a7d9ef6349e7604247"
+      ],
+      "metadata_sha256": "cdf219e8c1eaade706b76fda985c9a08af24c5ceb5667b57ed08baf49bfcabc6",
+      "scorable": true,
+      "reference": "PIECES_VISIBLE",
+      "evidence_views": [
+        "bird"
+      ],
+      "rationale": "Three distinct yellow/green pieces are visible on the orange surface in the right stove pane.",
+      "annotator": "assistant",
+      "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+      "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+      "direct_original_model_bird_viewed": true,
+      "frozen_before_queries": true,
+      "root_review": "Root directly viewed this exact derived model_bird PNG before any crop queries. The prior independent assistant viewed the originals; no independent or blind review of derived crops is claimed."
+    },
+    {
+      "case_id": "case04",
+      "image_sha256": [
+        "a96cb7691bc601233c7fcc1eecb2fe805a050abeea6c794a29b93ae97f0774e7",
+        "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+        "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e"
+      ],
+      "metadata_sha256": "b6604b5e68caf7329122b4870aa0ad861bfe2d87def6a9dc10170fe648b81f59",
+      "scorable": true,
+      "reference": "SMOOTH_SURFACE",
+      "evidence_views": [
+        "bird"
+      ],
+      "rationale": "The right stove pane shows a smooth orange surface without the distinct coloured pieces.",
+      "annotator": "assistant",
+      "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+      "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+      "direct_original_model_bird_viewed": true,
+      "frozen_before_queries": true,
+      "root_review": "Root directly viewed this exact derived model_bird PNG before any crop queries. The prior independent assistant viewed the originals; no independent or blind review of derived crops is claimed."
+    }
+  ]
+}

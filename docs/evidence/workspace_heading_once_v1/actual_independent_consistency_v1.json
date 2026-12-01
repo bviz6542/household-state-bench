@@ -1,0 +1,496 @@
+{
+  "schema": "workspace_heading_once_actual_independent_consistency_v1",
+  "status": "EVIDENCE_CONSISTENT_ERROR",
+  "reviewed_utc": "2026-12-01T00:05:29.929848+00:00",
+  "scope": "One new63-payload paused-heading native attempt: raw/control/source/image links and saved-number arithmetic only. Old actual/source audits and tests not repeated.",
+  "task_result": {
+    "status": "ERROR",
+    "success": false,
+    "error": "RuntimeError('Single declared front approach is not on navmesh; no angle/radius search')",
+    "seed": 104720002,
+    "seed_disposition": "CONSUMED: Env initialization/reset observed",
+    "parent_pid": 3850451,
+    "native_pid": 3850454,
+    "actual_native_returncode": 1,
+    "Env_constructor_calls": 1,
+    "Env_constructor_returned": true,
+    "interface_reset_completed": true,
+    "tick": 0,
+    "native_start_seconds": 0.0,
+    "native_end_seconds": 0.0,
+    "video_frames": 0,
+    "work_ACKs": 0,
+    "completed_work": [],
+    "model_calls": 0,
+    "optimizer_steps": 0
+  },
+  "plan_sha256": "0f52070201a96d3e56da4e63664a39d4ce839c6d4209bcca7ba487a6d0915968",
+  "operator_sha256": "d76fecc2e5549e0e246e61a6939202637babd45c7f193e9b7f6b2276d9fd4600",
+  "frozen_plan_review_sha256": "869c73cdf8eecd81ddc3d5001ab3e91032008b2fa255c91d60f1639360dcc9bd",
+  "source_review_sha256": "67d6efc0ef840988ee36e64b39d5f6b99795ba61da91f79a691003d41affb998",
+  "endpoint_accounting": {
+    "declared_order": [
+      "prepare_laptop",
+      "install_keyboard",
+      "install_mouse",
+      "configure_laptop",
+      "typing"
+    ],
+    "accepted_hypothetical_endpoint_records": 1,
+    "prepare_laptop": "FACING_AND_HAND_GATE_PASS_HYPOTHETICAL_ONLY",
+    "install_keyboard": "SOURCE_ORDER_DEDUCED_FRONT_APPROACH_GATE_REJECTED_BEFORE_POSE",
+    "remaining_three": "NOT_ATTEMPTED_SOURCE_ORDER_DEDUCED",
+    "raw_failure_JSON_names_rejected_endpoint": false,
+    "setup_probe_json_present": false,
+    "whole_five_endpoint_prerequisite_passed": false
+  },
+  "saved_arithmetic": {
+    "front_cosine_recomputed": 1.0,
+    "body_getter_cosine_recomputed": 0.9999465444923445,
+    "device_upY": 1.0,
+    "original_thresholds": {
+      "front": 0.2,
+      "body": 0.8,
+      "up": 0.95,
+      "hand_max_m": 0.12
+    },
+    "all_original_disjuncts_false": true,
+    "actual_EE_target_errors_m_recomputed": [
+      0.003633070565694005,
+      0.004094204280501149
+    ],
+    "one_analytic_correction_radians": 0.7358879169794462,
+    "analytic_correction_count": 1,
+    "final_FK_routine_calls": 1,
+    "FK_iteration_budget": 48,
+    "logged_per_hand_FK_iterations": [
+      5,
+      5
+    ],
+    "native_FK_not_reexecuted": true,
+    "nonarm_joint_components_checked": 176,
+    "nonarm_components_unchanged": true,
+    "saved_matrix_count": 20,
+    "all_saved_matrix_rigid_residuals_within_1e5": true,
+    "maximum_saved_matrix_residuals": {
+      "homogeneous_bottom_max_error": 0.0,
+      "rotation_orthonormal_max_error": 4.768372263708187e-07,
+      "determinant_plus1_error": 2.6979041356511857e-07
+    }
+  },
+  "restoration": {
+    "first_endpoint_local_restore_target_comparison": {
+      "base": 7.105427357601002e-15,
+      "offset": 0.0,
+      "joints": 0.0
+    },
+    "local_restoration_within_1e5": true,
+    "local_restore_target_joint_components": 216,
+    "scope": "Only the first endpoint stored B/O/joints restore_target versus after_release_restore. The pre-endpoint original-global target and a separate final error-state measurement are not saved here.",
+    "final_error_state_global_restoration_independently_measured": false,
+    "source_finally_restore_intention_is_not_measurement": true
+  },
+  "feet_observations": {
+    "root_id": 317,
+    "stage_native_times": {
+      "before_alignment": 0.0,
+      "after_alignment": 0.0,
+      "after_final_FK": 0.0,
+      "after_release_restore": 0.0
+    },
+    "foot_plant_verified": false,
+    "transition_implemented": false,
+    "link_origin_records": {
+      "before_alignment": [
+        {
+          "name": "left_ankle",
+          "link_id": 2,
+          "position": [
+            -7.286650657653809,
+            0.274625688791275,
+            -6.963788986206055
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "left_foot",
+          "link_id": 3,
+          "position": [
+            -7.250647068023682,
+            0.21135026216506958,
+            -7.0503644943237305
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "right_ankle",
+          "link_id": 6,
+          "position": [
+            -7.070875644683838,
+            0.2880139946937561,
+            -6.974056243896484
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "right_foot",
+          "link_id": 7,
+          "position": [
+            -6.994329929351807,
+            0.2213451862335205,
+            -7.011505126953125
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        }
+      ],
+      "after_final_FK": [
+        {
+          "name": "left_ankle",
+          "link_id": 2,
+          "position": [
+            -7.183263778686523,
+            0.27462589740753174,
+            -6.859922885894775
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "left_foot",
+          "link_id": 3,
+          "position": [
+            -7.214690208435059,
+            0.2113504856824875,
+            -6.948262691497803
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "right_ankle",
+          "link_id": 6,
+          "position": [
+            -7.030215263366699,
+            0.2880140244960785,
+            -7.012371063232422
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "right_foot",
+          "link_id": 7,
+          "position": [
+            -6.998614311218262,
+            0.2213452160358429,
+            -7.09151029586792
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        }
+      ],
+      "after_release_restore": [
+        {
+          "name": "left_ankle",
+          "link_id": 2,
+          "position": [
+            -7.187761306762695,
+            0.2733479142189026,
+            -6.909329891204834
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "left_foot",
+          "link_id": 3,
+          "position": [
+            -7.229503154754639,
+            0.24594935774803162,
+            -7.010829925537109
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "right_ankle",
+          "link_id": 6,
+          "position": [
+            -7.056408405303955,
+            0.2798384726047516,
+            -6.933065891265869
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        },
+        {
+          "name": "right_foot",
+          "link_id": 7,
+          "position": [
+            -7.009748935699463,
+            0.23938031494617462,
+            -7.021905422210693
+          ],
+          "point_scope": "native link origin, not a sole contact"
+        }
+      ]
+    },
+    "interpretation": "Named native link-origin observations only; not sole support/contact, planted feet, a bounded physical entry/exit transition or human work."
+  },
+  "failing_route_limit": {
+    "raw_error": "RuntimeError('Single declared front approach is not on navmesh; no angle/radius search')",
+    "source_gate": "route(): nonfinite snap result OR planar snapped-desired offset >.04m; rejection occurs before successful route event is emitted",
+    "desired_and_snapped_coordinates_for_failing_call_saved": false,
+    "exact_offset_distance_or_nonfinite_branch_known": false,
+    "angle_or_radius_search_performed": false,
+    "route_success_events_saved": 3,
+    "do_not_infer": "The recorded error does not identify the snap coordinates, exact distance, chosen branch or geometric reason. Prior successful route events are not the failing route."
+  },
+  "current_objects": {
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "initial_final_object_audit_equal": true,
+    "raw_supports": {
+      "laptop": "old_desk",
+      "keyboard": "old_desk",
+      "mouse": "old_desk",
+      "usb_cable": "old_desk"
+    },
+    "raw_stable": {
+      "laptop": true,
+      "keyboard": true,
+      "mouse": true,
+      "usb_cable": true
+    },
+    "all_holders_none": true,
+    "both_hands_free": true,
+    "claims": {},
+    "active_work": null,
+    "current_native_ids_unchanged": true,
+    "force_or_contact_support_independently_recomputed": false
+  },
+  "source_evidence": {
+    "reviewed17_map": {
+      "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+      "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+      "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+      "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+      "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+      "scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+      "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+      "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+      "src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+      "src/household_state_bench/workspace_pose.py": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+      "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+      "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+      "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+    },
+    "captured20_source_map": {
+      "src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+      "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "src/household_state_bench/workspace_pose.py": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+      "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+      "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+      "src/household_state_bench/workspace_evidence.py": "54ec42a487115516d23a6a38a4bde5233239609718b19e1e683b1aa20fdc8910",
+      "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+      "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+      "scripts/run_workspace_audit.py": "363ffa95d27b2d72cb9400a8c018ff624a8e4e84c587bc4e889c38f0d4a7a78e",
+      "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+      "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+      "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+      "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+      "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+      "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+      "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a"
+    },
+    "extra_three_are_pinned_deployment_auxiliaries": [
+      "scripts/run_workspace_audit.py",
+      "src/household_state_bench/family_navigation.py",
+      "src/household_state_bench/workspace_evidence.py"
+    ],
+    "all_captured_pins_match_new_source_snapshot_and_deployment": true,
+    "worker_execution_freeze_source_review_field": null,
+    "source_review_link_scope": "Setup-only worker intentionally records null here; exact parent plan/under-lock controls, argv and captured source bytes supply the review hash linkage. No nonnull worker field is fabricated."
+  },
+  "media": {
+    "paused_PNGs": [
+      {
+        "path": "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/snapshots/probe_prepare_laptop.png",
+        "sha256": "0677852c776536547bfff292147b20dff4ff17f1d22a9a360409bc00edd2e0fe",
+        "bytes": 853632
+      },
+      {
+        "path": "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/snapshots/probe_prepare_laptop_raw_bird.png",
+        "sha256": "ea1c362a24f06433c0d43090a05984d315499a64d116a8f2e1553c29384f6395",
+        "bytes": 635825
+      },
+      {
+        "path": "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/snapshots/probe_prepare_laptop_raw_human.png",
+        "sha256": "3133c6adc1340cfe7c8de1eca8b630562940bbe53761b2ae1b957423f9c78c5e",
+        "bytes": 292602
+      },
+      {
+        "path": "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/snapshots/probe_prepare_laptop_raw_robot.png",
+        "sha256": "c1d47198c92135854e32e7f6150b5a8ed894161badcd03a8db7cfee59e772ae0",
+        "bytes": 248522
+      }
+    ],
+    "viewer_PNGs": 1,
+    "raw_views": 3,
+    "recorded_video_frames": 0,
+    "frame_metadata_rows": 0,
+    "exported_model_input_files": 0,
+    "visual_QA_or_decode_performed_by_this_review": false,
+    "interpretation": "Saved hypothetical endpoint capture only, not uncut task video, work evidence or model input export."
+  },
+  "cleanup": {
+    "owned_environment_closed": true,
+    "native_rc1_and_PID_absence_recorded": true,
+    "parent_absent_at_postcheck": true,
+    "native_absent_at_postcheck": true,
+    "global_flock_at_postcheck": "AVAILABLE",
+    "postcheck_unix": 1796083144.6051717,
+    "signals_to_other_processes": 0
+  },
+  "raw_links": {
+    "outputs/operator_records/workspace_heading_once_v1/prospective_plan.json": {
+      "sha256": "0f52070201a96d3e56da4e63664a39d4ce839c6d4209bcca7ba487a6d0915968",
+      "bytes": 8665
+    },
+    "outputs/operator_records/workspace_heading_once_v1/manual_operator_heading_once_v1.py": {
+      "sha256": "d76fecc2e5549e0e246e61a6939202637babd45c7f193e9b7f6b2276d9fd4600",
+      "bytes": 11131
+    },
+    "outputs/operator_records/workspace_heading_once_v1/independent_frozen_plan_review_v1.json": {
+      "sha256": "869c73cdf8eecd81ddc3d5001ab3e91032008b2fa255c91d60f1639360dcc9bd",
+      "bytes": 16653
+    },
+    "outputs/operator_records/workspace_heading_once_v1/independent_operator_source_review_v1.json": {
+      "sha256": "acb8ff06fc40491f628b2d6be73879603992934d43208940b156ba37cebf5a1f",
+      "bytes": 9519
+    },
+    "outputs/operator_records/workspace_heading_once_v1/independent_source_review.json": {
+      "sha256": "67d6efc0ef840988ee36e64b39d5f6b99795ba61da91f79a691003d41affb998",
+      "bytes": 9673
+    },
+    "outputs/operator_records/workspace_heading_once_v1/launch.json": {
+      "sha256": "a892e38c2f499feb76c37b8ee2bed0ad0694bc9994df81fb2961f206ab32704f",
+      "bytes": 2850
+    },
+    "outputs/operator_records/workspace_heading_once_v1/owned_exit.json": {
+      "sha256": "ea172a1e0278c960c711afe93b080004e989082609f573c27eca167f27a185b9",
+      "bytes": 130
+    },
+    "outputs/operator_records/workspace_heading_once_v1/parent_native_exit_observation.json": {
+      "sha256": "c7392f0fcaf587c8cd2be1758a79c709236f1645d83661a9339bbdee3d801e8d",
+      "bytes": 173
+    },
+    "outputs/operator_records/workspace_heading_once_v1/manual_invocation.json": {
+      "sha256": "a8d2ed7cfb05f20bbb02fa90e492813fb078ee354c1b38b68019e2311522999e",
+      "bytes": 575
+    },
+    "outputs/operator_records/workspace_heading_once_v1/native.log": {
+      "sha256": "e6b177deb6c47109715e146df8ca8aa9798b69f53476356a0a2b080f272afcec",
+      "bytes": 2606
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/result.json": {
+      "sha256": "91a4a72bb6f836051867907685739eaf3179ef9bf4265b5d12099d86911168e9",
+      "bytes": 5666
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/failure.json": {
+      "sha256": "4f310071f11c8c40853d772e8cbaf7254b3d4ebbc4d86818dbc1a491f8816baf",
+      "bytes": 123
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/owned_cleanup.json": {
+      "sha256": "e52cf1c116e2191dc4cb7341261fd4b5e2f2c44e84e1171bc4e7fd163e518ff3",
+      "bytes": 149
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/pose_alignment_samples.json": {
+      "sha256": "6e17549874233fed5f639d5ef9847e396cb56b39c379fdc4d3881d9a1bb663df",
+      "bytes": 69084
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/pose_gate_samples.json": {
+      "sha256": "848c21cdd839f8f715049605d9cdf6ca645c1f7ed0ff5fe1a28144b4d0a33dac",
+      "bytes": 5806
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/events.json": {
+      "sha256": "3c5af4035b1ff860b84d15a0a4704ddf7f4ffa57d09d56dd7409afe9cbb27c96",
+      "bytes": 1076
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/initial_geometry.json": {
+      "sha256": "706190763b0230714bc9c3bceb65b44f53f705efdc93c8ec80faa457a3c60548",
+      "bytes": 15897
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/execution_freeze.json": {
+      "sha256": "0e9ffb4655f4dfce9e7f755fc734bfefe7d3098c0a74880914264d5e2a0d77f8",
+      "bytes": 748
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/run_config.json": {
+      "sha256": "b93e232c12bc33f117e4d0d8f4b6b2b9a46f1b44117da3bf6bf6f71737662755",
+      "bytes": 8307
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/runtime_input_freeze.json": {
+      "sha256": "b962985f302e739c240d62821d3b947a109da3d0e8eff1cd688b831a8869784c",
+      "bytes": 1058
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/native_work_samples.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/native_step_clock.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/private_workflow_events.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/frame_metadata.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/installed_native_API_checks.json": {
+      "sha256": "cf4fe5f1d2c41d56a414e0d98134fb7971448f05a64bea549981a6c52bcd37c3",
+      "bytes": 1067
+    },
+    "task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/loaded_native_API_bindings.json": {
+      "sha256": "684831b149641237d181bce818db142612f519fcb536831708954553b7833deb",
+      "bytes": 1343
+    }
+  },
+  "transport": {
+    "receipt_path": "build/workspace_heading_once_operator_v1/actual_PC_verification.json",
+    "receipt_sha256": "9b2dca44f95ff766030795aadefeffc9cb71c333a3f1c69cd67ed3503bf0bcd7",
+    "archive_sha256": "1cbaeb28c81da45e83d643976c42a3ddae371329e68554d659b108d5f928459d",
+    "archive_bytes": 2502649,
+    "payload_files": 63,
+    "ROOT_CRC_all63SHA_PASS_reused": true,
+    "archive_CRC_or_full_transport_repeated": false
+  },
+  "independent_secondary_read": {
+    "agent": "exercise_input_gate_review",
+    "status": "NO_NEW_RAW_CONTRADICTION",
+    "scope": "Local restore/endpoint/error fields only; no native/tests/old audits."
+  },
+  "limits": [
+    "The task ERROR and incomplete1-of5 paused prerequisite are preserved. A passing first hypothetical facing/reach check is not actual prepare_laptop work or complete workspace success.",
+    "FK/joint/root pose operations occurred in the paused prerequisite, but no control/native-step intervals or work ACKs were recorded. Env/reset initialization is real and not counted as Env0.",
+    "No failed-route coordinate, new route search or final-global human restoration measurement is invented. Source finally intent and owned Env close do not supply those missing physical measurements.",
+    "This fresh seed is not an exact replay of prior failed seeds. No source/input thresholds, original layout or earlier raw evidence was changed by this note.",
+    "Current object old_support/stable flags are raw recorded state, not a new contact/force validation. Images await ROOT separate visual review."
+  ],
+  "activity": {
+    "new_tests": 0,
+    "old_actual_source_or_metadata_audits_repeated": 0,
+    "SDK_native_model_GPU_SSH_runs": 0,
+    "source_or_raw_edits": 0,
+    "new_seed_reservations": 0
+  },
+  "findings": [],
+  "native_ready": false
+}

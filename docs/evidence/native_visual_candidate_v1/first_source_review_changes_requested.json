@@ -1,0 +1,90 @@
+{
+  "schema": "native_visual_candidate_independent_source_review_v1",
+  "status": "CHANGES_REQUESTED",
+  "scope": "New CPU-only provisional visual candidate helper against bfda4d method design. Exact four-file runtime closure and source/authority boundaries; no operational or native readiness approval.",
+  "reviewed_repository": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\washing-reference",
+  "reviewed_commit": "0ad10318da4bb2dfffa241814529a1b4836ae5ce",
+  "source_sha256": {
+    "src/household_state_bench/native_visual_candidate_v1.py": "e90234a841a4badac0dfd9201c2ffa6991850a58c2c75c7c746aa33184f608c0",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+  },
+  "runtime_source_closure_sha256": {
+    "src/household_state_bench/native_visual_candidate_v1.py": "e90234a841a4badac0dfd9201c2ffa6991850a58c2c75c7c746aa33184f608c0",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+  },
+  "runtime_pin_count": 4,
+  "additional_authored_files": {
+    "src/household_state_bench/native_visual_candidate_v1.py": "e90234a841a4badac0dfd9201c2ffa6991850a58c2c75c7c746aa33184f608c0",
+    "tests/test_native_visual_candidate_v1.py": "e32c6d30dea7d2a14eac1d5335fdfd9baf390eac928959fda688802618f87db8",
+    "docs/native_visual_candidate_v1.md": "13f7415be875a00caf7f8ebff98904f9abb09b4a61d253dd0b426119f4337955"
+  },
+  "author_readiness": {
+    "path": "build/native_visual_candidate_source_v1/author_readiness_v1.json",
+    "sha256": "8d0baace1391094b9cb12f04f82a13f6c031b9245bed89e853e8263731515cba",
+    "status": "CPU_SOURCE_READY_PENDING_INDEPENDENT_REVIEW",
+    "author7_tests_read_as_report_not_repeated": true
+  },
+  "method_review": {
+    "path": "build/native_mesh_range_compatibility_design_v1/independent_methods_review_v1.json",
+    "sha256": "bfda4d080fbd7378836d64c10fb889bac6d252d233d0fa5e4a9103dad0d4425b",
+    "status": "CONDITIONAL_DESIGN_ACCEPT",
+    "scope": "Design conditional only; no operation/frame capability or new trial authority."
+  },
+  "findings": [
+    {
+      "id": "MEASURED_MATRIX_DEDUP_IS_NONTRANSITIVE_AND_NODE_ORDER_DEPENDENT",
+      "priority": 2,
+      "file": "src/household_state_bench/native_visual_candidate_v1.py",
+      "line": 198,
+      "body": "Greedy tolerance-dedup picks the first representative and drops later measured matrices within its tolerance. Equality within1e-6 is nontransitive: measured translations0 and +/-0.9e-6 each match the central matrix but the endpoints differ1.8e-6. With identical bounds, instances and measured matrices, central-first order returns one provisional candidate while negative-first order returns two ambiguous candidates. Thus candidate uniqueness/status depends on node-list order, contrary to the no-index/exactly-one measured-candidate contract.",
+      "requested_change": "Retain every measured transform before acceptance. Evaluate candidate gates without discarding distinguishable possibilities, then require order-independent uniqueness among accepted transforms (e.g. their pairwise matrix diameter must fit the fixed equivalence tolerance). Do not silently merge a tolerance-connected chain whose endpoints exceed tolerance, rank by minimum error, fit a new matrix or force one representative. Keep all witnesses/reasons and preserve nonauthority."
+    }
+  ],
+  "positive_source_observations": [
+    "Finite ordered xyz endpoints are required; one exact captured missing-is_empty error is tolerated, other errors/missing/inverted/nonfinite endpoints are refused. Positive extent in any axis retains planes and lines; equal endpoints stay unresolved at their actual local/body/world/root coordinates.",
+    "Original static identity-source-node/unanimated/unskinned/unmorphed GLB decoder and actual scale1 requirement are reused without changing old8ce. Every source primitive point, including degenerate primitives, contributes to source envelope.",
+    "Perfect positive-extent source/native own-bound bipartite matching retains all multiplicities and refuses unmatched counts/bounds. All positive-node world matrices must agree with a candidate; no positive node is discarded.",
+    "Full source vertex envelope, recorded root envelope, all positive own-bound corners and every unresolved point participate in acceptance. Points are not moved to origin or marked structural. These checks remain numeric observations rather than proof of hidden drawable completeness.",
+    "All body/root/node input matrices must pass the old proper rigid finite mapper. No hardcoded R90, arbitrary node-index skip, fitted transform, tolerance relaxation or best-error ranking is present apart from the order-dependent dedup finding.",
+    "Every result initializes and retains FRAME_BOUND/anchor_ready/native_authority/action_authority/native_readyFalse. The helper accepts captured JSON/bytes only and has no anchor or native-object argument. Existing sealed live capability and bound_anchor8ce are unchanged.",
+    "Docs explicitly restrict provisional uniqueness to finite observed matrices/bounds and acknowledge symmetric AABBs, semantic front/up/normal/grip, collision/contact and live drawable membership as unproved. Separate operational source/plan/seed/outcome gates are not implemented or approved here."
+  ],
+  "new_independent_CPU_boundary": {
+    "path": "build/native_visual_candidate_source_v1/new_independent_boundary_v1.json",
+    "sha256": "4447f49c3df879b164c199419bbf689f74736a4be51449e0fdd90d4a26c9f426",
+    "count": 1,
+    "status": "CHANGES_REQUESTED",
+    "scope": "Synthetic same-observation-set permutation only, fixture factory borrowed; author7 test methods and actual49 calculations were not run. All authority flags stayedFalse."
+  },
+  "static_validation": {
+    "Python39_AST_runtime_files": [
+      "src/household_state_bench/native_visual_candidate_v1.py",
+      "src/household_state_bench/native_mesh_frames.py",
+      "src/household_state_bench/geometry_inspection.py",
+      "src/household_state_bench/__init__.py"
+    ],
+    "old8ce_and_bound_anchor_module_bytes_unchanged": true,
+    "top_level_native_SDK_imports": false,
+    "helper_or_task_source_edits": 0
+  },
+  "limits": [
+    "The finding concerns correctness of a nonauthoritative provisional uniqueness diagnostic. It does not relabel old native negative results or establish bad/impossible physical geometry.",
+    "No current instance collection, actual SDK descriptor access, whole visual membership, collision-buffer identity, semantic grip, same-ID physical operation, task reference, model result or new trial has been observed.",
+    "Even source finding closure cannot grant FRAME_BOUND/anchor_ready or operational readiness. A separately reviewed one-attempt plan, fresh seed and actual acquisition/transport/release/support evidence remain required."
+  ],
+  "activity": {
+    "source_edits": 0,
+    "new_synthetic_boundary": 1,
+    "author7_tests_repeated": 0,
+    "old_actual49_or_metadata_recalculation": 0,
+    "SDK_native_Env_model_GPU_SSH_calls": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0
+  },
+  "native_ready": false,
+  "launch_authorized": false
+}

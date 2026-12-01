@@ -1,0 +1,131 @@
+"""One Dinner episode under its parent's already-held Pro6000 GPU0 group lock."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import signal
+import sys
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def write_new(path, value):
+    with Path(path).open('x',encoding='utf-8') as stream:
+        json.dump(value,stream,indent=2,ensure_ascii=False,allow_nan=False);stream.write('\n')
+
+
+def audit_model_episode(out, result, freeze):
+    """CPU inspection after native closure; this is not a scripted-only audit."""
+    from household_state_bench.family_visualization import audit_frame_sequence
+    import imageio.v2 as imageio
+    frames=[read_json_line for read_json_line in
+        (json.loads(line) for line in (out/'frame_metadata.jsonl').read_text().splitlines())]
+    continuity=audit_frame_sequence([{key:row[key] for key in
+        ('tick','native_time_seconds','frame_id','final_hold')} for row in frames])
+    decisions=read(out/'model_decisions.json')
+    request_files=list((out/'model_inputs').glob('decision_*/inference_request.json'))
+    response_files=list((out/'model_inputs').glob('decision_*/inference_response.json'))
+    verified_files=list((out/'model_inputs').glob('decision_*/decision.json'))
+    input_ok=True
+    for decision in decisions:
+        sample=out/decision['sample'];meta=read(sample/'metadata.json');reply=read(sample/'decision.json')
+        input_ok &= (meta['protocol_version']=='v2' and meta['native_source_count']==4
+            and len(meta['model_images'])==3 and reply['image_groups']==3
+            and decision['inference_advanced_native_time'] is False
+            and meta['tick']==decision['tick'] and meta['native_time_seconds']==decision['native_time_seconds'])
+    decoded=0
+    reader=imageio.get_reader(str(out/'dinner_qwen.mp4'))
+    try:
+        for frame in reader:
+            if tuple(frame.shape[:2])!=(1200,1600):raise RuntimeError('Unexpected Qwen viewer frame dimensions')
+            decoded+=1
+    finally:reader.close()
+    cleanup=read(out/'owned_cleanup.json')
+    checks=dict(native_owned_environment_closed=cleanup.get('owned_environment_closed') is True,
+        source_snapshots_preserved=all(sha(out/'source_snapshot'/rel)==expected
+            for rel,expected in freeze['source_sha256'].items()),
+        verified_responses_match_decisions=len(decisions)==len(request_files)==len(response_files)==len(verified_files)==result['model_calls'],
+        bounded_real_model_calls=1<=len(decisions)<=64,three_images_four_sources_and_paused_clock=bool(input_ok),
+        video_frame_count=decoded==len(frames)==result['frames'],
+        continuous_native_ticks=continuity['status']=='METADATA_CONTINUITY_PASS',
+        no_optimizer=result['optimizer_steps']==0)
+    return dict(status='PASS' if all(checks.values()) else 'FAIL',checks=checks,decoded_frames=decoded,
+        continuity=continuity,model_calls=len(decisions),training_steps=0,optimizer_steps=0,
+        scope='Recorded input/response/native-clock attestations, source snapshots, closure and full video decode; not full contact physics or pixel-to-codec equivalence.')
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ('repo','runtime','assets','out','model-root','private-policy','protocol-version',
+                 'parent-binding','parent-binding-sha256','source-freeze'):
+        parser.add_argument('--'+name,required=True)
+    for name in ('seed','port','max-decisions','parent-pid','parent-start-tick','parent-lock-fd'):
+        parser.add_argument('--'+name,type=int,required=True)
+    parser.add_argument('--max-seconds',type=float,required=True)
+    args=parser.parse_args()
+    if os.name!='posix' or os.environ.get('CUDA_VISIBLE_DEVICES')!='0':
+        raise RuntimeError('Native model execution requires the authorized Linux physical GPU0 group')
+    if (args.private_policy!='private_dinner_priority_01' or args.protocol_version!='v2'
+            or args.max_decisions!=64 or args.max_seconds!=500):
+        raise ValueError('Use the frozen one-policy Dinner v2 public budget')
+    from run_dinner_qwen_pilot import verify_worker_binding
+    proof=verify_worker_binding(args)
+    repo,out=Path(args.repo).resolve(),Path(args.out).resolve()
+    if not out.is_relative_to(repo/'outputs') or out.exists():
+        raise ValueError('Fresh bound episode output under repository outputs required')
+    out.mkdir(parents=True,exist_ok=False)
+    parent_freeze=read(args.source_freeze)
+    snapshot=out/'source_snapshot';snapshot.mkdir()
+    for rel,expected in parent_freeze['source_sha256'].items():
+        path=PurePosixPath(rel)
+        if path.is_absolute() or '..' in path.parts:raise ValueError('Invalid relative source pin')
+        source=repo/rel;destination=snapshot/rel;data=source.read_bytes()
+        if hashlib.sha256(data).hexdigest()!=expected:raise RuntimeError('Source changed before native import: '+rel)
+        destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(data)
+    freeze=dict(status='FROZEN_BEFORE_NATIVE_IMPORT',scenario='dinner_preparation_v4',seed=args.seed,
+        private_policy=args.private_policy,physical_gpu=0,model_requests_at_launch=0,training_steps=0,
+        source_sha256=parent_freeze['source_sha256'],parent_binding=proof,
+        parent_freeze_sha256=sha(args.source_freeze),protocol_version='v2',
+        runtime=read(args.runtime),asset_manifest_sha256=sha(Path(args.assets)/'manifest.json'),
+        timings=dict(wash=5.,chop=4.,cook=8.,control_dt=.1),max_native_seconds=500,max_decisions=64,
+        implementation='frozen_qwen27b_three_images_four_native_sources_no_training')
+    write_new(out/'execution_freeze.json',freeze)
+    sys.path.insert(0,str(repo/'src'))
+    native=argparse.Namespace(repo=str(repo),runtime=args.runtime,assets=args.assets,out=str(out),
+        seed=args.seed,private_policy=args.private_policy,seconds=500.,wash_seconds=5.,chop_seconds=4.,
+        cook_seconds=8.,setup_only=False,bird_camera='original',stove_closeup_qa=True,
+        robot_controller='frozen_qwen27b',port=args.port,model_root=args.model_root,max_decisions=64)
+    def interrupted(signum,frame):
+        raise InterruptedError('Owned worker received signal '+str(signum))
+    signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
+    try:
+        from household_state_bench.native_dinner_reference import run
+        run(native)
+        result=read(out/'result.json')
+        status=str(result['status']).upper()
+        if status not in ('COMPLETE','DECISION_LIMIT','TASK_TIMEOUT'):
+            raise RuntimeError('Native terminal check or unknown termination: '+status)
+        audit=audit_model_episode(out,result,freeze)
+        write_new(out/'model_episode_audit.json',audit)
+        if audit['status']!='PASS':raise RuntimeError('Model episode provenance/video audit failed')
+        print(json.dumps(dict(status=status,model_calls=result['model_calls'],success=result['success'],audit='PASS')))
+    except BaseException as error:
+        counts={name:len(list((out/'model_inputs').glob('decision_*/'+filename))) for name,filename in
+            [('saved_request_files','inference_request.json'),('saved_response_files','inference_response.json'),
+             ('verified_decision_files','decision.json'),('saved_inference_error_files','inference_error.json')]}
+        decisions_path=out/'model_decisions.json'
+        try:counts['dispatched_decision_count']=len(read(decisions_path)) if decisions_path.exists() else 0
+        except (OSError,ValueError,TypeError):counts['dispatched_decision_count']=None
+        write_new(out/'failure.json',dict(status='INFRASTRUCTURE_ERROR',error=repr(error),physical_gpu=0,
+            optimizer_steps=0,training_steps=0,**counts))
+        raise
+
+
+if __name__=='__main__':main()

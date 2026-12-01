@@ -91,3 +91,7 @@ new CPU tests cover absolute interpolation, hard bounds, lease/retract conflicts
 real terminal semantics, wall/native reserves, typed restore/cache mutation and
 the work-ACK boundary and cleanup despite diagnostic I/O failure. Actual full Habitat reference, video and terminal audit
 remain pending, with native readiness false.
+
+The [source evidence packet](evidence/workspace_full_transition_source_v1/)
+retains both the original finding and limited successor review. These CPU
+results are not an actual entry/exit or full native reference run.

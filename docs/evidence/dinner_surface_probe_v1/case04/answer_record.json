@@ -1,0 +1,42 @@
+{
+  "case_id": "case04",
+  "model_requests": 1,
+  "observation_query": true,
+  "task_trial": false,
+  "output_repaired": false,
+  "request_sha256": "cdb13f623c0b0b728706b7d5ddb36c3cb0213c6b5cd8d5e5025099cbdc1d9860",
+  "images": [
+    {
+      "sha256": "21d5f1a1f1fcb9a1f5f1f3c260e82b195fc1868a471e83983b1ef95564fcc574",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "sha256": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+      "size": [
+        776,
+        400
+      ]
+    },
+    {
+      "sha256": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+      "size": [
+        776,
+        400
+      ]
+    }
+  ],
+  "task_success_scored": false,
+  "raw_text": "SMOOTH_SURFACE",
+  "image_groups": 3,
+  "prompt_token_count": 1654,
+  "completion_token_count": 5,
+  "finish_reason": "stop",
+  "format_status": "VALID_LABEL",
+  "surface_label": "SMOOTH_SURFACE",
+  "unknown": false,
+  "status": "RESPONSE_RECEIVED",
+  "wall_seconds": 1.8163957799552009
+}

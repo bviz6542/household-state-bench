@@ -1,0 +1,317 @@
+{
+  "schema": "workspace_full_transition_independent_source_review_v2",
+  "created_utc": "2026-12-01T02:16:25.823063+00:00",
+  "status": "PASS",
+  "scope": "workspace_full_transition_source",
+  "review_scope": "Targeted successor delta only: explicit retained ENTRY snapshot typed job slot and exact WorkspaceWorkflow eight-field fingerprint. Previous whole-source review retained; no author tests or prior CPU/native audit repeated.",
+  "reviewed_commit": "5766a28ece6de06122245fde736824bfbdf4e218",
+  "predecessor_commit": "f82b7c95b9b44ee8e35ffc6d9c26d990f460b1bf",
+  "predecessor_review": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\workspace_full_transition_source_v1\\independent_source_review_v1.json",
+    "sha256": "d02ab16385b8047c29b0c5c91f1a2d40a4a33247cdbf5a4a52763b1ea84ebb52"
+  },
+  "author_readiness": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\workspace_full_transition_source_v1\\author_readiness_v2.json",
+    "sha256": "780bf2d3ec12302d3d1ef8bb665a96a7ab69f6aac586d327d43e9d82585eaad9"
+  },
+  "runtime_source_map": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\workspace_full_transition_source_v1\\runtime_source_map_v2.json",
+    "sha256": "b7628ba406d9d71d049287e29b294f170ab60ec0112691bd0543357d32c956a1"
+  },
+  "preserved_DRAFT_controls": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\workspace_full_transition_source_v1\\controls_skeleton_v1.json",
+    "sha256": "8514fd0db3a9bc74f1bc52e010071d0bd3bf33e9318fba85c13ffb0dd9580c3f"
+  },
+  "preserved_author_failed_boundary": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\workspace_full_transition_source_v1\\author_boundary_v2_attempt1\\receipt.json",
+    "sha256": "86784d40f9a36a7924ba9a176c703127d18761d94494132e49c4d15f618c905a"
+  },
+  "source_sha256": {
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/workspace_transitions.py": "9d44428bc78efc33142baec6f06c3fc1251f5e53d84a0f5e841f8e616da0c376",
+    "src/household_state_bench/workspace_transition_state.py": "a9d9719ee4a276bf2c238ee043b4880b3ee65ecabdb9d2be7a6c38d771c25e9c",
+    "src/household_state_bench/workspace_transition_world.py": "4b99c0d354e1c7abf9af0142d038e79124ac3201a62d042ebd5bcdb79452a399",
+    "src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+    "src/household_state_bench/workspace_pose.py": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+    "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+    "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+    "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+    "src/household_state_bench/workspace_evidence.py": "54ec42a487115516d23a6a38a4bde5233239609718b19e1e683b1aa20fdc8910",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+    "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+    "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+    "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+    "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+    "scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+    "scripts/run_workspace_audit.py": "363ffa95d27b2d72cb9400a8c018ff624a8e4e84c587bc4e889c38f0d4a7a78e"
+  },
+  "runtime_source_sha256": {
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/workspace_transitions.py": "9d44428bc78efc33142baec6f06c3fc1251f5e53d84a0f5e841f8e616da0c376",
+    "src/household_state_bench/workspace_transition_state.py": "a9d9719ee4a276bf2c238ee043b4880b3ee65ecabdb9d2be7a6c38d771c25e9c",
+    "src/household_state_bench/workspace_transition_world.py": "4b99c0d354e1c7abf9af0142d038e79124ac3201a62d042ebd5bcdb79452a399",
+    "src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+    "src/household_state_bench/workspace_pose.py": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+    "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+    "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+    "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+    "src/household_state_bench/workspace_evidence.py": "54ec42a487115516d23a6a38a4bde5233239609718b19e1e683b1aa20fdc8910",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+  },
+  "copy_only_sha256": {
+    "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+    "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+    "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+    "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+    "scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+    "scripts/run_workspace_audit.py": "363ffa95d27b2d72cb9400a8c018ff624a8e4e84c587bc4e889c38f0d4a7a78e"
+  },
+  "hash_validation": {
+    "runtime_count": 15,
+    "copy_only_count": 8,
+    "changed_runtime_paths": [
+      "src/household_state_bench/workspace_transition_state.py"
+    ],
+    "unchanged_runtime_count": 14,
+    "copy_only_all_unchanged": true,
+    "all_selected_files_match": true,
+    "checks": [
+      {
+        "path": "src/household_state_bench/__init__.py",
+        "expected_sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+        "actual_sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_transitions.py",
+        "expected_sha256": "9d44428bc78efc33142baec6f06c3fc1251f5e53d84a0f5e841f8e616da0c376",
+        "actual_sha256": "9d44428bc78efc33142baec6f06c3fc1251f5e53d84a0f5e841f8e616da0c376",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_transition_state.py",
+        "expected_sha256": "a9d9719ee4a276bf2c238ee043b4880b3ee65ecabdb9d2be7a6c38d771c25e9c",
+        "actual_sha256": "a9d9719ee4a276bf2c238ee043b4880b3ee65ecabdb9d2be7a6c38d771c25e9c",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_transition_world.py",
+        "expected_sha256": "4b99c0d354e1c7abf9af0142d038e79124ac3201a62d042ebd5bcdb79452a399",
+        "actual_sha256": "4b99c0d354e1c7abf9af0142d038e79124ac3201a62d042ebd5bcdb79452a399",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_native.py",
+        "expected_sha256": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+        "actual_sha256": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_pose.py",
+        "expected_sha256": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+        "actual_sha256": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_workflow.py",
+        "expected_sha256": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+        "actual_sha256": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_transport.py",
+        "expected_sha256": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+        "actual_sha256": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_inputs.py",
+        "expected_sha256": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+        "actual_sha256": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/workspace_evidence.py",
+        "expected_sha256": "54ec42a487115516d23a6a38a4bde5233239609718b19e1e683b1aa20fdc8910",
+        "actual_sha256": "54ec42a487115516d23a6a38a4bde5233239609718b19e1e683b1aa20fdc8910",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/native_family_pose.py",
+        "expected_sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+        "actual_sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/native_runtime_adapter.py",
+        "expected_sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+        "actual_sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/family_visualization.py",
+        "expected_sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+        "actual_sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+        "match": true
+      },
+      {
+        "path": "src/household_state_bench/family_navigation.py",
+        "expected_sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+        "actual_sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+        "match": true
+      },
+      {
+        "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+        "expected_sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+        "actual_sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+        "match": true
+      },
+      {
+        "path": "assets/workspace_relocation_v2.json",
+        "expected_sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+        "actual_sha256": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+        "match": true
+      },
+      {
+        "path": "benchmark/definitions/private_tasks.json",
+        "expected_sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+        "actual_sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+        "match": true
+      },
+      {
+        "path": "benchmark/scenarios/workspace_relocation_v2/definition.json",
+        "expected_sha256": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+        "actual_sha256": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+        "match": true
+      },
+      {
+        "path": "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json",
+        "expected_sha256": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+        "actual_sha256": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+        "match": true
+      },
+      {
+        "path": "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json",
+        "expected_sha256": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+        "actual_sha256": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+        "match": true
+      },
+      {
+        "path": "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json",
+        "expected_sha256": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+        "actual_sha256": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+        "match": true
+      },
+      {
+        "path": "scripts/run_workspace_reference.py",
+        "expected_sha256": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+        "actual_sha256": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+        "match": true
+      },
+      {
+        "path": "scripts/run_workspace_audit.py",
+        "expected_sha256": "363ffa95d27b2d72cb9400a8c018ff624a8e4e84c587bc4e889c38f0d4a7a78e",
+        "actual_sha256": "363ffa95d27b2d72cb9400a8c018ff624a8e4e84c587bc4e889c38f0d4a7a78e",
+        "match": true
+      }
+    ],
+    "own_changed_files": {
+      "docs/workspace_full_transitions.md": {
+        "expected_sha256": "db55ae626a0267db496f48ec7b8c13d2bb4b86286236ac41a658f8b4e7e25899",
+        "actual_sha256": "db55ae626a0267db496f48ec7b8c13d2bb4b86286236ac41a658f8b4e7e25899",
+        "match": true
+      },
+      "src/household_state_bench/workspace_transition_state.py": {
+        "expected_sha256": "a9d9719ee4a276bf2c238ee043b4880b3ee65ecabdb9d2be7a6c38d771c25e9c",
+        "actual_sha256": "a9d9719ee4a276bf2c238ee043b4880b3ee65ecabdb9d2be7a6c38d771c25e9c",
+        "match": true
+      },
+      "tests/test_workspace_transitions.py": {
+        "expected_sha256": "65e030f75d70a9aec6791786de1986d183ab704482f56d8bbfc3f56305b7bb01",
+        "actual_sha256": "65e030f75d70a9aec6791786de1986d183ab704482f56d8bbfc3f56305b7bb01",
+        "match": true
+      }
+    }
+  },
+  "resolved_findings": [
+    {
+      "id": "WS-TRANSITION-001",
+      "origin": "independent_source_review_v1 d02ab16385b8047c29b0c5c91f1a2d40a4a33247cdbf5a4a52763b1ea84ebb52",
+      "status": "RESOLVED_SOURCE_ONLY",
+      "resolution": "jobs_digest handles only entry_snapshot as an exact PlanningSnapshot class with uid1/work_transition, exact owning world and human-job identities, unchanged key/work_kind and creation-time native dictionary identity plus digest. It fingerprints that explicit identity packet while hashing every other job field normally. It never traverses snapshot.world; generic content still rejects PlanningSnapshot and other opaque values. EXIT transaction can therefore fingerprint a retained ENTRY snapshot without dropping job or target mutation detection.",
+      "source_functions": [
+        "jobs_digest",
+        "PlanningSnapshot.__init__",
+        "PlanningSnapshot.adapter_packet"
+      ]
+    },
+    {
+      "id": "AUTHOR-WS-FLOW-SET-001",
+      "origin": "Preserved new author real-WorkspaceWorkflow boundary attempt1 86784d40f9a36a7924ba9a176c703127d18761d94494132e49c4d15f618c905a",
+      "status": "RESOLVED_SOURCE_ONLY",
+      "resolution": "flow_digest requires exactly WorkspaceWorkflow and the eight actual instance fields. It requires a set of strings specifically for completed_work, then uses the unchanged explicit snapshot() sorted list representation for completed_work/native_ids/claims/work/time plus policy/durations/full events. All eight fields are accounted for. Unknown flow fields/types and generic set/opaque values remain rejected.",
+      "source_functions": [
+        "flow_digest",
+        "WorkspaceWorkflow.__init__",
+        "WorkspaceWorkflow.snapshot"
+      ]
+    }
+  ],
+  "findings": [],
+  "regression_source_review": {
+    "path": "tests/test_workspace_transitions.py",
+    "sha256": "65e030f75d70a9aec6791786de1986d183ab704482f56d8bbfc3f56305b7bb01",
+    "author_added_regression": "SnapshotBoundaries.test_retained_entry_snapshot_survives_work_ack_into_exit_transaction",
+    "inspected_scenario": "Actual pure WorkspaceWorkflow, bound four IDs, retained admitted human job, supplied-attestation WORK ACK, EXIT snapshot then synthetic native/controller restore; rejects changed phase, replacement snapshot identity, mutated original native target, unknown flow field and other opaque job values.",
+    "author_reported_result": "One new regression PASS0.004s, old9not repeated; preserved failed source/receipt retained.",
+    "independently_executed_author_regression": false,
+    "new_independent_tests": 0
+  },
+  "carry_forward": {
+    "design_source_only": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\workspace_heading_transition_design_v2.json",
+      "sha256": "e3cbf386df59e59bec2ca7967691703759d66ab4b4ec6c0efadbdf78d9d0930c"
+    },
+    "design_peer": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\workspace_heading_transition_independent_design_review_v2.json",
+      "sha256": "fa14f2dc41cc7f6672949aa172c788a9d02aee94fdf961f7fcd194ad0bfb7ec9"
+    },
+    "unchanged_reviewed_scope": "Previous atomic lease/ACK/order, absolute F/B/O path, N8..80/81states, native180 and planning60/restore10, all5 endpoint/watchdog failclosed gate, private/public input separation and explicit unvalidated physical scope are carried from the predecessor review; their source bytes are unchanged.",
+    "current_prerequisite": "Actual all5 geometry prerequisite remains NOT_MET (1/5). No new runtime, seed, parent watchdog or frozen plan is supplied by this successor."
+  },
+  "limitations": [
+    "PASS approves the exact reviewed CPU source closure only. It is not full native readiness, launch authority, real controller/cache restoration, footplant/force proof, geometric fit or full uncut-reference success.",
+    "Author native/controller tests are synthetic CPU doubles. Their PASS is recorded as author evidence, not an independently rerun SDK/FK/task result.",
+    "The former failing original source, independent review and new boundary evidence remain preserved without relabeling."
+  ],
+  "native_ready": false,
+  "full_reference_validated": false,
+  "current_execution_authority": false,
+  "activity": {
+    "source_edits": 0,
+    "tests_run": 0,
+    "old_tests_repeated": 0,
+    "old_actual_audits_repeated": 0,
+    "SDK_import": 0,
+    "Env": 0,
+    "native_steps": 0,
+    "fcntl_import": 0,
+    "SSH": 0,
+    "GPU": 0,
+    "model_calls": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "kind": "hygiene_provisional_layout_author_readiness_v2",
+  "status": "CPU_SOURCE_READY_PENDING_TARGETED_INDEPENDENT_RE_REVIEW",
+  "author_commit": "f141bc87fa1de346ea91f6d766cd7b7160ead6c5",
+  "created_at_utc": "2026-12-01T01:46:32.548569+00:00",
+  "source_sha256": {
+    "scripts/probe_hygiene_provisional_layout_v1.py": "d4e9a48e37494a0fa09c610e9941c005665b32287227a91ec8886212e9beba22",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/hygiene_provisional_layout.py": "2dc148900db9c99936ec16b08024e777407f9e17c4beedf4a38d204e603830d2",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/native_visual_candidate_v1.py": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf"
+  },
+  "selected_data_sha256": {
+    "assets/after_work_hygiene_v1.json": "c75274cfe1417afdf82c040d72bea802fa7416c389615a9637bcfa55adfb19c4",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/after_work_hygiene_v1/definition.json": "857b8006452ff4944cc3b35de726a38dacb06d76a6b01e71a19a89b56d5f5505",
+    "benchmark/scenarios/after_work_hygiene_v1/layout_candidate_v2.json": "0c4f4e3a04f80f530aeb8badd2a519417795893f41a5bc1e7505ff9e675710ea",
+    "benchmark/scenarios/after_work_hygiene_v1/layout_candidate_v2_geometry_sanity.json": "3120f67772e6e25ac07930ed542f37ad5774c9f5cf4ad3aa203fa2765c200895"
+  },
+  "authored_files": {
+    "src/household_state_bench/hygiene_provisional_layout.py": "2dc148900db9c99936ec16b08024e777407f9e17c4beedf4a38d204e603830d2",
+    "scripts/probe_hygiene_provisional_layout_v1.py": "d4e9a48e37494a0fa09c610e9941c005665b32287227a91ec8886212e9beba22",
+    "tests/test_hygiene_provisional_layout.py": "34ed723ac1fa9d2092847467e3b4e585bd41ab96a1d97039a4993b305827f258",
+    "docs/hygiene_provisional_layout.md": "c2f5e12b90a62730f8e7b82e86812851303a6dd79a7e9dc38a11b3177d90478d"
+  },
+  "skeleton": {
+    "path": "build/hygiene_provisional_layout_source_v1/prospective_plan_skeleton_v2.json",
+    "sha256": "8414f3188f9e48501a708882d9b236bbc3b6acf4d252d0779a62b174c74d03f8"
+  },
+  "carry_forward": {
+    "layout_design_peer": {
+      "path": "build/independent_hygiene_layout_candidate_v2_review.json",
+      "sha256": "f2446dcad96d94effecfd47f402f3279694b21cc450d7ede94d6ccb76c7b336a",
+      "status": "PASS_DESIGN_ONLY_NOT_NATIVE"
+    },
+    "visual_candidate_source_peer": {
+      "path": "build/native_visual_candidate_source_v1/independent_source_review_v2.json",
+      "sha256": "33e46295b3d5c323f32828cf83150fa918cb746eae6c29dfc75026d5888e1c33",
+      "source_sha256": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf",
+      "scope": "No operational or frame authority"
+    },
+    "installed_support_predicate": {
+      "path": "build/partnr_predicate_wrapper_source_v1/predicate_wrappers.py",
+      "sha256": "698d6d1878e36168096481ac8d8ce087ac33899ab1b71e97f92469dc554ea791",
+      "source_function_segment_sha256": {
+        "is_on_top": "51c6edbc57d522562ed13e2b6598f901e187132c9dd230169e38839f21fd196d",
+        "is_on_floor": "d6cbb95c38f79e81e73de1c73b3948262c44a3b28c01f70959a094c589228578"
+      },
+      "source_read_only": true
+    }
+  },
+  "checks": {
+    "new_targeted_CPU_tests": 2,
+    "status": "PASS",
+    "old5_tests_rerun": 0,
+    "old5_test_method_AST_unchanged": true,
+    "Python39_AST_affected_files": 2,
+    "new_cases": [
+      "Changed actual fixture file hash and plan agree but unchanged reviewed data map refuses.",
+      "After raw capture, mutating authored target Y and snap buffer cannot change original requested or snapped coordinates."
+    ],
+    "placement_geometry_predicate_and_authority_semantics_changed": false
+  },
+  "scope": {
+    "fixed_import_order": [
+      "basin_fixture",
+      "faucet_fixture",
+      "mirror_fixture",
+      "brush_rest",
+      "towel_receiver_fixture",
+      "toothbrush",
+      "toothpaste",
+      "rinse_cup",
+      "face_cleanser",
+      "face_towel",
+      "moisturizer"
+    ],
+    "region_rays": 13,
+    "initial_pose_per_template": 1,
+    "same_old_attribute_policy": "compute_COM_from_shapefalse/COMzero/margin.001/originalmass-scale-assets",
+    "faucet_support_point": "authored stem x.27, not visual-envelope centerx.2225",
+    "regions": "fixture authored-source origin vs native body root explicitly separated",
+    "support": "Existing pinned is_on_top/on_floor literal PropositionResult plus info; no new on semantics",
+    "readiness": "Complete raw collection is pending interpretation, NOT_MEASURED is UNSUPPORTED, no prerequisitePASS flag"
+  },
+  "pending": [
+    "Independent new7-source/inputs review and new wait-only operator review.",
+    "ROOT fills exact runtime/external/seed/source-review paths and separate prospective freeze; skeletonnulls cannot execute.",
+    "Actual currentSDK descriptor checks and original11 imports/candidate or firstunsupported source capture.",
+    "No collision/swept/contact/actoraccess proof from positive boxes; original actor starts not authored here.",
+    "Same-ID6tool operational checks,8gestures,4workACK/fullflow/video/model all NOT_ATTEMPTED."
+  ],
+  "preservation": {
+    "old_bad52_layout_sha256": "bad52e5ac007186230a12c83f12633603229deef99d3a52631b9a78595f3a617",
+    "original_assets_c752_sha256": "c75274cfe1417afdf82c040d72bea802fa7416c389615a9637bcfa55adfb19c4",
+    "old16_26_strict_frame_bound_anchor_sources_modified": false,
+    "only4new_task_owned_files_in_commit": true,
+    "other_owner_untracked_dinner_namespace_preserved": true
+  },
+  "activity": {
+    "real_SDK_imports": 0,
+    "Env_native_GPU_model_runs": 0,
+    "SSH": 0,
+    "downloads": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0,
+    "source_layout_asset_changes_in_this_commit": "4new code/test/doc files only; v2layout previouscommitpreserved"
+  },
+  "native_ready": false,
+  "launch_authorized": false,
+  "predecessor": {
+    "commit": "698e96371635830dbb62c23b2ac498a495855593",
+    "readiness_path": "build/hygiene_provisional_layout_source_v1/author_readiness_v1.json",
+    "readiness_sha256": "a9316bf61bc052129947f1e2b2bc3e3a55fe90346b029ba2b55113652cf1c06e",
+    "review_path": "build/hygiene_provisional_layout_source_v1/independent_source_review_v1.json",
+    "review_sha256": "4301134a20ca468a5576bae47add5cb8e5862fba214e2ae765f796c6cc9f98aa",
+    "review_status": "CHANGES_REQUESTED",
+    "preserved": true
+  },
+  "targeted_fixes": {
+    "INDEPENDENT_DATA_MAP_NOT_BOUND": "Exact independent selected_data_sha2565 now equals plan DATA_FILES5 in addition to exact Python7 map. Pure gate extracted for one changed-file+plan/unchanged-review negative.",
+    "FLOOR_RAW_REQUEST_ALIASED": "Production floor_snap_record captures independent requested/snapped lists before the authored Y mutation; no extra native snap or correction."
+  }
+}

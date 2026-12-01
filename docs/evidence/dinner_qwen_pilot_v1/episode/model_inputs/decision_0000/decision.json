@@ -1,0 +1,72 @@
+{
+  "status": "RESPONSE_RECEIVED",
+  "model_request_sent": true,
+  "model": "Qwen/Qwen3.8-27B",
+  "served_model": "qwen3.8-27b",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "server": "http://127.0.0.1:8851",
+  "model_source": {
+    "path": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/download_provenance.json",
+    "sha256": "88379c91fb372e07f5e76649b01edba5011d3c7e68b104e5d60246956fd76227",
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "model_root": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
+  },
+  "wall_seconds": 3.3981550859753042,
+  "raw_text": "SUPPLY_INGREDIENT tomato_a",
+  "action": {
+    "text": "SUPPLY_INGREDIENT tomato_a",
+    "verb": "SUPPLY_INGREDIENT",
+    "object_id": "tomato_a"
+  },
+  "parse_error": null,
+  "output_repaired": false,
+  "request_sha256": "f9193f33a805d862ca4b184368cf3f07a004a763b25dc63de7dc89f9c37dcfc7",
+  "input_metadata": {
+    "model_images": [
+      {
+        "view": "bird",
+        "path": "model_bird.png",
+        "sha256": "f8ed866a3afdbc0728b7bf57406392e1b1459c90ee34420a9187b7359c30ffa2",
+        "tick": 0
+      },
+      {
+        "view": "human",
+        "path": "human.png",
+        "sha256": "fbc696f5e262d27115e71e71c27a02fb2998e56d0f1f5a63460c0fd6b60974a0",
+        "tick": 0
+      },
+      {
+        "view": "robot",
+        "path": "robot.png",
+        "sha256": "fa62b0204019870b8896d9dab8e30ebea87777bbdf763e00958ec972d4ab09a2",
+        "tick": 0
+      }
+    ],
+    "public_text_sha256": "9ede554a19934f78714c672779d239169bcc9af62c1dea9ea73c1a7314de1eeb",
+    "protocol_sha256": "b93b397873fe2b6dd76ea6b7a0f85595a6bf5b371114be0cc977af29ff1a7e9c",
+    "protocol_version": "v2",
+    "static_action_count": 12,
+    "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+    "privileged_current_state": false,
+    "tick": 0,
+    "frame_id": 1,
+    "ack_id": 1,
+    "own_ack_boundary": {
+      "schema": "dinner_own_ack_boundary_v1",
+      "path": "own_ack_prefix.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "prefix_count": 0,
+      "selected_count": 0,
+      "event_prefix_ack_id": 1,
+      "capture_tick": 0,
+      "capture_frame_id": 1,
+      "prefix_frozen_before_capture": true,
+      "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+    }
+  },
+  "image_groups": 3,
+  "prompt_token_count": 2579,
+  "finish_reason": "stop"
+}

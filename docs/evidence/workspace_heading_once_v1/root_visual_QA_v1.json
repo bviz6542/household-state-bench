@@ -1,0 +1,31 @@
+{
+  "status": "ROOT_VISUAL_INSPECTION_PARTIAL_ENDPOINT_ONLY",
+  "observed_utc": "2026-12-01T00:03:22.212535+00:00",
+  "files": [
+    {
+      "path": "build\\wshead1\\task_worktrees\\workspace-heading-once-v1\\outputs\\workspace_heading_once_v1\\snapshots\\probe_prepare_laptop.png",
+      "sha256": "0677852c776536547bfff292147b20dff4ff17f1d22a9a360409bc00edd2e0fe"
+    },
+    {
+      "path": "build\\wshead1\\task_worktrees\\workspace-heading-once-v1\\outputs\\workspace_heading_once_v1\\snapshots\\probe_prepare_laptop_raw_bird.png",
+      "sha256": "ea1c362a24f06433c0d43090a05984d315499a64d116a8f2e1553c29384f6395"
+    },
+    {
+      "path": "build\\wshead1\\task_worktrees\\workspace-heading-once-v1\\outputs\\workspace_heading_once_v1\\snapshots\\probe_prepare_laptop_raw_human.png",
+      "sha256": "3133c6adc1340cfe7c8de1eca8b630562940bbe53761b2ae1b957423f9c78c5e"
+    },
+    {
+      "path": "build\\wshead1\\task_worktrees\\workspace-heading-once-v1\\outputs\\workspace_heading_once_v1\\snapshots\\probe_prepare_laptop_raw_robot.png",
+      "sha256": "c1d47198c92135854e32e7f6150b5a8ed894161badcd03a8db7cfee59e772ae0"
+    }
+  ],
+  "viewer_inspected": true,
+  "observations": [
+    "Actual person bends toward laptop and both hands appear near the keyboard/desk target.",
+    "Human-focused camera has foreground ceiling-lamp bars partly obscuring head; raw images retained.",
+    "Viewer is explicitly hypothetical tick0/workACK0; generic footer does not establish video or control-tick execution."
+  ],
+  "model_input_or_video_complete": false,
+  "images_edited": false,
+  "new_native_or_image_generation": 0
+}

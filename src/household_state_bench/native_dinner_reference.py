@@ -26,6 +26,11 @@ def _execute(args):
     head_mode=robot_controller=='frozen_mlp_head'
     neural_mode=qwen_mode or head_mode
     teacher_mode=robot_controller=='scripted_teacher'
+    teacher_perturbation=getattr(args,'teacher_perturbation','none')
+    if teacher_perturbation not in('none','duplicate_first_supply_once'):
+        raise ValueError('Unknown teacher perturbation')
+    if teacher_perturbation!='none'and(not teacher_mode or args.private_policy not in('private_dinner_priority_01','private_dinner_priority_02')):
+        raise ValueError('Recovery perturbation requires teacher training policy01/02')
     decision_mode=neural_mode or teacher_mode
     if(teacher_mode or head_mode)and(getattr(args,'protocol_version',None)!='v3'or args.max_decisions!=64 or args.seconds!=500
             or args.setup_only or args.bird_camera!='original'or not args.stove_closeup_qa
@@ -559,7 +564,8 @@ def _execute(args):
         elif teacher_mode:
             from .dinner_native_teacher import DinnerNativeTeacherLoop
             decision_loop=DinnerNativeTeacherLoop(out,workflow=workflow,region_anchors=public_stations,
-                native_clock=sim.get_world_time,max_decisions=args.max_decisions)
+                native_clock=sim.get_world_time,max_decisions=args.max_decisions,
+                teacher_perturbation=teacher_perturbation,private_policy=args.private_policy)
         import imageio
         video_name='dinner_qwen.mp4' if qwen_mode else 'dinner_frozen_head.mp4'if head_mode else'dinner_teacher.mp4' if teacher_mode else 'dinner_reference.mp4'
         writer=imageio.get_writer(str(out/video_name),fps=10,codec='libx264',quality=7,macro_block_size=1)
@@ -648,7 +654,8 @@ def _execute(args):
                 inflight_robot_choice_at_terminal=dispatcher.pending,video_file=video_name,
                 invalid_or_rejected_choice_native_step_seconds=dt)
             if teacher_mode:model_fields.update(teacher_steps=len(decision_loop.decisions),private_policy=args.private_policy,
-                teacher_label_source='CURRENT_WORKFLOW_ROBOT_TASKS_NOT_FUTURE_HUMAN_PLAN',model_requests=0)
+                teacher_label_source='CURRENT_WORKFLOW_ROBOT_TASKS_NOT_FUTURE_HUMAN_PLAN',model_requests=0,
+                teacher_perturbation=teacher_perturbation,teacher_perturbation_attempts=decision_loop.perturbation_attempts)
             if head_mode:model_fields.update(policy_kind='frozen_mlp_head',generation_mode='NONE_CLASSIFIER_ARGMAX',
                 llm_generation_calls=0,generated_tokens=0,backbone_forward_calls=sum(r['backbone_forward_calls']for r in decision_loop.decisions),
                 head_forward_calls=sum(r['head_forward_calls']for r in decision_loop.decisions),

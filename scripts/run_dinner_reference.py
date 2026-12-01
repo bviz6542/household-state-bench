@@ -30,6 +30,7 @@ def main():
     parser.add_argument('--robot-controller',default='scripted_reference',choices=['scripted_reference','scripted_teacher'])
     parser.add_argument('--protocol-version',default='v3',choices=['v3'])
     parser.add_argument('--max-decisions',type=int,default=64)
+    parser.add_argument('--teacher-perturbation',default='none',choices=['none','duplicate_first_supply_once'])
     args = parser.parse_args()
     if not all(math.isfinite(x) and x > 0 for x in (args.seconds,args.wash_seconds,args.chop_seconds,args.cook_seconds)):
         raise ValueError('Use finite positive native-time limits and authored durations')
@@ -37,6 +38,9 @@ def main():
             or args.bird_camera!='original'or not args.stove_closeup_qa
             or(args.wash_seconds,args.chop_seconds,args.cook_seconds)!=(5.,4.,8.)):
         raise ValueError('Teacher requires the unchanged v3 cameras/timings,64choices and500native seconds')
+    if args.teacher_perturbation!='none'and(args.robot_controller!='scripted_teacher'
+            or args.private_policy not in('private_dinner_priority_01','private_dinner_priority_02')):
+        raise ValueError('Recovery perturbation requires scripted teacher and training policy01/02')
     if os.name != 'posix' or os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
         raise RuntimeError('Native runs require the authorized Linux server and physical GPU0')
     import fcntl
@@ -87,7 +91,8 @@ def main():
         setup_only=args.setup_only, bird_camera=args.bird_camera, stove_closeup_qa=args.stove_closeup_qa,
         max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,
         pid=os.getpid(), implementation='scripted_current_gt_teacher_no_model'if args.robot_controller=='scripted_teacher'else'scripted_kinematic_native_reference',
-        robot_controller=args.robot_controller,protocol_version=args.protocol_version,max_decisions=args.max_decisions)
+        robot_controller=args.robot_controller,protocol_version=args.protocol_version,max_decisions=args.max_decisions,
+        teacher_perturbation=args.teacher_perturbation)
     (out / 'execution_freeze.json').write_text(json.dumps(freeze, indent=2))
     sys.path.insert(0, str(repo / 'src'))
     try:
@@ -97,7 +102,8 @@ def main():
             from household_state_bench.dinner_native_teacher import write_teacher_dataset
             write_teacher_dataset(repo,out)
     except BaseException as error:
-        (out / 'failure.json').write_text(json.dumps(dict(error=repr(error), pid=os.getpid()), indent=2))
+        (out / 'failure.json').write_text(json.dumps(dict(error=repr(error), pid=os.getpid(),
+            teacher_perturbation=args.teacher_perturbation,training_eligible=False), indent=2))
         raise
     finally:
         owner.update(status='DINNER_REFERENCE_CHILD_EXIT', pid=None, last_pid=os.getpid())

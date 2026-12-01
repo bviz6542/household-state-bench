@@ -99,17 +99,34 @@
       "outcome": "LOW_RECEIVER_HUMAN_ARM_ONLY_PLACEMENT_IK_ERROR",
       "actual_partial": "Three care works and actual radial path at591; final 13.9cm hand residual",
       "owned_closed": true
+    },
+    {
+      "case": "H18",
+      "seed": 107020012,
+      "Env": 1,
+      "ticks": 1069,
+      "outcome": "IDLE_HUMAN_OCCUPIED_ROBOT_APPROACH",
+      "actual_partial": "3care; actual sameID381 towel receiver release669/5.1mm fit passed",
+      "owned_closed": true
+    },
+    {
+      "case": "H19",
+      "seed": 107020013,
+      "Env": 1,
+      "ticks": 695,
+      "outcome": "SINGLE_START_ROBOT_FK_EXHAUSTED_AT_TOWEL_RECEIVER",
+      "actual_partial": "3care; human post-return clearance passed; robot low towel release remained incomplete",
+      "owned_closed": true
     }
   ],
   "next_reference": {
-    "case": "H18",
-    "seed": 107020012,
-    "status": "ACTUAL_RUNNING_REFERENCE_ONLY",
-    "plan_sha256": "a3b6ced11bd93385ca833ac87f514ea066bba711c1f7e9b7476e9611c515da38",
-    "source_commit": "9748098",
-    "parent": 764999,
-    "native": 765002,
-    "controls": "Transport spine1..3 plus arms, same native seed and strict goals/gates; care arm-only; aftercare actual stepback"
+    "case": "H20",
+    "seed": 107020014,
+    "status": "MANUAL_KERNEL_QUEUE",
+    "plan_sha256": "8b9017f58b8139cdd104a9732b492b0ee5ed947905020047240cc3f02e94039c",
+    "source_commit": "d862145",
+    "parent": 787496,
+    "controls": "Same target/joint limits/.025m fit; four fixed numerical starts, 70updates each/max280, bounded backtracking; raw trial metadata and failure restore"
   },
   "retained_limits": [
     "No measured native matrix normalization",
@@ -137,9 +154,18 @@
     "object_pose_or_goal_changed": false
   },
   "CPU_suite": {
-    "run": 563,
+    "run": 567,
     "skipped": 2,
-    "care_subset": 94,
+    "care_subset": 98,
     "status": "PASS"
+  },
+  "interim_movie": {
+    "sha256": "ea9c16646b21bf69fd517d6fc61bcc02c7cc0869b53daae58cdfd5b1b2b7f222",
+    "frames": 1070,
+    "seconds": 107.0,
+    "uncut": true,
+    "all_frames_cpu_decoded": true,
+    "full_task_success": false,
+    "scope": "Complete recording of failed H18 attempt, not a completed task"
   }
 }

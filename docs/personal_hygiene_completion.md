@@ -64,10 +64,18 @@ The preserved H16 attempt completed brushing, washing and drying, then stopped
 on a symmetric walking-access wait. H17 used the new radial path but stopped on
 a low towel placement: arm-only transport refinement left a 13.9cm residual.
 Their raw movies, failures, exact sources and consumed seeds remain immutable.
-H18 adds the torso transport fit; its complete native reference and video QA
-are currently pending. These runtime failures are not Qwen failures.
+H18 passed the low towel placement with a5.1mm residual and same-ID release,
+then stopped because the idle person occupied the next robot approach. H19
+cleared that human access after tool returns; a robot towel placement exhausted
+its single-start FK iteration budget. These runtime failures are not Qwen failures.
 
-The latest CPU suite ran563 tests with2 expected skips; the care subset ran94.
+H20 retains the physical targets, joint limits and2.5cm fit criterion while
+using four declared numerical starts and bounded backtracking. It permits up to
+70updates per start/280total, keeps fitting paused, records every trial and
+restores the actual starting arm/attachment on failure. The executed reach still
+uses8native interpolation intervals. Its complete reference/video QA is pending.
+
+The latest CPU suite ran567 tests with2 expected skips; the care subset ran98.
 Saved-map PathFinder checks reproduce both blocked H16 routes and verify the
 new clear paths against the recorded fixture and actor clearances. They do not
 construct a Simulator or prove physical contact. Native readiness remains

@@ -91,6 +91,8 @@ extra action or completion condition.
 
 ## 9505: workspace
 
+Current authored workflow: [workspace relocation v2](workspace_reference_v9.md). The older final-state contract below is retained as historical source, and does not replace the new prepare/setup/use/cleanup goal.
+
 - Loose equipment: `laptop`, `monitor`, `keyboard`, `mouse`, `dock`.
 - Bin 1 exact contents: `drive`, `ink`, `cable`.
 - Bin 2 exact contents: `game`, `crayons`.

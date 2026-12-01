@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "template_id": "household_task_authoring_checklist_v1",
+  "task_id": "workspace_relocation_v2",
+  "task_version": "workspace_useframe_v3_r9",
+  "stage": "CPU_CONTRACT_TESTED",
+  "allowed_stages": [
+    "DEFINITION_ONLY",
+    "CPU_CONTRACT_TESTED",
+    "NATIVE_LAYOUT_VALIDATED",
+    "NATIVE_REFERENCE_VALIDATED",
+    "MODEL_EVALUATED"
+  ],
+  "native_ready": false,
+  "allowed_check_statuses": [
+    "PENDING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
+  "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PASS",
+      "evidence": [
+        "tests/test_workspace_release_after_retract_v5.py",
+        "tests/test_workspace_gait_v6.py",
+        "tests/test_workspace_namespace_v7.py",
+        "tests/test_workspace_gait_v8.py",
+        "tests/test_workspace_facing_v9.py",
+        "tests/test_workspace_transitions.py"
+      ],
+      "note": "Four release authority/order cases, two bridge math cases, three namespace cases and three unit-control cases executed during current authoring. Source ROOT self-review is not independent peer review. R9: two new facing/deadline tests and ten impacted transition contracts passed."
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current R9 actual terminal/media/Qwen evidence pending; earlier closed failures preserved."
+    }
+  ]
+}

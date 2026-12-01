@@ -36,6 +36,23 @@ def grip_world(w,key):
     return w.np.asarray(w.items[key].transformation.transform_point(w.mn.Vector3(w.grip_anchors[key])),dtype=float)
 
 
+def bounded_FK_jacobian(apply,joints,lower,upper,epsilon=.006):
+    """Measure both feasible directions; an upper bound is not a zero column.
+
+    This is one derivative at the same pose, not another IK initialization,
+    target, base position or random search. Fixed joints remain zero columns.
+    """
+    import numpy as np
+    columns=[]
+    for j in range(len(joints)):
+        plus=joints.copy();minus=joints.copy()
+        plus[j]=np.clip(plus[j]+epsilon,lower[j],upper[j])
+        minus[j]=np.clip(minus[j]-epsilon,lower[j],upper[j])
+        width=float(plus[j]-minus[j])
+        columns.append((apply(plus)-apply(minus))/width if width>1e-9 else np.zeros(3))
+    return np.stack(columns,axis=1)
+
+
 def robot_plan(w,target):
     np=w.np;a=w.actor(0);original=np.asarray(a.arm_joint_pos,dtype=float).copy()
     target=np.asarray(target,dtype=float)
@@ -51,12 +68,7 @@ def robot_plan(w,target):
         for _ in range(70):
             actual=apply(joints);error=np.asarray(target)-actual;history.append(float(np.linalg.norm(error)))
             if history[-1]<=FK_FIT_M:break
-            columns=[]
-            for j in range(len(joints)):
-                perturbed=joints.copy();perturbed[j]=np.clip(perturbed[j]+.006,lower[j],upper[j])
-                increment=float(perturbed[j]-joints[j])
-                columns.append((apply(perturbed)-actual)/increment if abs(increment)>1e-9 else np.zeros(3))
-            jac=np.stack(columns,axis=1)
+            jac=bounded_FK_jacobian(apply,joints,lower,upper)
             update=jac.T@np.linalg.solve(jac@jac.T+np.eye(3)*.025**2,error)
             norm=float(np.linalg.norm(update))
             if norm>.18:update*=.18/norm
@@ -72,7 +84,10 @@ def robot_plan(w,target):
     finally:
         apply(original)
         w.event('native_robot_FK_plan_diagnostic',target=list(target),errors_m=history,
-                final_error_m=final,scene_clock_advanced=False,planning_only=True)
+                final_error_m=final,scene_clock_advanced=False,planning_only=True,
+                original_joint_positions=original.tolist(),final_planned_joint_positions=joints.tolist(),
+                lower_joint_limits=lower.tolist(),upper_joint_limits=upper.tolist(),
+                derivative='Bound-aware centered/one-sided finite difference; same fixed base, target and initial pose')
 
 
 def human_plan(w,target):

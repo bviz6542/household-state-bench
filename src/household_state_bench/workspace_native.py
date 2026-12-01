@@ -470,7 +470,7 @@ class WorkspaceWorld:
             if not final_hold:
                 directory=self.out/'raw_frames'/('%06d'%self.frames);directory.mkdir(parents=True,exist_ok=False)
                 for name in ('bird','human','robot'):
-                    p=directory/(name+'.png');views['frames'][name].save(p,format='PNG')
+                    p=directory/(name+'.png');views['frames'][name].save(p,format='PNG',compress_level=1)
                     raw_rows.append(dict(view=name,path=p.relative_to(self.out).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
                 self.last_raw_rows=raw_rows
             else:raw_rows=self.last_raw_rows

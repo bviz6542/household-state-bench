@@ -428,7 +428,10 @@ class WorkspaceTransitionWorld(WorkspaceWorld):
                 interval_seconds=elapsed, reason='No accepted native job/transition/lease throughout this interval')
             self.render()
             self._last_captured_tick = self.tick
-            self.write('transition_actual_intervals.json', [r for r in self.transition_records if r.get('kind') == 'ACTUAL_INTERVAL'])
+            # Append each measured interval once. Rewriting the complete growing
+            # history every tick is quadratic telemetry work, not simulation.
+            with (self.out/'transition_actual_intervals.jsonl').open('a',encoding='utf-8') as ledger:
+                ledger.write(json.dumps(interval,ensure_ascii=False,allow_nan=False)+'\n')
             self.write('progress.json', dict(tick=self.tick, native_time_seconds=float(self.sim.get_world_time()),
                 state=self.flow.snapshot(), human_phase=self.jobs.get(1, {}).get('phase'),
                 robot_action=self.current_action(0), human_action=self.current_action(1)))
@@ -476,6 +479,7 @@ class WorkspaceTransitionWorld(WorkspaceWorld):
         terminal = False
         try:
             if self.transition_enabled:
+                self.write('transition_actual_intervals.json', [r for r in self.transition_records if r.get('kind') == 'ACTUAL_INTERVAL'])
                 terminal_error = None; current = None
                 try:
                     terminal = self.runtime_terminal(); current = native_state(self)

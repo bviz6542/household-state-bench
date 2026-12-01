@@ -124,7 +124,7 @@ class TransitionBoundaries(unittest.TestCase):
 
     def test_final_diagnostic_io_failure_still_calls_owned_cleanup(self):
         w = WorkspaceTransitionWorld.__new__(WorkspaceTransitionWorld)
-        w.transition_enabled = True; w.runtime_terminal = lambda: False
+        w.transition_records = []; w.transition_enabled = True; w.runtime_terminal = lambda: False
         w.transition = None; w.jobs = {}; w.interactions = InteractionLeases()
         w.write = lambda *args: (_ for _ in ()).throw(OSError('Preserve diagnostic I/O failure'))
         closed = []

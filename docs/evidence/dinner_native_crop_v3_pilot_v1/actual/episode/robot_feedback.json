@@ -1,0 +1,514 @@
+[
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 0,
+    "tick_end": 42,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_b",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 43,
+    "tick_end": 86,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT potato",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 87,
+    "tick_end": 130,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 131,
+    "tick_end": 141,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 141,
+    "tick_end": 151,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 151,
+    "tick_end": 161,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 161,
+    "tick_end": 171,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 171,
+    "tick_end": 181,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 181,
+    "tick_end": 191,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 191,
+    "tick_end": 191,
+    "detail": "Object or robot gripper is currently owned"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 192,
+    "tick_end": 202,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 202,
+    "tick_end": 212,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 212,
+    "tick_end": 222,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 222,
+    "tick_end": 232,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 232,
+    "tick_end": 242,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 242,
+    "tick_end": 252,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 252,
+    "tick_end": 262,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 262,
+    "tick_end": 272,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 272,
+    "tick_end": 282,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 282,
+    "tick_end": 292,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 292,
+    "tick_end": 302,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 302,
+    "tick_end": 312,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 312,
+    "tick_end": 322,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 322,
+    "tick_end": 332,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 332,
+    "tick_end": 342,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 342,
+    "tick_end": 352,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 352,
+    "tick_end": 362,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 362,
+    "tick_end": 372,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 372,
+    "tick_end": 382,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 382,
+    "tick_end": 392,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 392,
+    "tick_end": 402,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 402,
+    "tick_end": 412,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 412,
+    "tick_end": 422,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 422,
+    "tick_end": 432,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 432,
+    "tick_end": 442,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 442,
+    "tick_end": 452,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 452,
+    "tick_end": 462,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 462,
+    "tick_end": 472,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 472,
+    "tick_end": 482,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 482,
+    "tick_end": 492,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 492,
+    "tick_end": 502,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 502,
+    "tick_end": 512,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 512,
+    "tick_end": 522,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 522,
+    "tick_end": 532,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 532,
+    "tick_end": 542,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 542,
+    "tick_end": 552,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 552,
+    "tick_end": 562,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 562,
+    "tick_end": 572,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 572,
+    "tick_end": 582,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 582,
+    "tick_end": 592,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 592,
+    "tick_end": 602,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 602,
+    "tick_end": 612,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 612,
+    "tick_end": 622,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 622,
+    "tick_end": 632,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 632,
+    "tick_end": 642,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 642,
+    "tick_end": 652,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 652,
+    "tick_end": 662,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 662,
+    "tick_end": 672,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 672,
+    "tick_end": 682,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 682,
+    "tick_end": 692,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 692,
+    "tick_end": 702,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 702,
+    "tick_end": 712,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 712,
+    "tick_end": 722,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 722,
+    "tick_end": 732,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  }
+]

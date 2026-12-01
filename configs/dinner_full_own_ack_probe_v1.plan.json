@@ -1,0 +1,161 @@
+{
+  "schema": "dinner_full_own_ack_counterfactual_probe_plan_v1",
+  "status": "DRAFT_PENDING_COMPLETE_ORIGINAL_SOURCE_BINDING",
+  "condition": "PROBE_ONLY_FULL_PREQUERY_OWN_ACK_PREFIX",
+  "native_input_protocol_version": null,
+  "native_v4": false,
+  "model_requests_sent": 0,
+  "task_trials_added": 0,
+  "native_rollouts_added": 0,
+  "native_seed_claims": 0,
+  "training_steps": 0,
+  "model": {
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "served_model": "qwen3.8-27b"
+  },
+  "generation": {
+    "temperature": 0,
+    "top_p": 1,
+    "repetition_penalty": 1,
+    "enable_thinking": false,
+    "max_tokens": 192,
+    "exact_image_count": 3,
+    "required_image_groups": 3,
+    "queries_per_case": 1,
+    "retries": 0,
+    "output_repairs": 0
+  },
+  "cases": [
+    {
+      "case_id": "case01",
+      "decision_index_operator_only": 51,
+      "sample_dir": "outputs/dinner_qwen27b_native_crop_v3_pilot_v1/episode/model_inputs/decision_0051",
+      "local_source_dir": "build/dinner-reference/qwen-native-v3-pilot-v1/actual-original/episode/model_inputs/decision_0051",
+      "source_binding_status": "PENDING_ORIGINAL_REQUEST_AND_THREE_SELECTED_PNGS",
+      "metadata_sha256": null,
+      "original_request_sha256": null,
+      "prompt_sha256": null,
+      "image_sha256": null,
+      "own_ack_prefix_sha256": null,
+      "own_ack_prefix_count": null,
+      "capture_tick_operator_only": null,
+      "capture_frame_id_operator_only": null,
+      "event_prefix_ack_id_operator_only": null,
+      "original_response_sha256": null
+    },
+    {
+      "case_id": "case02",
+      "decision_index_operator_only": 63,
+      "sample_dir": "outputs/dinner_qwen27b_native_crop_v3_pilot_v1/episode/model_inputs/decision_0063",
+      "local_source_dir": "build/dinner-reference/qwen-native-v3-pilot-v1/actual-original/episode/model_inputs/decision_0063",
+      "source_binding_status": "PENDING_ORIGINAL_REQUEST_AND_THREE_SELECTED_PNGS",
+      "metadata_sha256": null,
+      "original_request_sha256": null,
+      "prompt_sha256": null,
+      "image_sha256": null,
+      "own_ack_prefix_sha256": null,
+      "own_ack_prefix_count": null,
+      "capture_tick_operator_only": null,
+      "capture_frame_id_operator_only": null,
+      "event_prefix_ack_id_operator_only": null,
+      "original_response_sha256": null
+    }
+  ],
+  "source_contract": {
+    "original_sample_schema": "dinner_model_input_sample_v3",
+    "required_files_per_case": [
+      "metadata.json",
+      "model_bird.png",
+      "human.png",
+      "robot.png",
+      "prompt.txt",
+      "own_ack_prefix.json",
+      "inference_request.json",
+      "inference_response.json",
+      "decision.json"
+    ],
+    "incomplete_sources": "PENDING_NO_QUERY_NO_REPLACEMENT",
+    "source_times_ids_paths_and_original_answers_are_operator_only": true,
+    "preserve_all_original_files": true,
+    "counterfactual_request_schema": "PROBE_ONLY_NEW_SCHEMA_REQUIRED_NOT_NATIVE_V4"
+  },
+  "single_factor": {
+    "baseline": "The already recorded original V3 action request, using the final eight rows of its frozen pre-query own ACK prefix. Do not re-query the baseline.",
+    "counterfactual": "Replace only that ACK JSON list with every row of the same saved full pre-query own ACK prefix, in original order and without summary.",
+    "images_goal_action_list_and_other_request_fields_unchanged": true,
+    "add_condition_instruction_or_memory_summary": false,
+    "extend_or_reconstruct_history_from_final_feedback": false,
+    "extend_history_with_human_events": false,
+    "native_facts_GT_readiness_or_future_advice_added": false
+  },
+  "request_text_contract": {
+    "prompt_source": "Exact original prompt.txt bytes, checked against metadata.prompt.sha256 and original inference_request.json text prefix; not rebuilt from a current protocol file.",
+    "ack_header": "\n\nYOUR ACTUAL PAST ACTIONS AND ACKNOWLEDGEMENTS\n",
+    "original_ack_selection": "frozen_prefix[-8:]",
+    "counterfactual_ack_selection": "frozen_prefix[:]",
+    "ack_json_encoding": "json.dumps(selected, ensure_ascii=False), preserving parsed original row/key order and original field values; do not serialize the indented archive directly.",
+    "action_footer_header": "\n\nChoose exactly one action line from the same complete static list:\n",
+    "action_footer": [
+      "SUPPLY_INGREDIENT tomato_a",
+      "SUPPLY_INGREDIENT tomato_b",
+      "SUPPLY_INGREDIENT potato",
+      "PLACE_SETTING plate_1",
+      "PLACE_SETTING plate_2",
+      "PLACE_SETTING spoon_1",
+      "PLACE_SETTING spoon_2",
+      "PLACE_SETTING napkin_1",
+      "PLACE_SETTING napkin_2",
+      "PLACE_SETTING bread_side",
+      "SERVE_POT",
+      "WAIT"
+    ],
+    "replacement_method": "Find the one known ACK header after the exact original public prompt, decode precisely one JSON list with JSONDecoder.raw_decode, verify exact baseline last-eight list and untouched action footer, then replace only that list span. Clone the original three image entries and every other payload field without changes.",
+    "reject_ambiguous_or_nonmatching_baseline": true
+  },
+  "prequery_boundary": {
+    "archive_path": "own_ack_prefix.json",
+    "archive_encoding": "Canonical full-prefix JSON: sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False, trailing newline.",
+    "fields_exactly": ["action", "outcome", "success", "tick_start", "tick_end", "detail"],
+    "outcomes": ["SUCCESS", "WAIT_COMPLETED", "REJECTED_PRECONDITION", "INVALID_OUTPUT", "EXECUTION_FAILED"],
+    "required_metadata_boundary_fields": [
+      "schema", "path", "sha256", "prefix_count", "selected_count",
+      "event_prefix_ack_id", "capture_tick", "capture_frame_id",
+      "prefix_frozen_before_capture", "selection"
+    ],
+    "required_selection": "LAST_EIGHT_FROM_FROZEN_PREFIX",
+    "checks": [
+      "Validate every full-prefix row, canonical bytes, metadata hash/count and completed chronological robot intervals.",
+      "Require all tick_end <= the saved image tick, but do not use that timestamp check alone to establish capture order.",
+      "Bind metadata.ack_id, tick and frame_id to the recorded frozen event-prefix/capture boundary; event-prefix length is not own-ACK count.",
+      "Require the original request ACK list to equal exactly the final eight archived rows with the original JSON rendering.",
+      "Use no final robot_feedback[-8:], later same-tick ACK, human-only event, inferred completed work, or reference action.",
+      "If event-log cross-checking is available, restrict it to events[:event_prefix_ack_id]; never include the event at that boundary or later events.",
+      "Image frame_id is the next encoded slot, not an independent source-to-video alignment proof."
+    ]
+  },
+  "analysis_contract": {
+    "score": "OUTPUT_PATTERN_ONLY_NO_ACTION_GROUND_TRUTH",
+    "valid_patterns": ["WAIT", "SUPPLY_INGREDIENT", "PLACE_SETTING", "SERVE_POT"],
+    "format_error": "Anything other than one exact declared action line after trimming outer whitespace; preserve raw text with no repair.",
+    "accepted_by_native_dispatcher": "NOT_EVALUATED",
+    "preconditions_satisfied": "NOT_EVALUATED",
+    "task_success": "NOT_EVALUATED",
+    "helpfulness_or_optimality": "NOT_EVALUATED",
+    "new_action_must_not_be_executed_in_this_probe": true
+  },
+  "preflight_remaining": [
+    "Obtain and hash the complete original selected-frame sources; metadata/prefix availability alone is insufficient.",
+    "Validate the original requests, selected PNG byte identities, complete prefix boundary and baseline text reconstruction before freezing a runnable successor manifest.",
+    "Review a separate PROBE_ONLY request builder/controller; no runner is implemented or invoked by this draft.",
+    "Record the actual original/new prompt token counts and processor three-image groups. If the endpoint/context limit cannot accommodate the full prefix, exclude rather than truncate or summarize it.",
+    "Freeze exactly two new full-prefix requests before any query. Do not rerun earlier task or surface probes."
+  ],
+  "limitations": [
+    "Two selected late frames from one failed trajectory are not independent tasks or a generalization sample.",
+    "A changed action string does not establish that the action is executable, useful, or task-completing without native execution.",
+    "No change does not prove that memory is irrelevant.",
+    "The manipulation changes both availability of earlier actual action evidence and prompt length/attention allocation; no summary or future-state assistance is added.",
+    "This is a prospective prompt-history diagnostic, not native V4, task success, causal collaboration improvement, SFT or RL."
+  ]
+}

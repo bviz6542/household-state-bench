@@ -111,8 +111,10 @@ returned SMOOTH_SURFACE on all four images, including two coloured-piece
 references, so the task failure is not established as a pure planning deficit.
 With a [predeclared fixed-center crop](docs/dinner_surface_crop_probe_v1_results.md),
 the same four questions instead returned PIECES/SMOOTH/PIECES/SMOOTH, matching
-the nonblind assistant references. This selected-frame result changes no task
-score; a native action-policy comparison remains to be run.
+the nonblind assistant references. A subsequent [native v3 episode](docs/dinner_native_crop_v3_pilot_v1_results.md)
+still completed 0/1 tasks, with the same 64 action texts and 60 WAITs. Its full
+763-frame video and actual first/final input audit passed. The two Dinner
+episodes total 128 task decisions; physical questions and zero training remain separate.
 
 ## Preserved final-state contract (`--legacy`)
 

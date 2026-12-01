@@ -1,5 +1,10 @@
 # Dinner model integration: CPU input boundary and native hook plan
 
+Historical V1 preparation notes follow. The separately versioned [v2 native
+integration](dinner_qwen_v2_pilot.md) is now implemented and its [first bounded
+model episode](dinner_qwen_pilot_v1_results.md) is complete. Do not interpret the
+pending-hook language below as the current v2 execution state.
+
 This is **source preparation, not a Dinner model run**. The separate public
 protocol/client and `dinner_model_input.export_dinner_model_input` support a
 static twelve-action interface. The current cooking-cue views have not passed

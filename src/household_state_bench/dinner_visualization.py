@@ -62,7 +62,11 @@ def audit_public_station_projection(stations, camera):
 
 class DinnerRecorder:
     def __init__(self, sim, objects, jobs, workflow, out, repo, *, ingredients, settings, containers,
-                 public_static_stations=None, fixed_bird_geometry=None, stove_closeup_geometry=None):
+                 public_static_stations=None, fixed_bird_geometry=None, stove_closeup_geometry=None,
+                 robot_controller='scripted_reference'):
+        if robot_controller not in ('scripted_reference','frozen_qwen27b'):
+            raise ValueError('Dinner robot controller must be scripted_reference or frozen_qwen27b')
+        self.robot_controller=robot_controller
         self.sim, self.objects, self.jobs, self.flow = sim, objects, jobs, workflow
         self.out, self.repo = Path(out), Path(repo)
         self.ingredients, self.settings, self.containers = ingredients, settings, containers
@@ -365,9 +369,9 @@ class DinnerRecorder:
         capture['cameras']['human'].update(work_framing_verified=False, work_framing_failure='no_clear_framed_candidate',
                                          work_camera_attempts=attempts)
 
-    def capture(self, *, tick, final_hold=False, record=True):
-        from PIL import ImageDraw
-        from .family_visualization import capture_native_views, compose_frame, frame_layout, _font
+    def _capture_raw(self, *, tick):
+        """Current native pixels only; no progress/ready/future-state reads."""
+        from .family_visualization import capture_native_views
         before = float(self.sim.get_world_time())
         if self._frozen_bird_camera is not None and self.overhead!=self._frozen_bird_camera:
             raise RuntimeError('Fixed dinner bird camera changed after setup selection')
@@ -385,13 +389,49 @@ class DinnerRecorder:
         self.capture_operator_stove(capture,tick=tick,native_time_seconds=before,frame_id=self.frame_id)
         if float(self.sim.get_world_time()) != before:
             raise RuntimeError('Dinner cameras advanced the native world')
+        return capture,before,labels
+
+    def capture_for_model(self,tick):
+        """Read current source images without viewer composition or sampling.
+
+        ``frame_id`` is the current recorder slot, not a claim that this model-
+        only capture was encoded. It does not increment the encoded counter.
+        The optional fourth-source packet is deliberately separate and remains
+        operator-only until the caller's explicit strict exporter maps it.
+        Rich actual camera metadata is retained for provenance; no captions,
+        workflow progress, human future order or evaluator flags are returned.
+        """
+        if type(tick)is not int or tick<0:
+            raise ValueError('Actual nonnegative integer simulation tick required')
+        capture,before,labels=self._capture_raw(tick=tick)
+        if set(capture['frames'])!=set(RAW_VIEW_ORDER)or set(capture['cameras'])!=set(RAW_VIEW_ORDER):
+            raise RuntimeError('Exactly three raw main views required for the model handoff')
+        stove=capture.get('operator_stove_closeup')
+        packet=None if stove is None else dict(
+            image=stove['image'].copy(),camera=deepcopy(stove['camera']),tick=stove['tick'],
+            native_time_seconds=stove['native_time_seconds'],frame_id=stove['frame_id'],
+            operator_only=True,model_input=False)
+        if packet is not None and(packet['tick'],packet['native_time_seconds'],packet['frame_id'])!=(tick,before,self.frame_id):
+            raise RuntimeError('Fourth native source must bind the same current handoff instant')
+        return dict(frames={key:capture['frames'][key].copy()for key in RAW_VIEW_ORDER},
+            cameras={key:deepcopy(capture['cameras'][key])for key in RAW_VIEW_ORDER},
+            identity_positions=[dict(key=row['key'],world_point=list(row['world_point']))for row in labels],
+            operator_stove_closeup=packet,tick=tick,native_time_seconds=before,frame_id=self.frame_id)
+
+    def capture(self, *, tick, final_hold=False, record=True):
+        from PIL import ImageDraw
+        from .family_visualization import compose_frame, frame_layout, _font
+        capture,before,_=self._capture_raw(tick=tick)
         self.observe_ready_boundary(capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id,
                                     ready=self.flow.meal_ready, record=record, final_hold=final_hold)
+        qwen=self.robot_controller=='frozen_qwen27b'
         current = dict(tick=int(tick), native_time_seconds=before, frame_id=self.frame_id,
             final_hold=bool(final_hold), robot_action=self.action(0), human_action=self.action(1),
             captions=['Static wash/chop, semantic preparation and cooking.',
+                      'Frozen Qwen27B robot choices; kinematic transport; no training.' if qwen else
                       'Kinematic native transport; no VLM or RL result.'])
-        image = compose_frame(capture, current, title='Dinner preparation | SCRIPTED REFERENCE')
+        image = compose_frame(capture, current, title='Dinner preparation | FROZEN QWEN27B' if qwen else
+                            'Dinner preparation | SCRIPTED REFERENCE')
         draw = ImageDraw.Draw(image)
         x, y, width, height = frame_layout()['status']
         y += 380
@@ -414,6 +454,8 @@ class DinnerRecorder:
         if sample and sample not in self.samples:
             self.save_raw_triplet(sample, capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id)
         metadata = dict(current, cameras=capture['cameras'], contains_demo_overlay=True, model_input=False)
+        if qwen:
+            metadata.update(robot_controller='frozen_qwen27b',mode='frozen_qwen27b_robot_native_skills')
         if record:
             self.metadata.write(json.dumps(metadata) + '\n'); self.metadata.flush()
             self.records.append({k: current[k] for k in ('tick', 'native_time_seconds', 'frame_id', 'final_hold')})

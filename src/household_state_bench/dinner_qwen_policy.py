@@ -23,12 +23,14 @@ VIEW_ORDER = ('bird', 'human', 'robot')
 ASSISTANCE = 'NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB'
 
 
-def protocol_path():
-    return Path(__file__).parent/'data/scenarios/dinner_preparation_v4/inference_protocol_v1.json'
+def protocol_path(version='v1'):
+    if version not in ('v1', 'v2'):
+        raise ValueError('Unsupported public Dinner protocol version')
+    return Path(__file__).parent/('data/scenarios/dinner_preparation_v4/inference_protocol_'+version+'.json')
 
 
-def load_inference_protocol():
-    protocol = json.loads(protocol_path().read_text(encoding='utf-8'))
+def load_inference_protocol(version='v1'):
+    protocol = json.loads(protocol_path(version).read_text(encoding='utf-8'))
     action_catalog(protocol)
     return protocol
 
@@ -37,7 +39,7 @@ def action_catalog(protocol):
     expected = (['SUPPLY_INGREDIENT '+key for key in INGREDIENT_IDS]
                 + ['PLACE_SETTING '+key for key in SETTING_IDS] + ['SERVE_POT', 'WAIT'])
     if (protocol.get('scenario_id') != 'dinner_preparation_v4'
-            or protocol.get('public_protocol_version') != 'v1'
+            or protocol.get('public_protocol_version') not in ('v1', 'v2')
             or protocol.get('ingredient_ids') != list(INGREDIENT_IDS)
             or protocol.get('table_setting_ids') != list(SETTING_IDS)
             or protocol.get('pot_id') != 'meal_pot'
@@ -144,12 +146,13 @@ def build_request(sample_dir, feedback, protocol, served_model=SERVED_MODEL, max
         raise ValueError('Dinner action decoding is pinned to 192 tokens')
     sample = Path(sample_dir)
     metadata = json.loads((sample/'metadata.json').read_text(encoding='utf-8'))
-    protocol_bytes = protocol_path().read_bytes()
+    version = protocol['public_protocol_version']
+    protocol_bytes = protocol_path(version).read_bytes()
     if json.loads(protocol_bytes) != protocol:
         raise ValueError('Public Dinner protocol changed after loading')
-    if (metadata.get('schema') != 'dinner_model_input_sample_v1'
+    if (metadata.get('schema') != 'dinner_model_input_sample_'+version
             or metadata.get('scenario_id') != 'dinner_preparation_v4'
-            or metadata.get('protocol_version') != 'v1'
+            or metadata.get('protocol_version') != version
             or metadata.get('protocol_sha256_kind') != 'packaged_file_bytes'
             or metadata.get('protocol_sha256') != digest(protocol_bytes)):
         raise ValueError('Public Dinner protocol/sample mismatch')
@@ -167,6 +170,9 @@ def build_request(sample_dir, feedback, protocol, served_model=SERVED_MODEL, max
             or not isinstance(native_time, (float, int)) or isinstance(native_time, bool)
             or not math.isfinite(native_time) or native_time < 0):
         raise ValueError('Same current native tick/time required')
+    if version == 'v2':
+        from .dinner_composite_input import validate_composite_sample
+        validate_composite_sample(sample, metadata)
     rows = metadata.get('model_images', [])
     if metadata.get('model_image_order') != list(VIEW_ORDER) or len(rows) != 3:
         raise ValueError('Exactly three Dinner images in bird,human,robot order required')
@@ -195,7 +201,7 @@ def build_request(sample_dir, feedback, protocol, served_model=SERVED_MODEL, max
                    temperature=0, top_p=1, repetition_penalty=1, max_tokens=max_tokens,
                    return_token_ids=True, chat_template_kwargs=dict(enable_thinking=False))
     return payload, dict(model_images=image_rows, public_text_sha256=digest(text.encode('utf-8')),
-        protocol_sha256=digest(protocol_bytes), protocol_version='v1', static_action_count=12,
+        protocol_sha256=digest(protocol_bytes), protocol_version=version, static_action_count=12,
         identity_position_assistance=ASSISTANCE, privileged_current_state=False,
         tick=metadata['tick'], frame_id=metadata['frame_id'], ack_id=metadata['ack_id'],
         own_ack_boundary=dict(metadata['own_ack_boundary']))

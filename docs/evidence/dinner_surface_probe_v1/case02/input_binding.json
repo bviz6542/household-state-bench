@@ -1,0 +1,40 @@
+{
+  "metadata_sha256": "ab4690141266084d06984ed5dcf5a27610f7373d4190faa930ef0173a43915b2",
+  "model_images": [
+    {
+      "view": "bird",
+      "path": "model_bird.png",
+      "sha256": "461f5006ea7d65855b4ed0c6fe222360ad89eb35152d3503868a257e8c7f46cc",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "view": "human",
+      "path": "human.png",
+      "sha256": "f31dbb39ad12f7919fd5d9ad8aa56af0e533331b88457925b822141b1c40399d",
+      "size": [
+        776,
+        400
+      ]
+    },
+    {
+      "view": "robot",
+      "path": "robot.png",
+      "sha256": "4a195b8cd6445b3ee2b2f1caf8d8cdba060e3e647742e096fff50732e4124e24",
+      "size": [
+        776,
+        400
+      ]
+    }
+  ],
+  "question_sha256": "1618c8c2ce3c4482594a08a1e2e01b4c01bbdc4f896469919a1f9913b8932bce",
+  "image_count": 3,
+  "source_sample_schema": "dinner_model_input_sample_v2",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "source_metadata_is_model_text": false,
+  "own_ack_or_original_prompt_included": false,
+  "assistant_reference_included": false
+}

@@ -1,0 +1,1624 @@
+[
+  {
+    "index": 0,
+    "sample": "model_inputs/decision_0000",
+    "tick": 0,
+    "native_time_seconds": 0.0,
+    "raw_text": "SUPPLY_INGREDIENT tomato_a",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "SUPPLY_INGREDIENT tomato_a",
+        "verb": "SUPPLY_INGREDIENT",
+        "object_id": "tomato_a"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_2",
+        "actor": "robot",
+        "object_id": "tomato_a",
+        "source": "fridge",
+        "destination": "input_counter"
+      },
+      "transport_id": "transport_2",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "wall_seconds": 3.3981550859753042
+  },
+  {
+    "index": 1,
+    "sample": "model_inputs/decision_0001",
+    "tick": 43,
+    "native_time_seconds": 4.296000000000002,
+    "raw_text": "SUPPLY_INGREDIENT tomato_b",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "SUPPLY_INGREDIENT tomato_b",
+        "verb": "SUPPLY_INGREDIENT",
+        "object_id": "tomato_b"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_3",
+        "actor": "robot",
+        "object_id": "tomato_b",
+        "source": "fridge",
+        "destination": "input_counter"
+      },
+      "transport_id": "transport_3",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "wall_seconds": 2.09724486595951
+  },
+  {
+    "index": 2,
+    "sample": "model_inputs/decision_0002",
+    "tick": 87,
+    "native_time_seconds": 8.696000000000003,
+    "raw_text": "SUPPLY_INGREDIENT potato",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "SUPPLY_INGREDIENT potato",
+        "verb": "SUPPLY_INGREDIENT",
+        "object_id": "potato"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_4",
+        "actor": "robot",
+        "object_id": "potato",
+        "source": "fridge",
+        "destination": "input_counter"
+      },
+      "transport_id": "transport_4",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "wall_seconds": 3.002970071043819
+  },
+  {
+    "index": 3,
+    "sample": "model_inputs/decision_0003",
+    "tick": 131,
+    "native_time_seconds": 13.095999999999988,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 141,
+      "wait_until_native_time": 14.095999999999988
+    },
+    "wall_seconds": 1.9918769899522886
+  },
+  {
+    "index": 4,
+    "sample": "model_inputs/decision_0004",
+    "tick": 141,
+    "native_time_seconds": 14.095999999999984,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 151,
+      "wait_until_native_time": 15.095999999999984
+    },
+    "wall_seconds": 2.0249722719890997
+  },
+  {
+    "index": 5,
+    "sample": "model_inputs/decision_0005",
+    "tick": 151,
+    "native_time_seconds": 15.09599999999998,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 161,
+      "wait_until_native_time": 16.095999999999982
+    },
+    "wall_seconds": 2.3194026889977977
+  },
+  {
+    "index": 6,
+    "sample": "model_inputs/decision_0006",
+    "tick": 161,
+    "native_time_seconds": 16.095999999999975,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 171,
+      "wait_until_native_time": 17.095999999999975
+    },
+    "wall_seconds": 2.113759981933981
+  },
+  {
+    "index": 7,
+    "sample": "model_inputs/decision_0007",
+    "tick": 171,
+    "native_time_seconds": 17.09599999999997,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 181,
+      "wait_until_native_time": 18.09599999999997
+    },
+    "wall_seconds": 1.3354258149629459
+  },
+  {
+    "index": 8,
+    "sample": "model_inputs/decision_0008",
+    "tick": 181,
+    "native_time_seconds": 18.095999999999968,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 191,
+      "wait_until_native_time": 19.095999999999968
+    },
+    "wall_seconds": 1.3244006409076974
+  },
+  {
+    "index": 9,
+    "sample": "model_inputs/decision_0009",
+    "tick": 191,
+    "native_time_seconds": 19.095999999999965,
+    "raw_text": "SUPPLY_INGREDIENT tomato_a",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "REJECTED_PRECONDITION",
+      "action": {
+        "text": "SUPPLY_INGREDIENT tomato_a",
+        "verb": "SUPPLY_INGREDIENT",
+        "object_id": "tomato_a"
+      },
+      "feedback": {
+        "action": "SUPPLY_INGREDIENT tomato_a",
+        "outcome": "REJECTED_PRECONDITION",
+        "success": false,
+        "tick_start": 191,
+        "tick_end": 191,
+        "detail": "Object or robot gripper is currently owned"
+      },
+      "native_started": false
+    },
+    "wall_seconds": 2.8289718159940094
+  },
+  {
+    "index": 10,
+    "sample": "model_inputs/decision_0010",
+    "tick": 192,
+    "native_time_seconds": 19.199999999999964,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 202,
+      "wait_until_native_time": 20.199999999999964
+    },
+    "wall_seconds": 2.659524003043771
+  },
+  {
+    "index": 11,
+    "sample": "model_inputs/decision_0011",
+    "tick": 202,
+    "native_time_seconds": 20.19999999999996,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 212,
+      "wait_until_native_time": 21.19999999999996
+    },
+    "wall_seconds": 2.442129173083231
+  },
+  {
+    "index": 12,
+    "sample": "model_inputs/decision_0012",
+    "tick": 212,
+    "native_time_seconds": 21.199999999999957,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 222,
+      "wait_until_native_time": 22.199999999999957
+    },
+    "wall_seconds": 1.4039659890113398
+  },
+  {
+    "index": 13,
+    "sample": "model_inputs/decision_0013",
+    "tick": 222,
+    "native_time_seconds": 22.199999999999953,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 232,
+      "wait_until_native_time": 23.199999999999953
+    },
+    "wall_seconds": 1.8835020790575072
+  },
+  {
+    "index": 14,
+    "sample": "model_inputs/decision_0014",
+    "tick": 232,
+    "native_time_seconds": 23.19999999999995,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 242,
+      "wait_until_native_time": 24.19999999999995
+    },
+    "wall_seconds": 2.337254681973718
+  },
+  {
+    "index": 15,
+    "sample": "model_inputs/decision_0015",
+    "tick": 242,
+    "native_time_seconds": 24.199999999999946,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 252,
+      "wait_until_native_time": 25.199999999999946
+    },
+    "wall_seconds": 2.30717184394598
+  },
+  {
+    "index": 16,
+    "sample": "model_inputs/decision_0016",
+    "tick": 252,
+    "native_time_seconds": 25.199999999999942,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 262,
+      "wait_until_native_time": 26.199999999999942
+    },
+    "wall_seconds": 1.3514173669973388
+  },
+  {
+    "index": 17,
+    "sample": "model_inputs/decision_0017",
+    "tick": 262,
+    "native_time_seconds": 26.19999999999994,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 272,
+      "wait_until_native_time": 27.19999999999994
+    },
+    "wall_seconds": 1.3539626050041988
+  },
+  {
+    "index": 18,
+    "sample": "model_inputs/decision_0018",
+    "tick": 272,
+    "native_time_seconds": 27.199999999999935,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 282,
+      "wait_until_native_time": 28.199999999999935
+    },
+    "wall_seconds": 2.2473110160790384
+  },
+  {
+    "index": 19,
+    "sample": "model_inputs/decision_0019",
+    "tick": 282,
+    "native_time_seconds": 28.199999999999932,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 292,
+      "wait_until_native_time": 29.199999999999932
+    },
+    "wall_seconds": 2.289202513056807
+  },
+  {
+    "index": 20,
+    "sample": "model_inputs/decision_0020",
+    "tick": 292,
+    "native_time_seconds": 29.19999999999993,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 302,
+      "wait_until_native_time": 30.19999999999993
+    },
+    "wall_seconds": 2.13868458091747
+  },
+  {
+    "index": 21,
+    "sample": "model_inputs/decision_0021",
+    "tick": 302,
+    "native_time_seconds": 30.199999999999925,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 312,
+      "wait_until_native_time": 31.199999999999925
+    },
+    "wall_seconds": 1.399102499941364
+  },
+  {
+    "index": 22,
+    "sample": "model_inputs/decision_0022",
+    "tick": 312,
+    "native_time_seconds": 31.19999999999992,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 322,
+      "wait_until_native_time": 32.19999999999992
+    },
+    "wall_seconds": 2.1547239529900253
+  },
+  {
+    "index": 23,
+    "sample": "model_inputs/decision_0023",
+    "tick": 322,
+    "native_time_seconds": 32.19999999999992,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 332,
+      "wait_until_native_time": 33.19999999999992
+    },
+    "wall_seconds": 2.4538872400298715
+  },
+  {
+    "index": 24,
+    "sample": "model_inputs/decision_0024",
+    "tick": 332,
+    "native_time_seconds": 33.199999999999896,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 342,
+      "wait_until_native_time": 34.199999999999896
+    },
+    "wall_seconds": 2.1984719489701092
+  },
+  {
+    "index": 25,
+    "sample": "model_inputs/decision_0025",
+    "tick": 342,
+    "native_time_seconds": 34.199999999999875,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 352,
+      "wait_until_native_time": 35.199999999999875
+    },
+    "wall_seconds": 1.5327549069188535
+  },
+  {
+    "index": 26,
+    "sample": "model_inputs/decision_0026",
+    "tick": 352,
+    "native_time_seconds": 35.199999999999854,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 362,
+      "wait_until_native_time": 36.199999999999854
+    },
+    "wall_seconds": 1.401930192951113
+  },
+  {
+    "index": 27,
+    "sample": "model_inputs/decision_0027",
+    "tick": 362,
+    "native_time_seconds": 36.19999999999983,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 372,
+      "wait_until_native_time": 37.19999999999983
+    },
+    "wall_seconds": 1.6329728920245543
+  },
+  {
+    "index": 28,
+    "sample": "model_inputs/decision_0028",
+    "tick": 372,
+    "native_time_seconds": 37.19999999999981,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 382,
+      "wait_until_native_time": 38.19999999999981
+    },
+    "wall_seconds": 2.296022697002627
+  },
+  {
+    "index": 29,
+    "sample": "model_inputs/decision_0029",
+    "tick": 382,
+    "native_time_seconds": 38.19999999999979,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 392,
+      "wait_until_native_time": 39.19999999999979
+    },
+    "wall_seconds": 2.224948166985996
+  },
+  {
+    "index": 30,
+    "sample": "model_inputs/decision_0030",
+    "tick": 392,
+    "native_time_seconds": 39.19999999999977,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 402,
+      "wait_until_native_time": 40.19999999999977
+    },
+    "wall_seconds": 2.648306947085075
+  },
+  {
+    "index": 31,
+    "sample": "model_inputs/decision_0031",
+    "tick": 402,
+    "native_time_seconds": 40.19999999999975,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 412,
+      "wait_until_native_time": 41.19999999999975
+    },
+    "wall_seconds": 2.193937511066906
+  },
+  {
+    "index": 32,
+    "sample": "model_inputs/decision_0032",
+    "tick": 412,
+    "native_time_seconds": 41.199999999999726,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 422,
+      "wait_until_native_time": 42.199999999999726
+    },
+    "wall_seconds": 1.3112360159866512
+  },
+  {
+    "index": 33,
+    "sample": "model_inputs/decision_0033",
+    "tick": 422,
+    "native_time_seconds": 42.199999999999704,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 432,
+      "wait_until_native_time": 43.199999999999704
+    },
+    "wall_seconds": 2.251013371977024
+  },
+  {
+    "index": 34,
+    "sample": "model_inputs/decision_0034",
+    "tick": 432,
+    "native_time_seconds": 43.19999999999968,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 442,
+      "wait_until_native_time": 44.19999999999968
+    },
+    "wall_seconds": 2.246405655052513
+  },
+  {
+    "index": 35,
+    "sample": "model_inputs/decision_0035",
+    "tick": 442,
+    "native_time_seconds": 44.19999999999966,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 452,
+      "wait_until_native_time": 45.19999999999966
+    },
+    "wall_seconds": 2.2398887070594355
+  },
+  {
+    "index": 36,
+    "sample": "model_inputs/decision_0036",
+    "tick": 452,
+    "native_time_seconds": 45.19999999999964,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 462,
+      "wait_until_native_time": 46.19999999999964
+    },
+    "wall_seconds": 1.324713425943628
+  },
+  {
+    "index": 37,
+    "sample": "model_inputs/decision_0037",
+    "tick": 462,
+    "native_time_seconds": 46.19999999999962,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 472,
+      "wait_until_native_time": 47.19999999999962
+    },
+    "wall_seconds": 1.3078029380412772
+  },
+  {
+    "index": 38,
+    "sample": "model_inputs/decision_0038",
+    "tick": 472,
+    "native_time_seconds": 47.1999999999996,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 482,
+      "wait_until_native_time": 48.1999999999996
+    },
+    "wall_seconds": 2.277992424904369
+  },
+  {
+    "index": 39,
+    "sample": "model_inputs/decision_0039",
+    "tick": 482,
+    "native_time_seconds": 48.19999999999958,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 492,
+      "wait_until_native_time": 49.19999999999958
+    },
+    "wall_seconds": 2.408053282997571
+  },
+  {
+    "index": 40,
+    "sample": "model_inputs/decision_0040",
+    "tick": 492,
+    "native_time_seconds": 49.199999999999555,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 502,
+      "wait_until_native_time": 50.199999999999555
+    },
+    "wall_seconds": 2.252308844937943
+  },
+  {
+    "index": 41,
+    "sample": "model_inputs/decision_0041",
+    "tick": 502,
+    "native_time_seconds": 50.199999999999534,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 512,
+      "wait_until_native_time": 51.199999999999534
+    },
+    "wall_seconds": 1.3243367979303002
+  },
+  {
+    "index": 42,
+    "sample": "model_inputs/decision_0042",
+    "tick": 512,
+    "native_time_seconds": 51.19999999999951,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 522,
+      "wait_until_native_time": 52.19999999999951
+    },
+    "wall_seconds": 1.413263584021479
+  },
+  {
+    "index": 43,
+    "sample": "model_inputs/decision_0043",
+    "tick": 522,
+    "native_time_seconds": 52.19999999999949,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 532,
+      "wait_until_native_time": 53.19999999999949
+    },
+    "wall_seconds": 2.2535433400189504
+  },
+  {
+    "index": 44,
+    "sample": "model_inputs/decision_0044",
+    "tick": 532,
+    "native_time_seconds": 53.19999999999947,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 542,
+      "wait_until_native_time": 54.19999999999947
+    },
+    "wall_seconds": 2.192594654043205
+  },
+  {
+    "index": 45,
+    "sample": "model_inputs/decision_0045",
+    "tick": 542,
+    "native_time_seconds": 54.19999999999945,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 552,
+      "wait_until_native_time": 55.19999999999945
+    },
+    "wall_seconds": 1.3260570550337434
+  },
+  {
+    "index": 46,
+    "sample": "model_inputs/decision_0046",
+    "tick": 552,
+    "native_time_seconds": 55.19999999999943,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 562,
+      "wait_until_native_time": 56.19999999999943
+    },
+    "wall_seconds": 1.6649358220165595
+  },
+  {
+    "index": 47,
+    "sample": "model_inputs/decision_0047",
+    "tick": 562,
+    "native_time_seconds": 56.199999999999406,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 572,
+      "wait_until_native_time": 57.199999999999406
+    },
+    "wall_seconds": 2.215543251950294
+  },
+  {
+    "index": 48,
+    "sample": "model_inputs/decision_0048",
+    "tick": 572,
+    "native_time_seconds": 57.199999999999385,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 582,
+      "wait_until_native_time": 58.199999999999385
+    },
+    "wall_seconds": 2.250356871052645
+  },
+  {
+    "index": 49,
+    "sample": "model_inputs/decision_0049",
+    "tick": 582,
+    "native_time_seconds": 58.19999999999936,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 592,
+      "wait_until_native_time": 59.19999999999936
+    },
+    "wall_seconds": 2.27587054297328
+  },
+  {
+    "index": 50,
+    "sample": "model_inputs/decision_0050",
+    "tick": 592,
+    "native_time_seconds": 59.19999999999934,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 602,
+      "wait_until_native_time": 60.19999999999934
+    },
+    "wall_seconds": 2.2937376629561186
+  },
+  {
+    "index": 51,
+    "sample": "model_inputs/decision_0051",
+    "tick": 602,
+    "native_time_seconds": 60.19999999999932,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 612,
+      "wait_until_native_time": 61.19999999999932
+    },
+    "wall_seconds": 1.385962771018967
+  },
+  {
+    "index": 52,
+    "sample": "model_inputs/decision_0052",
+    "tick": 612,
+    "native_time_seconds": 61.1999999999993,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 622,
+      "wait_until_native_time": 62.1999999999993
+    },
+    "wall_seconds": 2.1351179420016706
+  },
+  {
+    "index": 53,
+    "sample": "model_inputs/decision_0053",
+    "tick": 622,
+    "native_time_seconds": 62.19999999999928,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 632,
+      "wait_until_native_time": 63.19999999999928
+    },
+    "wall_seconds": 2.258931427029893
+  },
+  {
+    "index": 54,
+    "sample": "model_inputs/decision_0054",
+    "tick": 632,
+    "native_time_seconds": 63.19999999999926,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 642,
+      "wait_until_native_time": 64.19999999999925
+    },
+    "wall_seconds": 1.6884269940201193
+  },
+  {
+    "index": 55,
+    "sample": "model_inputs/decision_0055",
+    "tick": 642,
+    "native_time_seconds": 64.19999999999924,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 652,
+      "wait_until_native_time": 65.19999999999924
+    },
+    "wall_seconds": 1.3361157110193744
+  },
+  {
+    "index": 56,
+    "sample": "model_inputs/decision_0056",
+    "tick": 652,
+    "native_time_seconds": 65.19999999999925,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 662,
+      "wait_until_native_time": 66.19999999999925
+    },
+    "wall_seconds": 1.3181370000820607
+  },
+  {
+    "index": 57,
+    "sample": "model_inputs/decision_0057",
+    "tick": 662,
+    "native_time_seconds": 66.19999999999926,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 672,
+      "wait_until_native_time": 67.19999999999926
+    },
+    "wall_seconds": 2.1765783739974722
+  },
+  {
+    "index": 58,
+    "sample": "model_inputs/decision_0058",
+    "tick": 672,
+    "native_time_seconds": 67.19999999999928,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 682,
+      "wait_until_native_time": 68.19999999999928
+    },
+    "wall_seconds": 2.2939357239520177
+  },
+  {
+    "index": 59,
+    "sample": "model_inputs/decision_0059",
+    "tick": 682,
+    "native_time_seconds": 68.19999999999929,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 692,
+      "wait_until_native_time": 69.19999999999929
+    },
+    "wall_seconds": 2.144849731004797
+  },
+  {
+    "index": 60,
+    "sample": "model_inputs/decision_0060",
+    "tick": 692,
+    "native_time_seconds": 69.1999999999993,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 702,
+      "wait_until_native_time": 70.1999999999993
+    },
+    "wall_seconds": 1.3145465900888667
+  },
+  {
+    "index": 61,
+    "sample": "model_inputs/decision_0061",
+    "tick": 702,
+    "native_time_seconds": 70.19999999999932,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 712,
+      "wait_until_native_time": 71.19999999999932
+    },
+    "wall_seconds": 2.3033253479516134
+  },
+  {
+    "index": 62,
+    "sample": "model_inputs/decision_0062",
+    "tick": 712,
+    "native_time_seconds": 71.19999999999933,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 722,
+      "wait_until_native_time": 72.19999999999933
+    },
+    "wall_seconds": 2.20304001995828
+  },
+  {
+    "index": 63,
+    "sample": "model_inputs/decision_0063",
+    "tick": 722,
+    "native_time_seconds": 72.19999999999935,
+    "raw_text": "WAIT",
+    "parse_error": null,
+    "image_groups": 3,
+    "model_request_sent": true,
+    "inference_advanced_native_time": false,
+    "dispatch": {
+      "status": "WAIT_STARTED",
+      "action": {
+        "text": "WAIT",
+        "verb": "WAIT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "wait_native_seconds": 1.0,
+      "minimum_end_tick": 732,
+      "wait_until_native_time": 73.19999999999935
+    },
+    "wall_seconds": 2.5521009319927543
+  }
+]

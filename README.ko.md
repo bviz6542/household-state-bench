@@ -82,11 +82,14 @@ Python 3.10 이상에서 CPU만으로 과제 구조를 확인하고 공개/비�
 
 별도 [저녁상 v4](docs/dinner_preparation.md)는 기본 사람 정책으로 세 재료의 세척·손질·투입,
 같은 냄비 운반과 식탁 물체 8개 배치를 완료했다. 79.8 native초·829프레임 전체 영상과
-독립 검사 10개를 통과했다. 저녁상 모델 평가·학습은 0회이며, 조리 완료의 관측 단서와
-모델 입력·행동 계약을 준비 중이다. [조리 전후 원본 검토](docs/dinner_raw_cue_run05_observation.md)에서
+독립 검사 10개를 통과했다. [조리 전후 원본 검토](docs/dinner_raw_cue_run05_observation.md)에서
 가독성이 부족했고, [고정 카메라 setup 검사](docs/dinner_camera_selection_run06.md)도 통과 후보가 없었다.
-[추가 고정 조리대 원본](docs/dinner_stove_closeup_run07_08.md)에서는 차이가 읽혔지만 아직 모델 3장에는 포함되지 않았다.
-[12개 행동의 모델 client·입력 계약](docs/dinner_qwen_protocol.md)은 CPU 검사 단계이며 native 모델 연결은 아직이다.
+[추가 고정 조리대 원본](docs/dinner_stove_closeup_run07_08.md)을 [v2 합성 입력](docs/dinner_qwen_v2_pilot.md)에 연결했다.
+[첫 실제 Qwen 평가](docs/dinner_qwen_pilot_v1_results.md)는 64회·성공 0/1이었다.
+세 재료 전달 성공·중복 요청 거절 1회·WAIT 60회였으며, 전체 763프레임과 입력·영상 검사 8개를 통과했다.
+학습은 0회이고 일반 릴리스 `native_ready=false`는 유지한다.
+[별도 표면 질문 4회](docs/dinner_surface_probe_v1_results.md)에는 모두 매끈한 표면이라고 답해,
+조각이 있는 두 원본도 구분하지 못했다. 따라서 과제 실패를 협업 판단 부족으로만 해석하지 않는다.
 이전 최종배치 버전과 구분한다.
 
 이번에 대체한 실제 모델과 출처 기록은 `assets/payloads/`에 포함한다.

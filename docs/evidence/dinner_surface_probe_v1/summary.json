@@ -1,0 +1,186 @@
+{
+  "status": "COMPLETED_FOUR_OBSERVATION_QUERIES",
+  "error": null,
+  "observation_queries": 4,
+  "task_trials": 0,
+  "native_seed_claims": 0,
+  "training_steps": 0,
+  "optimizer_steps": 0,
+  "completed_responses": 4,
+  "inference_errors": 0,
+  "format_errors": 0,
+  "unknown_answers": 0,
+  "cases": [
+    {
+      "case_id": "case01",
+      "model_requests": 1,
+      "observation_query": true,
+      "task_trial": false,
+      "output_repaired": false,
+      "request_sha256": "12d66c1a59551e46a352a2988d1e69fb25e4acc3dca1fca5c2651861359a58dc",
+      "images": [
+        {
+          "sha256": "47e3cd05f297de3a21ed9c57d862a9a33147fa095b77171cfb60b21d7b594992",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "task_success_scored": false,
+      "raw_text": "SMOOTH_SURFACE",
+      "image_groups": 3,
+      "prompt_token_count": 1654,
+      "completion_token_count": 5,
+      "finish_reason": "stop",
+      "format_status": "VALID_LABEL",
+      "surface_label": "SMOOTH_SURFACE",
+      "unknown": false,
+      "status": "RESPONSE_RECEIVED",
+      "wall_seconds": 2.5994863639352843
+    },
+    {
+      "case_id": "case02",
+      "model_requests": 1,
+      "observation_query": true,
+      "task_trial": false,
+      "output_repaired": false,
+      "request_sha256": "90cdb7948d71de1535804cd8d25a9d19dffa717406a75a17f336f4693d5172c6",
+      "images": [
+        {
+          "sha256": "461f5006ea7d65855b4ed0c6fe222360ad89eb35152d3503868a257e8c7f46cc",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "f31dbb39ad12f7919fd5d9ad8aa56af0e533331b88457925b822141b1c40399d",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "4a195b8cd6445b3ee2b2f1caf8d8cdba060e3e647742e096fff50732e4124e24",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "task_success_scored": false,
+      "raw_text": "SMOOTH_SURFACE",
+      "image_groups": 3,
+      "prompt_token_count": 1654,
+      "completion_token_count": 5,
+      "finish_reason": "stop",
+      "format_status": "VALID_LABEL",
+      "surface_label": "SMOOTH_SURFACE",
+      "unknown": false,
+      "status": "RESPONSE_RECEIVED",
+      "wall_seconds": 1.9824362460058182
+    },
+    {
+      "case_id": "case03",
+      "model_requests": 1,
+      "observation_query": true,
+      "task_trial": false,
+      "output_repaired": false,
+      "request_sha256": "0cbe00824de21715ab04ad0e8479db441c6eef840dcaaa614fb2d22f7e5d7ac2",
+      "images": [
+        {
+          "sha256": "244186a4dc7e31c02bbbce1c3ac2ee1568b7d5184269fdab979883a547af9462",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "291fbf2a6656b546367ef158ade2f7a7fcdec5849e5bcd1b1910bb8fb8919a45",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "d7959c8fa5b68b6660ecad75040114fa616226f7c577a5a7d9ef6349e7604247",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "task_success_scored": false,
+      "raw_text": "SMOOTH_SURFACE",
+      "image_groups": 3,
+      "prompt_token_count": 1654,
+      "completion_token_count": 5,
+      "finish_reason": "stop",
+      "format_status": "VALID_LABEL",
+      "surface_label": "SMOOTH_SURFACE",
+      "unknown": false,
+      "status": "RESPONSE_RECEIVED",
+      "wall_seconds": 2.1556688639102504
+    },
+    {
+      "case_id": "case04",
+      "model_requests": 1,
+      "observation_query": true,
+      "task_trial": false,
+      "output_repaired": false,
+      "request_sha256": "cdb13f623c0b0b728706b7d5ddb36c3cb0213c6b5cd8d5e5025099cbdc1d9860",
+      "images": [
+        {
+          "sha256": "21d5f1a1f1fcb9a1f5f1f3c260e82b195fc1868a471e83983b1ef95564fcc574",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "task_success_scored": false,
+      "raw_text": "SMOOTH_SURFACE",
+      "image_groups": 3,
+      "prompt_token_count": 1654,
+      "completion_token_count": 5,
+      "finish_reason": "stop",
+      "format_status": "VALID_LABEL",
+      "surface_label": "SMOOTH_SURFACE",
+      "unknown": false,
+      "status": "RESPONSE_RECEIVED",
+      "wall_seconds": 1.8163957799552009
+    }
+  ],
+  "output_repaired": false,
+  "annotation_scoring_performed": false,
+  "scope": "Four selected-frame physical-surface queries; not new task trials or a planning/generalization estimate."
+}

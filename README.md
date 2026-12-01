@@ -98,13 +98,17 @@ instance handles, poses, seeds, or results.
 The separate [dinner v4 workflow](docs/dinner_preparation.md) now has a complete
 primary-policy scripted reference: three ingredients washed, chopped and added,
 the same pot delivered and eight dining objects supported, 79.8 native seconds,
-829 decoded frames and ten independent checks. Dinner VLM/training runs remain
-zero. The [raw cooking-cue review](docs/dinner_raw_cue_run05_observation.md)
+829 decoded frames and ten independent checks. The [raw cooking-cue review](docs/dinner_raw_cue_run05_observation.md)
 found insufficient visibility; a [setup-only fixed-camera search](docs/dinner_camera_selection_run06.md)
 passed no candidates. An [additional fixed stove source](docs/dinner_stove_closeup_run07_08.md)
-shows the change in operator QA, but is not in the model triplet yet.
-The separate [twelve-action model client/input contract](docs/dinner_qwen_protocol.md)
-is CPU-tested source preparation, with native model integration still pending.
+shows the change in operator QA. The subsequent [v2 composite](docs/dinner_qwen_v2_pilot.md)
+uses three model images from four native sources. Its [first actual Qwen episode](docs/dinner_qwen_pilot_v1_results.md)
+made 64 calls and completed 0/1 tasks: three ingredients delivered, one rejected
+repeat supply and 60 WAIT choices. The full 763-frame recording and eight
+provenance/video checks passed. Dinner training remains zero and general release
+is still `native_ready=false`. A separate [four-frame surface probe](docs/dinner_surface_probe_v1_results.md)
+returned SMOOTH_SURFACE on all four images, including two coloured-piece
+references, so the task failure is not established as a pure planning deficit.
 
 ## Preserved final-state contract (`--legacy`)
 

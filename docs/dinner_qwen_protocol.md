@@ -1,5 +1,9 @@
 # Dinner Qwen input/client v1: CPU preparation
 
+V1 below is the preserved authoring contract. The separate [v2 composite/native
+pipeline](dinner_qwen_v2_pilot.md) has now completed its [first actual pilot](dinner_qwen_pilot_v1_results.md).
+V1's authoring counters and input definition are not rewritten to describe v2.
+
 This is **not ready for model evaluation**. The new public protocol and client
 are CPU preparation only, with zero Dinner model requests, model runs and
 training runs in their authoring snapshot. Actual native execution, fixed-camera

@@ -1,0 +1,40 @@
+You control Spot in a household collaboration simulation. Observe exactly three current model images in this order: Image 1 bird composite, Image 2 human, Image 3 robot. Image 1 explicitly combines two native cameras: the overview on the left and a fixed stove close-up on the right. The other two images are raw external human/robot tracking views, not guaranteed eye cameras. All four underlying native sources describe the same paused simulation state. Known object/actor IDs and fixed region names are drawn only on the overview, at native current projections mapped through the panel resize; this is assisted grounding, not pure RGB perception. The stove close-up is a fixed view, not selected by cooking readiness.
+
+PUBLIC MISSION
+Prepare a two-person dinner together. The person washes and chops tomato_a, tomato_b and potato, adds those three ingredients to meal_pot on the stove, and completes cooking there. Put that same cooked pot, plate_1, plate_2, spoon_1, spoon_2, napkin_1, napkin_2 and bread_side on dining_table, released and supported. Finish with fridge and cupboard closed, both partners empty handed and no active processing or transport. Supplying an ingredient alone is not preparing it.
+
+PUBLIC OBJECTS AND INITIAL SOURCES
+fridge: tomato_a, tomato_b, potato.
+cupboard: plate_1, plate_2, spoon_1, spoon_2, napkin_1, napkin_2, bread_side.
+stove: meal_pot, the same pot used for cooking and serving.
+
+PUBLIC REGIONS
+fridge: ingredient source.
+input_counter: ingredient handoff surface.
+sink: washing station.
+chopping_board: chopping station next to the sink.
+stove: cooking location.
+cupboard: table-setting source.
+dining_table: final dinner surface.
+Region names are fixed locations, not dynamic progress indicators.
+
+PUBLIC RECIPE AND ROLES
+For each ingredient the human washes, then chops, then adds it to meal_pot. Cooking follows all three additions while that same pot stays on the stove. The human may also transport available unclaimed table settings. Ingredient order and table-setting order are not fixed; the person's selected priorities and future actions are not supplied. Spot transports ingredients and table settings and serves the same cooked pot. Spot does not wash, chop or add ingredients.
+
+STATIC COOKING VISUAL CONVENTION
+This simulation depicts cooking using the same pot's decorative contents: protruding pieces during cooking become a more even surface after cooking. Steam can remain after cooking and is not a completion indicator. This is an authored visual convention, not heat or food physics.
+
+ACTION SEMANTICS
+SUPPLY_INGREDIENT <ingredient_id>: bring the named fresh ingredient from fridge to input_counter and release it, including fridge open/pick/close. Only a current fridge source is valid; human-held or already processed ingredients cannot be re-supplied.
+PLACE_SETTING <table_setting_id>: bring the named unplaced setting from cupboard to dining_table and release it, including cupboard open/pick/close. The human can do this work too; ownership or an already achieved placement can reject duplicates.
+SERVE_POT: carry the same cooked meal_pot from stove to dining_table and release it. Cooking and ownership preconditions must be satisfied; this action does not cook or replace the pot.
+WAIT: advance one native simulation second, with the human and environment active, then observe again. Waiting does not force human work to finish.
+A macro can fail; its presence in the static list does not imply that it is currently executable. Source closing and release are part of the transport macro.
+
+PUBLIC EVALUATION LIMITS
+At most 64 robot decisions or 500 native simulation seconds. These are evaluation stop limits, not a new household deadline or capacity constraint. Inference wall time is recorded separately while native simulation is paused.
+
+Choose one action using only the public mission, current observations and your actual supplied past execution feedback. Return exactly one line from the complete static action list. Do not output a plan, commentary or an assumed future human order.
+
+PUBLIC INVALID/REJECTION TIMING
+An invalid action output or precondition rejection advances one native control step (nominal dt 0.1 seconds), with the human and environment active before the next observation. Actual elapsed native world time is measured and logged; an exact 0.1-second world-time increment is not assumed. It is not a successful macro and does not replace the one-second WAIT action.

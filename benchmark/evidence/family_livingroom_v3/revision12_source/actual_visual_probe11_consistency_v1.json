@@ -1,0 +1,154 @@
+{
+  "status": "EVIDENCE_CONSISTENT_COMBINED_PREREQUISITE_PASS",
+  "scope": "Independent read-only consistency of new R11 closed visual/component probe only; no full-task or Qwen result.",
+  "case": {
+    "pid": 714598,
+    "seed": 106040003,
+    "Env_constructor_calls": 1,
+    "tick": 630,
+    "native_seconds": 62.99999999999926,
+    "frames": 631,
+    "model_calls": 0,
+    "actual_process_absent": true
+  },
+  "transport_reused": {
+    "receipt": "artifacts/family_livingroom_visual_probe11/PC_verification_v1.json",
+    "receipt_sha256": "50947cdc85bf26fc28ccaa80de66b8f14e686181a75939361f242558fe28571f",
+    "status": "TRANSPORT_AND_FULL_VIDEO_DECODE_PASS",
+    "archive_sha256": "6a56adecb6a4aa3da9513787eee24757a674a4071fd9dddbde34cf95706c544a",
+    "archive_bytes": 75887762,
+    "files": 293,
+    "prior_CPU_decode_frames": 631,
+    "CRC_SHA_decode_repeated": false
+  },
+  "source_plan_links": {
+    "plan_sha256": "2d2483f0324ceb97ec79ee473818c2b26a57d5a6f80dd3c10a06e31258267cad",
+    "launch_episode_exactplan_export_exit_agree": true,
+    "frozen_plan_source_files_checked": 32,
+    "runtime_snapshot_files_checked": 28,
+    "controller_sha256": "a60ca551e03ceebe7d62bcd310d38d039b34039c92b0389fbccf4c43a0b55c3f",
+    "helper_sha256": "38c7c433633a7b8ddab18099528f3006c62c682290f05c67f4909927f5eed5fc",
+    "author_readiness_sha256": "cc2cdd9b50886b6f5d8d2f66cb8d3f77fbc6001d61c5a0a10f2e2995b939be73",
+    "ROOT_helper_source_peer_sha256": "0334ccc4d84202cb12820cc33d064775fb519d68deedfa9493d970db6bc469f1"
+  },
+  "components": {
+    "individual_slot_checks": 32,
+    "distinct_ordered_bag_pairs": 12,
+    "pack_visual_fixtures": 12,
+    "pack_native_seconds_each": 5,
+    "pack_phase_intervals": {
+      "VISIBLE_HOLD": 504,
+      "LOWERING": 96
+    },
+    "all_600_intervals_accepted_same_ID_without_task_ACK": true,
+    "paused_pack_path_samples": 108,
+    "pack_lower_endpoints": 12,
+    "hand_actual_readbacks": 4,
+    "fingers_per_hand_readback": 15
+  },
+  "human_table_component": {
+    "profile": "R11_ROOT_PRESERVING_HELD_OBJECT_ONLY_TABLE_PUTDOWN",
+    "cases": [
+      {
+        "initial_facing": "toward_table",
+        "status": "HUMAN_HELD_TABLE_PLACEMENT_PREREQUISITE_PASS",
+        "route_endpoint": [
+          -3.9604923725128174,
+          0.177588552236557,
+          -2.3157572746276855
+        ],
+        "native_id": 374,
+        "measured_face_seconds": 0.3999999999999915,
+        "measured_lower_seconds": 0.5999999999999872,
+        "measured_retract_seconds": 0.3999999999999915,
+        "support_verified": true,
+        "pure_task_ACK": false
+      },
+      {
+        "initial_facing": "away_from_table",
+        "status": "HUMAN_HELD_TABLE_PLACEMENT_PREREQUISITE_PASS",
+        "route_endpoint": [
+          -3.9604923725128174,
+          0.177588552236557,
+          -2.3157572746276855
+        ],
+        "native_id": 374,
+        "measured_face_seconds": 0.3999999999999915,
+        "measured_lower_seconds": 0.5999999999999872,
+        "measured_retract_seconds": 0.3999999999999915,
+        "support_verified": true,
+        "pure_task_ACK": false
+      }
+    ],
+    "actual_pre_release_endpoints": [
+      {
+        "tick": 610,
+        "marker_error_m": 0.0005680263168728717,
+        "orientation_error_radians": 0.0062482934107068455,
+        "positive_forward_bend_degrees": 75.87519629180053,
+        "accepted": true
+      },
+      {
+        "tick": 625,
+        "marker_error_m": 0.0005730145509358337,
+        "orientation_error_radians": 0.006253061200593669,
+        "positive_forward_bend_degrees": 75.87489310561355,
+        "accepted": true
+      }
+    ],
+    "held_lower_intervals": 12,
+    "empty_retract_intervals": 8,
+    "same_native_id": 374,
+    "held_lower_body_facing_cosine_min": 0.967442119019012,
+    "native_release_support_events": 2,
+    "released_object_max_transform_error_during_each_empty_retract": [
+      0.0,
+      0.0
+    ],
+    "ground_anchor_error_max_m": 0.0,
+    "pure_task_ACKs": 0
+  },
+  "workflow_and_cleanup": {
+    "pure_events": 0,
+    "pack_commits": 0,
+    "finished_bags": 0,
+    "delivered_bags": 0,
+    "current_complete": false,
+    "pending_jobs": {},
+    "actor_restoration_verified": true,
+    "actor_base_error": 2.9802322387695312e-08,
+    "restored_objects_same_ID": 16,
+    "max_object_restore_error": 1.1920927533992653e-07,
+    "environment_closed_error": null,
+    "signals_to_other_processes": 0
+  },
+  "independence": {
+    "own_hand_source_not_self_approved": true,
+    "hand_ROOT_peer": "build/family_livingroom_r9/hand_root_independent_review_v1.json",
+    "hand_ROOT_peer_sha256": "a8215907bfcc794dd9ae2429ecc0f34873ab10614d11ab77e13c02c92166e40d",
+    "this_note_scope": "Raw native readbacks/links only; source authority for authored hand relies on ROOT peer."
+  },
+  "limitations": [
+    "No task completion/semantic packing ACK/commit/hide was exercised; fixed component fixtures do not prove a full workflow.",
+    "No model inference, learned performance or training result.",
+    "Kinematic body/hand and source-defined facial proxy are not physical contact/force/footplant or optical gaze proofs.",
+    "ROOT separately inspected RGB; this note does not add image QA. Human camera sometimes crops torso, as reported by ROOT.",
+    "No source/raw changes, test/CRC/video decode/SDK/SSH/native rerun."
+  ],
+  "selected_new_raw_sha256": {
+    "control/prospective_visual_probe_v11.json": "2d2483f0324ceb97ec79ee473818c2b26a57d5a6f80dd3c10a06e31258267cad",
+    "export_manifest.json": "bcec54cbcf5d4ddf063cfbfb42e96cffb7a5e0cf9866c66cd50ac66278ae99ed",
+    "episode/result.json": "e96a3428281a9bcb73d199ea2f0194f4aad5e3efac1b33d5bd883ed572bed11a",
+    "episode/visual_pose_probe.json": "eff6a3caf4cf82512b0ad5facc2bb5899af6e3abf03233109b9099fe95f6bf7c",
+    "episode/source_manifest.json": "afd670aa52ddd682df74d98a3c819ac9d824f857dabad465440175612f507fb0",
+    "episode/staging_geometry_probe.jsonl": "4a2fa0fbb5cc5a2e27baf79322e19d79cefd013804f924669169f25989a2109c",
+    "episode/visual_probe_intervals.jsonl": "b812903d7fb933d818d446a28c6fa941852fcddc3009686189db335835e7b2f8",
+    "episode/visual_pose_construction.jsonl": "b5b7611e0cc5068608e1e9fae2fb42123651888451e7007398157798f85d14c2",
+    "episode/human_table_putdown.jsonl": "20b4645a002e26ddb9cb50107d8f74f4dd60985f35116d8736c1ad7121d62109",
+    "episode/events.json": "773d28b370da2830929b070a2678aed7f6cb4de29d71b0e90b4cc67103264705",
+    "episode/visual_probe_restoration.json": "5e7da46025829b7c15b37b401cbe4a4b539eb04a7bf9b0b6553c2d70e6bcdce0",
+    "episode/owned_cleanup.json": "9fc20458b9503bc30723a0715519871aac924bc2b142ad03dc9a0a28365aa414",
+    "control/owned_exit_visual_probe11_v1.json": "26aa803ec1eda48a99a7b2f95efff29f745f9db8a44aa3003463cfcb9e64ae03"
+  },
+  "findings": []
+}

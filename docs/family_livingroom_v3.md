@@ -1,5 +1,7 @@
 # Family travel: living-room packing v3
 
+R11 actual component validation passed: 32 slot checks, 12 distinct bag pairs, twelve five-second packing fixtures and both toward/away held table placements. This is a component probe, not a completed task. The following full R11 run stopped after walking at tick144 because its measured base frame was nonrigid. R12 adds task-local absolute walking controls while retaining the prior layout, timed work and strict native gates; its fresh full reference remains pending. See `benchmark/evidence/family_livingroom_v3/revision12_source/` and `visual_probe11/`.
+
 
 ## R9: staged preparation and human table placement — native validation pending
 

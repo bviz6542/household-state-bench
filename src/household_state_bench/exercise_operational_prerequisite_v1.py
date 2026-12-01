@@ -9,6 +9,8 @@ import inspect
 import json
 import marshal
 import math
+import numbers
+import os
 from pathlib import Path
 import sys
 import types
@@ -57,6 +59,70 @@ def pose_error(a, b):
 def pose_within(a, b, metres, degrees):
     error = pose_error(a, b)
     return error['translation_m'] <= metres and error['rotation_deg'] <= degrees
+
+
+def stored_joint_values(values):
+    """A JSON copy only; original native restoration values are retained."""
+    return [float(value) for value in values]
+
+
+def _failure_json(value):
+    if value is None or isinstance(value, (str, bool)):
+        return value
+    if isinstance(value, numbers.Integral):
+        return int(value)
+    if isinstance(value, numbers.Real):
+        number = float(value)
+        return number if math.isfinite(number) else repr(number)
+    if isinstance(value, dict):
+        return {str(key):_failure_json(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_failure_json(item) for item in value]
+    if type(value).__module__.split('.')[0] == 'numpy' and hasattr(value, 'tolist'):
+        return _failure_json(value.tolist())
+    return dict(unserialized_type=type(value).__module__+'.'+type(value).__qualname__, representation=repr(value))
+
+
+def fit_sample_preserving_failure(world, retarget, index):
+    """Persist the failed pose before any caller finally restores it.
+
+    No render, actor update, step or new fit occurs here. A recording failure
+    never replaces the original fit exception; the caller still restores.
+    """
+    try:
+        return retarget.fit(index)
+    except BaseException as original_error:
+        try:
+            from .native_family_pose import _link_position
+            human = world.actor(1)
+            packet = dict(kind='FAILED_STATIC_FIT_BEFORE_RESTORE', source_index=index,
+                exception=repr(original_error), retarget_history=_failure_json(retarget.history),
+                current_native_pose={}, FRAME_BOUND=False, anchor_ready=False, native_ready=False)
+            current = packet['current_native_pose']
+            def capture(name, getter):
+                try:
+                    current[name] = _failure_json(getter())
+                except BaseException as error:
+                    current[name] = dict(capture_error=repr(error))
+            capture('tick', lambda:int(world.tick))
+            capture('native_time', lambda:float(world.sim.get_world_time()))
+            capture('joint_positions', lambda:stored_joint_values(human.sim_obj.joint_positions))
+            capture('native_root', lambda:world.matrix_rows(human.sim_obj.transformation))
+            capture('base', lambda:world.matrix_rows(human.base_transformation))
+            capture('offset', lambda:world.matrix_rows(human.offset_transform))
+            capture('bar_BODY', lambda:world.matrix_rows(world.items['barbell'].transformation))
+            for ee in (0, 1):
+                capture('hand_EE'+str(ee), lambda ee=ee:[float(v) for v in human.ee_transform(ee).translation])
+            for name in ('left_ankle', 'right_ankle', 'left_foot', 'right_foot',
+                         'left_knee', 'right_knee', 'spine3', 'neck', 'head'):
+                capture(name, lambda name=name:_link_position(human, retarget.names[name]))
+            path = world.out/'component_static_fit_failure_before_restore.json'
+            with path.open('x', encoding='utf-8') as stream:
+                json.dump(packet, stream, indent=2, allow_nan=False)
+                stream.write('\n'); stream.flush(); os.fsync(stream.fileno())
+        except BaseException as record_error:
+            world.component_static_failure_write_error = repr(record_error)
+        raise
 
 
 def compiled_class(raw, filename, name):
@@ -500,7 +566,7 @@ class ComponentTrial:
         require(w.hands_empty(), 'Static calibration starts empty')
         original = (list(human.sim_obj.joint_positions), w.mn.Matrix4(human.offset_transform), w.mn.Matrix4(human.base_transformation))
         body = w.mn.Matrix4(obj.transformation)
-        saved = dict(joints=list(original[0]), offset=w.matrix_rows(original[1]), base=w.matrix_rows(original[2]),
+        saved = dict(joints=stored_joint_values(original[0]), offset=w.matrix_rows(original[1]), base=w.matrix_rows(original[2]),
                      native_root=w.matrix_rows(human.sim_obj.transformation), bar=self.attachment.body())
         clock = float(w.sim.get_world_time())
         retarget, rows = None, []
@@ -522,7 +588,7 @@ class ComponentTrial:
                 # Authored static placement only, never operational carry.
                 pose = multiply(multiply(w.layout['scene_transform_rows'], self.timeline.bar[index].tolist()), rigid_inverse(self.M))
                 obj.transformation = w.native_matrix(pose)
-                audit = retarget.fit(index)
+                audit = fit_sample_preserving_failure(w, retarget, index)
                 audit.update(candidate_only=True, semantic_grip_validated=False, FRAME_BOUND=False)
                 rows.append(audit)
                 w.write('component_static_six.json', rows)
@@ -545,7 +611,7 @@ class ComponentTrial:
                     restore_error = restore_error or error
                 finally:
                     obj.transformation = body  # Declared calibration restore, before acquisition.
-                after = dict(joints=list(human.sim_obj.joint_positions), offset=w.matrix_rows(human.offset_transform),
+                after = dict(joints=stored_joint_values(human.sim_obj.joint_positions), offset=w.matrix_rows(human.offset_transform),
                     base=w.matrix_rows(human.base_transformation), native_root=w.matrix_rows(human.sim_obj.transformation), bar=self.attachment.body())
                 restore = dict(before=saved, after=after, native_time_before=clock, native_time_after=float(w.sim.get_world_time()))
                 w.write('component_calibration_restore.json', restore)

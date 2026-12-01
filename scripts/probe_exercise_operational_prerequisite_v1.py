@@ -53,6 +53,16 @@ def write(path, value):
     Path(path).write_text(json.dumps(value, indent=2, allow_nan=False)+'\n', encoding='utf-8')
 
 
+def record_initialization_attempt(outcome, world):
+    """Constructor attempt count is independent of owned Env assignment/close."""
+    if world is not None:
+        audit = getattr(world, 'init_audit', {})
+        outcome['Env'] = audit.get('environment_constructor_calls', 0)
+        outcome['initialization_audit'] = dict(audit)
+        outcome['owned_environment_attribute_assigned'] = hasattr(world, 'env')
+        outcome['Env_counter_semantics'] = 'Attempted Gym constructor calls, not completed initialization proof'
+
+
 def repository_pin(repo, row):
     relative = PurePosixPath(row['path'])
     if relative.is_absolute() or '..' in relative.parts or ':' in row['path'] or '\\' in row['path']:
@@ -265,8 +275,8 @@ def main():
             error = error or caught
         finally:
             try:
+                record_initialization_attempt(outcome, world)
                 if world is not None and hasattr(world, 'env'):
-                    outcome['Env'] = getattr(world, 'init_audit', {}).get('environment_constructor_calls', 0)
                     world.env.env.close()
                     outcome['owned_environment_closed'] = True
             except BaseException as caught:
@@ -276,6 +286,8 @@ def main():
                 outcome['finished_unix'] = time.time()
                 if world is not None and hasattr(world, 'tick'):
                     outcome['actual_native_steps'] = world.tick
+                if world is not None and hasattr(world, 'component_static_failure_write_error'):
+                    outcome['static_failure_record_error'] = world.component_static_failure_write_error
                 write(records/'result.json', outcome)
                 fcntl.flock(lock.fileno(), fcntl.LOCK_UN); lock.close()
                 os.close(args.parent_lock_fd)  # Shared inherited OFD is never LOCK_UN.

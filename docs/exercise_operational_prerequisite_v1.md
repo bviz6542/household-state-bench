@@ -74,3 +74,12 @@ SDK classes, execute the complete scheduler/recorder, fit the old motion or
 validate a layout. Those actual paths remain pending independent review and
 native evidence. All result paths retain `native_ready=False`, no workflow
 commits and no frame/semantic-grip authority.
+
+Rejected static fits now preserve the failed retarget history and directly read
+hands/feet/body/joints/bar/clock in a flushed, fsynced file before restoration.
+Secondary recording errors do not replace the fit exception. Stored joint
+packets use float copies while original native restore values remain unchanged.
+Constructor-attempt counts and initializer audit are retained even when a partial
+failure occurs before the world receives an owned Env attribute; an attempt is
+not a completed initialization. Three successor CPU regressions cover these
+evidence boundaries without rerunning the original nine tests.

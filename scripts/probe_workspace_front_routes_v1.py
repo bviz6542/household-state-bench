@@ -264,6 +264,18 @@ def verify_plan(plan, repo, plan_sha):
     return old
 
 
+def initialize_unchanged_world(world, repo, runtime, out, seed, outcome):
+    outcome['workspace_constructor_calls'] = 1
+    outcome['constructor_initial_actor_placements'] = 'CONSTRUCTOR_IN_PROGRESS_PLACEMENTS_UNCONFIRMED'
+    try:
+        world.__init__(repo, runtime, out, seed, 'prepare_first', 180., 'original')
+    except BaseException:
+        # The constructor may already have placed actors before a later failure.
+        outcome['constructor_initial_actor_placements'] = 'UNKNOWN_CONSTRUCTOR_DID_NOT_RETURN'
+        raise
+    outcome['constructor_initial_actor_placements'] = 'SOURCE_CONSTRUCTOR_PATH_COMPLETED_INITIAL_PLACEMENTS_OCCURRED'
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Optimized execution is forbidden')
@@ -301,7 +313,7 @@ def main():
     outcome = dict(status='ERROR', plan_sha256=args.plan_sha256, pid=os.getpid(), parent_pid=os.getppid(),
                    workspace_constructor_calls=0, environment_constructor_calls=0,
                    model_calls=0, query_phase_explicit_step_calls=0, pose_fits=0,
-                   constructor_initial_actor_placements='NOT_ATTEMPTED',
+                   constructor_initial_actor_placements='NOT_REACHED',
                    authority='ROUTE_GEOMETRY_DIAGNOSTIC_ONLY_NOT_TASK_OR_POSE_SUCCESS', native_ready=False,
                    old_world_result_scope='WorkspaceWorld.close writes SETUP_ONLY bookkeeping; this diagnostic result alone describes the route measurements, never task success.')
     try:
@@ -325,9 +337,7 @@ def main():
         sys.path.insert(0, str(repo/'src'))
         from household_state_bench.workspace_native import WorkspaceWorld
         world = WorkspaceWorld.__new__(WorkspaceWorld)
-        outcome['workspace_constructor_calls'] = 1
-        world.__init__(repo, plan['runtime']['path'], out, plan['seed'], 'prepare_first', 180., 'original')
-        outcome['constructor_initial_actor_placements'] = 'OCCURRED_IN_UNCHANGED_CONSTRUCTOR_BEFORE_QUERY_BASELINE'
+        initialize_unchanged_world(world, repo, plan['runtime']['path'], out, plan['seed'], outcome)
         before = json.loads(json.dumps(world_state(world), allow_nan=False))
         write(records/'before.json', before)
         pf = world.sim.pathfinder

@@ -64,9 +64,22 @@ class PortionGeometryTests(unittest.TestCase):
         for i in range(3):count.observe(0,'pour',valid=True,dip_geometric=False,pour_geometric=True,native_time=4+i*.1)
         self.assertEqual((len(count.scooped),len(count.poured),len(count.events)),(1,1,2))
 
-    def test_ten_targets_return_to_same_dip_without_changing_bowl_id(self):
+    def test_dense_ik_targets_preserve_all_original_cartesian_knots_and_timing(self):
         points=motion.portion_key_targets((0.,1.065,0.),(-.64,.978,0.))
-        self.assertEqual(len(points),10)
+        self.assertEqual(len(points),37)
+        self.assertEqual(tuple(p['phase']for p in points),motion.KEY_PHASES)
+        old=points[::motion.IK_SUBDIVISIONS]
+        self.assertEqual(tuple(p['phase']for p in old),motion.BASE_KEY_PHASES)
+        self.assertEqual(tuple(round(math.degrees(p['tilt_radians']),7)for p in old),(0.,0.,0.,0.,0.,25.,60.,70.,0.,0.))
+        self.assertEqual(tuple(p['bowl_world']for p in old[:3]),((0.,1.065,0.),(.008,1.065,0.),(0.,1.065,0.)))
+        for i in range(len(old)-1):
+            for part in range(motion.IK_SUBDIVISIONS):
+                p=points[i*motion.IK_SUBDIVISIONS+part];a=part/motion.IK_SUBDIVISIONS
+                self.assertLess(math.dist(p['bowl_world'],motion._lerp(old[i]['bowl_world'],old[i+1]['bowl_world'],a)),1e-12)
+                self.assertAlmostEqual(p['tilt_radians'],old[i]['tilt_radians']*(1-a)+old[i+1]['tilt_radians']*a)
+        self.assertEqual(motion.portion_clock(4.9)['stage'],'pour')
+        self.assertEqual(motion.portion_clock(4.95)['stage'],'return')
+        self.assertEqual(motion.portion_clock(12.)['duration_seconds'],12.)
         self.assertEqual(points[0]['bowl_world'],points[-1]['bowl_world'])
         self.assertGreater(max(p['tilt_radians']for p in points),math.radians(60))
 
@@ -99,7 +112,7 @@ class NativeFrameDoubleTests(unittest.TestCase):
         gm.update_object_to_grasp=lambda:setattr(ladle,'transformation',human.right@gm._keep_T)
         fixed=motion._matrix_snapshot(work.base)
         obj=motion.LadlePortionPose(SimpleNamespace(sim=sim),work,pot,ladle,bowl,soup,gm,
-            ((0.,0.,0.,1.),)*10,targets,(0,),left,(1.,0.,0.),0.,keep,ladle_frame,soup_frame,bowl_frame,triangles,opening,{},fixed,motion._matrix_snapshot(Matrix()))
+            ((0.,0.,0.,1.),)*len(motion.KEY_PHASES),targets,(0,),left,(1.,0.,0.),0.,keep,ladle_frame,soup_frame,bowl_frame,triangles,opening,{},fixed,motion._matrix_snapshot(Matrix()))
         helper=SimpleNamespace(_sim=lambda env:env.sim,_measure_hands=lambda h:h.hands)
         return obj,sim,helper
 

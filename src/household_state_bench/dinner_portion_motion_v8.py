@@ -25,7 +25,13 @@ from .dinner_stir_motion_v7 import (
 )
 from .dinner_locomotion_v7 import _matrix_snapshot, _matrix_from_snapshot
 
-KEY_PHASES = (0., .10, .22, .36, .50, .60, .68, .78, .90, 1.)
+BASE_KEY_PHASES = (0., .10, .22, .36, .50, .60, .68, .78, .90, 1.)
+IK_SUBDIVISIONS = 4
+# Densify the same piecewise-linear Cartesian path before solving actual wrist
+# IK. Sparse joint-space interpolation does not retain the ladle-centre path,
+# especially while the pouring wrist untwists on its way back to the pot.
+KEY_PHASES = tuple(BASE_KEY_PHASES[i]+(BASE_KEY_PHASES[i+1]-BASE_KEY_PHASES[i])*part/IK_SUBDIVISIONS
+                   for i in range(len(BASE_KEY_PHASES)-1) for part in range(IK_SUBDIVISIONS))+(1.,)
 BOWL_OPENING_INNER_RADIUS_M = .092
 
 
@@ -62,15 +68,23 @@ def portion_grip_geometry(bowl_world, actor_right, *, tilt_radians=0., palm_grip
 
 
 def portion_key_targets(dip_world, opening_world):
-    """Ten predeclared Cartesian targets; one identical cycle is repeated twice."""
+    """Same ten Cartesian knots, with 37 IK samples; repeat one cycle twice."""
     dip,opening=_v3(dip_world),_v3(opening_world)
     high=max(dip[1]+.185,opening[1]+.16)
     lifted=(dip[0],high,dip[2]); middle=((dip[0]+opening[0])*.5,high,(dip[2]+opening[2])*.5)
     hover=(opening[0],opening[1]+.11,opening[2]);pour=(opening[0],opening[1]+.065,opening[2])
-    return tuple(dict(phase=phase,bowl_world=point,tilt_radians=math.radians(tilt))
-        for phase,point,tilt in zip(KEY_PHASES,
+    base=tuple(dict(phase=phase,bowl_world=point,tilt_radians=math.radians(tilt))
+        for phase,point,tilt in zip(BASE_KEY_PHASES,
             (dip,_add(dip,(.008,0.,0.)),dip,lifted,middle,hover,pour,pour,middle,dip),
             (0.,0.,0.,0.,0.,25.,60.,70.,0.,0.)))
+    dense=[]
+    for i in range(len(base)-1):
+        for part in range(IK_SUBDIVISIONS):
+            alpha=part/IK_SUBDIVISIONS
+            dense.append(dict(phase=KEY_PHASES[len(dense)],
+                bowl_world=_lerp(base[i]['bowl_world'],base[i+1]['bowl_world'],alpha),
+                tilt_radians=base[i]['tilt_radians']*(1-alpha)+base[i+1]['tilt_radians']*alpha))
+    return tuple(dense)+(dict(base[-1]),)
 
 
 def _segment(phase):

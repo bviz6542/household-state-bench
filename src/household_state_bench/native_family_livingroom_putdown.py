@@ -9,7 +9,7 @@ import math
 from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01
 from .family_livingroom_config import FACE_SECONDS,HUMAN_PUTDOWN_RETRACT_SECONDS,TRANSPORT_PUTDOWN_SECONDS
 
-PROFILE='R10_ROOT_PRESERVING_JOINT_SEED_HELD_TABLE_PUTDOWN'
+PROFILE='R11_ROOT_PRESERVING_HELD_OBJECT_ONLY_TABLE_PUTDOWN'
 
 
 def root_preserving_joint_seed(np,original,sdk_seed,groups):
@@ -188,7 +188,7 @@ class HumanHeldTablePutdown:
         w.items[self.key].transformation=native_matrix(w.mn,actual.tolist())
 
     def _plan_lower(self):
-        from .native_family_pose import _joint_groups,_arm_groups,_solve_fk,_feet_geometry,_urdf_visual_boxes,_link_position
+        from .native_family_pose import _joint_groups,_arm_groups,_solve_fk,_feet_geometry,_urdf_visual_boxes
         w,np=self.w,self.w.np;controller=w.walk;clock=float(w.sim.get_world_time());before=self._state()
         saved=self._controller_snapshot()
         pose=_JointPose(w,self.human);target_EE=self.target@np.linalg.inv(self.attachment);original_root=np.asarray(self.human.sim_obj.transformation).copy()
@@ -208,10 +208,10 @@ class HumanHeldTablePutdown:
             self._row('ONE_NATIVE_JOINT_SEED_ROOT_PRESERVED',original=before,original_root_transform=original_root.tolist(),
                 sdk_controller_output_not_applied=sdk_seed,applied_native_joint_seed=seed,actual_seed_root_transform=seed_root.tolist(),root_error=root_error,seed_audit=seed_audit)
             if not math.isfinite(root_error) or root_error>1e-5:raise RuntimeError('Native joint seed changed the already faced root frame')
-            neck_seed=_link_position(self.human,self.names['neck']);target=np.r_[points(self.target),neck_seed]
-            # Preserve the one native authored seed's bend while aligning the
-            # actual held rigid-object objective. No invented angle candidates.
-            fit=_solve_fk(pose,groups,lambda:np.r_[points(np.asarray(self.human.ee_transform(0))@self.attachment),_link_position(self.human,self.names['neck'])],target,iterations=80,tolerance=.003)
+            target=points(self.target)
+            # The actual held rigid-object target is the sole FK objective.
+            # Actual bend/facing/feet/root remain independent acceptance gates.
+            fit=_solve_fk(pose,groups,lambda:points(np.asarray(self.human.ee_transform(0))@self.attachment),target,iterations=80,tolerance=.003)
             self.follow_held();end=self._state();actual=np.asarray(w.items[self.key].transformation)
             body=body_forward_measurement(w,self.human,self.names);lean=math.atan2(float(np.dot(body['torso_up_world'],toward)),float(body['torso_up_world'][1]));bend=lean-self.face_lean
             endpoint=endpoint_measurement(np,actual,self.target,lean,self.face_lean)

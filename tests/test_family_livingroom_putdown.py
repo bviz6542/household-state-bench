@@ -20,6 +20,26 @@ def transform(axis,angle,translation):
 
 
 class PutdownBoundaries(unittest.TestCase):
+    def test_r11_actual_solver_objective_is_only_held_rigid_markers_and_keeps_endpoint_gates(self):
+        source=Path(__file__).resolve().parents[1]/'src/household_state_bench/native_family_livingroom_putdown.py'
+        tree=ast.parse(source.read_text(encoding='utf-8'),feature_version=(3,9));plan=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_plan_lower')
+        solver=next(n for n in ast.walk(plan) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='_solve_fk')
+        point_function=next(n for n in plan.body if isinstance(n,ast.FunctionDef) and n.name=='points')
+        env=dict(np=np,markers=np.asarray([[0.,0.,0.],[.08,0.,0.],[0.,.08,0.]]))
+        exec(compile(ast.Module(body=[point_function],type_ignores=[]),'<actual source point objective>','exec'),env)
+        current=[transform([0,1,0],.4,[.2,.5,-.1])];attachment=transform([1,0,0],.2,[0.,-.03,.04]);target=current[0]@attachment
+        obj=NS(human=NS(ee_transform=lambda index:current[0]),attachment=attachment,target=target);env['self']=obj
+        measure=eval(compile(ast.Expression(solver.args[2]),'<actual source solver lambda>','eval'),env)
+        target_assign=next(n for n in ast.walk(plan) if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='target')
+        desired=eval(compile(ast.Expression(target_assign.value),'<actual source target>','eval'),env)
+        self.assertEqual(measure().shape,(9,));np.testing.assert_allclose(measure(),desired)
+        self.assertNotIn('neck',ast.unparse(solver.args[2]));self.assertNotIn('neck',ast.unparse(target_assign.value))
+        current[0]=transform([0,1,0],.4+math.radians(3),[.211,.5,-.1])
+        self.assertGreater(np.linalg.norm(measure()-desired),.008)
+        actual=current[0]@attachment;gate=endpoint_measurement(np,actual,target,.15,0.)
+        self.assertFalse(gate['accepted']);self.assertGreater(gate['marker_error_m'],.008);self.assertGreater(gate['orientation_error_radians'],math.radians(2))
+        self.assertEqual(next(k.value.value for k in solver.keywords if k.arg=='iterations'),80)
+
     def test_r10_native_root_and_nonallowed_joint_seed_cannot_escape_fixed_faced_pose(self):
         original=dict(joints=np.tile([0.,0.,0.,1.],4).tolist(),offset=transform([1,0,0],.08,[0,.01,0]).tolist(),base=transform([0,1,0],.7,[-3.,1.,-2.]).tolist())
         q=[math.sin(.2),0.,0.,math.cos(.2)]

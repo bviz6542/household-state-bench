@@ -2,6 +2,10 @@
 
 This opt-in authoring profile keeps the V8 dinner goal, five ingredients, shared serving/cleanup capabilities and the same native objects. It changes presentation/skill execution, not Qwen or a learned policy. It has no model calls or training. `legacy` remains the replay default.
 
+**Current result:** one complete reference now succeeds with natural preparation
+and the explicitly selected legacy serving profile:533.896 native seconds and
+a537-second uncut movie. See the [complete execution and limits](dinner_human_motion_v9_full_reference.md).
+
 The motion pipeline reuses Habitat reach data and the existing standing reach/interpolation helpers. For bimanual work, the full left/right SDK body samples are blended before independent arm fitting. A left-hand body offset by itself had put the other hand beyond the actual arm length. The new arm fit keeps a calibrated elbow hinge and pole, limits wrist twist, and reads anatomical wrist links separately from configured EEs. Finger presets are absolute and bounded, with a measured MCP grip and URDF-directed thumb opposition. These are authored kinematics, not skin contact or force simulation.
 
 Human transport uses reach → verified same-object grasp → lift → actual travel → lower → verified release → retract. Knife and ladle work have the same explicit pickup and return phases. No work time is credited during those transitions. Full qualified work is latched while the completed tool is returned, but current support, empty-hand and same-object checks remain required for the final commit. The static wash also has a timed entry and return.
@@ -29,7 +33,9 @@ Root and a separate assistant inspected11 actual wash/chop/stir frames. The grip
 
 The subsequent natural-portion calibration14 rejected all12 public candidates for the first bowl at the necessary reach check; it produced no timed work or stance plan. That experimental rewrite remains unqualified. The complete preparation revision can instead explicitly retain existing V8 serving geometry with `--portion-motion-profile legacy`, while still wrapping tool pickup and return in timed native reach motions. This mixed configuration is recorded in the execution freeze and result. It must pass its own native connection check; an old full video alone does not validate the new combination.
 
-A polished motion/profile or a successful complete V8 rollout is **not yet claimed** for natural_v9. The earlier V8 full reference is historical and does not verify these new motions. Full anatomy, contact/collision and additional human policies remain separate validation work.
+The experimental all-natural serving path remains unqualified. A complete
+mixed-profile reference is now available, as linked above. Full anatomy,
+contact/collision and additional human policies remain separate validation work.
 
 ## Whole-scenario connection checks
 
@@ -37,7 +43,7 @@ The explicitly mixed preparation/legacy-serving showcase17 completed240 frames/2
 
 Complete connection attempts101–103 were stopped by native guards and their failed seeds remain consumed. Attempt102 exposed an SDK detail: setting humanoid yaw alone can move its derived ground point when a mocap offset is present. Facing now reapplies the authoritative ground position, as walking already does; the existing2mm root guard remains unchanged. Attempt103 then completed tomato transport and spoon pickup, but failed spoon placement: the route used the dining station centre while the actual off-centre wrist goal was about1.05m away horizontally. The28.1mm endpoint error exceeded the unchanged25mm limit.
 
-Destination routing now uses the final object placement position and measured native hand/object transform. At most12 real navmesh endpoints are tested without advancing physics. Each candidate predicts the rotating grip from its stopped carry pose, checks the existing reach endpoint, and restores the actor, object and native grasp state. The selected path must still be walked; the actual placement motion retains its speed, release and support checks. Eight focused CPU integration tests pass. A successful whole revised rollout is still pending actual execution.
+Destination routing uses the final object placement position and measured native hand/object transform. At most12 real navmesh endpoints are tested without advancing physics. Each candidate predicts the rotating grip from its stopped carry pose, checks the existing reach endpoint, and restores the actor, object and native grasp state. The selected path must still be walked; the actual placement motion retains its speed, release and support checks. Eight focused CPU integration tests passed at this stage; later connection results follow below.
 
 Actual frames200/310 from attempt103 also exposed a separate posture problem: bending to reach the low spoon shelf was retained during walking. `dinner_carry_recovery_v9.py` adds a timed transition to the full SDK standing body before walking, including departures that already hold a washed/chopped ingredient. The selected arm reaches a fixed comfortable carry point while the standing spine, feet and opposite arm stay fixed. The actual object ID and calibrated native grasp stay with the caller. Both-hand speed, native clock and root checks remain active. Cabinet/counter clearance still requires native video inspection.
 

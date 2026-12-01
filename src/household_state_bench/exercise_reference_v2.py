@@ -44,23 +44,6 @@ def human_observed_action(state,job):
     return (job or {}).get('kind','WAIT')
 
 
-def source_floor_departure_contact(start_y,end_y,length,hit_distance,floor_y):
-    """Only existing source-floor contact while lifting, including FP jitter.
-
-    Native grasp-offset matrix round trips can move a shaft sample by <0.5mm
-    before the first lift increment. Permit at most0.1mm downward roundoff at
-    the source surface. Real downward motion and later transport remain blocked.
-    The caller separately requires the exact declared source support ID.
-    """
-    values=(start_y,end_y,length,hit_distance,floor_y)
-    if not all(math.isfinite(float(v))for v in values):return False
-    if length<0 or hit_distance<0 or abs(start_y-floor_y)>.003 or hit_distance>.003:return False
-    upward=end_y>start_y
-    roundoff=(length<=.0005 and end_y-start_y>=-.0001
-              and min(start_y,end_y)>=floor_y-.0001)
-    return upward or roundoff
-
-
 class ExerciseReferenceV2:
     def __init__(self, world, private_policy='block_first', max_seconds=240.):
         self.w, self.flow = world, ExerciseWorkflowV2(private_policy)
@@ -291,8 +274,8 @@ class ExerciseReferenceV2:
                 hits=w.sim.cast_ray(w.hs.geo.Ray(w.mn.Vector3(start),w.mn.Vector3(delta/length))).hits;rays+=1
                 def departing_contact(h):
                     return (departure_zone is not None and int(h.object_id) in w.layout['support_ids'][departure_zone]
-                        and source_floor_departure_contact(float(start[1]),float(end[1]),length,
-                            float(h.ray_distance),w.floor_heights[departure_zone]))
+                        and abs(float(start[1])-w.floor_heights[departure_zone])<=.003
+                        and float(h.ray_distance)<=.003 and delta[1]>0 and end[1]>=start[1])
                 blocking=[h for h in hits if float(h.ray_distance)<=length+.002 and int(h.object_id) not in ignored and not departing_contact(h)]
                 if blocking:
                     self.event('bar_sweep_blocked',start=start.tolist(),end=end.tolist(),hits=[dict(id=int(h.object_id),distance=float(h.ray_distance),point=list(h.point)) for h in blocking],departure_zone=departure_zone)
@@ -386,6 +369,10 @@ class ExerciseReferenceV2:
             if job['phase']=='reach_grasp':
                 self.grasp(0,key,job)
                 job.update(phase='lift_carry',lift_started=float(w.sim.get_world_time()),lift_body=w.mn.Matrix4(w.items[key].transformation))
+                # The next actual native interval starts lifting. Re-solving
+                # the full6D arm at u=0 can rotate a floor-supported long bar
+                # into its source before any upward clearance is requested.
+                return
             else:
                 pose=w.layout['destinations'][job['target']][key]
                 expected=w.np.asarray(pose['position']);actual=w.np.asarray(w.items[key].translation)

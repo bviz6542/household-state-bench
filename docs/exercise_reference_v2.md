@@ -139,11 +139,10 @@ The human walks and turns to each prop before beginning work. A selected future
 work kind is private: input observations report only actual WALK/TURN until work
 begins. The current prop is rechecked after approach before its claim is taken.
 
-R20's first bar acquisition produced a0.143mm sampled shaft displacement with
-22micrometres downward matrix roundoff at the already verified source floor.
-The successor explicitly permits at most0.1mm downward roundoff in a≤0.5mm
-sample displacement, only at the declared source support during lift departure.
-Ordinary upward source-contact separation retains the3mm contact band. Real
-downward travel, other support IDs and later transport remain blocking. This
-does not prove continuous collision clearance or physical force contact. All
-failed R20 data and its consumed seed remain unchanged.
+R20/R21 stopped at initial bar acquisition. The first R21 diagnosis treated the
+small motion as roundoff, but that did not resolve it. Source inspection then
+identified a full6D IK solve at lift fraction0 immediately after grasp, before
+any upward clearance was requested. The next successor ends that control phase
+after grasp and starts lifting on the next actual native interval. The original
+upward-only source-contact gate is restored; no downward-contact allowance is
+retained. R20/R21 failures and their consumed seeds remain unchanged.

@@ -19,6 +19,7 @@ PRIVATE_POLICIES = {
                                   ("tomato_b", "potato", "tomato_a")),
 }
 SETTINGS = ("plate_1", "plate_2", "spoon_1", "spoon_2", "napkin_1", "napkin_2", "bread_side")
+STIR_EVIDENCE_FIELDS = ("human_at_stove", "ladle_grasped", "ladle_in_pot", "stir_motion_valid")
 
 
 class WorkflowError(ValueError):
@@ -50,6 +51,7 @@ class DinnerConfig:
     wash_seconds: float = 5.0
     chop_seconds: float = 4.0
     cook_seconds: float = 8.0
+    require_human_stir: bool = False
 
     def __post_init__(self):
         keys = (*self.ingredients, *self.table_settings, self.meal_container)
@@ -57,6 +59,7 @@ class DinnerConfig:
         _need(len(keys) == len(set(keys)), "Unique object IDs required")
         for duration in (self.wash_seconds, self.chop_seconds, self.cook_seconds):
             _seconds(duration)
+        _need(type(self.require_human_stir) is bool, "require_human_stir must be boolean")
 
 
 @dataclass(frozen=True)
@@ -150,7 +153,8 @@ class DinnerWorkflow:
 
     def _busy_actor(self, actor):
         return any(t.actor == actor for t in self.pending_transports.values()) or (
-            actor == "human" and (self.washing_object is not None or self.chopping_object is not None))
+            actor == "human" and (self.washing_object is not None or self.chopping_object is not None
+                                   or self.config.require_human_stir and self.cooking))
 
     def start_transport(self, actor, object_id, destination):
         _need(actor in ("robot", "human") and object_id in self.locations, "Known actor/object required")
@@ -325,7 +329,10 @@ class DinnerWorkflow:
         if not self.meal_ready and not self.cooking and self._pot_complete() and self.locations[self.config.meal_container] == "pot":
             self.cooking, self.cook_elapsed_seconds = True, 0.0
             self._change()
-            self._emit("cooking_started", duration_seconds=self.config.cook_seconds)
+            fields = dict(duration_seconds=self.config.cook_seconds)
+            if self.config.require_human_stir:
+                fields.update(actor="human", visual="right_hand_ladle_stir_pose")
+            self._emit("cooking_started", **fields)
         if not self._auto_human or self._busy_actor("human"):
             return
         choice = self.private_next_step()
@@ -353,6 +360,11 @@ class DinnerWorkflow:
         self._work_observation = deepcopy(native_evidence)
 
     def observe_cooking(self, native_evidence):
+        """Report this tick's pot evidence and, when configured, actual stir evidence.
+
+        The adapter owns hand/tool geometry checks. Missing or false stirring
+        facts block qualified cooking time instead of implying work from a timer.
+        """
         _need(self.cooking, "No active cooking process")
         _need(self._native_ids is not None, "Bind actual native IDs first")
         _proof(native_evidence, {"pot_id": self.config.meal_container,
@@ -440,14 +452,21 @@ class DinnerWorkflow:
                 self._emit(work[0] + "_ready", actor="human", object_id=work[1])
         if self.cooking:
             e = self._cook_observation
-            if e and all(e.get(k) is True for k in ("on_stove", "ingredients_retained")) and self._pot_complete():
+            valid = (e and all(e.get(k) is True for k in ("on_stove", "ingredients_retained"))
+                     and self._pot_complete())
+            if self.config.require_human_stir:
+                valid = valid and all(e.get(k) is True for k in STIR_EVIDENCE_FIELDS)
+            if valid:
                 self.cook_elapsed_seconds = min(self.config.cook_seconds, self.cook_elapsed_seconds + dt)
                 if self.cook_elapsed_seconds + 1e-9 >= self.config.cook_seconds:
                     self.cooking, self.meal_ready = False, True
                     self._emit("meal_ready", object_id=self.config.meal_container, ingredients=list(self.config.ingredients))
             else:
                 self.cook_elapsed_seconds = 0.0
-                self._emit("cooking_blocked", reason="fresh_native_pot_stove_or_contents_evidence_missing_or_invalid")
+                reason = ("fresh_native_pot_stove_contents_or_human_stir_evidence_missing_or_invalid"
+                          if self.config.require_human_stir else
+                          "fresh_native_pot_stove_or_contents_evidence_missing_or_invalid")
+                self._emit("cooking_blocked", reason=reason)
             self._cook_observation = None
 
     def robot_tasks(self):

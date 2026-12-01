@@ -19,9 +19,15 @@ def _execute(args):
     if os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
     root = Path(args.repo).resolve()
+    scenario_version=getattr(args,'scenario_version','v4')
+    if scenario_version not in('v4','v5'):
+        raise ValueError('Explicit Dinner v4/v5 scenario version required')
+    expanded=scenario_version=='v5'
     robot_controller=getattr(args,'robot_controller','scripted_reference')
     if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
         raise ValueError('Explicit supported Dinner robot controller required')
+    if expanded and robot_controller!='scripted_reference':
+        raise ValueError('V5 model input/action protocol is not yet validated; use a scripted native reference')
     qwen_mode=robot_controller=='frozen_qwen27b'
     head_mode=robot_controller=='frozen_mlp_head'
     neural_mode=qwen_mode or head_mode
@@ -68,6 +74,8 @@ def _execute(args):
     frame_count, tick = 0, 0
     dt = .1
     pose = None
+    stir_pose = None
+    stir_records = []
     writer = None
     decision_loop = None
     decision_limit_reached = False
@@ -76,6 +84,9 @@ def _execute(args):
               'bread_side':'빵', 'meal_pot':'수프가 담긴 냄비',
               'plate_1':'앞접시 1','plate_2':'앞접시 2',
               'spoon_1':'수저 1','spoon_2':'수저 2','napkin_1':'냅킨 1','napkin_2':'냅킨 2'}
+    if expanded:
+        from .dinner_recipe_v5 import LABELS as extra_labels
+        labels.update(extra_labels)
 
     def write(name, data):
         (out/name).write_text(json.dumps(data, ensure_ascii=False, indent=2, default=str))
@@ -155,6 +166,10 @@ def _execute(args):
     ingredients = ('tomato_a', 'tomato_b', 'potato')
     settings = ('plate_1','plate_2','spoon_1','spoon_2','napkin_1','napkin_2','bread_side')
     objects = {name:load('potato' if name=='potato' else 'tomato') for name in ingredients}
+    if expanded:
+        from .dinner_recipe_v5 import INGREDIENT_IDS,create_v5_extra_ingredients
+        ingredients=INGREDIENT_IDS
+        objects.update(create_v5_extra_ingredients(env,out/'visual_assets/extra_ingredients'))
     objects.update({name:load('plate' if name.startswith('plate') else
                               'spoon' if name.startswith('spoon') else 'bread')
                     for name in settings if not name.startswith('napkin')})
@@ -174,6 +189,13 @@ def _execute(args):
     board,knife=cutting.board,cutting.knife
     stations['chopping_board']=np.asarray(cutting.top_world,dtype=float)
     knife_rest=mn.Matrix4(knife.transformation)
+    ladle=None
+    ladle_rest=None
+    if expanded:
+        from .dinner_cooking_motion import create_ladle
+        ladle=create_ladle(env,out/'visual_assets/ladle',position=(pot_p+np.asarray([.23,.045,-.16])).tolist())
+        ladle.rotation=mn.Quaternion.rotation(mn.Rad(-math.pi/2),mn.Vector3.x_axis())
+        ladle_rest=mn.Matrix4(ladle.transformation)
     # Remove bootstrap bread from view; each displayed item has a declared ID.
     for obj in list(rom.get_objects_by_handle_substring('Bread_5').values()):
         if obj.object_id != objects['bread_side'].object_id:
@@ -185,6 +207,9 @@ def _execute(args):
                'spoon_1':(-.23,.08),'spoon_2':(.23,.08),
                'napkin_1':(-.23,.26),'napkin_2':(.23,.26),'bread_side':(0,.29),
                'meal_pot':(0,0)}
+    if expanded:
+        from .dinner_recipe_v5 import INGREDIENT_OFFSETS
+        offsets.update(INGREDIENT_OFFSETS)
     source_offsets={'plate_1':(0,-.46),'plate_2':(0,.46),
                     'spoon_1':(-.12,-.18),'spoon_2':(-.12,.18),
                     'napkin_1':(.04,-.18),'napkin_2':(.04,.18),
@@ -225,6 +250,22 @@ def _execute(args):
     write('initial_interiors.json',initial_interiors)
     invalid=[name for name,audit in initial_interiors.items() if not audit['footprint_inside_native_shelf_bounds'] or not audit['native_inside_closed_container']]
     if invalid:raise RuntimeError('Invalid native interior placement: '+str(invalid))
+    if expanded:
+        world_boxes={}
+        for name in ingredients:
+            obj=objects[name];bounds=obj.collision_shape_aabb
+            points=np.asarray([list(obj.transformation.transform_point(mn.Vector3(x,y,z)))
+                for x in(bounds.min[0],bounds.max[0])for y in(bounds.min[1],bounds.max[1])for z in(bounds.min[2],bounds.max[2])])
+            world_boxes[name]=(points.min(axis=0),points.max(axis=0))
+        clearances=[]
+        for i,left in enumerate(ingredients):
+            for right in ingredients[i+1:]:
+                alo,ahi=world_boxes[left];blo,bhi=world_boxes[right]
+                gap=float(max((blo-ahi).max(),(alo-bhi).max()))
+                clearances.append(dict(left=left,right=right,axis_aligned_gap_m=gap,separated=gap>=.003))
+        write('initial_ingredient_clearance.json',dict(pairs=clearances,conservative_world_aabb=True))
+        if not all(x['separated']for x in clearances):
+            raise RuntimeError('V5 ingredient source placements overlap: '+str([x for x in clearances if not x['separated']]))
     for uid,home in [(0,[-10.4,.18,-2.7]),(1,[-11.8,.18,-1.3])]:
         agent=sim.agents_mgr[uid].articulated_agent
         agent.base_pos=sim.pathfinder.snap_point(mn.Vector3(home));agent.update()
@@ -236,9 +277,12 @@ def _execute(args):
         return set_two_hand_wash_pose(env,obj,target,basin_counter_y=float(sink_p[1]),hand_separation=min(.15,max(.075,width*.95)))
     def chop_pose(obj):
         target=np.asarray(cutting.top_world,dtype=float)+np.asarray([-.025,-float(obj.aabb.min[1])+.002,0])
+        if expanded:
+            from .dinner_cooking_motion import set_raised_chop_pose
+            return set_raised_chop_pose(env,obj,cutting,food_position=target)
         return set_chop_work_pose(env,obj,cutting,food_position=target)
     def on_event(event):
-        nonlocal pose
+        nonlocal pose,stir_pose
         events.append(event)
         if event['type']=='transport_requested':
             pending_requests.append(event)
@@ -262,7 +306,24 @@ def _execute(args):
         elif event['type']=='cooking_started':
             pot_food.set_stage('cooking')
             stove_checks.append(dict(event='cooking_started',native_id=int(pot.object_id),on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)))
+        elif event['type']=='cooking_cancelled'and expanded and stir_pose is not None:
+            stir_records.append(dict(boundary='cancelled',native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit()))
+            gm=sim.agents_mgr[1].grasp_mgr
+            if gm.is_grasped and gm.snap_idx==ladle.object_id:gm.desnap(force=True)
+            stir_pose.restore();stir_pose=None
+            ladle.transformation=ladle_rest
         elif event['type']=='meal_ready':
+            if expanded:
+                if stir_pose is None:
+                    raise RuntimeError('V5 meal readiness has no native ladle-stir pose')
+                final_stir=stir_pose.audit()
+                stir_records.append(dict(boundary='finished',native_time_seconds=float(sim.get_world_time()),audit=final_stir))
+                gm=sim.agents_mgr[1].grasp_mgr
+                if not gm.is_grasped or gm.snap_idx!=ladle.object_id:
+                    raise RuntimeError('Human lost the actual ladle before cooking finished')
+                gm.desnap(force=True)
+                stir_pose.restore();stir_pose=None
+                ladle.transformation=ladle_rest
             pot_food.set_stage('ready')
             stove_checks.append(dict(event='meal_ready',native_id=int(pot.object_id),on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)))
         elif (event['type']=='transport_finished' and event.get('succeeded') is True
@@ -279,7 +340,8 @@ def _execute(args):
             same_id_verified=True,grasp_verified=True))
 
     workflow=DinnerWorkflow(DinnerConfig(ingredients=ingredients,table_settings=settings,
-        wash_seconds=args.wash_seconds,chop_seconds=args.chop_seconds,cook_seconds=args.cook_seconds),on_event=on_event,private_policy=args.private_policy)
+        wash_seconds=args.wash_seconds,chop_seconds=args.chop_seconds,cook_seconds=args.cook_seconds,
+        require_human_stir=expanded),on_event=on_event,private_policy=args.private_policy)
     workflow.bind_native_ids({k:int(o.object_id) for k,o in objects.items()})
     initial_native_ids={k:int(o.object_id) for k,o in objects.items()}
     dispatcher=None
@@ -325,6 +387,29 @@ def _execute(args):
             source_container_closed=containers[e['source']].is_closed() if e['source'] in containers else True)
 
     hidden_membership={}
+    def update_stir_pose():
+        nonlocal stir_pose
+        if not expanded or not workflow.cooking:
+            return
+        if stir_pose is None:
+            if 1 in jobs or any(e['actor']=='human'for e in pending_requests):
+                return
+            if pose is not None:
+                raise RuntimeError('Human cannot chop/wash and stir at the same time')
+            gm=sim.agents_mgr[1].grasp_mgr
+            if gm.is_grasped:
+                raise RuntimeError('Human must release the ingredient before grasping the ladle')
+            from .dinner_cooking_motion import set_ladle_stir_pose
+            before=float(sim.get_world_time())
+            stir_pose=set_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,human_uid=1)
+            if float(sim.get_world_time())!=before:
+                raise RuntimeError('Stir pose construction advanced native time')
+            gm.snap_to_obj(ladle.object_id,force=True)
+            if not gm.is_grasped or gm.snap_idx!=ladle.object_id:
+                raise RuntimeError('Human failed to grasp the actual ladle')
+            stir_records.append(dict(boundary='started',native_time_seconds=before,audit=stir_pose.audit()))
+        stir_pose.apply(float(sim.get_world_time()))
+
     def update_work_evidence():
         name=workflow.washing_object or workflow.chopping_object
         if name is not None:
@@ -339,9 +424,16 @@ def _execute(args):
                 station=station,pose_valid=valid,at_station=actual[name]==station,
                 human_holds=bool(gm.is_grasped and gm.snap_idx==obj.object_id),same_id_verified=True))
         if workflow.cooking:
-            workflow.observe_cooking(dict(pot_id='meal_pot',native_object_id=int(pot.object_id),
+            cooking_evidence=dict(pot_id='meal_pot',native_object_id=int(pot.object_id),
                 on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied),
-                ingredients_retained=all(k in hidden_membership for k in ingredients)))
+                ingredients_retained=all(k in hidden_membership for k in ingredients))
+            if expanded:
+                audit=stir_pose.audit() if stir_pose is not None else {}
+                cooking_evidence.update(human_at_stove=audit.get('human_at_stove')is True,
+                    ladle_grasped=audit.get('ladle_grasped')is True,
+                    ladle_in_pot=audit.get('bowl_inside_pot')is True,
+                    stir_motion_valid=audit.get('stir_motion_valid')is True)
+            workflow.observe_cooking(cooking_evidence)
 
     def commit_ready_work():
         nonlocal pose
@@ -543,7 +635,8 @@ def _execute(args):
             pot_native_id=int(pot.object_id))
     recorder= DinnerRecorder(sim, objects, jobs, workflow, out, args.repo,
         ingredients=ingredients, settings=settings, containers=containers,
-        robot_controller=robot_controller,
+        robot_controller=robot_controller,scenario_id='dinner_preparation_'+scenario_version,
+        stir_pose_active=lambda:stir_pose is not None,
         public_static_stations=public_stations,
         fixed_bird_geometry=public_camera_geometry if use_fixed_bird else None,
         stove_closeup_geometry=public_camera_geometry if use_stove_closeup else None)
@@ -601,6 +694,7 @@ def _execute(args):
                 if actual[name] in ('fridge','storage'):
                     objects[name].transformation=rec.get_global_transform(sim)@relative
             sim.step_physics(dt)
+            update_stir_pose()
             if pose:pose.apply()
             pot_food.update(tick)
             # Bind active work to the actual native ingredient position.
@@ -620,6 +714,11 @@ def _execute(args):
             if workflow.washing_object and not (out/'washing.png').exists():last_frame.save(out/'washing.png')
             if workflow.chopping_object and not (out/'chopping.png').exists():last_frame.save(out/'chopping.png')
             if workflow.cooking and not (out/'cooking.png').exists():last_frame.save(out/'cooking.png')
+            if stir_pose is not None and tick%20==0:
+                stir_records.append(dict(boundary='working',tick=tick,native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit()))
+                write('stirring_progress.json',dict(tick=tick,cook_elapsed_seconds=workflow.cook_elapsed_seconds,
+                    required_cook_seconds=workflow.config.cook_seconds,latest=stir_records[-1]))
+                if not(out/'stirring.png').exists():last_frame.save(out/'stirring.png')
             if 1 in jobs and jobs[1]['event']['object_id'] in settings and not (out/'human_table_setting.png').exists():last_frame.save(out/'human_table_setting.png')
             if 0 in jobs and jobs[0]['event']['object_id']=='meal_pot' and jobs[0]['held'] and not (out/'pot_transport.png').exists():last_frame.save(out/'pot_transport.png')
             if workflow.meal_served and not (out/'serving.png').exists():last_frame.save(out/'serving.png')
@@ -664,16 +763,27 @@ def _execute(args):
                 model_calls_semantics='Verified neural-policy queries, not LLM text generations',
                 prior_training='Supervised MLP head; backbone frozen; no RL or online optimizer updates')
         write('result.json',dict(status=status,success=workflow.success and supported,
+            scenario_id='dinner_preparation_'+scenario_version,
             mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else'frozen_backbone_sft_head_native_evaluation'if head_mode else 'scripted_teacher_native_collection_no_model' if teacher_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
             workflow=workflow.snapshot(),world_time_seconds=float(sim.get_world_time()),final_native_on_dining_table=supports,
             same_cooking_and_serving_pot_native_id=int(pot.object_id),cooking_stove_checks=stove_checks,pot_carried_by_spot=pot_carried_by_spot,
             human_table_settings=human_settings,both_actors_empty_handed=both_empty,source_containers_closed=closed,container_audits={k:m.audit() for k,m in containers.items()},
             native_grasps_and_releases=[x for x in events if x['type'].startswith('native_')],
             objects={k:dict(handle=v.handle,native_id=int(v.object_id),position=list(v.translation),location=actual[k]) for k,v in objects.items()},
-            human_poses=pose_records,pot_visual=pot_food.audit(),cutting_station=cutting.audit(),frames=frame_count,
+            human_poses=pose_records,stirring=stir_records,ingredient_ids=list(ingredients),
+            ladle_native_id=None if ladle is None else int(ladle.object_id),
+            pot_visual=pot_food.audit(),cutting_station=cutting.audit(),frames=frame_count,
             video=dict(continuous=True,cuts=0,speed_multiplier=1,fps=10,simulation_frames=tick,initial_frames=1,final_hold_frames=30),
             abstractions=['procedural open pot and napkins','rigid vegetables consumed into pot','timer cooking and schematic soup/steam','kinematic navmesh transport, native grasp ownership'],**model_fields))
     finally:
+        if stir_pose is not None:
+            gm=sim.agents_mgr[1].grasp_mgr
+            if gm.is_grasped and ladle is not None and gm.snap_idx==ladle.object_id:gm.desnap(force=True)
+            stir_pose.restore()
+            if ladle is not None and ladle_rest is not None:ladle.transformation=ladle_rest
+        if expanded:
+            write('stirring_audit.json',dict(scenario_id='dinner_preparation_v5',records=stir_records,
+                ladle_native_id=None if ladle is None else int(ladle.object_id),model_requests=0))
         if decision_loop is not None:decision_loop.save(dispatcher)
         if writer:writer.close()
         write('events.json',events)

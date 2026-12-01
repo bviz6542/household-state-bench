@@ -4,7 +4,7 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 
-from household_state_bench.dinner_workflow import DinnerConfig, DinnerWorkflow, WorkflowError
+from household_state_bench.dinner_workflow import DinnerConfig, DinnerWorkflow, STIR_EVIDENCE_FIELDS, WorkflowError
 
 
 def make(policy='private_dinner_priority_01', initial=None):
@@ -273,6 +273,124 @@ class DinnerWorkflowContracts(unittest.TestCase):
             flow.observe_wait(1., 'unavailable', {})
         flow.observe_wait(1., 'unavailable', {'actor':'human','idle_observed':True})
         self.assertEqual(flow.private_audit_log()['events'][-1]['type'], 'human_wait_observed')
+
+
+class DinnerHumanStirContracts(unittest.TestCase):
+    """Synthetic adapter evidence checks; no native hand/tool validation claim."""
+
+    INGREDIENTS = ('tomato_a', 'tomato_b', 'potato', 'carrot', 'onion')
+
+    def prepared_flow(self, require_stir=True):
+        # This fixture begins with an already prepared pot so each cooking
+        # gate can be exercised independently of the wash/chop API tests.
+        config = DinnerConfig(ingredients=self.INGREDIENTS, table_settings=('plate_1',),
+                              cook_seconds=25., require_human_stir=require_stir)
+        flow = DinnerWorkflow(config, initial_locations={k: 'pot' for k in config.ingredients})
+        flow.bind_native_ids({k: i + 500 for i, k in enumerate(flow.locations)})
+        flow.washed.update(config.ingredients)
+        flow.chopped.update(config.ingredients)
+        flow.added.update(config.ingredients)
+        flow.tick(0)
+        return flow
+
+    def stir_proof(self, flow):
+        return dict(cooking_proof(flow), **{k: True for k in STIR_EVIDENCE_FIELDS})
+
+    def test_stir_requirement_is_opt_in_strict_boolean_and_v4_evidence_stays_valid(self):
+        self.assertFalse(DinnerConfig().require_human_stir)
+        for value in (0, 1, None, 'true'):
+            with self.subTest(value=value), self.assertRaises(WorkflowError):
+                DinnerConfig(require_human_stir=value)
+        flow = self.prepared_flow(require_stir=False)
+        started = next(e for e in flow.private_audit_log()['events'] if e['type'] == 'cooking_started')
+        self.assertEqual(set(started), {'type', 'time_seconds', 'duration_seconds'})
+        self.assertTrue(any(t.actor == 'human' for t in flow.pending_transports.values()))
+        flow.observe_cooking(cooking_proof(flow))
+        flow.tick(25.)
+        self.assertTrue(flow.meal_ready)
+
+    def test_five_ingredients_follow_the_existing_prepare_sequence_before_stirring(self):
+        config = DinnerConfig(ingredients=self.INGREDIENTS, cook_seconds=25., require_human_stir=True)
+        flow = DinnerWorkflow(config)
+        flow.bind_native_ids({k: i + 500 for i, k in enumerate(flow.locations)})
+        drive(flow, stop_at_cooking=True)
+        self.assertEqual(flow.washed, set(self.INGREDIENTS))
+        self.assertEqual(flow.chopped, set(self.INGREDIENTS))
+        self.assertEqual(flow.added, set(self.INGREDIENTS))
+        self.assertTrue(flow.cooking)
+        self.assertFalse(flow.meal_ready)
+        self.assertEqual(flow.cook_elapsed_seconds, 0.)
+        self.assertTrue(flow._busy_actor('human'))
+
+    def test_human_cannot_reserve_a_setting_while_stirring_but_robot_can_help(self):
+        flow = self.prepared_flow()
+        self.assertTrue(flow._busy_actor('human'))
+        self.assertEqual(flow.enabled_human_actions(), [])
+        self.assertEqual(flow.private_next_step(), {'kind': 'Wait', 'reason': 'human_busy'})
+        self.assertEqual(flow.pending_transports, {})
+        with self.assertRaisesRegex(WorkflowError, 'already reserved or working'):
+            flow.start_transport('human', 'plate_1', 'dining_table')
+        self.assertEqual([v['object_id'] for v in flow.robot_tasks()], ['plate_1'])
+        started = next(e for e in flow.private_audit_log()['events'] if e['type'] == 'cooking_started')
+        self.assertEqual((started['actor'], started['visual']), ('human', 'right_hand_ladle_stir_pose'))
+
+    def test_time_pot_only_or_each_missing_stir_fact_cannot_complete_cooking(self):
+        flow = self.prepared_flow()
+        flow.tick(25.)
+        self.assertFalse(flow.meal_ready)
+        flow.observe_cooking(cooking_proof(flow))
+        flow.tick(25.)
+        self.assertEqual(flow.cook_elapsed_seconds, 0.)
+        for field in (*STIR_EVIDENCE_FIELDS, 'on_stove', 'ingredients_retained'):
+            for value in (None, False):
+                flow = self.prepared_flow()
+                evidence = self.stir_proof(flow)
+                if value is None:
+                    del evidence[field]
+                else:
+                    evidence[field] = value
+                flow.observe_cooking(evidence)
+                flow.tick(25.)
+                with self.subTest(field=field, value=value):
+                    self.assertFalse(flow.meal_ready)
+                    self.assertEqual(flow.cook_elapsed_seconds, 0.)
+
+    def test_stir_evidence_is_fresh_and_keeps_native_pot_identity_gate(self):
+        flow = self.prepared_flow()
+        bad = self.stir_proof(flow)
+        bad['native_object_id'] += 1
+        with self.assertRaisesRegex(WorkflowError, 'identity/actor/station mismatch'):
+            flow.observe_cooking(bad)
+        self.assertIsNone(flow._cook_observation)
+        flow.observe_cooking(self.stir_proof(flow))
+        flow.tick(2.)
+        self.assertEqual(flow.cook_elapsed_seconds, 2.)
+        flow.tick(1.)
+        self.assertEqual(flow.cook_elapsed_seconds, 0.)
+        self.assertFalse(flow.meal_ready)
+
+    def test_stir_completion_releases_human_scheduling_and_membership_loss_cancels(self):
+        flow = self.prepared_flow()
+        for _ in range(24):
+            flow.observe_cooking(self.stir_proof(flow))
+            flow.tick(1.)
+            self.assertFalse(flow.meal_ready)
+        flow.observe_cooking(self.stir_proof(flow))
+        flow.tick(1.)
+        self.assertTrue(flow.meal_ready)
+        self.assertFalse(flow.cooking)
+        self.assertFalse(flow._busy_actor('human'))
+        self.assertEqual(flow.pending_transports, {})
+        flow.tick(0)
+        self.assertEqual([(t.actor, t.object_id) for t in flow.pending_transports.values()], [('human', 'plate_1')])
+        cancelled = self.prepared_flow()
+        cancelled.observe_cooking(self.stir_proof(cancelled))
+        cancelled.tick(2.)
+        cancelled.update_locations({'onion': None})
+        self.assertFalse(cancelled.cooking)
+        self.assertFalse(cancelled._busy_actor('human'))
+        self.assertEqual(cancelled.cook_elapsed_seconds, 0.)
+        self.assertEqual(cancelled.private_audit_log()['events'][-1]['type'], 'cooking_cancelled')
 
 
 if __name__ == '__main__':

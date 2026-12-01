@@ -1,0 +1,51 @@
+{
+  "schema": "dinner_preparation_v5_motion_bindings_v1",
+  "scenario_id": "dinner_preparation_v5",
+  "status": "DECLARED_PENDING_NATIVE_VISUAL_VALIDATION",
+  "bindings": [
+    {
+      "work": "WASH",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "set_two_hand_wash_pose"
+      ],
+      "behavior": "Same native two-hand washing abstraction as v4."
+    },
+    {
+      "work": "CHOP",
+      "source": "src/household_state_bench/dinner_cooking_motion.py",
+      "proposed_symbols": [
+        "set_raised_chop_pose"
+      ],
+      "behavior": "Left hand fixes food at board; raise knife-holding right hand approximately8cm above archived target for separation.",
+      "physical_cutting": false
+    },
+    {
+      "work": "STIR_COOK",
+      "source": "src/household_state_bench/dinner_cooking_motion.py",
+      "proposed_symbols": [
+        "create_ladle",
+        "set_ladle_stir_pose"
+      ],
+      "behavior": "Actual ladle payload at right hand; bounded native-IK keyframe arm motion and ladle bowl inside pot; human remains busy for25s evidence-gated cooking.",
+      "new_mocap_clip": false,
+      "fluid_dynamics": false
+    },
+    {
+      "work": "SOUP_AND_STEAM",
+      "source": "src/household_state_bench/dinner_meal_visual.py",
+      "symbols": [
+        "create_dinner_meal_visual"
+      ],
+      "behavior": "Same-pot schematic food/soup/steam cues, separate from workflow truth."
+    }
+  ],
+  "new_native_pose_or_execution_validated": false,
+  "three_view_readability_validated": false,
+  "new_version_motion_registered": false,
+  "dependencies": {
+    "native_humanoid_controller": "HumanoidRearrangeController",
+    "existing_motion_source": "External compatible PARTNR humanoid motion files; not newly copied"
+  },
+  "scope": "Authored visual work with native pose/grasp evidence, not force/contact or heat physics."
+}

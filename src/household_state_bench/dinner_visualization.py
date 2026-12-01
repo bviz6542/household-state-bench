@@ -63,10 +63,12 @@ def audit_public_station_projection(stations, camera):
 class DinnerRecorder:
     def __init__(self, sim, objects, jobs, workflow, out, repo, *, ingredients, settings, containers,
                  public_static_stations=None, fixed_bird_geometry=None, stove_closeup_geometry=None,
-                 robot_controller='scripted_reference'):
+                 robot_controller='scripted_reference',scenario_id='dinner_preparation_v4',stir_pose_active=None):
         if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
             raise ValueError('Explicit supported Dinner robot controller required')
         self.robot_controller=robot_controller
+        self.scenario_id=scenario_id
+        self.stir_pose_active=(lambda:False)if stir_pose_active is None else stir_pose_active
         self.sim, self.objects, self.jobs, self.flow = sim, objects, jobs, workflow
         self.out, self.repo = Path(out), Path(repo)
         self.ingredients, self.settings, self.containers = ingredients, settings, containers
@@ -296,6 +298,8 @@ class DinnerRecorder:
         return True
 
     def action(self, uid):
+        if uid==1 and self.stir_pose_active():
+            return 'STIR soup | right-hand ladle in pot'
         if uid == 1 and self.flow.washing_object:
             return 'WASH ' + self.flow.washing_object
         if uid == 1 and self.flow.chopping_object:
@@ -378,6 +382,7 @@ class DinnerRecorder:
         labels = [dict(key=k, label=k, world_point=list(o.translation))
                   for k, o in self.objects.items() if float(o.translation[1]) > -20]
         working = self.flow.washing_object or self.flow.chopping_object
+        if self.stir_pose_active():working='meal_pot'
         capture = capture_native_views(self.sim, robot=self.actor(0), human=self.actor(1),
             overhead=self.overhead, labels=labels,
             human_work_target=list(self.objects[working].translation) if working else None,
@@ -429,7 +434,7 @@ class DinnerRecorder:
         head=self.robot_controller=='frozen_mlp_head'
         current = dict(tick=int(tick), native_time_seconds=before, frame_id=self.frame_id,
             final_hold=bool(final_hold), robot_action=self.action(0), human_action=self.action(1),
-            captions=['Static wash/chop, semantic preparation and cooking.',
+            captions=['Raised right-hand chop and human ladle stirring; semantic cooking.'if self.scenario_id=='dinner_preparation_v5'else'Static wash/chop, semantic preparation and cooking.',
                       'Frozen Qwen27B robot choices; kinematic transport; no training.' if qwen else
                       'Frozen Qwen backbone + supervised action head; no text generation or online training.' if head else
                       'Scripted current-GT teacher; zero model requests; labels are not policy inputs.' if teacher else
@@ -437,15 +442,15 @@ class DinnerRecorder:
         image = compose_frame(capture, current, title='Dinner preparation | FROZEN QWEN27B' if qwen else
                             'Dinner preparation | FROZEN BACKBONE + SFT HEAD' if head else
                             'Dinner preparation | SCRIPTED TEACHER (NO MODEL)' if teacher else
-                            'Dinner preparation | SCRIPTED REFERENCE')
+                            'Dinner preparation v5 | SCRIPTED REFERENCE'if self.scenario_id=='dinner_preparation_v5'else'Dinner preparation | SCRIPTED REFERENCE')
         draw = ImageDraw.Draw(image)
         x, y, width, height = frame_layout()['status']
         y += 380
         text = [
             'VIEWER PROGRESS / NOT MODEL INPUT',
-            'Washed: {}/3 | chopped: {}/3'.format(len(self.flow.washed), len(self.flow.chopped)),
-            'In pot: {}/3'.format(sum(self.flow.locations[k] == 'pot' for k in self.ingredients)),
-            'Settings: {}/7'.format(sum(self.flow.locations[k] == 'dining_table' for k in self.settings)),
+            'Washed: {}/{} | chopped: {}/{}'.format(len(self.flow.washed),len(self.ingredients),len(self.flow.chopped),len(self.ingredients)),
+            'In pot: {}/{}'.format(sum(self.flow.locations[k] == 'pot' for k in self.ingredients),len(self.ingredients)),
+            'Settings: {}/{}'.format(sum(self.flow.locations[k] == 'dining_table' for k in self.settings),len(self.settings)),
             'Cooked: {} | pot delivered: {}'.format(self.flow.meal_ready, self.flow.meal_served),
             'One current native world; complete recording',
         ]

@@ -1,4 +1,4 @@
-"""One isolated dinner v4 native reference on authorized Pro6000 physical GPU0."""
+"""One isolated versioned dinner native reference on Pro6000 physical GPU0."""
 import argparse
 import hashlib
 import json
@@ -21,7 +21,8 @@ def main():
     parser.add_argument('--seconds', type=float, default=400.)
     parser.add_argument('--wash-seconds', type=float, default=5.)
     parser.add_argument('--chop-seconds', type=float, default=4.)
-    parser.add_argument('--cook-seconds', type=float, default=8.)
+    parser.add_argument('--cook-seconds', type=float, default=None)
+    parser.add_argument('--scenario-version',default='v4',choices=['v4','v5'])
     parser.add_argument('--setup-only', action='store_true')
     parser.add_argument('--bird-camera', default='original', choices=['original', 'fixed_public_v1'],
                         help='Optional setup-time fixed camera selected using public geometry only')
@@ -32,6 +33,11 @@ def main():
     parser.add_argument('--max-decisions',type=int,default=64)
     parser.add_argument('--teacher-perturbation',default='none',choices=['none','duplicate_first_supply_once'])
     args = parser.parse_args()
+    if args.cook_seconds is None:
+        args.cook_seconds=25. if args.scenario_version=='v5' else 8.
+    scenario_id='dinner_preparation_'+args.scenario_version
+    if args.scenario_version=='v5'and args.robot_controller!='scripted_reference':
+        raise ValueError('Dinner v5 currently supports native scripted references only; its model protocol is pending')
     if not all(math.isfinite(x) and x > 0 for x in (args.seconds,args.wash_seconds,args.chop_seconds,args.cook_seconds)):
         raise ValueError('Use finite positive native-time limits and authored durations')
     if args.robot_controller=='scripted_teacher'and(args.seconds!=500 or args.max_decisions!=64 or args.setup_only
@@ -64,14 +70,14 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     seeds = records / 'dinner_seeds'; seeds.mkdir(exist_ok=True)
     with (seeds / (str(args.seed) + '.json')).open('x') as stream:
-        json.dump(dict(seed=args.seed, pid=os.getpid(), output=str(out), scenario='dinner_preparation_v4'), stream)
+        json.dump(dict(seed=args.seed, pid=os.getpid(), output=str(out), scenario=scenario_id), stream)
     owner = dict(status='DINNER_NATIVE_REFERENCE', pid=os.getpid(), output=str(out), physical_gpu=0,
                  lock=str(records / 'pro6000_gpu0.lock'), source=str(Path(__file__).resolve()))
     (records / 'gpu0_current_owner.json').write_text(json.dumps(owner, indent=2))
     source_paths = [Path(__file__).resolve()]
     source_paths += sorted((repo / 'src/household_state_bench').glob('*dinner*.py'))
     source_paths += [repo / 'src/household_state_bench/family_visualization.py']
-    source_paths += sorted((repo / 'benchmark/scenarios/dinner_preparation_v4').rglob('*.json'))
+    source_paths += sorted((repo / 'benchmark/scenarios'/scenario_id).rglob('*.json'))
     source_paths += sorted((repo / 'vendor/prototypes/dinner_preparation_v3').rglob('*.py'))
     source_paths += [repo / 'vendor/prototypes/dinner_preparation_v3/SOURCE_MANIFEST.json']
     if args.robot_controller=='scripted_teacher':
@@ -83,7 +89,7 @@ def main():
         destination = snapshot / relative; destination.parent.mkdir(parents=True, exist_ok=True)
         data = path.read_bytes(); destination.write_bytes(data)
         hashes[str(relative)] = hashlib.sha256(data).hexdigest()
-    freeze = dict(status='FROZEN_BEFORE_NATIVE_IMPORT', scenario='dinner_preparation_v4', seed=args.seed,
+    freeze = dict(status='FROZEN_BEFORE_NATIVE_IMPORT', scenario=scenario_id, seed=args.seed,
         private_policy=args.private_policy, model_requests=0, training_steps=0, physical_gpu=0, gpu_uuid=uuid,
         source_sha256=hashes, runtime=json.loads(Path(args.runtime).read_text()),
         asset_manifest_sha256=hashlib.sha256((Path(args.assets) / 'manifest.json').read_bytes()).hexdigest(),

@@ -318,6 +318,7 @@ def plan_legacy_portion_facing(env,pot,bowl,*,soup_object,human_uid=1):
     """Plan the original second facing target; restore every temporary SDK pose."""
     legacy=_legacy();sim=legacy._sim(env);human=legacy._human(sim,human_uid)
     clock=float(sim.get_world_time());root=_matrix_snapshot(human.base_transformation)
+    native_root=_matrix_snapshot(human.sim_obj.transformation)
     offset=_matrix_snapshot(human.offset_transform);joints=tuple(float(v)for v in human.sim_obj.joint_positions)
     managers=tuple(sim.agents_mgr[human_uid].grasp_mgrs)
     grasp_before=tuple((bool(g.is_grasped),g.snap_idx,int(g.ee_index))for g in managers)
@@ -327,24 +328,55 @@ def plan_legacy_portion_facing(env,pot,bowl,*,soup_object,human_uid=1):
     soup_frame,soup_receipt=bind_native_drawable_frame(soup);bowl_frame,bowl_receipt=bind_native_drawable_frame(bowl)
     opening,opening_receipt=_native_bowl_opening(bowl,bowl_frame)
     triangles=soup_upper_triangles();dip=_point(soup.transformation@soup_frame,immersed_bowl_target(0.,triangles))
-    center=_mul(_add(dip,opening),.5);provisional=None
+    center=_mul(_add(dip,opening),.5);provisional=None;root_roundtrip=None
     try:
         provisional=legacy.set_human_work_pose(env,center,human_uid=human_uid,face_target=True,allow_manual_fallback=False)
         right=_v3(legacy._right_axis(human))
     finally:
-        if provisional is not None:provisional.restore()
+        if provisional is not None:
+            provisional.restore()
+            # The SDK derived-base setter multiplies offset transforms again.
+            # Restore the original actual articulated-object matrix instead of
+            # accepting that paused planning left a different world root.
+            from .dinner_human_transport_motion_v9 import _root_roundtrip_receipt
+            root_roundtrip=_root_roundtrip_receipt(_matrix_snapshot(human.base_transformation),root,
+                'legacy_portion_provisional_restore_before_exact_native_root')
+            paused_offset=_matrix_snapshot(human.offset_transform)
+            paused_joints=tuple(float(v)for v in human.sim_obj.joint_positions)
+            paused_errors=[abs(a-b)for ac,bc in zip(offset,paused_offset)for a,b in zip(ac,bc)]
+            paused_errors.extend([abs(a-b)for a,b in zip(joints,paused_joints)])
+            paused_errors.extend(abs(a-b)for before,obj in zip(transforms,objects)
+                for ac,bc in zip(before,_matrix_snapshot(obj.transformation))for a,b in zip(ac,bc))
+            paused_clock=float(sim.get_world_time())-clock
+            if (not root_roundtrip['within_existing_root_envelope'] or len(joints)!=len(paused_joints)
+                    or not all(math.isfinite(v)and v<=1e-6 for v in paused_errors)
+                    or not math.isfinite(paused_clock)or abs(paused_clock)>1e-7
+                    or identities!=tuple(int(obj.object_id)for obj in objects)
+                    or tuple((bool(g.is_grasped),g.snap_idx,int(g.ee_index))for g in managers)!=grasp_before):
+                raise RuntimeError('Legacy portion facing plan did not restore native root/pose/objects/clock/grasp: '+str(root_roundtrip))
+            import magnum as mn
+            human.sim_obj.transformation=_matrix_from_snapshot(mn,native_root)
+            human.update()
     root_after=_matrix_snapshot(human.base_transformation);offset_after=_matrix_snapshot(human.offset_transform)
     root_error=max(abs(a-b)for ac,bc in zip(root,root_after)for a,b in zip(ac,bc))
+    native_root_after=_matrix_snapshot(human.sim_obj.transformation)
+    native_root_error=max(abs(a-b)for ac,bc in zip(native_root,native_root_after)for a,b in zip(ac,bc))
     offset_error=max(abs(a-b)for ac,bc in zip(offset,offset_after)for a,b in zip(ac,bc))
     joint_after=tuple(float(v)for v in human.sim_obj.joint_positions)
     joint_error=float('inf')if len(joints)!=len(joint_after)else max([abs(a-b)for a,b in zip(joints,joint_after)]+[0.])
     clock_delta=float(sim.get_world_time())-clock
     object_error=max(abs(a-b)for before,obj in zip(transforms,objects)for ac,bc in zip(before,_matrix_snapshot(obj.transformation))for a,b in zip(ac,bc))
     grasp_after=tuple((bool(g.is_grasped),g.snap_idx,int(g.ee_index))for g in managers)
-    if (max(root_error,offset_error,joint_error,object_error)>1e-6 or abs(clock_delta)>1e-7
+    restored_finite=all(math.isfinite(v)for matrix in(root_after,native_root_after,offset_after)
+        for column in matrix for v in column)and all(math.isfinite(v)for v in joint_after)
+    restored_finite=restored_finite and all(math.isfinite(v)for obj in objects
+        for column in _matrix_snapshot(obj.transformation)for v in column)
+    if (not restored_finite or not all(math.isfinite(v)and v<=1e-6 for v in
+            (root_error,native_root_error,offset_error,joint_error,object_error))
+            or not math.isfinite(clock_delta)or abs(clock_delta)>1e-7
             or identities!=tuple(int(obj.object_id)for obj in objects)or grasp_after!=grasp_before):
         raise RuntimeError('Legacy portion facing plan did not restore native root/pose/objects/clock/grasp: '+str(
-            dict(root_error=root_error,offset_error=offset_error,joint_error=joint_error,object_error=object_error,clock_delta=clock_delta)))
+            dict(root_error=root_error,native_root_error=native_root_error,offset_error=offset_error,joint_error=joint_error,object_error=object_error,clock_delta=clock_delta)))
     left=_add(_add(center,_mul(right,-.18)),(0.,.055,0.))
     initial=portion_grip_geometry(dip,right);reach_center=_mul(_add(left,initial['right']),.5)
     return dict(reach_facing_target_world=list(reach_center),target_world=list(reach_center),reach_center_world=list(reach_center),center_world=list(center),
@@ -352,6 +384,8 @@ def plan_legacy_portion_facing(env,pot,bowl,*,soup_object,human_uid=1):
         initial_right_wrist_target_world=list(initial['right']),
         receipt=dict(scope='paused_original_SDK_facing_plan_not_timed_work_or_IK_trajectory',
             native_time_seconds=clock,native_clock_delta_seconds=clock_delta,root_restoration_max_matrix_error=root_error,
+            original_native_root_columns=[list(c)for c in native_root],native_root_restoration_max_matrix_error=native_root_error,
+            derived_root_before_exact_native_restore=root_roundtrip,exact_native_root_restored=True,
             offset_restoration_error=offset_error,joint_restoration_error=joint_error,object_restoration_error=object_error,
             original_root_columns=[list(c)for c in root],temporary_pose_restored=True,grasp_state_unchanged=True,
             caller_must_bounded_face_target=True,legacy37_keyframe_IK_called=False,physics_steps=0,

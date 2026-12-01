@@ -177,3 +177,15 @@ changes as an explicit motion profile and retain earlier replay behavior. The
 [Dinner V9 profile](dinner_human_motion_v9.md) documents this authoring work and
 its remaining validation separately from model evaluation.
 
+Qualify work poses from the actual navigable stance and heading reached by the
+preceding skill. After changing SDK yaw, reapply the planned ground position
+and measure both its displacement and its distance to the navmesh. Follow a
+staged fixture with an actual walked connection. Test every declared material
+with its dimensions and grasp geometry, and preserve invalid samples for diagnosis.
+
+Keep a held work handoff separate from the supported surface used for release.
+Compute placement height with the payload's current rotation. Use meaningful
+spatial and angular error budgets, and bound each controller phase with native
+simulation time. A stalled turn or invalid work pose is an execution error;
+record it separately from a model's semantic task failure.
+

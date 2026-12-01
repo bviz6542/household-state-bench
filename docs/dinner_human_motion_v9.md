@@ -50,3 +50,18 @@ The five-material probe18 completed85 frames and55/55 valid work samples, with m
 Probe19 completed all15 fixtures/255 frames and closed its environment. Both0cm and5cm conditions qualified all five materials;10cm qualified one. The selected smallest offset is therefore0cm: the food target stays unchanged. Its measured stance is(-11.812916,0.177589,-1.330000), heading−3.085793 radians. The complete runner now loads that operator proposal, checks the current sink/navmesh, walks to its exact stance and matches its measured heading. Its held handoff and washing share the qualified work centre and per-material hand spacing. Post-wash surface placement remains separate. Natural transport also computes the resting height from rotated collision bounds, so rotating a payload does not silently reuse its unrotated height. Actual full-reference validation remains required.
 
 Attempt106 reached the qualified site but its newly added one-microradian facing condition did not terminate. The stopped actual heading differed by0.000837 radians (0.048 degrees), with0.85mm accumulated ground drift after repeated SDK stop/reapply calls. The operator closed that run before washing. Placement/legacy-serving turns now use a physical1mrad direction budget (at most1mm at the1m facing reference), record the actual heading residual and stop with a diagnostic if facing exceeds five native seconds. Existing2mm root,25mm reach,12mm palm and work/rim/support checks remain active. This changes controller termination, without granting work or task credit.
+
+Attempt107 completed the five walked wash connections, five chop/add/stir stages
+and final cooking motion. It stopped before the first bowl at the paused legacy
+serving planner: restoring its derived SDK base left a0.187583mm residual, while
+offset, joints, objects, grasp and clock were unchanged. The owned environment
+closed; its4599-frame/459.9-second movie is a preserved incomplete engineering
+run, not a task or model success.
+
+The planner now snapshots the actual articulated object's world matrix. After
+the provisional SDK pose returns, it first checks the existing2mm root envelope
+and unchanged offset/joints/objects/grasp/clock, then restores that original raw
+matrix and updates the actor. Both raw and derived roots must still meet the
+original1e-6 final check. Five focused CPU regression tests cover the measured
+residual, larger changes, state loss and failed post-update restoration. The next
+complete native run must verify this correction; no new success is implied here.

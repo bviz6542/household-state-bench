@@ -104,5 +104,30 @@ class LauncherBoundary(unittest.TestCase):
             self.assertEqual(launcher.validate(path,launcher.sha(path))['schema'],plan['schema'])
         finally:launcher.SHARED=old
 
+    def test_r16_held_selection_needs_dedicated_flag_three_cases_and_short_scope(self):
+        shared,_,path,plan=self.fixture();old=launcher.SHARED;launcher.SHARED=shared
+        try:
+            plan.update(mode='visual_pose_probe',probe_selection='HELD_TABLE_PLACEMENT_ONLY',
+                execution_scope='HELD_TABLE_PLACEMENT_PREREQUISITE_ONLY',fixture_count=3,max_seconds=45.)
+            path.write_text(json.dumps(plan))
+            self.assertEqual(launcher.validate(path,launcher.sha(path),False,True)['fixture_count'],3)
+            with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path))
+            with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path),True,False)
+            with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path),True,True)
+            for field,value in [('fixture_count',12),('max_seconds',45.1),('max_seconds',True),
+                    ('probe_selection','FULL_VISUAL_POSE'),('execution_scope','POSE_MOTION_PREREQUISITE_ONLY')]:
+                original=plan[field];plan[field]=value;path.write_text(json.dumps(plan))
+                with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path),False,True)
+                plan[field]=original
+            # Old public full/visual modes retain their original semantics.
+            plan.pop('probe_selection');plan.pop('fixture_count')
+            plan.update(execution_scope='POSE_MOTION_PREREQUISITE_ONLY',max_seconds=120.)
+            path.write_text(json.dumps(plan))
+            self.assertEqual(launcher.validate(path,launcher.sha(path),True)['mode'],'visual_pose_probe')
+            plan.update(mode='scripted_reference',max_seconds=1200.)
+            path.write_text(json.dumps(plan))
+            self.assertEqual(launcher.validate(path,launcher.sha(path))['mode'],'scripted_reference')
+        finally:launcher.SHARED=old
+
 
 if __name__ == '__main__':unittest.main()

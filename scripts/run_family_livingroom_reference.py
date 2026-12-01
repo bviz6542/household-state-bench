@@ -31,14 +31,16 @@ def publish(path, value):
     os.replace(str(temp), str(path))
 
 
-def validate(plan_path, expected, visual_pose_probe_only=False):
+def validate(plan_path, expected, visual_pose_probe_only=False, held_table_placement_probe_only=False):
+    if visual_pose_probe_only and held_table_placement_probe_only:
+        raise ValueError('Choose exactly one explicit probe selection')
     plan_path = Path(plan_path)
     if sha(plan_path) != expected:
         raise ValueError('Exact prospective plan SHA differs')
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
     if plan['schema'] != 'family_livingroom_reference_prospective_v9' or plan['status'] != 'FROZEN_PROSPECTIVE':
         raise ValueError('A new frozen R9 living-room prospective plan is required; preserve old runs')
-    wanted_mode = 'visual_pose_probe' if visual_pose_probe_only else 'scripted_reference'
+    wanted_mode = 'visual_pose_probe' if visual_pose_probe_only or held_table_placement_probe_only else 'scripted_reference'
     if plan['mode'] != wanted_mode or plan['model_calls'] != 0 or plan['training'] is not False:
         raise ValueError('This launcher is a native reference only; no model or training')
     root = Path(plan['repo']).resolve()
@@ -62,7 +64,15 @@ def validate(plan_path, expected, visual_pose_probe_only=False):
         raise ValueError('Frozen R9 timing profile/physical GPU differ')
     if type(plan['seed']) is not int or plan['seed'] < 0:
         raise ValueError('Invalid fresh seed')
-    if visual_pose_probe_only:
+    if held_table_placement_probe_only:
+        if (plan.get('probe_selection') != 'HELD_TABLE_PLACEMENT_ONLY'
+                or plan.get('execution_scope') != 'HELD_TABLE_PLACEMENT_PREREQUISITE_ONLY'
+                or plan.get('fixture_count') != 3 or type(plan['max_seconds']) not in (int,float)
+                or not 0 < plan['max_seconds'] <= 45):
+            raise ValueError('Held-table probe requires exact selection, three fixtures and at most45 native seconds')
+    elif plan.get('probe_selection') is not None:
+        raise ValueError('Probe selection requires its dedicated explicit CLI flag')
+    elif visual_pose_probe_only:
         if plan.get('execution_scope') != 'POSE_MOTION_PREREQUISITE_ONLY' or not 0 < plan['max_seconds'] <= 180:
             raise ValueError('Short probe requires bounded geometry/motion-only scope')
     elif not config.PACK_SECONDS*12+config.FINISH_SECONDS*4 < plan['max_seconds'] <= 1500:
@@ -133,7 +143,10 @@ def execute(plan, plan_sha):
         driver = LivingroomReference(world, plan['private_policy'], plan['max_seconds'])
         try:
             if plan['mode'] == 'visual_pose_probe':
-                driver.run_visual_pose_probe()
+                if plan.get('probe_selection') == 'HELD_TABLE_PLACEMENT_ONLY':
+                    driver.run_held_table_placement_probe()
+                else:
+                    driver.run_visual_pose_probe()
             else:
                 driver.run()
         finally:
@@ -176,10 +189,13 @@ def main():
     parser.add_argument('--plan', required=True)
     parser.add_argument('--plan-sha', required=True)
     parser.add_argument('--execute', action='store_true')
-    parser.add_argument('--visual-pose-probe-only', action='store_true',
+    probes = parser.add_mutually_exclusive_group()
+    probes.add_argument('--visual-pose-probe-only', action='store_true',
                         help='Require a separate frozen geometry/motion probe; no task-success claim')
+    probes.add_argument('--held-table-placement-probe-only', action='store_true',
+                        help='Require exactly three short held-placement fixtures; no task-success claim')
     args = parser.parse_args()
-    plan = validate(args.plan, args.plan_sha, args.visual_pose_probe_only)
+    plan = validate(args.plan, args.plan_sha, args.visual_pose_probe_only, args.held_table_placement_probe_only)
     if not args.execute:
         print(json.dumps(dict(status='CPU_PLAN_VERIFIED_NO_EXECUTION', seed=plan['seed'])))
         return

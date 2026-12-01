@@ -52,6 +52,19 @@ def vertical_landing_contact(start,end,floor_y,final_interval):
             and math.hypot(end[0]-start[0],end[2]-start[2])<=.003)
 
 
+def current_human_camera_target(base_position,hand_position):
+    """Keep a face-height hand from aiming the work camera at the ceiling.
+
+    Only actual present base/hand positions are used. The shared camera adds
+    its own0.25m head-framing allowance after this task-local target is supplied.
+    """
+    if not all(math.isfinite(float(v))for v in (*base_position,*hand_position)):
+        raise ValueError('Finite actual current camera anchors required')
+    result=[float(v)for v in hand_position]
+    result[1]=min(result[1],float(base_position[1])+.85)
+    return result
+
+
 class ExerciseReferenceV2:
     def __init__(self, world, private_policy='block_first', max_seconds=240.):
         self.w, self.flow = world, ExerciseWorkflowV2(private_policy)
@@ -790,7 +803,8 @@ class ExerciseReferenceV2:
             objects.append({'id':key,'position':packet['position'],'held_by':packet['held_by']})
         human_action=human_observed_action(self.human_state,self.human_job)
         robot_action='WAIT' if self.robot_job is None else self.robot_job['action']+' '+self.robot_job['key']
-        target=self.w.items['barbell'].translation if self.human_state=='deadlift' else self.w.actor(1).ee_transform(0).translation
+        target=(self.w.items['barbell'].translation if self.human_state=='deadlift' else
+            current_human_camera_target(self.w.actor(1).base_pos,self.w.actor(1).ee_transform(0).translation))
         self.recorder.capture(robot_action=robot_action,human_action=human_action,current_objects=objects,
                               work_target=target,sample=sample)
 

@@ -1,6 +1,31 @@
 # Fixed workspace frontpoint diagnostic
 
-This child is a proposed diagnostic, not a reference execution or model test.
+## Actual v1 attempt: stopped before measurements
+
+On 2026-12-01, the independently reviewed v1 child ran once with seed
+`104720003`, parent PID `3890832` and native PID `3890842`. It initialized the
+scene and performed the constructor's initial placements, then failed while
+recording the paused baseline: `world_state` read the humanoid-only
+`offset_transform` field from `SpotRobot`. The partial error snapshot hit the
+same error. **No fixed-front query or navmesh dump was produced.** This is an
+implementation error, not evidence that a route is blocked.
+
+The child closed its environment and exited with code 1. Both owned PIDs were
+absent and the shared lock was available at the recorded observation. Clock,
+work, video frames and model calls remained zero; constructor placement did
+occur. A before/after query-invariance comparison was not completed. The failed
+source and consumed seed are preserved and must not be rerun. A separate role
+snapshot successor is being prepared; geometry, layout and gates are unchanged.
+
+The PC archive contains 81 files / 618,182 bytes, SHA256
+`4f6d3e815d8e69ca1a6984f49a7f9aa6fc61e73add499e7629c190962bed7b20`.
+CRC and every member hash passed. Small exact metadata copies are in
+[`docs/evidence/workspace_front_routes_v1/`](evidence/workspace_front_routes_v1/).
+No complete task reference or model performance result is established.
+
+## Intended measurement protocol
+
+This child is a diagnostic, not a reference execution or model test.
 It preserves the reviewed 17 workspace files, the original layout, `.625m`
 front offset, `.04m` XZ snap gate and constructor navmesh overrides (radius
 `.25m`, height `1.5m`, climb `.20m`, static objects included). No old attempt or

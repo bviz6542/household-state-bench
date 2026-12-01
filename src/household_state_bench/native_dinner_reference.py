@@ -20,14 +20,15 @@ def _execute(args):
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
     root = Path(args.repo).resolve()
     scenario_version=getattr(args,'scenario_version','v4')
-    if scenario_version not in('v4','v5'):
-        raise ValueError('Explicit Dinner v4/v5 scenario version required')
-    expanded=scenario_version=='v5'
+    if scenario_version not in('v4','v5','v6'):
+        raise ValueError('Explicit Dinner v4/v5/v6 scenario version required')
+    interleaved=scenario_version=='v6'
+    expanded=scenario_version in('v5','v6')
     robot_controller=getattr(args,'robot_controller','scripted_reference')
     if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
         raise ValueError('Explicit supported Dinner robot controller required')
     if expanded and robot_controller!='scripted_reference':
-        raise ValueError('V5 model input/action protocol is not yet validated; use a scripted native reference')
+        raise ValueError('Expanded Dinner model input/action protocol is not yet validated; use a scripted native reference')
     qwen_mode=robot_controller=='frozen_qwen27b'
     head_mode=robot_controller=='frozen_mlp_head'
     neural_mode=qwen_mode or head_mode
@@ -75,7 +76,10 @@ def _execute(args):
     dt = .1
     pose = None
     stir_pose = None
+    stir_context=None
     stir_records = []
+    chop_motion_records=[]
+    human_activity_records=[]
     writer = None
     decision_loop = None
     decision_limit_reached = False
@@ -90,6 +94,31 @@ def _execute(args):
 
     def write(name, data):
         (out/name).write_text(json.dumps(data, ensure_ascii=False, indent=2, default=str))
+
+    tool_grasp=sim.agents_mgr[1].grasp_mgr
+    default_human_ee=int(tool_grasp.ee_index)
+    if interleaved:
+        human=sim.agents_mgr[1].articulated_agent
+        ee_names=[human.sim_obj.get_link_name(link)for link in human.params.ee_links]
+        if len(ee_names)!=2 or 'right'not in ee_names[1].lower():
+            raise RuntimeError('V6 requires an actual native right-hand end effector at index1')
+        write('human_tool_mapping.json',dict(native_ee_links=list(human.params.ee_links),
+            native_ee_link_names=ee_names,default_transport_ee=default_human_ee,tool_ee=1,
+            grasp_manager_count=len(sim.agents_mgr[1].grasp_mgrs),
+            finger_links=[dict(link=int(link),name=human.sim_obj.get_link_name(link),
+                joint_positions=int(human.sim_obj.get_link_num_joint_pos(link)))
+                for link in human.sim_obj.get_link_ids()
+                if any(k in human.sim_obj.get_link_name(link).lower()for k in('index','thumb','middle','ring','pinky'))]))
+
+    def select_tool_hand():
+        if tool_grasp.is_grasped:
+            raise RuntimeError('Release food before selecting the right tool hand')
+        if interleaved:tool_grasp.ee_index=1
+
+    def restore_transport_hand():
+        if tool_grasp.is_grasped:
+            raise RuntimeError('Release the native tool before restoring the transport hand')
+        if interleaved:tool_grasp.ee_index=default_human_ee
 
     def nearest(kind, x, z):
         rows = [f for f in furniture if f['properties'].get('type') == kind]
@@ -286,6 +315,11 @@ def _execute(args):
         return set_two_hand_wash_pose(env,obj,target,basin_counter_y=float(sink_p[1]),hand_separation=min(.15,max(.075,width*.95)))
     def chop_pose(obj):
         target=np.asarray(cutting.top_world,dtype=float)+np.asarray([-.025,-float(obj.aabb.min[1])+.002,0])
+        if interleaved:
+            from .dinner_cooking_motion_v6 import set_gripped_chop_pose
+            target=np.asarray(obj.translation,dtype=float).copy()
+            return set_gripped_chop_pose(env,obj,cutting,food_position=target,
+                native_time_seconds=float(sim.get_world_time()),grasp_manager=tool_grasp)
         if expanded:
             from .dinner_cooking_motion import set_raised_chop_pose
             return set_raised_chop_pose(env,obj,cutting,food_position=target)
@@ -307,22 +341,54 @@ def _execute(args):
                 set_state_of_obj(objects[event['object_id']],'is_clean',True)
         elif event['type']=='chop_started':
             ensure_work_grasp(event['object_id'])
+            if interleaved:
+                tool_grasp.desnap(force=True)
+                place(objects[event['object_id']],'chopping_board',event['object_id'])
+                select_tool_hand()
             pose=chop_pose(objects[event['object_id']])
+            if interleaved:
+                tool_grasp.snap_to_obj(knife.object_id,force=True,keep_T=pose.keep_transform)
+                pose.apply(float(sim.get_world_time()))
+                name=event['object_id']
+                workflow.ack_chop_tool_grasp(dict(object_id=name,native_object_id=int(objects[name].object_id),
+                    actor='human',station='chopping_board',same_id_verified=True,
+                    tool_native_object_id=int(knife.object_id),food_released=True,
+                    food_supported=native_support(name,'chopping_board'),at_station=actual[name]=='chopping_board',
+                    tool_grasp_verified=bool(tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id),
+                    human_holds_tool=bool(tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id)))
+                chop_motion_records.append(dict(boundary='started',object_id=name,native_object_id=int(objects[name].object_id),
+                    native_time_seconds=float(sim.get_world_time()),food_released=tool_grasp.snap_idx!=objects[name].object_id,
+                    food_supported=native_support(name,'chopping_board'),audit=pose.audit()))
             last_placed[event['object_id']]=np.asarray(objects[event['object_id']].translation,dtype=float)
             pose_records.append(pose.audit())
         elif event['type'] in ('chop_finished','chop_cancelled'):
+            if interleaved and tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id:
+                tool_grasp.desnap(force=True)
             if pose:pose.restore();pose=None
+            if interleaved:
+                knife.transformation=knife_rest
+                restore_transport_hand()
+        elif event['type']=='stir_finished'and interleaved:
+            release_stir_pose('finished',event.get('object_id'))
+        elif event['type']=='stir_cancelled'and interleaved:
+            release_stir_pose('cancelled',event.get('object_id'))
         elif event['type']=='cooking_started':
             pot_food.set_stage('cooking')
             stove_checks.append(dict(event='cooking_started',native_id=int(pot.object_id),on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)))
         elif event['type']=='cooking_cancelled'and expanded and stir_pose is not None:
+            if interleaved:
+                release_stir_pose('cancelled')
+                return
             stir_records.append(dict(boundary='cancelled',native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit()))
             gm=sim.agents_mgr[1].grasp_mgr
             if gm.is_grasped and gm.snap_idx==ladle.object_id:gm.desnap(force=True)
             stir_pose.restore();stir_pose=None
             ladle.transformation=ladle_rest
+            restore_transport_hand()
         elif event['type']=='meal_ready':
-            if expanded:
+            if interleaved:
+                release_stir_pose('finished')
+            elif expanded:
                 if stir_pose is None:
                     raise RuntimeError('V5 meal readiness has no native ladle-stir pose')
                 final_stir=stir_pose.audit()
@@ -333,6 +399,7 @@ def _execute(args):
                 gm.desnap(force=True)
                 stir_pose.restore();stir_pose=None
                 ladle.transformation=ladle_rest
+                restore_transport_hand()
             pot_food.set_stage('ready')
             stove_checks.append(dict(event='meal_ready',native_id=int(pot.object_id),on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied)))
         elif (event['type']=='transport_finished' and event.get('succeeded') is True
@@ -350,8 +417,11 @@ def _execute(args):
 
     workflow=DinnerWorkflow(DinnerConfig(ingredients=ingredients,table_settings=settings,
         wash_seconds=args.wash_seconds,chop_seconds=args.chop_seconds,cook_seconds=args.cook_seconds,
-        require_human_stir=expanded),on_event=on_event,private_policy=args.private_policy)
+        require_human_stir=expanded,stir_after_each_add_seconds=4. if interleaved else 0.,
+        human_can_supply_ingredients=interleaved,chop_uses_tool_grasp=interleaved),
+        on_event=on_event,private_policy=args.private_policy)
     workflow.bind_native_ids({k:int(o.object_id) for k,o in objects.items()})
+    if interleaved:workflow.bind_chopping_tool(int(knife.object_id))
     initial_native_ids={k:int(o.object_id) for k,o in objects.items()}
     dispatcher=None
     if decision_mode:
@@ -396,9 +466,24 @@ def _execute(args):
             source_container_closed=containers[e['source']].is_closed() if e['source'] in containers else True)
 
     hidden_membership={}
+    def release_stir_pose(boundary,object_id=None):
+        nonlocal stir_pose,stir_context
+        if stir_pose is None:
+            raise RuntimeError('Stir completion lacks an actual native ladle pose')
+        gm=sim.agents_mgr[1].grasp_mgr
+        record=dict(boundary=boundary,native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit())
+        if interleaved:record.update(stir_context or {},object_id=object_id)
+        stir_records.append(record)
+        if not gm.is_grasped or gm.snap_idx!=ladle.object_id:
+            raise RuntimeError('Human lost the actual stirring ladle')
+        gm.desnap(force=True);stir_pose.restore();stir_pose=None;stir_context=None
+        ladle.transformation=ladle_rest
+        restore_transport_hand()
+
     def update_stir_pose():
-        nonlocal stir_pose
-        if not expanded or not workflow.cooking:
+        nonlocal stir_pose,stir_context
+        per_add=interleaved and workflow.stirring_object is not None
+        if not expanded or not(workflow.cooking or per_add):
             return
         if stir_pose is None:
             if 1 in jobs or any(e['actor']=='human'for e in pending_requests):
@@ -409,14 +494,20 @@ def _execute(args):
             if gm.is_grasped:
                 raise RuntimeError('Human must release the ingredient before grasping the ladle')
             from .dinner_cooking_motion import set_ladle_stir_pose
+            select_tool_hand()
             before=float(sim.get_world_time())
-            stir_pose=set_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,human_uid=1)
+            kwargs=dict(grasp_manager=gm)if interleaved else{}
+            stir_pose=set_ladle_stir_pose(env,pot,ladle,native_time_seconds=before,human_uid=1,**kwargs)
             if float(sim.get_world_time())!=before:
                 raise RuntimeError('Stir pose construction advanced native time')
             gm.snap_to_obj(ladle.object_id,force=True)
             if not gm.is_grasped or gm.snap_idx!=ladle.object_id:
                 raise RuntimeError('Human failed to grasp the actual ladle')
-            stir_records.append(dict(boundary='started',native_time_seconds=before,audit=stir_pose.audit()))
+            stir_context=dict(stage='per_add'if per_add else'final_cook',
+                object_id=workflow.stirring_object if per_add else None)
+            record=dict(boundary='started',native_time_seconds=before,audit=stir_pose.audit())
+            if interleaved:record.update(stir_context)
+            stir_records.append(record)
         stir_pose.apply(float(sim.get_world_time()))
 
     def update_work_evidence():
@@ -429,20 +520,32 @@ def _execute(args):
             position=np.asarray(obj.translation,dtype=float)
             target=last_placed[name]
             valid=bool(pose and max(errors)<.08 and np.linalg.norm(position-target)<.03)
-            workflow.observe_work(dict(object_id=name,native_object_id=int(obj.object_id),actor='human',
+            proof=dict(object_id=name,native_object_id=int(obj.object_id),actor='human',
                 station=station,pose_valid=valid,at_station=actual[name]==station,
-                human_holds=bool(gm.is_grasped and gm.snap_idx==obj.object_id),same_id_verified=True))
-        if workflow.cooking:
+                human_holds=bool(gm.is_grasped and gm.snap_idx==obj.object_id),same_id_verified=True)
+            if interleaved and workflow.chopping_object:
+                knife_grasped=bool(gm.is_grasped and gm.snap_idx==knife.object_id and gm.ee_index==1)
+                proof.update(tool_native_object_id=int(knife.object_id),food_released=not(gm.is_grasped and gm.snap_idx==obj.object_id),
+                    food_supported=native_support(name,station),tool_grasp_verified=knife_grasped,human_holds_tool=knife_grasped,
+                    pose_valid=valid and audit.get('chop_motion_valid')is True)
+            workflow.observe_work(proof)
+        per_add=interleaved and workflow.stirring_object is not None
+        if workflow.cooking or per_add:
             cooking_evidence=dict(pot_id='meal_pot',native_object_id=int(pot.object_id),
                 on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied),
-                ingredients_retained=all(k in hidden_membership for k in ingredients))
+                ingredients_retained=all(k in hidden_membership for k in (workflow.added if per_add else ingredients)))
             if expanded:
                 audit=stir_pose.audit() if stir_pose is not None else {}
                 cooking_evidence.update(human_at_stove=audit.get('human_at_stove')is True,
                     ladle_grasped=audit.get('ladle_grasped')is True,
                     ladle_in_pot=audit.get('bowl_inside_pot')is True,
                     stir_motion_valid=audit.get('stir_motion_valid')is True)
-            workflow.observe_cooking(cooking_evidence)
+            if per_add:
+                name=workflow.stirring_object
+                cooking_evidence.update(object_id=name,native_object_id=int(objects[name].object_id),
+                    pot_native_object_id=int(pot.object_id),same_id_verified=True)
+                workflow.observe_stir(cooking_evidence)
+            else:workflow.observe_cooking(cooking_evidence)
 
     def commit_ready_work():
         nonlocal pose
@@ -450,11 +553,18 @@ def _execute(args):
         if not ready:return
         name=ready['object_id'];kind=ready['kind'];station=ready['station']
         obj=objects[name];gm=sim.agents_mgr[1].grasp_mgr
-        if not pose or not gm.is_grasped or gm.snap_idx!=obj.object_id:
+        knife_work=interleaved and kind=='chop'
+        expected=knife.object_id if knife_work else obj.object_id
+        if not pose or not gm.is_grasped or gm.snap_idx!=expected:
             raise RuntimeError('Timed work lacks the same held native prop')
         audit=pose.audit()
+        if knife_work:
+            chop_motion_records.append(dict(boundary='finished',object_id=name,native_object_id=int(obj.object_id),
+                native_time_seconds=float(sim.get_world_time()),food_released=True,
+                food_supported=native_support(name,station),audit=audit))
+            gm.desnap(force=True)
         pose.restore();pose=None
-        gm.desnap(force=True)
+        if gm.is_grasped:gm.desnap(force=True)
         if gm.is_grasped:raise RuntimeError('Human failed to release completed work')
         place(obj,station,name)
         if kind=='wash':
@@ -464,11 +574,16 @@ def _execute(args):
         else:
             clean=True
             knife.transformation=knife_rest
-        workflow.finish_work(dict(object_id=name,native_object_id=int(obj.object_id),actor='human',kind=kind,
+        if knife_work:restore_transport_hand()
+        proof=dict(object_id=name,native_object_id=int(obj.object_id),actor='human',kind=kind,
             station=station,pose_valid=max(audit['hand_target_distances_m'])<.08,
             work_motion_verified=True,human_released=not gm.is_grasped,
             supported=native_support(name,station),at_station=actual[name]==station,
-            same_id_verified=True,native_clean_state=clean))
+            same_id_verified=True,native_clean_state=clean)
+        if knife_work:proof.update(tool_native_object_id=int(knife.object_id),food_released=True,
+            food_supported=native_support(name,station),tool_released=not gm.is_grasped,hands_free=not gm.is_grasped,
+            work_motion_verified=audit.get('chop_motion_valid')is True)
+        workflow.finish_work(proof)
 
     def ground_goal(target):
         # Approach the real site from valid navmesh points; no straight-line fallback.
@@ -652,6 +767,21 @@ def _execute(args):
     def frame(final_hold=False,record=False):
         return recorder.capture(tick=tick, final_hold=final_hold,record=record)
 
+    def record_human_activity():
+        if not interleaved:return
+        name=workflow.washing_object or workflow.chopping_object
+        if 1 in jobs:
+            job=jobs[1];key=(job['phase'],job['event']['object_id'],job['event']['destination'])
+        elif workflow.washing_object:key=('wash',name,'sink')
+        elif workflow.chopping_object:key=('chop',name,'chopping_board')
+        elif stir_pose is not None:key=('stir',stir_context['object_id'],stir_context['stage'])
+        elif workflow.stirring_object is not None or workflow.cooking:key=('tool_setup',workflow.stirring_object,'pot')
+        else:
+            feasible=workflow.enabled_human_actions()
+            key=('idle_with_feasible_work'if feasible else'idle_no_available_work',None,None)
+        if not human_activity_records or tuple(human_activity_records[-1]['activity'])!=key:
+            human_activity_records.append(dict(tick=tick,native_time_seconds=float(sim.get_world_time()),activity=list(key)))
+
     try:
         last_frame=frame(record=not args.setup_only);last_frame.save(out/'initial.png')
         if args.setup_only:
@@ -693,6 +823,14 @@ def _execute(args):
                     options=workflow.robot_tasks()
                     if options:
                         chosen=next((x for x in options if x['object_id']=='meal_pot'),options[0])
+                        if interleaved and chosen['object_id']!='meal_pot':
+                            human_fetching=any(e['actor']=='human'and e['source']=='fridge'
+                                and e['destination']=='input_counter'for e in pending_requests)
+                            if 1 in jobs:
+                                e=jobs[1]['event']
+                                human_fetching=human_fetching or(e['source']=='fridge'and e['destination']=='input_counter')
+                            if human_fetching:
+                                chosen=next((x for x in options if x['object_id']in settings),chosen)
                         workflow.start_transport(chosen['actor'],chosen['object_id'],chosen['destination'])
             while pending_requests:start_native(pending_requests.pop(0))
             finished=[]
@@ -704,27 +842,38 @@ def _execute(args):
                     objects[name].transformation=rec.get_global_transform(sim)@relative
             sim.step_physics(dt)
             update_stir_pose()
-            if pose:pose.apply()
+            if pose:
+                if interleaved and workflow.chopping_object:pose.apply(float(sim.get_world_time()))
+                else:pose.apply()
             pot_food.update(tick)
             # Bind active work to the actual native ingredient position.
             washing=workflow.washing_object or workflow.chopping_object
             if washing is not None:
                 distance=float(np.linalg.norm(np.asarray(objects[washing].translation)-last_placed[washing]))
                 grasped_by_robot=sim.agents_mgr[0].grasp_mgr.is_grasped and sim.agents_mgr[0].grasp_mgr.snap_idx==objects[washing].object_id
-                human_owns=sim.agents_mgr[1].grasp_mgr.is_grasped and sim.agents_mgr[1].grasp_mgr.snap_idx==objects[washing].object_id
+                work_id=knife.object_id if interleaved and workflow.chopping_object else objects[washing].object_id
+                human_owns=sim.agents_mgr[1].grasp_mgr.is_grasped and sim.agents_mgr[1].grasp_mgr.snap_idx==work_id
                 if distance>.10 or grasped_by_robot or not human_owns:
                     workflow.update_locations({washing:None})
             update_work_evidence()
             workflow.tick(dt);tick+=1
             commit_ready_work()
+            record_human_activity()
             last_frame=frame(record=True);writer.append_data(np.asarray(last_frame));frame_count+=1
             if tick%50==0:
                 write('progress.json',dict(tick=tick,workflow=workflow.snapshot(),frames=frame_count))
             if workflow.washing_object and not (out/'washing.png').exists():last_frame.save(out/'washing.png')
             if workflow.chopping_object and not (out/'chopping.png').exists():last_frame.save(out/'chopping.png')
+            if interleaved and workflow.chopping_object and tick%10==0:
+                name=workflow.chopping_object
+                chop_motion_records.append(dict(boundary='working',object_id=name,native_object_id=int(objects[name].object_id),
+                    native_time_seconds=float(sim.get_world_time()),food_released=tool_grasp.snap_idx!=objects[name].object_id,
+                    food_supported=native_support(name,'chopping_board'),audit=pose.audit()))
             if workflow.cooking and not (out/'cooking.png').exists():last_frame.save(out/'cooking.png')
             if stir_pose is not None and tick%20==0:
-                stir_records.append(dict(boundary='working',tick=tick,native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit()))
+                record=dict(boundary='working',tick=tick,native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit())
+                if interleaved:record.update(stir_context)
+                stir_records.append(record)
                 write('stirring_progress.json',dict(tick=tick,cook_elapsed_seconds=workflow.cook_elapsed_seconds,
                     required_cook_seconds=workflow.config.cook_seconds,latest=stir_records[-1]))
                 if not(out/'stirring.png').exists():last_frame.save(out/'stirring.png')
@@ -780,6 +929,7 @@ def _execute(args):
             native_grasps_and_releases=[x for x in events if x['type'].startswith('native_')],
             objects={k:dict(handle=v.handle,native_id=int(v.object_id),position=list(v.translation),location=actual[k]) for k,v in objects.items()},
             human_poses=pose_records,stirring=stir_records,ingredient_ids=list(ingredients),
+            chop_motion=chop_motion_records if interleaved else None,
             ladle_native_id=None if ladle is None else int(ladle.object_id),
             pot_visual=pot_food.audit(),cutting_station=cutting.audit(),frames=frame_count,
             video=dict(continuous=True,cuts=0,speed_multiplier=1,fps=10,simulation_frames=tick,initial_frames=1,final_hold_frames=30),
@@ -791,8 +941,18 @@ def _execute(args):
             stir_pose.restore()
             if ladle is not None and ladle_rest is not None:ladle.transformation=ladle_rest
         if expanded:
-            write('stirring_audit.json',dict(scenario_id='dinner_preparation_v5',records=stir_records,
+            write('stirring_audit.json',dict(scenario_id='dinner_preparation_'+scenario_version,records=stir_records,
                 ladle_native_id=None if ladle is None else int(ladle.object_id),model_requests=0))
+        if interleaved:
+            write('chop_motion_audit.json',dict(scenario_id='dinner_preparation_v6',records=chop_motion_records,
+                knife_native_id=int(knife.object_id),model_requests=0))
+            write('human_activity.json',dict(scenario_id='dinner_preparation_v6',
+                records=human_activity_records,final_native_seconds=float(sim.get_world_time())))
+            if tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id:
+                tool_grasp.desnap(force=True)
+            if pose:pose.restore();pose=None
+            knife.transformation=knife_rest
+            if not tool_grasp.is_grasped:restore_transport_hand()
         if decision_loop is not None:decision_loop.save(dispatcher)
         if writer:writer.close()
         write('events.json',events)

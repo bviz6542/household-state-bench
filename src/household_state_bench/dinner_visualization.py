@@ -299,6 +299,8 @@ class DinnerRecorder:
 
     def action(self, uid):
         if uid==1 and self.stir_pose_active():
+            if self.scenario_id=='dinner_preparation_v6'and self.flow.stirring_object:
+                return 'STIR after adding '+self.flow.stirring_object+' | right-hand ladle'
             return 'STIR soup | right-hand ladle in pot'
         if uid == 1 and self.flow.washing_object:
             return 'WASH ' + self.flow.washing_object
@@ -434,7 +436,8 @@ class DinnerRecorder:
         head=self.robot_controller=='frozen_mlp_head'
         current = dict(tick=int(tick), native_time_seconds=before, frame_id=self.frame_id,
             final_hold=bool(final_hold), robot_action=self.action(0), human_action=self.action(1),
-            captions=['Raised right-hand chop and human ladle stirring; semantic cooking.'if self.scenario_id=='dinner_preparation_v5'else'Static wash/chop, semantic preparation and cooking.',
+            captions=['Right-hand knife grip; stir after each ingredient; both partners transport.'if self.scenario_id=='dinner_preparation_v6'else
+                      'Raised right-hand chop and human ladle stirring; semantic cooking.'if self.scenario_id=='dinner_preparation_v5'else'Static wash/chop, semantic preparation and cooking.',
                       'Frozen Qwen27B robot choices; kinematic transport; no training.' if qwen else
                       'Frozen Qwen backbone + supervised action head; no text generation or online training.' if head else
                       'Scripted current-GT teacher; zero model requests; labels are not policy inputs.' if teacher else
@@ -442,6 +445,7 @@ class DinnerRecorder:
         image = compose_frame(capture, current, title='Dinner preparation | FROZEN QWEN27B' if qwen else
                             'Dinner preparation | FROZEN BACKBONE + SFT HEAD' if head else
                             'Dinner preparation | SCRIPTED TEACHER (NO MODEL)' if teacher else
+                            'Dinner preparation v6 | SCRIPTED REFERENCE'if self.scenario_id=='dinner_preparation_v6'else
                             'Dinner preparation v5 | SCRIPTED REFERENCE'if self.scenario_id=='dinner_preparation_v5'else'Dinner preparation | SCRIPTED REFERENCE')
         draw = ImageDraw.Draw(image)
         x, y, width, height = frame_layout()['status']
@@ -454,6 +458,8 @@ class DinnerRecorder:
             'Cooked: {} | pot delivered: {}'.format(self.flow.meal_ready, self.flow.meal_served),
             'One current native world; complete recording',
         ]
+        if self.scenario_id=='dinner_preparation_v6':
+            text.insert(4,'Stirred after adds: {}/{}'.format(len(self.flow.stirred_after_add),len(self.ingredients)))
         for line in text:
             if y + 27 > frame_layout()['status'][1] + height:
                 break
@@ -462,6 +468,8 @@ class DinnerRecorder:
         # Raw synchronized frames remain independent of all viewer annotations.
         sample = 'initial' if tick == 0 else ('wash' if self.flow.washing_object else
                  'chop' if self.flow.chopping_object else 'cooking' if self.flow.cooking else None)
+        if self.scenario_id=='dinner_preparation_v6'and self.stir_pose_active()and self.flow.stirring_object:
+            sample='stir_after_'+self.flow.stirring_object
         if sample and sample not in self.samples:
             self.save_raw_triplet(sample, capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id)
         metadata = dict(current, cameras=capture['cameras'], contains_demo_overlay=True, model_input=False)

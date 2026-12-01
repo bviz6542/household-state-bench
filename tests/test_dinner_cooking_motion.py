@@ -114,5 +114,15 @@ class NativeObservationDoubleTests(unittest.TestCase):
             self.assertFalse(obj.audit()['native_clock_matches_sample'])
         self.assertEqual(obj._sample,original)
 
+    def test_optional_explicit_grasp_manager_preserves_old_default(self):
+        obj,sim,helper=self.make_pose()
+        sim.agents_mgr[1].grasp_mgr.snap_idx=999
+        with patch.object(motion,'_legacy',return_value=helper),patch.dict('sys.modules',{'magnum':SimpleNamespace(Vector3=lambda x:tuple(x))}):
+            self.assertFalse(obj.audit()['ladle_grasped'])
+            obj.grasp_manager=SimpleNamespace(is_grasped=True,snap_idx=42,ee_index=1)
+            self.assertTrue(obj.audit()['ladle_grasped'])
+            obj.grasp_manager=None
+            self.assertFalse(obj.audit()['ladle_grasped'])
+
 
 if __name__=='__main__':unittest.main()

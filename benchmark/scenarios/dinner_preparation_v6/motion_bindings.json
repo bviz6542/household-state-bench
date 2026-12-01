@@ -1,0 +1,66 @@
+{
+  "schema": "dinner_preparation_v6_motion_bindings_v1",
+  "scenario_id": "dinner_preparation_v6",
+  "status": "DECLARED_PENDING_NATIVE_VALIDATION",
+  "bindings": [
+    {
+      "work": "WASH",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "set_two_hand_wash_pose"
+      ],
+      "behavior": "Existing two-hand held-food washing abstraction."
+    },
+    {
+      "work": "CHOP",
+      "source": "src/household_state_bench/dinner_cooking_motion_v6.py",
+      "proposed_symbols": [
+        "set_gripped_chop_pose"
+      ],
+      "behavior": "Food released onto supported board; left supporting hand, actual native right-hand knife grasp centered at handle, and small repeated chopping motion.",
+      "knife_is_goal_object": false,
+      "food_mesh_cutting": false,
+      "native_contact_force": false
+    },
+    {
+      "work": "STIR_AFTER_ADD",
+      "source": "src/household_state_bench/dinner_cooking_motion.py",
+      "proposed_symbols": [
+        "set_ladle_stir_pose"
+      ],
+      "behavior": "Reuse ladle motion after each actual add; five distinct evidence-gated4-second intervals, then release before other human work.",
+      "required_intervals": 5,
+      "seconds_per_interval": 4.0,
+      "fluid_dynamics": false
+    },
+    {
+      "work": "FINAL_STIR_COOK",
+      "source": "src/household_state_bench/dinner_cooking_motion.py",
+      "proposed_symbols": [
+        "create_ladle",
+        "set_ladle_stir_pose"
+      ],
+      "behavior": "Keep separate final25-second stirred cooking after the fifth intermediate stir is complete.",
+      "seconds": 25.0,
+      "overlaps_last_intermediate_stir": false,
+      "fluid_dynamics": false
+    },
+    {
+      "work": "SHARED_FRIDGE_AND_SETTINGS",
+      "source": "src/household_state_bench/native_dinner_reference.py",
+      "behavior": "Either actor may perform availability/ownership-gated fridge supply and cupboard setting transport; source closes after pick."
+    }
+  ],
+  "supporting_work_tools": [
+    "kitchen_knife",
+    "ladle"
+  ],
+  "work_tools_counted_in_goal_objects": false,
+  "new_native_pose_or_execution_validated": false,
+  "three_view_readability_validated": false,
+  "new_version_motion_registered": false,
+  "native_runs": 0,
+  "model_runs": 0,
+  "evidence": [],
+  "scope": "Declared authored visual work with native grasp/pose evidence requirements; v5 success does not validate v6 motion."
+}

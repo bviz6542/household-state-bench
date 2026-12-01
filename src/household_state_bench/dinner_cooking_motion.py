@@ -242,6 +242,7 @@ class LadleStirPose:
     surface_y: float=.095
     pot_radius: float=.15
     pot_height: float=.24
+    grasp_manager: object=field(default=None,repr=False)
     _last_time: float|None=field(default=None,init=False,repr=False)
     _last_hand: tuple|None=field(default=None,init=False,repr=False)
     _sample: dict=field(default_factory=dict,init=False,repr=False)
@@ -267,7 +268,7 @@ class LadleStirPose:
         inside=radial<=self.pot_radius-.015 and low>=-self.pot_height/2+.014 and high<=self.pot_height/2+.002
         right_target=_add(target,_hand_offset(self.actor_right))
         errors=[_norm(_sub(hands[0],self.left_target)),_norm(_sub(hands[1],right_target))]
-        gm=legacy._sim(self.env).agents_mgr[self.pose.uid].grasp_mgr
+        gm=self.grasp_manager if self.grasp_manager is not None else legacy._sim(self.env).agents_mgr[self.pose.uid].grasp_mgr
         grasped=bool(gm.is_grasped and gm.snap_idx==self.ladle.object_id)
         at_stove=math.hypot(*(_sub(_v3(self.pose.human.base_pos),_v3(self.pot.translation))[i]for i in(0,2)))<1.2
         dt=0. if self._last_time is None else now-self._last_time
@@ -300,7 +301,7 @@ class LadleStirPose:
         legacy=_legacy();result=deepcopy(self._sample)
         if not result:return result
         sim=legacy._sim(self.env);hands=tuple(_v3(v)for v in legacy._measure_hands(self.pose.human))
-        gm=sim.agents_mgr[self.pose.uid].grasp_mgr
+        gm=self.grasp_manager if self.grasp_manager is not None else sim.agents_mgr[self.pose.uid].grasp_mgr
         grasped=bool(gm.is_grasped and gm.snap_idx==self.ladle.object_id)
         grip_distance=_norm(_sub(_v3(self.ladle.translation),hands[1]))
         inverse=self.pot.transformation.inverted()
@@ -328,7 +329,8 @@ def _hand_offset(actor_right):
 
 
 def set_ladle_stir_pose(env,pot,ladle,native_time_seconds,*,human_uid=1,keyframes=4,
-                       period_seconds=STIR_PERIOD_SECONDS,soup_surface_y=.095,pot_radius=.15,pot_height=.24):
+                       period_seconds=STIR_PERIOD_SECONDS,soup_surface_y=.095,pot_radius=.15,pot_height=.24,
+                       grasp_manager=None):
     """Precompute native FK/IK arms once; caller snaps ladle after construction.
 
     Call while the human's native grasp manager is empty. Every keyframe uses
@@ -343,7 +345,8 @@ def set_ladle_stir_pose(env,pot,ladle,native_time_seconds,*,human_uid=1,keyframe
     now=float(native_time_seconds)
     if not math.isfinite(now)or now<0:raise ValueError('Actual nonnegative native time required')
     sim=legacy._sim(env);human=legacy._human(sim,human_uid)
-    if sim.agents_mgr[human_uid].grasp_mgr.is_grasped:
+    manager=grasp_manager if grasp_manager is not None else sim.agents_mgr[human_uid].grasp_mgr
+    if manager.is_grasped:
         raise RuntimeError('Ladle IK must be prepared before installing the native ladle grasp')
     origin=_v3(pot.translation)
     provisional=legacy.set_human_work_pose(env,_add(origin,(0.,soup_surface_y+.12,0.)),human_uid=human_uid,
@@ -368,7 +371,7 @@ def set_ladle_stir_pose(env,pot,ladle,native_time_seconds,*,human_uid=1,keyframe
         starts=tuple(int(human.sim_obj.get_link_joint_pos_offset(link))for link in human.sim_obj.get_link_ids()
             if int(human.sim_obj.get_link_num_joint_pos(link))==4)
         pose=LadleStirPose(env,first,pot,ladle,tuple(frames),starts,left,right,now,
-            period_seconds,soup_surface_y,pot_radius,pot_height)
+            period_seconds,soup_surface_y,pot_radius,pot_height,grasp_manager=grasp_manager)
         return pose.apply(now)
     except BaseException:
         if first is not None:first.restore()

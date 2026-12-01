@@ -22,7 +22,7 @@ def main():
     parser.add_argument('--wash-seconds', type=float, default=5.)
     parser.add_argument('--chop-seconds', type=float, default=4.)
     parser.add_argument('--cook-seconds', type=float, default=None)
-    parser.add_argument('--scenario-version',default='v4',choices=['v4','v5'])
+    parser.add_argument('--scenario-version',default='v4',choices=['v4','v5','v6'])
     parser.add_argument('--setup-only', action='store_true')
     parser.add_argument('--bird-camera', default='original', choices=['original', 'fixed_public_v1'],
                         help='Optional setup-time fixed camera selected using public geometry only')
@@ -34,10 +34,10 @@ def main():
     parser.add_argument('--teacher-perturbation',default='none',choices=['none','duplicate_first_supply_once'])
     args = parser.parse_args()
     if args.cook_seconds is None:
-        args.cook_seconds=25. if args.scenario_version=='v5' else 8.
+        args.cook_seconds=25. if args.scenario_version in('v5','v6') else 8.
     scenario_id='dinner_preparation_'+args.scenario_version
-    if args.scenario_version=='v5'and args.robot_controller!='scripted_reference':
-        raise ValueError('Dinner v5 currently supports native scripted references only; its model protocol is pending')
+    if args.scenario_version in('v5','v6')and args.robot_controller!='scripted_reference':
+        raise ValueError('Expanded Dinner currently supports native scripted references only; its model protocol is pending')
     if not all(math.isfinite(x) and x > 0 for x in (args.seconds,args.wash_seconds,args.chop_seconds,args.cook_seconds)):
         raise ValueError('Use finite positive native-time limits and authored durations')
     if args.robot_controller=='scripted_teacher'and(args.seconds!=500 or args.max_decisions!=64 or args.setup_only
@@ -94,6 +94,8 @@ def main():
         source_sha256=hashes, runtime=json.loads(Path(args.runtime).read_text()),
         asset_manifest_sha256=hashlib.sha256((Path(args.assets) / 'manifest.json').read_bytes()).hexdigest(),
         timings=dict(wash=args.wash_seconds, chop=args.chop_seconds, cook=args.cook_seconds, control_dt=.1),
+        v6_mechanics=None if args.scenario_version!='v6'else dict(stir_after_each_add_seconds=4.,
+            human_can_supply_ingredients=True,chop_uses_tool_grasp=True,tool_ee=1),
         setup_only=args.setup_only, bird_camera=args.bird_camera, stove_closeup_qa=args.stove_closeup_qa,
         max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,
         pid=os.getpid(), implementation='scripted_current_gt_teacher_no_model'if args.robot_controller=='scripted_teacher'else'scripted_kinematic_native_reference',

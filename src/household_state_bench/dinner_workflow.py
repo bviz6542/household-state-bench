@@ -52,6 +52,9 @@ class DinnerConfig:
     chop_seconds: float = 4.0
     cook_seconds: float = 8.0
     require_human_stir: bool = False
+    stir_after_each_add_seconds: float = 0.0
+    human_can_supply_ingredients: bool = False
+    chop_uses_tool_grasp: bool = False
 
     def __post_init__(self):
         keys = (*self.ingredients, *self.table_settings, self.meal_container)
@@ -59,7 +62,10 @@ class DinnerConfig:
         _need(len(keys) == len(set(keys)), "Unique object IDs required")
         for duration in (self.wash_seconds, self.chop_seconds, self.cook_seconds):
             _seconds(duration)
+        _seconds(self.stir_after_each_add_seconds, zero=True)
         _need(type(self.require_human_stir) is bool, "require_human_stir must be boolean")
+        _need(type(self.human_can_supply_ingredients) is bool, "human_can_supply_ingredients must be boolean")
+        _need(type(self.chop_uses_tool_grasp) is bool, "chop_uses_tool_grasp must be boolean")
 
 
 @dataclass(frozen=True)
@@ -95,15 +101,19 @@ class DinnerWorkflow:
         self.washing_object = self.chopping_object = None
         self.wash_elapsed_seconds = self.chop_elapsed_seconds = 0.0
         self.cook_elapsed_seconds, self.cooking = 0.0, False
+        self.stirring_object, self.stir_elapsed_seconds = None, 0.0
+        self.stirred_after_add = set()
         self.meal_ready = self.meal_served = False
         self.pending_transports = {}
         self._claims = {k: None for k in self.locations}
         self._held = {k: None for k in self.locations}
         self._containers = {}
         self._native_ids = None
+        self._chopping_tool_id, self._chop_tool_held = None, False
         self._next_transport, self._revision = 1, 0
         self._events, self._on_event = [], on_event
         self._work_observation = self._cook_observation = self._terminal = None
+        self._stir_observation = None
         self._ready_emitted = False
         self._last_human_kind = None
         self._last_choice = None
@@ -133,6 +143,16 @@ class DinnerWorkflow:
         _need(self._native_ids is not None, "Bind actual native task instance IDs first")
         _proof(evidence, {"object_id": key, "native_object_id": self._native_ids[key]}, ("same_id_verified",))
 
+    def bind_chopping_tool(self, native_id):
+        """Bind one actual knife outside the task-object/native goal ID set."""
+        _need(self.config.chop_uses_tool_grasp and self._native_ids is not None,
+              "Enable tool-grasp chopping and bind task IDs first")
+        _need(self._chopping_tool_id is None and not self.pending_transports and self._active_work() is None,
+              "Bind immutable chopping tool once before execution")
+        _need(type(native_id) is int and native_id >= 0 and native_id not in self._native_ids.values(),
+              "Distinct nonnegative native chopping-tool ID required")
+        self._chopping_tool_id = native_id
+
     def _check_locations(self, values):
         _need(all(k in self.locations and (v is None or isinstance(v, str) and v) for k, v in values.items()),
               "Known object and nonempty station/None required")
@@ -145,6 +165,7 @@ class DinnerWorkflow:
                 self.locations[key] = value
                 if value != "pot":
                     self.added.discard(key)
+                    self.stirred_after_add.discard(key)
                 self._change()
         self._validate_active_work()
 
@@ -154,6 +175,7 @@ class DinnerWorkflow:
     def _busy_actor(self, actor):
         return any(t.actor == actor for t in self.pending_transports.values()) or (
             actor == "human" and (self.washing_object is not None or self.chopping_object is not None
+                                   or self.stirring_object is not None or self._chop_tool_held
                                    or self.config.require_human_stir and self.cooking))
 
     def start_transport(self, actor, object_id, destination):
@@ -168,7 +190,9 @@ class DinnerWorkflow:
         if object_id in self.config.ingredients:
             _need(object_id not in self.added, "Consumed ingredient is not a fresh transport candidate")
             _need((actor == "robot" and destination == "input_counter") or
-                  (actor == "human" and destination in ("sink", "chopping_board", "pot")), "Ingredient transport role/destination differs")
+                  (actor == "human" and destination in ("sink", "chopping_board", "pot")) or
+                  (actor == "human" and self.config.human_can_supply_ingredients and destination == "input_counter"
+                   and self.locations[object_id] in ("fridge", "held_human")), "Ingredient transport role/destination differs")
             if destination in ("chopping_board", "pot"):
                 _need(object_id in self.washed, "Wash before board/add")
             if destination == "pot":
@@ -239,11 +263,15 @@ class DinnerWorkflow:
                 self._last_human_kind = "TRANSPORT_UNCLAIMED_SETTING"
             elif actor == "human" and transfer.destination == "pot":
                 self._last_human_kind = "ADD_PREPARED"
+            elif actor == "human" and key in self.config.ingredients and transfer.destination == "input_counter":
+                self._last_human_kind = "SUPPLY_INGREDIENT"
         del self.pending_transports[transport_id]
         self._claims[key] = None
         self._change()
         self._emit("transport_finished", **asdict(transfer), succeeded=bool(succeeded), actual_location=self.locations[key])
         self._validate_active_work()
+        if succeeded and key in self.config.ingredients and transfer.destination == "pot" and self.config.stir_after_each_add_seconds > 0:
+            self._start_stir(key)
 
     def claim_container(self, container, actor):
         _need(container in ("fridge", "storage", "cupboard") and actor in ("robot", "human"), "Known source container/actor required")
@@ -275,6 +303,10 @@ class DinnerWorkflow:
             if self._busy_object(key) or self._held[key] not in (None, "human") or held not in (None, key) or key in self.added:
                 continue
             location = self.locations[key]
+            if location == "fridge" and self.config.human_can_supply_ingredients:
+                if self._containers.get("fridge") in (None, "human"):
+                    actions.append(dict(kind="SUPPLY_INGREDIENT", object_id=key, destination="input_counter"))
+                continue
             if location is None or location == "fridge":
                 continue
             if key in self.washed and key in self.chopped:
@@ -302,6 +334,15 @@ class DinnerWorkflow:
             setting = "TRANSPORT_UNCLAIMED_SETTING"
             middle = ["CHOP_WASHED", "WASH_AVAILABLE", setting] if self._last_human_kind == setting else [setting, "CHOP_WASHED", "WASH_AVAILABLE"]
             priority = ["ADD_PREPARED"] + middle
+        if self.config.human_can_supply_ingredients:
+            # Preserve policy03's processing/setting alternation whenever work
+            # has arrived. If no food can be processed, fetch a missing food
+            # before spending the entire gap carrying table settings.
+            processing = any(a["kind"] in ("ADD_PREPARED", "CHOP_WASHED", "WASH_AVAILABLE") for a in actions)
+            if self._policy != "private_dinner_priority_03" or not processing:
+                priority.insert(priority.index("TRANSPORT_UNCLAIMED_SETTING"), "SUPPLY_INGREDIENT")
+            else:
+                priority.append("SUPPLY_INGREDIENT")
         ingredients = list(ingredients) + [k for k in self.config.ingredients if k not in ingredients]
         settings = list(self.config.table_settings)
         if self._policy == "private_dinner_priority_03":
@@ -313,6 +354,8 @@ class DinnerWorkflow:
     def _start_work(self, kind, key):
         station = "sink" if kind == "wash" else "chopping_board"
         _need(self.locations[key] == station and self._held[key] in (None, "human") and not self._busy_object(key), "Work item unavailable at its station")
+        if kind == "chop" and self.config.chop_uses_tool_grasp:
+            _need(self._chopping_tool_id is not None, "Bind chopping tool before v6 chopping")
         self._claims[key] = {"actor": "human", "kind": kind}
         if kind == "wash":
             self.washing_object, self.wash_elapsed_seconds = key, 0.0
@@ -324,9 +367,53 @@ class DinnerWorkflow:
                    duration_seconds=self.config.wash_seconds if kind == "wash" else self.config.chop_seconds,
                    visual="two_hand_sink_work_pose" if kind == "wash" else "left_food_right_knife_static_pose")
 
+    def ack_chop_tool_grasp(self, native_evidence):
+        """Confirm food release onto the board and actual ownership of the knife."""
+        key = self.chopping_object
+        _need(self.config.chop_uses_tool_grasp and key is not None and self._chopping_tool_id is not None,
+              "No active tool-grasp chopping work")
+        _need(not self._chop_tool_held and self._held[key] == "human", "Matching held food before tool-grasp transition required")
+        self._native(key, native_evidence)
+        _proof(native_evidence, {"actor": "human", "station": "chopping_board", "tool_native_object_id": self._chopping_tool_id},
+               ("food_released", "food_supported", "at_station", "tool_grasp_verified", "human_holds_tool"))
+        self._held[key], self._chop_tool_held = None, True
+        self._work_observation = None
+        self._change()
+        self._emit("chop_tool_grasp_acknowledged", actor="human", object_id=key,
+                   native_object_id=self._native_ids[key], tool_native_object_id=self._chopping_tool_id)
+
+    def _start_stir(self, key):
+        _need(self.stirring_object is None and not self._busy_actor("human") and key in self.added
+              and self.locations[key] == "pot", "Released prepared ingredient required before per-add stirring")
+        self.stirring_object, self.stir_elapsed_seconds = key, 0.0
+        self.stirred_after_add.discard(key)
+        self._stir_observation = None
+        self._change()
+        self._emit("stir_started", actor="human", object_id=key, pot_id=self.config.meal_container,
+                   duration_seconds=self.config.stir_after_each_add_seconds, visual="right_hand_ladle_stir_pose")
+
+    def observe_stir(self, native_evidence):
+        """One fresh native packet for the short stir immediately after an add.
+
+        ``ingredients_retained`` attests all currently added ingredients, not
+        recipe ingredients that have yet to enter the pot. Native geometry and
+        grasp measurements remain the adapter's responsibility.
+        """
+        key = self.stirring_object
+        _need(key is not None, "No active per-add stir")
+        self._native(key, native_evidence)
+        _proof(native_evidence, {"pot_id": self.config.meal_container,
+                               "pot_native_object_id": self._native_ids[self.config.meal_container]})
+        self._stir_observation = deepcopy(native_evidence)
+
+    def _per_add_stirs_complete(self):
+        return (self.config.stir_after_each_add_seconds == 0 or
+                self.stirring_object is None and all(k in self.stirred_after_add for k in self.config.ingredients))
+
     def _settle(self):
         self._validate_active_work()
-        if not self.meal_ready and not self.cooking and self._pot_complete() and self.locations[self.config.meal_container] == "pot":
+        if (not self.meal_ready and not self.cooking and self._pot_complete() and self._per_add_stirs_complete()
+                and self.locations[self.config.meal_container] == "pot"):
             self.cooking, self.cook_elapsed_seconds = True, 0.0
             self._change()
             fields = dict(duration_seconds=self.config.cook_seconds)
@@ -357,6 +444,8 @@ class DinnerWorkflow:
         _need(work is not None, "No active human work to observe")
         self._native(work[1], native_evidence)
         _proof(native_evidence, {"actor": "human", "station": work[2]})
+        if work[0] == "chop" and self.config.chop_uses_tool_grasp:
+            _proof(native_evidence, {"tool_native_object_id": self._chopping_tool_id})
         self._work_observation = deepcopy(native_evidence)
 
     def observe_cooking(self, native_evidence):
@@ -383,9 +472,16 @@ class DinnerWorkflow:
         _need(self.work_ready is not None, "Observed work duration not reached")
         kind, key, station, _, _ = work
         self._native(key, native_evidence)
-        _proof(native_evidence, {"kind": kind, "actor": "human", "station": station},
-               ("pose_valid", "work_motion_verified", "human_released", "supported", "at_station"))
-        _need(self._held[key] == "human", "Human grasp evidence required for completed work")
+        tool_chop = kind == "chop" and self.config.chop_uses_tool_grasp
+        if tool_chop:
+            _proof(native_evidence, {"kind": kind, "actor": "human", "station": station,
+                                   "tool_native_object_id": self._chopping_tool_id},
+                   ("pose_valid", "work_motion_verified", "food_released", "food_supported", "at_station", "tool_released", "hands_free"))
+            _need(self._held[key] is None and self._chop_tool_held, "Acknowledged food-to-knife transition required")
+        else:
+            _proof(native_evidence, {"kind": kind, "actor": "human", "station": station},
+                   ("pose_valid", "work_motion_verified", "human_released", "supported", "at_station"))
+            _need(self._held[key] == "human", "Human grasp evidence required for completed work")
         if kind == "wash":
             _proof(native_evidence, {}, ("native_clean_state",))
             self.washed.add(key)
@@ -393,6 +489,7 @@ class DinnerWorkflow:
         else:
             self.chopped.add(key)
             self.chopping_object, self.chop_elapsed_seconds = None, 0.0
+            self._chop_tool_held = False
         self._held[key], self._claims[key] = None, None
         self._work_observation, self._ready_emitted = None, False
         self._last_human_kind = "WASH_AVAILABLE" if kind == "wash" else "CHOP_WASHED"
@@ -407,8 +504,17 @@ class DinnerWorkflow:
             self.washing_object = self.chopping_object = None
             self.wash_elapsed_seconds = self.chop_elapsed_seconds = 0.0
             self._work_observation, self._ready_emitted = None, False
+            self._chop_tool_held = False
             self._change()
             self._emit(kind + "_cancelled", actor="human", object_id=key, reason="work_station_changed")
+        key = self.stirring_object
+        if key is not None and (key not in self.added or self.locations[key] != "pot"
+                                or self.locations[self.config.meal_container] != "pot"):
+            self.stirring_object, self.stir_elapsed_seconds = None, 0.0
+            self._stir_observation = None
+            self._change()
+            self._emit("stir_cancelled", actor="human", object_id=key, pot_id=self.config.meal_container,
+                       reason="added_ingredient_or_pot_membership_changed")
         if (self.cooking or self.meal_ready) and not self._pot_complete():
             self.cooking = self.meal_ready = self.meal_served = False
             self.cook_elapsed_seconds = 0.0
@@ -420,11 +526,13 @@ class DinnerWorkflow:
         dt = _seconds(dt_seconds, zero=True)
         self._settle()
         if evidence is not None:
-            _need(isinstance(evidence, dict) and set(evidence) <= {"work", "cooking"}, "tick evidence uses work/cooking packets")
+            _need(isinstance(evidence, dict) and set(evidence) <= {"work", "cooking", "stir"}, "tick evidence uses work/cooking/stir packets")
             if "work" in evidence:
                 self.observe_work(evidence["work"])
             if "cooking" in evidence:
                 self.observe_cooking(evidence["cooking"])
+            if "stir" in evidence:
+                self.observe_stir(evidence["stir"])
         if dt == 0:
             return
         self.time_seconds += dt
@@ -432,8 +540,13 @@ class DinnerWorkflow:
         work = self._active_work()
         if work:
             e = self._work_observation
-            valid = (isinstance(e, dict) and self._held[work[1]] == "human"
-                     and all(e.get(k) is True for k in ("pose_valid", "at_station", "human_holds", "same_id_verified")))
+            if work[0] == "chop" and self.config.chop_uses_tool_grasp:
+                valid = (isinstance(e, dict) and self._held[work[1]] is None and self._chop_tool_held
+                         and all(e.get(k) is True for k in ("pose_valid", "at_station", "food_released", "food_supported",
+                                                           "tool_grasp_verified", "human_holds_tool", "same_id_verified")))
+            else:
+                valid = (isinstance(e, dict) and self._held[work[1]] == "human"
+                         and all(e.get(k) is True for k in ("pose_valid", "at_station", "human_holds", "same_id_verified")))
             if valid:
                 if work[0] == "wash":
                     self.wash_elapsed_seconds = min(work[4], work[3] + dt)
@@ -450,6 +563,24 @@ class DinnerWorkflow:
             if self.work_ready and not self._ready_emitted:
                 self._ready_emitted = True
                 self._emit(work[0] + "_ready", actor="human", object_id=work[1])
+        if self.stirring_object is not None:
+            e = self._stir_observation
+            valid = (isinstance(e, dict) and all(e.get(k) is True for k in
+                     ("on_stove", "ingredients_retained", *STIR_EVIDENCE_FIELDS)))
+            if valid:
+                self.stir_elapsed_seconds = min(self.config.stir_after_each_add_seconds, self.stir_elapsed_seconds + dt)
+                if self.stir_elapsed_seconds + 1e-9 >= self.config.stir_after_each_add_seconds:
+                    key = self.stirring_object
+                    self.stirred_after_add.add(key)
+                    self.stirring_object = None
+                    self._change()
+                    self._emit("stir_finished", actor="human", object_id=key, pot_id=self.config.meal_container,
+                               elapsed_seconds=self.stir_elapsed_seconds)
+            else:
+                self.stir_elapsed_seconds = 0.0
+                self._emit("stir_blocked", actor="human", object_id=self.stirring_object,
+                           reason="fresh_native_pot_membership_or_human_stir_evidence_missing_or_invalid")
+            self._stir_observation = None
         if self.cooking:
             e = self._cook_observation
             valid = (e and all(e.get(k) is True for k in ("on_stove", "ingredients_retained"))
@@ -489,10 +620,10 @@ class DinnerWorkflow:
 
     @property
     def semantic_complete(self):
-        return (self._pot_complete() and self.meal_ready and self.meal_served
+        return (self._pot_complete() and self._per_add_stirs_complete() and self.meal_ready and self.meal_served
                 and all(self.locations[k] == "dining_table" for k in (*self.config.table_settings, self.config.meal_container))
                 and not self.pending_transports and self._active_work() is None
-                and not any(self._claims.values()) and not any(self._held.values()) and not self._containers)
+                and not any(self._claims.values()) and not any(self._held.values()) and not self._containers and not self._chop_tool_held)
 
     def observe_terminal(self, native_evidence):
         """Accept a current adapter audit; returns false for unmet native goals."""
@@ -523,13 +654,19 @@ class DinnerWorkflow:
         self._emit("human_wait_observed", duration_seconds=dt, reason=str(reason))
 
     def snapshot(self):
-        return dict(runner_only=True, time_seconds=self.time_seconds, locations=dict(self.locations),
+        result = dict(runner_only=True, time_seconds=self.time_seconds, locations=dict(self.locations),
             washed=sorted(self.washed), chopped=sorted(self.chopped), added=sorted(self.added),
             washing_object=self.washing_object, wash_elapsed_seconds=self.wash_elapsed_seconds,
             chopping_object=self.chopping_object, chop_elapsed_seconds=self.chop_elapsed_seconds,
             cooking=self.cooking, cook_elapsed_seconds=self.cook_elapsed_seconds, meal_ready=self.meal_ready,
             meal_served=self.meal_served, pending_transports=[asdict(t) for t in self.pending_transports.values()],
             robot_tasks=self.robot_tasks(), work_ready=self.work_ready, semantic_complete=self.semantic_complete, success=self.success)
+        if self.config.stir_after_each_add_seconds > 0:
+            result.update(stirring_object=self.stirring_object, stir_elapsed_seconds=self.stir_elapsed_seconds,
+                          stirred_after_add=sorted(self.stirred_after_add))
+        if self.config.chop_uses_tool_grasp:
+            result.update(chopping_tool_native_id=self._chopping_tool_id, chopping_tool_held=self._chop_tool_held)
+        return result
 
     def private_audit_log(self):
         return dict(selected_private_policy=self._policy, events=deepcopy(self._events),

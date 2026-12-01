@@ -1,0 +1,48 @@
+{
+  "schema": "dinner_preparation_v6_asset_manifest_v1",
+  "scenario_id": "dinner_preparation_v6",
+  "status": "REUSED_V5_ASSET_DECLARATIONS_V6_NATIVE_PENDING",
+  "reused_asset_manifest": "../dinner_preparation_v5/external_asset_manifest.json",
+  "source_geometry_module": "src/household_state_bench/dinner_recipe_v5.py",
+  "task_settings_module": "src/household_state_bench/dinner_recipe_v6.py",
+  "new_food_assets": false,
+  "ingredient_quantity_changed": false,
+  "ingredient_ids": [
+    "tomato_a",
+    "tomato_b",
+    "potato",
+    "carrot",
+    "onion"
+  ],
+  "reused_external_templates": [
+    "tomato",
+    "potato",
+    "bread",
+    "plate",
+    "spoon"
+  ],
+  "reused_procedural_ingredients": [
+    "carrot",
+    "onion"
+  ],
+  "reused_payload_root": "assets/payloads/dinner_preparation_v5/files",
+  "reused_geometry_native_receipts_identify_source_version": "dinner_preparation_v5",
+  "native_v5_evidence_transferred_to_v6": false,
+  "source_collision_margin_m": 0.002,
+  "source_grid_reused": true,
+  "prepared_mesh_dimensions_unchanged": true,
+  "supporting_work_props": [
+    "cutting_board",
+    "kitchen_knife",
+    "ladle"
+  ],
+  "goal_task_instances": 13,
+  "goal_dining_instances": 8,
+  "work_tools_excluded_from_goal_object_count": true,
+  "terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
+  "no_new_redistribution_of_external_meshes": true,
+  "native_layout_validated": false,
+  "native_grasp_motion_validated": false,
+  "native_runs": 0,
+  "model_runs": 0
+}

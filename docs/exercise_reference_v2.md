@@ -39,3 +39,10 @@ runtime failure is preserved, including partial-constructor0tick clip when the
 owned native world can be captured. Failure/short clips are not full references.
 Still pending: independent source review, fresh paired plan/runtime/parent,
 actual layout/FK/native run, decoder/alignment and current terminal audit.
+
+The r2 isolated root is `task_worktrees/exercise-reference-v2-r2`. Its task-local
+`InstalledManagersV2` compares complete normalized CodeType contents rather than
+marshal's reference/intern encoding. File, module, class, method and globals
+identity gates remain. Each actual method records filename, flags, lines/tables,
+bytecode, recursively typed constants/names and any differences before refusal.
+Old6415 code, the failed105010000case and its raw files remain unchanged.

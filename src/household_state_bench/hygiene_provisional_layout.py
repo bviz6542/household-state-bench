@@ -133,6 +133,17 @@ def overlap_rows(objects):
     return result
 
 
+def validate_source_review(report, pins):
+    if (report.get('status') != 'PASS' or report.get('scope') != 'hygiene_provisional_layout_source_and_input_gates'
+            or report.get('source_sha256') != {k:pins[k] for k in PYTHON_CLOSURE}
+            or report.get('selected_data_sha256') != {k:pins[k] for k in DATA_FILES}):
+        raise ValueError('Exact independent source and selected-data review missing')
+
+
+def floor_snap_record(point, snap):
+    return dict(requested=list(point), snapped=list(snap))
+
+
 def preflight(repo, plan_path, expected):
     """Exact CPU file gates only. A draft with seed/runtime/output None cannot run."""
     repo = Path(repo).resolve()
@@ -163,9 +174,7 @@ def preflight(repo, plan_path, expected):
             raise ValueError('Review raw bytes differ: '+field)
         report = read(row['path'])
         if field == 'source_review':
-            if (report.get('status') != 'PASS' or report.get('scope') != 'hygiene_provisional_layout_source_and_input_gates'
-                    or report.get('source_sha256') != {k:pins[k] for k in PYTHON_CLOSURE}):
-                raise ValueError('Exact independent source review missing')
+            validate_source_review(report, pins)
         elif field == 'layout_review':
             if (row['sha256'] != LAYOUT_REVIEW_SHA or report.get('status') != 'PASS_DESIGN_ONLY'
                     or report.get('schema') != 'hygiene_layout_candidate_v2_independent_design_review'
@@ -370,7 +379,7 @@ def run_layout(repo, p, runtime, source, rows, layout, out, report):
                 point[1] = height+row['offset_m'][1]
             elif row['height_mode'] == 'floor':
                 snap = list(sim.pathfinder.snap_point(mn.Vector3(point)))
-                report['floor_snap'] = dict(requested=point, snapped=snap); save()
+                report['floor_snap'] = floor_snap_record(point, snap); save()
                 if not all(math.isfinite(v) for v in snap): raise Unsupported('Declared floor point has nonfinite snap')
                 if math.hypot(snap[0]-point[0],snap[2]-point[2]) > .04: raise Unsupported('Declared floor point off navmesh; no search')
                 height = snap[1]; point[1] = height+row['offset_m'][1]

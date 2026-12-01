@@ -17,6 +17,31 @@ def candidate(matrix):
 
 
 class ProvisionalInitialLayout(unittest.TestCase):
+    def test_changed_selected_data_rejected_even_when_file_and_plan_agree(self):
+        pins={key:'0'*64 for key in h.PYTHON_CLOSURE | h.DATA_FILES}
+        review=dict(status='PASS',scope='hygiene_provisional_layout_source_and_input_gates',
+            source_sha256={key:pins[key] for key in h.PYTHON_CLOSURE},
+            selected_data_sha256={key:pins[key] for key in h.DATA_FILES})
+        h.validate_source_review(review,pins)
+        root=Path(__file__).resolve().parents[1]
+        folder=root/'build'/('hygiene_data_map_cpu_'+uuid.uuid4().hex);folder.mkdir(parents=True)
+        try:
+            replacement=folder/'asset_manifest.json'
+            replacement.write_text('{"replacement":"synthetic current file"}',encoding='utf-8')
+            changed=dict(pins);changed['assets/after_work_hygiene_v1.json']=h.sha(replacement)
+            self.assertEqual(changed['assets/after_work_hygiene_v1.json'],h.sha(replacement))
+            with self.assertRaises(ValueError):h.validate_source_review(review,changed)
+        finally:
+            replacement.unlink();folder.rmdir()
+
+    def test_floor_snap_record_preserves_original_request_after_target_mutation(self):
+        point=[1.,.4064,2.];snap=[1.,.1775,2.]
+        raw=h.floor_snap_record(point,snap)
+        point[1]=snap[1]+.002
+        snap[0]=99.
+        self.assertEqual(raw['requested'],[1.,.4064,2.])
+        self.assertEqual(raw['snapped'],[1.,.1775,2.])
+
     def test_one_authored_source_pose_accounts_for_body_mapping(self):
         A = h.source_pose([[-.0175,0,-.0175],[.1125,.2025,.0175]], [0,1,0,0], [.2225,.002,0])
         self.assertAlmostEqual(A[0][3], .27)

@@ -1,0 +1,24 @@
+{
+  "kind": "NEW_CPU_POSTHOC_PROVISIONAL_CANDIDATE_DIAGNOSIS",
+  "created_utc": "2026-12-01T00:10:42.186895+00:00",
+  "input_sha256": "0aa2cae2c615cab93095523bbba3f9ba08265eeb329196b9e244c2c438fa5f73",
+  "input_actual_archive_sha256": "1905b1f846179f260e62864ee7a23400099eedcef3759e68d4b05cab0cb29763",
+  "input_actual_seed": 104700002,
+  "source_peer_sha256": "33e46295b3d5c323f32828cf83150fa918cb746eae6c29dfc75026d5888e1c33",
+  "runtime_source_sha256": {
+    "src/household_state_bench/native_visual_candidate_v1.py": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+  },
+  "mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+  "candidate_sha256": "4d4f6de6f7e0cb68e7b1623e492e3dc0fe45fdb5bef7a57971b3179bf526aacc",
+  "output_status": "PROVISIONAL_BOUNDS_CONSISTENT_CANDIDATE",
+  "old_negative_result_relabelled": false,
+  "old_consistency_audit_repeated": false,
+  "new_helper_applications": 1,
+  "SDK_Env_model_or_native_calls": 0,
+  "sample_or_optimizer_calls": 0,
+  "execution_or_action_authority": false,
+  "scope": "A new CPU geometry diagnostic on stored raw ranges, not replayed simulation/forward, not a frame/grasp/readiness result."
+}

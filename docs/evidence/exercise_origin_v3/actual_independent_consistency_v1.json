@@ -1,0 +1,291 @@
+{
+  "schema": "exercise_origin_v3_actual_independent_consistency_v1",
+  "status": "EVIDENCE_CONSISTENT_UNSUPPORTED_FRAME_BINDING",
+  "reviewed_utc": "2026-11-30T23:40:30.306667+00:00",
+  "scope": "One new completed negative origin-v3 attempt: selected raw/control/source linkage and observed API boundary only. No new framework or native/old-audit repetition.",
+  "raw_result_status": "UNSUPPORTED_FRAME_BINDING",
+  "measurement_status": "API_METADATA_UNSUPPORTED",
+  "FRAME_BOUND": false,
+  "native_ready": false,
+  "run": {
+    "parent_pid": 3834485,
+    "native_pid": 3834486,
+    "seed": 104700002,
+    "seed_disposition": "CONSUMED by observed Env initialization/reset; not reusable",
+    "actual_native_returncode": 0,
+    "manual_invocation_once": true,
+    "plan_sha256": "0ef464629f7d831eca79c51ee3fe160385a2fc137ef707a58571289e61f28583",
+    "operator_sha256": "5e7f4b3d3e0a269173cfe6a20f9cc9075beec046faf6eccf7a5061795e45723d",
+    "frozen_plan_review_sha256": "1a91a6b7a7bbcda213befbd751cf6e031ad73711d212582b952f1d1f5c5cf9cf",
+    "environment_constructor_calls": 1,
+    "environment_constructor_returned": true,
+    "interface_reset_completed": true,
+    "world_before": 0.0,
+    "world_after": 0.0,
+    "explicit_steps": 0,
+    "grasp_or_motor_commands": 0,
+    "pose_COM_scale_or_motion_type_edits": 0,
+    "model_calls": 0
+  },
+  "observed_boundary": {
+    "attempted_template": "barbell",
+    "native_object_id": 372,
+    "actual_class": {
+      "module": "habitat_sim._ext.habitat_sim_bindings",
+      "qualname": "ManagedBulletRigidObject",
+      "mro": [
+        "habitat_sim._ext.habitat_sim_bindings.ManagedBulletRigidObject",
+        "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject",
+        "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_RigidBaseWrapper",
+        "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_PhysicsObjectWrapper",
+        "pybind11_builtins.pybind11_object",
+        "builtins.object"
+      ]
+    },
+    "collection_mode": "LIVE_SDK_CLASS_DESCRIPTOR_BOUND",
+    "collection_errors": [],
+    "SceneNode_count": 15,
+    "all15_parent_chains_reach_root": true,
+    "live_SceneNode_descriptor_identity_count": 5,
+    "body_world_rows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "root_world_rows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "body_from_root_rows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "root_from_body_rows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "unsupported_range_reads": 32,
+    "range_endpoints_numeric_and_saved": true,
+    "range_error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")",
+    "root_cumulative_range": {
+      "available": false,
+      "classification": "UNSUPPORTED",
+      "min": [
+        -1.100000023841858,
+        0.0,
+        -0.22500012814998627
+      ],
+      "max": [
+        1.100000023841858,
+        0.44999998807907104,
+        0.22500012814998627
+      ],
+      "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+    },
+    "failure": "ValueError('Actual finite nonempty root-local cumulative bounds required')",
+    "candidates": [],
+    "rejected_candidates": [],
+    "live_frame_capability": false
+  },
+  "interpretation": [
+    "The new exact Base/Bullet object class path progressed through actual object fields into a live SDK-class/descriptor-bound observation of fifteen SceneNodes. Body/root/world transform rows are actual saved observations; this is narrower than an accepted authored-mesh-to-body frame mapping.",
+    "Every root/node mesh_bb and cumulative_bb read saved numeric min/max first, then failed the required is_empty getter because installed _magnum.Range3D exposes no such attribute in this execution. All32 range classifications stayed UNSUPPORTED.",
+    "The unsupported root cumulative range triggered API_METADATA_UNSUPPORTED before candidate enumeration. Empty candidate/rejection lists therefore do not demonstrate zero geometric matches or impossible geometry.",
+    "The outer UNSUPPORTED_FRAME_BINDING negative result is preserved. Actual native returncode0 records normal completion of this negative diagnostic procedure, not FRAME_BOUND, task, anchor or layout success.",
+    "Missing SceneNode.id was also recorded diagnostically; it is not the reported stop boundary. No new fallback emptiness rule or geometric fix is inferred from numeric endpoints alone."
+  ],
+  "preservation": {
+    "barbell_removed": true,
+    "template_attributes_before_after_equal": true,
+    "remaining_templates": {
+      "yoga_block": "NOT_ATTEMPTED",
+      "yoga_mat": "NOT_ATTEMPTED",
+      "hand_towel": "NOT_ATTEMPTED"
+    },
+    "owned_environment_closed": true,
+    "parent_absent_at_postcheck": true,
+    "native_absent_at_postcheck": true,
+    "global_flock_at_postcheck": "AVAILABLE",
+    "signals": 0,
+    "retries": 0
+  },
+  "actual_source_sha256": {
+    "scripts/probe_exercise_template_frames_v2.py": "c2caa9157cd559aad8bd346e04b1cdbaf5d11657c06172b90b102710491898ff",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125"
+  },
+  "loaded_repository_module_SHA_map": {
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125"
+  },
+  "raw_links": {
+    "outputs/operator_records/exercise_origin_v3/prospective_plan.json": {
+      "sha256": "0ef464629f7d831eca79c51ee3fe160385a2fc137ef707a58571289e61f28583",
+      "bytes": 7247
+    },
+    "outputs/operator_records/exercise_origin_v3/manual_parent.py": {
+      "sha256": "5e7f4b3d3e0a269173cfe6a20f9cc9075beec046faf6eccf7a5061795e45723d",
+      "bytes": 3514
+    },
+    "outputs/operator_records/exercise_origin_v3/independent_frozen_plan_review_v1.json": {
+      "sha256": "1a91a6b7a7bbcda213befbd751cf6e031ad73711d212582b952f1d1f5c5cf9cf",
+      "bytes": 10349
+    },
+    "outputs/operator_records/exercise_origin_v3/independent_parent_source_review_v1.json": {
+      "sha256": "3171d1fa2681401231305c879f109d9d4f3abf75b9a9a1a0a807fc0c25ed3d30",
+      "bytes": 3316
+    },
+    "outputs/operator_records/exercise_origin_v3/manual_invocation.json": {
+      "sha256": "588a6dc95643774ce39ecfa5d4996f406a87e59482f973a7d13f41a7e43b684b",
+      "bytes": 543
+    },
+    "outputs/operator_records/exercise_origin_v3/launch.json": {
+      "sha256": "f73c81e5e3b656113678c5eb226db8c7ea62751b2f9c7a7a1df3f79c2d230051",
+      "bytes": 1276
+    },
+    "outputs/operator_records/exercise_origin_v3/owned_exit.json": {
+      "sha256": "d1cefaf0134529455f4cbc46a6b7b38f8ec53b2a6a27db40432161e48d9956a3",
+      "bytes": 138
+    },
+    "outputs/operator_records/exercise_origin_v3/parent_native_exit_observation.json": {
+      "sha256": "c46fc700f5aacd07a11dcb44401c78ce4f37a92e1d7846d775f616aa559424d5",
+      "bytes": 173
+    },
+    "outputs/operator_records/exercise_origin_v3/native.log": {
+      "sha256": "7c63811f68387accb5dab52c34fb450f758fde5813b3cfed68620f4ef8c26825",
+      "bytes": 701
+    },
+    "outputs/operator_records/exercise_origin_v3/operator_parent.log": {
+      "sha256": "780f1dc8efbb6afeecc9ac00a4b12c8cda9ea9cb9e831291ac0c97c90b99142f",
+      "bytes": 27
+    },
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v3/plan.json": {
+      "sha256": "0ef464629f7d831eca79c51ee3fe160385a2fc137ef707a58571289e61f28583",
+      "bytes": 7247
+    },
+    "task_worktrees/exercise-reference/outputs/exercise_template_origin_v3/result.json": {
+      "sha256": "0aa2cae2c615cab93095523bbba3f9ba08265eeb329196b9e244c2c438fa5f73",
+      "bytes": 78853
+    }
+  },
+  "transport": {
+    "receipt_path": "build/exercise_origin_v3_operator_v1/actual_PC_verification.json",
+    "receipt_sha256": "24b2b6fc335a75009aeae2c1e089c665a96d71228bbb07679fd58d832cfc35fc",
+    "archive_sha256": "1905b1f846179f260e62864ee7a23400099eedcef3759e68d4b05cab0cb29763",
+    "archive_bytes": 7790922,
+    "payload_files": 49,
+    "ROOT_CRC_all49SHA_PASS_reused": true,
+    "CRC_or_full_archive_verification_repeated": false
+  },
+  "independent_secondary_read": {
+    "agent": "exercise_input_gate_review",
+    "status": "NO_NEW_RESULT_CONTRADICTION",
+    "scope": "New result range/node/cleanup fields only, no imports/tests/SDK/native/SSH."
+  },
+  "limits": [
+    "This note rehashes selected new control/raw/source links against the already verified new manifest. It does not repeat old descriptor metadata, source tests, origin-v1/v2 actual audits or whole-archive transport checks.",
+    "Native descriptors/modules were not imported or queried by this CPU review. The observed Range3D compatibility gap is recorded without editing source, probing fallback APIs, rerunning the consumed seed or relabeling the negative result.",
+    "Raw transforms and endpoints do not independently establish accepted drawable geometry, a unique source-mesh frame M, actionable anchors, collision/support/reach feasibility or reference readiness.",
+    "PID absence and lock availability are linked actual ROOT observations at their recorded post-exit time, not a new remote process scan or continuous lock monitor.",
+    "The dedicated permanent seed-ledger record is not among these49 exported payloads; seed consumption is evidenced here by the actual result seed plus successful Env initialization/reset."
+  ],
+  "activity": {
+    "new_tests": 0,
+    "old_audits_repeated": 0,
+    "SDK_native_model_GPU_SSH_runs": 0,
+    "source_or_raw_edits": 0,
+    "new_seed_reservations": 0
+  },
+  "findings": []
+}

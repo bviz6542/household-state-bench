@@ -1,0 +1,109 @@
+{
+  "scope": "One paused heading/refit prerequisite; first endpoint passes, next fixed approach blocks, overall ERROR preserved",
+  "seed": 104720002,
+  "seed_consumed": true,
+  "Env_initializations": 1,
+  "status": "ERROR",
+  "hypothetical_endpoints_passed": 1,
+  "planned_endpoints": 5,
+  "body_cosine": 0.9999465444923445,
+  "EE_target_errors_m": [
+    0.003633070565694005,
+    0.004094204280501149
+  ],
+  "native_ticks_work_ACKs_video_frames_model_calls": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "paused_human_pose_edits_occurred": true,
+  "raw_four_PNG_external": true,
+  "foot_plant_and_entry_exit_validated": false,
+  "final_post_error_global_restore_measured": false,
+  "archive_sha256": "1cbaeb28c81da45e83d643976c42a3ddae371329e68554d659b108d5f928459d",
+  "archive_bytes": 2502649,
+  "archive_payload_files": 63,
+  "files": [
+    {
+      "path": "result.json",
+      "bytes": 5666,
+      "sha256": "91a4a72bb6f836051867907685739eaf3179ef9bf4265b5d12099d86911168e9"
+    },
+    {
+      "path": "pose_alignment_samples.json",
+      "bytes": 69084,
+      "sha256": "6e17549874233fed5f639d5ef9847e396cb56b39c379fdc4d3881d9a1bb663df"
+    },
+    {
+      "path": "pose_gate_samples.json",
+      "bytes": 5806,
+      "sha256": "848c21cdd839f8f715049605d9cdf6ca645c1f7ed0ff5fe1a28144b4d0a33dac"
+    },
+    {
+      "path": "failure.json",
+      "bytes": 123,
+      "sha256": "4f310071f11c8c40853d772e8cbaf7254b3d4ebbc4d86818dbc1a491f8816baf"
+    },
+    {
+      "path": "events.json",
+      "bytes": 1076,
+      "sha256": "3c5af4035b1ff860b84d15a0a4704ddf7f4ffa57d09d56dd7409afe9cbb27c96"
+    },
+    {
+      "path": "owned_cleanup.json",
+      "bytes": 149,
+      "sha256": "e52cf1c116e2191dc4cb7341261fd4b5e2f2c44e84e1171bc4e7fd163e518ff3"
+    },
+    {
+      "path": "prospective_plan.json",
+      "bytes": 8665,
+      "sha256": "0f52070201a96d3e56da4e63664a39d4ce839c6d4209bcca7ba487a6d0915968"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 2850,
+      "sha256": "a892e38c2f499feb76c37b8ee2bed0ad0694bc9994df81fb2961f206ab32704f"
+    },
+    {
+      "path": "owned_exit.json",
+      "bytes": 130,
+      "sha256": "ea172a1e0278c960c711afe93b080004e989082609f573c27eca167f27a185b9"
+    },
+    {
+      "path": "parent_native_exit_observation.json",
+      "bytes": 173,
+      "sha256": "c7392f0fcaf587c8cd2be1758a79c709236f1645d83661a9339bbdee3d801e8d"
+    },
+    {
+      "path": "independent_frozen_plan_review_v1.json",
+      "bytes": 16653,
+      "sha256": "869c73cdf8eecd81ddc3d5001ab3e91032008b2fa255c91d60f1639360dcc9bd"
+    },
+    {
+      "path": "actual_independent_consistency_v1.json",
+      "bytes": 23279,
+      "sha256": "6f4971ea8cd840aba09aa9f8e04456e54cd18e0874f690361452c832ae259227"
+    },
+    {
+      "path": "PC_transport_verification.json",
+      "bytes": 355,
+      "sha256": "9b2dca44f95ff766030795aadefeffc9cb71c333a3f1c69cd67ed3503bf0bcd7"
+    },
+    {
+      "path": "root_visual_QA_v1.json",
+      "bytes": 1652,
+      "sha256": "36a93133b68c4bd24ce7a5a4d0dcd48e2df49b81d908012a238f8ea2ab5c2b8c"
+    },
+    {
+      "path": "route_failure_readonly_diagnosis_v1.json",
+      "bytes": 13867,
+      "sha256": "0d5ad53d97dcbbd1d6229bf93825a427d3787a5605560d233dc71cbb685fcd56"
+    },
+    {
+      "path": "frontpoint_static_geometry_relation_v1.json",
+      "bytes": 12811,
+      "sha256": "7c590d9c83a73c485c3b77a2101f900075c62c1cde8f1f5c17b5d7b7dbc83223"
+    }
+  ]
+}

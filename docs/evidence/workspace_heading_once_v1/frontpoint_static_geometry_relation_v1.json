@@ -1,0 +1,327 @@
+{
+  "schema": "workspace_frontpoint_static_geometry_relation_v1",
+  "status": "NO_OVERLAP_UNDER_SOURCE_DECLARED_POSES_CAUSE_UNRESOLVED",
+  "scope": "Small CPU geometric supplement only; not navmesh, collision, source-frame or complete-layout validation.",
+  "source_data_sha256": {
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/initial_geometry.json": "706190763b0230714bc9c3bceb65b44f53f705efdc93c8ec80faa457a3c60548",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/initial_layout_audit.json": "6d7e7bc97f3101460f43bf0ac72f522aca2a593ce7c183d882ae472e7fc6b17d",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/source_snapshot/src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+    "build/wshead1/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1/source_snapshot/benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+    "build/workspace_heading_once_operator_v1/route_failure_readonly_diagnosis_v1.json": "0d5ad53d97dcbbd1d6229bf93825a427d3787a5605560d233dc71cbb685fcd56"
+  },
+  "frontpoint": [
+    -2.74099,
+    0.18,
+    -1.4372099999999999
+  ],
+  "recomputed_navmesh_parameters_source": {
+    "agent_radius": 0.25,
+    "agent_height": 1.5,
+    "agent_max_climb": 0.2,
+    "include_static_objects": true,
+    "SDK_defaults_not_serialized": true
+  },
+  "source_pose_records": {
+    "new_desk": {
+      "native_id": 373,
+      "center": [
+        -2.88099,
+        0.001,
+        -2.06221
+      ],
+      "rotation": "No explicit post-import rotation assignment; calculation uses source-intended identity root orientation. A final native root quaternion is not separately saved.",
+      "motion_type": "STATIC"
+    },
+    "workspace_chair": {
+      "native_id": 374,
+      "translation": [
+        -4.1,
+        0.002,
+        -2.8
+      ],
+      "rotation_call": "mn.Quaternion.rotation(mn.Rad(math.pi/2), mn.Vector3.y_axis())",
+      "motion_type": "STATIC",
+      "world_final_transform_not_separately_saved": true
+    }
+  },
+  "bounds_relations": [
+    {
+      "object": "new_desk",
+      "bounds_kind": "visual_aabb",
+      "provenance": "CPU reconstruction from raw native pre-placement local bounds and exact source-authored pose; final world AABB for this furniture not separately saved",
+      "local_bounds": [
+        [
+          -0.699999988079071,
+          0.0,
+          -0.32499998807907104
+        ],
+        [
+          0.699999988079071,
+          0.7583000063896179,
+          0.32499998807907104
+        ]
+      ],
+      "world_min": [
+        -3.580989988079071,
+        0.001,
+        -2.387209988079071
+      ],
+      "world_max": [
+        -2.180990011920929,
+        0.7593000063896179,
+        -1.7372100119209288
+      ],
+      "source_translation": [
+        -2.88099,
+        0.001,
+        -2.06221
+      ],
+      "source_yaw_radians": 0.0,
+      "local_extents_xyz_m": [
+        1.399999976158142,
+        0.7583000063896179,
+        0.6499999761581421
+      ],
+      "front_inside_world_XZ_AABB": false,
+      "distance_front_to_XZ_AABB_m": 0.30000001192092896,
+      "agent_radius_m": 0.25,
+      "euclidean_circle_AABB_overlap": false,
+      "axis_expanded_AABB_contains_front": false,
+      "radial_margin_m": 0.050000011920928955,
+      "axis_distance_x_m": 0,
+      "axis_distance_z_m": 0.30000001192092896
+    },
+    {
+      "object": "new_desk",
+      "bounds_kind": "collision_aabb",
+      "provenance": "CPU reconstruction from raw native pre-placement local bounds and exact source-authored pose; final world AABB for this furniture not separately saved",
+      "local_bounds": [
+        [
+          -0.7009999752044678,
+          -0.0009999871253967285,
+          -0.3259999752044678
+        ],
+        [
+          0.7009999752044678,
+          0.7592999935150146,
+          0.3259999752044678
+        ]
+      ],
+      "world_min": [
+        -3.581989975204468,
+        1.2874603271505192e-08,
+        -2.3882099752044676
+      ],
+      "world_max": [
+        -2.1799900247955324,
+        0.7602999935150146,
+        -1.736210024795532
+      ],
+      "source_translation": [
+        -2.88099,
+        0.001,
+        -2.06221
+      ],
+      "source_yaw_radians": 0.0,
+      "local_extents_xyz_m": [
+        1.4019999504089355,
+        0.7602999806404114,
+        0.6519999504089355
+      ],
+      "front_inside_world_XZ_AABB": false,
+      "distance_front_to_XZ_AABB_m": 0.2990000247955322,
+      "agent_radius_m": 0.25,
+      "euclidean_circle_AABB_overlap": false,
+      "axis_expanded_AABB_contains_front": false,
+      "radial_margin_m": 0.04900002479553223,
+      "axis_distance_x_m": 0,
+      "axis_distance_z_m": 0.2990000247955322
+    },
+    {
+      "object": "workspace_chair",
+      "bounds_kind": "visual_aabb",
+      "provenance": "CPU reconstruction from raw native pre-placement local bounds and exact source-authored pose; final world AABB for this furniture not separately saved",
+      "local_bounds": [
+        [
+          -0.3340098559856415,
+          0.0,
+          -0.4029077887535095
+        ],
+        [
+          0.3340098559856415,
+          1.1008880138397217,
+          0.28932446241378784
+        ]
+      ],
+      "world_min": [
+        -4.502907788753509,
+        0.002,
+        -3.1340098559856413
+      ],
+      "world_max": [
+        -3.810675537586212,
+        1.1028880138397217,
+        -2.4659901440143583
+      ],
+      "source_translation": [
+        -4.1,
+        0.002,
+        -2.8
+      ],
+      "source_yaw_radians": 1.5707963267948966,
+      "local_extents_xyz_m": [
+        0.668019711971283,
+        1.1008880138397217,
+        0.6922322511672974
+      ],
+      "front_inside_world_XZ_AABB": false,
+      "distance_front_to_XZ_AABB_m": 1.4841211992419308,
+      "agent_radius_m": 0.25,
+      "euclidean_circle_AABB_overlap": false,
+      "axis_expanded_AABB_contains_front": false,
+      "radial_margin_m": 1.2341211992419308,
+      "axis_distance_x_m": 1.0696855375862118,
+      "axis_distance_z_m": 1.0287801440143585
+    },
+    {
+      "object": "workspace_chair",
+      "bounds_kind": "collision_aabb",
+      "provenance": "CPU reconstruction from raw native pre-placement local bounds and exact source-authored pose; final world AABB for this furniture not separately saved",
+      "local_bounds": [
+        [
+          -0.3350098431110382,
+          -0.0009999871253967285,
+          -0.40390777587890625
+        ],
+        [
+          0.3350098431110382,
+          1.1018879413604736,
+          0.29032444953918457
+        ]
+      ],
+      "world_min": [
+        -4.503907775878906,
+        0.0010000128746032715,
+        -3.135009843111038
+      ],
+      "world_max": [
+        -3.809675550460815,
+        1.1038879413604736,
+        -2.4649901568889616
+      ],
+      "source_translation": [
+        -4.1,
+        0.002,
+        -2.8
+      ],
+      "source_yaw_radians": 1.5707963267948966,
+      "local_extents_xyz_m": [
+        0.6700196862220764,
+        1.1028879284858704,
+        0.6942322254180908
+      ],
+      "front_inside_world_XZ_AABB": false,
+      "distance_front_to_XZ_AABB_m": 1.4827072727475352,
+      "agent_radius_m": 0.25,
+      "euclidean_circle_AABB_overlap": false,
+      "axis_expanded_AABB_contains_front": false,
+      "radial_margin_m": 1.2327072727475352,
+      "axis_distance_x_m": 1.068685550460815,
+      "axis_distance_z_m": 1.0277801568889617
+    },
+    {
+      "object": "monitor",
+      "bounds_kind": "actual_saved_conservative_visual_world_AABB",
+      "provenance": "initial_layout_audit.json current native transformed visual corners",
+      "world_min": [
+        -2.792853355407715,
+        0.7633000016212463,
+        -2.387209892272949
+      ],
+      "world_max": [
+        -2.181126594543457,
+        1.2455211877822876,
+        -2.157209873199463
+      ],
+      "front_inside_world_XZ_AABB": false,
+      "distance_front_to_XZ_AABB_m": 0.719999873199463,
+      "agent_radius_m": 0.25,
+      "euclidean_circle_AABB_overlap": false,
+      "axis_expanded_AABB_contains_front": false,
+      "radial_margin_m": 0.469999873199463,
+      "axis_distance_x_m": 0,
+      "axis_distance_z_m": 0.719999873199463
+    },
+    {
+      "object": "usb_dock",
+      "bounds_kind": "actual_saved_conservative_visual_world_AABB",
+      "provenance": "initial_layout_audit.json current native transformed visual corners",
+      "world_min": [
+        -2.99849009513855,
+        0.7633000016212463,
+        -2.3802101612091064
+      ],
+      "world_max": [
+        -2.803489923477173,
+        0.7932999730110168,
+        -2.3042099475860596
+      ],
+      "front_inside_world_XZ_AABB": false,
+      "distance_front_to_XZ_AABB_m": 0.8692497624669694,
+      "agent_radius_m": 0.25,
+      "euclidean_circle_AABB_overlap": false,
+      "axis_expanded_AABB_contains_front": false,
+      "radial_margin_m": 0.6192497624669694,
+      "axis_distance_x_m": 0.062499923477172814,
+      "axis_distance_z_m": 0.8669999475860597
+    }
+  ],
+  "findings": [
+    {
+      "id": "CHAIR_NOT_AT_DECLARED_STANDING_FRONT",
+      "classification": "NO_LISTED_AABB_POTENTIAL_CONFLICT",
+      "note": "Under the exact source-authored chair pose and raw native bounds, neither its visual nor collision world XZ AABB contains the frontpoint or intersects the .25m agent-radius circle. This does not support blaming this new chair for the snap rejection.",
+      "chair_minus_90_sign_sensitivity_check": {
+        "front_inside_world_XZ_AABB": false,
+        "distance_front_to_XZ_AABB_m": 1.403051071563597,
+        "agent_radius_m": 0.25,
+        "euclidean_circle_AABB_overlap": false,
+        "axis_expanded_AABB_contains_front": false,
+        "radial_margin_m": 1.153051071563597,
+        "axis_distance_x_m": 0.9551022241210934,
+        "axis_distance_z_m": 1.0277801568889617
+      }
+    },
+    {
+      "id": "DESK_FRONT_MARGIN_IS_SMALL_BUT_POSITIVE",
+      "classification": "POTENTIAL_NAVMESH_BOUNDARY_SENSITIVITY_ONLY",
+      "note": "The point is .30m in front of the desk visual max-Z and approximately .299m beyond collision max-Z. Subtracting declared radius .25 leaves roughly .049m collision-AABB radial margin. This is not a Recast clearance guarantee: voxel/default settings, original geometry, custom collision integration and other obstacles are not represented by this box calculation."
+    },
+    {
+      "id": "NEW_CONTEXT_NOT_NEAR_FRONT",
+      "classification": "NO_SAVED_VISUAL_AABB_POTENTIAL_CONFLICT",
+      "note": "Saved monitor/dock world visual AABBs are outside the .25m frontpoint circle. Their actual collision bounds, all stage/other furniture geometry and the failed raw snap are not saved here, so this is not a complete obstacle clearance proof."
+    }
+  ],
+  "layout_recommendation": {
+    "change_current_layout_from_this_evidence": false,
+    "no_chair_coordinate_fix_supported_by_this_note": true,
+    "new_candidate_if_later_required": "A separately authored prospective layout should designate the +Z desk front strip and ingress/standing region as reserved, place non-work seating outside that region, and freeze geometry-derived choices before new outcomes. Validate all fixed work frontpoints/paths on the exact recomputed navmesh. This note provides no alternative coordinates, radius/threshold change, sampled success search or launch authority.",
+    "prefer_next_step": "Collect raw snap/displacement and exact custom-navmesh provenance at every fixed frontpoint under the same unmodified layout before attributing cause."
+  },
+  "limitations": [
+    "XZ AABB/circle relations are conservative geometric diagnostics, not actual navmesh polygons or full-body collision sweeps.",
+    "Desk/chair world boxes are CPU source-pose reconstructions of native local measurements; final furniture root transforms are not independently stored. The unrotated desk assumption and explicit chair +Y quarter turn are stated rather than presented as additional native measurements.",
+    "The navmesh failure is still either nonfinite snap or xz displacement >.04m, indistinguishable in the saved raw."
+  ],
+  "execution": {
+    "CPU_arithmetic_only": true,
+    "source_edits": 0,
+    "Env_native_SDK_imports": 0,
+    "SSH": 0,
+    "model_calls": 0,
+    "seed_reservations": 0,
+    "old_actual_audits_repeated": 0
+  },
+  "native_ready": false
+}

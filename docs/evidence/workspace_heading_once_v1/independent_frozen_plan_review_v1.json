@@ -1,0 +1,275 @@
+{
+  "schema": "workspace_heading_once_independent_frozen_plan_review_v1",
+  "status": "PASS",
+  "scope": "Exact final paused-heading setup prospective-plan/control/input/seed linkage only; source reviews carried forward without rerunning tests or old actual audits.",
+  "reviewed_utc": "2026-11-30T23:56:33.966526+00:00",
+  "plan_sha256": "0f52070201a96d3e56da4e63664a39d4ce839c6d4209bcca7ba487a6d0915968",
+  "operator_sha256": "d76fecc2e5549e0e246e61a6939202637babd45c7f193e9b7f6b2276d9fd4600",
+  "plan_path": "build/workspace_heading_once_operator_v1/frozen_controls_snapshot/outputs/operator_records/workspace_heading_once_v1/prospective_plan.json",
+  "parent_source_review": {
+    "path": "build/workspace_heading_once_operator_v1/independent_operator_source_review_v1.json",
+    "sha256": "acb8ff06fc40491f628b2d6be73879603992934d43208940b156ba37cebf5a1f",
+    "status": "PASS",
+    "reviewed_source_unchanged": true,
+    "not_reexecuted": true
+  },
+  "full_source_review": {
+    "path": "build/workspace_root_heading_once_independent_source_review_v2.json",
+    "sha256": "67d6efc0ef840988ee36e64b39d5f6b99795ba61da91f79a691003d41affb998",
+    "status": "PASS",
+    "scope": "workspace_full_reference_source_and_candidate",
+    "exact_source_count": 17,
+    "not_reexecuted": true
+  },
+  "source_sha256": {
+    "assets/workspace_relocation_v2.json": "c063bb582f6841b7899ab2849cc7b01039158076c4c530d238f176f750d68210",
+    "benchmark/definitions/private_tasks.json": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+    "benchmark/scenarios/workspace_relocation_v2/definition.json": "b0594380014999d7b7c28f34dea504c278746d5a839a53a3acd33671e7974302",
+    "benchmark/scenarios/workspace_relocation_v2/inference_protocol.json": "c9114f3f5ef0dedff9002cfe791fffc3acc75af0af83c4efd566fe3cb2b75617",
+    "benchmark/scenarios/workspace_relocation_v2/motion_bindings.json": "fbd40dffdead81ac8e8f82071d822f6ea569b6092fd491010b85f0452ef2c2dd",
+    "benchmark/scenarios/workspace_relocation_v2/private/human_policies.json": "8d2390b6e35b4ae93bc9c13c08844784d816d9da2dee6c3ec6642054f47fa11a",
+    "scripts/run_workspace_reference.py": "c108e5634d9071de5ffb416c20d43baacadab85e8d16fc18f8f92a5f0fc08ba7",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/workspace_inputs.py": "c1c0f1fadc2301a22ef680b4dbb7502d5c869fa3941c9b05405b9a26a615fb6b",
+    "src/household_state_bench/workspace_native.py": "730e36d00ea5455d2a3671833243f009ee051619996911189cbccdeb56f7ce72",
+    "src/household_state_bench/workspace_pose.py": "0077db5db805992b69c84b484614171d1a9a3ff1f4c000d88e101956b962407a",
+    "src/household_state_bench/workspace_transport.py": "68df82bbd59849ca839aba6ee32f4daef2c9703d32d579d7c3a5d226817fa4f2",
+    "src/household_state_bench/workspace_workflow.py": "e8b3df3a1fdb8269fda47f3e7124930721af66772e496d2be4634c23e391aed7",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+  },
+  "checks": {
+    "exact_plan_and_d76_operator_SHA_match": true,
+    "source_review_SCOPE_PASS_and_exact17_map_match": true,
+    "current_canonical17_pins_match": true,
+    "current60_deployment_manifest_rows_sizes_and_SHAs_match": true,
+    "remote_deployment_receipt_records9_changed_text_and51_reused_isolated_copies": true,
+    "no_shared_other_source_edits_recorded": true,
+    "ROOT_contract_v2_exact_hash_bound": true,
+    "original8_external_pins_preserved_and2_heading_source_pins_added": true,
+    "plan_external10_matches_parent_generic_preflight_list": true,
+    "runtime_f17_exact_contract_link_unchanged": true,
+    "actual_OUT_plan_command_parent_freshout_names_match": true,
+    "earlier_setup_v1_draft_not_authority": true,
+    "explicit_root_heading_once_method_and_setup_only_flags_match": true,
+    "prepare_first_policy180second_cap_and_original_thresholds_match": true,
+    "local2198_remote4949_error0_seed_receipts_match_global710b": true,
+    "candidate104720002_absent_from_recorded_consumed_protected_blocking_refs": true,
+    "prior104720000_1_and104700000_1_2_consumed": true,
+    "CPU_freeze_exit0_and_reviewed_noSDK_Env_Popen_reservation_lock_callgraph": true,
+    "shared_global_kernel_lock_and_global_seed_path_match_parent": true,
+    "native_environment_overlay_removal_GPU0_LD_EGL_match": true,
+    "no_retry_and_no_other_process_signal_flags": true
+  },
+  "resolved_parent_final_plan_conditions": [
+    {
+      "id": "HEADING_INSTALLED_SOURCE_PINS",
+      "status": "RESOLVED_FOR_THIS_PLAN",
+      "evidence": "New contract31492 and plan controls include installed kinematic_humanoid14403 and controller ea9b source-byte pins plus the original8 rows. Parent generic hash loop already handles them; d76 source is unchanged."
+    },
+    {
+      "id": "EXACT_FINAL_CONTROL_LINKAGE",
+      "status": "RESOLVED_FOR_THIS_PLAN",
+      "evidence": "Source17/60-file isolated deployment/contract10/seed710b/plan0f520/parentd76 and their peer review hashes match the captured new controls."
+    },
+    {
+      "id": "LIVE_RESOURCE_AND_SINGLE_ATTEMPT",
+      "status": "LAUNCH_TIME_CHECK_REMAINS_REQUIRED",
+      "evidence": "ROOT/parent must acquire shared EX|NB, repeat controls, check actual GPU0 UUID/free memory/owner and owned-job absence, then reserve once before one Popen. This CPU note supplies no current resource state."
+    }
+  ],
+  "frozen_control_sha256": {
+    "prospective_plan.json": "0f52070201a96d3e56da4e63664a39d4ce839c6d4209bcca7ba487a6d0915968",
+    "manual_operator_heading_once_v1.py": "d76fecc2e5549e0e246e61a6939202637babd45c7f193e9b7f6b2276d9fd4600",
+    "independent_operator_source_review_v1.json": "acb8ff06fc40491f628b2d6be73879603992934d43208940b156ba37cebf5a1f",
+    "independent_source_review.json": "67d6efc0ef840988ee36e64b39d5f6b99795ba61da91f79a691003d41affb998",
+    "deployment_manifest.json": "05586f5cb575f1358a9c47ccc1b28f9df6f4cdb59e0c5173413091b882ac4457",
+    "operator_contract.json": "31492da43018ea74844c1ecc99489d85bcdbdc3e5826b19859ffca4cee084b88",
+    "deployment_receipt.json": "f74fde3e4d89dadfcfb921f1c747befb029cc6142b7c6e0ca55f38c40b9ff31e",
+    "cpu_freeze_receipt.json": "5a7e7865e66de0d910173101477db5e7af3c7e926e054f154d486061b5c4e4a2",
+    "local_seed_inventory.json": "1afa49c6c7aceea09f392edbc07fb07efff76ee4d8cc071ddd01f7520e62da34",
+    "remote_seed_inventory.json": "83fe6b5f1e98b9f87a38e4bf41ac556889a55325ec918cd9008e1cc0677a396d",
+    "seed_inventory.json": "710b72942aee72f4b3804f7af50f9a66bae4295cee4dc8caf263252f882d118f"
+  },
+  "deployment": {
+    "manifest_sha256": "05586f5cb575f1358a9c47ccc1b28f9df6f4cdb59e0c5173413091b882ac4457",
+    "file_count": 60,
+    "changed_text_files": 9,
+    "reused_unchanged_files": 51,
+    "task_source_root": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-heading-once-v1",
+    "remote_copy_receipt_sha256": "f74fde3e4d89dadfcfb921f1c747befb029cc6142b7c6e0ca55f38c40b9ff31e",
+    "scope": "New isolated task-root copies; current canonical byte/size comparison and captured remote copy receipt only, not a new remote scan."
+  },
+  "external_inputs": {
+    "contract_sha256": "31492da43018ea74844c1ecc99489d85bcdbdc3e5826b19859ffca4cee084b88",
+    "count": 10,
+    "rows": [
+      {
+        "role": "dataset",
+        "path": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/scenarios/household-state/episodes.json.gz",
+        "sha256": "5d1216ab9551febd8a4b8b4f423c34434afaea95b97acac3470374232eac0f25"
+      },
+      {
+        "role": "scene_dataset_config",
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/hssd-hab-partnr.scene_dataset_config.json",
+        "sha256": "84d753a577914f7ead6ca522d6b40a198b99d8928b75d174ba3d45328b591199"
+      },
+      {
+        "role": "humanoid_urdf",
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/humanoids/humanoid_data/female_0/female_0.urdf",
+        "sha256": "beefa71417e13eadf0e93a9689581d7ffec37586d062bb8118fda6f840f8c536"
+      },
+      {
+        "role": "humanoid_motion",
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/humanoids/humanoid_data/female_0/female_0_motion_data_smplx.pkl",
+        "sha256": "601b8b210e00c73bf26e6ec9d5e2573d2e8b1f815a2e2e172fc1ae53262c69d8"
+      },
+      {
+        "role": "installed_humanoid_source_only",
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/humanoids/kinematic_humanoid.py",
+        "sha256": "14403bb58ea3661db12046c438fa58f1e164ca9c555358e950f344ea3c8e8f5e"
+      },
+      {
+        "role": "installed_reach_controller_source_only",
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agent_controllers/humanoid_rearrange_controller.py",
+        "sha256": "ea9b9982278ee5343e380579ae9b9d59ec266dd381210eb04fcb67ce90491955"
+      },
+      {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/mobile_manipulator.py",
+        "sha256": "46601ffce891818acface219bb34b14477cc1a1480db3709d3626ad54b76aa29"
+      },
+      {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/robots/spot_robot.py",
+        "sha256": "b598110a269842c359660c827b0db3c9b23b6b07a3eeb82db0db6ca152b66e09"
+      },
+      {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/manipulator.py",
+        "sha256": "5412ce3085393a50e90ff39bc892283de1594e47705e1cbe052c6f6d7cb1e43d"
+      },
+      {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/articulated_agent_base.py",
+        "sha256": "3486a286f4a3719b48c4f207d55553471a5e31229eb688ca485f2a14ebfde156"
+      }
+    ],
+    "runtime_sha256": "f17be7614a1e984bfdf961f27addf3678a6a811c2f5a0d15e3b5ca18c06bc81b",
+    "installed_source_hashes_are_not_loaded_class_or_runtime_API_proof": true,
+    "remote_files_not_reopened_by_this_review": true
+  },
+  "execution_contract": {
+    "kind": "workspace_root_heading_once_paused_setup_v1",
+    "seed": 104720002,
+    "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1",
+    "command": [
+      "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+      "-B",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-heading-once-v1/scripts/run_workspace_reference.py",
+      "--repo",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-heading-once-v1",
+      "--runtime",
+      "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_initial_placement_v1/runtime_paths.json",
+      "--out",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-heading-once-v1/outputs/workspace_heading_once_v1",
+      "--seed",
+      "104720002",
+      "--seed-inventory",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-heading-once-v1/outputs/operator_records/workspace_heading_once_v1/seed_inventory.json",
+      "--seed-inventory-sha256",
+      "710b72942aee72f4b3804f7af50f9a66bae4295cee4dc8caf263252f882d118f",
+      "--source-review",
+      "/home/users/junwoojung/household-state-bench/outputs/operator_records/workspace_heading_once_v1/independent_source_review.json",
+      "--source-review-sha256",
+      "67d6efc0ef840988ee36e64b39d5f6b99795ba61da91f79a691003d41affb998",
+      "--private-policy",
+      "prepare_first",
+      "--max-seconds",
+      "180",
+      "--pose-method",
+      "root_heading_once_v1",
+      "--setup-only"
+    ],
+    "private_policy": "prepare_first",
+    "pose_method": "root_heading_once_v1",
+    "setup_only": true,
+    "maximum_hypothetical_endpoints": 5,
+    "stop_at_first_exception": true,
+    "single_analytic_heading_correction_per_endpoint": 1,
+    "final_FK_calls_per_endpoint": 1,
+    "FK_iteration_budget": 48,
+    "original_gates": {
+      "front": 0.2,
+      "body": 0.8,
+      "up": 0.95,
+      "hand_max_m": 0.12
+    },
+    "foot_plant_verified": false,
+    "bounded_entry_exit_transition_implemented": false,
+    "full_reference_blocked": true,
+    "actual_endpoint_success_observed": false
+  },
+  "seed_evidence": {
+    "candidate": 104720002,
+    "combined_sha256": "710b72942aee72f4b3804f7af50f9a66bae4295cee4dc8caf263252f882d118f",
+    "status": "UNUSED_SEED_CONFIRMED_NOT_RESERVED_AS_OF_CPU_FREEZE",
+    "local_JSON_count": 2198,
+    "remote_JSON_count": 4949,
+    "local_read_errors": [],
+    "remote_read_errors": [],
+    "candidate_blocking_references": [],
+    "prior_consumed_checked": [
+      104720000,
+      104720001,
+      104700000,
+      104700001,
+      104700002
+    ],
+    "evidence": {
+      "local": {
+        "path": "outputs/operator_records/workspace_heading_once_v1/local_seed_inventory.json",
+        "sha256": "1afa49c6c7aceea09f392edbc07fb07efff76ee4d8cc071ddd01f7520e62da34"
+      },
+      "remote": {
+        "path": "outputs/operator_records/workspace_heading_once_v1/remote_seed_inventory.json",
+        "sha256": "83fe6b5f1e98b9f87a38e4bf41ac556889a55325ec918cd9008e1cc0677a396d"
+      }
+    },
+    "scope_limit": "Readable owned project JSON with retained explicit CPU fixture/ACL exclusions; no unrelated project history claim.",
+    "local_exclusion_count": 26,
+    "new_rescan_performed": false
+  },
+  "transport": {
+    "path": "build/workspace_heading_once_operator_v1/frozen_controls_PC_verification.json",
+    "receipt_sha256": "83288553fa1a5eb911af0a23782ce4ab39ef6176c775cd1df37bd091733d5bc4",
+    "archive_sha256": "1e599ba815e825e2b14a6ea3d7baf86d68ebee1eedb4fea2a81b26038f4a9f4d",
+    "archive_bytes": 717643,
+    "payload_files": 32,
+    "ROOT_CRC_all32SHA_PASS_reused": true,
+    "archive_CRC_or_extraction_repeated": false
+  },
+  "independent_secondary_read": {
+    "agent": "exercise_input_gate_review",
+    "status": "NO_SEED_DOCUMENT_CONTRADICTION",
+    "scope": "New seed receipts only; no rescan, tests, imports or execution."
+  },
+  "findings": [],
+  "limits": [
+    "PASS validates exact new frozen controls and closes the prior source-review final-plan completeness conditions. It does not establish actual heading/hand/foot geometry, five successful poses, transition feasibility, full task work, movie readiness or a model result.",
+    "The unchanged worker performs hypothetical paused endpoint measurements/restoration. Entry and exit transitions remain unimplemented; foot plant is not verified, and full-reference execution remains blocked for this method.",
+    "Current installed humanoid/controller files are source-hash inputs only. No loaded class/descriptor binding, actual SDK behavior or current remote file state was measured by this CPU review.",
+    "The prior failed seeds and observations remain preserved. The fresh104720002 plan is not an exact replay or a relabeled success of either earlier attempt.",
+    "Unused-seed evidence is limited to the recorded owned local/remote scopes, observation times and explicit exclusions; it is not universal history, a reservation or protection against future concurrent allocation.",
+    "At launch ROOT must perform actual owner/resource/kernel-lock admission. The reviewed parent retains shared-lock same-OFD inheritance across child lifetime and close-only cleanup, but this note acquires no lock and starts no process."
+  ],
+  "activity": {
+    "source_or_plan_edits": 0,
+    "author_tests_repeated": 0,
+    "old_actual_or_metadata_audits_repeated": 0,
+    "SDK_or_native_imports": 0,
+    "model_GPU_SSH_runs": 0,
+    "operator_or_child_execution": 0,
+    "seed_reservations": 0
+  },
+  "native_ready": false,
+  "automatic_launch_authorized": false
+}

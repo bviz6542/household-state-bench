@@ -1,0 +1,164 @@
+{
+  "schema": "native_visual_candidate_independent_source_review_v2",
+  "status": "PASS",
+  "scope": "Targeted CPU source successor review resolving nontransitive/order-dependent measured-matrix dedup; exact four runtime pins and nonauthority boundaries. Not operational/native approval.",
+  "reviewed_utc": "2026-12-01T00:06:30.222662+00:00",
+  "reviewed_repository": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\washing-reference",
+  "reviewed_commit": "9ffaa0278ec577fa3dae95cf73fd913396d37014",
+  "source_sha256": {
+    "src/household_state_bench/native_visual_candidate_v1.py": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+  },
+  "runtime_source_closure_sha256": {
+    "src/household_state_bench/native_visual_candidate_v1.py": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+  },
+  "runtime_pin_count": 4,
+  "additional_authored_files": {
+    "src/household_state_bench/native_visual_candidate_v1.py": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf",
+    "tests/test_native_visual_candidate_v1.py": "c82a2be2bc7a1b3a851c72a1725e0f73e51fc9d0c4aed30697e1b68e32ce93d7",
+    "docs/native_visual_candidate_v1.md": "55d6998f8200a6c58d49e9934aad5e7fa9a3252382ce84e363870ad0cdcbcc64"
+  },
+  "author_readiness": {
+    "path": "build/native_visual_candidate_source_v1/author_readiness_v2.json",
+    "sha256": "f5214f92f1839412695b5c4206d99d813bed4202bdff6253741a74c6017edb31",
+    "author3_selected_methods_read_as_report_not_repeated": true
+  },
+  "parent_review": {
+    "path": "build/native_visual_candidate_source_v1/independent_source_review_v1.json",
+    "sha256": "f3648053f812a6bc1505242a0989a4613fecef0eac858f548bc1179cefa0ec44",
+    "status": "CHANGES_REQUESTED",
+    "preserved": true,
+    "superseded_for_this_exact_successor_source": true
+  },
+  "findings": [],
+  "resolved_findings": [
+    {
+      "id": "MEASURED_MATRIX_DEDUP_IS_NONTRANSITIVE_AND_NODE_ORDER_DEPENDENT",
+      "status": "RESOLVED",
+      "source_resolution": [
+        "Every observed entry matrix is retained through candidate evaluation; only exact numeric matrix keys share a candidate record, with every witness retained. The pre-existing root/node-alias consistency contract is unchanged.",
+        "Candidate records are sorted by actual row-major matrix keys. Reporting-node order is canonicalized; no node identity/index or best-error rank selects the geometry.",
+        "All exact candidate matrices pass the same unchanged multiset/uniform-positive/root-envelope/unresolved-point gates before selection.",
+        "Uniqueness requires the maximum difference over every accepted matrix pair to be<=fixed1e-6. A tolerance-connected chain with larger endpoints remains ambiguous.",
+        "For a pairwise-close accepted set, the representative is the lexical minimum actual measured matrix, not an averaged/fitted transform or lowest-error candidate. All accepted matrices/witnesses/rejections remain recorded."
+      ]
+    }
+  ],
+  "carried_forward_positive_checks": {
+    "authority": "Existing f364 positive source observations are carried forward for unchanged portions after targeted diff/AST checks; no old7 suite or actual49 recalculation.",
+    "checks": [
+      "Finite ordered xyz endpoints are required; one exact captured missing-is_empty error is tolerated, other errors/missing/inverted/nonfinite endpoints are refused. Positive extent in any axis retains planes and lines; equal endpoints stay unresolved at their actual local/body/world/root coordinates.",
+      "Original static identity-source-node/unanimated/unskinned/unmorphed GLB decoder and actual scale1 requirement are reused without changing old8ce. Every source primitive point, including degenerate primitives, contributes to source envelope.",
+      "Perfect positive-extent source/native own-bound bipartite matching retains all multiplicities and refuses unmatched counts/bounds. All positive-node world matrices must agree with a candidate; no positive node is discarded.",
+      "Full source vertex envelope, recorded root envelope, all positive own-bound corners and every unresolved point participate in acceptance. Points are not moved to origin or marked structural. These checks remain numeric observations rather than proof of hidden drawable completeness.",
+      "All body/root/node input matrices must pass the old proper rigid finite mapper. No hardcoded R90, arbitrary node-index skip, fitted transform, tolerance relaxation or best-error ranking is present apart from the order-dependent dedup finding.",
+      "Every result initializes and retains FRAME_BOUND/anchor_ready/native_authority/action_authority/native_readyFalse. The helper accepts captured JSON/bytes only and has no anchor or native-object argument. Existing sealed live capability and bound_anchor8ce are unchanged.",
+      "Docs explicitly restrict provisional uniqueness to finite observed matrices/bounds and acknowledge symmetric AABBs, semantic front/up/normal/grip, collision/contact and live drawable membership as unproved. Separate operational source/plan/seed/outcome gates are not implemented or approved here."
+    ],
+    "unchanged_helper_functions_AST": [
+      "_difference",
+      "_range",
+      "_corners",
+      "_box_error",
+      "_from_bounds",
+      "_inside",
+      "_multiset_match"
+    ],
+    "unchanged_runtime_source_pins": {
+      "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+      "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+      "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+    },
+    "new_helper_scope": "The former exception in the old positive observation concerning order-dependent candidate dedup is resolved by this review; all other gate/authority limitations remain."
+  },
+  "targeted_source_checks": [
+    {
+      "id": "EXACT_RUNTIME_CLOSURE",
+      "status": "PASS",
+      "detail": "Helper imports only stdlib plus geometry_inspection and unchanged native_mesh_frames; inert package init completes the exact4 map. No live SDK/object or anchor argument is added."
+    },
+    {
+      "id": "ALL_CANDIDATES_BEFORE_EQUIVALENCE",
+      "status": "PASS",
+      "detail": "Exact numeric keys, complete candidate gate loop, accepted-set pairwise diameter and lexical measured representative match the stated contract. No connected-component/transitive tolerance merge or fabricated transform."
+    },
+    {
+      "id": "GATES_AND_AUTHORITY_UNCHANGED",
+      "status": "PASS",
+      "detail": "Old8ce source/decoder/rigid inverse/tolerances and sealed action capability/bound_anchor bytes unchanged. Result FRAME_BOUND/anchor_ready/native_authority/action_authority/native_ready remainFalse on every path; new doc/readiness do not grant a trial or physical-operation authority."
+    },
+    {
+      "id": "SOURCE_GRAMMAR",
+      "status": "PASS",
+      "detail": "Exact4 source bytes independently parsed as Python3.9 grammar only; no actual Native3.9 or SDK compatibility claim."
+    }
+  ],
+  "new_independent_CPU_boundary": {
+    "path": "build/native_visual_candidate_source_v1/new_independent_boundary_v2.json",
+    "sha256": "e7c22864bef4014d984b68a8e534b1830e2e06d0fd4c6d5fa70c31884d160bf3",
+    "count": 1,
+    "subcases": 2,
+    "permutation_orders_per_subcase": 24,
+    "status": "PASS",
+    "scope": "One fresh synthetic2D diameter-straddling/exact-duplicate boundary,24orders each subcase; fixture factory only, no author test method execution.",
+    "results": [
+      {
+        "y_shift_m": 4.9e-07,
+        "status": "PROVISIONAL_BOUNDS_CONSISTENT_CANDIDATE",
+        "orders": 24,
+        "accepted_exact_measured_count": 3,
+        "total_exact_measured_candidates": 4,
+        "diameter": 9.800000000392828e-07,
+        "all_full_records_order_invariant": true,
+        "exact_duplicate_witnesses_retained": 2,
+        "representative_is_actual_lexical_not_ranked": true,
+        "result_sha256": "df202788388d9dc7adcce372067b9e3fa9fe7523514f7cf7b43159033783aa3e"
+      },
+      {
+        "y_shift_m": 5.1e-07,
+        "status": "AMBIGUOUS_PROVISIONAL_BOUNDS_CANDIDATES",
+        "orders": 24,
+        "accepted_exact_measured_count": 3,
+        "total_exact_measured_candidates": 4,
+        "diameter": 1.0200000000182285e-06,
+        "all_full_records_order_invariant": true,
+        "exact_duplicate_witnesses_retained": 2,
+        "representative_is_actual_lexical_not_ranked": false,
+        "result_sha256": "91140ffe1f4527bf3bfdc09cef3af8e0515f5ee64297b40411a13fd8bf0e3454"
+      }
+    ],
+    "all_authority_flags_false": true,
+    "author3_old7_or_actual49_repeated": false,
+    "fixture_factory_only_not_author_tests": true
+  },
+  "static_validation": {
+    "exact_four_pins_match": true,
+    "source_hashes_unchanged_during_review": true,
+    "old8ce_unchanged": true,
+    "helper_or_task_source_edits": 0,
+    "top_level_native_SDK_imports": false,
+    "untracked_other_task_resources_untouched": true
+  },
+  "limits": [
+    "PASS is for nonauthoritative source correctness within finite captured observations. It cannot grant FRAME_BOUND, semantic anchors, action authority, native readiness or a trial.",
+    "The canonical representative is a reporting convention for a pairwise-close measured set. It does not resolve hidden drawable completeness, AABB symmetry, front/up/normal/grip/collision/contact or every conceivable unmeasured transform.",
+    "The helper is not integrated into task execution by this review. Separate operational source/plan/fresh-seed/outcome prerequisites remain required.",
+    "Old f364/new boundary4447 and all actual49 native/metadata evidence remain unchanged; this review did not rerun them."
+  ],
+  "activity": {
+    "source_edits": 0,
+    "new_synthetic_boundary": 1,
+    "author3_tests_repeated": 0,
+    "old7_or_actual49_or_metadata_recalculation": 0,
+    "SDK_native_Env_model_GPU_SSH_calls": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0
+  },
+  "native_ready": false,
+  "launch_authorized": false
+}

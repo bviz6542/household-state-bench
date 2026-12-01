@@ -1,0 +1,2554 @@
+{
+  "status": "UNSUPPORTED_FRAME_BINDING",
+  "pid": 3834486,
+  "started_unix": 1796081721.0209868,
+  "seed": 104700002,
+  "plan_sha256": "0ef464629f7d831eca79c51ee3fe160385a2fc137ef707a58571289e61f28583",
+  "initialization": {
+    "scene_config_binding": {
+      "source_episode_field": "data/hssd-hab/hssd-hab-partnr.scene_dataset_config.json",
+      "actual_resolved_path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/hssd-hab-partnr.scene_dataset_config.json",
+      "sha256": "84d753a577914f7ead6ca522d6b40a198b99d8928b75d174ba3d45328b591199"
+    },
+    "native_imports_started": true,
+    "environment_constructor_calls": 1,
+    "environment_constructor_returned": true,
+    "interface_constructor_calls": 1,
+    "interface_reset_completed": true
+  },
+  "attempted_templates": [
+    "barbell"
+  ],
+  "templates": {
+    "barbell": {
+      "status": "UNSUPPORTED_FRAME_BINDING",
+      "template_attributes_before": {
+        "handle": "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/assets/payloads/home_exercise_v1/objects/barbell/barbell.object_config.json",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "com": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "com_is_set": null,
+        "compute_COM_from_shape": false,
+        "orient_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "orient_front": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "margin": 0.04,
+        "mass": 20.0,
+        "render_asset_handle": "barbell/mesh.glb",
+        "collision_asset_handle": "barbell/mesh.glb"
+      },
+      "removed": true,
+      "actual_native_object_class": {
+        "module": "habitat_sim._ext.habitat_sim_bindings",
+        "qualname": "ManagedBulletRigidObject",
+        "mro": [
+          "habitat_sim._ext.habitat_sim_bindings.ManagedBulletRigidObject",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_RigidBaseWrapper",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_PhysicsObjectWrapper",
+          "pybind11_builtins.pybind11_object",
+          "builtins.object"
+        ]
+      },
+      "native_object_id": 372,
+      "measurement": {
+        "status": "API_METADATA_UNSUPPORTED",
+        "FRAME_BOUND": false,
+        "anchor_ready": false,
+        "observation": {
+          "node_ownership_source": "obj.visual_scene_nodes",
+          "root_source": "obj.root_scene_node",
+          "nodes": [
+            {
+              "python_identity": 137618805096304,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618805096112,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -1.100000023841858,
+                  0.0,
+                  -0.22500012814998627
+                ],
+                "max": [
+                  1.100000023841858,
+                  0.44999998807907104,
+                  0.22500012814998627
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 0
+            },
+            {
+              "python_identity": 137618805035824,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618805096304,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -1.100000023841858,
+                  0.0,
+                  -0.22500012814998627
+                ],
+                "max": [
+                  1.100000023841858,
+                  0.44999998807907104,
+                  0.22500012814998627
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 1
+            },
+            {
+              "python_identity": 137618805035184,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618805035824,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  -1.100000023841858
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  1.100000023841858
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 2
+            },
+            {
+              "python_identity": 137618811081136,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618805035184,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  -1.100000023841858
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  1.100000023841858
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 3
+            },
+            {
+              "python_identity": 137637825295664,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.014000000432133675,
+                  0.210999995470047,
+                  -1.100000023841858
+                ],
+                "max": [
+                  0.014000000432133675,
+                  0.23899999260902405,
+                  1.100000023841858
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.014000000432133675,
+                  0.210999995470047,
+                  -1.100000023841858
+                ],
+                "max": [
+                  0.014000000432133675,
+                  0.23899999260902405,
+                  1.100000023841858
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137637825295664,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 4
+            },
+            {
+              "python_identity": 137617978311600,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.02500000037252903,
+                  0.20000000298023224,
+                  -1.0499999523162842
+                ],
+                "max": [
+                  0.02500000037252903,
+                  0.25,
+                  -0.6700000166893005
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.02500000037252903,
+                  0.20000000298023224,
+                  -1.0499999523162842
+                ],
+                "max": [
+                  0.02500000037252903,
+                  0.25,
+                  -0.6700000166893005
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137617978311600,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 5
+            },
+            {
+              "python_identity": 137617973059696,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  -0.800000011920929
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  -0.7200000286102295
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  -0.800000011920929
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  -0.7200000286102295
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137617973059696,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 6
+            },
+            {
+              "python_identity": 137617973059632,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  -0.8650000095367432
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  -0.8199999928474426
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  -0.8650000095367432
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  -0.8199999928474426
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137617973059632,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 7
+            },
+            {
+              "python_identity": 137618805003760,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.05999999865889549,
+                  0.16500000655651093,
+                  -0.8730000257492065
+                ],
+                "max": [
+                  0.05999999865889549,
+                  0.2849999964237213,
+                  -0.8650000095367432
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.05999999865889549,
+                  0.16500000655651093,
+                  -0.8730000257492065
+                ],
+                "max": [
+                  0.05999999865889549,
+                  0.2849999964237213,
+                  -0.8650000095367432
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805003760,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 8
+            },
+            {
+              "python_identity": 137618805004016,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.03700000047683716,
+                  0.18799999356269836,
+                  -0.9175000190734863
+                ],
+                "max": [
+                  0.03700000047683716,
+                  0.2619999945163727,
+                  -0.8824999928474426
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.03700000047683716,
+                  0.18799999356269836,
+                  -0.9175000190734863
+                ],
+                "max": [
+                  0.03700000047683716,
+                  0.2619999945163727,
+                  -0.8824999928474426
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805004016,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 9
+            },
+            {
+              "python_identity": 137618805003632,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.02500000037252903,
+                  0.20000000298023224,
+                  0.6700000166893005
+                ],
+                "max": [
+                  0.02500000037252903,
+                  0.25,
+                  1.0499999523162842
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.02500000037252903,
+                  0.20000000298023224,
+                  0.6700000166893005
+                ],
+                "max": [
+                  0.02500000037252903,
+                  0.25,
+                  1.0499999523162842
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805003632,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 10
+            },
+            {
+              "python_identity": 137618805003376,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  0.7200000286102295
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  0.800000011920929
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  0.7200000286102295
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  0.800000011920929
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805003376,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 11
+            },
+            {
+              "python_identity": 137618805003888,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  0.8199999928474426
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  0.8650000095367432
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.22499999403953552,
+                  0.0,
+                  0.8199999928474426
+                ],
+                "max": [
+                  0.22499999403953552,
+                  0.44999998807907104,
+                  0.8650000095367432
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805003888,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 12
+            },
+            {
+              "python_identity": 137618805004720,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.05999999865889549,
+                  0.16500000655651093,
+                  0.8650000095367432
+                ],
+                "max": [
+                  0.05999999865889549,
+                  0.2849999964237213,
+                  0.8730000257492065
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.05999999865889549,
+                  0.16500000655651093,
+                  0.8650000095367432
+                ],
+                "max": [
+                  0.05999999865889549,
+                  0.2849999964237213,
+                  0.8730000257492065
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805004720,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 13
+            },
+            {
+              "python_identity": 137618805004464,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+              "parent": {
+                "available": true,
+                "python_identity": 137618811081136,
+                "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+              },
+              "id": {
+                "available": false,
+                "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+              },
+              "type": {
+                "available": true,
+                "value": "SceneNodeType.OBJECT"
+              },
+              "mesh_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.03700000047683716,
+                  0.18799999356269836,
+                  0.8824999928474426
+                ],
+                "max": [
+                  0.03700000047683716,
+                  0.2619999945163727,
+                  0.9175000190734863
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "cumulative_bb": {
+                "available": false,
+                "classification": "UNSUPPORTED",
+                "min": [
+                  -0.03700000047683716,
+                  0.18799999356269836,
+                  0.8824999928474426
+                ],
+                "max": [
+                  0.03700000047683716,
+                  0.2619999945163727,
+                  0.9175000190734863
+                ],
+                "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+              },
+              "world_rows": [
+                [
+                  -1.1920930376163597e-07,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -1.0,
+                  0.0,
+                  -1.1920930376163597e-07,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "parent_chain_reaches_object_root": true,
+              "parent_chain": [
+                {
+                  "python_identity": 137618805004464,
+                  "parent_python_identity": 137618811081136
+                },
+                {
+                  "python_identity": 137618811081136,
+                  "parent_python_identity": 137618805035184
+                },
+                {
+                  "python_identity": 137618805035184,
+                  "parent_python_identity": 137618805035824
+                },
+                {
+                  "python_identity": 137618805035824,
+                  "parent_python_identity": 137618805096304
+                },
+                {
+                  "python_identity": 137618805096304,
+                  "parent_python_identity": 137618805096112
+                }
+              ],
+              "index": 14
+            }
+          ],
+          "collection_errors": [],
+          "collection_mode": "LIVE_SDK_CLASS_DESCRIPTOR_BOUND",
+          "native_object_id": 372,
+          "object_python_type": "habitat_sim._ext.habitat_sim_bindings.ManagedBulletRigidObject",
+          "body_world_rows": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "root": {
+            "python_identity": 137618805096112,
+            "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode",
+            "parent": {
+              "available": true,
+              "python_identity": 137618805096304,
+              "python_type": "habitat_sim._ext.habitat_sim_bindings.SceneNode"
+            },
+            "id": {
+              "available": false,
+              "error": "AttributeError(\"'habitat_sim._ext.habitat_sim_bindings.SceneNode' object has no attribute 'id'\")"
+            },
+            "type": {
+              "available": true,
+              "value": "SceneNodeType.EMPTY"
+            },
+            "mesh_bb": {
+              "available": false,
+              "classification": "UNSUPPORTED",
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+            },
+            "cumulative_bb": {
+              "available": false,
+              "classification": "UNSUPPORTED",
+              "min": [
+                -1.100000023841858,
+                0.0,
+                -0.22500012814998627
+              ],
+              "max": [
+                1.100000023841858,
+                0.44999998807907104,
+                0.22500012814998627
+              ],
+              "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+            },
+            "world_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "parent_chain_reaches_object_root": true,
+            "parent_chain": []
+          },
+          "native_visual_node_count": 15,
+          "live_descriptor_python_identities": {
+            "mesh_bb": 137637775792544,
+            "cumulative_bb": 137637775792384,
+            "parent": 137637775840656,
+            "type": 137637775791104,
+            "absolute_transformation": 137637775844016
+          }
+        },
+        "source_mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+        "template_attributes": {
+          "handle": "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/assets/payloads/home_exercise_v1/objects/barbell/barbell.object_config.json",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "com": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "com_is_set": null,
+          "compute_COM_from_shape": false,
+          "orient_up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "orient_front": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "margin": 0.04,
+          "mass": 20.0,
+          "render_asset_handle": "barbell/mesh.glb",
+          "collision_asset_handle": "barbell/mesh.glb"
+        },
+        "candidates": [],
+        "rejected_candidates": [],
+        "physical_contact_validated": false,
+        "anchors": {},
+        "native_authority": false,
+        "matrix_tolerance": 1e-06,
+        "bounds_tolerance_m": 0.002,
+        "source_node_local_frames": [
+          {
+            "index": 0,
+            "name": "world",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 1,
+            "name": "steel_shaft",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 2,
+            "name": "left_sleeve",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 3,
+            "name": "left_inner_plate",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 4,
+            "name": "left_outer_plate",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 5,
+            "name": "left_plate_hub",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 6,
+            "name": "left_collar",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 7,
+            "name": "right_sleeve",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 8,
+            "name": "right_inner_plate",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 9,
+            "name": "right_outer_plate",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 10,
+            "name": "right_plate_hub",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "index": 11,
+            "name": "right_collar",
+            "matrix_rows": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "authored_mesh_bounds": {
+          "bounds_min": [
+            -0.22499999403953552,
+            0.0,
+            -1.100000023841858
+          ],
+          "bounds_max": [
+            0.22499999403953552,
+            0.44999998807907104,
+            1.100000023841858
+          ],
+          "decoded_position_instances": 1430
+        },
+        "authored_primitive_bounds": [
+          {
+            "node_index": 1,
+            "node_name": "steel_shaft",
+            "mesh_name": "steel_shaft",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.014000000432133675,
+              0.210999995470047,
+              -1.100000023841858
+            ],
+            "bounds_max": [
+              0.014000000432133675,
+              0.23899999260902405,
+              1.100000023841858
+            ],
+            "extents_xyz_m": [
+              0.02800000086426735,
+              0.02799999713897705,
+              2.200000047683716
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22499999403953552,
+              0.0
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 2,
+            "node_name": "left_sleeve",
+            "mesh_name": "left_sleeve",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.02500000037252903,
+              0.20000000298023224,
+              -1.0499999523162842
+            ],
+            "bounds_max": [
+              0.02500000037252903,
+              0.25,
+              -0.6700000166893005
+            ],
+            "extents_xyz_m": [
+              0.05000000074505806,
+              0.04999999701976776,
+              0.37999993562698364
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22500000149011612,
+              -0.8599999845027924
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 3,
+            "node_name": "left_inner_plate",
+            "mesh_name": "left_inner_plate",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.22499999403953552,
+              0.0,
+              -0.800000011920929
+            ],
+            "bounds_max": [
+              0.22499999403953552,
+              0.44999998807907104,
+              -0.7200000286102295
+            ],
+            "extents_xyz_m": [
+              0.44999998807907104,
+              0.44999998807907104,
+              0.07999998331069946
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22499999403953552,
+              -0.7600000202655792
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 4,
+            "node_name": "left_outer_plate",
+            "mesh_name": "left_outer_plate",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.22499999403953552,
+              0.0,
+              -0.8650000095367432
+            ],
+            "bounds_max": [
+              0.22499999403953552,
+              0.44999998807907104,
+              -0.8199999928474426
+            ],
+            "extents_xyz_m": [
+              0.44999998807907104,
+              0.44999998807907104,
+              0.04500001668930054
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22499999403953552,
+              -0.8425000011920929
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 5,
+            "node_name": "left_plate_hub",
+            "mesh_name": "left_plate_hub",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.05999999865889549,
+              0.16500000655651093,
+              -0.8730000257492065
+            ],
+            "bounds_max": [
+              0.05999999865889549,
+              0.2849999964237213,
+              -0.8650000095367432
+            ],
+            "extents_xyz_m": [
+              0.11999999731779099,
+              0.11999998986721039,
+              0.008000016212463379
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22500000149011612,
+              -0.8690000176429749
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 6,
+            "node_name": "left_collar",
+            "mesh_name": "left_collar",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.03700000047683716,
+              0.18799999356269836,
+              -0.9175000190734863
+            ],
+            "bounds_max": [
+              0.03700000047683716,
+              0.2619999945163727,
+              -0.8824999928474426
+            ],
+            "extents_xyz_m": [
+              0.07400000095367432,
+              0.07400000095367432,
+              0.0350000262260437
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22499999403953552,
+              -0.9000000059604645
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 7,
+            "node_name": "right_sleeve",
+            "mesh_name": "right_sleeve",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.02500000037252903,
+              0.20000000298023224,
+              0.6700000166893005
+            ],
+            "bounds_max": [
+              0.02500000037252903,
+              0.25,
+              1.0499999523162842
+            ],
+            "extents_xyz_m": [
+              0.05000000074505806,
+              0.04999999701976776,
+              0.37999993562698364
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22500000149011612,
+              0.8599999845027924
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 8,
+            "node_name": "right_inner_plate",
+            "mesh_name": "right_inner_plate",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.22499999403953552,
+              0.0,
+              0.7200000286102295
+            ],
+            "bounds_max": [
+              0.22499999403953552,
+              0.44999998807907104,
+              0.800000011920929
+            ],
+            "extents_xyz_m": [
+              0.44999998807907104,
+              0.44999998807907104,
+              0.07999998331069946
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22499999403953552,
+              0.7600000202655792
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 9,
+            "node_name": "right_outer_plate",
+            "mesh_name": "right_outer_plate",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.22499999403953552,
+              0.0,
+              0.8199999928474426
+            ],
+            "bounds_max": [
+              0.22499999403953552,
+              0.44999998807907104,
+              0.8650000095367432
+            ],
+            "extents_xyz_m": [
+              0.44999998807907104,
+              0.44999998807907104,
+              0.04500001668930054
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22499999403953552,
+              0.8425000011920929
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 10,
+            "node_name": "right_plate_hub",
+            "mesh_name": "right_plate_hub",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.05999999865889549,
+              0.16500000655651093,
+              0.8650000095367432
+            ],
+            "bounds_max": [
+              0.05999999865889549,
+              0.2849999964237213,
+              0.8730000257492065
+            ],
+            "extents_xyz_m": [
+              0.11999999731779099,
+              0.11999998986721039,
+              0.008000016212463379
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22500000149011612,
+              0.8690000176429749
+            ],
+            "decoded_position_instances": 130
+          },
+          {
+            "node_index": 11,
+            "node_name": "right_collar",
+            "mesh_name": "right_collar",
+            "primitive_index": 0,
+            "bounds_min": [
+              -0.03700000047683716,
+              0.18799999356269836,
+              0.8824999928474426
+            ],
+            "bounds_max": [
+              0.03700000047683716,
+              0.2619999945163727,
+              0.9175000190734863
+            ],
+            "extents_xyz_m": [
+              0.07400000095367432,
+              0.07400000095367432,
+              0.0350000262260437
+            ],
+            "aabb_center_xyz_m": [
+              0.0,
+              0.22499999403953552,
+              0.9000000059604645
+            ],
+            "decoded_position_instances": 130
+          }
+        ],
+        "body_from_root_rows": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "root_from_body_rows": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "failure": "ValueError('Actual finite nonempty root-local cumulative bounds required')"
+      },
+      "live_frame_capability": false,
+      "template_attributes_after": {
+        "handle": "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/assets/payloads/home_exercise_v1/objects/barbell/barbell.object_config.json",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "com": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "com_is_set": null,
+        "compute_COM_from_shape": false,
+        "orient_up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "orient_front": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "margin": 0.04,
+        "mass": 20.0,
+        "render_asset_handle": "barbell/mesh.glb",
+        "collision_asset_handle": "barbell/mesh.glb"
+      }
+    },
+    "yoga_block": {
+      "status": "NOT_ATTEMPTED"
+    },
+    "yoga_mat": {
+      "status": "NOT_ATTEMPTED"
+    },
+    "hand_towel": {
+      "status": "NOT_ATTEMPTED"
+    }
+  },
+  "stop_policy": "STOP_FIRST_NON_FRAME_BOUND_NO_RETRY_OR_ALTERNATE",
+  "explicit_steps": 0,
+  "grasp_or_motor_commands": 0,
+  "model_calls": 0,
+  "pose_COM_scale_or_motion_type_edits": 0,
+  "task_layout_validated": false,
+  "anchors_authored": false,
+  "native_ready": false,
+  "owned_environment_closed": true,
+  "loaded_repository_sources": [
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "actual_loaded_path": "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+    },
+    {
+      "path": "src/household_state_bench/native_mesh_frames.py",
+      "actual_loaded_path": "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/src/household_state_bench/native_mesh_frames.py",
+      "sha256": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416"
+    },
+    {
+      "path": "src/household_state_bench/geometry_inspection.py",
+      "actual_loaded_path": "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/src/household_state_bench/geometry_inspection.py",
+      "sha256": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9"
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "actual_loaded_path": "/home/users/junwoojung/household-state-bench/task_worktrees/exercise-reference/src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125"
+    }
+  ],
+  "error_stage": "ORIGINAL_TEMPLATE_OBSERVATION",
+  "actual_sdk_exported_object_types": {
+    "habitat_sim": {},
+    "habitat_sim.scene": {},
+    "habitat_sim._ext.habitat_sim_bindings": {
+      "ManagedRigidObject_PhysicsObjectWrapper": {
+        "module": "habitat_sim._ext.habitat_sim_bindings",
+        "qualname": "ManagedRigidObject_PhysicsObjectWrapper",
+        "mro": [
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_PhysicsObjectWrapper",
+          "pybind11_builtins.pybind11_object",
+          "builtins.object"
+        ]
+      },
+      "ManagedRigidObject_RigidBaseWrapper": {
+        "module": "habitat_sim._ext.habitat_sim_bindings",
+        "qualname": "ManagedRigidObject_RigidBaseWrapper",
+        "mro": [
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_RigidBaseWrapper",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_PhysicsObjectWrapper",
+          "pybind11_builtins.pybind11_object",
+          "builtins.object"
+        ]
+      },
+      "ManagedRigidObject": {
+        "module": "habitat_sim._ext.habitat_sim_bindings",
+        "qualname": "ManagedRigidObject",
+        "mro": [
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_RigidBaseWrapper",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_PhysicsObjectWrapper",
+          "pybind11_builtins.pybind11_object",
+          "builtins.object"
+        ]
+      },
+      "ManagedBulletRigidObject": {
+        "module": "habitat_sim._ext.habitat_sim_bindings",
+        "qualname": "ManagedBulletRigidObject",
+        "mro": [
+          "habitat_sim._ext.habitat_sim_bindings.ManagedBulletRigidObject",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_RigidBaseWrapper",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedRigidObject_PhysicsObjectWrapper",
+          "pybind11_builtins.pybind11_object",
+          "builtins.object"
+        ]
+      },
+      "ManagedArticulatedObject_PhysicsObjectWrapper": {
+        "module": "habitat_sim._ext.habitat_sim_bindings",
+        "qualname": "ManagedArticulatedObject_PhysicsObjectWrapper",
+        "mro": [
+          "habitat_sim._ext.habitat_sim_bindings.ManagedArticulatedObject_PhysicsObjectWrapper",
+          "pybind11_builtins.pybind11_object",
+          "builtins.object"
+        ]
+      },
+      "ManagedArticulatedObject": {
+        "module": "habitat_sim._ext.habitat_sim_bindings",
+        "qualname": "ManagedArticulatedObject",
+        "mro": [
+          "habitat_sim._ext.habitat_sim_bindings.ManagedArticulatedObject",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedArticulatedObject_PhysicsObjectWrapper",
+          "pybind11_builtins.pybind11_object",
+          "builtins.object"
+        ]
+      },
+      "ManagedBulletArticulatedObject": {
+        "module": "habitat_sim._ext.habitat_sim_bindings",
+        "qualname": "ManagedBulletArticulatedObject",
+        "mro": [
+          "habitat_sim._ext.habitat_sim_bindings.ManagedBulletArticulatedObject",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedArticulatedObject",
+          "habitat_sim._ext.habitat_sim_bindings.ManagedArticulatedObject_PhysicsObjectWrapper",
+          "pybind11_builtins.pybind11_object",
+          "builtins.object"
+        ]
+      }
+    }
+  },
+  "descriptor_binding": {
+    "records": {
+      "habitat_sim": {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/lib/python3.9/site-packages/habitat_sim-0.3.3-py3.9-linux-x86_64.egg/habitat_sim/__init__.py",
+        "sha256": "f014ad277154612c4cb47b1fa814a6fcd23e1012f143e8c2e9aafe3f4042441c",
+        "bytes": 2871
+      },
+      "habitat_sim.scene": {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/lib/python3.9/site-packages/habitat_sim-0.3.3-py3.9-linux-x86_64.egg/habitat_sim/scene.py",
+        "sha256": "41846dd34c79f41100e6b578122644b05b64a0bb9374d053d370dda030d085e6",
+        "bytes": 667
+      },
+      "habitat_sim._ext.habitat_sim_bindings": {
+        "path": "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/lib/python3.9/site-packages/habitat_sim-0.3.3-py3.9-linux-x86_64.egg/habitat_sim/_ext/habitat_sim_bindings.cpython-39-x86_64-linux-gnu.so",
+        "sha256": "169ff2913f007a2100ba12c68403e5b7c7045c384ff9eb844d3e25c68cf4b585",
+        "bytes": 543875385
+      }
+    },
+    "actual_parent_links": {
+      "preflight_pid": 3740430,
+      "source_sha256": "252127bb288df09bcf41b817a4df9045f338c3d150eafb1ef76e9e35ec60e111",
+      "review_sha256": "bf976f3739f0767510491b5c61f17ce09cf38d52a466d6f99cde6fcd6334731f",
+      "actual_parent_returncode": 0,
+      "owned_pid_absent": true
+    },
+    "metadata_sha256": "2df58b6957c9fe7f1a2670cd39256ab25900b781ef54ae0f3c2fb45b070c5f61",
+    "actual_parent_launch_sha256": "7c1c84f7081027e29d07d3739b789b0856c7c224fb361b89fb296571f9e99a21"
+  },
+  "native_world_before": 0.0,
+  "stopped_at": "barbell",
+  "native_world_after": 0.0,
+  "finished_unix": 1796081726.9573479
+}

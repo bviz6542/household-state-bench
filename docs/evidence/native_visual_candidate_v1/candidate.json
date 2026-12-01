@@ -1,0 +1,2044 @@
+{
+  "schema": "native_visual_candidate_v1",
+  "status": "PROVISIONAL_BOUNDS_CONSISTENT_CANDIDATE",
+  "FRAME_BOUND": false,
+  "anchor_ready": false,
+  "native_authority": false,
+  "action_authority": false,
+  "native_ready": false,
+  "physical_contact_validated": false,
+  "semantic_anchor_validated": false,
+  "live_drawable_membership_verified": false,
+  "scope": "Finite observed-transform/AABB candidates only; no global or semantic frame proof",
+  "matrix_tolerance": 1e-06,
+  "bounds_tolerance_m": 0.002,
+  "candidates": [
+    {
+      "body_from_source_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observed_witnesses": [
+        {
+          "label": "node",
+          "node_index": 7,
+          "python_identity": 137617973059632
+        },
+        {
+          "label": "node",
+          "node_index": 6,
+          "python_identity": 137617973059696
+        },
+        {
+          "label": "node",
+          "node_index": 5,
+          "python_identity": 137617978311600
+        },
+        {
+          "label": "node",
+          "node_index": 11,
+          "python_identity": 137618805003376
+        },
+        {
+          "label": "node",
+          "node_index": 10,
+          "python_identity": 137618805003632
+        },
+        {
+          "label": "node",
+          "node_index": 8,
+          "python_identity": 137618805003760
+        },
+        {
+          "label": "node",
+          "node_index": 12,
+          "python_identity": 137618805003888
+        },
+        {
+          "label": "node",
+          "node_index": 9,
+          "python_identity": 137618805004016
+        },
+        {
+          "label": "node",
+          "node_index": 14,
+          "python_identity": 137618805004464
+        },
+        {
+          "label": "node",
+          "node_index": 13,
+          "python_identity": 137618805004720
+        },
+        {
+          "label": "node",
+          "node_index": 2,
+          "python_identity": 137618805035184
+        },
+        {
+          "label": "node",
+          "node_index": 3,
+          "python_identity": 137618811081136
+        },
+        {
+          "label": "node",
+          "node_index": 4,
+          "python_identity": 137637825295664
+        }
+      ],
+      "full_source_vertex_envelope_in_root": {
+        "min": [
+          -1.1000000255107882,
+          0.0,
+          -0.22500009715558442
+        ],
+        "max": [
+          1.1000000255107882,
+          0.44999998807907104,
+          0.22500009715558442
+        ]
+      },
+      "root_envelope_max_error_m": 3.099440185061475e-08,
+      "uniform_positive_world_matrix_error": 0.0,
+      "all_unresolved_points_inside_root_and_source_envelopes": true,
+      "recorded_numeric_envelope_in_root": {
+        "min": [
+          -1.1000000255107882,
+          0.0,
+          -0.22500009715558442
+        ],
+        "max": [
+          1.1000000255107882,
+          0.44999998807907104,
+          0.22500009715558442
+        ]
+      },
+      "recorded_vs_root_max_error_m": 3.099440185061475e-08,
+      "accepted": true
+    },
+    {
+      "body_from_source_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observed_witnesses": [
+        {
+          "label": "root",
+          "node_index": null,
+          "python_identity": 137618805096112
+        },
+        {
+          "label": "node",
+          "node_index": 1,
+          "python_identity": 137618805035824
+        },
+        {
+          "label": "node",
+          "node_index": 0,
+          "python_identity": 137618805096304
+        }
+      ],
+      "full_source_vertex_envelope_in_root": {
+        "min": [
+          -0.22499999403953552,
+          0.0,
+          -1.100000023841858
+        ],
+        "max": [
+          0.22499999403953552,
+          0.44999998807907104,
+          1.100000023841858
+        ]
+      },
+      "root_envelope_max_error_m": 0.8750000298023224,
+      "uniform_positive_world_matrix_error": 1.0000001192093038,
+      "all_unresolved_points_inside_root_and_source_envelopes": true,
+      "recorded_numeric_envelope_in_root": {
+        "min": [
+          -1.1000000255107882,
+          0.0,
+          -0.22500009715558442
+        ],
+        "max": [
+          1.1000000255107882,
+          0.44999998807907104,
+          0.22500009715558442
+        ]
+      },
+      "recorded_vs_root_max_error_m": 3.099440185061475e-08,
+      "accepted": false
+    }
+  ],
+  "unresolved_points": [
+    {
+      "label": "root",
+      "node_index": null,
+      "python_identity": 137618805096112,
+      "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+      "local_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_body_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_world_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_root_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 2,
+      "python_identity": 137618805035184,
+      "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+      "local_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_body_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_world_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_root_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 1,
+      "python_identity": 137618805035824,
+      "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+      "local_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_body_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_world_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_root_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 0,
+      "python_identity": 137618805096304,
+      "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+      "local_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_body_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_world_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_root_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 3,
+      "python_identity": 137618811081136,
+      "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+      "local_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_body_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_world_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_root_point_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "source_degenerate_primitives": [],
+  "source_mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+  "source_node_local_frames": [
+    {
+      "index": 0,
+      "name": "world",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "name": "steel_shaft",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "name": "left_sleeve",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "name": "left_inner_plate",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 4,
+      "name": "left_outer_plate",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 5,
+      "name": "left_plate_hub",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "name": "left_collar",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 7,
+      "name": "right_sleeve",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 8,
+      "name": "right_inner_plate",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 9,
+      "name": "right_outer_plate",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 10,
+      "name": "right_plate_hub",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 11,
+      "name": "right_collar",
+      "matrix_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "native_object_id": 372,
+  "captured_instance_type": "habitat_sim._ext.habitat_sim_bindings.ManagedBulletRigidObject",
+  "captured_template_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "body_from_root_rows": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "root_cumulative_numeric_bound": {
+    "min": [
+      -1.100000023841858,
+      0.0,
+      -0.22500012814998627
+    ],
+    "max": [
+      1.100000023841858,
+      0.44999998807907104,
+      0.22500012814998627
+    ],
+    "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+    "legacy_empty_getter_error": true
+  },
+  "observed_nodes": [
+    {
+      "label": "root",
+      "node_index": null,
+      "python_identity": 137618805096112,
+      "own_numeric_bound": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 7,
+      "python_identity": 137617973059632,
+      "own_numeric_bound": {
+        "min": [
+          -0.22499999403953552,
+          0.0,
+          -0.8650000095367432
+        ],
+        "max": [
+          0.22499999403953552,
+          0.44999998807907104,
+          -0.8199999928474426
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 6,
+      "python_identity": 137617973059696,
+      "own_numeric_bound": {
+        "min": [
+          -0.22499999403953552,
+          0.0,
+          -0.800000011920929
+        ],
+        "max": [
+          0.22499999403953552,
+          0.44999998807907104,
+          -0.7200000286102295
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 5,
+      "python_identity": 137617978311600,
+      "own_numeric_bound": {
+        "min": [
+          -0.02500000037252903,
+          0.20000000298023224,
+          -1.0499999523162842
+        ],
+        "max": [
+          0.02500000037252903,
+          0.25,
+          -0.6700000166893005
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 11,
+      "python_identity": 137618805003376,
+      "own_numeric_bound": {
+        "min": [
+          -0.22499999403953552,
+          0.0,
+          0.7200000286102295
+        ],
+        "max": [
+          0.22499999403953552,
+          0.44999998807907104,
+          0.800000011920929
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 10,
+      "python_identity": 137618805003632,
+      "own_numeric_bound": {
+        "min": [
+          -0.02500000037252903,
+          0.20000000298023224,
+          0.6700000166893005
+        ],
+        "max": [
+          0.02500000037252903,
+          0.25,
+          1.0499999523162842
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 8,
+      "python_identity": 137618805003760,
+      "own_numeric_bound": {
+        "min": [
+          -0.05999999865889549,
+          0.16500000655651093,
+          -0.8730000257492065
+        ],
+        "max": [
+          0.05999999865889549,
+          0.2849999964237213,
+          -0.8650000095367432
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 12,
+      "python_identity": 137618805003888,
+      "own_numeric_bound": {
+        "min": [
+          -0.22499999403953552,
+          0.0,
+          0.8199999928474426
+        ],
+        "max": [
+          0.22499999403953552,
+          0.44999998807907104,
+          0.8650000095367432
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 9,
+      "python_identity": 137618805004016,
+      "own_numeric_bound": {
+        "min": [
+          -0.03700000047683716,
+          0.18799999356269836,
+          -0.9175000190734863
+        ],
+        "max": [
+          0.03700000047683716,
+          0.2619999945163727,
+          -0.8824999928474426
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 14,
+      "python_identity": 137618805004464,
+      "own_numeric_bound": {
+        "min": [
+          -0.03700000047683716,
+          0.18799999356269836,
+          0.8824999928474426
+        ],
+        "max": [
+          0.03700000047683716,
+          0.2619999945163727,
+          0.9175000190734863
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 13,
+      "python_identity": 137618805004720,
+      "own_numeric_bound": {
+        "min": [
+          -0.05999999865889549,
+          0.16500000655651093,
+          0.8650000095367432
+        ],
+        "max": [
+          0.05999999865889549,
+          0.2849999964237213,
+          0.8730000257492065
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 2,
+      "python_identity": 137618805035184,
+      "own_numeric_bound": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 1,
+      "python_identity": 137618805035824,
+      "own_numeric_bound": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 0,
+      "python_identity": 137618805096304,
+      "own_numeric_bound": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 3,
+      "python_identity": 137618811081136,
+      "own_numeric_bound": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classification": "POINT_OR_NO_MESH_UNRESOLVED",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "node",
+      "node_index": 4,
+      "python_identity": 137637825295664,
+      "own_numeric_bound": {
+        "min": [
+          -0.014000000432133675,
+          0.210999995470047,
+          -1.100000023841858
+        ],
+        "max": [
+          0.014000000432133675,
+          0.23899999260902405,
+          1.100000023841858
+        ],
+        "classification": "POSITIVE_EXTENT_NUMERIC_BOUND",
+        "legacy_empty_getter_error": true
+      },
+      "world_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_from_node_rows": [
+        [
+          -1.1920930376163597e-07,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.1920930376163597e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "source_primitive_count": 11,
+  "source_positive_primitive_count": 11,
+  "source_vertex_instance_count": 1430,
+  "native_positive_own_bound_count": 11,
+  "native_positive_observed_nodes": [
+    {
+      "label": "node",
+      "node_index": 7,
+      "python_identity": 137617973059632
+    },
+    {
+      "label": "node",
+      "node_index": 6,
+      "python_identity": 137617973059696
+    },
+    {
+      "label": "node",
+      "node_index": 5,
+      "python_identity": 137617978311600
+    },
+    {
+      "label": "node",
+      "node_index": 11,
+      "python_identity": 137618805003376
+    },
+    {
+      "label": "node",
+      "node_index": 10,
+      "python_identity": 137618805003632
+    },
+    {
+      "label": "node",
+      "node_index": 8,
+      "python_identity": 137618805003760
+    },
+    {
+      "label": "node",
+      "node_index": 12,
+      "python_identity": 137618805003888
+    },
+    {
+      "label": "node",
+      "node_index": 9,
+      "python_identity": 137618805004016
+    },
+    {
+      "label": "node",
+      "node_index": 14,
+      "python_identity": 137618805004464
+    },
+    {
+      "label": "node",
+      "node_index": 13,
+      "python_identity": 137618805004720
+    },
+    {
+      "label": "node",
+      "node_index": 4,
+      "python_identity": 137637825295664
+    }
+  ],
+  "positive_primitive_multiset_coverage": [
+    {
+      "source_primitive_index": 0,
+      "native_positive_index": 10,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 1,
+      "native_positive_index": 2,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 2,
+      "native_positive_index": 1,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 3,
+      "native_positive_index": 0,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 4,
+      "native_positive_index": 5,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 5,
+      "native_positive_index": 7,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 6,
+      "native_positive_index": 4,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 7,
+      "native_positive_index": 3,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 8,
+      "native_positive_index": 6,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 9,
+      "native_positive_index": 9,
+      "max_endpoint_error_m": 0.0
+    },
+    {
+      "source_primitive_index": 10,
+      "native_positive_index": 8,
+      "max_endpoint_error_m": 0.0
+    }
+  ],
+  "accepted_observed_candidate_count": 1,
+  "accepted_pairwise_matrix_diameter": 0.0,
+  "equivalence_rule": "Every accepted pair must differ by at most the fixed matrix tolerance; no connected-chain merge",
+  "provisional_body_from_source_rows": [
+    [
+      -1.1920930376163597e-07,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      -1.0,
+      0.0,
+      -1.1920930376163597e-07,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "representative_rule": "Lexicographically smallest row-major accepted measured matrix; canonical reporting, never best-error or node-index selection"
+}

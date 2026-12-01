@@ -32,6 +32,17 @@ def fixture_folder():
 
 
 class TaskBoundaries(unittest.TestCase):
+    def test_v3_wait_request_cannot_masquerade_as_actual_elapsed(self):
+        driver=HygieneTaskDriver.__new__(HygieneTaskDriver)
+        driver.w=SimpleNamespace(tick=1,sim=SimpleNamespace(get_world_time=lambda:.096),events=[])
+        driver.event('observed_wait',actor_uid=0,duration_seconds=.1)
+        row=driver.w.events[-1]
+        self.assertEqual(row['native_time_seconds'],.096)
+        self.assertEqual(row['requested_duration_seconds'],.1)
+        self.assertNotIn('duration_seconds',row)
+        self.assertFalse(row['duration_is_actual_elapsed'])
+        with self.assertRaises(ValueError):driver.event('observed_wait',duration_seconds=.1,requested_duration_seconds=.096)
+
     def test_v3_quantized_actual_time_drives_timeline_and_nonadvance_refuses(self):
         world=HygieneTaskWorld.__new__(HygieneTaskWorld);world.tick=0;world.dt=.1;world.native_intervals=[];world.native_clock_log=io.StringIO()
         actual_clock=[0.];requests=[];journal={}

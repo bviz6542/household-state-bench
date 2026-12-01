@@ -94,6 +94,16 @@ class HygieneTaskDriver(HygieneReference):
             from .public_scene_qwen import PublicSceneQwenClient
             self.client=PublicSceneQwenClient(world.plan['model_endpoint'],world.out/'model_calls',max_tokens=192)
 
+    def event(self,kind,**fields):
+        # Navigation/idle helpers describe a requested control interval before
+        # physics advances. Never present that request as measured native time.
+        if kind=='observed_wait' and 'duration_seconds' in fields:
+            if 'requested_duration_seconds' in fields or 'duration_is_actual_elapsed' in fields:
+                raise ValueError('Ambiguous requested/actual wait duration metadata')
+            fields=dict(fields);fields['requested_duration_seconds']=fields.pop('duration_seconds')
+            fields['duration_is_actual_elapsed']=False
+        return super().event(kind,**fields)
+
     def nav(self,uid,target,region):
         """Follow one SDK-projected named approach with all original movement gates.
 

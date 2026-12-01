@@ -367,17 +367,44 @@ def _execute(args):
         write('initial_ingredient_clearance.json',dict(pairs=clearances,conservative_world_aabb=True))
         if not all(x['separated']for x in clearances):
             raise RuntimeError('V5 ingredient source placements overlap: '+str([x for x in clearances if not x['separated']]))
-    def portion_stance(name):
+    def portion_stance_candidates(name):
         a=np.asarray(pot.translation,dtype=float);b=np.asarray(objects[name].translation,dtype=float)
         center=(a+b)*.5;direction=b-a
         normal=np.asarray([-direction[2],0.,direction[0]])
         normal/=np.linalg.norm(normal[[0,2]])
         if np.dot(normal[[0,2]],(input_p-center)[[0,2]])<0:normal=-normal
-        desired=center+normal*.55;desired[1]=.18
-        snapped=np.asarray(sim.pathfinder.snap_point(mn.Vector3(desired)),dtype=float)
-        if not np.isfinite(snapped).all()or np.linalg.norm((snapped-desired)[[0,2]])>.20:
-            raise RuntimeError('Public serving stance has no nearby native navmesh support')
-        return snapped
+        candidates={}
+        for radius in(.45,.6,.8,1.):
+            for angle in np.linspace(0.,2*math.pi,16,endpoint=False):
+                desired=center+np.asarray([radius*math.cos(angle),0.,radius*math.sin(angle)]);desired[1]=.18
+                point=np.asarray(sim.pathfinder.snap_point(mn.Vector3(desired)),dtype=float)
+                if not np.isfinite(point).all():continue
+                worst=max(np.linalg.norm((point-a)[[0,2]]),np.linalg.norm((point-b)[[0,2]]))
+                if worst>1.15:continue
+                key=tuple(round(float(v),3)for v in point)
+                score=(float(worst),-float(np.dot((point-center)[[0,2]],normal[[0,2]])))
+                candidates[key]=(score,point)
+        if not candidates:raise RuntimeError('No public serving stance candidates on actual native navmesh')
+        return [p for _,p in sorted(candidates.values(),key=lambda x:x[0])][:8]
+
+    stance_calibration=None
+    if soups and getattr(args,'portion_stance_plan',None):
+        stance_calibration=json.loads(Path(args.portion_stance_plan).read_text())
+        if stance_calibration.get('schema')!='dinner_v8_native_portion_stance_calibration_v1'or set(stance_calibration['stances'])!=set(soup_bowls):
+            raise RuntimeError('Invalid native serving stance calibration')
+        if np.linalg.norm(np.asarray(stance_calibration['pot_world_position'])-np.asarray(pot.translation))>1e-4:
+            raise RuntimeError('Serving calibration pot geometry differs from this actual layout')
+        for key in soup_bowls:
+            if np.linalg.norm(np.asarray(stance_calibration['bowl_world_positions'][key])-np.asarray(objects[key].translation))>1e-4:
+                raise RuntimeError('Serving calibration bowl geometry differs from this actual layout')
+
+    def portion_stance(name):
+        if stance_calibration is None:return portion_stance_candidates(name)[0]
+        target=np.asarray(stance_calibration['stances'][name],dtype=float)
+        point=np.asarray(sim.pathfinder.snap_point(mn.Vector3(target)),dtype=float)
+        if not np.isfinite(point).all()or np.linalg.norm(point-target)>.01:
+            raise RuntimeError('Calibrated serving stance is not valid on this actual native navmesh')
+        return point
 
     for uid,home in [(0,[-10.4,.18,-2.7]),(1,[-11.8,.18,-1.3])]:
         agent=sim.agents_mgr[uid].articulated_agent
@@ -429,28 +456,48 @@ def _execute(args):
             write('initial_soup_bowl_placement.json',dict(bowls=placements,serving_receptacle=board_rec.unique_name,
                 serving_receptacle_world_corners=corners,serving_native_handle=board_f['handle']))
             if not all(x['supported']for x in placements.values()):raise RuntimeError('Initial soup bowls lack actual counter support')
-            probes={}
+            probes={};fit_attempts={};chosen_stances={};physics_steps=0
             for key in soup_bowls:
                 # Authoring-only initial placement. Full runs walk this same
                 # public navmesh stance; they never teleport at portion start.
                 human=sim.agents_mgr[1].articulated_agent
-                human.base_pos=mn.Vector3(portion_stance(key));human.update()
-                select_tool_hand()
-                probe=set_ladle_portion_pose(env,pot,ladle,objects[key],float(sim.get_world_time()),tool_grasp,
-                    soup_object=pot_food.props[0][0],cycle_seconds=6.,cycles=2)
-                tool_grasp.snap_to_obj(ladle.object_id,force=True,keep_T=probe.keep_transform)
-                probe.apply(float(sim.get_world_time()));samples=[probe.audit()]
-                for _ in range(121):
-                    sim.step_physics(dt);probe.apply(float(sim.get_world_time()));samples.append(probe.audit())
-                probes[key]=dict(samples=samples,final=probe.audit(),
-                    positive_samples_all_valid=all(a['portion_motion_valid']for a in samples[1:]))
-                tool_grasp.desnap(force=True);probe.restore();ladle.transformation=ladle_rest;restore_transport_hand()
+                fit_attempts[key]=[];probe=None;accepted=False
+                origin=sim.pathfinder.snap_point(human.base_pos)
+                for stance in portion_stance_candidates(key):
+                    path=habitat_sim.ShortestPath();path.requested_start=origin;path.requested_end=mn.Vector3(stance)
+                    if not sim.pathfinder.find_path(path):
+                        fit_attempts[key].append(dict(stance=stance.tolist(),accepted=False,reason='no_actual_navmesh_route'));continue
+                    human.base_pos=mn.Vector3(stance);human.update();select_tool_hand()
+                    try:
+                        probe=set_ladle_portion_pose(env,pot,ladle,objects[key],float(sim.get_world_time()),tool_grasp,
+                            soup_object=pot_food.props[0][0],cycle_seconds=6.,cycles=2)
+                    except RuntimeError as error:
+                        fit_attempts[key].append(dict(stance=stance.tolist(),accepted=False,error=repr(error)))
+                        write('portion_stance_fit_attempts.json',fit_attempts)
+                        continue
+                    tool_grasp.snap_to_obj(ladle.object_id,force=True,keep_T=probe.keep_transform)
+                    probe.apply(float(sim.get_world_time()));samples=[probe.audit()]
+                    for _ in range(121):
+                        sim.step_physics(dt);physics_steps+=1;probe.apply(float(sim.get_world_time()));samples.append(probe.audit())
+                    trial=dict(samples=samples,final=probe.audit(),positive_samples_all_valid=all(a['portion_motion_valid']for a in samples[1:]))
+                    accepted=trial['positive_samples_all_valid']and trial['final']['scoop_count']==2 and trial['final']['pour_count']==2
+                    fit_attempts[key].append(dict(stance=stance.tolist(),accepted=accepted,scope='actual_wrist_and_two_native_cycles',probe=trial))
+                    write('portion_stance_fit_attempts.json',fit_attempts)
+                    tool_grasp.desnap(force=True);probe.restore();ladle.transformation=ladle_rest;restore_transport_hand()
+                    if accepted:
+                        chosen_stances[key]=stance.tolist();probes[key]=trial;break
+                    probe=None
+                if not accepted:raise RuntimeError('No bounded native serving stance passed strict wrist and actual two-cycle motion')
             write('portion_setup_geometry.json',dict(scope='SETUP_NATIVE_MOTION_PROBE_NOT_TASK_OR_MODEL',
-                model_requests=0,physics_steps=242,probes=probes,
+                model_requests=0,physics_steps=physics_steps,probes=probes,
                 setup_initial_pose_placement=True,full_reference_uses_actual_navmesh_walk=True,
                 initial_bowl_support={key:bool(SimBasedPredicates.is_on_top(sim,[objects[key].handle],[board_f['handle']]).is_satisfied)for key in soup_bowls}))
             if not all(x['positive_samples_all_valid']and x['final']['scoop_count']==2 and x['final']['pour_count']==2 for x in probes.values()):
                 raise RuntimeError('Bounded native portion probe failed actual trajectory or two dip/pour crossings')
+            write('portion_stance_calibration.json',dict(schema='dinner_v8_native_portion_stance_calibration_v1',
+                stances=chosen_stances,pot_world_position=list(pot.translation),
+                bowl_world_positions={key:list(objects[key].translation)for key in soup_bowls},
+                source='bounded actual native stance/wrist/trajectory probe',full_reference_must_walk=True))
 
     pending_requests=[]
     def wash_pose(obj):

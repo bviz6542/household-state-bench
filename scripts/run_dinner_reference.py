@@ -34,12 +34,15 @@ def main():
     parser.add_argument('--max-decisions',type=int,default=64)
     parser.add_argument('--teacher-perturbation',default='none',choices=['none','duplicate_first_supply_once'])
     parser.add_argument('--wait-for-gpu0',action='store_true',help='Wait on the shared kernel lock before any native import or seed claim')
+    parser.add_argument('--portion-stance-plan',help='Native-validated fixed-layout V8 human stance calibration JSON')
     args = parser.parse_args()
     if args.tool_geometry_qa and not args.setup_only:
         raise ValueError('Geometry QA is a setup-only engineering probe, never a task rollout')
     if args.cook_seconds is None:
         args.cook_seconds=25. if args.scenario_version in('v5','v6','v7','v8') else 8.
     scenario_id='dinner_preparation_'+args.scenario_version
+    if args.scenario_version=='v8'and not args.setup_only and not args.portion_stance_plan:
+        raise ValueError('Full V8 reference requires the validated native serving-stance calibration')
     if args.scenario_version in('v5','v6','v7','v8')and args.robot_controller!='scripted_reference':
         raise ValueError('Expanded Dinner currently supports native scripted references only; its model protocol is pending')
     if not all(math.isfinite(x) and x > 0 for x in (args.seconds,args.wash_seconds,args.chop_seconds,args.cook_seconds)):
@@ -80,6 +83,10 @@ def main():
                  lock=str(records / 'pro6000_gpu0.lock'), source=str(Path(__file__).resolve()))
     (records / 'gpu0_current_owner.json').write_text(json.dumps(owner, indent=2))
     source_paths = [Path(__file__).resolve()]
+    if args.portion_stance_plan:
+        plan=Path(args.portion_stance_plan).resolve()
+        if not plan.is_relative_to(repo/'outputs')or not plan.is_file():raise ValueError('Use a preserved native calibration under outputs/')
+        source_paths.append(plan)
     source_paths += sorted((repo / 'src/household_state_bench').glob('*dinner*.py'))
     source_paths += [repo / 'src/household_state_bench/family_visualization.py']
     source_paths += sorted((repo / 'benchmark/scenarios'/scenario_id).rglob('*.json'))

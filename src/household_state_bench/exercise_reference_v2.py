@@ -12,6 +12,21 @@ from .exercise_motion import Timeline, NativeDeadliftRetarget, PREREQUISITE_FRAM
 from .exercise_recording_v2 import ExerciseRecorderV2 as ExerciseRecorder, write_json, sha
 
 
+def due_deadlift_source_index(elapsed_native_seconds, previous_source_index):
+    """Keep every declared third source frame, timed by the actual clock.
+
+    Some control intervals hold the preceding pose. A delayed clock which skips
+    a required source sample is rejected rather than silently dropping it.
+    """
+    if not math.isfinite(elapsed_native_seconds) or elapsed_native_seconds < 0:
+        raise RuntimeError('Finite nonnegative native motion elapsed time required')
+    index=min(504,int(math.floor((elapsed_native_seconds+1e-9)/.1))*3)
+    expected=0 if previous_source_index is None else previous_source_index+3
+    if index>expected:
+        raise RuntimeError('Actual exercise clock skipped a required source sample')
+    return index if index==expected else None
+
+
 class ExerciseReferenceV2:
     def __init__(self, world, private_policy='block_first', max_seconds=240.):
         self.w, self.flow = world, ExerciseWorkflowV2(private_policy)
@@ -255,7 +270,7 @@ class ExerciseReferenceV2:
         w=self.w
         if self.robot_job is None:self.start_robot()
         if self.robot_job is None:
-            self.flow.observe_wait('robot',w.dt,'No currently unclaimed useful supply/clear',
+            self.flow.observe_wait('robot',w.last_native_elapsed,'No currently unclaimed useful supply/clear',
                                    {'actor':'robot','native_interval_observed':True});return
         job=self.robot_job;key=job['key']
         if job['phase']=='approach':
@@ -422,12 +437,16 @@ class ExerciseReferenceV2:
         self.require(support['verified'],'Bar support lost before actual exercise')
         self.flow.begin_deadlift(dict(actor='human',object_id='barbell',supported=True,
             work_pose_verified=True,authored_mapping_consistent=w.frames['barbell']['operational_mapping_verified']))
-        self.motion_start=w.tick;self.human_job={'kind':'DeadliftSet'};self.human_state='deadlift'
+        self.motion_start=float(w.sim.get_world_time());self.human_job={'kind':'DeadliftSet','previous_source_index':None};self.human_state='deadlift'
         self.sample_name='deadlift_start'
 
     def advance_deadlift(self):
-        w=self.w;index=(w.tick-self.motion_start)*3
-        self.require(index<=504,'Exercise clock skipped final source sample')
+        w=self.w;elapsed=float(w.sim.get_world_time())-self.motion_start
+        index=due_deadlift_source_index(elapsed,self.human_job['previous_source_index'])
+        if index is None:
+            self.event('authored_deadlift_pose_hold',actual_elapsed_native_seconds=elapsed,
+                       previous_source_index=self.human_job['previous_source_index'])
+            return
         sample=self.apply_bar(index);row=self.retarget.fit(index)
         if sample['held'] and not w.grasp(1).is_grasped:self.grasp(1,'barbell',self.human_job,bilateral=True)
         release=False
@@ -445,14 +464,17 @@ class ExerciseReferenceV2:
             support=w.supported('barbell','lift_zone');self.require(support['verified'],'Final bar release unsupported')
             evidence.update(released=True,supported=True,hand_empty=True)
         self.flow.record_deadlift_sample(index,sample['source_seconds'],sample['phase'],sample['repetition'],sample['held'],evidence)
-        self.motion_rows.append(dict(row,tick=w.tick,native_seconds=float(w.sim.get_world_time()),native_holder=w.holder('barbell')))
+        self.human_job['previous_source_index']=index
+        self.motion_rows.append(dict(row,tick=w.tick,native_seconds=float(w.sim.get_world_time()),
+            elapsed_native_seconds=elapsed,source_timing_lag_seconds=elapsed-sample['source_seconds'],native_holder=w.holder('barbell')))
         if index==504:
             self.flow.commit_deadlift(dict(actor='human',object_id='barbell',same_native_id=True,released=True,
                 supported=w.supported('barbell','lift_zone')['verified'],hand_empty=not w.grasp(1).is_grasped,all_samples_verified=True))
             self.retarget.restore();self.retarget=None;self.human_job=None;w.stand()
             self.human_state='depart';self.human_route=self.route(1,w.layout['human_next']['position'])
             self.event('deadlift_complete_after_actual_release',source_duration_seconds=16.8,source_frames=505,
-                       applied_control_samples=169,control_dt=.1,resampling='exact source frames0..504 every3')
+                       applied_motion_samples=169,actual_elapsed_native_seconds=elapsed,requested_control_dt=.1,
+                       resampling='exact source frames0..504 every3; native-time scheduled with recorded pose holds')
             self.sample_name='deadlift_finished'
 
     def begin_work(self,kind):
@@ -460,7 +482,7 @@ class ExerciseReferenceV2:
         support=w.supported(key,'next_station');self.require(support['verified'],'Work prop lacks actual station support')
         self.flow.begin_next_work(kind,dict(actor='human',object_id=key,supported=True,reachable=True,work_pose_verified=True))
         w.stand();pose=self.make_retarget()
-        self.human_job={'kind':kind,'key':key,'pose':pose,'start':w.tick,'rows':[],'release':False,
+        self.human_job={'kind':kind,'key':key,'pose':pose,'start':w.tick,'work_start_native_time':float(w.sim.get_world_time()),'rows':[],'release':False,
             'phase':'reach' if kind=='TowelWipe' else 'work',
             'start_hands':w.np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]),
             'fixed_head':pose.initial['head'].copy()}
@@ -475,7 +497,7 @@ class ExerciseReferenceV2:
             audit=pose.fit_work((1-fraction)*job['start_hands']+fraction*goal)
             job['rows'].append(dict(audit,tick=w.tick,work=kind,preparation_reach=True))
             if fraction<1.:return
-            self.grasp(1,key,job);job.update(phase='work',start=w.tick)
+            self.grasp(1,key,job);job.update(phase='work',start=w.tick,work_start_native_time=float(w.sim.get_world_time()))
         if job['phase']=='release':
             fraction=min(1.,(w.tick-job['release_start'])/8.)
             audit=pose.fit_work((1-fraction)*job['release_hands']+fraction*job['release_goal'])
@@ -484,7 +506,8 @@ class ExerciseReferenceV2:
             if fraction<1.:return
             self.release(1,key)
             return self.finish_work()
-        elapsed=(w.tick-job['start'])*w.dt
+        elapsed=float(w.sim.get_world_time())-job['work_start_native_time']
+        self.require(math.isfinite(elapsed) and elapsed>=0,'Invalid actual work elapsed time')
         # Distinct, explicitly authored gesture paths. Work requires all sampled
         # native endpoints/feet and measurable motion, not elapsed time alone.
         alpha=min(1.,elapsed/4.0);wave=math.sin(math.pi*alpha)**2
@@ -503,7 +526,7 @@ class ExerciseReferenceV2:
             target[1]-=.015
             rest=job['start_hands'][1]
             audit=pose.fit_work([target,rest]);self.held_update(1,key,job)
-        job['rows'].append(dict(audit,tick=w.tick,work=kind,phase_fraction=alpha))
+        job['rows'].append(dict(audit,tick=w.tick,work=kind,phase_fraction=alpha,actual_work_elapsed_native_seconds=elapsed))
         if alpha<1.:return
         if kind=='TowelWipe':
             # Explicit supported same-ID release at the station using a real
@@ -549,7 +572,7 @@ class ExerciseReferenceV2:
             kind=self.flow.choose_private_work(distances)
             if kind is not None:self.begin_work(kind)
             elif self.start_human_supply():return
-            else:self.flow.observe_wait('human',w.dt,'No released next-work prop currently available',
+            else:self.flow.observe_wait('human',w.last_native_elapsed,'No released next-work prop currently available',
                                        {'actor':'human','native_interval_observed':True})
         elif self.human_state=='work':self.advance_work()
         elif self.human_state=='self_supply':self.advance_human_supply()
@@ -616,6 +639,7 @@ class ExerciseReferenceV2:
             w.write('exercise_motion_samples.json',self.motion_rows);w.write('next_work_motion_samples.json',self.work_rows)
             w.write('barbell_sampled_sweep.json',self.transport_rows);w.write('native_routes.json',self.route_rows)
             w.write('actual_events.json',w.events);w.write('private_workflow_audit.json',self.flow.private_audit())
+            w.write('native_clock_samples.json',w.native_clock_samples)
             if error is not None:w.write('failure.json',{'error':error,'consumed_seed_preserved':True,'no_retry':True})
 
     def qwen_action(self):

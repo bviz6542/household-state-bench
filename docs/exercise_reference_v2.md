@@ -56,3 +56,14 @@ checks (including the mat destination). The layout's historical `[-1]` entries
 are declarations only. Heights, five XZ points, common-plane tolerance, native
 routes, support rays, FK and carry-sweep gates are unchanged. The old r2 failed
 case/seed105010010 is preserved; this correction is not native task success.
+
+The r3 plan must explicitly select clock profile
+`exercise_requested_0p1_measured_native_elapsed_v3`. Locomotion/control still
+requests `.1` seconds, while each step records actual before/after native time.
+Wait duration, the native budget and the four-second work phases use actual
+native elapsed time. The 169 selected authored deadlift samples retain source
+frames `0,3,...,504` and their original timestamps; when the SDK advances less
+than `.1`, extra recorded intervals hold the preceding pose until the next
+source timestamp is due. A clock jump that skips a selected sample is rejected.
+All actual intervals remain in the uncut video. Source16.8 seconds, accumulated
+native time, requested control time and video duration are distinct records.

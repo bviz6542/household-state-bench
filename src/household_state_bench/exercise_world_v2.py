@@ -13,6 +13,8 @@ import shutil
 
 from .exercise_recording import write_json, sha
 
+NATIVE_CLOCK_PROFILE = 'exercise_requested_0p1_measured_native_elapsed_v3'
+
 
 def sdk_stage_id(sdk):
     """Use the installed SDK export, never a guessed stage object ID."""
@@ -20,6 +22,18 @@ def sdk_stage_id(sdk):
     if type(value) is not int:
         raise RuntimeError('Actual habitat_sim.stage_id integer export is required')
     return value
+
+
+def measured_native_interval(before, after, requested_seconds):
+    """A requested step is not the SDK's accumulated native duration."""
+    values = (before, after, requested_seconds)
+    if not all(type(x) in (int, float) and math.isfinite(x) for x in values):
+        raise RuntimeError('Finite requested/native clock values are required')
+    elapsed = after-before
+    if requested_seconds <= 0 or elapsed <= 0:
+        raise RuntimeError('Native clock must advance positively for each requested step')
+    return dict(requested_seconds=requested_seconds, before=before, after=after,
+                native_elapsed_seconds=elapsed, requested_is_native_elapsed=False)
 
 
 def validate_layout_v2(layout):
@@ -85,6 +99,7 @@ class ExerciseWorldV2:
         self.runtime.update(output=str(self.out), object_template_dirs=[])
         self.out.mkdir(parents=True, exist_ok=False)
         self.dt, self.tick, self.events, self.visualizers = .1, 0, [], {}
+        self.last_native_elapsed, self.native_clock_samples = 0., []
         self.font = next((p for d in ('/usr/share/fonts', '/usr/local/share/fonts') for p in Path(d).rglob('*')
                           if p.suffix.lower() in ('.ttf','.otf','.ttc') and any(x in p.name.lower() for x in ('notosanscjk','notosanskr','nanum'))), None)
         inventory = json.loads((self.repo/'assets/home_exercise_v1.json').read_text(encoding='utf-8'))
@@ -105,7 +120,9 @@ class ExerciseWorldV2:
         write_json(self.out/'runtime_paths.json', self.runtime)
         write_json(self.out/'source_freeze.json', {'seed':seed,'sources':pins,'layout_sha256':sha(layout_path),
             'scope':'NEW authored kinematic exercise reference; source9502 is house scaffold only',
-            'geometry_scaled':False,'model_runs':0,'physical_contact_forces_validated':False})
+            'geometry_scaled':False,'model_runs':0,'physical_contact_forces_validated':False,
+            'clock_profile':NATIVE_CLOCK_PROFILE,'requested_step_seconds':self.dt,
+            'duration_authority':'actual sim.get_world_time; requested .1 is not assumed native elapsed'})
         with gzip.open(self.runtime['dataset'], 'rt', encoding='utf-8') as stream: source = json.load(stream)
         episode_id = 'survey_exercise_reference_'+str(seed)
         scaffold = build_scene_survey_dataset(source, '9502', episode_id)
@@ -292,7 +309,9 @@ class ExerciseWorldV2:
     def step(self):
         before=float(self.sim.get_world_time());self.sim.step_physics(self.dt)
         after=float(self.sim.get_world_time())
-        if abs(after-before-self.dt)>.002:raise RuntimeError('Native control clock differs from declared dt')
+        row=measured_native_interval(before,after,self.dt)
+        self.last_native_elapsed=row['native_elapsed_seconds']
+        self.native_clock_samples.append(dict(row,control_tick=self.tick+1))
         self.tick+=1
 
     def actor_packet(self, uid):

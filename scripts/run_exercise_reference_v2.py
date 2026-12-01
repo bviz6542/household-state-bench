@@ -94,6 +94,8 @@ def preflight(repo, path, expected):
     if plan.get('physical_gpu') != 0 or plan.get('gpu_uuid') != UUID or type(plan.get('seed')) is not int or plan['seed'] < 0:
         raise ValueError('Exact GPU0 and fresh declared seed required')
     if plan.get('mode') not in ('reference','qwen'): raise ValueError('Explicit reference/qwen mode required')
+    if plan.get('clock_profile') != 'exercise_requested_0p1_measured_native_elapsed_v3':
+        raise ValueError('Explicit r3 measured-native-clock profile required')
     out = Path(plan['output'])
     if out.exists() or (GROUP/plan['case_id']/'native_child').exists():
         raise FileExistsError('Preserve an existing attempt')

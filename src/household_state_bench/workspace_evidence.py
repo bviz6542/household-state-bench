@@ -8,7 +8,7 @@ import math
 from .workspace_workflow import ITEMS, WORK_ITEM, DESTINATIONS
 
 
-def audit_reference(folder):
+def audit_reference(folder, *, cleanup_record=None):
     folder=Path(folder).resolve();failures=[]
     def require(ok,message):
         if not ok:failures.append(message)
@@ -113,7 +113,14 @@ def audit_reference(folder):
                 require(hashlib.sha256(path.read_bytes()).hexdigest()==row['sha256'],'Raw image bytes differ');checked.add(path)
     for name in ('initial_layout_audit.json','final_layout_audit.json'):
         require(not load(name)['conservative_visual_AABB_overlaps'],'Native layout overlap evidence: '+name)
-    require(load('owned_cleanup.json').get('owned_environment_closed')is True,'Owned environment cleanup absent')
+    if cleanup_record is None:
+        cleanup=load('owned_cleanup.json')
+    else:
+        cleanup=json.loads(Path(cleanup_record).read_text(encoding='utf-8'));execution=load('execution_freeze.json')
+        require(cleanup.get('mode')=='reference' and type(cleanup.get('pid'))is int
+                and cleanup['pid']==execution['pid'] and cleanup.get('plan_sha256')==execution['plan_sha256'],
+                'External cleanup record differs from the actual reference PID/plan')
+    require(cleanup.get('owned_environment_closed')is True,'Owned environment cleanup absent')
     return dict(status='SAVED_EVIDENCE_CONSISTENT'if not failures else 'FAIL',failures=failures,
         raw_images_checked=len(checked),native_ticks=result['tick'],video_frames=len(records),
         scope='Saved source/native event/current-state consistency only; no forward/native/AdamW replay.',

@@ -173,6 +173,9 @@ def plan_reach(w,uid,target,*,item=None,phase='reach'):
     start_clock=float(w.sim.get_world_time());before={k:w.mn.Matrix4(o.transformation)for k,o in w.items.items()}
     plan=robot_plan(w,target)if uid==0 else human_plan(w,target)
     if uid==0:robot_reach_path(w,plan)
+    if uid==1:
+        from .workspace_human_reach_v14 import validate_path
+        validate_path(w,plan)
     if abs(float(w.sim.get_world_time())-start_clock)>1e-8:raise RuntimeError('FK planning advanced native clock')
     if any(w.np.max(w.np.abs(w.np.asarray(o.transformation)-w.np.asarray(before[k])))>1e-6 for k,o in w.items.items()):
         raise RuntimeError('FK planning moved an object; never correct an outcome silently')
@@ -197,11 +200,9 @@ def apply_reach(w,uid,plan,reverse=False):
     if uid==0:
         a.arm_joint_pos=((1-fraction)*plan['start']+fraction*plan['end']).tolist();a.update()
     else:
-        first,last=plan['start'],plan['end']
-        values=[(1-fraction)*x+fraction*y for x,y in zip(first[0],last[0])]
-        for offset in plan['quaternion_offsets']:
-            values[offset:offset+4]=nlerp_quaternion(first[0][offset:offset+4],last[0][offset:offset+4],fraction)
-        a.set_joint_transform(values,blend_matrix(w,first[1],last[1],fraction),blend_matrix(w,first[2],last[2],fraction));a.update()
+        from .workspace_human_reach_v14 import set_fraction,check_readback
+        set_fraction(w,plan,fraction)
+        if 'planned_human_states'in plan:check_readback(w,plan,plan['steps']-plan['index']if reverse else plan['index'])
     actual=w.np.asarray(a.ee_transform(0).translation,dtype=float)
     delta=float(w.np.linalg.norm(actual-plan['previous_ee']))
     w.event('native_reach_sample',actor='human'if uid else 'robot',actual_ee=actual.tolist(),

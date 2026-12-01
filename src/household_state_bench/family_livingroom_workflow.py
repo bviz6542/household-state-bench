@@ -21,6 +21,10 @@ ITEM_SLOTS = ("input_slot_0", "input_slot_1")
 BAG_SLOT = "active_bag_slot"
 WAITING_BAG_SLOT = "bag_waiting_slot"
 TRANSPORT_KINDS = frozenset(("SupplyBag", "SupplyItem", "ReturnItem", "DeliverBag"))
+# Task-local development/reference condition; never mutate the legacy family
+# catalog or expose this selected human preference to the model.
+LIVINGROOM_PRIVATE_BAG_PRIORITIES = dict(PRIVATE_BAG_PRIORITIES)
+LIVINGROOM_PRIVATE_BAG_PRIORITIES["private_priority_04"] = PRIVATE_BAG_PRIORITIES["private_priority_01"]
 
 
 def _require(condition, message):
@@ -46,9 +50,9 @@ class LivingRoomFamilyWorkflow:
 
     def __init__(self, private_policy="private_priority_01", pack_seconds=PACK_SECONDS,
                  finish_seconds=FINISH_SECONDS):
-        _require(private_policy in PRIVATE_BAG_PRIORITIES, "Unknown private priority")
+        _require(private_policy in LIVINGROOM_PRIVATE_BAG_PRIORITIES, "Unknown private priority")
         self._policy = private_policy
-        self._priority = PRIVATE_BAG_PRIORITIES[private_policy]
+        self._priority = LIVINGROOM_PRIVATE_BAG_PRIORITIES[private_policy]
         self.pack_seconds = _number(pack_seconds, True)
         self.finish_seconds = _number(finish_seconds, True)
         _require(self.pack_seconds == PACK_SECONDS and self.finish_seconds == FINISH_SECONDS,
@@ -543,6 +547,11 @@ class LivingRoomFamilyWorkflow:
         candidates = []
         for choice in choices:
             kind, obj = choice["kind"], choice.get("object_id")
+            if (self._policy == "private_priority_04" and kind == "SupplyBag"
+                    and self._objects[obj]["zone"] == WAITING_BAG_SLOT):
+                # Uniform preference, not a capability/precondition mask or
+                # failure-triggered fallback. Other current help remains valid.
+                continue
             if kind == "SupplyItem" and self._item_bag[obj] != (bag or next_bag) and (bag is None or self._missing_source_items(bag)):
                 continue
             if kind == "ReturnItem" and (self._item_bag[obj] == bag or not self._missing_source_items(bag)
@@ -553,6 +562,7 @@ class LivingRoomFamilyWorkflow:
             "private_priority_01": ("FinishBag", "DeliverBag", "PackItem", "SupplyBag", "SupplyItem", "ReturnItem"),
             "private_priority_02": ("FinishBag", "DeliverBag", "SupplyBag", "SupplyItem", "PackItem", "ReturnItem"),
             "private_priority_03": ("FinishBag", "DeliverBag", "ReturnItem", "PackItem", "SupplyBag", "SupplyItem"),
+            "private_priority_04": ("FinishBag", "DeliverBag", "PackItem", "SupplyBag", "SupplyItem", "ReturnItem"),
         }[self._policy]
         if candidates:
             return deepcopy(min(candidates, key=lambda choice: (order.index(choice["kind"]),

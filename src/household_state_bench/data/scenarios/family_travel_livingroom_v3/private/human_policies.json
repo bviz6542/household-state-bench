@@ -89,6 +89,36 @@
         "SupplyBag",
         "SupplyItem"
       ]
+    },
+    {
+      "policy_id": "private_priority_04",
+      "bag_priority": [
+        "backpack",
+        "suitcase",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "current_choice_priority": [
+        "FinishBag",
+        "DeliverBag",
+        "PackItem",
+        "SupplyBag",
+        "SupplyItem",
+        "ReturnItem"
+      ],
+      "selection_preference": {
+        "waiting_to_work_bag_promotion": "DEFER_TO_ROBOT_FOR_ALL_FOUR_BAGS",
+        "human_waiting_promotion_capability_remains_enabled": true,
+        "other_current_help_before_wait": true,
+        "runtime_failure_fallback": false
+      },
+      "development_reference_condition": {
+        "selected_after": "preserved private_priority_01 full17 runtime failure",
+        "purpose": "One valid authored division of work; not unique optimal GT, efficiency improvement or causal comparison.",
+        "known_limit": "Human waiting-bag pickup remains unsupported in the observed native case; global native_ready remains false.",
+        "validation": "NEW_CONDITION_NATIVE_REFERENCE_PENDING",
+        "model_input": false
+      }
     }
   ],
   "runtime_selection": "ROOT freezes one policy before a new run; this catalog reserves no seed or execution",

@@ -109,6 +109,66 @@ class Harness:
 
 
 class LivingRoomWorkflowContracts(unittest.TestCase):
+    def _waiting_with_empty_work(self, policy, waiting_bag):
+        h=Harness(policy)
+        active=next(bag for bag in BAG_MEMBERS if bag!=waiting_bag)
+        h.transport(active,"SupplyBag");h.transport(waiting_bag,"SupplyBag")
+        for item in BAG_MEMBERS[active]:h.transport(item,"SupplyItem");h.pack(item,active)
+        h.finish(active);h.transport(active,"DeliverBag")
+        return h
+
+    def test_r18_uniform_private_waiting_deferral_preserves_all_human_capabilities(self):
+        from household_state_bench import family_workflow as legacy
+        from household_state_bench.family_livingroom_workflow import LIVINGROOM_PRIVATE_BAG_PRIORITIES
+        original=deepcopy(legacy.PRIVATE_BAG_PRIORITIES)
+        self.assertEqual(set(legacy.PRIVATE_BAG_PRIORITIES),{"private_priority_01","private_priority_02","private_priority_03"})
+        self.assertEqual(LIVINGROOM_PRIVATE_BAG_PRIORITIES['private_priority_04'],original['private_priority_01'])
+        for bag in BAG_MEMBERS:
+            h=self._waiting_with_empty_work('private_priority_04',bag)
+            promotion={"kind":"SupplyBag","object_id":bag,"destination":BAG_SLOT}
+            enabled=h.flow.enabled_human_choices()
+            self.assertIn(promotion,enabled)
+            before=deepcopy(h.flow.__dict__)
+            selected=h.flow.private_next_step()
+            self.assertEqual(h.flow.__dict__,before)
+            self.assertNotEqual(selected,promotion)
+            self.assertIn(selected,enabled)  # Use another real current help before WAIT.
+            self.assertEqual(h.flow.choose_robot_reference(),promotion)
+            public=json.dumps(h.flow.public_facts(h.ids,True))
+            self.assertNotIn('private_priority_04',public)
+            self.assertNotIn('DEFER_TO_ROBOT',public)
+            claim=h.transport(bag,"SupplyBag","human")  # Still legal when explicitly chosen.
+            self.assertEqual(claim['origin_slot'],WAITING_BAG_SLOT)
+            self.assertEqual(h.flow.object_state(bag)['zone'],BAG_SLOT)
+        old=self._waiting_with_empty_work('private_priority_01','backpack')
+        self.assertEqual(old.flow.private_next_step(),{"kind":"SupplyBag","object_id":"backpack","destination":BAG_SLOT})
+        self.assertEqual(legacy.PRIVATE_BAG_PRIORITIES,original)
+
+    def test_r18_cooperative_private04_completes_pure_contract_without_human_promotion(self):
+        h=Harness('private_priority_04');robot_promotions=0;human_promotions=0
+        for _ in range(160):
+            if h.flow.current_progress()['complete']:break
+            robot=h.flow.choose_robot_reference()
+            if robot:
+                claim=h.transport(robot['object_id'],robot['kind'],'robot')
+                robot_promotions+=int(claim['purpose']=='SupplyBag' and claim['origin_slot']==WAITING_BAG_SLOT)
+            if h.flow.current_progress()['complete']:break
+            before=deepcopy(h.flow.__dict__);human=h.flow.private_next_step();self.assertEqual(h.flow.__dict__,before)
+            if human['kind']=='PackItem':h.pack(human['item_id'],human['bag_id'])
+            elif human['kind']=='FinishBag':h.finish(human['bag_id'])
+            elif human['kind']=='Wait':self.assertIsNotNone(robot,'Unexpected pure cooperative deadlock')
+            else:
+                claim=h.transport(human['object_id'],human['kind'],'human')
+                human_promotions+=int(claim['purpose']=='SupplyBag' and claim['origin_slot']==WAITING_BAG_SLOT)
+        self.assertTrue(h.flow.current_progress()['complete'])
+        self.assertGreater(robot_promotions,0);self.assertEqual(human_promotions,0)
+        catalog=json.loads((__import__('pathlib').Path(__file__).resolve().parents[1]/
+            'benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json').read_bytes())
+        row=next(p for p in catalog['policies'] if p['policy_id']=='private_priority_04')
+        self.assertEqual(row['bag_priority'],list(PRIVATE_BAG_PRIORITIES['private_priority_01']))
+        self.assertEqual(row['current_choice_priority'],catalog['policies'][0]['current_choice_priority'])
+        self.assertFalse(row['development_reference_condition']['model_input'])
+
     def test_all_sixteen_objects_complete_with_both_actors_and_no_completed_area(self):
         h = Harness()
         self.assertEqual(len(h.ids), 16)

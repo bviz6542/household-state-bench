@@ -1,0 +1,192 @@
+{
+  "behavior_source_sha256": {
+    "src/household_state_bench/family_livingroom_workflow.py": "5d2c2b8dc57c9d65d48b98628f0dfe00f64a8c9f920050636ebb0c33aff8776f",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json": "b7752af890ace7825b2b249b6073540440a1b8490b303655332e15169a8b7bf3",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json": "b7752af890ace7825b2b249b6073540440a1b8490b303655332e15169a8b7bf3"
+  },
+  "test_source_sha256": {
+    "tests/test_family_livingroom_workflow.py": "0c5146c7fcb62938842315b4ad875fc7adc02dfd286d4fe9f8409963be08e83a"
+  },
+  "unchanged_body_source_sha256": {
+    "scripts/run_family_livingroom_reference.py": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+    "src/household_state_bench/native_family_livingroom.py": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+    "src/household_state_bench/native_family_livingroom_putdown.py": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+    "src/household_state_bench/native_family_reference.py": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0"
+  },
+  "unchanged_legacy_source_sha256": {
+    "src/household_state_bench/family_workflow.py": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7"
+  },
+  "unchanged_public_source_sha256": {
+    "src/household_state_bench/family_livingroom_inputs.py": "38dc3e6da24409d346a0b37ff73c5c31847f894c9aa65e36fc44f1329654bf6c",
+    "scripts/prepare_family_livingroom_protocol.py": "69eef46a2210cf6a51cb1d537e9fad67db8684e9f930a7d13c82bc5f321a37c4",
+    "benchmark/scenarios/family_travel_livingroom_v3/inference_protocol.json": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/inference_protocol.json": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935"
+  },
+  "runtime_source_files": [
+    {
+      "path": "benchmark/definitions/private_tasks.json",
+      "sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "bytes": 260730
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "01d14056e26bc84360bf38cde3abd02e276c7f3e1ea1f1f3ee59b6fbe081a6bb",
+      "bytes": 27076
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "84351f75e701686806c4690528f755523ffe906e76de30ae01f9a35cd45c2ec9",
+      "bytes": 29727
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935",
+      "bytes": 6893
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "8d9679fe909530893e645345bf5bc206416d3c717ae7c7721742ea03c53c99f0",
+      "bytes": 25673
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "sha256": "b7752af890ace7825b2b249b6073540440a1b8490b303655332e15169a8b7bf3",
+      "bytes": 4602
+    },
+    {
+      "path": "benchmark/visualization/chair_visual_seat_anchor.json",
+      "sha256": "82630a3ddae021e0d6bf12e169baa3aec25a05ec03d64cdfe5bb76d7367ec42c",
+      "bytes": 14195
+    },
+    {
+      "path": "scripts/prepare_family_livingroom_protocol.py",
+      "sha256": "69eef46a2210cf6a51cb1d537e9fad67db8684e9f930a7d13c82bc5f321a37c4",
+      "bytes": 6217
+    },
+    {
+      "path": "scripts/run_family_livingroom_reference.py",
+      "sha256": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+      "bytes": 15867
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "bytes": 109
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "01d14056e26bc84360bf38cde3abd02e276c7f3e1ea1f1f3ee59b6fbe081a6bb",
+      "bytes": 27076
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "84351f75e701686806c4690528f755523ffe906e76de30ae01f9a35cd45c2ec9",
+      "bytes": 29727
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935",
+      "bytes": 6893
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "8d9679fe909530893e645345bf5bc206416d3c717ae7c7721742ea03c53c99f0",
+      "bytes": 25673
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "sha256": "b7752af890ace7825b2b249b6073540440a1b8490b303655332e15169a8b7bf3",
+      "bytes": 4602
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_config.py",
+      "sha256": "f4d3a5f4165d380052861c482848ba7142d525a0e8187a1fe2ba6b50db765c40",
+      "bytes": 1593
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_hand.py",
+      "sha256": "61cce2c64ba942ee58aa90d74281e9417654f726d17deec687c71033f712418a",
+      "bytes": 6690
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_inputs.py",
+      "sha256": "38dc3e6da24409d346a0b37ff73c5c31847f894c9aa65e36fc44f1329654bf6c",
+      "bytes": 7393
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_motion.py",
+      "sha256": "6058c24a5edabe923c118b1445b1388baea7a57440249d0de1332fce7a7b1f49",
+      "bytes": 5801
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_workflow.py",
+      "sha256": "5d2c2b8dc57c9d65d48b98628f0dfe00f64a8c9f920050636ebb0c33aff8776f",
+      "bytes": 37338
+    },
+    {
+      "path": "src/household_state_bench/family_navigation.py",
+      "sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+      "bytes": 4868
+    },
+    {
+      "path": "src/household_state_bench/family_qwen_policy.py",
+      "sha256": "ac918081440952b121f78a65f317042a3c208a30e0dfe2a0bbd3d86cf6d064b6",
+      "bytes": 9867
+    },
+    {
+      "path": "src/household_state_bench/family_visualization.py",
+      "sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+      "bytes": 39383
+    },
+    {
+      "path": "src/household_state_bench/family_workflow.py",
+      "sha256": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7",
+      "bytes": 18389
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom.py",
+      "sha256": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+      "bytes": 115754
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom_putdown.py",
+      "sha256": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+      "bytes": 47498
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom_visual.py",
+      "sha256": "c1714607569357ce2dcbeb071ee47c06f75ed18a78bbfb79336eb13941d74ee7",
+      "bytes": 21364
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "bytes": 26048
+    },
+    {
+      "path": "src/household_state_bench/native_family_reference.py",
+      "sha256": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0",
+      "bytes": 35991
+    },
+    {
+      "path": "src/household_state_bench/native_family_world.py",
+      "sha256": "004e000639bcbfda879d853da4dd480b75d365bc931afba48d03de0fe81cdf9b",
+      "bytes": 20702
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "bytes": 13374
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "bytes": 19659
+    }
+  ],
+  "source_delta_vs_frozen_R17": [
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+    "src/household_state_bench/family_livingroom_workflow.py"
+  ]
+}

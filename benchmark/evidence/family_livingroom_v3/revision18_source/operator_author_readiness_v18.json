@@ -1,0 +1,70 @@
+{
+  "status": "CPU_SOURCE_PREPARED_OPERATOR_PEER_PENDING",
+  "source_files": [
+    {
+      "path": "build/family_livingroom_r18/prepare_packet_v18.py",
+      "sha256": "606ad10b97427dd49ec4394226f93b69fe366e2e101593f89bbd7dc84bb8ef30",
+      "bytes": 6467
+    },
+    {
+      "path": "build/family_livingroom_r18/stage_and_freeze_v18.py",
+      "sha256": "d81f73454cf3bfdb2504403bd7872ab59ad036c21d2e3a6c6604eba25b52473b",
+      "bytes": 15405
+    },
+    {
+      "path": "build/family_livingroom_r18/freeze_full_v18.py",
+      "sha256": "749a480229d93063e5ddba4c19ba6861211770363054543dba7fcd49651c0f41",
+      "bytes": 175
+    },
+    {
+      "path": "build/family_livingroom_r18/manual_launch_reference_v18.py",
+      "sha256": "5a2ca2ea17369dab9ce93d98c89e728812edae284e8faed90fe5a73781e0b688",
+      "bytes": 5166
+    },
+    {
+      "path": "build/family_livingroom_r18/export_closed_case_v18.py",
+      "sha256": "49b95d4960a9d59ddb0ce8ddf53aa42c53da1e337d9d1450a1a04b4e9675da8c",
+      "bytes": 8327
+    }
+  ],
+  "native39_AST_only": 5,
+  "behavior_author_readiness_sha256": "d2736e4251de44099a57a64d310466ead6f3929de3596c06b84aa607618fb800",
+  "behavior_source_peer_sha256": "bfd722aaf989bc7cbfee68b31e1e6341bfa5ca50e1e7aa0cb578469cb6f26f11",
+  "ROOT_scope_review_sha256": "a22895172886dfc8a8e282f82a7e80d4670b671e5f3ff1ae163e7354bbe2f368",
+  "namespace": {
+    "source": "source_v18",
+    "full": "reference18",
+    "short": null
+  },
+  "candidate_seed": 106040012,
+  "private_policy": "private_priority_04",
+  "runtime_schema": "family_livingroom_reference_prospective_v9",
+  "runtime_VERSION": "UNCHANGED_R17_NATIVE_BODY_PROFILE",
+  "production_source_rows": 32,
+  "behavior_delta_only": [
+    "src/household_state_bench/family_livingroom_workflow.py",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json"
+  ],
+  "body4": "Exactunchanged180c/5967/73a9/c55 pinnedseparately frombehavior3; static33/public/53asset/SDK3/runtime pins unchanged.",
+  "freeze": "Load frozenfull17; validateexactoldnamespace/source/body/assets/runtime/timing; replaceONLYsourcefiles/repo/output/newseed/private04/prerequisite. Noheld_fixture/probe_selection. Newfullterminal/video required, globalnativeReadyFalse.",
+  "stage": "Only newsource namespace extraction+exactpins+Native39compile. Specific missing Gactual_held_probe17_consistency_v1.json copied byteexact exclusively frompacket reviews/reused_r17; existingdifferentfile rejected.",
+  "reused_pose": "ExactclosedR17one-lowfixture onlyunchangedfunctionscope: savedplan/result/PC0a957/RGB5b099/independentA055/exit/archiveSHA. No CRC/decode/native repeated and no oldfullsuccess transfer.",
+  "previous_geometry_math": "OldR11geometry/packing andR12math remainfunction-scoped viaexactunchangedbody4+historicalROOT17; all10mathcontrols retained, no newmathchild.",
+  "manual": "One manuallyinvokedCPUparent mayblockkernelLOCK_EX, thenowner/GPU0/URDF/SDK checks. Knownparentlockclose\u2192childreacquiregap retained failclosed; notcontinuousparentOFD/childwait. ExactlyonePopen/freshrecord/log/output, no watcher/retry/signals.",
+  "export": "Closedreference18only/PIDabsent/ownedcleanup/source+asset+runtime verified; ERRORraw preserved. Smallreused17proofrows included, notoldmedia/weights.",
+  "execution": {
+    "tests": 0,
+    "operators_executed": 0,
+    "packet": 0,
+    "stage": 0,
+    "freeze": 0,
+    "SDK": 0,
+    "Env": 0,
+    "SSH": 0,
+    "Popen": 0,
+    "model": 0,
+    "seed_reserved": false
+  },
+  "pending": "SOLEruntimeoperatorpeer thenROOTupload/stage/freeze/manual. Source-ready is not actual completion."
+}

@@ -60,11 +60,19 @@ in a fixed whole-house view, but stopped at native tick50 because accumulated
 float32 walking rotations exceeded the unchanged rigid-matrix gate. Hand fit
 itself was within tolerance. Those runs and raw outputs remain preserved.
 
-The next source normalizes newly authored walking offset and spherical-joint
-control quaternions before native application. It does not normalize measured
-native evidence or relax fit, foot or terminal gates. Three CPU boundary tests
-and a Native3.9 Magnum-only300-composition check passed (maximum nonrigidity
-7.86e-7). This is numerical interface evidence, not a completed native task.
-Native readiness, full reference visual QA and Qwen27B evaluation remain pending.
+The current source normalizes newly authored walking offset and spherical-joint
+control quaternions before native application, and builds absolute requested
+heading/ground controls in the pinned SDK convention. It does not normalize
+measured native evidence or relax fit, foot or terminal gates. A Native3.9
+Magnum-only300-composition check passed (maximum nonrigidity3.94e-7, ground
+readback error2.40e-7m). This is numerical interface evidence, not a completed task.
+H11 passed those earlier matrix boundaries and actually released toothpaste
+and the cup at their preparation supports. It stopped at98ticks because an
+aggressive3-second blocked-route diagnostic interrupted ongoing human transport.
+The next motor waits while the other actor's actual base or hands are moving;
+it diagnoses a static access stall only after120unchanged intervals and WAIT.
+
+The full local CPU suite passed551tests with2expected skips. Native readiness,
+complete reference video QA and Qwen27B evaluation remain pending.
 Only Pro6000 physical GPU0 is used under the shared lifetime kernel lock.
 No training, teacher or model inference is part of this reference-only run.

@@ -30,6 +30,8 @@ class RigidTransform:
         self.translation=tuple(translation)
         self.rotation=rotation or ((math.cos(yaw),0.,math.sin(yaw)),(0.,1.,0.),(-math.sin(yaw),0.,math.cos(yaw)))
     def transform_point(self,p):return tuple(sum(row[i]*p[i]for i in range(3))+t for row,t in zip(self.rotation,self.translation))
+    def __getitem__(self,column):
+        return tuple(self.rotation[row][column]for row in range(3))+(0.,)if column<3 else self.translation+(1.,)
     def __matmul__(self,other):
         rotation=tuple(tuple(sum(self.rotation[r][k]*other.rotation[k][c]for k in range(3))for c in range(3))for r in range(3))
         return RigidTransform(self.transform_point(other.translation),rotation=rotation)
@@ -95,10 +97,10 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
         gm=SimpleNamespace(is_grasped=True,snap_idx=73,_keep_T='different_native_cache')
         agent=SimpleNamespace(ee_transform=lambda hand:hand_transform if hand==0 else self.fail('Wrong hand'))
         preview=Mock(return_value=[3.,.85,-1.]);route=Mock(return_value=['actual_route'])
-        context=runner_functions({'natural_human_transport','destination_route'},dict(
+        context=runner_functions({'natural_human_transport','transport_destination_position','destination_route'},dict(
             args=SimpleNamespace(human_motion_profile='natural_v9'),objects={'plate_1':obj},
             sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(articulated_agent=agent,grasp_mgr=gm)}),
-            place=preview,route=route,stations={'dining_table':[99.,99.,99.]}))
+            place=preview,route=route,stations={'dining_table':[99.,99.,99.]},ingredients=set()))
         result=context['destination_route'](1,{'object_id':'plate_1','destination':'dining_table'})
         preview.assert_called_once_with(obj,'dining_table','plate_1',apply=False)
         self.assertEqual(result,['actual_route']);args,kwargs=route.call_args
@@ -233,10 +235,99 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
                     self.assertEqual(context['jobs'][0]['phase'],'approach');route.assert_not_called()
 
 
+class QualifiedWashTransportIntegrationTests(unittest.TestCase):
+    def fixture(self,*,owned=True,has_path=True,snap_error=0.):
+        spec=SimpleNamespace(stance_world=(-11.8129158,.1775886,-1.33),target_world=(-11.4,.93,-.35),yaw_radians=-3.0857933)
+        obj=SimpleNamespace(object_id=91,translation=Vector((-11.2,1.1,-.8)),transformation=RigidTransform((-11.2,1.1,-.8)))
+        agent=SimpleNamespace(base_pos=Vector((-10.,.1775886,-2.)))
+        gm=SimpleNamespace(is_grasped=True,snap_idx=91 if owned else 92,_keep_T='same_actual_keep')
+        logs=[];route=Mock(side_effect=AssertionError('Qualified wash must not use a heuristic route'))
+        def find_path(path):
+            if has_path:
+                middle=Vector((a+b)/2 for a,b in zip(path.requested_start,path.requested_end))
+                path.points=[Vector(path.requested_start),middle,Vector(path.requested_end)]
+            return has_path
+        snap=Mock(side_effect=lambda p:Vector((p[0]+snap_error,p[1],p[2])))
+        finder=SimpleNamespace(snap_point=snap,find_path=Mock(side_effect=find_path))
+        context=runner_functions({'natural_human_transport','wash_handoff_target','transport_destination_position','destination_route'},dict(
+            args=SimpleNamespace(human_motion_profile='natural_v9'),objects={'potato':obj},ingredients={'potato'},
+            wash_approach=SimpleNamespace(materials={'potato':spec}),
+            sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(articulated_agent=agent,grasp_mgr=gm)},pathfinder=finder,get_world_time=lambda:22.),
+            np=SimpleNamespace(asarray=lambda p,**kw:Vector(p),isfinite=lambda p:SimpleNamespace(all=lambda:all(math.isfinite(v)for v in p)),
+                linalg=SimpleNamespace(norm=lambda p:math.sqrt(sum(v*v for v in p)))),
+            mn=SimpleNamespace(Vector3=lambda p:Vector(p)),habitat_sim=SimpleNamespace(ShortestPath=lambda:SimpleNamespace()),
+            route=route,place=Mock(side_effect=AssertionError('Wash handoff must not use the surface placement target')),
+            log=lambda name,**kw:logs.append((name,kw))))
+        return context,obj,agent,gm,spec,finder,logs,route
+
+    def test_qualified_sink_route_returns_exact_walk_path_without_actor_or_object_teleport(self):
+        context,obj,agent,gm,spec,finder,logs,route=self.fixture()
+        original_root=tuple(agent.base_pos);original_transform=obj.transformation
+        points=context['destination_route'](1,dict(object_id='potato',destination='sink'))
+        self.assertEqual(tuple(points[-1]),spec.stance_world);self.assertEqual(len(points),2)
+        path=finder.find_path.call_args.args[0]
+        self.assertEqual(tuple(path.requested_start),original_root);self.assertEqual(tuple(path.requested_end),spec.stance_world)
+        self.assertEqual(tuple(agent.base_pos),original_root);self.assertIs(obj.transformation,original_transform)
+        self.assertEqual((gm.is_grasped,gm.snap_idx,gm._keep_T),(True,91,'same_actual_keep'))
+        self.assertEqual(logs[0][0],'native_qualified_wash_route')
+        self.assertTrue(logs[0][1]['actual_walk_required']);self.assertFalse(logs[0][1]['object_or_actor_teleported'])
+        route.assert_not_called();context['place'].assert_not_called()
+
+    def test_wrong_owner_unreachable_or_off_navmesh_stance_cannot_start_wash_route(self):
+        for kwargs,error in (({'owned':False},'same-ID native grasp'),({'has_path':False},'No native path'),
+                             ({'snap_error':.003},'no longer matches the current navmesh')):
+            with self.subTest(kwargs=kwargs):
+                context,obj,agent,gm,spec,finder,logs,route=self.fixture(**kwargs)
+                before=tuple(agent.base_pos);transform=obj.transformation
+                with self.assertRaisesRegex(RuntimeError,error):
+                    context['destination_route'](1,dict(object_id='potato',destination='sink'))
+                self.assertEqual(tuple(agent.base_pos),before);self.assertIs(obj.transformation,transform)
+                self.assertEqual(logs,[]);route.assert_not_called()
+
+    def test_wash_centre_override_is_only_human_sink_food_and_surface_return_stays_distinct(self):
+        box=SimpleNamespace(min=(-.04,-.03,-.05),max=(.04,.03,.05))
+        obj=SimpleNamespace(translation=Vector((9.,9.,9.)),collision_shape_aabb=box,
+            rotation=SimpleNamespace(to_matrix=lambda:RigidTransform()))
+        tool=SimpleNamespace();target=(-1.,.88,2.)
+        context=runner_functions({'natural_human_transport','wash_handoff_target','transport_destination_position','place'},dict(
+            args=SimpleNamespace(human_motion_profile='natural_v9'),objects={'potato':obj,'cutting_board':tool},ingredients={'potato'},
+            wash_approach=SimpleNamespace(materials={'potato':SimpleNamespace(target_world=target)}),
+            np=SimpleNamespace(asarray=lambda p,**kw:Vector(p)),
+            stations={'sink':Vector((-1.,.9,2.)),'input_counter':Vector((0.,.8,0.))},
+            grounded=False,soups=False,natural_motion=True,offsets={'potato':(.1,.2)},last_placed={},
+            mn=SimpleNamespace(Vector3=lambda p:Vector(p))))
+        event=dict(object_id='potato',destination='sink')
+        self.assertEqual(tuple(context['transport_destination_position'](1,event)),target)
+        surface=context['place'](obj,'sink','potato',apply=False)
+        self.assertNotEqual(tuple(surface),target);self.assertAlmostEqual(surface[1],.936)
+        preview=Mock(return_value=Vector((4.,5.,6.)));context['place']=preview
+        for uid,changed in ((0,event),(1,dict(event,destination='input_counter')),(1,dict(event,object_id='cutting_board'))):
+            self.assertEqual(context['transport_destination_position'](uid,changed),[4.,5.,6.])
+            preview.assert_called_with(context['objects'][changed['object_id']],changed['destination'],changed['object_id'],apply=False)
+        context['args']=SimpleNamespace(human_motion_profile='legacy')
+        self.assertEqual(context['transport_destination_position'](1,event),[4.,5.,6.])
+        self.assertEqual(obj.translation,[9.,9.,9.]);self.assertEqual(context['last_placed'],{})
+
+    def test_natural_surface_height_uses_rotated_elongated_bounds_without_changing_legacy(self):
+        rotation=RigidTransform(rotation=((0.,-1.,0.),(1.,0.,0.),(0.,0.,1.)))
+        obj=SimpleNamespace(translation=Vector((9.,9.,9.)),rotation=SimpleNamespace(to_matrix=lambda:rotation),
+            collision_shape_aabb=SimpleNamespace(min=(-.12,-.02,-.03),max=(.12,.02,.03)))
+        context=runner_functions({'place'},dict(stations={'dining_table':Vector((1.,.8,2.))},
+            grounded=False,soups=False,natural_motion=True,offsets={'carrot':(0.,0.)},last_placed={},
+            mn=SimpleNamespace(Vector3=lambda p:Vector(p))))
+        natural=context['place'](obj,'dining_table','carrot',apply=False)
+        self.assertAlmostEqual(natural[1],.926)
+        context['natural_motion']=False
+        legacy=context['place'](obj,'dining_table','carrot',apply=False)
+        self.assertAlmostEqual(legacy[1],.826)
+        self.assertEqual(obj.translation,[9.,9.,9.]);self.assertEqual(context['last_placed'],{})
+
+
 class NaturalWashEvidenceGuardTests(unittest.TestCase):
     def fixture(self,natural=True):
         clock=SimpleNamespace(now=10.)
-        obj=SimpleNamespace(object_id=42,translation=Vector((1.,.8,2.)))
+        obj=SimpleNamespace(object_id=42,translation=Vector((1.,.8,2.)),transformation=RigidTransform((1.,.8,2.)),
+            aabb=SimpleNamespace(size=lambda:(.09,.12,.11)))
         gm=SimpleNamespace(is_grasped=True,snap_idx=42)
         audit=dict(hand_target_distances_m=[.01,.02],natural_arm_pose_valid=True,work_motion_valid=False,
             native_reason={'wrist_above_rim':False,'actual_wrist_world':[1.,.7,2.]})
@@ -266,6 +357,8 @@ class NaturalWashEvidenceGuardTests(unittest.TestCase):
         self.assertEqual((receipt['object_id'],receipt['native_object_id'],receipt['tick']),('potato',42,2500))
         self.assertAlmostEqual(receipt['consecutive_invalid_seconds'],3.001)
         self.assertEqual(receipt['audit'],audit);self.assertEqual(receipt['actual_food_position'],[1.,.8,2.])
+        self.assertEqual(receipt['actual_food_transform_columns'][3],[1.,.8,2.,1.])
+        self.assertEqual(receipt['actual_world_aabb_size'],[.09,.12,.11])
         self.assertEqual(receipt['work_anchor'],[1.,.8,2.]);self.assertEqual(receipt['actual_food_anchor_distance_m'],0.)
         self.assertTrue(receipt['ownership_proof']['human_holds']);self.assertFalse(receipt['ownership_proof']['pose_valid'])
         self.assertEqual(workflow.observe_work.call_count,2)

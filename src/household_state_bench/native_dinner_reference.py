@@ -216,6 +216,22 @@ def _execute(args):
                                             serving=serving,dining=dining,storage=island,stove=stove['audit'])})
     write('fridge_receptacles.json', {k:[r.unique_name for r in v] for k,v in env.perception.fur_obj_handle_to_recs[fridge['handle']].items()})
 
+    wash_approach=None
+    if natural_motion and not args.setup_only:
+        from .dinner_wash_approach_v9 import load_wash_approach
+        if not getattr(args,'wash_stance_plan',None):raise RuntimeError('Full natural washing requires a measured approach proposal')
+        wash_approach=load_wash_approach(args.wash_stance_plan,sink_p)
+        bound={}
+        for key,spec in wash_approach.materials.items():
+            snapped=np.asarray(sim.pathfinder.snap_point(mn.Vector3(spec.stance_world)),dtype=float)
+            error=float(np.linalg.norm(snapped-np.asarray(spec.stance_world)))
+            if not np.isfinite(snapped).all()or error>.002:raise RuntimeError('Qualified wash stance is not on the current native navmesh: '+key)
+            bound[key]=dict(target=list(spec.target_world),stance=list(spec.stance_world),yaw=spec.yaw_radians,
+                hand_separation_m=spec.hand_separation_m,current_navmesh_error_m=error)
+        write('wash_approach_binding_v9.json',dict(scope='PUBLIC_PHYSICAL_WORKSITE_PARAMETERS_NOT_ACTION_ADVICE',
+            model_input=False,chosen_front_offset_world_x_m=wash_approach.chosen_front_offset_world_x_m,
+            materials=bound,full_reference_must_walk=True,proposal_does_not_certify_task_success=True))
+
     def load(kind):
         path = assets / manifest['objects'][kind]['config']
         manager=sim.get_object_template_manager()
@@ -328,6 +344,13 @@ def _execute(args):
             if station=='storage':ox,oz=source_offsets[name]
             p[0]+=ox;p[2]+=oz
         low = float(obj.collision_shape_aabb.min[1])
+        if natural_motion:
+            # Native grasp transport rotates the payload with the hand. Use
+            # its rotated collision bounds when returning it to a surface.
+            box=obj.collision_shape_aabb;rotation=obj.rotation.to_matrix()
+            low=min(sum(float(rotation[c][1])*float(point[c])for c in range(3))
+                for point in((x,y,z)for x in(box.min[0],box.max[0])
+                    for y in(box.min[1],box.max[1])for z in(box.min[2],box.max[2])))
         p[1] += -low + .006
         if apply:
             obj.translation=mn.Vector3(p)
@@ -523,8 +546,11 @@ def _execute(args):
         width=max(float(obj.aabb.size()[0]),float(obj.aabb.size()[2]))
         if natural_motion:
             from .dinner_work_motion_v9 import set_supported_wash_pose
+            name=next(key for key,value in objects.items()if value.object_id==obj.object_id)
+            spec=wash_approach.materials[name]
+            target=np.asarray(spec.target_world,dtype=float)
             return set_supported_wash_pose(env,obj,target,grasp_manager=tool_grasp,
-                basin_counter_y=float(sink_p[1]),hand_separation=min(.15,max(.075,width*.95)))
+                basin_counter_y=float(sink_p[1]),hand_separation=spec.hand_separation_m)
         return set_two_hand_wash_pose(env,obj,target,basin_counter_y=float(sink_p[1]),hand_separation=min(.15,max(.075,width*.95)))
     def chop_pose(obj):
         target=np.asarray(cutting.top_world,dtype=float)+np.asarray([-.025,-float(obj.aabb.min[1])+.002,0])
@@ -856,6 +882,8 @@ def _execute(args):
                             object_id=name,native_object_id=int(obj.object_id),tick=tick,
                             native_time_seconds=now,consecutive_invalid_seconds=now-since,
                             actual_food_position=position.tolist(),work_anchor=target.tolist(),
+                            actual_food_transform_columns=[list(objects[name].transformation[c])for c in range(4)],
+                            actual_world_aabb_size=list(objects[name].aabb.size()),
                             actual_food_anchor_distance_m=float(np.linalg.norm(position-target)),
                             human_base_position=list(sim.agents_mgr[1].articulated_agent.base_pos),
                             human_base_rotation=float(sim.agents_mgr[1].articulated_agent.base_rot),
@@ -1225,10 +1253,31 @@ def _execute(args):
     def natural_human_transport(uid):
         return uid==1 and getattr(args,'human_motion_profile','legacy')=='natural_v9'
 
+    def wash_handoff_target(name):
+        if wash_approach is None:raise RuntimeError('Natural wash handoff has no qualified physical worksite')
+        return np.asarray(wash_approach.materials[name].target_world,dtype=float).copy()
+
+    def transport_destination_position(uid,event):
+        if natural_human_transport(uid)and event['destination']=='sink'and event['object_id']in ingredients:
+            return wash_handoff_target(event['object_id'])
+        return place(objects[event['object_id']],event['destination'],event['object_id'],apply=False)
+
     def destination_route(uid,event):
         if not natural_human_transport(uid):return route(uid,stations[event['destination']])
         obj=objects[event['object_id']];agent=sim.agents_mgr[uid].articulated_agent
-        position=place(obj,event['destination'],event['object_id'],apply=False)
+        position=transport_destination_position(uid,event)
+        if event['destination']=='sink'and event['object_id']in ingredients:
+            spec=wash_approach.materials[event['object_id']];gm=sim.agents_mgr[uid].grasp_mgr
+            if not gm.is_grasped or gm.snap_idx!=obj.object_id:raise RuntimeError('Qualified wash navigation requires actual same-ID native grasp')
+            target=mn.Vector3(spec.stance_world);snapped=np.asarray(sim.pathfinder.snap_point(target),dtype=float)
+            if not np.isfinite(snapped).all()or np.linalg.norm(snapped-np.asarray(spec.stance_world))>.002:
+                raise RuntimeError('Qualified wash stance no longer matches the current navmesh')
+            path=habitat_sim.ShortestPath();path.requested_start=sim.pathfinder.snap_point(agent.base_pos);path.requested_end=target
+            if not sim.pathfinder.find_path(path):raise RuntimeError('No native path to the qualified wash stance')
+            log('native_qualified_wash_route',object_id=event['object_id'],native_time_seconds=float(sim.get_world_time()),
+                physical_stance=list(spec.stance_world),wash_target=position.tolist(),recorded_yaw=spec.yaw_radians,
+                actual_walk_required=True,object_or_actor_teleported=False)
+            return [np.asarray(point,dtype=float)for point in path.points][1:]
         # The actual grasp may be off centre. Preserve that measured local
         # point rather than navigating to the station centre and overreaching.
         keep=agent.ee_transform(0).inverted()@obj.transformation
@@ -1400,7 +1449,8 @@ def _execute(args):
                 del job['human_carry_recovery'];carry_after_native_pickup(uid,job)
             return False
         if natural_human_transport(uid)and job['phase']=='human_face_place':
-            if not face_transport_target(uid,job,job['human_place_position']):return False
+            if not face_transport_target(uid,job,job.get('human_place_facing_target',job['human_place_position']),
+                angular_tolerance=job.get('human_place_angular_tolerance',.025)):return False
             from .dinner_human_transport_motion_v9 import set_human_place_motion
             local_grip=obj.transformation.inverted().transform_point(agent.ee_transform(0).translation)
             desired=mn.Matrix4.from_(obj.rotation.to_matrix(),mn.Vector3(job['human_place_position']))
@@ -1520,7 +1570,13 @@ def _execute(args):
             return False
         name=job['event']['object_id'];destination=job['event']['destination']
         if natural_human_transport(uid):
-            job['human_place_position']=place(obj,destination,name,apply=False)
+            job['human_place_position']=transport_destination_position(uid,job['event'])
+            if destination=='sink'and name in ingredients:
+                spec=wash_approach.materials[name]
+                error=float(np.linalg.norm(np.asarray(agent.base_pos)-np.asarray(spec.stance_world)))
+                if error>.002:raise RuntimeError('Human did not actually walk to the qualified wash stance')
+                job['human_place_facing_target']=np.asarray(agent.base_pos,dtype=float).copy()+np.asarray([math.cos(spec.yaw_radians),0.,-math.sin(spec.yaw_radians)])
+                job['human_place_angular_tolerance']=1e-6
             job['phase']='human_face_place'
             return False
         if uid==1 and name in ingredients and destination in ('sink','chopping_board'):
@@ -1809,6 +1865,7 @@ def _execute(args):
                 prior_training='Supervised MLP head; backbone frozen; no RL or online optimizer updates')
         write('result.json',dict(status=status,success=workflow.success and supported,
             human_motion_profile=getattr(args,'human_motion_profile','legacy'),
+            wash_approach_plan=None if wash_approach is None else str(args.wash_stance_plan),
             portion_motion_profile='natural_v9'if natural_portion else'legacy',
             scenario_id='dinner_preparation_'+scenario_version,
             mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else'frozen_backbone_sft_head_native_evaluation'if head_mode else 'scripted_teacher_native_collection_no_model' if teacher_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',

@@ -56,6 +56,7 @@ def main():
     parser.add_argument('--wait-for-gpu0',action='store_true',help='Wait on the shared kernel lock before any native import or seed claim')
     parser.add_argument('--gpu0-lock-fd',type=int,help='Reuse the shared kernel lock inherited from a source-admission parent')
     parser.add_argument('--portion-stance-plan',help='Native-validated fixed-layout V8 human stance calibration JSON')
+    parser.add_argument('--wash-stance-plan',help='Measured natural_v9 wash approach proposal; the full run must walk and revalidate it')
     parser.add_argument('--human-motion-profile',default='legacy',choices=['legacy','natural_v9'])
     parser.add_argument('--portion-motion-profile',default='match_human',choices=['match_human','legacy'],
                         help='A full revised-preparation reference can retain validated legacy serving motions')
@@ -67,6 +68,10 @@ def main():
     args = parser.parse_args()
     if args.human_motion_profile!='legacy'and args.scenario_version!='v8':
         raise ValueError('Natural human motion currently binds the unchanged V8 task only')
+    if args.wash_stance_plan and(args.human_motion_profile!='natural_v9'or args.setup_only):
+        raise ValueError('A wash approach proposal belongs to a full natural_v9 reference')
+    if args.human_motion_profile=='natural_v9'and not args.setup_only and not args.wash_stance_plan:
+        raise ValueError('A full revised reference requires a measured wash approach proposal')
     if args.portion_motion_profile=='legacy'and(args.human_motion_profile!='natural_v9'or(args.setup_only and not(
             args.motion_showcase and args.motion_showcase_stage=='portion'))):
         raise ValueError('A serving-only legacy override needs a full revised reference or its isolated serving showcase')
@@ -128,6 +133,10 @@ def main():
         plan=Path(args.portion_stance_plan).resolve()
         if not plan.is_relative_to(repo/'outputs')or not plan.is_file():raise ValueError('Use a preserved native calibration under outputs/')
         source_paths.append(plan)
+    if args.wash_stance_plan:
+        plan=Path(args.wash_stance_plan).resolve()
+        if not plan.is_relative_to(repo/'outputs')or not plan.is_file():raise ValueError('Use a preserved wash approach proposal under outputs/')
+        source_paths.append(plan)
     source_paths += sorted((repo / 'src/household_state_bench').glob('*dinner*.py'))
     source_paths += [repo / 'src/household_state_bench/family_visualization.py']
     if args.human_motion_profile=='natural_v9':
@@ -161,6 +170,7 @@ def main():
             require_postcook_cleanup=True,rendered_liquid_contact_required=True,walking=True,visual_only_observation=True),
         setup_only=args.setup_only, bird_camera=args.bird_camera, stove_closeup_qa=args.stove_closeup_qa,
         tool_geometry_qa=args.tool_geometry_qa,human_motion_profile=args.human_motion_profile,motion_showcase=args.motion_showcase,
+        wash_stance_plan=args.wash_stance_plan,
         portion_motion_profile=args.portion_motion_profile,
         motion_showcase_stage=args.motion_showcase_stage,
         natural_portion_calibration=args.natural_portion_calibration,

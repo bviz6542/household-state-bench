@@ -17,11 +17,16 @@ def bounded_fk_fit(start,low,high,command,measure,target,*,iterations=70,toleran
     if not np.isfinite(np.r_[start,low,high,target]).all() or np.any(low>high) or np.any(start<low) or np.any(start>high):
         raise ValueError('Actual starts must already be inside finite ordered limits')
     if type(iterations)!=int or iterations<1 or not np.isfinite(tolerance) or tolerance<=0:raise ValueError('Positive fixed fit budget/tolerance required')
+    # The installed continuous arm joint uses +/-1e6 sentinel limits. Those
+    # remain actual command limits, but are unsuitable numerical seed angles.
+    # Local seed spans are at most one turn; actual evidence is never wrapped.
+    seed_low=np.maximum(low,start-np.pi);seed_high=np.minimum(high,start+np.pi)
     alternate=np.where(np.arange(len(start))%2,.75,.25)
-    seeds=[start,(low+high)/2,low+(high-low)*alternate,low+(high-low)*(1-alternate)]
+    seeds=[start,(seed_low+seed_high)/2,seed_low+(seed_high-seed_low)*alternate,seed_low+(seed_high-seed_low)*(1-alternate)]
     report=dict(method='bounded_native_FK_four_fixed_starts_backtracking',target=target.tolist(),
         actual_start=start.tolist(),lower_limits=low.tolist(),upper_limits=high.tolist(),
         iterations_per_start=iterations,maximum_starts=4,tolerance_m=tolerance,trials=[])
+    report.update(seed_lower=seed_low.tolist(),seed_upper=seed_high.tolist(),actual_joint_evidence_wrapped=False)
     try:
         for index,seed in enumerate(seeds):
             if any(np.array_equal(seed,earlier) for earlier in seeds[:index]):continue

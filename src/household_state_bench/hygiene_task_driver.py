@@ -21,7 +21,22 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_bounded_multistart_transport_v20'
+MOTOR_PROFILE = 'hygiene_feasible_reference_division_v21'
+REFERENCE_POLICY_PROFILE = 'supply_first_human_floor_towel_cleanup_v1'
+
+
+def reference_choice(options):
+    """One feasible demonstration; neither a model mask nor an optimal label.
+
+    Low floor towel return is demonstrated by the human because the robot's
+    primitive remains unverified. Keep it in the common public grammar and
+    retain the failed robot evidence; model evaluation is still gated.
+    """
+    for wanted in ('SUPPLY_ITEM','RETURN_ITEM'):
+        for action,item in options:
+            if action==wanted and (action,item)!=('RETURN_ITEM','face_towel'):
+                return action+' '+item
+    return None
 
 
 def projected_approach_record(nominal,snapped):
@@ -308,8 +323,9 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
 
     def choose_robot(self):
         if self.client is None:
-            options=self.flow.private_helpful_actions();choice=next((a+' '+i for a,i in options if a!='WAIT'),None)
-            self.private_decisions.append(dict(tick=self.w.tick,options=[list(x) for x in options],selected=choice,private_not_model_input=True,optimality_claim=False))
+            options=self.flow.private_helpful_actions();choice=reference_choice(options)
+            self.private_decisions.append(dict(tick=self.w.tick,options=[list(x) for x in options],selected=choice,reference_policy=REFERENCE_POLICY_PROFILE,private_not_model_input=True,optimality_claim=False,
+                reference_only_exclusion='Robot low floor towel return remains unverified; human may perform it',model_grammar_changed=False))
             if choice:self.start_robot(choice)
             return
         if self.model_count>=self.w.plan['model_choice_budget']:

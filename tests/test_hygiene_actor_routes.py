@@ -8,6 +8,14 @@ from household_state_bench.hygiene_actor_routes import (
 
 
 class CurrentActorRoutes(unittest.TestCase):
+    def test_feasible_reference_does_not_mask_the_common_model_grammar(self):
+        from household_state_bench.hygiene_task_driver import reference_choice,GRAMMAR
+        options=[('RETURN_ITEM','toothpaste'),('RETURN_ITEM','face_towel'),('SUPPLY_ITEM','moisturizer')]
+        self.assertEqual(reference_choice(options),'SUPPLY_ITEM moisturizer')
+        self.assertIsNone(reference_choice([('RETURN_ITEM','face_towel')]))
+        self.assertIn('RETURN_ITEM face_towel',GRAMMAR)
+        self.assertEqual(len(options),3)
+
     def test_human_return_keeps_job_until_real_standby_walk_finishes(self):
         from unittest.mock import patch
         from household_state_bench.hygiene_task_driver import HygieneTaskDriver

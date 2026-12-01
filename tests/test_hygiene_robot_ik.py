@@ -4,6 +4,16 @@ from household_state_bench.hygiene_robot_ik import bounded_fk_fit,BoundedFKError
 
 
 class BoundedNativeFit(unittest.TestCase):
+    def test_continuous_joint_sentinel_is_not_used_as_a_huge_seed_angle(self):
+        q=np.asarray([1.]);commands=[]
+        def command(value):q[:]=value;commands.append(value.copy())
+        with self.assertRaises(BoundedFKError) as caught:
+            bounded_fk_fit(q.copy(),[-1e6],[1e6],command,lambda:[0.,0.,0.],[1.,0.,0.],iterations=2)
+        r=caught.exception.report
+        self.assertEqual(r['lower_limits'],[-1e6]);self.assertEqual(r['upper_limits'],[1e6])
+        self.assertTrue(all(abs(x['seed'][0]-1)<=np.pi for x in r['trials']))
+        self.assertEqual(q[0],1.)
+
     def test_singular_current_start_uses_declared_alternate_without_goal_edit(self):
         q=np.zeros(2);commands=[];low=np.asarray([0.,-1.]);high=np.asarray([2*np.pi,1.])
         def command(value):

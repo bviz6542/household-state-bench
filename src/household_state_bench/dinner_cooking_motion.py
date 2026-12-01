@@ -6,6 +6,7 @@ The runner owns native grasp/release, approach, clock and work acknowledgements.
 The ladle is a kinematic, non-colliding presentation prop: the open pot's convex
 collision approximation is not a fluid/contact model.
 """
+from __future__ import annotations
 from dataclasses import dataclass, field
 from copy import deepcopy
 import importlib

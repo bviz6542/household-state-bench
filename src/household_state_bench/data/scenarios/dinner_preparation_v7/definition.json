@@ -40,13 +40,13 @@
   "schema": "dinner_preparation_v7_definition_v1",
   "scenario_id": "dinner_preparation_v7",
   "title_ko": "저녁상 준비: 눈으로 확인하는 음식 인계와 조리도구 정리",
-  "status": "DEFINITION_ONLY",
+  "status": "NATIVE_REFERENCE_VALIDATED",
   "native_ready": false,
-  "runtime_implemented_for_this_version": false,
-  "runtime_status": "NATIVE_INTEGRATION_PENDING",
-  "native_runs": 0,
+  "runtime_implemented_for_this_version": true,
+  "runtime_status": "ONE_POLICY03_NATIVE_REFERENCE_VALIDATED_MODEL_PROTOCOL_PENDING",
+  "native_runs": 2,
   "model_runs": 0,
-  "successful_native_reference_runs": 0,
+  "successful_native_reference_runs": 1,
   "previous_version": "dinner_preparation_v6",
   "supersedes_scope": "Reuses v5 assets and v6 durations; changes rendered-ladle evidence, physical serving handoff, postcook cleanup, locomotion and public visualization. Historical v6 evidence does not establish v7 execution.",
   "task_objects": [
@@ -498,15 +498,16 @@
       ]
     },
     "ingredient_collision_margin_m": 0.002,
-    "new_layout_validated": false,
+    "new_layout_validated": true,
     "serving_counter": "Reuse the existing public serving-counter support; actual clear offsets require a fresh v7 native audit.",
     "cleanup_station": "sink",
     "cleanup_layout": "Two non-overlapping supported offsets on the sink-side countertop; not submerged in the sink bowl.",
-    "source_layout_evidence_not_v7_execution": true
+    "source_layout_evidence_not_v7_execution": true,
+    "validation_scope": "Run02 observed the exact configured layout, same-pot handoff and current sink-side tool support; full collision/contact and alternate layouts are unvalidated."
   },
   "human_policy": {
     "private_file": "private/human_variations.json",
-    "status": "DECLARED_NOT_NATIVE_EXECUTED_V7",
+    "status": "POLICY03_SCRIPTED_REFERENCE_COMPLETED_ONCE_OTHERS_PENDING",
     "availability_filtered": true,
     "future_priorities_or_next_item_not_model_input": true,
     "postcook_priority": [
@@ -514,7 +515,12 @@
       "CLEAR_USED_KNIFE",
       "CLEAR_USED_BOARD",
       "existing_feasible_remaining_work"
-    ]
+    ],
+    "executed_policy_ids": [
+      "private_dinner_priority_03"
+    ],
+    "successful_native_references": 1,
+    "all_declared_policies_executed": false
   },
   "state_semantics": {
     "food": "Same rigid v5 ingredients and semantic wash/chop/membership abstractions; no mesh slicing or fluid/heat simulation.",
@@ -525,7 +531,7 @@
     "success": "Eight current dining supports, exact five processed ingredient memberships, physical pot handoff, both current released sink-side tool supports, closed source doors, empty hands and no pending jobs/claims are required."
   },
   "public_observation_contract": {
-    "status": "DECLARED_PROTOCOL_PENDING",
+    "status": "SCRIPTED_VISUAL_OBSERVATION_RECORDED_MODEL_PROTOCOL_PENDING",
     "image_count": 3,
     "views": [
       "bird",
@@ -562,7 +568,12 @@
       "human action hint",
       "selected private policy"
     ],
-    "operator_QA_separate": true
+    "operator_QA_separate": true,
+    "recorded_model_queries": 0,
+    "model_readability_or_readiness_inference_validated": false,
+    "full_public_video_pixel_audit_status": "NOT_RUN_OCR_OR_GENERAL_READABILITY_UNVALIDATED",
+    "metadata_text_whitelist_check": "PASS_SCOPED_JSON_CHECK_ONLY",
+    "full_video_decode_status": "PASS_2631_FRAMES_ZERO_STDERR"
   },
   "model_evaluation": {
     "status": "NOT_IMPLEMENTED_FOR_V7",
@@ -590,5 +601,113 @@
       "SERVE_POT": "Same released pot from serving_counter to dining_table only; actual v7 adapter and public protocol are pending."
     },
     "warning": "No v7 inference protocol, VLM evaluation, readiness-from-vision score, training or generalization result is claimed."
-  }
+  },
+  "failed_native_reference_attempts": 1,
+  "native_reference_evidence": {
+    "source_commit": "330ca2a",
+    "seed": 104710002,
+    "private_policy": "private_dinner_priority_03",
+    "native_seconds": 260.0000000000108,
+    "frames": 2631,
+    "status": "complete",
+    "task_success": true,
+    "washed_ingredient_count": 5,
+    "chopped_ingredient_count": 5,
+    "added_ingredient_count": 5,
+    "qualified_intermediate_stirs": 5,
+    "seconds_per_intermediate_stir": 4.0,
+    "separate_final_cook_seconds": 25.0,
+    "actual_soup_bowl_submerged_fraction": 1.0,
+    "actual_bowl_depth_mm_range": [
+      44.1469265368331,
+      45.58615075263277
+    ],
+    "same_pot_native_id": 386,
+    "pot_route": [
+      "stove",
+      "human_transport",
+      "serving_counter_release",
+      "robot_transport",
+      "dining_table_release"
+    ],
+    "cleanup_native_ids": {
+      "kitchen_knife": 392,
+      "cutting_board": 395
+    },
+    "cleanup_destination": "sink",
+    "cleanup_location_ko": "싱크대 옆 정리자리",
+    "human_path_m": 76.73819851724116,
+    "robot_path_m": 92.61247540203377,
+    "spot_authored_gait_fk_fit_error_mm": 3.634092042669931,
+    "evidence_directory": "docs/evidence/dinner_v7_reference_run02/actual",
+    "report": "docs/dinner_v7_reference.md",
+    "scope": "One validated scripted kinematic reference of authored policy03, JSON9/9 plus separate full-video decode. Not VLM inference, generalized readability, dynamics or contact validation.",
+    "independent_json_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+    "independent_json_checks_passed": 9,
+    "independent_json_check_count": 9,
+    "video_decode_receipt": "docs/evidence/dinner_v7_reference_run02/actual/video_decode_v1.json"
+  },
+  "independent_json_audit": {
+    "status": "PASS",
+    "passed": 9,
+    "total": 9,
+    "scope": "V7_SCRIPTED_REFERENCE_JSON_ONLY_ONE_POLICY03",
+    "receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+    "local_verified_receipt": "build/dinner-reference/v7-motion/run02/independent_v7_json_audit_v2.json",
+    "check_names": [
+      "required_files_readable",
+      "scripted_scope_five_foods_eight_supports",
+      "five_add_short_stir_sequences",
+      "actual_rendered_liquid_contact_and_final_cook",
+      "native_right_palm_knife_grasp",
+      "actual_handoff_and_postcook_human_cleanup",
+      "actual_human_spot_locomotion",
+      "owned_cleanup_full_native_frame_metadata",
+      "public_input_declared_text_whitelist"
+    ],
+    "historical_checker_correction": {
+      "original_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit.json",
+      "original_status": "FAIL",
+      "original_passed": 8,
+      "original_total": 9,
+      "original_error": "native_right_palm_knife_grasp: Native chop motion invalid",
+      "original_receipt_preserved": true,
+      "new_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+      "new_status": "PASS",
+      "new_passed": 9,
+      "new_total": 9,
+      "correction": "Exclude only the exact zero-dt duplicate of the initial potato chop observation at native128.000s with the same native ID and audit. It receives zero work credit; later working/finish samples still require actual valid motion and four native/qualified seconds.",
+      "excluded_initial_duplicate_observations": 1,
+      "zero_dt_samples_credited_as_work": 0,
+      "potato_native_duration_seconds": 4.000000000000341,
+      "potato_qualified_workflow_seconds": 3.999999999999787,
+      "checker_boundary_tests_passed": 11,
+      "raw_run_modified": false,
+      "new_native_run_or_strategy_created": false
+    },
+    "evidence_directory": "docs/evidence/dinner_v7_reference_run02/actual",
+    "publication_status": "ROOT_CREATING_LINKED_EVIDENCE_AND_REPORT"
+  },
+  "engineering_attempt_count": 2,
+  "engineering_attempt_scope": "V7 run01 failed during the first walking attempt; run02 completed. A separate V6 geometry probe is excluded from V7 counts and human-strategy counts.",
+  "all_declared_human_policies_executed": false,
+  "executed_human_policy_count": 1,
+  "physical_contact_validated": false,
+  "visual_handoff_is_not_vlm_readiness_inference": true,
+  "video_decode": {
+    "status": "PASS",
+    "receipt": "docs/evidence/dinner_v7_reference_run02/actual/video_decode_v1.json",
+    "decoded_frames": 2631,
+    "returncode": 0,
+    "stderr": "",
+    "whole_video": true,
+    "gpu_decode": false,
+    "visual_readability_or_pixel_OCR_validated": false
+  },
+  "readiness_blockers": [
+    "Full asset-rights review remains incomplete.",
+    "Physical contact/collision forces and fluid dynamics are unvalidated.",
+    "Other two declared human policies have no V7 reference.",
+    "V7 model protocol and VLM inference/readiness-from-vision evaluation remain pending."
+  ]
 }

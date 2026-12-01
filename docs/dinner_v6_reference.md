@@ -8,6 +8,11 @@ complete **1,718-frame / 10 fps** movie includes the initial frame and a
 three-second final hold. Every encoded frame decoded without errors.
 This is a scripted motion/workflow reference, not a Qwen evaluation.
 
+**Later correction:** the [V7 native geometry inspection](dinner_v7_reference.md)
+found a 13.55cm offset between the ladle drawable and rigid-body frames. V6's
+body-frame immersion audit did not establish rendered soup contact. Its original
+artifacts remain unchanged; V7 measures the actual rendered bowl and surface.
+
 ## Corrections to the previous version
 
 The prior knife attachment placed its origin at the hand although the actual

@@ -1,0 +1,61 @@
+{
+  "status": "FAIL",
+  "validation_scope": "V7_SCRIPTED_REFERENCE_JSON_ONLY",
+  "checks": {
+    "required_files_readable": true,
+    "scripted_scope_five_foods_eight_supports": true,
+    "five_add_short_stir_sequences": true,
+    "actual_rendered_liquid_contact_and_final_cook": true,
+    "native_right_palm_knife_grasp": false,
+    "actual_handoff_and_postcook_human_cleanup": true,
+    "actual_human_spot_locomotion": true,
+    "owned_cleanup_full_native_frame_metadata": true,
+    "public_input_declared_text_whitelist": true
+  },
+  "errors": {
+    "native_right_palm_knife_grasp": "Native chop motion invalid"
+  },
+  "metrics": {
+    "liquid_qualified_samples": 29,
+    "minimum_submerged_fraction": 1.0,
+    "center_depth_range_m": [
+      0.0441469265368331,
+      0.04558615075263277
+    ],
+    "actor_0_actual_path_distance_m": 92.61247540203377,
+    "actor_1_actual_path_distance_m": 76.73819851724116,
+    "spot_setup_maximum_foot_target_error_m": 0.003634092042669931,
+    "metadata_frames": 2631,
+    "native_seconds": 260.0000000000108,
+    "native_frame_dt_range": [
+      0.09599999999999653,
+      0.10400000000001342
+    ],
+    "encoded_frames": "NOT_DECODED",
+    "public_samples": 3,
+    "proposed_image_count": 3,
+    "native_policy_source_views": 4,
+    "static_action_count": 14
+  },
+  "model_requests": 0,
+  "training_steps": 0,
+  "clock_contract": {
+    "native_workflow_boundary_tolerance_seconds": 0.008,
+    "consecutive_native_dt_seconds": [
+      0.09,
+      0.11
+    ],
+    "native_phase_duration_tolerance_seconds": 1e-06,
+    "basis": "Native 8 ms physics substeps yield 0.096/0.104 s frames for nominal 0.1 s control; no stored clocks are rounded."
+  },
+  "unverified": {
+    "video_decode": "SEPARATE_REQUIRED",
+    "raw_image_readability": "OPERATOR_REVIEW_REQUIRED",
+    "per_frame_hand_motion": "NOT_CLAIMED_SPARSE_AUDITS",
+    "pixel_text_OCR": "NOT_RUN_METADATA_WHITELIST_ONLY",
+    "contact_forces_and_fluid_physics": "NOT_VALIDATED",
+    "learned_locomotion": "NOT_A_LEARNED_POLICY"
+  },
+  "seed": 104710002,
+  "check_count": 9
+}

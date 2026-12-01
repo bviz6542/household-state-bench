@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "dinner_preparation_v7",
   "task_version": "7",
-  "stage": "DEFINITION_ONLY",
+  "stage": "NATIVE_REFERENCE_VALIDATED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -23,15 +23,21 @@
   "checks": [
     {
       "id": "believable_goal_and_exact_current_terminal_state",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Describe intended household outcome, object-to-goal mapping and explicit semantic abstractions."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/scenarios/dinner_preparation_v7/definition.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/result.json"
+      ],
+      "note": "Run02 completed the authored household objective once with the same pot handoff and both used tools returned to sink-side supports; broad readiness is still false."
     },
     {
       "id": "logical_object_template_and_file_inventory",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Count 13 payload native IDs, 2 separately bound same-used cleanup tools (15 goal objects), and one ladle prop (16 interactable objects)."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/scenarios/dinner_preparation_v7/definition.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/terminal_native_evidence.json"
+      ],
+      "note": "13 payload native IDs + 2 separately bound cleanup tool IDs = 15 goal objects; the ladle adds a 16th interactable prop."
     },
     {
       "id": "asset_source_license_original_and_prepared_hashes",
@@ -42,74 +48,174 @@
     {
       "id": "native_scale_orientation_collision_and_support",
       "status": "PENDING",
-      "evidence": [],
-      "note": "Fresh v7 checks must establish actual rendered ladle bowl COM/bounds under the real liquid surface; current same-pot serving support and separated sink-side tool supports. V6 evidence is not v7 proof."
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual/terminal_native_evidence.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/stirring_audit.json"
+      ],
+      "note": "Current same-pot and both cleanup supports plus actual bowl submerged fraction1.0/depth44.15..45.59mm were observed in run02. Full collision/contact validation is uncompleted."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
       "status": "PENDING",
-      "evidence": [],
-      "note": "Include seated human work pose, staged/finished prop reach and robot transport clearances."
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual/locomotion_audit.json"
+      ],
+      "note": "Run02 traversed human76.74m and Spot92.61m with authored gait fit3.63mm; exhaustive transport-clearance/contact and alternate layouts remain unvalidated."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Preserve availability-adaptive food work; after final cook prioritize actual pot handoff, knife cleanup, board cleanup and remaining eligible settings. Both partners visibly walk during actual route movement."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual/events.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/serving_handoff_audit.json"
+      ],
+      "note": "Only authored policy03 completed once: food processing, pot handoff, used-tool cleanup and available remaining settings. This is not three policies or a generalization result."
     },
     {
       "id": "exclusive_ownership_and_ack_gated_transitions",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Named actor, claim/grasp/release, native evidence and failure/block semantics; no teleport or hidden swaps."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual/events.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/chop_motion_audit.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json"
+      ],
+      "note": "Scoped same-ID native gates and revised JSON9/9 pass. Preserve original failed checker; exclude only one exact initial potato zero-dt duplicate with zero work credit, while requiring later valid motion and four native/qualified chop seconds."
     },
     {
       "id": "explicit_work_commit_and_membership_semantics",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Timers or visibility changes alone never complete work; distinguish semantic contents from simulated interiors."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual/events.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/ingredient_membership.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/stirring_audit.json"
+      ],
+      "note": "Five wash/chop/add completions and five qualified4-second stirs followed by a separate25-second cook were observed; rigid-food membership remains a semantic abstraction."
     },
     {
       "id": "exact_three_same_tick_camera_inputs",
       "status": "PENDING",
-      "evidence": [],
-      "note": "Freeze bird/human/robot camera definitions, visibility and object readability."
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual"
+      ],
+      "note": "Scripted visual-only source samples were recorded; V7 model protocol, complete visibility/readability and VLM readiness inference are unvalidated."
     },
     {
       "id": "public_goal_static_actions_and_private_future_boundary",
       "status": "PENDING",
-      "evidence": [],
-      "note": "Implicit static household mission plus static grammar and three same-tick identity views only; no dynamic ready/meal_ready/Cooked/progress/next-action or private future text. V7 model protocol is pending."
+      "evidence": [
+        "benchmark/scenarios/dinner_preparation_v7/definition.json",
+        "docs/dinner_v7_reference.md"
+      ],
+      "note": "Static mission/identity observation contract remains declared; model protocol and full public-video pixel review are pending. Dynamic ready/progress/action/future hints are forbidden."
     },
     {
       "id": "raw_input_demo_overlay_and_caption_provenance",
       "status": "PENDING",
-      "evidence": [],
-      "note": "Public observation video has static mission/time/identity only, no GT progress panel or status/action hints. Operator hand-detail raw views remain separate and are not model input."
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/video_decode_v1.json",
+        "docs/dinner_v7_reference.md"
+      ],
+      "note": "JSON public-text whitelist passed and all2631 video frames decoded. Pixel OCR and general raw-view/encoded visual readability are not validated; operator QA remains separate from the public/model observation."
     },
     {
       "id": "actual_action_wait_log_and_reproducibility_freeze",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Separate intentions from execution; freeze assets/layout/source/seed/private policy/timings/cameras and link actual process exit."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual/execution_freeze.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/events.json"
+      ],
+      "note": "Successful run02 source330ca2a/seed104710002 recorded260 native seconds and2631 frames. V7 engineering count2 includes run01 first-walk failure; separate V6 geometry probe is excluded."
     },
     {
       "id": "pure_contract_tests",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Verify meaningful invalid transitions and evidence gates without claiming native execution."
+      "status": "PASS",
+      "evidence": [
+        "tests/test_dinner_recipe_v7.py"
+      ],
+      "note": "Focused resource contracts include scoped-reference versus broad-readiness separation and distinct original-failed/new-passed checker receipts. CPU checks do not establish native success."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Require actual same pot handoff/delivery, current 8 dining supports plus 2 released sink-side cleanup tools, ladle-in-liquid evidence and both-actor gait audits. Native/model runs are initially zero."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/dinner_v7_reference_run02/actual/result.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/terminal_native_evidence.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+        "docs/evidence/dinner_v7_reference_run02/actual/video_decode_v1.json"
+      ],
+      "note": "Run02 is one validated scripted reference of policy03: revised JSON9/9 and separate full2631-frame decode with empty stderr. Broad native_ready remains false because rights/contact/all-policy/model work is incomplete. This is not VLM readiness inference."
     },
     {
       "id": "model_evaluation_protocol_and_results",
       "status": "PENDING",
-      "evidence": [],
-      "note": "Separate reference from model results; do not claim training, reward learning or held-out generalization without evidence."
+      "evidence": [
+        "benchmark/scenarios/dinner_preparation_v7/definition.json"
+      ],
+      "note": "V7 model queries0, protocol pending, scripted reference only; no SFT/RL/VLM inference or generalized visual-readiness result."
     }
+  ],
+  "native_attempts": 2,
+  "successful_native_references": 1,
+  "model_runs": 0,
+  "independent_json_audit": {
+    "status": "PASS",
+    "passed": 9,
+    "total": 9,
+    "scope": "V7_SCRIPTED_REFERENCE_JSON_ONLY_ONE_POLICY03",
+    "receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+    "local_verified_receipt": "build/dinner-reference/v7-motion/run02/independent_v7_json_audit_v2.json",
+    "check_names": [
+      "required_files_readable",
+      "scripted_scope_five_foods_eight_supports",
+      "five_add_short_stir_sequences",
+      "actual_rendered_liquid_contact_and_final_cook",
+      "native_right_palm_knife_grasp",
+      "actual_handoff_and_postcook_human_cleanup",
+      "actual_human_spot_locomotion",
+      "owned_cleanup_full_native_frame_metadata",
+      "public_input_declared_text_whitelist"
+    ],
+    "historical_checker_correction": {
+      "original_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit.json",
+      "original_status": "FAIL",
+      "original_passed": 8,
+      "original_total": 9,
+      "original_error": "native_right_palm_knife_grasp: Native chop motion invalid",
+      "original_receipt_preserved": true,
+      "new_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+      "new_status": "PASS",
+      "new_passed": 9,
+      "new_total": 9,
+      "correction": "Exclude only the exact zero-dt duplicate of the initial potato chop observation at native128.000s with the same native ID and audit. It receives zero work credit; later working/finish samples still require actual valid motion and four native/qualified seconds.",
+      "excluded_initial_duplicate_observations": 1,
+      "zero_dt_samples_credited_as_work": 0,
+      "potato_native_duration_seconds": 4.000000000000341,
+      "potato_qualified_workflow_seconds": 3.999999999999787,
+      "checker_boundary_tests_passed": 11,
+      "raw_run_modified": false,
+      "new_native_run_or_strategy_created": false
+    },
+    "evidence_directory": "docs/evidence/dinner_v7_reference_run02/actual",
+    "publication_status": "ROOT_CREATING_LINKED_EVIDENCE_AND_REPORT"
+  },
+  "all_declared_human_policies_executed": false,
+  "video_decode": {
+    "status": "PASS",
+    "receipt": "docs/evidence/dinner_v7_reference_run02/actual/video_decode_v1.json",
+    "decoded_frames": 2631,
+    "returncode": 0,
+    "stderr": "",
+    "whole_video": true,
+    "gpu_decode": false,
+    "visual_readability_or_pixel_OCR_validated": false
+  },
+  "readiness_blockers": [
+    "Full asset-rights review remains incomplete.",
+    "Physical contact/collision forces and fluid dynamics are unvalidated.",
+    "Other two declared human policies have no V7 reference.",
+    "V7 model protocol and VLM inference/readiness-from-vision evaluation remain pending."
   ]
 }

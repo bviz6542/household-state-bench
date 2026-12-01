@@ -1,0 +1,78 @@
+{
+  "observed": true,
+  "native_object_ids": {
+    "tomato_a": 373,
+    "tomato_b": 374,
+    "potato": 375,
+    "carrot": 376,
+    "onion": 377,
+    "plate_1": 378,
+    "plate_2": 379,
+    "spoon_1": 380,
+    "spoon_2": 381,
+    "napkin_1": 383,
+    "napkin_2": 384,
+    "bread_side": 382,
+    "meal_pot": 386
+  },
+  "washed_ids": [
+    "tomato_a",
+    "tomato_b",
+    "potato",
+    "carrot",
+    "onion"
+  ],
+  "added_ids": [
+    "tomato_b",
+    "potato",
+    "tomato_a",
+    "carrot",
+    "onion"
+  ],
+  "dining_support": {
+    "plate_1": true,
+    "plate_2": true,
+    "spoon_1": true,
+    "spoon_2": true,
+    "napkin_1": true,
+    "napkin_2": true,
+    "bread_side": true,
+    "meal_pot": true
+  },
+  "dining_unheld": {
+    "plate_1": true,
+    "plate_2": true,
+    "spoon_1": true,
+    "spoon_2": true,
+    "napkin_1": true,
+    "napkin_2": true,
+    "bread_side": true,
+    "meal_pot": true
+  },
+  "containers_closed": {
+    "fridge": true,
+    "storage": true
+  },
+  "hands_free": {
+    "robot": true,
+    "human": true
+  },
+  "same_pot_id_verified": true,
+  "pot_carried_by_robot": true,
+  "native_jobs_empty": true,
+  "container_claims_empty": true,
+  "serving_handoff_verified": true,
+  "serving_handoff_pot_native_id": 386,
+  "cleanup_native_object_ids": {
+    "kitchen_knife": 392,
+    "cutting_board": 395
+  },
+  "cleanup_support": {
+    "kitchen_knife": true,
+    "cutting_board": true
+  },
+  "cleanup_unheld": {
+    "kitchen_knife": true,
+    "cutting_board": true
+  }
+}

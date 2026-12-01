@@ -1,7 +1,7 @@
 {
   "schema": "dinner_preparation_v7_asset_manifest_v1",
   "scenario_id": "dinner_preparation_v7",
-  "status": "REUSED_ASSET_DECLARATIONS_V7_NATIVE_PENDING",
+  "status": "ONE_RUN02_NATIVE_REFERENCE_BINDING_AND_GEOMETRY_VALIDATED",
   "source_asset_manifest": "../dinner_preparation_v5/external_asset_manifest.json",
   "source_geometry_module": "src/household_state_bench/dinner_recipe_v5.py",
   "task_settings_module": "src/household_state_bench/dinner_recipe_v7.py",
@@ -36,8 +36,38 @@
   "existing_serving_counter_and_sink_side_supports_reused": true,
   "terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
   "no_new_external_mesh_redistribution": true,
-  "native_layout_validated": false,
-  "native_grasp_motion_validated": false,
-  "native_runs": 0,
-  "model_runs": 0
+  "native_layout_validated": true,
+  "native_grasp_motion_validated": true,
+  "native_runs": 2,
+  "model_runs": 0,
+  "successful_native_reference_runs": 1,
+  "failed_native_reference_attempts": 1,
+  "native_payload_cleanup_id_binding_observed": true,
+  "observed_same_pot_native_id": 386,
+  "observed_used_cleanup_native_ids": {
+    "kitchen_knife": 392,
+    "cutting_board": 395
+  },
+  "canonical_work_prop_configuration": {
+    "compute_COM_from_shape": false,
+    "com": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "margin_m": 0.002,
+    "objects": [
+      "pot",
+      "knife",
+      "cutting_board",
+      "ladle"
+    ],
+    "source_configuration": "Version7 native adapter; original geometry assets remain unchanged."
+  },
+  "physical_contact_validated": false,
+  "evidence_directory": "docs/evidence/dinner_v7_reference_run02/actual",
+  "validation_scope": "One actual run02 scripted-reference layout, payload/cleanup binding and sparse native grasp/motion geometry validated by revised JSON9/9. Original checker failure is preserved. No full collision/contact/rights, all-policy or general native-readiness certification.",
+  "reference_validation_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+  "historical_checker_failure_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit.json",
+  "rights_review_complete": false
 }

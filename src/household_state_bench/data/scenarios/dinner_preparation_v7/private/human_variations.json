@@ -1,12 +1,12 @@
 {
   "schema": "dinner_preparation_v7_private_adaptive_priorities_v1",
   "scenario_id": "dinner_preparation_v7",
-  "status": "DECLARED_NOT_NATIVE_EXECUTED_V7",
+  "status": "POLICY03_NATIVE_REFERENCE_VALIDATED_ONCE_OTHERS_PENDING",
   "policy_count": 3,
-  "native_runs": 0,
+  "native_runs": 2,
   "model_runs": 0,
   "native_setup_runs": 0,
-  "native_attempts": 0,
+  "native_attempts": 2,
   "train_test_partition": null,
   "declared_intents_are_not_observed_execution": true,
   "shared_feasibility_rules": [
@@ -194,12 +194,26 @@
       "handoff_destination": "serving_counter",
       "cleanup_destination": "sink",
       "cleanup_location_ko": "싱크대 옆 정리자리",
-      "executed": false,
-      "native_reference_runs": 0,
-      "execution_scope": "V7_DECLARED_NOT_NATIVE_EXECUTED"
+      "executed": true,
+      "native_reference_runs": 1,
+      "execution_scope": "ONE_VALIDATED_V7_RUN02_SCRIPTED_REFERENCE_NOT_MODEL_OR_GENERALIZATION",
+      "successful_reference_source_commit": "330ca2a",
+      "successful_reference_seed": 104710002,
+      "reference_validation_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json"
     }
   ],
   "implementation": "src/household_state_bench/dinner_workflow.py",
-  "native_evidence": [],
-  "validation_scope": "NONE_V7_NATIVE_PENDING"
+  "native_evidence": [
+    "docs/evidence/dinner_v7_reference_run02/actual/result.json",
+    "docs/evidence/dinner_v7_reference_run02/actual/events.json"
+  ],
+  "validation_scope": "One successful policy03 scripted native reference validated JSON9/9 and separate whole-video decode. Policies01/02 remain unexecuted for V7; a separate V6 geometry probe is excluded. No new strategy, model trial or native execution was created by the checker correction.",
+  "successful_native_reference_runs": 1,
+  "failed_native_reference_attempts": 1,
+  "engineering_attempt_count": 2,
+  "executed_policy_count": 1,
+  "all_declared_policies_executed": false,
+  "native_runs_semantics": "Two version7 native attempts including run01 early first-walk failure; one successful full reference, one authored strategy.",
+  "reference_validation_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+  "historical_checker_failure_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit.json"
 }

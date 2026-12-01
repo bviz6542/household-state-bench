@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "/home/users/junwoojung/household-state-bench/scripts/run_dinner_reference.py",
+    "--repo",
+    "/home/users/junwoojung/household-state-bench",
+    "--runtime",
+    "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_initial_placement_v1/runtime_paths.json",
+    "--assets",
+    "/home/users/junwoojung/household-state-bench/external/dinner_assets_v1",
+    "--out",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_v7_reference_run02",
+    "--seed",
+    "104710002",
+    "--private-policy",
+    "private_dinner_priority_03",
+    "--scenario-version",
+    "v7",
+    "--seconds",
+    "600",
+    "--stove-closeup-qa"
+  ],
+  "source_commit": "330ca2a",
+  "scenario": "dinner_preparation_v7",
+  "training": false,
+  "model_requests": 0
+}

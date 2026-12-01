@@ -101,7 +101,13 @@ human scheduler, Qwen interface, external data, and native environment requireme
 pending goal/resource review. Reusing case IDs does not inherit old native
 instance handles, poses, seeds, or results.
 
-The latest [dinner v6 reference](docs/dinner_v6_reference.md) uses actual right-wrist
+The latest [dinner v7 reference](docs/dinner_v7_reference.md) corrects actual rendered
+ladle immersion, uses the human's physical pot handoff as a visual completion cue,
+adds post-cooking tool cleanup, and synchronizes human/Spot walking joints with
+travel. One scripted reference completed 260 native seconds and 2,631 uncut frames.
+V7 model evaluation remains pending; its video contains no dynamic readiness text.
+
+The historical [dinner v6 reference](docs/dinner_v6_reference.md) uses actual right-wrist
 knife/ladle grips and authored finger curl, five per-ingredient4-second stirs,
 separate25-second cooking and shared human material/setting transport. Its
 complete scripted reference finished in168.696native seconds/1,718frames,

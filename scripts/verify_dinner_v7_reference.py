@@ -21,6 +21,44 @@ def need(value, message):
         raise ValueError(message)
 
 
+def validate_chop_boundaries(rows, events, required_seconds):
+    """Exclude only one exact zero-dt repeat of the initial native observation."""
+    need(len(rows) >= 3 and rows[0]["boundary"] == "started" and rows[-1]["boundary"] == "finished"
+         and all(r["boundary"] == "working" for r in rows[1:-1]), "One chop start/finish and later working samples required")
+    start, finish = rows[0], rows[-1]
+    food, identity, initial = start["object_id"], start["native_object_id"], start["audit"]
+    need(num(initial["motion_sample_dt_seconds"]) == num(initial["right_hand_delta_m"]) == num(initial["motion_phase"]) == 0.
+         and initial["chop_motion_valid"] is False, "Chop start must be uncredited zero-dt observation")
+    duplicates, valid_working, previous = 0, 0, num(start["native_time_seconds"])
+    for row in rows:
+        sample = row["audit"]; timestamp = num(row["native_time_seconds"])
+        need(row["object_id"] == food and row["native_object_id"] == identity
+             and close(sample["native_time_seconds"], timestamp) and sample["native_clock_matches_sample"] is True, "Chop identity/fresh native clock mismatch")
+        if row is start:
+            continue
+        duplicate = (row["boundary"] == "working" and timestamp == start["native_time_seconds"] and sample == initial)
+        if duplicate:
+            duplicates += 1
+            need(duplicates <= 1 and valid_working == 0, "Only one exact initial chop observation may be repeated")
+            continue
+        need(timestamp > previous and sample["chop_motion_valid"] is True and 0 < num(sample["motion_sample_dt_seconds"]) <= .5
+             and num(sample["right_hand_delta_m"]) > 1e-5, "Later working/finished chop requires positive actual native motion")
+        previous = timestamp
+        valid_working += row["boundary"] == "working"
+    need(valid_working >= 1 and close(num(finish["native_time_seconds"])-num(start["native_time_seconds"]), required_seconds), "Actual chop duration or positive working sample missing")
+    began, ended = ([e for e in events if e["type"] == kind and e.get("object_id") == food] for kind in ("chop_started", "chop_finished"))
+    need(len(began) == len(ended) == 1 and close(began[0]["duration_seconds"], required_seconds), "Unique matching workflow chop boundaries required")
+    first, last = num(began[0]["time_seconds"]), num(ended[0]["time_seconds"])
+    resets = [num(e["time_seconds"]) for e in events if e["type"] == "work_blocked" and e.get("kind") == "chop" and e.get("object_id") == food]
+    need(all(first <= t <= last for t in resets), "Chop work reset lies outside its stage")
+    qualified_start = max([first]+resets)
+    need(close(last-qualified_start, required_seconds), "Zero-dt observation cannot count toward qualified workflow chopping")
+    need(close(start["native_time_seconds"], qualified_start, CLOCK_TOLERANCE+1e-9)
+         and close(finish["native_time_seconds"], last, CLOCK_TOLERANCE+1e-9), "Native/workflow chop boundary exceeds 8 ms quantization")
+    return dict(excluded_initial_duplicates=duplicates, positive_working_samples=valid_working,
+                native_duration_seconds=num(finish["native_time_seconds"])-num(start["native_time_seconds"]), qualified_workflow_seconds=last-qualified_start)
+
+
 def audit(directory):
     directory = Path(directory)
     report = dict(status="FAIL", validation_scope="V7_SCRIPTED_REFERENCE_JSON_ONLY", checks={}, errors={}, metrics={},
@@ -147,8 +185,12 @@ def audit(directory):
             grip = dist(sample["knife_grip_world"], sample["right_hand_grip_world"])
             need(sample["human_ee_index"] == 1 and sample["knife_grasped"] is True and sample["grasped_native_id"] == sample["knife_native_id"] == tool_ids["kitchen_knife"]
                  and grip < .025 and close(grip, sample["knife_grip_error_m"]), "Actual right-palm knife grasp failed")
-            if row["boundary"] != "started":
-                need(sample["chop_motion_valid"] is True, "Native chop motion invalid")
+        need(set(r["object_id"] for r in chop["records"]) == set(FOODS), "Unexpected or missing chop food")
+        boundaries = {food: validate_chop_boundaries([r for r in chop["records"] if r["object_id"] == food],
+                      events, freeze["timings"]["chop"]) for food in FOODS}
+        report["metrics"].update(chop_boundaries=boundaries,
+            excluded_initial_chop_duplicate_observations=sum(v["excluded_initial_duplicates"] for v in boundaries.values()),
+            zero_dt_chop_samples_credited_as_work=0)
 
     def handoff_cleanup_activity():
         human = actual_transport("human", "meal_pot", "pot", "serving_counter")

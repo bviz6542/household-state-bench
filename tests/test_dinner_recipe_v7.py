@@ -114,6 +114,71 @@ class DinnerRecipeV7Tests(unittest.TestCase):
             self.assertFalse(protocol['previous_protocol_reusable_without_review'])
             self.assertFalse((AUTHORING/'inference_protocol.json').exists())
 
+    def test_partial_native_audit_does_not_claim_full_readiness_or_three_strategies(self):
+        definition = load('definition.json')
+        audit = definition.get('independent_json_audit', {})
+        if audit.get('status') != 'PARTIAL':
+            return
+        self.assertLess(audit['passed'], audit['total'])
+        self.assertFalse(definition['native_ready'])
+        self.assertFalse(definition['physical_contact_validated'])
+        self.assertNotEqual(definition['status'], 'NATIVE_REFERENCE_VALIDATED')
+        checklist = load('checklist.json')
+        self.assertFalse(checklist['native_ready'])
+        complete = next(row for row in checklist['checks'] if row['id'] == 'complete_native_reference_and_final_current_state_audit')
+        self.assertEqual(complete['status'], 'PENDING')
+        private = load('private/human_variations.json')
+        self.assertFalse(private['all_declared_policies_executed'])
+        self.assertEqual(sum(row['executed'] for row in private['policies']), private['executed_policy_count'])
+        self.assertEqual(sum(row['native_reference_runs'] for row in private['policies']),
+                         private['successful_native_reference_runs'])
+        self.assertEqual(definition['engineering_attempt_count'],
+                         definition['successful_native_reference_runs'] + definition['failed_native_reference_attempts'])
+        self.assertEqual(load('motion_bindings.json')['independent_json_audit']['status'], 'PARTIAL')
+        self.assertFalse(load('external_asset_manifest.json')['native_grasp_motion_validated'])
+
+    def test_scoped_reference_promotion_preserves_original_failure_and_readiness_limits(self):
+        definition = load('definition.json')
+        if definition['runtime_status'] != 'ONE_POLICY03_NATIVE_REFERENCE_VALIDATED_MODEL_PROTOCOL_PENDING':
+            return
+        self.assertEqual(definition['status'], 'NATIVE_REFERENCE_VALIDATED')
+        self.assertFalse(definition['native_ready'])
+        self.assertEqual(definition['model_runs'], 0)
+        self.assertFalse(definition['all_declared_human_policies_executed'])
+        self.assertEqual(definition['successful_native_reference_runs'], 1)
+        self.assertEqual(definition['executed_human_policy_count'], 1)
+        audit = definition['independent_json_audit']
+        self.assertEqual((audit['status'], audit['passed'], audit['total']), ('PASS', 9, 9))
+        history = audit['historical_checker_correction']
+        self.assertEqual((history['original_status'], history['original_passed']), ('FAIL', 8))
+        self.assertEqual((history['new_status'], history['new_passed']), ('PASS', 9))
+        self.assertNotEqual(history['original_receipt'], history['new_receipt'])
+        self.assertTrue(history['original_receipt_preserved'])
+        self.assertFalse(history['raw_run_modified'])
+        self.assertFalse(history['new_native_run_or_strategy_created'])
+        self.assertEqual(history['excluded_initial_duplicate_observations'], 1)
+        self.assertEqual(history['zero_dt_samples_credited_as_work'], 0)
+        self.assertAlmostEqual(history['potato_native_duration_seconds'], 4.)
+        self.assertAlmostEqual(history['potato_qualified_workflow_seconds'], 4.)
+        video = definition['video_decode']
+        self.assertEqual((video['status'], video['decoded_frames'], video['returncode'], video['stderr']),
+                         ('PASS', 2631, 0, ''))
+        self.assertFalse(video['visual_readability_or_pixel_OCR_validated'])
+        motion = load('motion_bindings.json')
+        self.assertTrue(motion['native_pose_or_execution_validated'])
+        self.assertFalse(motion['three_view_readability_validated'])
+        self.assertFalse(motion['physical_contact_validated'])
+        assets = load('external_asset_manifest.json')
+        self.assertTrue(assets['native_grasp_motion_validated'])
+        self.assertFalse(assets['rights_review_complete'])
+        checklist = load('checklist.json')
+        self.assertEqual(checklist['stage'], 'NATIVE_REFERENCE_VALIDATED')
+        self.assertFalse(checklist['native_ready'])
+        private = load('private/human_variations.json')
+        self.assertEqual([row['variant_id'] for row in private['policies'] if row['executed']],
+                         ['private_dinner_priority_03'])
+        self.assertEqual(sum(row['native_reference_runs'] for row in private['policies']), 1)
+
     def test_five_packaged_resources_match_and_historical_version_stays_separate(self):
         names = {path.relative_to(AUTHORING).as_posix() for path in AUTHORING.rglob('*.json')}
         self.assertEqual(names, {'definition.json', 'checklist.json', 'motion_bindings.json',

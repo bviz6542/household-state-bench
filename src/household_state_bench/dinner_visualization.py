@@ -64,8 +64,8 @@ class DinnerRecorder:
     def __init__(self, sim, objects, jobs, workflow, out, repo, *, ingredients, settings, containers,
                  public_static_stations=None, fixed_bird_geometry=None, stove_closeup_geometry=None,
                  robot_controller='scripted_reference'):
-        if robot_controller not in ('scripted_reference','frozen_qwen27b'):
-            raise ValueError('Dinner robot controller must be scripted_reference or frozen_qwen27b')
+        if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher'):
+            raise ValueError('Dinner robot controller must be scripted_reference, scripted_teacher or frozen_qwen27b')
         self.robot_controller=robot_controller
         self.sim, self.objects, self.jobs, self.flow = sim, objects, jobs, workflow
         self.out, self.repo = Path(out), Path(repo)
@@ -425,12 +425,15 @@ class DinnerRecorder:
         self.observe_ready_boundary(capture, tick=tick, native_time_seconds=before, frame_id=self.frame_id,
                                     ready=self.flow.meal_ready, record=record, final_hold=final_hold)
         qwen=self.robot_controller=='frozen_qwen27b'
+        teacher=self.robot_controller=='scripted_teacher'
         current = dict(tick=int(tick), native_time_seconds=before, frame_id=self.frame_id,
             final_hold=bool(final_hold), robot_action=self.action(0), human_action=self.action(1),
             captions=['Static wash/chop, semantic preparation and cooking.',
                       'Frozen Qwen27B robot choices; kinematic transport; no training.' if qwen else
+                      'Scripted current-GT teacher; zero model requests; labels are not policy inputs.' if teacher else
                       'Kinematic native transport; no VLM or RL result.'])
         image = compose_frame(capture, current, title='Dinner preparation | FROZEN QWEN27B' if qwen else
+                            'Dinner preparation | SCRIPTED TEACHER (NO MODEL)' if teacher else
                             'Dinner preparation | SCRIPTED REFERENCE')
         draw = ImageDraw.Draw(image)
         x, y, width, height = frame_layout()['status']
@@ -456,6 +459,8 @@ class DinnerRecorder:
         metadata = dict(current, cameras=capture['cameras'], contains_demo_overlay=True, model_input=False)
         if qwen:
             metadata.update(robot_controller='frozen_qwen27b',mode='frozen_qwen27b_robot_native_skills')
+        elif teacher:
+            metadata.update(robot_controller='scripted_teacher',mode='scripted_current_gt_teacher_no_model')
         if record:
             self.metadata.write(json.dumps(metadata) + '\n'); self.metadata.flush()
             self.records.append({k: current[k] for k in ('tick', 'native_time_seconds', 'frame_id', 'final_hold')})

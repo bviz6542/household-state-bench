@@ -20,9 +20,15 @@ def _execute(args):
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
     root = Path(args.repo).resolve()
     robot_controller=getattr(args,'robot_controller','scripted_reference')
-    if robot_controller not in ('scripted_reference','frozen_qwen27b'):
+    if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher'):
         raise ValueError('Explicit supported Dinner robot controller required')
     qwen_mode=robot_controller=='frozen_qwen27b'
+    teacher_mode=robot_controller=='scripted_teacher'
+    decision_mode=qwen_mode or teacher_mode
+    if teacher_mode and(getattr(args,'protocol_version',None)!='v3'or args.max_decisions!=64 or args.seconds!=500
+            or args.setup_only or args.bird_camera!='original'or not args.stove_closeup_qa
+            or(args.wash_seconds,args.chop_seconds,args.cook_seconds)!=(5.,4.,8.)):
+        raise ValueError('Teacher collection keeps v3,64choices,500native seconds and the unchanged cameras/timings')
     from .dinner_native_bootstrap import prepare_archive_runtime
     bootstrap_root = prepare_archive_runtime(root, args.runtime, args.out)
     assets, out = Path(args.assets).resolve(), Path(args.out).resolve()
@@ -56,7 +62,7 @@ def _execute(args):
     dt = .1
     pose = None
     writer = None
-    model_loop = None
+    decision_loop = None
     decision_limit_reached = False
     actual = {}
     labels = {'tomato_a':'토마토 1', 'tomato_b':'토마토 2', 'potato':'감자',
@@ -270,7 +276,7 @@ def _execute(args):
     workflow.bind_native_ids({k:int(o.object_id) for k,o in objects.items()})
     initial_native_ids={k:int(o.object_id) for k,o in objects.items()}
     dispatcher=None
-    if qwen_mode:
+    if decision_mode:
         from .dinner_qwen_actions import DinnerActionDispatcher
         dispatcher=DinnerActionDispatcher(workflow,dt_seconds=dt,
             on_feedback=lambda row:events.append(dict(type='robot_action_feedback',tick=row['tick_end'],**row)))
@@ -499,7 +505,7 @@ def _execute(args):
         actual[name]=destination
         events.append(dict(type='native_release',actor_uid=uid,object_id=name,native_id=int(obj.object_id),destination=destination,position=p.tolist(),tick=tick))
         proof=transport_evidence(uid,job,destination,human_holds=False)
-        if qwen_mode and uid==0:
+        if decision_mode and uid==0:
             dispatcher.finish_transport(job['event']['transport_id'],tick=tick,
                 actual_location=destination,native_evidence=proof)
         else:
@@ -544,26 +550,30 @@ def _execute(args):
             return
         if qwen_mode:
             from .dinner_native_model import DinnerNativeModelLoop
-            model_loop=DinnerNativeModelLoop(out,port=args.port,model_root=args.model_root,
+            decision_loop=DinnerNativeModelLoop(out,port=args.port,model_root=args.model_root,
                 region_anchors=public_stations,native_clock=sim.get_world_time,
                 max_decisions=args.max_decisions,protocol_version=getattr(args,'protocol_version','v2'))
+        elif teacher_mode:
+            from .dinner_native_teacher import DinnerNativeTeacherLoop
+            decision_loop=DinnerNativeTeacherLoop(out,workflow=workflow,region_anchors=public_stations,
+                native_clock=sim.get_world_time,max_decisions=args.max_decisions)
         import imageio
-        video_name='dinner_qwen.mp4' if qwen_mode else 'dinner_reference.mp4'
+        video_name='dinner_qwen.mp4' if qwen_mode else 'dinner_teacher.mp4' if teacher_mode else 'dinner_reference.mp4'
         writer=imageio.get_writer(str(out/video_name),fps=10,codec='libx264',quality=7,macro_block_size=1)
         writer.append_data(np.asarray(last_frame));frame_count+=1
-        while (float(sim.get_world_time()) if qwen_mode else tick*dt)<args.seconds and not workflow.semantic_complete:
+        while (float(sim.get_world_time()) if decision_mode else tick*dt)<args.seconds and not workflow.semantic_complete:
             workflow.tick(0)
-            if qwen_mode and dispatcher.pending is not None and dispatcher.pending['kind']=='wait':
+            if decision_mode and dispatcher.pending is not None and dispatcher.pending['kind']=='wait':
                 wait=dispatcher.pending
                 if tick>=wait['minimum_end_tick'] and float(sim.get_world_time())-wait['native_time_start']+1e-3>=1.:
                     dispatcher.finish_wait(tick=tick,native_time_seconds=float(sim.get_world_time()))
             if 0 not in jobs and not any(e['actor']=='robot' for e in pending_requests):
-                if qwen_mode:
+                if decision_mode:
                     if dispatcher.pending is None:
-                        if model_loop.exhausted:
+                        if decision_loop.exhausted:
                             decision_limit_reached=True
                             break
-                        model_loop.choose(tick=tick,recorder=recorder,dispatcher=dispatcher,
+                        decision_loop.choose(tick=tick,recorder=recorder,dispatcher=dispatcher,
                             event_prefix_length=len(events),dispatch_kwargs=dict(actual_locations=dict(actual),
                                 native_held_object=native_holder,native_at_source=native_at_source,
                                 robot_busy=False,moving_object_ids=[job['event']['object_id'] for job in jobs.values()]+[
@@ -627,15 +637,17 @@ def _execute(args):
         for _ in range(30):writer.append_data(np.asarray(frame(final_hold=True,record=True)));frame_count+=1
         status='complete' if workflow.success and supported else 'placement_check_failed' if workflow.semantic_complete else 'deadline'
         model_fields={}
-        if qwen_mode:
+        if decision_mode:
             status='complete' if workflow.success and supported else 'NATIVE_TERMINAL_CHECK_FAILED' if workflow.semantic_complete else 'DECISION_LIMIT' if decision_limit_reached else 'TASK_TIMEOUT'
-            model_fields=dict(model_calls=len(model_loop.decisions),optimizer_steps=0,training_steps=0,
-                protocol_version=model_loop.protocol['public_protocol_version'],model_image_count=3,native_source_view_count=4,
+            model_fields=dict(model_calls=len(decision_loop.decisions)if qwen_mode else 0,optimizer_steps=0,training_steps=0,
+                protocol_version=decision_loop.protocol['public_protocol_version'],model_image_count=3,native_source_view_count=4,
                 max_decisions=args.max_decisions,max_native_seconds=args.seconds,
                 inflight_robot_choice_at_terminal=dispatcher.pending,video_file=video_name,
                 invalid_or_rejected_choice_native_step_seconds=dt)
+            if teacher_mode:model_fields.update(teacher_steps=len(decision_loop.decisions),private_policy=args.private_policy,
+                teacher_label_source='CURRENT_WORKFLOW_ROBOT_TASKS_NOT_FUTURE_HUMAN_PLAN',model_requests=0)
         write('result.json',dict(status=status,success=workflow.success and supported,
-            mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
+            mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else 'scripted_teacher_native_collection_no_model' if teacher_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
             workflow=workflow.snapshot(),world_time_seconds=float(sim.get_world_time()),final_native_on_dining_table=supports,
             same_cooking_and_serving_pot_native_id=int(pot.object_id),cooking_stove_checks=stove_checks,pot_carried_by_spot=pot_carried_by_spot,
             human_table_settings=human_settings,both_actors_empty_handed=both_empty,source_containers_closed=closed,container_audits={k:m.audit() for k,m in containers.items()},
@@ -645,7 +657,7 @@ def _execute(args):
             video=dict(continuous=True,cuts=0,speed_multiplier=1,fps=10,simulation_frames=tick,initial_frames=1,final_hold_frames=30),
             abstractions=['procedural open pot and napkins','rigid vegetables consumed into pot','timer cooking and schematic soup/steam','kinematic navmesh transport, native grasp ownership'],**model_fields))
     finally:
-        if model_loop is not None:model_loop.save(dispatcher)
+        if decision_loop is not None:decision_loop.save(dispatcher)
         if writer:writer.close()
         write('events.json',events)
         recorder.close()

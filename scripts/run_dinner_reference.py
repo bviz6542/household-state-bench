@@ -27,9 +27,16 @@ def main():
                         help='Optional setup-time fixed camera selected using public geometry only')
     parser.add_argument('--stove-closeup-qa', action='store_true',
                         help='Separate fixed stove camera for operator QA, never a model image')
+    parser.add_argument('--robot-controller',default='scripted_reference',choices=['scripted_reference','scripted_teacher'])
+    parser.add_argument('--protocol-version',default='v3',choices=['v3'])
+    parser.add_argument('--max-decisions',type=int,default=64)
     args = parser.parse_args()
     if not all(math.isfinite(x) and x > 0 for x in (args.seconds,args.wash_seconds,args.chop_seconds,args.cook_seconds)):
         raise ValueError('Use finite positive native-time limits and authored durations')
+    if args.robot_controller=='scripted_teacher'and(args.seconds!=500 or args.max_decisions!=64 or args.setup_only
+            or args.bird_camera!='original'or not args.stove_closeup_qa
+            or(args.wash_seconds,args.chop_seconds,args.cook_seconds)!=(5.,4.,8.)):
+        raise ValueError('Teacher requires the unchanged v3 cameras/timings,64choices and500native seconds')
     if os.name != 'posix' or os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
         raise RuntimeError('Native runs require the authorized Linux server and physical GPU0')
     import fcntl
@@ -63,6 +70,8 @@ def main():
     source_paths += sorted((repo / 'benchmark/scenarios/dinner_preparation_v4').rglob('*.json'))
     source_paths += sorted((repo / 'vendor/prototypes/dinner_preparation_v3').rglob('*.py'))
     source_paths += [repo / 'vendor/prototypes/dinner_preparation_v3/SOURCE_MANIFEST.json']
+    if args.robot_controller=='scripted_teacher':
+        source_paths += [repo/'src/household_state_bench/data/scenarios/dinner_preparation_v4'/('inference_protocol_'+version+'.json')for version in('v2','v3')]
     snapshot = out / 'source_snapshot'; snapshot.mkdir()
     hashes = {}
     for path in source_paths:
@@ -77,12 +86,16 @@ def main():
         timings=dict(wash=args.wash_seconds, chop=args.chop_seconds, cook=args.cook_seconds, control_dt=.1),
         setup_only=args.setup_only, bird_camera=args.bird_camera, stove_closeup_qa=args.stove_closeup_qa,
         max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,
-        pid=os.getpid(), implementation='scripted_kinematic_native_reference')
+        pid=os.getpid(), implementation='scripted_current_gt_teacher_no_model'if args.robot_controller=='scripted_teacher'else'scripted_kinematic_native_reference',
+        robot_controller=args.robot_controller,protocol_version=args.protocol_version,max_decisions=args.max_decisions)
     (out / 'execution_freeze.json').write_text(json.dumps(freeze, indent=2))
     sys.path.insert(0, str(repo / 'src'))
     try:
         from household_state_bench.native_dinner_reference import run
         run(args)
+        if args.robot_controller=='scripted_teacher':
+            from household_state_bench.dinner_native_teacher import write_teacher_dataset
+            write_teacher_dataset(repo,out)
     except BaseException as error:
         (out / 'failure.json').write_text(json.dumps(dict(error=repr(error), pid=os.getpid()), indent=2))
         raise

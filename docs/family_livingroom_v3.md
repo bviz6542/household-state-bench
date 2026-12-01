@@ -87,10 +87,32 @@ the old flat suitcase work orientation without overlapping the two input AABBs
 in the CPU layout calculation. Native geometry, clearance and reach still govern.
 
 `definition.json`, `layout.json`, `private/human_policies.json` and
-`checklist.json` have passed 24 combined CPU contracts. Native checks remain pending. There has been no native run or
-model call for v3. A complete uncut scripted reference, actual acknowledgements
+`checklist.json` have passed 24 combined CPU contracts. Native checks remain pending. No model call has been made for v3. The first native attempt is recorded below. A complete uncut scripted reference, actual acknowledgements
 and current-state audit are required before readiness or efficiency claims.
 Subsequent model execution uses the unmodified pretrained Qwen27B; this work
 does not authorize SFT, RL, LoRA or other weight training. Rigid-bag membership
 and stationary human work are semantic abstractions, not cloth, zipper,
 bag-interior or force-contact simulation.
+
+
+## Actual engineering attempt and narrow readback successor
+
+The first v3 reference (seed106010000) initialized one Habitat environment,
+passed the initial support/non-overlap checks for all16 objects, and executed
+room-to-coffee-table transport. It stopped at tick294 /29.4 native seconds before
+the first packing hold began. The saved seated FK audit passed, but the compound
+static-hold gate failed without saving its individual booleans. The cause of
+that particular failure is undetermined; it is neither a policy failure nor
+a completed packing operation. Its original295-frame/29.5-second video, raw
+records and consumed seed are preserved.
+
+The successor keeps the same layout, pose targets and30s/2s work times. It
+compares actual post-application native readback against actual readback, allows
+quaternion q/-q equivalence at the unchanged1e-5 tolerance, and saves every
+subpredicate before rejection. It does not reapply the pose to hide drift.
+27 integrated CPU contracts and a limited independent source review passed.
+The new reference requires a fresh seed and a free GPU0 window; no successor
+native result or VLM performance is claimed by these source checks.
+
+See [first-attempt consistency](../benchmark/evidence/family_livingroom_v3/actual_reference01_consistency_v1.json)
+and [successor CPU evidence](../benchmark/evidence/family_livingroom_v3/cpu_evidence_v2.json).

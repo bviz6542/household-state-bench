@@ -1,0 +1,45 @@
+import unittest
+from types import SimpleNamespace as NS
+import numpy as np
+
+from household_state_bench.hygiene_actor_routes import (
+    detour_vertices,segment_clear,plan_actor_detour,
+)
+
+
+class CurrentActorRoutes(unittest.TestCase):
+    def world(self,snap_error=0.):
+        def snap(p):return np.asarray(p)+[snap_error,0,0]
+        def find(path):
+            path.points=[path.requested_start,path.requested_end]
+            return True
+        world=NS(np=np,mn=NS(Vector3=lambda p:np.asarray(p,dtype=float)),
+            hs=NS(ShortestPath=lambda:NS()),sim=NS(get_world_time=lambda:17.5,
+                pathfinder=NS(snap_point=snap,find_path=find)))
+        return NS(w=world)
+
+    def test_declared_sides_clear_near_boundary_without_changing_goal(self):
+        start=[-.46,0,0];goal=[1,0,0];other=[0,0,0]
+        self.assertFalse(segment_clear(start,goal,other,.45))
+        for side in (1,-1):
+            route=[start]+detour_vertices(start,goal,other,.45,side)+[goal]
+            self.assertTrue(all(segment_clear(a,b,other,.45) for a,b in zip(route,route[1:])))
+        self.assertEqual(goal,[1,0,0])
+
+    def test_actual_path_choice_retains_all_candidate_evidence(self):
+        result=plan_actor_detour(self.world(),[-.46,0,0],[1,0,0],[0,0,0],[])
+        self.assertEqual(result['selected_index'],0)
+        self.assertEqual(len(result['trials']),2)
+        self.assertTrue(all(r['accepted'] for r in result['trials']))
+        self.assertEqual(result['points'][-1],[1.,0.,0.])
+        self.assertFalse(result['pose_changed'])
+        self.assertEqual(result['actual_native_seconds'],17.5)
+
+    def test_far_native_snap_rejects_both_sides_without_fallback(self):
+        result=plan_actor_detour(self.world(snap_error=2.),[-.46,0,0],[1,0,0],[0,0,0],[])
+        self.assertIsNone(result['points'])
+        self.assertIsNone(result['selected_index'])
+        self.assertTrue(all(not r['accepted'] for r in result['trials']))
+
+
+if __name__=='__main__':unittest.main()

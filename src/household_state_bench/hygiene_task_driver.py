@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_named_approach_actor_avoidance_v9'
+MOTOR_PROFILE = 'hygiene_named_approach_unit_walk_controls_v10'
 
 
 def projected_approach_record(nominal,snapped):
@@ -176,7 +176,9 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
             if distance<=amount+1e-8:points.pop(0)
             if uid==1:
                 base=w.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.translate_and_rotate_with_gait(amount,0.)
-                actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update()
+                from .hygiene_control_pose import native_walk_controls
+                joints,offset=native_walk_controls(w,actor,self.walk)
+                actor.set_joint_transform(joints,offset,base);actor.update()
             self.sync_held();yield
         if getattr(self,'access_detour_owner',None)==uid:self.access_detour_owner=None
         delta=np.asarray(target)-np.asarray(actor.base_pos)
@@ -184,7 +186,9 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         actor.update();self.sync_held()
         if uid==1:
             base=w.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.calculate_stop_pose()
-            actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update();self.sync_held()
+            from .hygiene_control_pose import native_walk_controls
+            joints,offset=native_walk_controls(w,actor,self.walk)
+            actor.set_joint_transform(joints,offset,base);actor.update();self.sync_held()
             self.event('native_walk_to_standing_pose',actor_uid=1,physical_contact_validated=False)
             self.event('native_facing_diagnostic',actor_uid=1,diagnostic=self.face_diagnostic(target),gate=False)
 

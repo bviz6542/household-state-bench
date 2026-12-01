@@ -157,10 +157,12 @@ class HygieneHumanReachV5:
         finally:pose.restore();self.sync_held()
         self._reach_record(dict(stage='FIXED_TRANSITION_PROXY_ENVELOPE',label=label,envelope=envelope))
         qa,qb=rotation_quaternion(O0),rotation_quaternion(O1)
+        qa,qb=qa/np.linalg.norm(qa),qb/np.linalg.norm(qb)
         for frame in range(1,CONTROLS['reach_ticks']+1):
             u=frame/CONTROLS['reach_ticks'];values=start.copy()
             for offset in groups:values[offset:offset+4]=slerp(start[offset:offset+4],end[offset:offset+4],u)
-            O=np.eye(4);O[:3,:3]=rotation_matrix(slerp(qa,qb,u));O[:3,3]=O0[:3,3]*(1-u)+O1[:3,3]*u
+            q=slerp(qa,qb,u);q=q/np.linalg.norm(q)
+            O=np.eye(4);O[:3,:3]=rotation_matrix(q);O[:3,3]=O0[:3,3]*(1-u)+O1[:3,3]*u
             pose.joints=values.tolist();pose.offset=w.mn.Matrix4([[O[r,c] for r in range(4)] for c in range(4)]);pose.base=w.mn.Matrix4(end_base);pose.apply();self.sync_held()
             before=self._human_pose_measurement([]);feet=_feet_geometry(human,names,urdf)
             row=dict(stage=label,frame=frame,frames=CONTROLS['reach_ticks'],before=before,measured_floor_y=floor,feet=feet,transition_proxy_envelope=envelope)

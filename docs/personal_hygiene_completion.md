@@ -72,7 +72,16 @@ aggressive3-second blocked-route diagnostic interrupted ongoing human transport.
 The next motor waits while the other actor's actual base or hands are moving;
 it diagnoses a static access stall only after120unchanged intervals and WAIT.
 
-The full local CPU suite passed551tests with2expected skips. Native readiness,
+Care work now has a separate standing-pose control: one measured world-vertical
+render offset aligns the feet, preserving the SDK navigation base, all object
+poses and current targets. The body enters this stance over8real intervals;
+then only named collar/shoulder/elbow/wrist joints perform care. Full-body native
+reach remains available for low-source transport. ActualNative3.9 matrix binding
+checks confirmed the vertical composition/base identity, but new care FK and
+contact still require actual execution. H12 stayed CPU-only; H13 is staged.
+
+The previous full local CPU suite passed551tests with2expected skips; the
+current care-specific suite passes84tests. Native readiness,
 complete reference video QA and Qwen27B evaluation remain pending.
 Only Pro6000 physical GPU0 is used under the shared lifetime kernel lock.
 No training, teacher or model inference is part of this reference-only run.

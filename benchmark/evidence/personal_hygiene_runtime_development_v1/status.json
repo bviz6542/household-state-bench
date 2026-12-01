@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "scope": "CURRENT_RUNTIME_AUTHORING_NOT_COMPLETED_NATIVE_REFERENCE",
+  "task": "after_work_hygiene_v1",
+  "model_calls": 0,
+  "training": false,
+  "full_reference_completed": false,
+  "source_branch": "codex/personal-hygiene-complete-v1",
+  "attempts": [
+    {
+      "case": "H6",
+      "seed": 107020000,
+      "Env": 0,
+      "outcome": "PRE_ENV_DEPENDENCY_ERROR"
+    },
+    {
+      "case": "H7",
+      "seed": 107020001,
+      "Env": 1,
+      "ticks": 43,
+      "outcome": "NATIVE_VECTOR_BINDING_ERROR",
+      "owned_closed": true
+    },
+    {
+      "case": "H8",
+      "seed": 107020002,
+      "Env": 1,
+      "ticks": 438,
+      "outcome": "OPERATOR_DEBUG_INTERRUPTED_ACCESS_WAIT",
+      "uncut_video_validated": false,
+      "owned_closed": true
+    },
+    {
+      "case": "H9",
+      "seed": 107020003,
+      "Env": 1,
+      "ticks": 50,
+      "outcome": "NATIVE_MATRIX_GATE_ERROR",
+      "owned_closed": true,
+      "full_PC_archive_sha256": "0956fc751661547a825e753e0b24d8d109d0a33a50aaf73c2d8b7cd307d8ef66"
+    },
+    {
+      "case": "H10",
+      "seed": 107020004,
+      "Env": 1,
+      "ticks": 70,
+      "outcome": "NATIVE_MATRIX_GATE_ERROR",
+      "owned_closed": true
+    },
+    {
+      "case": "H11",
+      "seed": 107020005,
+      "Env": 1,
+      "ticks": 98,
+      "outcome": "PREMATURE_BLOCKED_ROUTE_DIAGNOSTIC",
+      "owned_closed": true,
+      "actual_partial": "Human toothpaste and cup supplies/releases verified; no work commit"
+    }
+  ],
+  "next_reference": {
+    "case": "H13",
+    "seed": 107020007,
+    "status": "CPU_FROZEN_NOT_EXECUTED",
+    "plan_sha256": "b98fda269bc40f04ab64ebb1a486c9223cc59d3e29bb60d57d82e772dfa56917",
+    "controls": "Motion-aware access waiting, absolute human heading/base, bounded floor-anchored standing care and arm-only same-target work FK"
+  },
+  "retained_limits": [
+    "No measured native matrix normalization",
+    "Same hand/foot/current-support/identity/terminal gates",
+    "No object pose repairs after release",
+    "No fluids, medical cleanliness or contact-force claim"
+  ],
+  "cpu_native_binding_scope": {
+    "control300_roundtrips": "PASS",
+    "new_standing_floor_matrix_binding": "PASS",
+    "Env": 0,
+    "Simulator": 0,
+    "new_actual_FK": false
+  },
+  "raw_storage": "External PC/server operator records; failed raw/source/seeds remain preserved; media are not repository payloads"
+}

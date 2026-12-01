@@ -116,3 +116,41 @@ native result or VLM performance is claimed by these source checks.
 
 See [first-attempt consistency](../benchmark/evidence/family_livingroom_v3/actual_reference01_consistency_v1.json)
 and [successor CPU evidence](../benchmark/evidence/family_livingroom_v3/cpu_evidence_v2.json).
+
+
+## Reference02 and the prospective top-envelope interaction proxy
+
+Reference02 (seed106010001) completed the first backpack's three actual
+30-second packs, two-second finish and entrance delivery. It then stopped at
+tick1887 /188.696 native seconds while fitting the lunch_cooler seated pose.
+The saved hand errors were .078791m and .097447m against the unchanged .08m
+hand-fit limit. Lower-body/feet checks passed; the hand reach check did not.
+Its raw result, complete1888-frame recording and consumed seed are preserved
+separately. This partial scripted result is not a completed task or a model
+failure.
+
+The next version changes one target rule for **all four bags**: use the current
+work-rotated visual envelope's top plus .02m, with world-X-max minus .025m
+and world-Z midpoint unchanged. This is an **authored packing interaction
+proxy above the visible envelope**, not a verified physical opening, simulated
+cloth or contact. The mesh, scale, bag/source poses, chair/seat, .08m two-hand
+fit limit and30s/2s work intervals remain unchanged. No height sweep or
+per-bag success-dependent offset is allowed.
+
+This target change raises the old approximate backpack goal by .280m, the
+flat suitcase goal by .308m, cooler by .118m and toiletry bag by .094m; those
+CPU dimension calculations do not establish actual reach. In particular,
+reference02's backpack success does not transfer to the new target. All four
+bags' actual two-hand fit, feet/seat/support, same-ID ownership and static
+work intervals remain pending for this new version. A separate exact source
+review and prospective run plan are required. The new version is a target-proxy
+experiment, not an exact replay or success relabel of reference02.
+
+
+## Interpreting contribution
+
+Either actor may transport, so eventual household success alone does not prove
+that Spot helped. Preserve actor-specific successful transports, actual native
+completion time, human transport/idle time and invalid/repeated robot commands
+for analysis. The scripted reference is one feasible authored example, not a
+unique optimal action trace. These metrics have no learned reward here.

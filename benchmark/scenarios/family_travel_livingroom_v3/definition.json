@@ -157,7 +157,7 @@
     "finish_seconds": 2.0,
     "duration_authority": "Measured native simulation time, not walltime, requesteddt or video seconds",
     "human_work_pose": "seated_static_same_ID_item_held",
-    "packing_target": "Near active bag +worldX facing edge .025m inset; use original bounded target-height rule; native seated/hand/foot checks required",
+    "packing_target": "One common current visual-AABB rule for all four bags at their work-slot rotation: [worldXmax-.025m, worldYmax+.02m, worldZ midpoint]. Authored packing interaction proxy, not verified physical bag opening/cloth/contact; native two-hand seated fit PENDING. Original seat, placements, .08m hand-fit tolerance and 30s/2s work durations remain unchanged.",
     "finished_bag_blocks_work_slot": true,
     "work_slot_reservation": "From accepted SUPPLY_BAG claim until same bag actual entrance release/support/empty-hand/content ACK. Claim, pickup or physical departure alone does not free the slot.",
     "ready_bag_remains_on_work_table": true,

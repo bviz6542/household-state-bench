@@ -330,10 +330,13 @@
         ]
       },
       "packing_target_rule": {
+        "reference": "current_visual_AABB",
         "edge": "world_x_max",
         "edge_inset_m": 0.025,
-        "y_from_visual_bottom": "min(.18, visual_height/2)",
-        "source": "Existing bounded target-height rule; edge mirrored for the east-side chair. Native held-item/seated fit PENDING."
+        "y_from_visual_top_m": 0.02,
+        "z": "world_z_center",
+        "semantic": "authored_packing_interaction_proxy_not_verified_opening",
+        "source": "One common prospective rule for all four bags at their current work-slot rotation: visual-envelope top + .02m, near world-X-max edge inset .025m, Z midpoint. This interaction proxy is not a verified physical opening, cloth or contact model. Native two-hand seated fit remains PENDING; no transfer of reference02 backpack success is claimed."
       }
     },
     "input_0": {

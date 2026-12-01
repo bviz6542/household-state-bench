@@ -1,0 +1,24 @@
+{
+  "status": "COMPLETED_ONE_DINNER_EPISODE",
+  "error": null,
+  "episode": {
+    "classification": "TASK_FAILED",
+    "returncode": 0,
+    "status": "DECISION_LIMIT",
+    "evaluation_status": null,
+    "success": false,
+    "model_calls": 64,
+    "max_decisions": 64,
+    "max_native_seconds": 500,
+    "private_policy": "private_dinner_priority_02",
+    "seed": 104630003,
+    "output": "/home/users/junwoojung/household-state-bench/outputs/dinner_qwen27b_human02_pilot_v1/episode",
+    "policy_specific_full_reference_validated": false,
+    "reference_scope": "Primary-policy reference and shared camera geometry; other policies are exploratory closed-loop pilots."
+  },
+  "training": false,
+  "optimizer_steps": 0,
+  "task_complete": false,
+  "model_server_load_wall_seconds": 7.842010733904317,
+  "scope": "One bounded zero-shot Dinner example; not RL, a benchmark estimate or human-policy generalization."
+}

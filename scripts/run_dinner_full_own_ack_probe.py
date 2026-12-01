@@ -33,10 +33,18 @@ SOURCE_FILES.update(base+'/scenarios/dinner_preparation_v4/inference_protocol_'+
     for base in('benchmark','src/household_state_bench/data')for v in('v2','v3'))
 GENERATION=dict(temperature=0,top_p=1,repetition_penalty=1,enable_thinking=False,max_tokens=192,
     exact_image_count=3,required_image_groups=3,queries_per_case=1,retries=0,output_repairs=0)
+CONDITION_SCOPES={
+    'full_own_ack_v1':'Two selected late-frame full-own-ACK action strings only; no acceptance, helpfulness, task-success, mental-state or generalization score.',
+    'ack_semantics_v1':'Two selected late-frame last-eight-ACK action strings with a factual ACK-semantics clarifier only; no acceptance, helpfulness, task-success, mental-state or generalization score.'}
 
 
 def require(ok,message):
     if not ok:raise RuntimeError(message)
+
+
+def condition_scope(condition_name='full_own_ack_v1'):
+    require(isinstance(condition_name,str)and condition_name in CONDITION_SCOPES,'Unknown counterfactual probe condition')
+    return CONDITION_SCOPES[condition_name]
 
 
 def load_shared():
@@ -149,8 +157,9 @@ def run_queries(prepared,out,query,parse,before_query,shared,rows=None):
     return rows
 
 
-def run_group(config,base,inputs,out,dinner,helper,probe,shared):
+def run_group(config,base,inputs,out,dinner,helper,probe,shared,condition_name='full_own_ack_v1'):
     """Model-only lifetime; fixed-four/32-token old run_group is NOT invoked."""
+    scope=condition_scope(condition_name)
     import fcntl
     records=helper.BASE/'outputs/operator_records';records.mkdir(parents=True,exist_ok=True)
     lock=(records/'pro6000_gpu0.lock').open('a+');owner=records/'gpu0_current_owner.json'
@@ -168,7 +177,7 @@ def run_group(config,base,inputs,out,dinner,helper,probe,shared):
     def publish(status):
         row=dict(status=status,tag=config['tag'],pid=os.getpid(),parent=parent,server=server_id,
             server_pid=server.pid if server else None,native=None,physical_gpu=0,gpu_uuid=helper.UUID,
-            output=str(out),gpu_lock_held=True,counterfactual_action_queries=len(rows),task_trials=0,updated_at=time.time())
+            output=str(out),condition=condition_name,gpu_lock_held=True,counterfactual_action_queries=len(rows),task_trials=0,updated_at=time.time())
         helper.publish(owner,row);helper.publish(out/'controller_state.json',row)
     try:
         shared.write_new(out/'gpu0_owner_before.json',old);require(parent is not None,'Actual controller identity missing')
@@ -187,12 +196,12 @@ def run_group(config,base,inputs,out,dinner,helper,probe,shared):
         for name,expected in config['source_pins'].items():
             source=shared.pin(helper.BASE/name,expected);target=snapshot/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(source.read_bytes())
         shared.write_new(out/'launch_freeze.json',dict(schema='dinner_full_own_ack_probe_launch_freeze_v1',source_sha256=config['source_pins'],input_sha256=frozen,
-            parent=parent,physical_gpu=0,gpu_uuid=helper.UUID,counterfactual_action_queries_planned=2,task_trials=0,native_seed_claims=0,optimizer_steps=0))
+            parent=parent,physical_gpu=0,gpu_uuid=helper.UUID,condition=condition_name,counterfactual_action_queries_planned=2,task_trials=0,native_seed_claims=0,optimizer_steps=0))
         def stable():
             source_gate(helper.BASE,config['source_pins'],shared)
             for path,expected in frozen.items():shared.pin(path,expected)
             verify_owned_server(server,server_id,helper)
-        stable();publish('OWNED_TWO_FULL_ACK_ACTION_QUERIES');env=os.environ.copy()
+        stable();publish('OWNED_TWO_COUNTERFACTUAL_ACTION_QUERIES');env=os.environ.copy()
         for key in('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE','LD_LIBRARY_PATH'):env.pop(key,None)
         env.update(CUDA_VISIBLE_DEVICES='0',PYTHONNOUSERSITE='1',HRI_FAMILY_PILOT_TAG=config['tag'])
         argv=[base['model_python'],str(helper.BASE/'scripts/serve_family_qwen.py'),'--repo',str(helper.BASE),'--model-root',base['model_root'],
@@ -235,11 +244,11 @@ def run_group(config,base,inputs,out,dinner,helper,probe,shared):
                 helper.publish(owner,dict(status='RELEASED',tag=config['tag'],pid=None,parent=None,server=None,native=None,last_parent=parent,output=str(out),cleanup_errors=final['cleanup_errors']))
             except BaseException as failure:error=(error or '')+'; final cleanup receipt='+repr(failure)
             finally:fcntl.flock(lock.fileno(),fcntl.LOCK_UN);lock.close()
-        summary=dict(status='COMPLETED_TWO_COUNTERFACTUAL_ACTION_QUERIES'if error is None else'INFRASTRUCTURE_ERROR',error=error,
+        summary=dict(status='COMPLETED_TWO_COUNTERFACTUAL_ACTION_QUERIES'if error is None else'INFRASTRUCTURE_ERROR',error=error,condition=condition_name,
             counterfactual_action_queries=len(rows),task_trials=0,native_rollouts=0,native_seed_claims=0,training_steps=0,optimizer_steps=0,
             completed_responses=sum(r['status']=='RESPONSE_RECEIVED'for r in rows),inference_errors=sum(r['status']=='INFERENCE_ERROR'for r in rows),
             format_errors=sum(r.get('format_status')=='FORMAT_ERROR'for r in rows),cases=rows,output_repaired=False,native_actions_dispatched=0,
-            scope='Two selected late-frame full-own-ACK action strings only; no acceptance, helpfulness, task-success, mental-state or generalization score.')
+            scope=scope)
         shared.write_new(out/'summary.json',summary);helper.publish(out/'controller_state.json',dict(status=summary['status'],pid=os.getpid(),gpu_lock_held=False,error=error))
     if error:raise RuntimeError(error)
 

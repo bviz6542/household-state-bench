@@ -30,6 +30,14 @@ class FullOwnAckControllerTests(unittest.TestCase):
     def save(self,path,value):
         path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value),encoding='utf8');return path
 
+    def test_condition_labels_keep_default_and_reject_unknown_before_any_lifetime(self):
+        self.assertIn('full-own-ACK',CTRL.condition_scope())
+        self.assertIn('last-eight-ACK',CTRL.condition_scope('ack_semantics_v1'))
+        self.assertEqual(set(CTRL.CONDITION_SCOPES),{'full_own_ack_v1','ack_semantics_v1'})
+        for label in('native_v4','full_own_ack_v2','',None,True,[]):
+            with self.subTest(label=label),self.assertRaisesRegex(RuntimeError,'Unknown counterfactual'):
+                CTRL.run_group(None,None,None,None,None,None,None,None,condition_name=label)
+
     def fixture(self):
         repo=self.base/'repo';repo.mkdir();packets={};cases=[]
         png=b'\x89PNG\r\n\x1a\n'+b'\x00\x00\x00\rIHDR'+struct.pack('>II',1200,800)+b'CPU header fixture'

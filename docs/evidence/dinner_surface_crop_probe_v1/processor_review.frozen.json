@@ -1,0 +1,200 @@
+{
+  "schema": "dinner_surface_crop_processor_qa_v1",
+  "status": "PASS",
+  "plan_sha256": "8f5c837fcfc7c5da8a617754b8e68d5d8eee09b4dcc9c5016565b5416e14b27d",
+  "model_requests": 0,
+  "weights_loaded": false,
+  "training_steps": 0,
+  "task_trials": 0,
+  "native_rollouts": 0,
+  "created_at_utc": "2026-12-01T01:27:29.585462+00:00",
+  "verifier_source_sha256": "3186bb928800522efc8e2cda9dc684794c18b65495737bfcad8af8c8d40b6896",
+  "inverse_helper_source_sha256": "1fc9ffbb83e1c97e68f8d35d4fe543f1e5fe3f5567164f85cdcab44077ac9465",
+  "raw_processor_report_sha256": "dd35b4c44ab9147d5e874fe582b96ece24af12271aeb0d5e9e81cc1518c03457",
+  "processor_class": "Qwen2VLImageProcessor",
+  "processor_source_sha256": "de5859892f04c64f3e79c9d318842ac0040000788e43870997bd1ec6565c02bb",
+  "reference_scope": "NONBLIND_ASSISTANT_PROCESSOR_IMAGE_QA_NOT_TARGET_MODEL_PERFORMANCE_OR_HUMAN_GT",
+  "root_review": "Root directly viewed all four exact processor-inverse bird previews; two show distinct coloured pieces and two show a smooth orange surface. No label or answer is added to any model image/text.",
+  "cases": [
+    {
+      "case_id": "case01",
+      "input_image_sha256": [
+        "846198d85e7a184a08a27c75fce4197e2a892baf83a25828fa340d884c3b5d66",
+        "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+        "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152"
+      ],
+      "image_groups": 3,
+      "actual_image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "actual_processed_sizes": [
+        [
+          1216,
+          800
+        ],
+        [
+          768,
+          384
+        ],
+        [
+          768,
+          384
+        ]
+      ],
+      "preview_sha256": [
+        "c2b592c395836d758ce4ce41c4e26a15117c8de922d92dd29bfd25fe6996db53",
+        "abd5cf7d92c83839256d78e8bff6ccc09f3ff2bc80791adf9c24821bd9d69aa5",
+        "b943ea4fd3857d7532a0a1854f1c2e2d348a5313f16d0fefc91958f863fcf605"
+      ]
+    },
+    {
+      "case_id": "case02",
+      "input_image_sha256": [
+        "adbece7dd2036a77558159a91a56eb321d7deb7fbad9b37cbb5cf2d8c921defa",
+        "f31dbb39ad12f7919fd5d9ad8aa56af0e533331b88457925b822141b1c40399d",
+        "4a195b8cd6445b3ee2b2f1caf8d8cdba060e3e647742e096fff50732e4124e24"
+      ],
+      "image_groups": 3,
+      "actual_image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "actual_processed_sizes": [
+        [
+          1216,
+          800
+        ],
+        [
+          768,
+          384
+        ],
+        [
+          768,
+          384
+        ]
+      ],
+      "preview_sha256": [
+        "a1cf5537f8ed32136d0cd8e14de11d025cc917531d9cc8d1fdce3d01230ff84b",
+        "7fa389d505f544fb9cd2925c692e1e9d7c373af7b4818c21fde0226c8cc34ba5",
+        "f8db93206efeb4b7efa97d8d009f9a7aaa3c973c1fdc938461b85475d324cfe8"
+      ]
+    },
+    {
+      "case_id": "case03",
+      "input_image_sha256": [
+        "ed49566f80b3e7b04915cc81dbed334b474c7b04eaf23c407677721ca07f8357",
+        "291fbf2a6656b546367ef158ade2f7a7fcdec5849e5bcd1b1910bb8fb8919a45",
+        "d7959c8fa5b68b6660ecad75040114fa616226f7c577a5a7d9ef6349e7604247"
+      ],
+      "image_groups": 3,
+      "actual_image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "actual_processed_sizes": [
+        [
+          1216,
+          800
+        ],
+        [
+          768,
+          384
+        ],
+        [
+          768,
+          384
+        ]
+      ],
+      "preview_sha256": [
+        "11e7e3242d8aa4f54024d34a1702a9da6c8579d0b3315a15c1646bf5eaf21037",
+        "c4fd5f554028ef613840a4f60867b0eca01a829c539c075ef0096e5ac8dfa3f9",
+        "577fae975a3130eef526bf1e951f383a8b8a7e951fad51d4116b1b500a4a364a"
+      ]
+    },
+    {
+      "case_id": "case04",
+      "input_image_sha256": [
+        "a96cb7691bc601233c7fcc1eecb2fe805a050abeea6c794a29b93ae97f0774e7",
+        "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+        "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e"
+      ],
+      "image_groups": 3,
+      "actual_image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "actual_processed_sizes": [
+        [
+          1216,
+          800
+        ],
+        [
+          768,
+          384
+        ],
+        [
+          768,
+          384
+        ]
+      ],
+      "preview_sha256": [
+        "c37faca2093b5da49d6f0145eb66d348b7f38742ef965c20071bef05797e1f45",
+        "1bd4d4d0b525b2fec1ac659c25f487fb0928ee2e997592ddc5d162767cdb3420",
+        "607b6d7fc3aab391404f4210ce8c156ec5b3a7aa3723f6ca6c23d0a52f20d53d"
+      ]
+    }
+  ]
+}

@@ -109,6 +109,10 @@ provenance/video checks passed. Dinner training remains zero and general release
 is still `native_ready=false`. A separate [four-frame surface probe](docs/dinner_surface_probe_v1_results.md)
 returned SMOOTH_SURFACE on all four images, including two coloured-piece
 references, so the task failure is not established as a pure planning deficit.
+With a [predeclared fixed-center crop](docs/dinner_surface_crop_probe_v1_results.md),
+the same four questions instead returned PIECES/SMOOTH/PIECES/SMOOTH, matching
+the nonblind assistant references. This selected-frame result changes no task
+score; a native action-policy comparison remains to be run.
 
 ## Preserved final-state contract (`--legacy`)
 

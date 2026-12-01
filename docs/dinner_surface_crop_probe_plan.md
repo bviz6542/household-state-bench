@@ -1,5 +1,11 @@
 # Fixed-center stove crop: prospective diagnostic only
 
+**Execution note:** the immutable prospective plan was subsequently used for
+[four actual physical queries](dinner_surface_crop_probe_v1_results.md).
+All four answers matched the frozen nonblind assistant references; no native
+task or training was added. The original preparation-only plan and counters
+below remain preserved as pre-query records.
+
 This plan changes one image transform while keeping the original four selected
 cases, physical question, labels, frozen checkpoint and 32-token greedy decoding.
 It makes **zero model requests, native rollouts, task trials or training steps**.
@@ -49,11 +55,34 @@ PIECES_VISIBLE/SMOOTH_SURFACE, with their prior annotation hash retained.
 They are not blinded human ground truth, and knowledge of earlier outcomes is
 explicit. No crop-response result is registered here.
 
-Before any future four queries, a separately reviewed PROBE_ONLY request
-builder/runner must support the new schema, freeze new annotations and packet
-hashes, and inspect actual processor-preprocessed images. The existing original
-surface probe runner must not be silently relaxed or rerun. Report format,
-unknown and infrastructure errors separately, without repair or retries.
+The separate CPU-prepared entry point is now
+`scripts/run_dinner_surface_crop_probe.py`, with the strict packet verifier in
+`dinner_surface_crop_probe`. It reconstructs the whole derived image from the
+preserved original and fixed crop, and verifies original stove RGB, native
+camera declarations and unchanged tracking PNGs. It reuses the original reviewed
+runtime/server/flock/response/exit-wait group unchanged on port 8851; original
+module globals and original surface inputs are not modified. A separate frozen
+crop execution binding identifies these as PROBE_ONLY packets. Source support
+does not mean this prospective crop plan has been executed.
+
+Its unique config schema is `dinner_surface_crop_probe_run_config_v1`. Required
+bindings are `plan`/`plan_sha256`, NEW `annotations`/`annotations_sha256`,
+`previous_plan`, `previous_annotations`, `base_config`/`base_config_sha256`,
+`processor_preview`/`processor_preview_sha256`, and mandatory
+`processor_raw_report`/`processor_raw_report_sha256`. Include all declared
+`source_pins`, bounded readiness/startup/query timeouts, and a fresh `output` and
+`tag` beginning with `dinner_surface_crop_probe_`. The operator review is a
+separate `dinner_surface_crop_processor_qa_v1` PASS receipt. The raw report keeps
+its original `PIXELS_EXPORTED_REVIEW_PENDING` status. Point the raw-report path
+at its external processor-output directory with the twelve preview PNGs; the
+small published report copy alone is not that directory. Both verifier scripts,
+raw report, preview pixels and the review's source/image links are pinned.
+
+Before any future four queries, root must freeze new crop annotations, packet
+hashes and the actual processor/direct-view review. The original surface runner
+must not be silently relaxed or rerun. Report format, unknown and infrastructure
+errors separately, without repair or retries. The plan's original prospective
+status remains its immutable authoring snapshot.
 
 This inspects pixel allocation and salience of existing information. Cropping
 also removes surrounding visual context; it is not a pure change in spatial

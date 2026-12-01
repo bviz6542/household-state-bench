@@ -1,0 +1,58 @@
+{
+  "schema": "dinner_surface_crop_query_binding_v1",
+  "probe_only": true,
+  "metadata_sha256": "42993893c8e5790d5a3f33a7264c33871e0dbfbf915825c20f4856814380fd0e",
+  "original_metadata_sha256": "38f1ac1d3ca585ab8aa52848d24503041bb278a268d2fa127beec48bb1c4054f",
+  "model_images": [
+    {
+      "view": "bird",
+      "path": "model_bird.png",
+      "sha256": "846198d85e7a184a08a27c75fce4197e2a892baf83a25828fa340d884c3b5d66",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "view": "human",
+      "path": "human.png",
+      "sha256": "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+      "size": [
+        776,
+        400
+      ]
+    },
+    {
+      "view": "robot",
+      "path": "robot.png",
+      "sha256": "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152",
+      "size": [
+        776,
+        400
+      ]
+    }
+  ],
+  "original_image_sha256": [
+    "47e3cd05f297de3a21ed9c57d862a9a33147fa095b77171cfb60b21d7b594992",
+    "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+    "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152"
+  ],
+  "question_sha256": "1618c8c2ce3c4482594a08a1e2e01b4c01bbdc4f896469919a1f9913b8932bce",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "image_count": 3,
+  "native_rollouts_added": 0,
+  "original_native_source_count": 4,
+  "native_input_protocol_version": null,
+  "source_files": {
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_crop_samples_v1/case01/metadata.json": "42993893c8e5790d5a3f33a7264c33871e0dbfbf915825c20f4856814380fd0e",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_crop_samples_v1/case01/original_metadata.json": "38f1ac1d3ca585ab8aa52848d24503041bb278a268d2fa127beec48bb1c4054f",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_crop_samples_v1/case01/source_model_bird.png": "47e3cd05f297de3a21ed9c57d862a9a33147fa095b77171cfb60b21d7b594992",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_crop_samples_v1/case01/source_stove_pane.png": "5293b3ee6c1653e5b3b5f0aced57612f9c7bf730bf74f0844abe01a03f42398e",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_crop_samples_v1/case01/model_bird.png": "846198d85e7a184a08a27c75fce4197e2a892baf83a25828fa340d884c3b5d66",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_crop_samples_v1/case01/human.png": "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_crop_samples_v1/case01/robot.png": "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152"
+  },
+  "original_pixel_transform_verified": true,
+  "mission_ACK_goal_reference_or_source_paths_in_text": false
+}

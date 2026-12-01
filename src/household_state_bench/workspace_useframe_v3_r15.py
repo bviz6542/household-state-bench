@@ -135,6 +135,7 @@ class WorkspaceUseFrameWorld(WorkspaceTransitionWorld):
         compose = self.compose
         def labelled(views, current, progress=None, **kwargs):
             kwargs['title'] = 'Workspace relocation | '+('QWEN27B' if self.mode == 'qwen' else 'SCRIPTED REFERENCE')
+            kwargs['mode'] = 'model_evaluation' if self.mode == 'qwen' else 'scripted_reference'
             return compose(views, current, progress, **kwargs)
         self.compose = labelled
         self.write('useframe_profile.json', self.profile)

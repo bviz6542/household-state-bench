@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "workspace_relocation",
   "task_version": 2,
-  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "stage": "MODEL_EVALUATED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -127,7 +127,7 @@
         "benchmark/evidence/workspace_reference_r15_v1/R14_interrupted_saved_analysis.json",
         "benchmark/evidence/workspace_reference_r13_v1/reference_ROOT_visual_QA.json"
       ],
-      "note": "Actual3same-tickimages/staticmission/ownlast8feedback reconstructed for52savedR14requests; nativeclock/everytick/fullCPUdecode/ownedexit linked. Imagespartiallyoccluded/birdlabelclustered, camerasexternal. NoGPUencoder/argmaxreplay."
+      "note": "R15actual53request/responsepairs0HTTPpending;52completedexecutionfeedback+1unfinishedliteralwait. Nativeclock2785intervals/full2786CPUdecode/ownedEnv+server+parentexit linked; allrawstayserver."
     },
     {
       "id": "pure_contract_tests",
@@ -152,11 +152,14 @@
     },
     {
       "id": "model_evaluation_protocol_and_results",
-      "status": "PENDING",
+      "status": "PASS",
       "evidence": [
-        "benchmark/evidence/workspace_reference_r15_v1/summary.json"
+        "benchmark/evidence/workspace_reference_r15_v1/summary.json",
+        "benchmark/evidence/workspace_reference_r15_v1/R15_saved_analysis.json",
+        "benchmark/evidence/workspace_reference_r15_v1/R15_CPU_suffix_decode.json",
+        "benchmark/evidence/workspace_reference_r15_v1/R15_PC_integrity.json"
       ],
-      "note": "Two actual27B pilots ended in runtimeerrors and are unscored. FreshR15onecase running; no taskperformanceclaim."
+      "note": "Actual fixed27B53responses, exactstaticpublicinputs+ownlast8, suffixdecode, currentID/ACKs/clock/whole2786framevideo+exit. OutcomeINCOMPLETE_NATIVE_BUDGET_ADMISSION_STOP278.496/300: remaining21.504<reserved35.20000161. RawERROR retained. Notactual300s exhaustion; no pureVLMtimeplanning/globalrate claim. Two earlier EE/gait runtimeerrors remainunscored."
     }
   ],
   "latest_native_attempt": {
@@ -173,12 +176,17 @@
     "historical": true,
     "superseded_by": "benchmark/evidence/workspace_reference_r15_v1/summary.json"
   },
-  "scope": "Primary prepare_first R13complete reference, R15modelpending, other2policies/force/contact/generalization unvalidated. ROOTauthor evidence review notindependent.",
+  "scope": "OneprimaryR13reference plus oneR15protocolbudget-incomplete pilot. Native_readyfalseglobal: other2policies/allhumantransportbranches/physicalcontact unvalidated. ROOT authorreview notindependent.",
   "latest_complete_native_reference": {
     "status": "COMPLETE",
     "seed": 106030007,
     "runtime_source_commit": "58b8b8c",
     "reference_native_seconds": 200.00000000000628,
     "evidence": "benchmark/evidence/workspace_reference_r13_v1/summary.json"
+  },
+  "latest_complete_protocol_pilot": {
+    "seed": 106030009,
+    "outcome": "INCOMPLETE_NATIVE_BUDGET_ADMISSION_STOP",
+    "evidence": "benchmark/evidence/workspace_reference_r15_v1/summary.json"
   }
 }

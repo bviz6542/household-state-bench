@@ -1,4 +1,4 @@
-"""One explicit operator group: existing three task references, then Qwen arms.
+"""One workspace model-only group with pinned closed-reference reuse.
 
 No task generation, downloads, training, retries or adoption of other processes.
 The parent, owned model server and native children share one kernel-lock OFD.

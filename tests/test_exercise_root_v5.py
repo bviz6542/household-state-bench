@@ -10,6 +10,21 @@ spec=importlib.util.spec_from_file_location('exercise_root_v5',ROOT/'scripts/run
 launcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(launcher)
 
 class RootExerciseV5(unittest.TestCase):
+    def test_one_shot_lease_modes_have_no_retry_or_hidden_polling(self):
+        from types import SimpleNamespace
+        calls=[]
+        f=SimpleNamespace(LOCK_EX=1,LOCK_NB=4,flock=lambda lock,flags:calls.append((lock,flags)))
+        launcher.acquire_one_gpu_lease('fixture','BLOCKING_KERNEL_ONCE',f)
+        self.assertEqual(calls,[('fixture',1)])
+        calls.clear()
+        def busy(lock,flags):calls.append((lock,flags));raise BlockingIOError('busy')
+        f.flock=busy
+        with self.assertRaises(BlockingIOError):launcher.acquire_one_gpu_lease('fixture','NONBLOCK',f)
+        self.assertEqual(calls,[('fixture',5)])
+        calls.clear()
+        with self.assertRaises(ValueError):launcher.acquire_one_gpu_lease('fixture','RETRY_UNTIL_SUCCESS',f)
+        self.assertEqual(calls,[])
+
     def test_layout_changes_only_the_two_reviewed_towel_locations(self):
         from household_state_bench.exercise_world_v2 import validate_layout_v2
         folder=ROOT/'benchmark/scenarios/home_exercise_v1'

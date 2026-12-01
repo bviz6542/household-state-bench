@@ -22,6 +22,14 @@ def publish(path,value):
     p=Path(path);tmp=p.with_name(p.name+'.'+str(os.getpid())+'.tmp')
     write(tmp,value);os.replace(str(tmp),str(p))
 
+def acquire_one_gpu_lease(lock,mode,fcntl_module):
+    if mode not in ('NONBLOCK','BLOCKING_KERNEL_ONCE'):raise ValueError('Unknown one-shot lease mode')
+    flags=fcntl_module.LOCK_EX
+    if mode=='NONBLOCK':flags|=fcntl_module.LOCK_NB
+    # Exactly one kernel call. No owner polling, retry, resampling or signals.
+    fcntl_module.flock(lock,flags)
+
+
 def validate(path,digest):
     if sha(path)!=digest:raise ValueError('Exact frozen plan required')
     p=read(path);root=Path(p['repo']).resolve();out=Path(p['output']).resolve()
@@ -39,6 +47,7 @@ def validate(path,digest):
     roles={'dataset','scene_config','humanoid_urdf','humanoid_motion','grasp_manager','agent_manager','kinematic_relationship_manager','mobile_manipulator','spot_robot','manipulator','articulated_agent_base','kinematic_humanoid','humanoid_controller'}
     if {r['role'] for r in p['external_files']}!=roles or len(p['external_files'])!=len(roles):raise ValueError('Complete installed native API/data closure required')
     if p['private_policy'] not in ('block_first','towel_first','available_first'):raise ValueError('Unknown private policy')
+    if p.get('lease_mode','NONBLOCK') not in ('NONBLOCK','BLOCKING_KERNEL_ONCE'):raise ValueError('Unknown one-shot lease mode')
     for row in p['descriptor_proof'].values():
         if row['path'] not in paths or sha(root/row['path'])!=row['sha256']:raise ValueError('Descriptor evidence must be pinned')
     for row in p['external_files']+[p['runtime']]+list(p['floor_cover_source'].values()):
@@ -51,7 +60,10 @@ def execute(p,digest):
             or os.environ.get('CUDA_VISIBLE_DEVICES')!='0' or os.environ.get('LD_LIBRARY_PATH')!=LIB
             or any(os.environ.get(k) for k in ('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE','PYTHONOPTIMIZE'))):raise RuntimeError('Existing native3.9/GPU0 environment required')
     records=SHARED/'outputs/operator_records';lock=(records/'pro6000_gpu0.lock').open('a+')
-    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    wait=p.get('lease_mode','NONBLOCK')=='BLOCKING_KERNEL_ONCE'
+    print(json.dumps(dict(stage='WAITING_FOR_ONE_KERNEL_GPU0_LEASE' if wait else 'REQUESTING_GPU0_LEASE',
+        pid=os.getpid(),Env=0,model_calls=0,seed_reserved=False)),flush=True)
+    acquire_one_gpu_lease(lock,p.get('lease_mode','NONBLOCK'),fcntl)
     owner=records/'gpu0_current_owner.json';old=read(owner) if owner.exists() else {}
     for k in ('pid','parent_pid','server_pid','native_pid'):
         pid=old.get(k)

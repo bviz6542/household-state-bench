@@ -6,9 +6,11 @@ kinematic animation, not captured mocap. Native retargeting preserves that time
 axis and measured body/hand/foot deviations on the actual humanoid; it does not
 copy21XYZ markers into native quaternion slots or resize anatomy/equipment.
 
-The implemented CPU contract and explicit native driver are new. **R13 validated all 169 declared native samples of the original three-repetition
-deadlift and the first actual block transport. Complete towel delivery, next work
-and final cleanup remain unvalidated.** `native_ready` remains false. CPU tests and successful
+The implemented CPU contract and explicit native driver are new. **R19 validated
+all169 declared native samples, both robot supplies and actual BlockStretch.
+R20 also reached actual bar recovery, then stopped at initial source-floor sweep
+roundoff. TowelWipe and complete cleanup remain unvalidated.** `native_ready`
+remains false. CPU tests and successful
 references from other tasks do not supply that missing evidence.
 
 The current root-operated entry point and measured ground/frame corrections are
@@ -19,7 +21,8 @@ The current prospective v1.1 motion contract retains the original bar path/time,
 actual same-ID hand alignment and foot/support checks. Torso targets use native
 adjacent landmark lengths; hip-to-head direction is checked within 45 degrees.
 Absolute torso-marker offsets are recorded as diagnostics. Earlier failures stay
-failed under their original 0.18m marker contract. V18 has not yet executed.
+failed under their original 0.18m marker contract. R19/R20 executed the V18
+contract; these partial executions do not establish a complete reference.
 
 ## Intended flow
 

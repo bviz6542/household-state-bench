@@ -123,3 +123,27 @@ height translates only its initial authored poses in Y: the lift motion remains
 on the lift plane, while the next-station mat, props and human pose use the rug
 plane. Source X/Z positions, geometry and actual support/FK/carry/route gates are
 unchanged. These measurements do not establish contact forces or FRAME_BOUND.
+
+## Root-operated successors and actual work approaches
+
+The current root entry is `scripts/run_exercise_reference_v5.py`. Each immutable
+plan binds its isolated source root, exact layout, installed native3.9 API files,
+GPU0 UUID and one new seed. An optional `BLOCKING_KERNEL_ONCE` lease performs
+one blocking kernel flock call; it does not poll owners or retry a run. The
+waiting process creates no environment and reserves no seed before admission.
+
+`layout_v20.json` adds two fixed human work poses. Actual recorded navmesh
+readback supplies the towel pose; one downward ray at each exact pose binds its
+existing stage/rug support. A blocked point stops without searching alternatives.
+The human walks and turns to each prop before beginning work. A selected future
+work kind is private: input observations report only actual WALK/TURN until work
+begins. The current prop is rechecked after approach before its claim is taken.
+
+R20's first bar acquisition produced a0.143mm sampled shaft displacement with
+22micrometres downward matrix roundoff at the already verified source floor.
+The successor explicitly permits at most0.1mm downward roundoff in a≤0.5mm
+sample displacement, only at the declared source support during lift departure.
+Ordinary upward source-contact separation retains the3mm contact band. Real
+downward travel, other support IDs and later transport remain blocking. This
+does not prove continuous collision clearance or physical force contact. All
+failed R20 data and its consumed seed remain unchanged.

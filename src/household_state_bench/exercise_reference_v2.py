@@ -37,6 +37,30 @@ def due_deadlift_source_index(elapsed_native_seconds, previous_source_index):
     return index if index==expected else None
 
 
+def human_observed_action(state,job):
+    if state=='deadlift':return 'DeadliftSet'
+    if state in ('approach','depart','approach_work'):return 'WALK'
+    if state=='face_work':return 'TURN'
+    return (job or {}).get('kind','WAIT')
+
+
+def source_floor_departure_contact(start_y,end_y,length,hit_distance,floor_y):
+    """Only existing source-floor contact while lifting, including FP jitter.
+
+    Native grasp-offset matrix round trips can move a shaft sample by <0.5mm
+    before the first lift increment. Permit at most0.1mm downward roundoff at
+    the source surface. Real downward motion and later transport remain blocked.
+    The caller separately requires the exact declared source support ID.
+    """
+    values=(start_y,end_y,length,hit_distance,floor_y)
+    if not all(math.isfinite(float(v))for v in values):return False
+    if length<0 or hit_distance<0 or abs(start_y-floor_y)>.003 or hit_distance>.003:return False
+    upward=end_y>start_y
+    roundoff=(length<=.0005 and end_y-start_y>=-.0001
+              and min(start_y,end_y)>=floor_y-.0001)
+    return upward or roundoff
+
+
 class ExerciseReferenceV2:
     def __init__(self, world, private_policy='block_first', max_seconds=240.):
         self.w, self.flow = world, ExerciseWorkflowV2(private_policy)
@@ -267,8 +291,8 @@ class ExerciseReferenceV2:
                 hits=w.sim.cast_ray(w.hs.geo.Ray(w.mn.Vector3(start),w.mn.Vector3(delta/length))).hits;rays+=1
                 def departing_contact(h):
                     return (departure_zone is not None and int(h.object_id) in w.layout['support_ids'][departure_zone]
-                        and abs(float(start[1])-w.floor_heights[departure_zone])<=.003
-                        and float(h.ray_distance)<=.003 and delta[1]>0 and end[1]>=start[1])
+                        and source_floor_departure_contact(float(start[1]),float(end[1]),length,
+                            float(h.ray_distance),w.floor_heights[departure_zone]))
                 blocking=[h for h in hits if float(h.ray_distance)<=length+.002 and int(h.object_id) not in ignored and not departing_contact(h)]
                 if blocking:
                     self.event('bar_sweep_blocked',start=start.tolist(),end=end.tolist(),hits=[dict(id=int(h.object_id),distance=float(h.ray_distance),point=list(h.point)) for h in blocking],departure_zone=departure_zone)
@@ -517,7 +541,7 @@ class ExerciseReferenceV2:
         return sha(self.w.repo/'assets/payloads/home_exercise_v1/motions/barbell_deadlift_positions.npz')
 
     def begin_set(self):
-        w=self.w;w.actor(1).base_rot=float(w.layout['human_lift']['yaw']);w.actor(1).update();w.stand()
+        w=self.w;w.actor(1).base_rot=float(w.layout['human_lift']['yaw']);w.actor(1).base_pos=w.mn.Vector3(w.layout['human_lift']['position']);w.actor(1).update();w.stand()
         self.retarget=self.make_retarget();support=w.supported('barbell','lift_zone')
         self.require(support['verified'],'Bar support lost before actual exercise')
         self.flow.begin_deadlift(dict(actor='human',object_id='barbell',supported=True,
@@ -570,7 +594,7 @@ class ExerciseReferenceV2:
         w=self.w;key=WORK_ITEM[kind]
         support=w.supported(key,'next_station');self.require(support['verified'],'Work prop lacks actual station support')
         self.flow.begin_next_work(kind,dict(actor='human',object_id=key,supported=True,reachable=True,work_pose_verified=True))
-        w.stand();pose=self.make_retarget('next_station')
+        w.stand();pose=self.make_retarget('work_'+kind if 'work_'+kind in w.floor_heights else 'next_station')
         self.human_job={'kind':kind,'key':key,'pose':pose,'start':w.tick,'work_start_native_time':float(w.sim.get_world_time()),'rows':[],'release':False,
             'phase':'reach' if kind=='TowelWipe' else 'work',
             'start_hands':w.np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]),
@@ -681,7 +705,7 @@ class ExerciseReferenceV2:
         elif self.human_state=='deadlift':self.advance_deadlift()
         elif self.human_state=='depart':
             if self.move(1,self.human_route):
-                w.actor(1).base_rot=float(w.layout['human_next']['yaw']);w.actor(1).update();w.stand()
+                w.stand()
                 self.require(w.outside_lift(),'Human has not actually left the bar safety zone')
                 self.flow.ack_departure(dict(actor='human',actual_locomotion=True,outside_lift_zone=True,
                     at_next_station=True,hands_empty=not w.grasp(1).is_grasped))
@@ -690,12 +714,34 @@ class ExerciseReferenceV2:
             distances={work:float(w.np.linalg.norm(w.np.asarray(w.actor(1).base_pos)-w.np.asarray(w.items[key].translation)))
                        for work,key in WORK_ITEM.items()}
             kind=self.flow.choose_private_work(distances)
-            if kind is not None:self.begin_work(kind)
+            if kind is not None:
+                row=w.layout.get('human_workstations',{}).get(kind,w.layout['human_next'])
+                self.human_job=dict(kind='ApproachWork',selected_work=kind,target=row,route=self.route(1,row['position']))
+                self.human_state='approach_work'
             elif self.start_human_supply():return
             else:self.flow.observe_wait('human',w.last_native_elapsed,'No released next-work prop currently available',
                                        {'actor':'human','native_interval_observed':True})
+        elif self.human_state in ('approach_work','face_work'):self.advance_work_approach()
         elif self.human_state=='work':self.advance_work()
         elif self.human_state=='self_supply':self.advance_human_supply()
+
+    def advance_work_approach(self):
+        w=self.w;job=self.human_job
+        if self.human_state=='approach_work':
+            if not self.move(1,job['route']):return
+            w.stand();self.human_state='face_work'
+        actor=w.actor(1);yaw=float(actor.base_rot);target=job['target']
+        turn=(float(target['yaw'])-yaw+math.pi)%(2*math.pi)-math.pi
+        if abs(turn)>.015:
+            actor.base_rot=yaw+max(-.15,min(.15,turn))
+            actor.base_pos=w.mn.Vector3(target['position']);actor.update();w.stand()
+            self.event('human_face_work_station',remaining_yaw=turn,actual_position=list(actor.base_pos))
+            return
+        kind=job['selected_work'];key=WORK_ITEM[kind];obj=self.flow.private_audit()['objects'][key]
+        if obj['claim']is not None or obj['held_by']is not None or obj['zone']!='next_station':
+            self.event('work_prop_changed_during_observed_approach',object_id=key)
+            self.human_job=None;self.human_state='next';return
+        self.begin_work(kind)
 
     def record(self,sample=None):
         objects=[]
@@ -704,8 +750,7 @@ class ExerciseReferenceV2:
             # A semantic FSM zone is the last acknowledged release, not a
             # current native support measurement (especially while carried).
             objects.append({'id':key,'position':packet['position'],'held_by':packet['held_by']})
-        human_action='DeadliftSet' if self.human_state=='deadlift' else (self.human_job or {}).get('kind',
-                     'WALK' if self.human_state in ('approach','depart') else 'WAIT')
+        human_action=human_observed_action(self.human_state,self.human_job)
         robot_action='WAIT' if self.robot_job is None else self.robot_job['action']+' '+self.robot_job['key']
         target=self.w.items['barbell'].translation if self.human_state=='deadlift' else self.w.actor(1).ee_transform(0).translation
         self.recorder.capture(robot_action=robot_action,human_action=human_action,current_objects=objects,

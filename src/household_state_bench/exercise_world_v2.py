@@ -43,7 +43,7 @@ def validate_layout_v2(layout):
     keys = {'schema_version', 'scene_id', 'scene_transform_rows', 'floor_y', 'actor_starts',
             'human_lift', 'human_next', 'robot_approaches', 'object_initials', 'destinations',
             'lift_region_xz', 'overhead', 'grip_anchors_mesh', 'support_ids'}
-    if not isinstance(layout, dict) or not keys <= set(layout) <= keys|{'robot_safety_waypoint','floor_measurement_points'} or layout['scene_id'] != '102817140':
+    if not isinstance(layout, dict) or not keys <= set(layout) <= keys|{'robot_safety_waypoint','floor_measurement_points','human_workstations'} or layout['scene_id'] != '102817140':
         raise ValueError('Explicit authored exercise v2 layout schema/known house required')
     rigid_inverse(layout['scene_transform_rows'])
     def xyz(value):
@@ -63,6 +63,11 @@ def validate_layout_v2(layout):
         xyz(layout[name]['position'])
         if not math.isfinite(layout[name]['yaw']): raise ValueError('Finite work yaw required')
     if 'robot_safety_waypoint' in layout:xyz(layout['robot_safety_waypoint'])
+    if 'human_workstations' in layout:
+        if set(layout['human_workstations'])!={'BlockStretch','TowelWipe'}:raise ValueError('Exact two human work poses required')
+        for row in layout['human_workstations'].values():
+            xyz(row['position'])
+            if not math.isfinite(row['yaw']):raise ValueError('Finite work heading required')
     if 'floor_measurement_points' in layout:
         if set(layout['floor_measurement_points'])!=set(layout['robot_approaches']):raise ValueError('Exact floor anchor for each zone required')
         for point in layout['floor_measurement_points'].values():xyz(point)
@@ -104,6 +109,7 @@ class ExerciseWorldV2:
         self.runtime = json.loads(Path(runtime_path).read_text(encoding='utf-8'))
         self.runtime.update(output=str(self.out), object_template_dirs=[])
         self.out.mkdir(parents=True, exist_ok=False)
+        self.declared_floor_y=float(self.layout['floor_y'])
         self.dt, self.tick, self.events, self.visualizers = .1, 0, [], {}
         self.last_native_elapsed, self.native_clock_samples = 0., []
         self.font = next((p for d in ('/usr/share/fonts', '/usr/local/share/fonts') for p in Path(d).rglob('*')
@@ -148,6 +154,7 @@ class ExerciseWorldV2:
         self.capture_native = capture_native_views
         self.items, self.frames, self.template_metadata, self.frame_diagnostics = {}, {}, {}, {}
         self.bind_declared_floor_once()
+        self.bind_human_work_floors()
         for key, row in self.rows.items():
             config, mesh = self.repo/row['object_config'], self.repo/row['mesh']
             if sha(config) != row['config_sha256'] or sha(mesh) != row['mesh_sha256']:
@@ -275,6 +282,23 @@ class ExerciseWorldV2:
             lift_plane_floor_y=measured, per_zone_floor_y=heights, per_zone_initial_translation_y=deltas,
             initial_authored_lift_plane_translation_y=delta, floor_support_profile=FLOOR_SUPPORT_PROFILE,
             actual_support_or_route_success=False, FRAME_BOUND=False, semantic_grip=False))
+
+    def bind_human_work_floors(self):
+        """One fixed foot-support ray per authored work pose; no alternatives."""
+        rows={};allowed=set(self.layout['support_ids']['next_station'])
+        own=set()
+        for uid in (0,1):
+            actor=self.actor(uid).sim_obj;own.add(int(actor.object_id));own.update(int(x)for x in getattr(actor,'link_object_ids',{}))
+        for kind,row in self.layout.get('human_workstations',{}).items():
+            p=row['position'];origin=self.mn.Vector3(float(p[0]),self.declared_floor_y+1.,float(p[2]))
+            hits=self.sim.cast_ray(self.hs.geo.Ray(origin,self.mn.Vector3(0,-1,0))).hits
+            hit=next((h for h in hits if int(h.object_id)not in own),None)
+            ok=hit is not None and int(hit.object_id)in allowed and abs(float(hit.point[1])-self.declared_floor_y)<=.1
+            rows[kind]=dict(declared_position=list(p),actual_support_id=None if hit is None else int(hit.object_id),
+                floor_y=None if hit is None else float(hit.point[1]),accepted=bool(ok))
+            self.write('human_work_support_binding.json',rows)
+            if not ok:raise RuntimeError('Fixed human work pose has no verified floor: '+kind)
+            floor=float(hit.point[1]);self.floor_heights['work_'+kind]=floor;p[1]+=floor-self.declared_floor_y
 
     def calibrate_mesh_frame(self, key):
         from .native_mesh_frames import collect_native_mesh_observation

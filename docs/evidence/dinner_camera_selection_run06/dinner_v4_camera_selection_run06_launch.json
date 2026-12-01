@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python",
+    "/home/users/junwoojung/household-state-bench/scripts/run_dinner_reference.py",
+    "--repo",
+    "/home/users/junwoojung/household-state-bench",
+    "--runtime",
+    "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_initial_placement_v1/runtime_paths.json",
+    "--assets",
+    "/home/users/junwoojung/household-state-bench/external/dinner_assets_v1",
+    "--out",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_v4_camera_selection_run06",
+    "--seed",
+    "104620009",
+    "--seconds",
+    "90",
+    "--setup-only",
+    "--bird-camera",
+    "fixed_public_v1"
+  ],
+  "pid": 3828052,
+  "physical_gpu": 0
+}

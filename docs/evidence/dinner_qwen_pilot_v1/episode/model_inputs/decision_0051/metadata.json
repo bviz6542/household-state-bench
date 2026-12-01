@@ -1,0 +1,759 @@
+{
+  "schema": "dinner_model_input_sample_v2",
+  "status": "INPUT_SAMPLE_ONLY_NOT_REQUEST_SENT",
+  "scenario_id": "dinner_preparation_v4",
+  "protocol_version": "v2",
+  "protocol_sha256_kind": "packaged_file_bytes",
+  "protocol_sha256": "b93b397873fe2b6dd76ea6b7a0f85595a6bf5b371114be0cc977af29ff1a7e9c",
+  "condition": "identity_captioned",
+  "same_simulation_tick": true,
+  "tick": 602,
+  "native_time_seconds": 60.19999999999932,
+  "frame_id": 603,
+  "ack_id": 171,
+  "own_ack_boundary": {
+    "schema": "dinner_own_ack_boundary_v1",
+    "path": "own_ack_prefix.json",
+    "sha256": "a8fedf94bb39b6b9fa8629b4da1031778d635217e862b295bde2497261adb8bf",
+    "prefix_count": 51,
+    "selected_count": 8,
+    "event_prefix_ack_id": 171,
+    "capture_tick": 602,
+    "capture_frame_id": 603,
+    "prefix_frozen_before_capture": true,
+    "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+  },
+  "raw_image_order": [
+    "bird",
+    "human",
+    "robot",
+    "stove"
+  ],
+  "raw_images": [
+    {
+      "view": "bird",
+      "path": "bird.png",
+      "sha256": "7a60bd657cdd638389dea8f9a8b2577e7b4180267962d54395829ccb39f3a3fb",
+      "width": 1200,
+      "height": 900,
+      "tick": 602,
+      "native_time_seconds": 60.19999999999932,
+      "frame_id": 603,
+      "raw_source": "LOSSLESS_PNG_ENCODING_OF_SUPPLIED_RGB_FRAME",
+      "rgb_pixel_sha256": "87ead88a5f37b5a98644af1c0a8e18c5e54a1e8183e76933bf1bbfcb868f95e9"
+    },
+    {
+      "view": "human",
+      "path": "human.png",
+      "sha256": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+      "width": 776,
+      "height": 400,
+      "tick": 602,
+      "native_time_seconds": 60.19999999999932,
+      "frame_id": 603,
+      "raw_source": "LOSSLESS_PNG_ENCODING_OF_SUPPLIED_RGB_FRAME",
+      "rgb_pixel_sha256": "6425f4f00503cf2639bd4f8bfbbd7ba528e87eefc6a5c2455525abac0200bb43"
+    },
+    {
+      "view": "robot",
+      "path": "robot.png",
+      "sha256": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+      "width": 776,
+      "height": 400,
+      "tick": 602,
+      "native_time_seconds": 60.19999999999932,
+      "frame_id": 603,
+      "raw_source": "LOSSLESS_PNG_ENCODING_OF_SUPPLIED_RGB_FRAME",
+      "rgb_pixel_sha256": "66f7c733ff51c7675236237bb9f029de2f8380ce3ec4734112b9433c4090b928"
+    },
+    {
+      "view": "stove",
+      "path": "stove.png",
+      "sha256": "962d69751ecb1bdef9950f4a7acb3522600c9a7bc615a46e35ccf7c3e3a5c070",
+      "width": 600,
+      "height": 600,
+      "tick": 602,
+      "native_time_seconds": 60.19999999999932,
+      "frame_id": 603,
+      "raw_source": "LOSSLESS_PNG_ENCODING_OF_SUPPLIED_RGB_FRAME",
+      "rgb_pixel_sha256": "5b25d500cdccc8c928274fcfb8cb3882cdac7361a6449cf2b727b91680b2beb8"
+    }
+  ],
+  "native_source_count": 4,
+  "native_source_cameras": {
+    "bird": {
+      "eye": [
+        -8.8,
+        13.3,
+        -4.6
+      ],
+      "target": [
+        -8.8,
+        0.3,
+        -4.59
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "projection": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.3333333730697632,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0000200271606445,
+          -0.02000020071864128
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "view": [
+        [
+          -0.9999998807907104,
+          0.0,
+          0.0,
+          -8.799999237060547
+        ],
+        [
+          0.0,
+          0.0007692574872635305,
+          0.9999996423721313,
+          4.5897674560546875
+        ],
+        [
+          0.0,
+          0.9999996423721313,
+          -0.0007691382779739797,
+          -13.303534507751465
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "width": 1200,
+      "height": 900,
+      "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+      "view_kind": "native_overhead"
+    },
+    "human": {
+      "eye": [
+        -6.7497888523028555,
+        2.0775885820388793,
+        -3.2995404916199664
+      ],
+      "target": [
+        -7.131534576473336,
+        0.8015885820388794,
+        -5.506423860100855
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "projection": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.940000057220459,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0000200271606445,
+          -0.02000020071864128
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "view": [
+        [
+          0.9853666424751282,
+          -0.0,
+          -0.17044834792613983,
+          6.088615417480469
+        ],
+        [
+          -0.08437637984752655,
+          0.868878185749054,
+          -0.48778215050697327,
+          -3.9841511249542236
+        ],
+        [
+          0.14809885621070862,
+          0.4950260519981384,
+          0.856163501739502,
+          2.796121835708618
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "width": 776,
+      "height": 400,
+      "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+      "view_kind": "native_third_person"
+    },
+    "robot": {
+      "eye": [
+        -12.424958736478233,
+        1.827588552236557,
+        -2.1263158261621276
+      ],
+      "target": [
+        -10.235049873008016,
+        0.5855885522365569,
+        -1.6568872696228092
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "projection": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.940000057220459,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0000200271606445,
+          -0.02000020071864128
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "view": [
+        [
+          -0.2095983773469925,
+          2.9802315282267955e-08,
+          0.9777873754501343,
+          -0.5251662731170654
+        ],
+        [
+          0.47419777512550354,
+          0.8745306134223938,
+          0.1016489565372467,
+          4.509743690490723
+        ],
+        [
+          -0.8551051020622253,
+          0.4849701523780823,
+          -0.1833001971244812,
+          -11.900725364685059
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0,
+          0.9999998807907104
+        ]
+      ],
+      "width": 776,
+      "height": 400,
+      "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+      "view_kind": "native_third_person"
+    },
+    "stove": {
+      "eye": [
+        -10.70460811901622,
+        2.0,
+        -0.9203665448489556
+      ],
+      "target": [
+        -11.40459156036377,
+        1.1075918674468994,
+        -0.35466063022613525
+      ],
+      "projection": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0000200271606445,
+          -0.02000020071864128
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "view": [
+        [
+          -0.6285619735717773,
+          -2.9802318834981634e-08,
+          -0.7777594327926636,
+          -7.444333076477051
+        ],
+        [
+          -0.5476247072219849,
+          0.7100955247879028,
+          0.4425739347934723,
+          -6.874969005584717
+        ],
+        [
+          0.5522834062576294,
+          0.7041054368019104,
+          -0.446338951587677,
+          4.092970848083496
+        ],
+        [
+          -0.0,
+          0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "width": 600,
+      "height": 600,
+      "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+      "view_kind": "native_third_person"
+    }
+  },
+  "model_image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "model_images": [
+    {
+      "view": "bird",
+      "path": "model_bird.png",
+      "sha256": "21d5f1a1f1fcb9a1f5f1f3c260e82b195fc1868a471e83983b1ef95564fcc574",
+      "width": 1200,
+      "height": 800,
+      "tick": 602,
+      "source_views": [
+        "bird",
+        "stove"
+      ]
+    },
+    {
+      "view": "human",
+      "path": "human.png",
+      "sha256": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+      "width": 776,
+      "height": 400,
+      "tick": 602,
+      "native_time_seconds": 60.19999999999932,
+      "frame_id": 603,
+      "raw_source": "LOSSLESS_PNG_ENCODING_OF_SUPPLIED_RGB_FRAME",
+      "rgb_pixel_sha256": "6425f4f00503cf2639bd4f8bfbbd7ba528e87eefc6a5c2455525abac0200bb43",
+      "source_views": [
+        "human"
+      ]
+    },
+    {
+      "view": "robot",
+      "path": "robot.png",
+      "sha256": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+      "width": 776,
+      "height": 400,
+      "tick": 602,
+      "native_time_seconds": 60.19999999999932,
+      "frame_id": 603,
+      "raw_source": "LOSSLESS_PNG_ENCODING_OF_SUPPLIED_RGB_FRAME",
+      "rgb_pixel_sha256": "66f7c733ff51c7675236237bb9f029de2f8380ce3ec4734112b9433c4090b928",
+      "source_views": [
+        "robot"
+      ]
+    }
+  ],
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "2d18cb57b7c21a8a8fc3c4ff5bc970d70d4768b8c72a25360dfdbf6f71d53779"
+  },
+  "composition": {
+    "schema": "dinner_overview_stove_composite_v2",
+    "canvas_size": [
+      1200,
+      800
+    ],
+    "panes": [
+      {
+        "source_view": "bird",
+        "source_size": [
+          1200,
+          900
+        ],
+        "destination_rect": [
+          0,
+          175,
+          600,
+          450
+        ],
+        "affine": [
+          [
+            0.5,
+            0,
+            0
+          ],
+          [
+            0,
+            0.5,
+            175
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "resampling": "LANCZOS",
+        "source_path": "bird.png",
+        "source_sha256": "7a60bd657cdd638389dea8f9a8b2577e7b4180267962d54395829ccb39f3a3fb"
+      },
+      {
+        "source_view": "stove",
+        "source_size": [
+          600,
+          600
+        ],
+        "destination_rect": [
+          600,
+          100,
+          600,
+          600
+        ],
+        "affine": [
+          [
+            1,
+            0,
+            600
+          ],
+          [
+            0,
+            1,
+            100
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "resampling": "NONE",
+        "source_path": "stove.png",
+        "source_sha256": "962d69751ecb1bdef9950f4a7acb3522600c9a7bc615a46e35ccf7c3e3a5c070"
+      }
+    ],
+    "composite_path": "model_bird.png",
+    "composite_sha256": "21d5f1a1f1fcb9a1f5f1f3c260e82b195fc1868a471e83983b1ef95564fcc574",
+    "single_projection": false,
+    "literal_panel_labels": [
+      "overview",
+      "stove"
+    ]
+  },
+  "identity_captions": [
+    {
+      "id": "plate_1",
+      "source_view": "bird",
+      "native_source_pixel": [
+        515.6058898560617,
+        606.3697376720554
+      ],
+      "canvas_pixel": [
+        257.80294492803085,
+        478.1848688360277
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "plate_2",
+      "source_view": "bird",
+      "native_source_pixel": [
+        531.169190006997,
+        491.4250607984188
+      ],
+      "canvas_pixel": [
+        265.5845950034985,
+        420.7125303992094
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "spoon_1",
+      "source_view": "bird",
+      "native_source_pixel": [
+        651.0859410603088,
+        329.658764309286
+      ],
+      "canvas_pixel": [
+        325.5429705301544,
+        339.829382154643
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "spoon_2",
+      "source_view": "bird",
+      "native_source_pixel": [
+        651.0848588814184,
+        313.13709345887105
+      ],
+      "canvas_pixel": [
+        325.5424294407092,
+        331.5685467294355
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "bread_side",
+      "source_view": "bird",
+      "native_source_pixel": [
+        645.8220038142091,
+        320.7048170647316
+      ],
+      "canvas_pixel": [
+        322.91100190710455,
+        335.3524085323658
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "napkin_1",
+      "source_view": "bird",
+      "native_source_pixel": [
+        643.721561500277,
+        329.7143510876155
+      ],
+      "canvas_pixel": [
+        321.8607807501385,
+        339.8571755438078
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "napkin_2",
+      "source_view": "bird",
+      "native_source_pixel": [
+        643.720635800725,
+        313.2002818521313
+      ],
+      "canvas_pixel": [
+        321.8603179003625,
+        331.60014092606565
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "meal_pot",
+      "source_view": "bird",
+      "native_source_pixel": [
+        727.1496628525111,
+        243.21456337399113
+      ],
+      "canvas_pixel": [
+        363.57483142625557,
+        296.6072816869956
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "fridge",
+      "source_view": "bird",
+      "native_source_pixel": [
+        732.010801032043,
+        391.40021188516556
+      ],
+      "canvas_pixel": [
+        366.0054005160215,
+        370.7001059425828
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "input_counter",
+      "source_view": "bird",
+      "native_source_pixel": [
+        640.1592137965919,
+        314.46177356017506
+      ],
+      "canvas_pixel": [
+        320.07960689829594,
+        332.23088678008753
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "sink",
+      "source_view": "bird",
+      "native_source_pixel": [
+        771.7386266322632,
+        290.81711253674143
+      ],
+      "canvas_pixel": [
+        385.8693133161316,
+        320.4085562683707
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "chopping_board",
+      "source_view": "bird",
+      "native_source_pixel": [
+        770.5133163615203,
+        250.88334700272816
+      ],
+      "canvas_pixel": [
+        385.25665818076016,
+        300.4416735013641
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "stove",
+      "source_view": "bird",
+      "native_source_pixel": [
+        725.9202411590389,
+        245.21845344567126
+      ],
+      "canvas_pixel": [
+        362.96012057951947,
+        297.6092267228356
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "cupboard",
+      "source_view": "bird",
+      "native_source_pixel": [
+        645.3862406710178,
+        321.9387865432165
+      ],
+      "canvas_pixel": [
+        322.6931203355089,
+        335.9693932716083
+      ],
+      "occlusion_tested": false
+    },
+    {
+      "id": "dining_table",
+      "source_view": "bird",
+      "native_source_pixel": [
+        504.7630040930545,
+        597.4481353952009
+      ],
+      "canvas_pixel": [
+        252.38150204652726,
+        473.72406769760045
+      ],
+      "occlusion_tested": false
+    }
+  ],
+  "public_region_anchors": {
+    "fridge": [
+      -11.537019729614258,
+      0.8609605431556702,
+      -3.3754642009735107
+    ],
+    "input_counter": [
+      -9.63014030456543,
+      0.8994274139404297,
+      -1.788719654083252
+    ],
+    "sink": [
+      -12.35,
+      0.8999693989753723,
+      -1.3
+    ],
+    "chopping_board": [
+      -12.319999694824219,
+      0.9170398116111755,
+      -0.47999998927116394
+    ],
+    "stove": [
+      -11.40459156036377,
+      0.8925918936729431,
+      -0.35466063022613525
+    ],
+    "cupboard": [
+      -9.79294490814209,
+      0.17556633055210114,
+      -1.788224220275879
+    ],
+    "dining_table": [
+      -6.810239791870117,
+      0.7620004415512085,
+      -7.670949459075928
+    ]
+  },
+  "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+  "privileged_current_state": false,
+  "dynamic_caption_fields": [],
+  "viewer_progress_in_model_inputs": false,
+  "future_human_plan_included": false,
+  "model_request_sent": false,
+  "model_runs": 0,
+  "projection_provenance": {
+    "source": "FOUR_CALLER_SUPPLIED_SAME_TICK_NATIVE_IMAGES_AND_CAMERAS",
+    "region_source": "CALLER_ATTESTED_FIXED_NATIVE_FURNITURE_GEOMETRY",
+    "occlusion_tested": false,
+    "native_capture_truth_verified_by_exporter": false,
+    "camera_cue_readability_status": "UNVALIDATED"
+  },
+  "operator_source_provenance": {
+    "source_run_id": "episode",
+    "ack_record_path": "/home/users/junwoojung/household-state-bench/outputs/dinner_qwen27b_pilot_v1/episode/robot_feedback.json"
+  }
+}

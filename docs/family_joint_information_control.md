@@ -1,4 +1,4 @@
-# Prospective joint information control
+# Joint information control: design and completed execution
 
 The family pilots leave two distinct information questions: whether the global
 workstation/human mechanics are stated, and whether current native state is
@@ -6,10 +6,10 @@ supplied beyond the images. A small descriptive 2×2 completes that comparison:
 
 | Input contract | Two public mechanics rules | Privileged current native facts | Status |
 | --- | --- | --- | --- |
-| V2 identity-captioned baseline | No | No | Recorded baseline pilots |
-| V3 `native_state_diagnostic` | No | Yes | Recorded diagnostic pilots |
-| V4 identity-captioned rules control | Yes | No | Recorded public-rules pilots |
-| **V5 `native_state_diagnostic` joint control** | **Yes** | **Yes** | **Launched; completed result pending** |
+| V2 identity-captioned baseline | No | No | Completed: 192 calls, 0/3 |
+| V3 `native_state_diagnostic` | No | Yes | Completed: 192 calls, 0/3 |
+| V4 identity-captioned rules control | Yes | No | Completed: 192 calls, 0/3 |
+| **V5 `native_state_diagnostic` joint control** | **Yes** | **Yes** | **Completed: 192 calls, 0/3; [results](family_joint_information_v1_results.md)** |
 
 V5 clones the V3 diagnostic: same three-view/identity/region image contract,
 same object fields, same privileged-current-state declaration, sixteen objects,
@@ -28,8 +28,8 @@ existing diagnostic provenance sidecar, not the observable-caption condition.
 
 The new `inference_protocol_v5.json` source/packaged snapshots and
 `configs/family_qwen_rules_state_diagnostic_v1.example.json` declare this cell.
-The proposed config uses `native_state_diagnostic`, `protocol_version: v5`, the
-same explicit privileged-assistance label, port 8846 and fresh proposed seeds
+The executed config used `native_state_diagnostic`, `protocol_version: v5`, the
+same explicit privileged-assistance label, port 8846 and fresh seeds
 104610071–104610073. Runtime binding was added only after the six-query
 observation group closed and its owned controller/server exited. Existing
 v2/v3/v4 defaults and protocol bytes remain unchanged. V5 is accepted only with
@@ -45,8 +45,12 @@ server remains unchanged; the separate 512-token observation server is unused.
 The bounded controller `family_qwen27b_rules_state_diagnostic_v1` actually
 launched on Pro6000 GPU0 after the prior workspace owner released its kernel
 lock. Its first saved inputs declare protocol v5, privileged current state,
-public mechanics and no future human plan. Actual model responses were observed,
-but no completed three-policy result is registered here. The protocol JSON's
+public mechanics and no future human plan. It completed all three episodes:
+192 actual responses, zero format errors and 0/3 task successes. Its first episode
+packed six objects and delivered two bags; the other two packed/delivered none.
+All four conditions total 768 evaluation calls and twelve decision-limit failures,
+with zero training. See the [original result and cleanup evidence](family_joint_information_v1_results.md).
+The owned server exited and the shared kernel lock was released. The protocol JSON's
 `NOT_RUN` fields preserve its authoring snapshot. Use actual launch/results as
 the execution record; do not infer task success from source support or startup.
 

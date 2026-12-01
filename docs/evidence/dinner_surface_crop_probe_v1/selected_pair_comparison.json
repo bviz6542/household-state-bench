@@ -1,0 +1,54 @@
+{
+  "schema": "dinner_surface_crop_selected_pair_comparison_v1",
+  "status": "POSTHOC_DESCRIPTIVE_COMPARISON",
+  "frozen_original_plan_sha256": "4372f7b54f17ec504cf284a9ff800b44abb0fe108f0b4bdda295bb2045fa798f",
+  "frozen_crop_plan_sha256": "8f5c837fcfc7c5da8a617754b8e68d5d8eee09b4dcc9c5016565b5416e14b27d",
+  "crop_annotations_sha256": "b13c858b5233768c40af2d6d1630f58982a075d1feb1b4e74080b4508065e782",
+  "original_summary_sha256": "d2c04f5f3c14c5a4a5688e36208f87d3db29283e02b2fee6c53320d16435bedf",
+  "crop_summary_sha256": "c2e2b9200c6892d90dce14a281df99efaa5007226fc66cfd0ed86502b162c3ed",
+  "cases": [
+    {
+      "case_id": "case01",
+      "nonblind_assistant_reference": "PIECES_VISIBLE",
+      "original_label": "SMOOTH_SURFACE",
+      "crop_label": "PIECES_VISIBLE",
+      "original_agrees": false,
+      "crop_agrees": true,
+      "task_trial": false
+    },
+    {
+      "case_id": "case02",
+      "nonblind_assistant_reference": "SMOOTH_SURFACE",
+      "original_label": "SMOOTH_SURFACE",
+      "crop_label": "SMOOTH_SURFACE",
+      "original_agrees": true,
+      "crop_agrees": true,
+      "task_trial": false
+    },
+    {
+      "case_id": "case03",
+      "nonblind_assistant_reference": "PIECES_VISIBLE",
+      "original_label": "SMOOTH_SURFACE",
+      "crop_label": "PIECES_VISIBLE",
+      "original_agrees": false,
+      "crop_agrees": true,
+      "task_trial": false
+    },
+    {
+      "case_id": "case04",
+      "nonblind_assistant_reference": "SMOOTH_SURFACE",
+      "original_label": "SMOOTH_SURFACE",
+      "crop_label": "SMOOTH_SURFACE",
+      "original_agrees": true,
+      "crop_agrees": true,
+      "task_trial": false
+    }
+  ],
+  "original_agreement": 2,
+  "crop_agreement": 4,
+  "distinct_same_scene_pairs": 2,
+  "queries_per_condition": 4,
+  "task_trials_added": 0,
+  "training_steps": 0,
+  "scope": "Selected paired physical-cue diagnostic only; nonblind assistant references, not human GT or generic visual accuracy. Crop reallocates old pixels and removes context; not causal cooperative task improvement."
+}

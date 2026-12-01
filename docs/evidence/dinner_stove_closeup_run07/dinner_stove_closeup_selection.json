@@ -1,0 +1,4534 @@
+{
+  "schema": "dinner_fixed_stove_operator_source_v1",
+  "operator_only": true,
+  "model_input": false,
+  "composite_created": false,
+  "status": "GEOMETRY_SELECTED_READABILITY_UNVALIDATED",
+  "selected_candidate": 4,
+  "candidate_count": 9,
+  "candidates": [
+    {
+      "camera": {
+        "candidate": 0,
+        "eye": [
+          -11.015711870726243,
+          1.8,
+          -0.66894169390548
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.5,
+        "authored_world_eye_y_m": 1.8
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_00.png",
+        "sha256": "4aa5adb2c4ebd535d41d3fc38505501f69b82e718fb37acc7e3345c47ee621f5",
+        "bytes": 232463,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 0,
+        "eye": [
+          -11.015711870726243,
+          1.8,
+          -0.66894169390548
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.5,
+        "authored_world_eye_y_m": 1.8,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619139671326,
+            4.470348002882929e-08,
+            -0.7777594327926636,
+            -7.444332599639893
+          ],
+          [
+            -0.6305448412895203,
+            0.5854347944259644,
+            0.5095874071121216,
+            -7.658797740936279
+          ],
+          [
+            0.45532748103141785,
+            0.8107194304466248,
+            -0.36798200011253357,
+            3.310302257537842
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0,
+            0.9999998807907104
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 299.99999988322134,
+            "y": 299.9996976594309,
+            "ndc": [
+              -3.8926214457903135e-10,
+              1.0078018969886105e-06,
+              0.976602420537156
+            ],
+            "clip_w": 0.8540667138191118,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 282.7511771743054,
+            "y": 317.3029227157749,
+            "ndc": [
+              -0.05749607608564869,
+              -0.05767640905258291,
+              0.975627079471842
+            ],
+            "clip_w": 0.8199172395885803,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 273.659646265973,
+            "y": 302.2652005935139,
+            "ndc": [
+              -0.08780117911342344,
+              -0.007550668645046403,
+              0.9764747196038717
+            ],
+            "clip_w": 0.8494345757092674,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 280.15167050774784,
+            "y": 286.99509634371486,
+            "ndc": [
+              -0.06616109830750715,
+              0.04334967885428381,
+              0.977335458553894
+            ],
+            "clip_w": 0.8816653594408645,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 297.3558397599151,
+            "y": 279.79388079183144,
+            "ndc": [
+              -0.00881386746694972,
+              0.06735373069389523,
+              0.977741373705634
+            ],
+            "clip_w": 0.8977292265360575,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 315.922482823666,
+            "y": 284.0269956134009,
+            "ndc": [
+              0.05307494274555325,
+              0.05324334795533032,
+              0.9775027632292719
+            ],
+            "clip_w": 0.8882161880496433,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 326.0561743483883,
+            "y": 297.7586366410564,
+            "ndc": [
+              0.08685391449462772,
+              0.007471211196478608,
+              0.9767287437386349
+            ],
+            "clip_w": 0.8586988519289562,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 321.17393887314086,
+            "y": 313.872836785561,
+            "ndc": [
+              0.07057979624380288,
+              -0.04624278928520329,
+              0.9758204251384457
+            ],
+            "clip_w": 0.8264680681973591,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 302.92908122202107,
+            "y": 322.382790347511,
+            "ndc": [
+              0.00976360407340349,
+              -0.07460930115837004,
+              0.975340739581396
+            ],
+            "clip_w": 0.8104042011021662,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          52.39652808241533,
+          42.58890955567955
+        ],
+        "minimum_pot_plane_span_px": 42.58890955567955,
+        "pot_span_engineering_gate": true
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 0.8540661695827038,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.2681351798805527,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8171626518608994,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8202949651581052,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 0.8226312590192999,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.25355322280667525,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.7863029840806784,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.7903189608869313,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 0.8527260533455641,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.2498158475825929,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8219243075377031,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8219372055324823,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 0.8844185504026867,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.2534905144184246,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8524855382634945,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8524858256826201,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 0.8997973961018035,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.2634840302196238,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8671651957120233,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8673093864873431,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 0.8907220658068816,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.2838077069071392,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8585527379894434,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8585541266184972,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 0.8619549237831832,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 0.8257164861436346,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.8300779333819204,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 0.8294045262588547,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 0.7909018197852544,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.793846112512804,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 0.8126946896939765,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 0.7793439241529012,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.7810660785512612,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          }
+        ],
+        "all_nine_rays_clear": false
+      },
+      "failed_gates": [
+        "all_nine_content_rays_clear"
+      ],
+      "status": "REJECTED_GEOMETRY_OR_OCCLUSION"
+    },
+    {
+      "camera": {
+        "candidate": 1,
+        "eye": [
+          -11.015711870726243,
+          2.0,
+          -0.66894169390548
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.5,
+        "authored_world_eye_y_m": 2.0
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_01.png",
+        "sha256": "9ebbeb53b131224ed018c4d5fc811821e3944dbf542fa61d89fb1374d00cd6fc",
+        "bytes": 273319,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 1,
+        "eye": [
+          -11.015711870726243,
+          2.0,
+          -0.66894169390548
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.5,
+        "authored_world_eye_y_m": 2.0,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619139671326,
+            -0.0,
+            -0.7777593731880188,
+            -7.444333076477051
+          ],
+          [
+            -0.6785181760787964,
+            0.48879045248031616,
+            0.5483582019805908,
+            -8.085122108459473
+          ],
+          [
+            0.3801613748073578,
+            0.8724010586738586,
+            -0.30723509192466736,
+            2.2374236583709717
+          ],
+          [
+            -0.0,
+            0.0,
+            -0.0,
+            1.0
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 299.9998393377987,
+            "y": 300.00005262779416,
+            "ndc": [
+              -5.355406709972427e-07,
+              -1.7542598073015265e-07,
+              0.9804682090543275
+            ],
+            "clip_w": 1.0229330392644904,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 285.77788349088246,
+            "y": 315.35232445649166,
+            "ndc": [
+              -0.04740705503039187,
+              -0.051174414854972296,
+              0.9799076194938836
+            ],
+            "clip_w": 0.9944210086639664,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 278.04403287051804,
+            "y": 302.0321179978668,
+            "ndc": [
+              -0.07318655709827325,
+              -0.006773726659556028,
+              0.9803940079874168
+            ],
+            "clip_w": 1.019065585440984,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 283.26945070929986,
+            "y": 288.2043109298089,
+            "ndc": [
+              -0.055768497635667075,
+              0.03931896356730353,
+              0.9808989315748221
+            ],
+            "clip_w": 1.0459756674963128,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 297.7591742330785,
+            "y": 281.57482806275385,
+            "ndc": [
+              -0.0074694192230716295,
+              0.0614172397908205,
+              0.9811410077352465
+            ],
+            "clip_w": 1.059387686827364,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 313.45048177628627,
+            "y": 285.4803957529594,
+            "ndc": [
+              0.04483493925428749,
+              0.04839868082346867,
+              0.9809983956062649
+            ],
+            "clip_w": 1.0514450698650144,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 321.79025229730127,
+            "y": 297.98329484480985,
+            "ndc": [
+              0.07263417432433761,
+              0.006722350517300395,
+              0.9805418511631898
+            ],
+            "clip_w": 1.0268004930879968,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 317.5013367219906,
+            "y": 312.33946368727396,
+            "ndc": [
+              0.058337789073301914,
+              -0.04113154562424651,
+              0.9800176344004365
+            ],
+            "clip_w": 0.9998904110326681,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 302.40610899581907,
+            "y": 319.7870608333799,
+            "ndc": [
+              0.008020363319396838,
+              -0.0659568694445996,
+              0.9797456847250823
+            ],
+            "clip_w": 0.9864783917016169,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          43.74621942678323,
+          38.21223277062603
+        ],
+        "minimum_pot_plane_span_px": 38.21223277062603,
+        "pot_span_engineering_gate": true
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.0229331723269668,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.43015941825419246,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9868673864965999,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9878311340203975,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 0.9968377206631572,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.42428928216783507,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9579146813510666,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9612359098466474,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.021814550236755,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.41778295620541306,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9888482131010173,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9931894129290639,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 1.048408043329328,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.42090236954596155,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0104019579637724,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0123082616778143,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.0614134948514768,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.43261790041839415,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0302237877363798,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0316786170880359,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.0537310147929209,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.4485697196213435,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0242117476877566,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0242118828390254,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.0295287969043474,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.44723012630354453,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.99795442245464,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9987970238970582,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 1.0024345969687576,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.4531018210288634,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9692736977301231,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9715974472055441,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 0.9886535852754639,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.4355596695665578,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9566507620667727,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 0.9602361865890279,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          }
+        ],
+        "all_nine_rays_clear": false
+      },
+      "failed_gates": [
+        "all_nine_content_rays_clear"
+      ],
+      "status": "REJECTED_GEOMETRY_OR_OCCLUSION"
+    },
+    {
+      "camera": {
+        "candidate": 2,
+        "eye": [
+          -11.015711870726243,
+          2.2,
+          -0.66894169390548
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.5,
+        "authored_world_eye_y_m": 2.2
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_02.png",
+        "sha256": "69227103981e6465187f9f24bda2a085591a2d26e8a6622f137cbc032da7c858",
+        "bytes": 314632,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 2,
+        "eye": [
+          -11.015711870726243,
+          2.2,
+          -0.66894169390548
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.5,
+        "authored_world_eye_y_m": 2.2,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619139671326,
+            -2.9802311729554276e-08,
+            -0.7777592539787292,
+            -7.444332122802734
+          ],
+          [
+            -0.7072020173072815,
+            0.4161820709705353,
+            0.5715397000312805,
+            -8.323607444763184
+          ],
+          [
+            0.32368943095207214,
+            0.9092811942100525,
+            -0.26159611344337463,
+            1.3902583122253418
+          ],
+          [
+            -0.0,
+            0.0,
+            -0.0,
+            0.9999998807907104
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 300.00008254500165,
+            "y": 300.00000992257367,
+            "ndc": [
+              2.751500053973563e-07,
+              -3.307524569427277e-08,
+              0.9833725775883579
+            ],
+            "clip_w": 1.2013971418016176,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 287.9855053295256,
+            "y": 313.5177468195067,
+            "ndc": [
+              -0.040048315568248095,
+              -0.04505915606502233,
+              0.9830292446547987
+            ],
+            "clip_w": 1.1771204962190716,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 281.32524253849255,
+            "y": 301.8014796404108,
+            "ndc": [
+              -0.062249191538358215,
+              -0.006004932134702586,
+              0.9833268225371554
+            ],
+            "clip_w": 1.1981041858367405,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 285.6681082624199,
+            "y": 289.4680984006513,
+            "ndc": [
+              -0.04777297245860031,
+              0.03510633866449577,
+              0.9836400743529202
+            ],
+            "clip_w": 1.221016847191402,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 298.07402838159976,
+            "y": 283.49236439885277,
+            "ndc": [
+              -0.0064199053946675565,
+              0.05502545200382418,
+              0.9837918502499059
+            ],
+            "clip_w": 1.2324365481372581,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 311.5387196924328,
+            "y": 287.0177585864853,
+            "ndc": [
+              0.03846239897477583,
+              0.043274138045049045,
+              0.9837023098852217
+            ],
+            "clip_w": 1.2256737873841637,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 318.57282919836274,
+            "y": 298.20838864702716,
+            "ndc": [
+              0.06190943066120916,
+              0.005972037843242853,
+              0.9834180825015889
+            ],
+            "clip_w": 1.2046900977664947,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 314.80793173332194,
+            "y": 310.8816201185185,
+            "ndc": [
+              0.04935977244440631,
+              -0.03627206706172843,
+              0.9830961989352918
+            ],
+            "clip_w": 1.1817774364118332,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 302.02829962148667,
+            "y": 317.3832638206034,
+            "ndc": [
+              0.0067609987382887485,
+              -0.05794421273534459,
+              0.982931065616362
+            ],
+            "clip_w": 1.170357735465977,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          37.247586659870194,
+          33.890899421750646
+        ],
+        "minimum_pot_plane_span_px": 33.890899421750646,
+        "pot_span_engineering_gate": true
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.2013973231484047,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.6117298801786263,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1659605023183883,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1739033525875162,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.1792576878520484,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.6018332839630254,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1431547534961042,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1459615327266715,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.2004450125252644,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.5933105592015236,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1707729875087423,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.172972467137303,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 1.2231609372191667,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.5967083068344876,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1897742859819747,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1951583677941349,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.2343264803422418,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.6101009642460792,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.198259231426171,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.2044299919701182,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.2277264779085606,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.6224725119293933,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.191359958899787,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.199629856398429,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.207018142645981,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.6372214976384061,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1793785622274162,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1793905293398532,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 1.1839925566578346,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.6281243862806863,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.153776388806388,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1549989281846071,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.1723477149290091,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.6170271466469486,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1408975982354848,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.145518318875282,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          }
+        ],
+        "all_nine_rays_clear": false
+      },
+      "failed_gates": [
+        "all_nine_content_rays_clear"
+      ],
+      "status": "REJECTED_GEOMETRY_OR_OCCLUSION"
+    },
+    {
+      "camera": {
+        "candidate": 3,
+        "eye": [
+          -10.70460811901622,
+          1.8,
+          -0.9203665448489556
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.9,
+        "authored_world_eye_y_m": 1.8
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_03.png",
+        "sha256": "133c368533211c95521741ff425b64633108ba4e109932be3f1815c87e4717fd",
+        "bytes": 324139,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 3,
+        "eye": [
+          -10.70460811901622,
+          1.8,
+          -0.9203665448489556
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.9,
+        "authored_world_eye_y_m": 1.8,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619139671326,
+            -0.0,
+            -0.7777593731880188,
+            -7.444332599639893
+          ],
+          [
+            -0.47425150871276855,
+            0.7925812602043152,
+            0.38327595591545105,
+            -6.150568008422852
+          ],
+          [
+            0.616437554359436,
+            0.6097662448883057,
+            -0.4981864094734192,
+            5.042628288269043
+          ],
+          [
+            -0.0,
+            0.0,
+            -0.0,
+            1.0
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 299.9999812461955,
+            "y": 299.999891323921,
+            "ndc": [
+              -6.251268165746297e-08,
+              3.622535966011502e-07,
+              0.9824069450991783
+            ],
+            "clip_w": 1.1355310018340035,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 287.0167534857974,
+            "y": 309.7957633609988,
+            "ndc": [
+              -0.04327748838067534,
+              -0.03265254453666275,
+              0.9816593993449008
+            ],
+            "clip_w": 1.0892983028331784,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 280.1866442099971,
+            "y": 301.2816106131465,
+            "ndc": [
+              -0.06604451930000967,
+              -0.004272035377154988,
+              0.9823091340585207
+            ],
+            "clip_w": 1.129259863029887,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 285.0799903147202,
+            "y": 292.64739706924996,
+            "ndc": [
+              -0.049733365617599376,
+              0.02450867643583359,
+              0.9829680309311769
+            ],
+            "clip_w": 1.172894976605665,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 298.01299583017436,
+            "y": 288.5796143670349,
+            "ndc": [
+              -0.006623347232752078,
+              0.03806795210988378,
+              0.9832784529065937
+            ],
+            "clip_w": 1.194642774636435,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 311.96735505765,
+            "y": 290.9704831797871,
+            "ndc": [
+              0.039891183525499974,
+              0.030098389400709667,
+              0.98309600021303
+            ],
+            "clip_w": 1.1817637008348285,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 319.5956760442084,
+            "y": 298.7322512508479,
+            "ndc": [
+              0.06531892014736132,
+              0.00422582916384026,
+              0.9825036817214392
+            ],
+            "clip_w": 1.14180214063812,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 315.93524608595476,
+            "y": 307.8527073021012,
+            "ndc": [
+              0.0531174869531825,
+              -0.026175691007003874,
+              0.9818076785599558
+            ],
+            "clip_w": 1.0981670270623418,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 302.205198048847,
+            "y": 312.67446177280215,
+            "ndc": [
+              0.007350660162823384,
+              -0.04224820590934064,
+              0.9814397192478669
+            ],
+            "clip_w": 1.076419229031572,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          39.409031834211305,
+          24.09484740576727
+        ],
+        "minimum_pot_plane_span_px": 24.09484740576727,
+        "pot_span_engineering_gate": true
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.135530282302358,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.0939646375250438,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0945311338541917,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.0908972198313824,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.040864393568179,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0505992488388867,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.131729603139546,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.0856391859645356,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0880350963636822,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 1.1746956601364784,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.130023774880865,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1322627836275383,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.1955335345282065,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.151202073226805,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1523678063070084,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.1832376103704279,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.1308991958767824,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1387894163059842,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.1442447806592708,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.1007181377144968,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1029300248232605,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 1.1000900629183006,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.058735321390747,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0587857543454826,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.0774078060357977,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.0376383177836521,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.0382995570393696,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          }
+        ],
+        "all_nine_rays_clear": true
+      },
+      "failed_gates": [],
+      "status": "GEOMETRY_PASS_NOT_READABILITY_VALIDATION"
+    },
+    {
+      "camera": {
+        "candidate": 4,
+        "eye": [
+          -10.70460811901622,
+          2.0,
+          -0.9203665448489556
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.9,
+        "authored_world_eye_y_m": 2.0
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_04.png",
+        "sha256": "12312f5940fb8af8aa94c9943232ad770f3aefb271554f9326366f13961f08e3",
+        "bytes": 329553,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 4,
+        "eye": [
+          -10.70460811901622,
+          2.0,
+          -0.9203665448489556
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.9,
+        "authored_world_eye_y_m": 2.0,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619735717773,
+            -2.9802318834981634e-08,
+            -0.7777594327926636,
+            -7.444333076477051
+          ],
+          [
+            -0.5476247072219849,
+            0.7100955247879028,
+            0.4425739347934723,
+            -6.874969005584717
+          ],
+          [
+            0.5522834062576294,
+            0.7041054368019104,
+            -0.446338951587677,
+            4.092970848083496
+          ],
+          [
+            -0.0,
+            0.0,
+            -0.0,
+            1.0
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 300.00002842156357,
+            "y": 300.00009790419557,
+            "ndc": [
+              9.473854528026637e-08,
+              -3.2634731840582187e-07,
+              0.9842399732955887
+            ],
+            "clip_w": 1.2674355163597184,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 288.46459486461924,
+            "y": 310.0501666243115,
+            "ndc": [
+              -0.03845135045126922,
+              -0.03350055541437177,
+              0.9837068408966528
+            ],
+            "clip_w": 1.2260143662300962,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 282.26813279371106,
+            "y": 301.3246386487925,
+            "ndc": [
+              -0.05910622402096321,
+              -0.004415462162641656,
+              0.9841697095356802
+            ],
+            "clip_w": 1.2618170305395466,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 286.5482347807938,
+            "y": 292.3455268037461,
+            "ndc": [
+              -0.044839217397354074,
+              0.02551491065417951,
+              0.9846460302017441
+            ],
+            "clip_w": 1.3009109324080192,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 298.2022787379842,
+            "y": 288.0688646840373,
+            "ndc": [
+              -0.0059924042067193576,
+              0.03977045105320908,
+              0.9848728970234242
+            ],
+            "clip_w": 1.3203953843042342,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 310.8053424208728,
+            "y": 290.5861345971887,
+            "ndc": [
+              0.036017808069576114,
+              0.0313795513427044,
+              0.9847393618053719
+            ],
+            "clip_w": 1.3088566664893406,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 317.57540845152437,
+            "y": 298.6872485935503,
+            "ndc": [
+              0.0585846948384145,
+              0.004375838021498963,
+              0.9843096168525237
+            ],
+            "clip_w": 1.2730540021798902,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 314.18167449209517,
+            "y": 308.0699821937734,
+            "ndc": [
+              0.04727224830698373,
+              -0.026899940645911394,
+              0.9838118850062963
+            ],
+            "clip_w": 1.2339601003114176,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 301.9545677220676,
+            "y": 312.9719061850054,
+            "ndc": [
+              0.006515225740225373,
+              -0.04323968728335139,
+              0.9835518495197506
+            ],
+            "clip_w": 1.2144756484152026,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          35.30727565781331,
+          24.90304150096813
+        ],
+        "minimum_pot_plane_span_px": 24.90304150096813,
+        "pot_span_engineering_gate": true
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.2674353139497547,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.2293085334589713,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.2319289188759448,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.2276074279903488,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.189635315022378,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1902839273461043,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.2640313080156023,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.2220497964937242,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.2286206206367798,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 1.302640835750483,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.2594711366567635,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.2661487188610072,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.321462706701459,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.2779154263015784,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.2844429156554178,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.3103489976400793,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.267192381163661,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.2721291877522758,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.2752487487103146,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.2333634016160753,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.2394916287946585,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 1.235783718760217,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.1972018793720294,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1984698057896899,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.2156359790365334,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.1800417791944542,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.1807820668855136,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          }
+        ],
+        "all_nine_rays_clear": true
+      },
+      "failed_gates": [],
+      "status": "GEOMETRY_PASS_NOT_READABILITY_VALIDATION"
+    },
+    {
+      "camera": {
+        "candidate": 5,
+        "eye": [
+          -10.70460811901622,
+          2.2,
+          -0.9203665448489556
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.9,
+        "authored_world_eye_y_m": 2.2
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_05.png",
+        "sha256": "6a0e2e8cb382facb8fb755ab8c56635688227e5c609c62810c20c2a16fc75aa9",
+        "bytes": 345770,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 5,
+        "eye": [
+          -10.70460811901622,
+          2.2,
+          -0.9203665448489556
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 0.9,
+        "authored_world_eye_y_m": 2.2,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619139671326,
+            -4.470347292340193e-08,
+            -0.7777593731880188,
+            -7.444333076477051
+          ],
+          [
+            -0.6002762913703918,
+            0.6358630061149597,
+            0.48512545228004456,
+            -7.3781280517578125
+          ],
+          [
+            0.49454832077026367,
+            0.7718020081520081,
+            -0.3996792137622833,
+            3.2281301021575928
+          ],
+          [
+            -0.0,
+            0.0,
+            -0.0,
+            1.0
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 299.99987339217773,
+            "y": 300.00006985371596,
+            "ndc": [
+              -4.2202607418751433e-07,
+              -2.328457198062939e-07,
+              0.9858895981050175
+            ],
+            "clip_w": 1.4153993937414633,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 289.73902599188017,
+            "y": 309.7991722544211,
+            "ndc": [
+              -0.03420324669373281,
+              -0.032663907514737085,
+              0.9855093405531611
+            ],
+            "clip_w": 1.3783083640112999,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 284.13564315998644,
+            "y": 301.2990334456408,
+            "ndc": [
+              -0.05288118946671185,
+              -0.004330111485469469,
+              0.9858391913552274
+            ],
+            "clip_w": 1.4103682598878322,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 287.8925826720932,
+            "y": 292.44817464099003,
+            "ndc": [
+              -0.04035805775968931,
+              0.02517275119669982,
+              0.9861826519796835
+            ],
+            "clip_w": 1.445375330009087,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 298.37716644838264,
+            "y": 288.1950774664326,
+            "ndc": [
+              -0.005409445172057865,
+              0.03934974177855803,
+              0.9863476948919035
+            ],
+            "clip_w": 1.4628228985019405,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 309.73667548404364,
+            "y": 290.70143037187086,
+            "ndc": [
+              0.03245558494681224,
+              0.030995232093763824,
+              0.9862504350205199
+            ],
+            "clip_w": 1.4524904234716267,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 315.75172211153557,
+            "y": 298.71030806304077,
+            "ndc": [
+              0.05250574037178531,
+              0.004298973123197526,
+              0.9859396477755975
+            ],
+            "clip_w": 1.4204305275950944,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 312.6310867772655,
+            "y": 307.8787606441769,
+            "ndc": [
+              0.042103622590885056,
+              -0.02626253548058968,
+              0.9855838628162719
+            ],
+            "clip_w": 1.3854234574738395,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 301.73508882547736,
+            "y": 312.62354759177947,
+            "ndc": [
+              0.005783629418257889,
+              -0.04207849197259831,
+              0.9853997397127865
+            ],
+            "clip_w": 1.367975888980986,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          31.616078951549127,
+          24.42847012534685
+        ],
+        "minimum_pot_plane_span_px": 24.42847012534685,
+        "pot_span_engineering_gate": true
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.4153994235084857,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.3799737896029687,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.3830077793387578,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.3798489954623006,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.3385609564725862,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.345675986314841,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.4123520809857841,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.7954583925633111,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.3711654017029684,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.3800301809392232,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 1.4470094678287209,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.8008483076877234,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.4035452779853685,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.4125604976611739,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.4639764131378574,
+            "hits": [
+              {
+                "object_id": 114,
+                "ray_distance": 0.8298571660030116,
+                "excluded_own_convex_pot": false,
+                "blocks_content": true
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.4235401574343698,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.4304675776034224,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": false
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.4539524574887588,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.4076396121114676,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.410430259680946,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.4224003037501305,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.3804818421540148,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.3898479700127448,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 1.3871282033662466,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.350893480321694,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.3517634970452848,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.3692092924565447,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.3290344836512955,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.336375627148405,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          }
+        ],
+        "all_nine_rays_clear": false
+      },
+      "failed_gates": [
+        "all_nine_content_rays_clear"
+      ],
+      "status": "REJECTED_GEOMETRY_OR_OCCLUSION"
+    },
+    {
+      "camera": {
+        "candidate": 6,
+        "eye": [
+          -10.315728429378693,
+          1.8,
+          -1.2346476085283002
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 1.4,
+        "authored_world_eye_y_m": 1.8
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_06.png",
+        "sha256": "1ecaa0e73c435c28ce9f860361f7cc4e4f7f5af4140ad6e8f3aea2ea7b10f5b6",
+        "bytes": 361425,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 6,
+        "eye": [
+          -10.315728429378693,
+          1.8,
+          -1.2346476085283002
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 1.4,
+        "authored_world_eye_y_m": 1.8,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619139671326,
+            1.4901157641133977e-08,
+            -0.7777594327926636,
+            -7.444333076477051
+          ],
+          [
+            -0.3447968661785126,
+            0.8963631391525269,
+            0.2786546051502228,
+            -4.826244354248047
+          ],
+          [
+            0.697154700756073,
+            0.44332069158554077,
+            -0.5634196996688843,
+            5.698056697845459
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 299.999902006027,
+            "y": 300.00004203857753,
+            "ndc": [
+              -3.266465766964343e-07,
+              -1.401285918978909e-07,
+              0.9872147088812341
+            ],
+            "clip_w": 1.561866740227714,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 290.63132949852013,
+            "y": 305.13916057934085,
+            "ndc": [
+              -0.03122890167159967,
+              -0.01713053526446944,
+              0.9867711783861928
+            ],
+            "clip_w": 1.509580270642715,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 285.6091280194486,
+            "y": 300.6768634311447,
+            "ndc": [
+              -0.047969573268504734,
+              -0.002256211437148855,
+              0.9871562959331486
+            ],
+            "clip_w": 1.5547744557886318,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 289.09077719839433,
+            "y": 296.0915334197913,
+            "ndc": [
+              -0.03636407600535215,
+              0.013028221934028968,
+              0.9875520318210952
+            ],
+            "clip_w": 1.604123210986394,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 298.5424782729458,
+            "y": 293.90995415552817,
+            "ndc": [
+              -0.004858405756847313,
+              0.0203001528149062,
+              0.9877403125506554
+            ],
+            "clip_w": 1.6287186920754522,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 308.76153140740155,
+            "y": 295.1938613672084,
+            "ndc": [
+              0.02920510469133844,
+              0.01602046210930541,
+              0.9876295052467043
+            ],
+            "clip_w": 1.614153209812713,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 314.2605725790595,
+            "y": 299.3293396201265,
+            "ndc": [
+              0.04753524193019851,
+              0.0022355345995782178,
+              0.9872725937323632
+            ],
+            "clip_w": 1.5689590246667962,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 311.51573647165316,
+            "y": 304.1259218919206,
+            "ndc": [
+              0.038385788238843914,
+              -0.013753072973068558,
+              0.9868586257668323
+            ],
+            "clip_w": 1.5196102694690339,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 301.5876677557664,
+            "y": 306.6347857538911,
+            "ndc": [
+              0.0052922258525548325,
+              -0.022115952512970317,
+              0.9866420988123145
+            ],
+            "clip_w": 1.4950147883799758,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          28.651444559610923,
+          12.724831598362925
+        ],
+        "minimum_pot_plane_span_px": 12.724831598362925,
+        "pot_span_engineering_gate": false
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.5618671588920974,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.5054683731139236,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.5054739512997237,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.5105379634871936,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.4442792632410397,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.4559981073414303,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.5565666096677353,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.498352040328546,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.500365117177751,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 1.6053199201412574,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.5284612000807707,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.5473582982678034,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.629073902519129,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.570254584788687,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.5702548903949156,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.6150489304336633,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.5492034368107674,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.5567362395210187,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.5707349879454102,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.4993998912395405,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.5140221431532985,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 1.5208734314441597,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.456420904137458,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.4593632595992947,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.495401696140362,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.4281987251773223,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.4414085664173488,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          }
+        ],
+        "all_nine_rays_clear": true
+      },
+      "failed_gates": [
+        "minimum_contents_span"
+      ],
+      "status": "REJECTED_GEOMETRY_OR_OCCLUSION"
+    },
+    {
+      "camera": {
+        "candidate": 7,
+        "eye": [
+          -10.315728429378693,
+          2.0,
+          -1.2346476085283002
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 1.4,
+        "authored_world_eye_y_m": 2.0
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_07.png",
+        "sha256": "d60ad8e0e986fda736f9c4549542eb0b7cbd4b8a6f74411c651ef6f689c494f1",
+        "bytes": 368385,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 7,
+        "eye": [
+          -10.315728429378693,
+          2.0,
+          -1.2346476085283002
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 1.4,
+        "authored_world_eye_y_m": 2.0,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619735717773,
+            -5.960462345910855e-08,
+            -0.7777591943740845,
+            -7.444333076477051
+          ],
+          [
+            -0.4180595576763153,
+            0.8432522416114807,
+            0.33786335587501526,
+            -5.581951141357422
+          ],
+          [
+            0.6558472514152527,
+            0.5375178456306458,
+            -0.5300363302230835,
+            5.036098480224609
+          ],
+          [
+            -0.0,
+            0.0,
+            -0.0,
+            0.9999998807907104
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 300.00000045328267,
+            "y": 300.00002599550186,
+            "ndc": [
+              1.5109423175839778e-09,
+              -8.665167288061769e-08,
+              0.9879734430501242
+            ],
+            "clip_w": 1.6602381348058088,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 291.2214951870367,
+            "y": 305.838652396145,
+            "ndc": [
+              -0.029261682709877702,
+              -0.01946217465381666,
+              0.9876056378744092
+            ],
+            "clip_w": 1.6110497160426007,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 286.4689994979895,
+            "y": 300.7716302565456,
+            "ndc": [
+              -0.04510333500670164,
+              -0.002572100855151938,
+              0.9879248357204452
+            ],
+            "clip_w": 1.6535660831261652,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 289.7060750027687,
+            "y": 295.52828115185457,
+            "ndc": [
+              -0.03431308332410431,
+              0.014905729493818074,
+              0.9882551413107304
+            ],
+            "clip_w": 1.6999908532540147,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 298.6224279700885,
+            "y": 293.0204886245627,
+            "ndc": [
+              -0.004591906766371681,
+              0.023265037918124395,
+              0.9884131200897838
+            ],
+            "clip_w": 1.723129013813022,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 308.27330613403075,
+            "y": 294.497410287798,
+            "ndc": [
+              0.027577687113435806,
+              0.018341965707339997,
+              0.98832008118012
+            ],
+            "clip_w": 1.709426553569017,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 313.42268179017896,
+            "y": 299.23459865214414,
+            "ndc": [
+              0.04474227263392986,
+              0.00255133782618626,
+              0.988021661263919
+            ],
+            "clip_w": 1.6669101864854525,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 310.7989739789357,
+            "y": 304.6911668447501,
+            "ndc": [
+              0.03599657992978556,
+              -0.015637222815833674,
+              0.9876779239040867
+            ],
+            "clip_w": 1.620485416357603,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 301.48604871599167,
+            "y": 307.52916113077015,
+            "ndc": [
+              0.004953495719972078,
+              -0.025097203769233793,
+              0.9874991440140225
+            ],
+            "clip_w": 1.5973472557985957,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          26.953682292189455,
+          14.50867250620746
+        ],
+        "minimum_pot_plane_span_px": 14.50867250620746,
+        "pot_span_engineering_gate": false
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.6602386199118826,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.605764780165139,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.6137220399088248,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.6120447239941198,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.561353524022763,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.5668846448474583,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.655253111567457,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.598009216646677,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.6051970251197727,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 1.7011805603825754,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.6535234197848663,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.6535236321181355,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.723613945432719,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.6753154048341838,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.6753285202939445,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.7103643765923564,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.6624473214939044,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.662450202772787,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.6685837274098978,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.6102671212012847,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.6214432382792088,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 1.6217334082684407,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.572896306724711,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.5763016569160535,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.597870296939245,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.5476803489842061,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.55310752995416,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          }
+        ],
+        "all_nine_rays_clear": true
+      },
+      "failed_gates": [
+        "minimum_contents_span"
+      ],
+      "status": "REJECTED_GEOMETRY_OR_OCCLUSION"
+    },
+    {
+      "camera": {
+        "candidate": 8,
+        "eye": [
+          -10.315728429378693,
+          2.2,
+          -1.2346476085283002
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 1.4,
+        "authored_world_eye_y_m": 2.2
+      },
+      "operator_candidate_image": {
+        "path": "operator_stove_candidates/candidate_08.png",
+        "sha256": "387d3319d14258281e137371dfbdc7e7208523ae4e0a5d161b734bad24c21bf8",
+        "bytes": 377087,
+        "operator_only": true,
+        "model_input": false,
+        "image_is_geometry_pass_evidence": false
+      },
+      "actual_camera": {
+        "candidate": 8,
+        "eye": [
+          -10.315728429378693,
+          2.2,
+          -1.2346476085283002
+        ],
+        "target": [
+          -11.40459156036377,
+          1.1075918674468994,
+          -0.35466063022613525
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_stove_operator_closeup",
+        "setup_distance_m": 1.4,
+        "authored_world_eye_y_m": 2.2,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.6285619139671326,
+            -5.9604616353681195e-08,
+            -0.7777591943740845,
+            -7.444332599639893
+          ],
+          [
+            -0.4784577488899231,
+            0.7883908748626709,
+            0.3866753578186035,
+            -6.192692279815674
+          ],
+          [
+            0.6131782531738281,
+            0.6151745319366455,
+            -0.4955524802207947,
+            4.360163688659668
+          ],
+          [
+            -0.0,
+            0.0,
+            -0.0,
+            1.0
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      },
+      "projection": {
+        "pot_content_points": [
+          {
+            "x": 299.9999661406996,
+            "y": 300.0000472299095,
+            "ndc": [
+              -1.1286433479053059e-07,
+              -1.5743303171446987e-07,
+              0.9887571852812383
+            ],
+            "clip_w": 1.7757685789064581,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 291.82400967092263,
+            "y": 306.2235392983699,
+            "ndc": [
+              -0.027253301096924632,
+              -0.02074513099456634,
+              0.9884577493338422
+            ],
+            "clip_w": 1.7297803268728913,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 287.3557070064538,
+            "y": 300.82525572610706,
+            "ndc": [
+              -0.042147643311820686,
+              -0.002750852420356854,
+              0.9887174813547392
+            ],
+            "clip_w": 1.7695306050599413,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 290.3473433238418,
+            "y": 295.2010909076136,
+            "ndc": [
+              -0.032175522253860674,
+              0.015996363641287984,
+              0.9889880813825653
+            ],
+            "clip_w": 1.8129350090155718,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 298.70607336549534,
+            "y": 292.4973726108039,
+            "ndc": [
+              -0.00431308878168223,
+              0.025008757963986987,
+              0.9891181675840185
+            ],
+            "clip_w": 1.8345678164413641,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 307.76313651261563,
+            "y": 294.09076561688687,
+            "ndc": [
+              0.025877121708718764,
+              0.019697447943710367,
+              0.9890415033648418
+            ],
+            "clip_w": 1.821756830940025,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 312.5557019665813,
+            "y": 299.1806160738786,
+            "ndc": [
+              0.041852339888604456,
+              0.002731279753738011,
+              0.9887966112378784
+            ],
+            "clip_w": 1.782006552752975,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 310.06528087967484,
+            "y": 305.00417996346505,
+            "ndc": [
+              0.0335509362655827,
+              -0.016680599878217,
+              0.9885164173598191
+            ],
+            "clip_w": 1.7386021487973444,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          },
+          {
+            "x": 301.3824800773896,
+            "y": 308.0165942128903,
+            "ndc": [
+              0.004608266924631999,
+              -0.026721980709634333,
+              0.9883714786183248
+            ],
+            "clip_w": 1.716969341371552,
+            "on_screen": true,
+            "occlusion_tested": false,
+            "inside_padding": true
+          }
+        ],
+        "pot_plane_padded": true,
+        "pot_plane_span_px": [
+          25.19999496012747,
+          15.519221602086418
+        ],
+        "minimum_pot_plane_span_px": 15.519221602086418,
+        "pot_span_engineering_gate": false
+      },
+      "content_rays": {
+        "excluded_native_ids": [
+          383
+        ],
+        "exclusion_reason": "Only the same pot native ID is excluded: its authored convex collision proxy fills the visible open bowl. This prevents false collision-hull occlusion; visible rim/contents still require raw-pixel review.",
+        "hood_stage_and_actors_excluded": false,
+        "endpoint_tolerance_m": 1e-05,
+        "rays": [
+          {
+            "point": 0,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.7757689962571575,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.7348759046614313,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.7351225704289612,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 1,
+            "target": [
+              -11.329591751098633,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.7307950326883073,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.6832767647718214,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.6907444577339068,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 2,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.771108725170476,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.7198486681204401,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.729772720733547,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 3,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.2796606421470642
+            ],
+            "target_distance": 1.8141054412698325,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.765535251053774,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.77180546430624,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 4,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.30162763595581055
+            ],
+            "target_distance": 1.8351589266086425,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.777274772252831,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.7926123985418856,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 5,
+            "target": [
+              -11.479591369628906,
+              1.1075918674468994,
+              -0.35466063022613525
+            ],
+            "target_distance": 1.8227203717897598,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.76993958594849,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.7804205743245902,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 6,
+            "target": [
+              -11.457624435424805,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.7835736341397146,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.741497422304665,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.7427559320197947,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 7,
+            "target": [
+              -11.40459156036377,
+              1.1075918674468994,
+              -0.4296606183052063
+            ],
+            "target_distance": 1.7398225485707481,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.6948767535788454,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.698962705359052,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          },
+          {
+            "point": 8,
+            "target": [
+              -11.351558685302734,
+              1.1075918674468994,
+              -0.40769362449645996
+            ],
+            "target_distance": 1.7176008671580112,
+            "hits": [
+              {
+                "object_id": 383,
+                "ray_distance": 1.6782057678167965,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              },
+              {
+                "object_id": 383,
+                "ray_distance": 1.678283662494548,
+                "excluded_own_convex_pot": true,
+                "blocks_content": false
+              }
+            ],
+            "clear": true
+          }
+        ],
+        "all_nine_rays_clear": true
+      },
+      "failed_gates": [
+        "minimum_contents_span"
+      ],
+      "status": "REJECTED_GEOMETRY_OR_OCCLUSION"
+    }
+  ],
+  "public_setup_geometry": {
+    "station_anchors": {
+      "chopping_board": [
+        -12.319999694824219,
+        0.9170398116111755,
+        -0.47999998927116394
+      ],
+      "cupboard": [
+        -9.79294490814209,
+        0.17556633055210114,
+        -1.788224220275879
+      ],
+      "dining_table": [
+        -6.810239791870117,
+        0.7620004415512085,
+        -7.670949459075928
+      ],
+      "fridge": [
+        -11.537019729614258,
+        0.8609605431556702,
+        -3.3754642009735107
+      ],
+      "input_counter": [
+        -9.63014030456543,
+        0.8994274139404297,
+        -1.788719654083252
+      ],
+      "sink": [
+        -12.35,
+        0.8999693989753723,
+        -1.3
+      ],
+      "stove": [
+        -11.40459156036377,
+        0.8925918936729431,
+        -0.35466063022613525
+      ]
+    },
+    "dining_receptacles": [
+      {
+        "id": "925f48efff312862677c9517a8ec0faba4909570_part_1_:0000|receptacle_mesh_925f48efff312862677c9517a8ec0faba4909570_part_1.0000",
+        "world_corners": [
+          [
+            -7.621639728546143,
+            0.7620004415512085,
+            -8.126749038696289
+          ],
+          [
+            -7.621639728546143,
+            0.7620004415512085,
+            -7.215149402618408
+          ],
+          [
+            -7.621639728546143,
+            0.7620004415512085,
+            -8.126749038696289
+          ],
+          [
+            -7.621639728546143,
+            0.7620004415512085,
+            -7.215149402618408
+          ],
+          [
+            -5.998839855194092,
+            0.7620004415512085,
+            -8.126749038696289
+          ],
+          [
+            -5.998839855194092,
+            0.7620004415512085,
+            -7.215149402618408
+          ],
+          [
+            -5.998839855194092,
+            0.7620004415512085,
+            -8.126749038696289
+          ],
+          [
+            -5.998839855194092,
+            0.7620004415512085,
+            -7.215149402618408
+          ]
+        ]
+      }
+    ],
+    "pot_contents_points": [
+      [
+        -11.40459156036377,
+        1.1075918674468994,
+        -0.35466063022613525
+      ],
+      [
+        -11.329591751098633,
+        1.1075918674468994,
+        -0.35466063022613525
+      ],
+      [
+        -11.351558685302734,
+        1.1075918674468994,
+        -0.30162763595581055
+      ],
+      [
+        -11.40459156036377,
+        1.1075918674468994,
+        -0.2796606421470642
+      ],
+      [
+        -11.457624435424805,
+        1.1075918674468994,
+        -0.30162763595581055
+      ],
+      [
+        -11.479591369628906,
+        1.1075918674468994,
+        -0.35466063022613525
+      ],
+      [
+        -11.457624435424805,
+        1.1075918674468994,
+        -0.40769362449645996
+      ],
+      [
+        -11.40459156036377,
+        1.1075918674468994,
+        -0.4296606183052063
+      ],
+      [
+        -11.351558685302734,
+        1.1075918674468994,
+        -0.40769362449645996
+      ]
+    ],
+    "pot_native_id": 383
+  },
+  "source_resolution": [
+    600,
+    600
+  ],
+  "authored_world_eye_heights_m": [
+    1.8,
+    2.0,
+    2.2
+  ],
+  "open_direction_source": "normalizeXZ(public_input_counter-public_stove)",
+  "target_source": "initial_public_pot_plane_center",
+  "footprint_frozen_after_setup": true,
+  "follow_pot_human_or_readiness": false,
+  "original_triplet_modified": false,
+  "native_source_view_count_when_selected": 4,
+  "model_input_count_unchanged": 3,
+  "candidate_pixels_override_geometry_failure": false,
+  "operator_candidate_images_recorded": true,
+  "min_contents_span_px": 24.0,
+  "padding_fraction": 0.04,
+  "maximum_recorded_contents_min_span_px": 42.58890955567955,
+  "geometry_pass_candidates": 2,
+  "failed_gate_counts": {
+    "pot_plane_padded": 0,
+    "minimum_contents_span": 3,
+    "all_nine_content_rays_clear": 4
+  },
+  "native_readability_status": "UNVALIDATED_REQUIRES_ORIGINAL_AND_ANY_FUTURE_COMPOSITE_PIXEL_REVIEW"
+}

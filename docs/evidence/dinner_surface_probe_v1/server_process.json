@@ -1,0 +1,18 @@
+{
+  "pid": 3887641,
+  "start_tick": 56168104,
+  "argv": [
+    "/home/users/junwoojung/hri-proactive-poc-20261126/.venv/bin/python",
+    "/home/users/junwoojung/household-state-bench/scripts/serve_family_qwen.py",
+    "--repo",
+    "/home/users/junwoojung/household-state-bench",
+    "--model-root",
+    "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "--port",
+    "8851",
+    "--startup-record",
+    "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_probe_v1/server_startup.json",
+    "--max-image-pixels",
+    "1048576"
+  ]
+}

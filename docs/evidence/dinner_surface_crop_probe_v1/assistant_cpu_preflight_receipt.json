@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "model_requests": 0,
+  "task_trials": 0,
+  "native_rollouts": 0,
+  "training_steps": 0,
+  "case_ids": [
+    "case01",
+    "case02",
+    "case03",
+    "case04"
+  ],
+  "packet_frozen_files": 32,
+  "processor_frozen_files": 14,
+  "plan_sha256": "8f5c837fcfc7c5da8a617754b8e68d5d8eee09b4dcc9c5016565b5416e14b27d",
+  "annotations_sha256": "b13c858b5233768c40af2d6d1630f58982a075d1feb1b4e74080b4508065e782",
+  "review_sha256": "f491cddc058cd068a68b555244bd19574a00de440e84df793ca1f543a98f6e55",
+  "raw_processor_sha256": "dd35b4c44ab9147d5e874fe582b96ece24af12271aeb0d5e9e81cc1518c03457",
+  "runner_sha256": "ec6b3dec2d8e9eeac15294678e8ceea4242100c2866a2300273b1d246de318de",
+  "query_helper_sha256": "8a2bcd8045e217f7d59ef5fd1dbf027781ffd95ff7045423d5581d5471eed6b4",
+  "note": "EXACT immutable plan, root NEW annotations, root direct-view review and original raw processor report plus twelve preview PNGs; CPU-only copied byte-identical actual packets."
+}

@@ -14,7 +14,9 @@
 192회 추론·성공 0/3, 별도 [현재 native 상태 보조 진단](docs/family_native_state_diagnostic_v2_results.md)도
 192회·성공 0/3으로 끝났다. 두 조건의 합계 384회는 평가 호출이며 학습은 0회다.
 공통 규칙 누락을 확인해 [두 규칙만 공개한 별도 대조실험](docs/family_public_rules_v1_results.md)도
-192회·성공 0/3으로 완료했다. 세 조건 합계 576회 평가이며 학습은 0회다.
+192회·성공 0/3으로 완료했다. [두 규칙과 현재 상태를 함께 준 조건](docs/family_joint_information_v1_results.md)도
+192회·성공 0/3이었다. 첫 사례에서 가방 2개 배송은 부분 진전이다.
+네 조건 합계 768회 평가이며 12회 모두 결정 제한에서 미완료로 끝났다. 학습은 0회다.
 작은 진단 실험으로 일반적인 벤치마크 성능을 추정할 수는 없다.
 추가 [현재 화면 진단 6회](docs/family_observation_probe_v1_results.md)는 모두 응답했으나
 JSON 형식 검사에는 통과하지 못했다. 원문의 가방 위치 주장과 가림·판독의 한계를
@@ -80,8 +82,18 @@ Python 3.10 이상에서 CPU만으로 과제 구조를 확인하고 공개/비�
 
 별도 [저녁상 v4](docs/dinner_preparation.md)는 기본 사람 정책으로 세 재료의 세척·손질·투입,
 같은 냄비 운반과 식탁 물체 8개 배치를 완료했다. 79.8 native초·829프레임 전체 영상과
-독립 검사 10개를 통과했다. 저녁상 모델 평가·학습은 0회이며, 조리 완료의 관측 단서와
-모델 입력·행동 계약을 준비 중이다. 이전 최종배치 버전과 구분한다.
+독립 검사 10개를 통과했다. [조리 전후 원본 검토](docs/dinner_raw_cue_run05_observation.md)에서
+가독성이 부족했고, [고정 카메라 setup 검사](docs/dinner_camera_selection_run06.md)도 통과 후보가 없었다.
+[추가 고정 조리대 원본](docs/dinner_stove_closeup_run07_08.md)을 [v2 합성 입력](docs/dinner_qwen_v2_pilot.md)에 연결했다.
+[첫 실제 Qwen 평가](docs/dinner_qwen_pilot_v1_results.md)는 64회·성공 0/1이었다.
+세 재료 전달 성공·중복 요청 거절 1회·WAIT 60회였으며, 전체 763프레임과 입력·영상 검사 8개를 통과했다.
+학습은 0회이고 일반 릴리스 `native_ready=false`는 유지한다.
+[별도 표면 질문 4회](docs/dinner_surface_probe_v1_results.md)에는 모두 매끈한 표면이라고 답해,
+조각이 있는 두 원본도 구분하지 못했다. 따라서 과제 실패를 협업 판단 부족으로만 해석하지 않는다.
+[고정 중앙 확대를 적용한 네 질문](docs/dinner_surface_crop_probe_v1_results.md)에서는
+조각 있음/없음/있음/없음으로 답해, 사전에 고정한 비블라인드 assistant 참조와 일치했다.
+이는 선택한 화면의 관측 진단이며, 확대 입력의 실제 행동 평가나 과제 성능 개선은 아직 아니다.
+이전 최종배치 버전과 구분한다.
 
 이번에 대체한 실제 모델과 출처 기록은 `assets/payloads/`에 포함한다.
 큰 장면 데이터, 기존 원본 에셋, 가중치, 실행 환경, 과거 실험 영상은 외부에서 준비한다.

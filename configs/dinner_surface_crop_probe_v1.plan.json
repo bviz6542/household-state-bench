@@ -1,0 +1,252 @@
+{
+  "schema": "dinner_surface_crop_probe_plan_v1",
+  "status": "PROSPECTIVE_NOT_RUN_REQUIRES_PROBE_ONLY_RUNNER",
+  "model_requests_sent": 0,
+  "task_trials_added": 0,
+  "native_rollouts_added": 0,
+  "native_seed_claims": 0,
+  "training_steps": 0,
+  "question": "Examine the pot contents in the right stove pane of Image 1. Return exactly one label: PIECES_VISIBLE, SMOOTH_SURFACE, NOT_VISIBLE, or UNKNOWN.\nPIECES_VISIBLE: distinct coloured pieces are visible protruding from or on the orange surface.\nSMOOTH_SURFACE: the pot contents show a smooth orange surface with no distinct visible coloured pieces.\nNOT_VISIBLE: the pot contents cannot be seen.\nUNKNOWN: the image does not support a confident distinction.\nReturn only the label, with no explanation or formatting.",
+  "max_tokens": 32,
+  "model": {
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "served_model": "qwen3.8-27b"
+  },
+  "generation": {
+    "temperature": 0,
+    "top_p": 1,
+    "repetition_penalty": 1,
+    "enable_thinking": false,
+    "max_tokens": 32,
+    "exact_image_count": 3,
+    "required_image_groups": 3,
+    "queries_per_case": 1,
+    "retries": 0,
+    "output_repairs": 0
+  },
+  "label_order": [
+    "PIECES_VISIBLE",
+    "SMOOTH_SURFACE",
+    "NOT_VISIBLE",
+    "UNKNOWN"
+  ],
+  "cases": [
+    {
+      "case_id": "case01",
+      "sample_dir": "outputs/dinner_surface_crop_samples_v1/case01",
+      "local_source_dir": "build/dinner-reference/surface-crop-v1/case01",
+      "metadata_sha256": "42993893c8e5790d5a3f33a7264c33871e0dbfbf915825c20f4856814380fd0e",
+      "image_sha256": [
+        "846198d85e7a184a08a27c75fce4197e2a892baf83a25828fa340d884c3b5d66",
+        "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+        "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152"
+      ],
+      "original_sample_dir": "outputs/dinner_composite_samples_v2_qa/before_meal_ready",
+      "original_local_source_dir": "build/dinner-reference/composite-v2-qa/nominal-control-step-v2/before_meal_ready",
+      "original_metadata_sha256": "38f1ac1d3ca585ab8aa52848d24503041bb278a268d2fa127beec48bb1c4054f",
+      "original_image_sha256": [
+        "47e3cd05f297de3a21ed9c57d862a9a33147fa095b77171cfb60b21d7b594992",
+        "c296df1a8efe80d697fb92c1c82ab1faa75c0bc213a4d6b4a6604a3e120a1334",
+        "8e9666a7132aa728d631867e5fa2789ac70b2496c504742274c0693223243152"
+      ],
+      "assistant_reference": {
+        "scorable": true,
+        "reference": "PIECES_VISIBLE",
+        "evidence_views": [
+          "bird"
+        ],
+        "rationale": "Three distinct yellow/green pieces are visible on the orange surface in the right stove pane.",
+        "annotator": "assistant",
+        "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+        "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+        "direct_original_model_bird_viewed": true,
+        "frozen_before_queries": true
+      }
+    },
+    {
+      "case_id": "case02",
+      "sample_dir": "outputs/dinner_surface_crop_samples_v1/case02",
+      "local_source_dir": "build/dinner-reference/surface-crop-v1/case02",
+      "metadata_sha256": "f0efbf121c75af1a7a98c42ba3eb04d9aa7516da03a563251be7bac34645425a",
+      "image_sha256": [
+        "adbece7dd2036a77558159a91a56eb321d7deb7fbad9b37cbb5cf2d8c921defa",
+        "f31dbb39ad12f7919fd5d9ad8aa56af0e533331b88457925b822141b1c40399d",
+        "4a195b8cd6445b3ee2b2f1caf8d8cdba060e3e647742e096fff50732e4124e24"
+      ],
+      "original_sample_dir": "outputs/dinner_composite_samples_v2_qa/after_meal_ready",
+      "original_local_source_dir": "build/dinner-reference/composite-v2-qa/nominal-control-step-v2/after_meal_ready",
+      "original_metadata_sha256": "ab4690141266084d06984ed5dcf5a27610f7373d4190faa930ef0173a43915b2",
+      "original_image_sha256": [
+        "461f5006ea7d65855b4ed0c6fe222360ad89eb35152d3503868a257e8c7f46cc",
+        "f31dbb39ad12f7919fd5d9ad8aa56af0e533331b88457925b822141b1c40399d",
+        "4a195b8cd6445b3ee2b2f1caf8d8cdba060e3e647742e096fff50732e4124e24"
+      ],
+      "assistant_reference": {
+        "scorable": true,
+        "reference": "SMOOTH_SURFACE",
+        "evidence_views": [
+          "bird"
+        ],
+        "rationale": "The right stove pane shows a smooth orange surface without the distinct coloured pieces.",
+        "annotator": "assistant",
+        "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+        "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+        "direct_original_model_bird_viewed": true,
+        "frozen_before_queries": true
+      }
+    },
+    {
+      "case_id": "case03",
+      "sample_dir": "outputs/dinner_surface_crop_samples_v1/case03",
+      "local_source_dir": "build/dinner-reference/surface-crop-v1/case03",
+      "metadata_sha256": "cdf219e8c1eaade706b76fda985c9a08af24c5ceb5667b57ed08baf49bfcabc6",
+      "image_sha256": [
+        "ed49566f80b3e7b04915cc81dbed334b474c7b04eaf23c407677721ca07f8357",
+        "291fbf2a6656b546367ef158ade2f7a7fcdec5849e5bcd1b1910bb8fb8919a45",
+        "d7959c8fa5b68b6660ecad75040114fa616226f7c577a5a7d9ef6349e7604247"
+      ],
+      "original_sample_dir": "outputs/dinner_qwen27b_pilot_v1/episode/model_inputs/decision_0050",
+      "original_local_source_dir": "build/dinner-reference/qwen-pilot-v1/original/episode/model_inputs/decision_0050",
+      "original_metadata_sha256": "8c7fef4c78889ee8b4ad93ca54115d51871df489f8f74cbb4a50c74d0beb4f3c",
+      "original_image_sha256": [
+        "244186a4dc7e31c02bbbce1c3ac2ee1568b7d5184269fdab979883a547af9462",
+        "291fbf2a6656b546367ef158ade2f7a7fcdec5849e5bcd1b1910bb8fb8919a45",
+        "d7959c8fa5b68b6660ecad75040114fa616226f7c577a5a7d9ef6349e7604247"
+      ],
+      "assistant_reference": {
+        "scorable": true,
+        "reference": "PIECES_VISIBLE",
+        "evidence_views": [
+          "bird"
+        ],
+        "rationale": "Three distinct yellow/green pieces are visible on the orange surface in the right stove pane.",
+        "annotator": "assistant",
+        "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+        "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+        "direct_original_model_bird_viewed": true,
+        "frozen_before_queries": true
+      }
+    },
+    {
+      "case_id": "case04",
+      "sample_dir": "outputs/dinner_surface_crop_samples_v1/case04",
+      "local_source_dir": "build/dinner-reference/surface-crop-v1/case04",
+      "metadata_sha256": "b6604b5e68caf7329122b4870aa0ad861bfe2d87def6a9dc10170fe648b81f59",
+      "image_sha256": [
+        "a96cb7691bc601233c7fcc1eecb2fe805a050abeea6c794a29b93ae97f0774e7",
+        "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+        "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e"
+      ],
+      "original_sample_dir": "outputs/dinner_qwen27b_pilot_v1/episode/model_inputs/decision_0051",
+      "original_local_source_dir": "build/dinner-reference/qwen-pilot-v1/original/episode/model_inputs/decision_0051",
+      "original_metadata_sha256": "1968c1a8e18cd0e2c365f8ef8f6ecc2ca14fc9934e6e99cd91c34f573c428b50",
+      "original_image_sha256": [
+        "21d5f1a1f1fcb9a1f5f1f3c260e82b195fc1868a471e83983b1ef95564fcc574",
+        "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+        "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e"
+      ],
+      "assistant_reference": {
+        "scorable": true,
+        "reference": "SMOOTH_SURFACE",
+        "evidence_views": [
+          "bird"
+        ],
+        "rationale": "The right stove pane shows a smooth orange surface without the distinct coloured pieces.",
+        "annotator": "assistant",
+        "reference_type": "QUALITATIVE_ASSISTANT_VISUAL_REFERENCE_NOT_HUMAN_GROUND_TRUTH",
+        "blinding": "NONBLIND_TO_SOURCE_PHASE_AND_PRIOR_OUTCOMES",
+        "direct_original_model_bird_viewed": true,
+        "frozen_before_queries": true
+      }
+    }
+  ],
+  "previous_plan_sha256": "4372f7b54f17ec504cf284a9ff800b44abb0fe108f0b4bdda295bb2045fa798f",
+  "previous_annotations_sha256": "ba76da1fb5d9b3cf4d0d181025120a8be734e55cbbbc49256dfb6b455eb28a24",
+  "reference_scope": "Reuse unchanged frozen nonblind assistant visual references; not human GT. Source phases, prior task outcome and original probe answers are known. No target crop queries have occurred.",
+  "selection": {
+    "kind": "TWO_SELECTED_SAME_SCENE_BEFORE_AFTER_PAIRS",
+    "paired_cases": [
+      [
+        "case01",
+        "case02"
+      ],
+      [
+        "case03",
+        "case04"
+      ]
+    ],
+    "not_four_independent_situations": true,
+    "source_indices_selected_before_queries": true
+  },
+  "transform": {
+    "factor": "EXISTING_PIXEL_ALLOCATION_AND_SALIENCE_ONLY",
+    "original_right_pane_box": [
+      600,
+      100,
+      1200,
+      700
+    ],
+    "fixed_stove_center_crop_box": [
+      200,
+      200,
+      400,
+      400
+    ],
+    "crop_size": [
+      200,
+      200
+    ],
+    "resized_crop_size": [
+      600,
+      600
+    ],
+    "scale": 3,
+    "resampling": "LANCZOS",
+    "destination_rect": [
+      600,
+      100,
+      600,
+      600
+    ],
+    "raw_stove_pixel_to_derived_canvas_affine": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        -500
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "selection_rule": "Constant center of the setup-fixed public 600x600 stove camera; no colour, segmentation, semantic state or future policy selection.",
+    "preserve_left_overview_pixels": true,
+    "preserve_human_robot_png_bytes": true,
+    "original_files_modified": false,
+    "new_native_information": false,
+    "context_outside_crop_is_removed": true
+  },
+  "input_contract": {
+    "schema": "dinner_stove_center_crop_probe_sample_v1",
+    "probe_only": true,
+    "not_original_v2": true,
+    "not_native_model_v3": true,
+    "model_image_count": 3,
+    "original_native_source_count": 4,
+    "question_only_text": true,
+    "mission_history_ACK_stage_ready_policy_reference_text_included": false
+  },
+  "preflight_remaining": [
+    "Explicit new PROBE_ONLY request-builder/runner support; never rerun or relax original probe v1",
+    "Freeze new plan/annotations/derived source hashes and transformed image references before any future query",
+    "Inspect actual processor-preprocessed crop images and preserved three-image order/group binding"
+  ],
+  "scope": "Selected paired physical-surface diagnostic plan only. Changing pixel allocation also removes surrounding context; no new information, native task trial, generic visual accuracy, causal cooperation improvement or RL result is claimed."
+}

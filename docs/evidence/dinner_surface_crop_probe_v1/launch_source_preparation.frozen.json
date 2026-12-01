@@ -1,0 +1,23 @@
+{
+  "config_sha256": "6018640c3087ab4e21dfb4148b1614ed10f9747ac04a2696fc6eb4570cb1368d",
+  "source_sha256": {
+    "configs/dinner_surface_crop_probe_v1.annotations.json": "b13c858b5233768c40af2d6d1630f58982a075d1feb1b4e74080b4508065e782",
+    "configs/dinner_surface_crop_probe_v1.plan.json": "8f5c837fcfc7c5da8a617754b8e68d5d8eee09b4dcc9c5016565b5416e14b27d",
+    "configs/dinner_surface_probe_v1.annotations.json": "ba76da1fb5d9b3cf4d0d181025120a8be734e55cbbbc49256dfb6b455eb28a24",
+    "configs/dinner_surface_probe_v1.plan.json": "4372f7b54f17ec504cf284a9ff800b44abb0fe108f0b4bdda295bb2045fa798f",
+    "scripts/run_dinner_qwen_pilot.py": "b29cdef174e26a95fce0f1190edbd1965be3b7e7dc25117626dffbd9b490e112",
+    "scripts/run_dinner_surface_crop_probe.py": "ec6b3dec2d8e9eeac15294678e8ceea4242100c2866a2300273b1d246de318de",
+    "scripts/run_dinner_surface_probe.py": "be2551f9784eba80c140771ba569ea9ee7ba476190b04f648868460ba394070d",
+    "scripts/run_family_qwen_pilot.py": "f33d85cb6ab97b4b1633d701e2e77603498e8911b55411049e3d8e05be2cf599",
+    "scripts/serve_family_qwen.py": "f9a10c6f496e6c0dbd3b90486211490acd2990e0e4d71915a379ac4277559440",
+    "scripts/verify_dinner_composite_processor.py": "1fc9ffbb83e1c97e68f8d35d4fe543f1e5fe3f5567164f85cdcab44077ac9465",
+    "scripts/verify_dinner_surface_crop_processor.py": "3186bb928800522efc8e2cda9dc684794c18b65495737bfcad8af8c8d40b6896",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/dinner_qwen_policy.py": "b1ca288a7f42f6277518222d38f46239f02e7c294209e157a01ce40039208e01",
+    "src/household_state_bench/dinner_stove_crop.py": "a8f1c5d5ccd5f338ff766ec7895593958c6f90c0f3f2d8f6abe184b3c501c49f",
+    "src/household_state_bench/dinner_surface_crop_probe.py": "8a2bcd8045e217f7d59ef5fd1dbf027781ffd95ff7045423d5581d5471eed6b4",
+    "src/household_state_bench/dinner_surface_probe.py": "330edf35454988a68512c67a7395bb605a6af7ebef4b3f3832cd485c4b53a2f9",
+    "src/household_state_bench/family_qwen_policy.py": "ac918081440952b121f78a65f317042a3c208a30e0dfe2a0bbd3d86cf6d064b6"
+  },
+  "source_zip_sha256": "e93af389f2f1f01796a52db7adefc4eebe9312e190f241bf9031a67e97d5842a"
+}

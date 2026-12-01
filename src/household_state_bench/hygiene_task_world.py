@@ -21,6 +21,17 @@ from .native_mesh_frames import native_rows, rigid_inverse
 PROFILE = 'hygiene_task_geometry_hypothesis_v1'
 
 
+def needs_failure_frame(tick,frame_count,frame_rows):
+    """Capture only the sole current, genuinely missing control interval."""
+    if type(tick) is not int or type(frame_count) is not int or tick<0 or frame_count<0:
+        raise ValueError('Actual nonnegative tick/frame counts required')
+    if len(frame_rows)!=frame_count or any(row.get('tick')!=i for i,row in enumerate(frame_rows)):
+        raise ValueError('Earlier frame sequence already incomplete; never conceal a gap')
+    if frame_count==tick+1:return False
+    if frame_count==tick:return True
+    raise ValueError('More than the sole current failure frame is missing or count is ahead')
+
+
 def numeric_json(value):
     if value is None or isinstance(value, (str, bool)):
         return value

@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "family_travel_livingroom_v3",
   "task_version": "3",
-  "stage": "CPU_CONTRACT_TESTED",
+  "stage": "NATIVE_REFERENCE_VALIDATED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -11,7 +11,7 @@
     "NATIVE_REFERENCE_VALIDATED",
     "MODEL_EVALUATED"
   ],
-  "native_ready": false,
+  "native_ready": true,
   "allowed_check_statuses": [
     "PENDING",
     "PASS",
@@ -71,15 +71,25 @@
     },
     {
       "id": "native_scale_orientation_collision_and_support",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
@@ -99,9 +109,14 @@
     },
     {
       "id": "exclusive_ownership_and_ack_gated_transitions",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "explicit_work_commit_and_membership_semantics",
@@ -121,41 +136,66 @@
     },
     {
       "id": "exact_three_same_tick_camera_inputs",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "public_goal_static_actions_and_private_future_boundary",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "raw_input_demo_overlay_and_caption_provenance",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "actual_action_wait_log_and_reproducibility_freeze",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "pure_contract_tests",
       "status": "PASS",
       "evidence": [
-        "benchmark/evidence/family_livingroom_v3/r7_core_author_readiness_v2.json"
+        "benchmark/evidence/family_livingroom_v3/revision08_source/core_author_readiness_v2.json"
       ],
       "note": "R7 pure timing/phase/ownership and launcher CPU contracts are separate from native motion validity; exact current test counts/source pins are in the new R7 core receipt. R6 CPU/native receipts remain history."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "model_evaluation_protocol_and_results",
@@ -165,48 +205,68 @@
     },
     {
       "id": "seated_visible_pack_5_seconds_and_inplace_finish_2_seconds",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "one_bag_slot_two_inputs_finished_delivery_interlock",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "human_self_supply_and_finished_delivery",
       "status": "PENDING",
       "evidence": [],
-      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. Human bag supply and final delivery remain unobserved in R6; no optional path validation is inferred."
+      "note": "Human SupplyItem13 and ReturnItem4 observed; human SupplyBag/DeliverBag not observed, so optional path coverage remains pending."
     },
     {
       "id": "gaze_support_hand_visible_air_hold_and_slow_lowering",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Require actual head/eye-derived gaze proxy, right-EE rim support proxy, left-held item air pose4.2s and measured0.8s lowering to final endpoint; no optical/contact or static-moving-hand claim."
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     },
     {
       "id": "common_both_actor_transport_putdown_0p6_seconds",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Both actors and all transport kinds: actual0.6s released-kinematic lowering retains claim/slot until final current-ID/support/empty-hand ACK. Pack release uses its separate0.8s held-arm motion."
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+          "sha256": "145e80fae5e041371843ba02718d908d595382f501407f4ae9886fed72b0c676"
+        }
+      ],
+      "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     }
   ],
-  "new_native_runs": 6,
+  "new_native_runs": 9,
   "new_model_calls": 0,
-  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/r7_core_author_readiness_v2.json",
-  "native_attempt_count": 6,
-  "validated_reference_count": 0,
+  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/revision08_source/core_author_readiness_v2.json",
+  "native_attempt_count": 9,
+  "validated_reference_count": 1,
   "evidence_scope": {
-    "validation": "R7_CHANGED_MECHANICS_NATIVE_PENDING",
+    "validation": "ONE_SCRIPTED_REFERENCE_CURRENT_R8_CASE",
     "profile": "family_livingroom_v3_r7_visible_5s",
-    "current_profile_native_attempt_count": 0,
-    "current_profile_validated_reference_count": 0,
+    "current_profile_native_attempt_count": 3,
+    "current_profile_validated_reference_count": 1,
     "historical_native_attempt_count": 6,
     "historical_validated_reference_count": 1,
-    "all_three_private_policies_current_profile": "NOT_ATTEMPTED",
+    "all_three_private_policies_current_profile": "PRIMARY_ONLY_OTHER2_NOT_ATTEMPTED",
     "Qwen27B": "NOT_ATTEMPTED",
     "model_calls": 0,
     "training": false,
@@ -280,7 +340,87 @@
       ],
       "prospective_annotations": "Frozen authored target/source text and layout.future_execution remain prospective history; this separate post-validation scope does not rewrite frozen run files or their prevalidation native_ready=false self-tags."
     },
-    "limitation": "R6 demonstrated the distinct30s static profile only. Its raw source/definition/layout/receipts/video remain immutable history, not R7 success. New5s visiblehold+lowering, gaze/support hand and0.6s released-kinematic putdown require separate native probe/reference."
+    "limitation": "R6 demonstrated the distinct30s static profile only. Its raw source/definition/layout/receipts/video remain immutable history, not R7 success. New5s visiblehold+lowering, gaze/support hand and0.6s released-kinematic putdown require separate native probe/reference.",
+    "current_reference08": {
+      "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
+      "case_id": "reference08",
+      "source_profile": "R8",
+      "private_policy": "private_priority_01",
+      "seed": 106020002,
+      "native_seconds": 318.0000000000075,
+      "control_ticks": 3180,
+      "video_frames": 3181,
+      "pack_commits": 12,
+      "finish_commits": 4,
+      "delivered_bags": [
+        "backpack",
+        "suitcase",
+        "lunch_cooler",
+        "toiletry_bag"
+      ],
+      "model_calls": 0,
+      "training": false,
+      "other_private_policies": "NOT_ATTEMPTED",
+      "Qwen27B": "NOT_ATTEMPTED",
+      "human_bag_supply_or_delivery": "NOT_OBSERVED",
+      "public_samples": 18,
+      "role_counts": {
+        "human": {
+          "SupplyBag": 0,
+          "SupplyItem": 13,
+          "ReturnItem": 4,
+          "DeliverBag": 0
+        },
+        "robot": {
+          "SupplyBag": 4,
+          "SupplyItem": 4,
+          "ReturnItem": 1,
+          "DeliverBag": 4
+        }
+      }
+    },
+    "evidence": [
+      "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json"
+    ]
   },
-  "historical_validated_reference_count": 1
+  "historical_validated_reference_count": 1,
+  "native_ready_scope": "R8/reference08/private_priority_01/106020002 only",
+  "current_validation": {
+    "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
+    "case_id": "reference08",
+    "source_profile": "R8",
+    "private_policy": "private_priority_01",
+    "seed": 106020002,
+    "native_seconds": 318.0000000000075,
+    "control_ticks": 3180,
+    "video_frames": 3181,
+    "pack_commits": 12,
+    "finish_commits": 4,
+    "delivered_bags": [
+      "backpack",
+      "suitcase",
+      "lunch_cooler",
+      "toiletry_bag"
+    ],
+    "model_calls": 0,
+    "training": false,
+    "other_private_policies": "NOT_ATTEMPTED",
+    "Qwen27B": "NOT_ATTEMPTED",
+    "human_bag_supply_or_delivery": "NOT_OBSERVED",
+    "public_samples": 18,
+    "role_counts": {
+      "human": {
+        "SupplyBag": 0,
+        "SupplyItem": 13,
+        "ReturnItem": 4,
+        "DeliverBag": 0
+      },
+      "robot": {
+        "SupplyBag": 4,
+        "SupplyItem": 4,
+        "ReturnItem": 1,
+        "DeliverBag": 4
+      }
+    }
+  }
 }

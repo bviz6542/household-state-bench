@@ -1,7 +1,7 @@
 # Family travel: living-room packing v3
 
 
-## Current R7 visual revision — native validation pending
+## Current five-second visual profile — R8 reference validated
 
 The user requested bag-directed head pose, a right-hand bag-bracing gesture,
 and a clearly visible item held in the left hand above the bag. R7 uses one
@@ -14,10 +14,20 @@ FinishBag remains 2 seconds. Goals, assets, room placements and action options
 remain unchanged. The gaze measurement uses an authored URDF facial-forward
 proxy and actual head FK; it is not optical eye-tracking evidence.
 
-A separate twelve-fixture native visual prerequisite must pass before a new
-complete reference. CPU source contracts do not establish visual quality or
-new task success. The earlier R6 recording below uses the older 30-second static
-packing profile and remains preserved as historical evidence.
+R8 passed the twelve-fixture native visual prerequisite, followed by one complete
+scripted reference: twelve five-second packings, four two-second finishes and
+four bags currently at the entrance, with empty hands/slots and no pending job.
+The owned environment closed. It recorded 318 native seconds /3180 ticks and
+3181 uncut10fps frames; first visible packing is at video33.2 seconds. See the
+[current completion evidence](../benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json).
+
+The first visual probe stopped after9/12 because the fixed-torso right-hand fit
+missed the toiletry-bag rim. Its failed raw is preserved. R8 adds one bounded
+common-torso/bilateral refinement for every new seated AIR fit, before head aim,
+with the same hand targets, seat, legs, root and tolerances. All12 visual fixtures
+then passed. These two prerequisites are separate from the one complete reference.
+The earlier R6 recording below uses the older30-second profile and remains
+historical evidence; model and other-policy results are still unexecuted.
 
 Historical R6 validation: **one complete scripted native reference** for
 `private_priority_01`, fresh seed`106010005`, source profileR6. All twelve item
@@ -58,14 +68,28 @@ releases the same bag there. Either partner can supply an item to an available
 input slot or return an unpacked input to its original source. No selected
 private human priority is provided to Spot as an answer.
 
-For packing, the person selects any correct item that has actually arrived and
-been released. The person claims the released input, navigates to the chair and attains one final seated pose. An explicitly kinematic PackStart attaches that exact native item from the table to the hand near the bag (actual position change is logged; this does not claim table-pick contact or standing reach). Within one bag/seated residency, the existing pose is reused after checking current native pose, bag transform and target against its saved readback; it is not reapplied or refitted per item. The person then holds that static pose
-for **30 measured native seconds**. Hand/held-item residuals and ownership must
-remain valid during the interval. This is deliberately stationary packing;
-there is no repeated reaching animation during those thirty seconds. Actual
-release near the bag and a correct membership commit are required afterwards.
-Only then may the same item be hidden. A timer or disappearance alone does not
-complete packing.
+For packing, the person selects a correct released input that is currently
+available. After reaching the chair, the person attains the reviewed AIR pose.
+PackStart explicitly attaches that same native item from the table to the left
+hand; the displacement is logged and is not table-pick contact or standing-reach
+proof. The head faces the bag, the right hand stays at a visual rim proxy, and
+the left-held item is clearly above the bag. One verified cached AIR pose is
+reused within a bag/seated residency; each item receives one left-arm lowering
+path. Only an expected empty-hand endpoint may reset to AIR. Unexpected drift
+rejects rather than triggering a corrective full-body refit.
+
+The nominal work interval is **5 native seconds total**: a **4.2-second AIR hold**
+followed by **0.8 seconds of left-arm lowering**. Body, support hand and head
+remain fixed during lowering; that moving interval is never labelled whole-pose
+static. Actual IDs, gaze proxy, hand residuals and ownership are checked.
+Release and exact semantic membership must commit before hiding the item. A timer
+or disappearance alone cannot complete work. This depicts insertion into a
+rigid closed bag rather than simulating cloth or its interior.
+
+General transport putdown lasts **0.6 native seconds**. The native item is
+released, its rigid transform follows the declared visual path, and the task
+claim/slot remains reserved until the final same-ID/support/empty-hand ACK.
+This released kinematic motion does not establish contact or hand tracking.
 
 The person remains seated between consecutive packing/finishing actions or waiting. A static standing restoration occurs only when the person begins a transport action; no sit/stand animation is claimed.
 
@@ -238,7 +262,7 @@ gets one existing fit. No layout, target, tolerance, duration or canonical-seed
 search was added. The complete R6 primary-policy reference linked above provides this version's observed-case evidence. Other policy and model coverage remain separate.
 
 
-## Current evidence and interpretation
+## Historical R6 evidence and interpretation
 
 The frozen R6 execution payload remains unchanged in the raw archive: source
 `200724fd...`, definition`dcbde58a...`, layout`59d900e3...`, prospective plan

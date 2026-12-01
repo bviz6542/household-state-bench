@@ -10,8 +10,9 @@
       "preserved_previous_definition": "family_travel_packing_v2/definition.json",
       "native_ready": true,
       "compatibility_note": "Version-specific family_tasks/hsb inspect9501 still expose preserved v2; v3 has a dedicated guarded launcher and explicit versioned declaration.",
-      "readiness_evidence": "benchmark/evidence/family_livingroom_v3/reference06/completion_link_v1.json",
-      "evidence_scope": "R6 one case / private_priority_01 / seed106010005; other2policies and v3Qwen NOT_ATTEMPTED"
+      "evidence_scope": "R8 five-second profile/reference08/private_priority_01/106020002 one case only. Other2policies and v3Qwen NOT_ATTEMPTED. Historical R6 remains separate.",
+      "historical_readiness_evidence": "benchmark/evidence/family_livingroom_v3/reference06/completion_link_v1.json",
+      "readiness_evidence": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json"
     },
     {
       "case_id": "9502",

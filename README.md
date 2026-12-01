@@ -5,8 +5,9 @@
 and items at the actual living-room coffee table; either partner can transport,
 but only the seated person packs. The current visual revision uses a nominal 5-second held-item
 interval: 4.2 seconds visibly above the bag and 0.8 seconds lowering, with the
-head aimed toward the bag and the other hand at its rim. Native validation of
-this changed profile is pending. Finished bags remain on that same table until either partner carries
+head aimed toward the bag and the other hand at its rim. One full R8 scripted reference now validates this profile in the primary case:
+12packings/4finished bags at the entrance,318native seconds and3181uncut frames
+([current evidence](benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json)). Finished bags remain on that same table until either partner carries
 them to the entrance. One full historical R6 (30-second) scripted reference was validated for the primary private policy
 ([scoped evidence](benchmark/evidence/family_livingroom_v3/reference06/completion_link_v1.json)).
 The new v3 Qwen evaluation and the other two policy variations are not yet run.

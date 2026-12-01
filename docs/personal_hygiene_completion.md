@@ -38,58 +38,40 @@ Completion requires all four work ACKs, the six original native IDs currently
 released on their final supports, empty grasp managers and no pending work,
 transport, claim or interaction lease.
 
-## Current implementation and evidence
+## Native implementation and current evidence
 
-The H5 reach profile uses the one existing native authored reach seed, bounded
-same-target FK and eight actual transition intervals. Transition foot proxies
-are checked against their measured start/end envelope; the static work foot
-predicate remains separate. H6 framing derives a camera anchor from the actual
-head and both hands. Viewer labels are reduced to current tools, actors and key
-locations; saved model identity labels and static prompts are retained. The
-Native3.9 placement API repair uses `Matrix4.transform_vector` for rotation-only
-bounding corners instead of an unsupported `Matrix3 @ Vector3` binding.
+Transport uses the existing native reach motion, followed by bounded FK to the
+same grip or rigid three-point placement target. Newly authored quaternion
+controls are normalized; measured native evidence is never repaired. A target
+is projected once onto the actor's current connected walking island. Fixed
+fixture corners and eight declared points around the currently observed other
+actor permit walking detours without changing named goals or object poses.
 
-H6 stopped before Env construction because a reused family towel mesh was
-missing from its new deployment. H7 passed initialization/reach and stopped at
-tick43 on that vector-binding error. Their source, cases, seeds and raw records
-remain preserved. These are runtime/deployment failures, not Qwen failures.
+Care work uses a floor-anchored standing posture and arm-only gestures. For
+transport, the native spine1–3 chain may bend along with the arm so that a person
+can reach a low towel receiver. The pelvis, legs, base, task targets, seventy-step
+fit budget and original 2.5cm hand gate are retained. The actual pinned URDF
+places the spine above the pelvis, outside both foot branches. Runtime endpoint
+and interval foot checks still apply. This is authored kinematics, not balance,
+contact force or medical cleanliness.
 
-H8 exposed a symmetric walking-access wait and was explicitly interrupted as
-a debug run. H9 used bounded current-actor detours and recorded all six tool IDs
-in a fixed whole-house view, but stopped at native tick50 because accumulated
-float32 walking rotations exceeded the unchanged rigid-matrix gate. Hand fit
-itself was within tolerance. Those runs and raw outputs remain preserved.
+After all four care blocks, the person first performs any available self-return,
+then physically steps back from the workstation while claimed robot cleanup
+finishes. This adds real walking time and no task credit. It applies to the
+shared human behavior, independent of which private preference is selected.
 
-The current source normalizes newly authored walking offset and spherical-joint
-control quaternions before native application, and builds absolute requested
-heading/ground controls in the pinned SDK convention. It does not normalize
-measured native evidence or relax fit, foot or terminal gates. A Native3.9
-Magnum-only300-composition check passed (maximum nonrigidity3.94e-7, ground
-readback error2.40e-7m). This is numerical interface evidence, not a completed task.
-H11 passed those earlier matrix boundaries and actually released toothpaste
-and the cup at their preparation supports. It stopped at98ticks because an
-aggressive3-second blocked-route diagnostic interrupted ongoing human transport.
-The next motor waits while the other actor's actual base or hands are moving;
-it diagnoses a static access stall only after120unchanged intervals and WAIT.
+The preserved H16 attempt completed brushing, washing and drying, then stopped
+on a symmetric walking-access wait. H17 used the new radial path but stopped on
+a low towel placement: arm-only transport refinement left a 13.9cm residual.
+Their raw movies, failures, exact sources and consumed seeds remain immutable.
+H18 adds the torso transport fit; its complete native reference and video QA
+are currently pending. These runtime failures are not Qwen failures.
 
-Care work now has a separate standing-pose control: one measured world-vertical
-render offset aligns the feet, preserving the SDK navigation base, all object
-poses and current targets. The body enters this stance over8real intervals;
-then only named collar/shoulder/elbow/wrist joints perform care. Full-body native
-reach remains available for low-source transport. ActualNative3.9 matrix binding
-checks confirmed the vertical composition/base identity, but new care FK and
-contact still require actual execution. H12 stayed CPU-only; H13 is staged.
+The latest CPU suite ran563 tests with2 expected skips; the care subset ran94.
+Saved-map PathFinder checks reproduce both blocked H16 routes and verify the
+new clear paths against the recorded fixture and actor clearances. They do not
+construct a Simulator or prove physical contact. Native readiness remains
+false until the complete recorded reference and its visual QA pass.
 
-The previous full local CPU suite passed551tests with2expected skips; the
-current care-specific suite passes84tests. Native readiness,
-complete reference video QA and Qwen27B evaluation remain pending.
-Only Pro6000 physical GPU0 is used under the shared lifetime kernel lock.
-No training, teacher or model inference is part of this reference-only run.
-
-H13 stopped on an API inventory error (Spot has one effector, the human two);
-H14 passed that boundary and brush delivery, then selected a disconnected
-raised navmesh island near the bedroom towel. The current motor projects once
-onto the actor's actual connected walking island at ground height. The saved
-map reproduces the old unreachable island2 and a15.13m reachable floor route
-on island0. Objects, work goals and success tolerances remain unchanged. H15 is
-staged; it has not established a completed reference or model result.
+Execution uses Pro6000 physical GPU0 under one lifetime kernel flock. All
+reference runs have zero model calls; no training or teacher is involved.

@@ -72,14 +72,44 @@
       "outcome": "UNRESTRICTED_NAVMESH_SNAP_SELECTED_DISCONNECTED_RAISED_ISLAND2",
       "owned_closed": true,
       "actual_partial": "Brush transport/release plus human toothpaste/cup supplies verified; no care work commit"
+    },
+    {
+      "case": "H15",
+      "seed": 107020009,
+      "Env": 1,
+      "ticks": 337,
+      "outcome": "FIXED_FIXTURE_CLEARANCE_ERROR",
+      "actual_partial": "Actual toothpaste dispensing and brushing phases",
+      "owned_closed": true
+    },
+    {
+      "case": "H16",
+      "seed": 107020010,
+      "Env": 1,
+      "ticks": 762,
+      "outcome": "SYMMETRIC_STATIC_ACTOR_ACCESS_WAIT",
+      "actual_partial": "BrushTeeth367/WashFace452/DryFace633",
+      "owned_closed": true
+    },
+    {
+      "case": "H17",
+      "seed": 107020011,
+      "Env": 1,
+      "ticks": 661,
+      "outcome": "LOW_RECEIVER_HUMAN_ARM_ONLY_PLACEMENT_IK_ERROR",
+      "actual_partial": "Three care works and actual radial path at591; final 13.9cm hand residual",
+      "owned_closed": true
     }
   ],
   "next_reference": {
-    "case": "H15",
-    "seed": 107020009,
-    "status": "CPU_FROZEN_NOT_EXECUTED",
-    "plan_sha256": "19d95859979de7eb5863fdd8554b7b0b20612daaf79c677f93b75de72141baf4",
-    "controls": "One named approach on current connected walking island using actual ground height; actual native effector inventory; standing arm-only care"
+    "case": "H18",
+    "seed": 107020012,
+    "status": "ACTUAL_RUNNING_REFERENCE_ONLY",
+    "plan_sha256": "a3b6ced11bd93385ca833ac87f514ea066bba711c1f7e9b7476e9611c515da38",
+    "source_commit": "9748098",
+    "parent": 764999,
+    "native": 765002,
+    "controls": "Transport spine1..3 plus arms, same native seed and strict goals/gates; care arm-only; aftercare actual stepback"
   },
   "retained_limits": [
     "No measured native matrix normalization",
@@ -105,5 +135,11 @@
     "actual_saved_map_sha256": "6e70a0a6866d982f4fb595cb96ce45559802a689c943dedcc3c1e5ecd102c6b4",
     "new_geodesic_distance_m": 15.132468223571777,
     "object_pose_or_goal_changed": false
+  },
+  "CPU_suite": {
+    "run": 563,
+    "skipped": 2,
+    "care_subset": 94,
+    "status": "PASS"
   }
 }

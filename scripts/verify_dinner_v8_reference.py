@@ -13,6 +13,32 @@ MISSION = 'Prepare dinner for two and tidy the work area. Put two bowls of soup 
 def need(condition, message):
     if not condition: raise ValueError(message)
 
+def qualified_portion_interval(rows, events, key):
+    starts, finishes, rests = ([r for r in rows if r['boundary']==kind] for kind in ('started','finished','uncredited_initial_rest'))
+    need(len(starts)==len(finishes)==1 and len(rests)<=1, 'One native start/finish and at most one private initial-rest record required')
+    start, end = num(starts[0]['native_time_seconds']), num(finishes[0]['native_time_seconds'])
+    qualified, excluded = start, 0.
+    if rests:
+        rest=rests[0]; a=rest['audit']; elapsed=num(rest['native_time_seconds'])-start
+        need(0<elapsed<=.25 and close(elapsed,a['motion_sample_dt_seconds']) and num(a['right_hand_delta_m'])==0.
+             and a['stage']=='dip' and a['cycle_index']==0 and a['portion_motion_valid'] is False
+             and all(a[k] is True for k in ('geometry_and_grasp_valid','dip_geometric','ladle_grasped','native_clock_matches_sample')),
+             'Only the first positive-time geometry-valid zero-movement dip may be uncredited')
+        need(a['serving_bowl_native_id']==starts[0]['audit']['serving_bowl_native_id']
+             and a['ladle_native_id']==starts[0]['audit']['ladle_native_id'] and close(a['native_time_seconds'],rest['native_time_seconds']), 'Initial rest native identity/clock mismatch')
+        need(not any(start<num(r['native_time_seconds'])<num(rest['native_time_seconds']) for r in rows), 'Initial rest is not the first positive native observation')
+        qualified, excluded = num(rest['native_time_seconds']), elapsed
+    need(close(end-qualified,12.), 'Actual qualified native portion interval must remain twelve seconds')
+    began, ended = ([e for e in events if e['type']==kind and e.get('object_id')==key] for kind in ('portion_started','portion_finished'))
+    need(len(began)==len(ended)==1 and close(began[0]['duration_seconds'],12.), 'Matching workflow portion boundaries required')
+    first,last=num(began[0]['time_seconds']),num(ended[0]['time_seconds'])
+    blocked=[num(e['time_seconds']) for e in events if e['type']=='portion_blocked' and e.get('object_id')==key]
+    need(all(first<=t<=last for t in blocked), 'Portion reset outside workflow stage')
+    reset=max([first]+blocked)
+    need(close(last-reset,12.) and close(qualified,reset,.008+1e-9) and close(end,last,.008+1e-9), 'Qualified workflow portion time or 8ms clock binding failed')
+    need(all(r['audit']['portion_motion_valid'] is True for r in rows if r['boundary'] in ('working','finished') and num(r['native_time_seconds'])>qualified+1e-6), 'Native motion fails inside qualified portion tail')
+    return dict(uncredited_initial_rest_seconds=excluded, initial_rest_credited_as_work_seconds=0., qualified_native_seconds=end-qualified, qualified_workflow_seconds=last-reset)
+
 def audit(directory):
     directory = Path(directory)
     report = dict(status='FAIL', validation_scope='V8_SCRIPTED_REFERENCE_JSON_ONLY', checks={}, errors={}, metrics={},
@@ -72,11 +98,11 @@ def audit(directory):
                 a = row['audit']; need(all(a[k] is True for k in ('ladle_grasped', 'stir_motion_valid', 'liquid_contact_valid', 'actual_drawable_frames_match_binding', 'native_clock_matches_sample')) and .98 <= num(a['bowl_submerged_fraction']) <= 1. and .03 <= num(a['center_depth_below_surface_m']) <= .075, 'Actual rendered-liquid stirring evidence failed')
         need(close(state['cook_elapsed_seconds'], 25.) and close(freeze['timings']['cook'], 25.), 'Separate qualified final cook must be 25 seconds')
     def portions_and_shared_actual_transports():
-        records, owners = portion['records'], {}
+        records, owners, intervals = portion['records'], {}, {}
         need(portion['bowl_native_ids'] == bowl_ids, 'Portion bowl IDs differ')
         for key in BOWLS:
             rows = [r for r in records if r['object_id'] == key]; finishes = [r for r in rows if r['boundary'] == 'finished']; starts = [r for r in rows if r['boundary'] == 'started']
-            need(len(finishes) == len(starts) == 1 and close(num(finishes[0]['native_time_seconds'])-num(starts[0]['native_time_seconds']), 12.), 'One actual twelve-second portion per bowl required')
+            intervals[key] = qualified_portion_interval(rows,events,key)
             end = finishes[0]; p, a = end['proof'], end['audit']
             need(p['object_id'] == key and p['native_object_id'] == bowl_ids[key] and p['ladle_native_object_id'] == result['ladle_native_id'] and p['pot_native_object_id'] == ids['meal_pot'] and p['actor'] == 'human', 'Portion native identities differ')
             need(all(p[k] is True for k in ('same_id_verified', 'pot_on_stove', 'ingredients_retained', 'bowl_supported', 'bowl_released', 'at_station', 'portion_motion_verified', 'native_fill_observed', 'ladle_released', 'hands_free')) and p['native_dip_count'] == p['native_pour_count'] == 2, 'Actual fill commit/two dips/pours missing')
@@ -94,7 +120,7 @@ def audit(directory):
         cooked = next(i for i,e in enumerate(events) if e['type']=='meal_ready')
         for key in TOOLS:
             move = transport(key,'sink'); need(move is not None and move['request_index'] > cooked, 'Same-ID postcook cleanup grasp/release absent'); owners[key] = move['actor']
-        report['metrics']['observed_transport_actors'] = owners
+        report['metrics'].update(observed_transport_actors=owners, qualified_portion_intervals=intervals)
     def cleanup_frames():
         need(all_true(terminal['hands_free'], ('human','robot')) and all_true(terminal['containers_closed'], ('fridge','storage')) and terminal['native_jobs_empty'] is True and terminal['container_claims_empty'] is True and state['portioning_bowl'] is None, 'Open containers/held tools/pending jobs')
         need(cleanup['owned_environment_closed'] is True and cleanup['physical_gpu'] == 0 and cleanup['pid'] == freeze['pid'] and cleanup['signals_to_other_processes'] == 0, 'Owned cleanup failed')

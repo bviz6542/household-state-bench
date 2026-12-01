@@ -35,6 +35,31 @@ KEY_PHASES = tuple(BASE_KEY_PHASES[i]+(BASE_KEY_PHASES[i+1]-BASE_KEY_PHASES[i])*
 BOWL_OPENING_INNER_RADIUS_M = .092
 
 
+def qualify_native_probe(samples):
+    """Require twelve actual seconds of motion; initial resting dip earns zero."""
+    if len(samples)!=122:raise ValueError('Initial observation plus121 actual control samples required')
+    if any(not 0<b['native_time_seconds']-a['native_time_seconds']<=.25 for a,b in zip(samples,samples[1:])):
+        raise ValueError('Positive bounded actual native clock increments required')
+    prefix=samples[1:-120]
+    excluded=0
+    for sample in prefix:
+        if sample['portion_motion_valid']:continue
+        elapsed=sample['native_time_seconds']-samples[0]['native_time_seconds']
+        rest=(0<elapsed<=.25 and sample['stage']=='dip'and sample['cycle_index']==0
+            and sample['geometry_and_grasp_valid']is True and sample['dip_geometric']is True
+            and sample['right_hand_delta_m']==0 and sample['motion_sample_dt_seconds']>0)
+        if not rest:raise ValueError('Only an actual initial resting dip may precede qualified work')
+        excluded+=1
+    if excluded>1 or not all(s['portion_motion_valid']is True for s in samples[-120:]):
+        raise ValueError('All120 credited samples must contain valid actual portion motion')
+    start=samples[-121]['native_time_seconds'];finish=samples[-1]['native_time_seconds']
+    if abs(finish-start-12.)>1e-6:raise ValueError('Credited native interval must be exactly twelve seconds')
+    return dict(qualified_final_12_seconds=True,qualified_control_samples=120,
+        qualified_native_start=start,qualified_native_finish=finish,
+        qualified_native_seconds=finish-start,uncredited_initial_rest_samples=excluded,
+        initial_rest_credited_seconds=0)
+
+
 def portion_clock(elapsed, *, cycle_seconds=6., cycles=2):
     if (not math.isfinite(elapsed) or elapsed < -1e-7 or not math.isfinite(cycle_seconds)
             or cycle_seconds < 5. or type(cycles) is not int or cycles != 2):

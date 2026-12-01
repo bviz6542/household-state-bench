@@ -446,7 +446,7 @@ def _execute(args):
         write('tool_geometry_qa.json',dict(objects=receipt,skeletons=skeletons,native_time_seconds=float(sim.get_world_time()),
             visual_stage='filled_engineering_geometry_only_no_semantic_progress',model_requests=0))
         if soups:
-            from .dinner_portion_motion_v8 import set_ladle_portion_pose
+            from .dinner_portion_motion_v8 import set_ladle_portion_pose,qualify_native_probe
             transform=board_rec.get_global_transform(sim)
             corners=[list(transform.transform_point(mn.Vector3(x,y,z)))for x in(board_rec.bounds.min[0],board_rec.bounds.max[0])
                 for y in(board_rec.bounds.min[1],board_rec.bounds.max[1])for z in(board_rec.bounds.min[2],board_rec.bounds.max[2])]
@@ -480,7 +480,11 @@ def _execute(args):
                     for _ in range(121):
                         sim.step_physics(dt);physics_steps+=1;probe.apply(float(sim.get_world_time()));samples.append(probe.audit())
                     trial=dict(samples=samples,final=probe.audit(),positive_samples_all_valid=all(a['portion_motion_valid']for a in samples[1:]))
-                    accepted=trial['positive_samples_all_valid']and trial['final']['scoop_count']==2 and trial['final']['pour_count']==2
+                    try:
+                        trial.update(qualify_native_probe(samples))
+                        accepted=trial['final']['scoop_count']==2 and trial['final']['pour_count']==2
+                    except ValueError as error:
+                        trial.update(qualified_final_12_seconds=False,qualification_error=str(error));accepted=False
                     fit_attempts[key].append(dict(stance=stance.tolist(),accepted=accepted,scope='actual_wrist_and_two_native_cycles',probe=trial))
                     write('portion_stance_fit_attempts.json',fit_attempts)
                     tool_grasp.desnap(force=True);probe.restore();ladle.transformation=ladle_rest;restore_transport_hand()
@@ -492,7 +496,7 @@ def _execute(args):
                 model_requests=0,physics_steps=physics_steps,probes=probes,
                 setup_initial_pose_placement=True,full_reference_uses_actual_navmesh_walk=True,
                 initial_bowl_support={key:bool(SimBasedPredicates.is_on_top(sim,[objects[key].handle],[board_f['handle']]).is_satisfied)for key in soup_bowls}))
-            if not all(x['positive_samples_all_valid']and x['final']['scoop_count']==2 and x['final']['pour_count']==2 for x in probes.values()):
+            if not all(x['qualified_final_12_seconds']and x['final']['scoop_count']==2 and x['final']['pour_count']==2 for x in probes.values()):
                 raise RuntimeError('Bounded native portion probe failed actual trajectory or two dip/pour crossings')
             write('portion_stance_calibration.json',dict(schema='dinner_v8_native_portion_stance_calibration_v1',
                 stances=chosen_stances,pot_world_position=list(pot.translation),
@@ -869,6 +873,12 @@ def _execute(args):
             portion_records.append(dict(boundary='started',object_id=name,tick=tick,native_time_seconds=now,audit=portion_pose.audit()))
         portion_pose.apply(float(sim.get_world_time()))
         audit=portion_pose.audit()
+        if (not audit['portion_motion_valid']and audit['geometry_and_grasp_valid']and audit['dip_geometric']
+                and audit['stage']=='dip'and audit['cycle_index']==0 and audit['right_hand_delta_m']==0
+                and 0<float(sim.get_world_time())-portion_pose.start_time<=.25
+                and not any(r['boundary']=='uncredited_initial_rest'and r['object_id']==name for r in portion_records)):
+            portion_records.append(dict(boundary='uncredited_initial_rest',object_id=name,tick=tick,
+                native_time_seconds=float(sim.get_world_time()),credited_work_seconds=0,audit=audit))
         if float(sim.get_world_time())-portion_pose.start_time>12.5 and not workflow.portion_ready:
             write('portion_failure.json',dict(object_id=name,actual_audit=audit,
                 qualified_seconds=workflow.portion_elapsed_seconds,bowl_support=native_support(name,'serving_counter')))

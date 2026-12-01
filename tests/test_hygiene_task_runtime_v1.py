@@ -14,7 +14,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from household_state_bench.hygiene_task_world import hypothesis_anchor,numeric_json,approach_offsets,needs_failure_frame
-from household_state_bench.hygiene_task_driver import GRAMMAR,model_sample,HygieneTaskDriver
+from household_state_bench.hygiene_task_driver import GRAMMAR,model_sample,HygieneTaskDriver,projected_approach_record,MOTOR_PROFILE
 from household_state_bench.hygiene_task_plan import SOURCES
 from household_state_bench.hygiene_workflow import HygieneWorkflow,ITEMS
 from household_state_bench.public_scene_qwen import public_request
@@ -31,6 +31,20 @@ def fixture_folder():
 
 
 class TaskBoundaries(unittest.TestCase):
+    def test_v2_canonical_endpoint_is_finite_recorded_and_not_a_reach_claim(self):
+        row=projected_approach_record([1,1,1],[3,0,1])
+        self.assertEqual(row['canonical_sdk_endpoint_world'],[3.,0.,1.])
+        self.assertEqual(row['projection_xz_distance_m'],2.)
+        self.assertEqual(row['projection_calls'],1)
+        self.assertEqual(row['endpoint_semantics'],MOTOR_PROFILE)
+        self.assertFalse(row['reachability_or_grasp_success_implied'])
+        with self.assertRaises(RuntimeError):projected_approach_record([1,1,1],[float('nan'),0,1])
+        body=ast.parse((ROOT/'src/household_state_bench/hygiene_task_driver.py').read_text())
+        method=next(n for c in body.body if isinstance(c,ast.ClassDef) and c.name=='HygieneTaskDriver' for n in c.body if isinstance(n,ast.FunctionDef) and n.name=='nav')
+        snaps=[n for n in ast.walk(method) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='snap_point']
+        self.assertEqual(len(snaps),1)
+        self.assertNotIn('super()',ast.unparse(method))
+
     def test_only_one_uncaptured_failure_interval_can_be_added(self):
         self.assertTrue(needs_failure_frame(0,0,[]))
         self.assertTrue(needs_failure_frame(3,3,[dict(tick=i) for i in range(3)]))

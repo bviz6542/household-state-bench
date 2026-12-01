@@ -20,6 +20,19 @@ from .native_mesh_frames import native_rows
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
+MOTOR_PROFILE = 'hygiene_named_approach_projection_once_v2'
+
+
+def projected_approach_record(nominal,snapped):
+    """One canonical SDK result is the endpoint, not a near-pose acceptance test."""
+    a,b=[float(x) for x in nominal],[float(x) for x in snapped]
+    if len(a)!=3 or len(b)!=3 or not all(math.isfinite(x) for x in a+b):
+        raise RuntimeError('Canonical named-approach navmesh projection is nonfinite')
+    delta=[y-x for x,y in zip(a,b)]
+    return dict(nominal_world=a,canonical_sdk_endpoint_world=b,projection_delta_world=delta,
+        projection_distance_m=math.sqrt(sum(x*x for x in delta)),projection_xz_distance_m=math.hypot(delta[0],delta[2]),
+        endpoint_semantics=MOTOR_PROFILE,projection_calls=1,alternate_endpoint_search=False,
+        reachability_or_grasp_success_implied=False)
 
 
 def model_sample(saved, destination):
@@ -46,6 +59,7 @@ def model_sample(saved, destination):
 class HygieneTaskDriver(HygieneReference):
     def __init__(self,world):
         if world.profile!='hygiene_task_geometry_hypothesis_v1':raise ValueError('Explicit task-local profile required')
+        if world.plan.get('motor_profile')!=MOTOR_PROFILE:raise ValueError('Explicit v2 one-projection motor profile required')
         self.w,self.flow=world,world.flow;self.policy=world.plan['private_policy'];self.budget=world.plan['control_budget']
         if self.policy not in POLICIES:raise ValueError('Unknown private human policy')
         self.jobs={};self.actions={0:'WAIT',1:'WAIT'};self.attachments={};self.pose_records=[]
@@ -78,6 +92,66 @@ class HygieneTaskDriver(HygieneReference):
         if world.plan['mode']=='qwen':
             from .public_scene_qwen import PublicSceneQwenClient
             self.client=PublicSceneQwenClient(world.plan['model_endpoint'],world.out/'model_calls',max_tokens=192)
+
+    def nav(self,uid,target,region):
+        """Follow one SDK-projected named approach with all original movement gates.
+
+        The original v1 4cm-nearness rejection is not used under this NEW motor
+        profile: its nominal point is an authored station hint, and one SDK
+        snap result defines the real route endpoint. There is no second snap,
+        pose/angle/radius search or direct actor placement at that endpoint.
+        """
+        w,np=self.w,self.w.np;offsets=w.layout.get('approach_offsets_m',{})
+        park=uid==0 and region=='internal_robot_initial_park'
+        if park:end=np.asarray(w.work_center)+np.asarray(w.layout['robot_initial_offset_m'])
+        else:
+            if region not in offsets or str(uid) not in offsets[region]:raise RuntimeError('Explicit named actor approach missing: '+region)
+            end=np.asarray(target)+np.asarray(offsets[region][str(uid)])
+        snapped=np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(end)),dtype=float)
+        self.event('native_named_approach_projection_raw',actor_uid=uid,region=region,
+            nominal_world=end.tolist(),canonical_sdk_endpoint_world=snapped.tolist(),projection_calls=1,motor_profile=MOTOR_PROFILE)
+        record=projected_approach_record(end,snapped)
+        self.event('native_named_approach_projection',actor_uid=uid,region=region,target_world=np.asarray(target).tolist(),**record)
+        path=w.hs.ShortestPath();path.requested_start=w.actor(uid).base_pos;path.requested_end=w.mn.Vector3(snapped)
+        if not w.sim.pathfinder.find_path(path):raise RuntimeError('No actual navmesh route to canonical named approach')
+        points=[np.asarray(p,dtype=float) for p in path.points[1:]]
+        if any(not np.isfinite(p).all() for p in points):raise RuntimeError('Nonfinite actual native route')
+        from .family_navigation import path_clear
+        added=[]
+        for key,row in w.layout['fixtures'].items():
+            if row['height_mode']!='floor':continue
+            obj=w.fixtures[key];box=obj.aabb
+            corners=[np.asarray(obj.transformation.transform_point(w.mn.Vector3(x,y,z)))
+                for x in (box.min[0],box.max[0]) for y in (box.min[1],box.max[1]) for z in (box.min[2],box.max[2])]
+            added.append(dict(min_world=np.min(corners,axis=0).tolist(),max_world=np.max(corners,axis=0).tolist()))
+        if not path_clear([np.asarray(w.actor(uid).base_pos)]+points,added,radius=CONTROLS['added_fixture_clearance_m']):
+            raise RuntimeError('Actual native route crosses added fixture footprint; no hidden navmesh correction')
+        self.event('native_route',actor_uid=uid,region=region,nominal_world=record['nominal_world'],
+            canonical_sdk_endpoint_world=record['canonical_sdk_endpoint_world'],points=[p.tolist() for p in points],motor_profile=MOTOR_PROFILE)
+        actor=w.actor(uid);self.actions[uid]='WALK toward '+region
+        while points:
+            position=np.asarray(actor.base_pos,dtype=float);delta=points[0]-position;distance=float(np.linalg.norm(delta))
+            amount=min(distance,CONTROLS['nav_speed_m_per_s']*w.dt);candidate=position+delta*(amount/max(distance,1e-9))
+            other=np.asarray(w.actor(1-uid).base_pos,dtype=float)
+            if np.linalg.norm(candidate[[0,2]]-other[[0,2]])<CONTROLS['actor_clearance_m']:
+                self.actions[uid]='WAIT occupied actor access';self.event('observed_wait',actor_uid=uid,reason='other_actor_current_footprint',duration_seconds=w.dt)
+                yield;continue
+            if distance>1e-8:
+                self.actions[uid]='WALK toward '+region;actor.base_rot=math.atan2(-float(delta[2]),float(delta[0]))
+                actor.base_pos=w.mn.Vector3(candidate);actor.update()
+            if distance<=amount+1e-8:points.pop(0)
+            if uid==1:
+                base=w.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.translate_and_rotate_with_gait(amount,0.)
+                actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update()
+            self.sync_held();yield
+        delta=np.asarray(target)-np.asarray(actor.base_pos)
+        actor.base_rot=float(w.layout['robot_yaw_radians']) if park else math.atan2(-float(delta[2]),float(delta[0]))
+        actor.update();self.sync_held()
+        if uid==1:
+            base=w.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.calculate_stop_pose()
+            actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update();self.sync_held()
+            self.event('native_walk_to_standing_pose',actor_uid=1,physical_contact_validated=False)
+            self.event('native_facing_diagnostic',actor_uid=1,diagnostic=self.face_diagnostic(target),gate=False)
 
     def all_grasps(self):
         result=[]

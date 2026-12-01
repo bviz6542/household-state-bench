@@ -9,6 +9,7 @@ import sys
 from .hygiene_reference_plan import REFERENCE_SOURCES, _external_inputs
 from .hygiene_provisional_layout import DATA_FILES, META_SHA, LAUNCH_SHA, PREDICATE_SHA
 from .hygiene_workflow import POLICIES
+from .hygiene_task_driver import MOTOR_PROFILE
 
 GPU_UUID='GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
 PROFILE='hygiene_task_geometry_hypothesis_v1'
@@ -31,6 +32,7 @@ def validate(repo,plan_path,digest):
     if sha(plan_path)!=digest:raise ValueError('Frozen case-plan raw SHA differs')
     p=read(plan_path)
     if p.get('kind')!='hygiene_task_runtime_v1' or p.get('profile')!=PROFILE:raise ValueError('Explicit new task-local runtime profile required')
+    if p.get('motor_profile')!=MOTOR_PROFILE:raise ValueError('Explicit one-projection v2 motor profile required')
     if p.get('mode') not in ('reference','qwen') or p.get('physical_gpu')!=0 or p.get('gpu_uuid')!=GPU_UUID:raise ValueError('Mode / physical GPU0 UUID differs')
     if p.get('private_policy') not in POLICIES or p.get('observation_condition') not in ('identity_captioned','raw_vision'):raise ValueError('Frozen human policy/current-only observation condition required')
     for key in ('seed','control_budget','model_choice_budget'):

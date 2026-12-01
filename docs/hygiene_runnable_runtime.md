@@ -13,6 +13,16 @@ previously validated layout. Source placement and the old explicit
 COM-zero/margin-1mm policy are recorded. Both actors have one source-defined
 approach at each region; there is no layout/angle/approach search.
 
+Motor successor `hygiene_named_approach_projection_once_v2` interprets each named
+approach as a nominal station hint. Exactly one canonical SDK navmesh projection
+defines its actual Navigate endpoint. Nominal/snapped coordinates, displacement
+and the resulting real route are recorded. This replaces v1's 4cm-nearness
+endpoint condition; it is not a relaxed grasp/reach gate. Finite endpoint, actual
+path, original fixture/actor clearance, native movement, FK/grip/tip/support
+and current-terminal checks remain. A far projection may subsequently fail the
+original reach check. Both reference and Qwen must pin this same new motor
+profile and use a fresh case/root/paired seed, retaining the v1 failed attempt.
+
 Reference mode uses the existing adaptive human and robot heuristic. Qwen mode
 replaces only the robot choice. Both execute actual navigation, bounded FK,
 no-force same-ID native acquisition, measured fixed EE attachment and release

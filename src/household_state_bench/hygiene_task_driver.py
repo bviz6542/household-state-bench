@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_native_effector_inventory_care_v14'
+MOTOR_PROFILE = 'hygiene_connected_floor_approaches_v15'
 
 
 def projected_approach_record(nominal,snapped):
@@ -125,9 +125,13 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         else:
             if region not in offsets or str(uid) not in offsets[region]:raise RuntimeError('Explicit named actor approach missing: '+region)
             end=np.asarray(target)+np.asarray(offsets[region][str(uid)])
-        snapped=np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(end)),dtype=float)
+        from .hygiene_actor_routes import connected_floor_approach
+        authored_end=end.copy()
+        floor_request,snap,island=connected_floor_approach(w.sim.pathfinder,w.mn.Vector3,end,np.asarray(w.actor(uid).base_pos,dtype=float))
+        end=np.asarray(floor_request);snapped=np.asarray(snap,dtype=float)
         self.event('native_named_approach_projection_raw',actor_uid=uid,region=region,
-            nominal_world=end.tolist(),canonical_sdk_endpoint_world=snapped.tolist(),projection_calls=1,motor_profile=MOTOR_PROFILE)
+            requested_world_from_object_height=authored_end.tolist(),nominal_world=end.tolist(),current_walking_island=island,
+            canonical_sdk_endpoint_world=snapped.tolist(),projection_calls=1,motor_profile=MOTOR_PROFILE)
         record=projected_approach_record(end,snapped)
         self.event('native_named_approach_projection',actor_uid=uid,region=region,target_world=np.asarray(target).tolist(),**record)
         path=w.hs.ShortestPath();path.requested_start=w.actor(uid).base_pos;path.requested_end=w.mn.Vector3(snapped)

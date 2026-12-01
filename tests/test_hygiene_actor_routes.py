@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import numpy as np
 
 from household_state_bench.hygiene_actor_routes import (
-    detour_vertices,segment_clear,plan_actor_detour,actor_motion_state,
+    detour_vertices,segment_clear,plan_actor_detour,actor_motion_state,connected_floor_approach,
 )
 
 
@@ -27,14 +27,29 @@ class CurrentActorRoutes(unittest.TestCase):
         with self.assertRaises(ValueError):actor_motion_state(actor)
 
     def world(self,snap_error=0.):
-        def snap(p):return np.asarray(p)+[snap_error,0,0]
+        def snap(p,island=-1):return np.asarray(p)+[snap_error,0,0]
         def find(path):
             path.points=[path.requested_start,path.requested_end]
             return True
         world=NS(np=np,mn=NS(Vector3=lambda p:np.asarray(p,dtype=float)),
             hs=NS(ShortestPath=lambda:NS()),sim=NS(get_world_time=lambda:17.5,
-                pathfinder=NS(snap_point=snap,find_path=find)))
+                pathfinder=NS(snap_point=snap,find_path=find,get_island=lambda p:0)))
         return NS(w=world)
+
+    def test_object_height_never_selects_a_disconnected_bed_island(self):
+        calls=[]
+        def snap(p,island=-1):
+            calls.append((list(p),island))
+            return np.asarray(p) if island==0 else np.asarray([p[0],.78,p[2]])
+        pf=NS(get_island=lambda p:0 if p[1]<.3 else 2,snap_point=snap)
+        request,actual,island=connected_floor_approach(pf,np.asarray,[-3.85,.57,6.22],[-9,.177,-8])
+        self.assertEqual(request,[-3.85,.177,6.22]);self.assertEqual(island,0)
+        self.assertEqual(calls,[([-3.85,.177,6.22],0)])
+        self.assertEqual(actual[1],.177)
+
+    def test_no_current_walking_island_rejects_without_fallback(self):
+        pf=NS(get_island=lambda p:-1)
+        with self.assertRaises(ValueError):connected_floor_approach(pf,np.asarray,[1,.8,2],[0,.177,0])
 
     def test_declared_sides_clear_near_boundary_without_changing_goal(self):
         start=[-.46,0,0];goal=[1,0,0];other=[0,0,0]

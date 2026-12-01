@@ -11,6 +11,17 @@ def actor_motion_state(actor):
         raise ValueError('Finite observed actor base and actual effectors required')
     return [float(v) for p in points for v in p]
 
+
+def connected_floor_approach(pathfinder,vector,nominal,start):
+    """One nearest point on the actor's current connected walking island."""
+    island=int(pathfinder.get_island(vector(start)))
+    if island<0:raise ValueError('Current actor has no walking island')
+    requested=[float(nominal[0]),float(start[1]),float(nominal[2])]
+    snapped=pathfinder.snap_point(vector(requested),island)
+    if any(not math.isfinite(float(v)) for v in snapped) or int(pathfinder.get_island(snapped))!=island:
+        raise ValueError('No finite point on the current connected walking island')
+    return requested,snapped,island
+
 def segment_clear(a,b,center,radius):
     ax,az=float(a[0]),float(a[2]);dx,dz=float(b[0])-ax,float(b[2])-az
     u=max(0.,min(1.,((float(center[0])-ax)*dx+(float(center[2])-az)*dz)/max(dx*dx+dz*dz,1e-12)))
@@ -34,7 +45,9 @@ def plan_actor_detour(driver,start,goal,other,added):
     for side in (1,-1):
         row=dict(side=side,requested_waypoints=detour_vertices(start,goal,other,r,side),accepted=False)
         points=[];position=np.asarray(start,dtype=float);failure=None
-        snaps=[np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(p)),dtype=float) for p in row['requested_waypoints']]
+        island=int(w.sim.pathfinder.get_island(w.mn.Vector3(start)))
+        if island<0:raise RuntimeError('Current actor walking island unavailable')
+        snaps=[np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(p),island),dtype=float) for p in row['requested_waypoints']]
         row['actual_snapped_waypoints']=[p.tolist() for p in snaps]
         if any(not np.isfinite(p).all() or np.linalg.norm((p-np.asarray(q))[[0,2]])>.04 for p,q in zip(snaps,row['requested_waypoints'])):failure='Fixed detour vertex is outside nearby navmesh'
         if failure is None:

@@ -345,7 +345,7 @@ class ExerciseReferenceV2:
         w,np=self.w,self.w.np;job=self.human_job;key=job['key']
         if job['phase']=='approach':
             if not self.move(1,job['route']):return
-            w.stand();job.update(phase='reach',pose=self.make_retarget(),start=w.tick,
+            w.stand();job.update(phase='reach',pose=self.make_retarget(job['source']),start=w.tick,
                 start_hands=np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]))
         if job['phase']=='reach':
             alpha=min(1.,(w.tick-job['start'])/8.);goal=np.asarray([self.grip_world(key),job['start_hands'][1]])
@@ -357,7 +357,7 @@ class ExerciseReferenceV2:
         if job['phase']=='carry':
             arrived=self.move(1,job['route']);self.held_update(1,key,job)
             if not arrived:return
-            w.stand();job.update(phase='release',pose=self.make_retarget(),start=w.tick,
+            w.stand();job.update(phase='release',pose=self.make_retarget('next_station'),start=w.tick,
                 start_hands=np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]))
         if job['phase']=='release':
             dest=w.layout['destinations']['next_station'][key]
@@ -373,10 +373,10 @@ class ExerciseReferenceV2:
             self.event('human_self_supply_completed',object_id=key,support=support)
             job['pose'].restore();w.stand();self.human_job=None;self.human_state='next'
 
-    def make_retarget(self):
+    def make_retarget(self, floor_zone='lift_zone'):
         w=self.w
         return NativeDeadliftRetarget(w.actor(1),self.timeline,w.layout['scene_transform_rows'],
-                                     w.floor_y,w.runtime['humanoid_urdf'])
+                                     w.floor_heights[floor_zone],w.runtime['humanoid_urdf'])
 
     def apply_bar(self,index):
         w=self.w;s=self.timeline.sample(index)
@@ -481,7 +481,7 @@ class ExerciseReferenceV2:
         w=self.w;key=WORK_ITEM[kind]
         support=w.supported(key,'next_station');self.require(support['verified'],'Work prop lacks actual station support')
         self.flow.begin_next_work(kind,dict(actor='human',object_id=key,supported=True,reachable=True,work_pose_verified=True))
-        w.stand();pose=self.make_retarget()
+        w.stand();pose=self.make_retarget('next_station')
         self.human_job={'kind':kind,'key':key,'pose':pose,'start':w.tick,'work_start_native_time':float(w.sim.get_world_time()),'rows':[],'release':False,
             'phase':'reach' if kind=='TowelWipe' else 'work',
             'start_hands':w.np.asarray([w.actor(1).ee_transform(i).translation for i in (0,1)]),

@@ -14,6 +14,8 @@ import shutil
 from .exercise_recording import write_json, sha
 
 NATIVE_CLOCK_PROFILE = 'exercise_requested_0p1_measured_native_elapsed_v3'
+FLOOR_SUPPORT_PROFILE = 'exercise_exact_rug_per_zone_floor_v4'
+FLOOR_COVER_TEMPLATE = '6612b8bbaa15f88ff679932eb9b370d843831c75'
 
 
 def sdk_stage_id(sdk):
@@ -122,6 +124,7 @@ class ExerciseWorldV2:
             'scope':'NEW authored kinematic exercise reference; source9502 is house scaffold only',
             'geometry_scaled':False,'model_runs':0,'physical_contact_forces_validated':False,
             'clock_profile':NATIVE_CLOCK_PROFILE,'requested_step_seconds':self.dt,
+            'floor_support_profile':FLOOR_SUPPORT_PROFILE,
             'duration_authority':'actual sim.get_world_time; requested .1 is not assumed native elapsed'})
         with gzip.open(self.runtime['dataset'], 'rt', encoding='utf-8') as stream: source = json.load(stream)
         episode_id = 'survey_exercise_reference_'+str(seed)
@@ -156,7 +159,7 @@ class ExerciseWorldV2:
         for zone, targets in self.layout['destinations'].items():
             for key, pose in targets.items():
                 targets[key] = self.source_pose_to_body(key, pose)
-        self.layout['support_ids']['next_station'] = [self.stage_id, int(self.items['yoga_mat'].object_id)]
+        self.layout['support_ids']['next_station'].append(int(self.items['yoga_mat'].object_id))
         self.write('initial_runtime_layout.json', self.layout)
         for uid, name in ((0,'robot'), (1,'human')):
             actor = self.actor(uid); row = self.layout['actor_starts'][name]
@@ -179,9 +182,9 @@ class ExerciseWorldV2:
     def bind_declared_floor_once(self):
         """One down-ray per declared zone, before object/actor authored placements.
 
-        The layout's -1 is only a historical placeholder. The installed SDK's
-        stage_id export identifies the stage; require that exact ray hit ID.
-        No alternate point, height search or repaired mesh.
+        Stage is required except for the next station, which may stand on the
+        exact source-pinned static rug. Resolve its actual native ID/handle;
+        neither ID92 nor arbitrary low-height objects are accepted. No search.
         """
         self.stage_id = sdk_stage_id(self.hs)
         records = getattr(getattr(self, 'descriptor_binding', None), 'records', {})
@@ -191,7 +194,7 @@ class ExerciseWorldV2:
                             if name in ('habitat_sim', 'habitat_sim._ext.habitat_sim_bindings')},
                         hardcoded_stage_id=False, FRAME_BOUND=False, anchor_ready=False)
         self.write('stage_identity.json', identity)
-        zones = self.layout['robot_approaches']; rows = {}; heights = []
+        zones = self.layout['robot_approaches']; rows = {}; heights = {}; stage_heights = []
         own = set()
         for uid in (0, 1):
             actor = self.actor(uid).sim_obj
@@ -204,25 +207,48 @@ class ExerciseWorldV2:
                        expected_stage_id=self.stage_id,
                        actual_id=None if hit is None else int(hit.object_id),
                        actual_point=None if hit is None else [float(x) for x in hit.point])
+            accepted_id = hit is not None and int(hit.object_id) == self.stage_id
+            if hit is not None and not accepted_id and zone == 'next_station':
+                obj = self.rom.get_object_by_id(int(hit.object_id))
+                row['floor_cover'] = dict(expected_template=FLOOR_COVER_TEMPLATE,
+                    actual_native_id=None if obj is None else int(obj.object_id),
+                    actual_handle=None if obj is None else str(obj.handle),
+                    actual_motion_type=None if obj is None else str(obj.motion_type),
+                    exact_source_provenance=getattr(self,'floor_cover_provenance',None))
+                accepted_id = (obj is not None and int(obj.object_id) == int(hit.object_id)
+                    and str(obj.handle).split('_:',1)[0] == FLOOR_COVER_TEMPLATE
+                    and obj.motion_type == self.hs.physics.MotionType.STATIC
+                    and getattr(self,'floor_cover_provenance',None) is not None)
+                row['expected_kind'] = 'stage_or_exact_source_pinned_static_rug'
+            row['identity_verified'] = bool(accepted_id)
             rows[zone] = row
             self.write('initial_floor_binding.json', dict(status='PARTIAL', zones=rows, search=False))
-            if hit is None or int(hit.object_id) != self.stage_id or abs(float(hit.point[1])-float(self.layout['floor_y'])) > .10:
+            if not accepted_id or abs(float(hit.point[1])-float(self.layout['floor_y'])) > .10:
                 raise RuntimeError('Declared single floor point is missing/blocked: '+zone)
-            heights.append(float(hit.point[1])); self.layout['support_ids'][zone] = [int(hit.object_id)]
-        if max(heights)-min(heights) > .015:
+            heights[zone] = float(hit.point[1])
+            self.layout['support_ids'][zone] = list(dict.fromkeys([self.stage_id,int(hit.object_id)]))
+            if int(hit.object_id) == self.stage_id: stage_heights.append(float(hit.point[1]))
+        if max(stage_heights)-min(stage_heights) > .015:
             raise RuntimeError('Single exercise plane is not established at all fixed zone points')
-        measured = heights[0]; delta = measured-float(self.layout['floor_y'])
+        declared = float(self.layout['floor_y'])
+        self.floor_heights = heights
+        deltas = {zone: y-declared for zone,y in heights.items()}
+        measured = heights['lift_zone']; delta = deltas['lift_zone']
         self.layout['floor_y'] = measured
         self.layout['scene_transform_rows'][1][3] += delta
-        for row in self.layout['actor_starts'].values(): row['position'][1] += delta
-        for key in ('human_lift', 'human_next'): self.layout[key]['position'][1] += delta
-        for row in self.layout['object_initials'].values(): row['position'][1] += delta
-        for targets in self.layout['destinations'].values():
-            for row in targets.values(): row['position'][1] += delta
-        for point in self.layout['robot_approaches'].values(): point[1] += delta
+        self.layout['actor_starts']['human']['position'][1] += deltas['lift_zone']
+        self.layout['actor_starts']['robot']['position'][1] += deltas['equipment_storage']
+        self.layout['human_lift']['position'][1] += deltas['lift_zone']
+        self.layout['human_next']['position'][1] += deltas['next_station']
+        initial_zones = dict(barbell='lift_zone',yoga_block='equipment_storage',hand_towel='linen_home',yoga_mat='next_station')
+        for key,row in self.layout['object_initials'].items(): row['position'][1] += deltas[initial_zones[key]]
+        for zone,targets in self.layout['destinations'].items():
+            for row in targets.values(): row['position'][1] += deltas[zone]
+        for zone,point in self.layout['robot_approaches'].items(): point[1] += deltas[zone]
         for key in ('eye', 'target'): self.layout['overhead'][key][1] += delta
         self.write('initial_floor_binding.json', dict(status='MEASURED_INITIAL_FLOOR_ONLY', zones=rows,
-            common_floor_y=measured, initial_authored_plane_translation_y=delta,
+            lift_plane_floor_y=measured, per_zone_floor_y=heights, per_zone_initial_translation_y=deltas,
+            initial_authored_lift_plane_translation_y=delta, floor_support_profile=FLOOR_SUPPORT_PROFILE,
             actual_support_or_route_success=False, FRAME_BOUND=False, semantic_grip=False))
 
     def calibrate_mesh_frame(self, key):

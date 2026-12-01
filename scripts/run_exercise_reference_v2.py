@@ -12,7 +12,7 @@ import sys
 import time
 
 SHARED = Path('/home/users/junwoojung/household-state-bench')
-TASK = SHARED/'task_worktrees/exercise-reference-v2-r3'
+TASK = SHARED/'task_worktrees/exercise-reference-v2-r4'
 GROUP = SHARED/'outputs/operator_records/exercise_reference_v2'
 SELF = 'scripts/run_exercise_reference_v2.py'
 UUID = 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
@@ -96,6 +96,19 @@ def preflight(repo, path, expected):
     if plan.get('mode') not in ('reference','qwen'): raise ValueError('Explicit reference/qwen mode required')
     if plan.get('clock_profile') != 'exercise_requested_0p1_measured_native_elapsed_v3':
         raise ValueError('Explicit r3 measured-native-clock profile required')
+    if plan.get('floor_support_profile') != 'exercise_exact_rug_per_zone_floor_v4':
+        raise ValueError('Explicit exact-rug per-zone floor profile required')
+    floor_proof = plan.get('floor_cover_source', {})
+    expected_floor_proof = {
+        'scene_instance':'a4933b2f8873bfbcd73b5b57f42154e0ee722042ada63bd01a8dcdb2cfed93ed',
+        'object_config':'2a0ed9836b74d4fed5bc8eb3da892e6258836ccf098a53723530a250570638cc',
+        'metadata':'3686aac1c1219a502a446fbd6aa64bb5cf9a8830732e79fbd9db4b2c83ce0bf7'}
+    if set(floor_proof) != set(expected_floor_proof):
+        raise ValueError('Exact scene/config/category floor-cover source proof required')
+    for name,digest in expected_floor_proof.items():
+        if floor_proof[name].get('sha256') != digest:
+            raise ValueError('Floor-cover source identity differs: '+name)
+        external_pin(floor_proof[name])
     out = Path(plan['output'])
     if out.exists() or (GROUP/plan['case_id']/'native_child').exists():
         raise FileExistsError('Preserve an existing attempt')
@@ -262,6 +275,7 @@ def main():
         write(records/'installed_manager_source_binding.json', managers.report)
         world = ExerciseWorldV2.__new__(ExerciseWorldV2)
         world.descriptor_binding=binding; world.execution_mode=plan['mode']; world.manager_contract=managers
+        world.floor_cover_provenance=plan['floor_cover_source']
         world.__init__(repo, runtime, layout, Path(plan['output']), plan['seed'])
         outcome['Env'] = world.init_audit.get('environment_constructor_calls', 0)
         expected_actors = (

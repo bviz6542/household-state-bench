@@ -67,3 +67,15 @@ than `.1`, extra recorded intervals hold the preceding pose until the next
 source timestamp is due. A clock jump that skips a selected sample is rejected.
 All actual intervals remain in the uncut video. Source16.8 seconds, accumulated
 native time, requested control time and video duration are distinct records.
+
+The r4 root is `task_worktrees/exercise-reference-v2-r4`, with explicit floor
+profile `exercise_exact_rug_per_zone_floor_v4`. Its plan pins the original house
+scene-instance file, exact rug config and category CSV. At unchanged fixed ray
+points, only `next_station` may use the exact static template
+`6612b8bbaa15f88ff679932eb9b370d843831c75`; the actual native object ID and handle
+are checked instead of assuming ID92. All other zones require the SDK stage ID.
+The stage-only planes retain their .015m common-plane gate. Each zone's measured
+height translates only its initial authored poses in Y: the lift motion remains
+on the lift plane, while the next-station mat, props and human pose use the rug
+plane. Source X/Z positions, geometry and actual support/FK/carry/route gates are
+unchanged. These measurements do not establish contact forces or FRAME_BOUND.

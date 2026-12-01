@@ -58,7 +58,11 @@ New tasks follow the [shared authoring rules](task_authoring_rules.md).
 The list below is the preserved historical final-state case. The separate
 [dinner v4 preparation workflow](dinner_preparation.md) includes washing,
 chopping, cooking and same-pot serving, with one primary-policy scripted
-reference validated. Dinner model evaluations and training remain zero.
+reference independently audited. Four generative-Qwen episodes and two learned-
+head episodes have now completed (256 generated-action decisions and 72 head
+queries). A small frozen-backbone head trained for 100 updates on sixteen
+native teacher samples. See the [actual outcomes and limitations](dinner_frozen_head_pilot_v1_results.md);
+this is supervised imitation, not RL or a general benchmark success rate.
 
 - Loose dining items: `casserole`, `plate_1`, `plate_2`, `spoon_1`, `spoon_2`, `bread`.
 - Bin 1 exact contents: `bowl`, `mill`.

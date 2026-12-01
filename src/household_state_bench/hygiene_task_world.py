@@ -20,7 +20,7 @@ from .native_mesh_frames import native_rows, rigid_inverse
 
 PROFILE = 'hygiene_task_geometry_hypothesis_v1'
 CLOCK_PROFILE = 'hygiene_measured_native_intervals_v3'
-CAMERA_PROFILE = 'hygiene_current_geometry_fixed_candidates_v4'
+CAMERA_PROFILE = 'hygiene_current_head_hand_center_v6'
 
 
 def camera_ray_clear(distance,hits,allowed_ids):
@@ -293,7 +293,9 @@ class HygieneTaskWorld(HygieneWorld):
         labels=[dict(key=k,label=k,world_point=list(v.translation)) for k,v in dict(self.fixtures,**self.items).items()]
         labels += [dict(key=k,label=k,world_point=v['anchor'].tolist()) for k,v in self.region.items()]
         labels += [dict(key=k,label=k,world_point=list(self.actor(uid).base_pos)) for uid,k in ((0,'robot'),(1,'human'))]
-        target=self.head_point().tolist() if hasattr(self,'head_link') else (self.np.asarray(self.actor(1).base_pos)+[0,1.3,0]).tolist()
+        from .hygiene_task_visuals import current_head_hand_camera,viewer_views
+        framing=current_head_hand_camera(self.head_point(),[self.actor(1).ee_transform(i).translation for i in (0,1)])
+        target=framing['shared_camera_anchor_world']
         ray_records=[]
         def clear(eye,aim,actor_name):
             delta=self.np.asarray(aim,dtype=float)-self.np.asarray(eye,dtype=float);distance=float(self.np.linalg.norm(delta))
@@ -311,12 +313,12 @@ class HygieneTaskWorld(HygieneWorld):
         if float(self.sim.get_world_time())!=before:raise RuntimeError('Capture changed native time')
         if self.camera_ray_log is None:self.camera_ray_log=(self.out/'camera_visibility_rays.jsonl').open('x',encoding='utf-8')
         self.camera_ray_log.write(json.dumps(numeric_json(dict(tick=self.tick,native_time_seconds=before,camera_profile=CAMERA_PROFILE,
-            selected={k:dict(candidate=v.get('candidate'),clear=v.get('clear'),visibility_attempts=v.get('visibility_attempts')) for k,v in views['cameras'].items()},checks=ray_records)))+'\n');self.camera_ray_log.flush()
+            selected={k:dict(candidate=v.get('candidate'),clear=v.get('clear'),visibility_attempts=v.get('visibility_attempts')) for k,v in views['cameras'].items()},checks=ray_records,human_framing=framing)))+'\n');self.camera_ray_log.flush()
         current=dict(tick=self.tick,native_time_seconds=before,robot_action=action,human_action=phase or 'observed idle',captions=[])
         folder=self.out/'inputs'/('%06d'%self.tick);raw=export_inputs(folder,views,current,condition=self.plan['observation_condition'])
         viewer=copy.deepcopy(current);viewer['captions']=['Authored kinematic care motion; no fluid/skin/oral/force proof.',
             'Observed work ACKs: '+', '.join(sorted(self.flow.completed)) if self.flow else 'INITIALIZATION INCOMPLETE']
-        frame=compose_frame(views,viewer,title='After-work hygiene | '+('SCRIPTED REFERENCE' if self.plan['mode']=='reference' else 'QWEN27B'),font_path=self.font)
+        frame=compose_frame(viewer_views(views),viewer,title='After-work hygiene | '+('SCRIPTED REFERENCE' if self.plan['mode']=='reference' else 'QWEN27B'),font_path=self.font)
         image=self.out/'frames'/('%06d.png'%self.tick);frame.save(image);self.writer.append_data(self.np.asarray(frame))
         row=dict(tick=self.tick,native_time_seconds=before,frame_index=self.frame_count,capture_time_before=before,capture_time_after=before,
             cameras=views['cameras'],model_images=raw['model_images'],input_metadata_sha256=hashlib.sha256((folder/'metadata.json').read_bytes()).hexdigest(),

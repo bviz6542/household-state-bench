@@ -3,9 +3,11 @@
 **Latest family-flow revision (2026-12-02):** the user's current goal is now
 [living-room packing v3](docs/family_livingroom_v3.md): collect scattered bags
 and items at the actual living-room coffee table; either partner can transport,
-but only the seated person packs. Each item uses a 30-second static held-item
-work pose. Finished bags remain on that same table until either partner carries
-them to the entrance. One full R6 scripted reference is now validated for the primary private policy
+but only the seated person packs. The current visual revision uses a nominal 5-second held-item
+interval: 4.2 seconds visibly above the bag and 0.8 seconds lowering, with the
+head aimed toward the bag and the other hand at its rim. Native validation of
+this changed profile is pending. Finished bags remain on that same table until either partner carries
+them to the entrance. One full historical R6 (30-second) scripted reference was validated for the primary private policy
 ([scoped evidence](benchmark/evidence/family_livingroom_v3/reference06/completion_link_v1.json)).
 The new v3 Qwen evaluation and the other two policy variations are not yet run.
 The v2 reference and model results below remain separate historical evidence. The version-specific

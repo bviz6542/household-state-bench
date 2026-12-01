@@ -8,9 +8,13 @@ from copy import deepcopy
 import math
 
 from .family_workflow import BAG_MEMBERS, PRIVATE_BAG_PRIORITIES, WorkflowError
+from .family_livingroom_config import (
+    PACK_SECONDS, PACK_VISIBLE_HOLD_SECONDS, PACK_LOWER_SECONDS, FINISH_SECONDS,
+    TIME_EPSILON_SECONDS, TRANSPORT_PUTDOWN_SECONDS,
+)
 
 
-VERSION = "family_livingroom_single_bag_v1"
+VERSION = "family_livingroom_single_bag_v2_visible_5s"
 ACTORS = frozenset(("human", "robot"))
 ITEM_SLOTS = ("input_slot_0", "input_slot_1")
 BAG_SLOT = "active_bag_slot"
@@ -34,20 +38,22 @@ class LivingRoomFamilyWorkflow:
 
     ``claim_transport`` returns its reserved destination; every grasp/release
     carries the bound native ID. Claims last until an acknowledged release.
-    ``advance_native_time`` only credits attested seated static-hold intervals;
+    ``advance_native_time`` credits the verified visible hold and slow lowering;
     a timer without those observations cannot complete packing or mark-ready.
     """
 
-    def __init__(self, private_policy="private_priority_01", pack_seconds=30.0,
-                 finish_seconds=2.0):
+    def __init__(self, private_policy="private_priority_01", pack_seconds=PACK_SECONDS,
+                 finish_seconds=FINISH_SECONDS):
         _require(private_policy in PRIVATE_BAG_PRIORITIES, "Unknown private priority")
         self._policy = private_policy
         self._priority = PRIVATE_BAG_PRIORITIES[private_policy]
         self.pack_seconds = _number(pack_seconds, True)
         self.finish_seconds = _number(finish_seconds, True)
+        _require(self.pack_seconds == PACK_SECONDS and self.finish_seconds == FINISH_SECONDS,
+                 "Use the one frozen R7 timing profile; historical30s runs are separate")
         self._item_bag = {item: bag for bag, members in BAG_MEMBERS.items() for item in members}
         self._objects = {obj: {"zone": "source_" + obj, "held_by": None,
-                               "claim": None, "support_id": None}
+                               "claim": None, "support_id": None, "grasp_native_time_seconds": None}
                          for obj in (*BAG_MEMBERS, *self._item_bag)}
         self._native_ids = None
         self._slots = {slot: None for slot in (BAG_SLOT, *ITEM_SLOTS)}
@@ -180,7 +186,7 @@ class LivingRoomFamilyWorkflow:
         now = self._attest(native_evidence, object_id, actor, ("grasp_verified",))
         if claim["purpose"] == "DeliverBag":
             self._contents(object_id, native_evidence)
-        obj.update(held_by=actor, zone=None, support_id=None)
+        obj.update(held_by=actor, zone=None, support_id=None, grasp_native_time_seconds=now)
         self._native_time = now
         self._event("grasp_acknowledged", object_id=object_id, actor=actor,
                     native_id=self._native_ids[object_id])
@@ -192,7 +198,13 @@ class LivingRoomFamilyWorkflow:
                  and claim["purpose"] in TRANSPORT_KINDS, "Matching actual transport grasp required")
         _require(zone == claim["destination"], "Release at wrong reserved destination")
         now = self._attest(native_evidence, object_id, actor,
-                           ("released", "hand_empty", "support_verified"), {"zone": zone})
+                           ("released", "hand_empty", "support_verified", "putdown_motion_verified"), {"zone": zone})
+        putdown_start = _number(native_evidence.get("putdown_started_native_time_seconds"))
+        putdown_elapsed = _number(native_evidence.get("measured_putdown_seconds"), True)
+        _require(putdown_start + TIME_EPSILON_SECONDS >= obj["grasp_native_time_seconds"]
+                 and abs(now - putdown_start - putdown_elapsed) <= TIME_EPSILON_SECONDS
+                 and putdown_elapsed + TIME_EPSILON_SECONDS >= TRANSPORT_PUTDOWN_SECONDS,
+                 "Actual common0.6s putdown after grasp must precede final release ACK")
         _require(native_evidence.get("support_id") is not None, "Actual support ID required")
         if claim["purpose"] == "DeliverBag":
             self._contents(object_id, native_evidence)
@@ -205,7 +217,8 @@ class LivingRoomFamilyWorkflow:
             self._active_bag = object_id
         if claim["purpose"] == "DeliverBag":
             self._active_bag = None
-        obj.update(zone=zone, held_by=None, claim=None, support_id=native_evidence["support_id"])
+        obj.update(zone=zone, held_by=None, claim=None, support_id=native_evidence["support_id"],
+                   grasp_native_time_seconds=None)
         self._native_time = now
         self._event("transport_release_acknowledged", object_id=object_id, actor=actor,
                     purpose=claim["purpose"], zone=zone, native_id=self._native_ids[object_id],
@@ -225,7 +238,8 @@ class LivingRoomFamilyWorkflow:
         _require(self._native_ids is not None, "Bind native IDs before work")
         return self._attest(evidence, object_id, "human",
                             ("work_pose_valid", "seated_pose_verified", "static_hold_verified",
-                             "bag_released_at_table", "packing_started_observed" if kind == "PackItem"
+                             "bag_released_at_table", "gaze_at_bag_verified", "support_hand_at_bag_verified",
+                             "packing_started_observed" if kind == "PackItem"
                              else "finish_started_observed"),
                             {"bag_id": bag_id, "bag_native_id": self._native_ids[bag_id]})
 
@@ -254,29 +268,57 @@ class LivingRoomFamilyWorkflow:
         bag_id = work["bag_id"]
         now = self._start_work_evidence(native_evidence, item_id, bag_id, "PackItem")
         _require(native_evidence.get("grasp_verified") is True
-                 and native_evidence.get("hand_in_bag_verified") is True,
-                 "Actual seated item hold at bag required")
-        work.update(phase="STATIC_HOLD", elapsed=0.0, last_time=now)
+                 and native_evidence.get("item_air_pose_verified") is True
+                 and native_evidence.get("gaze_at_bag_verified") is True
+                 and native_evidence.get("support_hand_at_bag_verified") is True,
+                 "Actual seated air-held item, gaze and supporting hand required")
+        work.update(phase="SEATED_WORK", elapsed=0.0, last_time=now,
+                    visible_hold_elapsed=0.0, lowering_elapsed=0.0)
         self._native_time = now
         self._event("human_work_started", kind="PackItem", item_id=item_id, bag_id=bag_id)
 
     def advance_native_time(self, native_time_seconds, native_evidence):
         work = self._activity
-        _require(work is not None and work["phase"] == "STATIC_HOLD", "No active seated human hold")
+        _require(work is not None and work["phase"] in {"SEATED_WORK", "STATIC_HOLD"},
+                 "No active seated human work")
         obj_id = work.get("item_id", work["bag_id"])
-        now = self._attest(native_evidence, obj_id, "human",
-                           ("work_pose_valid", "seated_pose_verified", "static_hold_verified",
-                            "hold_interval_verified", "bag_released_at_table"),
+        common = ("work_pose_valid", "seated_pose_verified", "bag_released_at_table",
+                  "gaze_at_bag_verified", "support_hand_at_bag_verified")
+        if work["kind"] == "PackItem":
+            common += ("work_interval_verified", "gaze_at_bag_verified", "support_hand_at_bag_verified")
+        else:
+            common += ("static_hold_verified", "hold_interval_verified")
+        now = self._attest(native_evidence, obj_id, "human", common,
                            {"bag_id": work["bag_id"], "bag_native_id": self._native_ids[work["bag_id"]]})
         _require(now == _number(native_time_seconds), "Evidence/current native clock mismatch")
+        dt = now - work["last_time"]
+        _require(dt > 0, "Positive observed native work interval required")
+        new_elapsed = work["elapsed"] + dt
         if work["kind"] == "PackItem":
             _require(self._objects[obj_id]["held_by"] == "human"
-                     and native_evidence.get("grasp_verified") is True
-                     and native_evidence.get("hand_in_bag_verified") is True,
-                     "Actual human item hold at bag required")
+                     and native_evidence.get("grasp_verified") is True,
+                     "Actual same-ID human item hold required")
+            phase = native_evidence.get("visual_phase")
+            _require(phase in {"VISIBLE_HOLD", "LOWERING"}, "Unknown actual packing visual phase")
+            if phase == "VISIBLE_HOLD":
+                _require(work["lowering_elapsed"] == 0.0, "Visible hold cannot resume after lowering")
+                _require(work["visible_hold_elapsed"] + TIME_EPSILON_SECONDS < PACK_VISIBLE_HOLD_SECONDS,
+                         "Verified visible phase complete; next interval must lower")
+                _require(native_evidence.get("static_hold_verified") is True
+                         and native_evidence.get("item_air_pose_verified") is True,
+                         "Visible-air phase needs actual static air hold")
+            else:
+                _require(work["visible_hold_elapsed"] + TIME_EPSILON_SECONDS >= PACK_VISIBLE_HOLD_SECONDS,
+                         "Verified visible hold must finish before lowering")
+                _require(native_evidence.get("controlled_lowering_verified") is True
+                         and native_evidence.get("body_and_support_static_verified") is True
+                         and native_evidence.get("static_hold_verified") is False,
+                         "Lowering needs measured motion; do not label the moving hand static")
         _require(self._objects[work["bag_id"]]["zone"] == BAG_SLOT, "Bag must remain released at table")
-        _require(now > work["last_time"], "Positive observed native work interval required")
-        work["elapsed"] += now - work["last_time"]
+        if work["kind"] == "PackItem":
+            counter = "visible_hold_elapsed" if phase == "VISIBLE_HOLD" else "lowering_elapsed"
+            work[counter] += dt
+        work["elapsed"] = new_elapsed
         work["last_time"] = now
         self._native_time = now
         self._event("seated_hold_interval_acknowledged", kind=work["kind"],
@@ -296,13 +338,18 @@ class LivingRoomFamilyWorkflow:
                  and work["bag_id"] == bag_id and self._item_bag.get(item_id) == bag_id,
                  "Matching current pack work required")
         _require(work["elapsed"] + 1e-9 >= self.pack_seconds, "Measured packing duration not reached")
+        _require(work["visible_hold_elapsed"] + TIME_EPSILON_SECONDS >= PACK_VISIBLE_HOLD_SECONDS
+                 and work["lowering_elapsed"] + TIME_EPSILON_SECONDS >= PACK_LOWER_SECONDS,
+                 "Both the4.2s visible phase and0.8s actual lowering are required")
         _require(self._objects[item_id]["held_by"] == "human", "Actual prior human grasp required")
         now = self._attest(native_evidence, item_id, "human",
                            ("packing_motion_verified", "human_release_verified", "hand_empty",
-                            "bag_released_at_table", "work_pose_valid", "seated_pose_verified"),
+                            "bag_released_at_table", "work_pose_valid", "seated_pose_verified",
+                            "gaze_at_bag_verified", "support_hand_at_bag_verified", "lowering_completed_verified"),
                            {"item_id": item_id, "bag_id": bag_id, "bag_native_id": self._native_ids[bag_id]})
         self._members[bag_id].add(item_id)
-        self._objects[item_id].update(zone="committed_membership", held_by=None, claim=None, support_id=None)
+        self._objects[item_id].update(zone="committed_membership", held_by=None, claim=None, support_id=None,
+                                      grasp_native_time_seconds=None)
         self._objects[bag_id]["claim"] = None
         for slot in ITEM_SLOTS:
             if self._slots[slot] == item_id:
@@ -345,7 +392,8 @@ class LivingRoomFamilyWorkflow:
                  and work["elapsed"] + 1e-9 >= self.finish_seconds, "Matching measured two-second mark-ready required")
         now = self._attest(native_evidence, bag_id, "human",
                            ("mark_ready_motion_verified", "hand_empty", "bag_released_at_table",
-                            "support_verified", "work_pose_valid", "seated_pose_verified"),
+                            "support_verified", "work_pose_valid", "seated_pose_verified",
+                            "gaze_at_bag_verified", "support_hand_at_bag_verified"),
                            {"zone": BAG_SLOT, "bag_id": bag_id, "bag_native_id": self._native_ids[bag_id]})
         self._contents(bag_id, native_evidence)
         _require(native_evidence.get("support_id") == self._objects[bag_id]["support_id"],

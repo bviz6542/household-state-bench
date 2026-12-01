@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "family_travel_livingroom_v3",
   "task_version": "3",
-  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "stage": "CPU_CONTRACT_TESTED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -11,7 +11,7 @@
     "NATIVE_REFERENCE_VALIDATED",
     "MODEL_EVALUATED"
   ],
-  "native_ready": true,
+  "native_ready": false,
   "allowed_check_statuses": [
     "PENDING",
     "PASS",
@@ -71,33 +71,15 @@
     },
     {
       "id": "native_scale_orientation_collision_and_support",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "PASS only for this one R6 case: original16 native templates/configuration loaded, initial native support/AABB non-overlap and observed work/entrance released support. Physical force/contact, swept clearance or collision-shape completeness are not certified."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "PASS for executed R6 routes, observed human SupplyItem/ReturnItem, robot four-bag transport, current seated FK/static checks and kinematic same-ID attach/release. Semantic PackStart is not standing pickup/contact proof; unexecuted optional paths remain unvalidated."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
@@ -117,18 +99,9 @@
     },
     {
       "id": "exclusive_ownership_and_ack_gated_transitions",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "Pure negative contracts plus R6 same-ID claim/grasp/release, bag leases and all-current terminal consistency observed. No intent, timer or hide independently commits work."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "explicit_work_commit_and_membership_semantics",
@@ -148,209 +121,166 @@
     },
     {
       "id": "exact_three_same_tick_camera_inputs",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "18 exported sets each contain bird/human/robot from the same recorded native tick, including initial/12Pack/4Finish/final; fixed prompt and full33 grammar preserved, requests0. Projection labels do not certify occlusion or all-frame readability."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "public_goal_static_actions_and_private_future_boundary",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "definition.json"
-        },
-        {
-          "path": "layout.json"
-        },
-        {
-          "path": "private/human_policies.json"
-        }
-      ],
-      "note": "No future plan, selected policy, oracle readiness/progress or evaluator answers in model inputs/captions."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "raw_input_demo_overlay_and_caption_provenance",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "Actual model-input triplets/prompts remain separate from viewer-only progress. Independent note links hashes/ticks; ROOT visual review inspected3stills, not every frame. Full5602-frame decode proves decode completeness, not universal visibility."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "actual_action_wait_log_and_reproducibility_freeze",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "R6 exact plan26source pins/assets/seed/private policy/timings, actual per-tick actions/native intervals/ACKs, owned close and PID exit linked. One case only; failed R1-R5 remain separate preserved attempts."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "pure_contract_tests",
       "status": "PASS",
       "evidence": [
-        "benchmark/evidence/family_livingroom_v3/cpu_evidence_v6.json"
+        "benchmark/evidence/family_livingroom_v3/r7_core_author_readiness_v2.json"
       ],
-      "note": "35 CPU contracts PASS in the R6 source tree, linked to a new preserved v6 receipt/log. CPU fake/source checks remain separate from actual native validation; older24-test evidence retained."
+      "note": "R7 pure timing/phase/ownership and launcher CPU contracts are separate from native motion validity; exact current test counts/source pins are in the new R7 core receipt. R6 CPU/native receipts remain history."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "PASS one reference06/private_priority_01/seed106010005:12exact memberships,4finished released entrance bags, both native hands free, empty slots/no pending jobs, ownedEnvclosed/PIDabsent and5602uncutdecoded frames. No Qwen or all-policy result."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "model_evaluation_protocol_and_results",
       "status": "PENDING",
       "evidence": [],
-      "note": "Separate reference from model results; do not claim training, reward learning or held-out generalization without evidence."
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
-      "id": "static_seated_postgrasp_30_seconds_and_inplace_finish_2_seconds",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "12same-ID semantic seated attachments/commits/hides,4finish intervals,3696accepted hold measurements. Native30s/2s comparisons use original1e-9 numerical epsilon. One static fit per bag plus12accepted reuses; no insertion/contact/cloth or animated sit-stand claim."
+      "id": "seated_visible_pack_5_seconds_and_inplace_finish_2_seconds",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "one_bag_slot_two_inputs_finished_delivery_interlock",
-      "status": "PASS",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        }
-      ],
-      "note": "R6 claims/ACKs and final empty slots agree with conservative singlebag reservation through same-ID entrance release; no completed side area/automatic swap. CPU negative contracts cover rejected conflicting claims; not a throughput benefit result."
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. "
     },
     {
       "id": "human_self_supply_and_finished_delivery",
       "status": "PENDING",
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        }
-      ],
-      "note": "R6 human SupplyItem11 and ReturnItem5 observed; human SupplyBag0 and DeliverBag0. Optional human bag supply/delivery are implemented/CPU-tested but not natively demonstrated in this primary policy. Overall reference completion does not pass this row."
+      "evidence": [],
+      "note": "R7 changes5s visible work, gaze/right-support/left-arm lowering and0.6s transport putdown. Fresh scoped native/public-input validation is pending; R6 proof remains historical. Human bag supply and final delivery remain unobserved in R6; no optional path validation is inferred."
+    },
+    {
+      "id": "gaze_support_hand_visible_air_hold_and_slow_lowering",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Require actual head/eye-derived gaze proxy, right-EE rim support proxy, left-held item air pose4.2s and measured0.8s lowering to final endpoint; no optical/contact or static-moving-hand claim."
+    },
+    {
+      "id": "common_both_actor_transport_putdown_0p6_seconds",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Both actors and all transport kinds: actual0.6s released-kinematic lowering retains claim/slot until final current-ID/support/empty-hand ACK. Pack release uses its separate0.8s held-arm motion."
     }
   ],
   "new_native_runs": 6,
   "new_model_calls": 0,
-  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/cpu_evidence_v6.json",
+  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/r7_core_author_readiness_v2.json",
   "native_attempt_count": 6,
-  "validated_reference_count": 1,
+  "validated_reference_count": 0,
   "evidence_scope": {
-    "validation": "ONE_SCRIPTED_REFERENCE_CASE_ONLY",
-    "case_id": "reference06",
-    "scenario_id": "family_travel_livingroom_v3",
-    "scene_id": "102817140",
-    "controller": "scripted_reference",
-    "private_policy": "private_priority_01",
-    "seed": 106010005,
-    "native_attempt_count": 6,
-    "validated_reference_count": 1,
-    "other_private_policies": {
-      "private_priority_02": "NOT_ATTEMPTED",
-      "private_priority_03": "NOT_ATTEMPTED"
-    },
+    "validation": "R7_CHANGED_MECHANICS_NATIVE_PENDING",
+    "profile": "family_livingroom_v3_r7_visible_5s",
+    "current_profile_native_attempt_count": 0,
+    "current_profile_validated_reference_count": 0,
+    "historical_native_attempt_count": 6,
+    "historical_validated_reference_count": 1,
+    "all_three_private_policies_current_profile": "NOT_ATTEMPTED",
     "Qwen27B": "NOT_ATTEMPTED",
     "model_calls": 0,
     "training": false,
-    "raw_snapshot": "artifacts/flr6",
-    "frozen_runtime": {
-      "plan_sha256": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
-      "definition_sha256": "dcbde58a1afdfaf23d1194fb977cd79b902f0c81d7f9da05982adc1aa84a8df9",
-      "layout_sha256": "59d900e34fe325b28d662bd85c6006dacecbd81a193b3ec08226e533dd9c898b",
-      "native_source_sha256": "200724fd4a8e88d4b7a271e3902e25d18f57b5c8e05438c15c8598ca5076938c"
+    "historical_reference06": {
+      "validation": "ONE_SCRIPTED_REFERENCE_CASE_ONLY",
+      "case_id": "reference06",
+      "scenario_id": "family_travel_livingroom_v3",
+      "scene_id": "102817140",
+      "controller": "scripted_reference",
+      "private_policy": "private_priority_01",
+      "seed": 106010005,
+      "native_attempt_count": 6,
+      "validated_reference_count": 1,
+      "other_private_policies": {
+        "private_priority_02": "NOT_ATTEMPTED",
+        "private_priority_03": "NOT_ATTEMPTED"
+      },
+      "Qwen27B": "NOT_ATTEMPTED",
+      "model_calls": 0,
+      "training": false,
+      "raw_snapshot": "artifacts/flr6",
+      "frozen_runtime": {
+        "plan_sha256": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
+        "definition_sha256": "dcbde58a1afdfaf23d1194fb977cd79b902f0c81d7f9da05982adc1aa84a8df9",
+        "layout_sha256": "59d900e34fe325b28d662bd85c6006dacecbd81a193b3ec08226e533dd9c898b",
+        "native_source_sha256": "200724fd4a8e88d4b7a271e3902e25d18f57b5c8e05438c15c8598ca5076938c"
+      },
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
+          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
+        },
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
+          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
+        },
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/reference06/limited_root_visual_review_v1.json",
+          "sha256": "d51f7743aadd01a59fb12c1735150208cb46090d67267cdbd4d0d39430be2f32"
+        }
+      ],
+      "observed": {
+        "pack_commits": 12,
+        "finish_intervals": 4,
+        "delivered_bags": 4,
+        "first_bag_fits": 4,
+        "accepted_pose_reuses": 12,
+        "public_input_triplets": 18,
+        "native_seconds": 560.0960000000074,
+        "uncut_video_frames": 5602,
+        "human_completed_transport": {
+          "SupplyBag": 0,
+          "SupplyItem": 11,
+          "ReturnItem": 5,
+          "DeliverBag": 0
+        },
+        "robot_completed_transport": {
+          "SupplyBag": 4,
+          "SupplyItem": 7,
+          "ReturnItem": 1,
+          "DeliverBag": 4
+        }
+      },
+      "unvalidated": [
+        "Other two private policies",
+        "Actual human SupplyBag/DeliverBag paths",
+        "All possible human/robot transport choices",
+        "Full-frame occlusion/readability",
+        "Physical contact/force closure, cloth/bag interiors, swept whole-body collision and animated sit/stand",
+        "Qwen27B closed-loop task behavior, comparisons, time advantage or generalization"
+      ],
+      "prospective_annotations": "Frozen authored target/source text and layout.future_execution remain prospective history; this separate post-validation scope does not rewrite frozen run files or their prevalidation native_ready=false self-tags."
     },
-    "evidence": [
-      {
-        "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-        "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-      },
-      {
-        "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-        "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-      },
-      {
-        "path": "benchmark/evidence/family_livingroom_v3/reference06/limited_root_visual_review_v1.json",
-        "sha256": "d51f7743aadd01a59fb12c1735150208cb46090d67267cdbd4d0d39430be2f32"
-      }
-    ],
-    "observed": {
-      "pack_commits": 12,
-      "finish_intervals": 4,
-      "delivered_bags": 4,
-      "first_bag_fits": 4,
-      "accepted_pose_reuses": 12,
-      "public_input_triplets": 18,
-      "native_seconds": 560.0960000000074,
-      "uncut_video_frames": 5602,
-      "human_completed_transport": {
-        "SupplyBag": 0,
-        "SupplyItem": 11,
-        "ReturnItem": 5,
-        "DeliverBag": 0
-      },
-      "robot_completed_transport": {
-        "SupplyBag": 4,
-        "SupplyItem": 7,
-        "ReturnItem": 1,
-        "DeliverBag": 4
-      }
-    },
-    "unvalidated": [
-      "Other two private policies",
-      "Actual human SupplyBag/DeliverBag paths",
-      "All possible human/robot transport choices",
-      "Full-frame occlusion/readability",
-      "Physical contact/force closure, cloth/bag interiors, swept whole-body collision and animated sit/stand",
-      "Qwen27B closed-loop task behavior, comparisons, time advantage or generalization"
-    ],
-    "prospective_annotations": "Frozen authored target/source text and layout.future_execution remain prospective history; this separate post-validation scope does not rewrite frozen run files or their prevalidation native_ready=false self-tags."
-  }
+    "limitation": "R6 demonstrated the distinct30s static profile only. Its raw source/definition/layout/receipts/video remain immutable history, not R7 success. New5s visiblehold+lowering, gaze/support hand and0.6s released-kinematic putdown require separate native probe/reference."
+  },
+  "historical_validated_reference_count": 1
 }

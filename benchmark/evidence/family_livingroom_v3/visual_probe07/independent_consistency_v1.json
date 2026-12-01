@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "status": "EVIDENCE_CONSISTENT_PREREQUISITE_ERROR",
+  "scope": "NEW short R7 visual prerequisite only. No full task/policy/model success. Existing181-file transport/hash and457-frame CPU-decode receipt reused; no repeated CRC/decode/tests/SDK/SSH/native/model.",
+  "receipt": {
+    "path": "artifacts/family_livingroom_r7_probe/PC_verification_v1.json",
+    "sha256": "73950c9df88a5c53a50d12337e30ab3be4311f57d8af2b3ea7121a0aea240125",
+    "archive_sha256": "99c903cf07435bdb17162f57602963c740f05bc4ae6994bd5e5e007045ba8326",
+    "archive_bytes": 34549601,
+    "files": 181,
+    "CPU_decode_frames_reused": 457
+  },
+  "selected_raw_sha256": {
+    "control/prospective_visual_probe_v7.json": "8da1e40c5f5120eebdce745b1cd9e91600d2622f7713e816c40aa00aa7236cbb",
+    "episode/result.json": "a7d1a996ba32d8491f7f577f14c880e07b7db0bb2cea6ec30cb0daf99c1821c5",
+    "episode/visual_pose_probe.json": "5103e525b8d719c05393460520f09090a1b153e9926e94f922830df6bc760d08",
+    "episode/visual_pose_construction.jsonl": "ce52b13b5e7d7df95150ac377c1b28fccc5de2204e4da4988d62d6a88438fded",
+    "episode/visual_probe_intervals.jsonl": "687a8d861a5b0bacda1417b5d0659437d48ebfc1eb10db4cc9dcf0dfa3e74ab3",
+    "episode/transport_putdown_measurements.jsonl": "dbed341130126aa17617a9bafbe223dbf745344f875ffa00c946858b75737667",
+    "episode/visual_probe_restoration.json": "433576be66b1138247575101118d9245f0a0f031df4fc8fd3c60f3b33d3771aa",
+    "episode/owned_cleanup.json": "b55e87f60231c06f948e4d8f84f07ab00fb247923b04311861fa9d261e3f9902",
+    "control/owned_exit_visual_probe07_v1.json": "89ff2ad6b683a4287fafd96e3252adf21bff5bf5e9eb840b888844f81efa568f"
+  },
+  "source_plan": {
+    "plan_sha256": "8da1e40c5f5120eebdce745b1cd9e91600d2622f7713e816c40aa00aa7236cbb",
+    "frozen_source_file_count": 30,
+    "frozen_source_mismatches": [],
+    "loaded_snapshot_rows": 26,
+    "loaded_snapshot_mismatches": [],
+    "native_family_livingroom_sha256": "4815df25e999518c2dcb450c61d245551810b2286969367f10f2dfb2d1168816"
+  },
+  "actual": {
+    "pid": 598762,
+    "seed_consumed": 106020000,
+    "Env_initializations": 1,
+    "native_elapsed_s": 45.59999999999963,
+    "stop_tick": 456,
+    "frames": 457,
+    "status": "ERROR",
+    "model_calls": 0
+  },
+  "observed_prerequisites": {
+    "passed_fixtures": 9,
+    "required": 12,
+    "passed_bags": [
+      "backpack",
+      "suitcase",
+      "lunch_cooler"
+    ],
+    "accepted_visual_intervals": 450,
+    "visible_intervals": 378,
+    "lowering_intervals": 72,
+    "per_passed_fixture_seconds": "Measured visible>=4.2 plus lowering>=.8 at original1e-9 comparison epsilon; nine totals approximately5s.",
+    "first_released_placement": {
+      "samples": 6,
+      "elapsed_s": 0.6000000000000005,
+      "max_native_matrix_roundtrip_error": 7.947285984855057e-08,
+      "pure_task_ACK": false
+    }
+  },
+  "exact_failed_fixture": {
+    "bag": "toiletry_bag",
+    "item": "conditioner_tube",
+    "phase": "First AIR/rim/gaze pose construction, before item lowering/attachment",
+    "left_hand_error_m": 0.010053535475570329,
+    "right_hand_error_m": 0.09466306285498824,
+    "hand_tolerance_m": 0.08,
+    "lower_body_fit": true,
+    "feet_nonpenetrating": true,
+    "non_head_joint_and_root_comparison": true,
+    "face_proxy_cosine": 0.9980781095944082,
+    "face_proxy_pass": true,
+    "support_hand_at_bag_verified": false,
+    "packing_work_pose_fit": false,
+    "interpretation": "Right-rim hand residual exceeds.08m. This is a bounded pose-fit rejection, not proof of impossible anatomy or a model/policy failure. Allthree toiletry item fixtures remain unvalidated."
+  },
+  "restoration_and_exit": {
+    "actor_original_pose_restored": true,
+    "objects_restored": 16,
+    "maximum_object_transform_error": 1.1920927533992653e-07,
+    "original_native_IDs_preserved": true,
+    "environment_closed": true,
+    "owned_pid_absent": true,
+    "signals_to_other_processes": 0
+  },
+  "task_authority": {
+    "task_success_evaluated": false,
+    "pure_workflow_unchanged": true,
+    "task_events": 0,
+    "pack_commits": 0,
+    "finish_commits": 0,
+    "delivered_bags": [],
+    "current_complete": false
+  },
+  "limits": [
+    "Root inspected the nine start-contact RGB tiles; this note does not repeat that visual inspection or claim optical gaze/contact/cloth/continuous source-to-hand transfer.",
+    "Nine fixture passes do not satisfy the all12 operational prerequisite, full reference, or Qwen evaluation.",
+    "Failed source/raw and consumed seed106020000 are preserved; no success relabel or repeat. R8 coupled refinement is a separate source/seed and is not validated here."
+  ],
+  "findings": []
+}

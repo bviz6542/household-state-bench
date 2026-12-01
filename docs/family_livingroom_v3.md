@@ -1,7 +1,25 @@
 # Family travel: living-room packing v3
 
 
-Current validation: **one complete scripted native reference** for
+## Current R7 visual revision — native validation pending
+
+The user requested bag-directed head pose, a right-hand bag-bracing gesture,
+and a clearly visible item held in the left hand above the bag. R7 uses one
+bag-specific AIR pose, then lowers only the left arm. The nominal item packing
+interval is **5 seconds total: 4.2 seconds in AIR plus 0.8 seconds lowering**.
+Native clock quantization may slightly exceed those thresholds and is recorded.
+General transport placement lasts 0.6 seconds; its released rigid-object motion
+is an explicit kinematic depiction, not contact or hand-tracking evidence.
+FinishBag remains 2 seconds. Goals, assets, room placements and action options
+remain unchanged. The gaze measurement uses an authored URDF facial-forward
+proxy and actual head FK; it is not optical eye-tracking evidence.
+
+A separate twelve-fixture native visual prerequisite must pass before a new
+complete reference. CPU source contracts do not establish visual quality or
+new task success. The earlier R6 recording below uses the older 30-second static
+packing profile and remains preserved as historical evidence.
+
+Historical R6 validation: **one complete scripted native reference** for
 `private_priority_01`, fresh seed`106010005`, source profileR6. All twelve item
 memberships and four finished bags at the entrance passed the final current-state
 checks; hands and pending jobs were empty, and the owned environment closed.

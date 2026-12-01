@@ -7,6 +7,10 @@ from household_state_bench.family_livingroom_workflow import (
     BAG_MEMBERS, BAG_SLOT, ITEM_SLOTS, PRIVATE_BAG_PRIORITIES,
     LivingRoomFamilyWorkflow, WorkflowError,
 )
+from household_state_bench.family_livingroom_config import (
+    PACK_SECONDS, PACK_VISIBLE_HOLD_SECONDS, PACK_LOWER_SECONDS, FINISH_SECONDS,
+    PROFILE, TRANSPORT_PUTDOWN_SECONDS, pack_visual_phase, timing_config,
+)
 
 
 class Harness:
@@ -33,13 +37,17 @@ class Harness:
         self.flow.ack_release(obj, actor, claim["destination"], self.ev(
             obj, actor, zone=claim["destination"], released=True, hand_empty=True,
             support_verified=True, support_id=900 if claim["destination"] != "entrance" else 901,
+            putdown_motion_verified=True, putdown_started_native_time_seconds=self.now-TRANSPORT_PUTDOWN_SECONDS,
+            measured_putdown_seconds=TRANSPORT_PUTDOWN_SECONDS,
             **contents))
         return claim
 
     def work_ev(self, obj, bag, **extra):
         return self.ev(obj, "human", bag_id=bag, bag_native_id=self.ids[bag],
                        bag_released_at_table=True, seated_pose_verified=True,
-                       static_hold_verified=True, work_pose_valid=True, **extra)
+                       static_hold_verified=True, work_pose_valid=True,
+                       work_interval_verified=True, gaze_at_bag_verified=True,
+                       support_hand_at_bag_verified=True, item_air_pose_verified=True, **extra)
 
     def begin_pack(self, item, bag):
         self.flow.claim_pack(item, bag, self.work_ev(
@@ -50,25 +58,37 @@ class Harness:
             hand_in_bag_verified=True, packing_started_observed=True))
 
     def advance(self, obj, bag, duration):
+        work = self.flow._activity
+        if work["kind"] == "PackItem":
+            remaining = PACK_VISIBLE_HOLD_SECONDS - work["visible_hold_elapsed"]
+            if remaining > 1e-9 and duration > remaining + 1e-9:
+                self.advance(obj, bag, remaining)
+                return self.advance(obj, bag, duration - remaining)
         self.now += duration
-        self.flow.advance_native_time(self.now, self.work_ev(obj, bag,
-            hold_interval_verified=True, grasp_verified=True, hand_in_bag_verified=True))
+        evidence = self.work_ev(obj, bag, hold_interval_verified=True,
+                               grasp_verified=True, hand_in_bag_verified=True)
+        if work["kind"] == "PackItem":
+            phase = pack_visual_phase(work["visible_hold_elapsed"])
+            evidence.update(visual_phase=phase, static_hold_verified=phase == "VISIBLE_HOLD",
+                            controlled_lowering_verified=phase == "LOWERING",
+                            body_and_support_static_verified=True)
+        self.flow.advance_native_time(self.now, evidence)
 
     def commit_pack(self, item, bag):
         receipt = self.flow.commit_pack(item, bag, self.work_ev(
             item, bag, item_id=item, packing_motion_verified=True,
-            human_release_verified=True, hand_empty=True))
+            human_release_verified=True, hand_empty=True, lowering_completed_verified=True))
         self.flow.ack_hidden(item, receipt, self.ev(item, "human", hidden_after_commit=True))
         return receipt
 
     def pack(self, item, bag):
         self.begin_pack(item, bag)
-        self.advance(item, bag, 30.0)
+        self.advance(item, bag, PACK_SECONDS)
         return self.commit_pack(item, bag)
 
     def finish(self, bag):
         self.flow.start_finish(bag, self.work_ev(bag, bag, finish_started_observed=True))
-        self.advance(bag, bag, 2.0)
+        self.advance(bag, bag, FINISH_SECONDS)
         self.flow.finish_bag(bag, self.work_ev(bag, bag, zone=BAG_SLOT,
             mark_ready_motion_verified=True, hand_empty=True, support_verified=True,
             support_id=900, **self.contents(bag)))
@@ -122,7 +142,7 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
             h.flow.ack_release("backpack", "robot", "completed_area", {})
         self.assertEqual(h.flow.object_state("backpack")["held_by"], "robot")
 
-    def test_pack_lease_starts_before_grasp_but_thirty_seconds_only_after_seated_hold(self):
+    def test_pack_lease_starts_before_grasp_but_five_seconds_only_after_seated_hold(self):
         h = Harness()
         h.transport("backpack", "SupplyBag")
         h.transport("reading_book", "SupplyItem")
@@ -136,10 +156,10 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
         h.flow.ack_grasp("reading_book", "human", h.ev("reading_book", "human", grasp_verified=True))
         h.flow.start_pack("reading_book", h.work_ev("reading_book", "backpack",
             grasp_verified=True, hand_in_bag_verified=True, packing_started_observed=True))
-        h.advance("reading_book", "backpack", 29.0)
+        h.advance("reading_book", "backpack", PACK_SECONDS - .1)
         with self.assertRaises(WorkflowError):
             h.commit_pack("reading_book", "backpack")
-        h.advance("reading_book", "backpack", 1.0)
+        h.advance("reading_book", "backpack", .1)
         receipt = h.commit_pack("reading_book", "backpack")
         self.assertTrue(receipt["permit_hide"])
         self.assertEqual(h.flow.current_progress()["slots"][ITEM_SLOTS[0]], None)
@@ -149,9 +169,9 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
         h.transport("backpack", "SupplyBag")
         h.transport("reading_book", "SupplyItem")
         h.begin_pack("reading_book", "backpack")
-        h.now += 30
+        h.now += PACK_VISIBLE_HOLD_SECONDS
         bad = h.work_ev("reading_book", "backpack", hold_interval_verified=True,
-                        grasp_verified=True, hand_in_bag_verified=True)
+                        grasp_verified=True, hand_in_bag_verified=True, visual_phase="VISIBLE_HOLD")
         bad["static_hold_verified"] = False
         with self.assertRaises(WorkflowError):
             h.flow.advance_native_time(h.now, bad)
@@ -159,8 +179,10 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
             h.flow.ack_hidden("reading_book", {"permit_hide": True}, h.ev(
                 "reading_book", "human", hidden_after_commit=True))
         h.flow.advance_native_time(h.now, {**bad, "static_hold_verified": True})
+        h.advance("reading_book", "backpack", PACK_LOWER_SECONDS)
         evidence = h.work_ev("reading_book", "backpack", item_id="reading_book",
-            packing_motion_verified=True, human_release_verified=False, hand_empty=True)
+            packing_motion_verified=True, human_release_verified=False, hand_empty=True,
+            lowering_completed_verified=True)
         with self.assertRaises(WorkflowError):
             h.flow.commit_pack("reading_book", "backpack", evidence)
         self.assertEqual(h.flow.current_progress()["committed_counts"]["backpack"], 0)
@@ -250,6 +272,72 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
             h.flow.ack_hidden("reading_book", None, h.ev(
                 "reading_book", "human", hidden_after_commit=True))
         self.assertEqual(h.flow.__dict__, before)
+
+    def test_r7_phase_and_single_timing_profile_do_not_fake_lowering_as_static(self):
+        self.assertEqual(PACK_VISIBLE_HOLD_SECONDS + PACK_LOWER_SECONDS, PACK_SECONDS)
+        self.assertEqual(timing_config()["profile"], PROFILE)
+        copied = timing_config(); copied["pack_seconds"] = 30
+        self.assertEqual(timing_config()["pack_seconds"], 5)
+        with self.assertRaises(WorkflowError): LivingRoomFamilyWorkflow(pack_seconds=30)
+        h = Harness(); h.transport("backpack", "SupplyBag"); h.transport("reading_book", "SupplyItem")
+        h.begin_pack("reading_book", "backpack"); before = deepcopy(h.flow.__dict__)
+        h.now += PACK_SECONDS
+        jumped = h.work_ev("reading_book", "backpack", grasp_verified=True,
+                          visual_phase="LOWERING", controlled_lowering_verified=True,
+                          body_and_support_static_verified=True)
+        jumped["static_hold_verified"] = False
+        with self.assertRaisesRegex(WorkflowError, "visible hold must finish"):
+            h.flow.advance_native_time(h.now, jumped)
+        self.assertEqual(h.flow.__dict__, before)
+        h.now -= PACK_SECONDS; h.advance("reading_book", "backpack", PACK_VISIBLE_HOLD_SECONDS)
+        h.now += PACK_LOWER_SECONDS
+        false_static = h.work_ev("reading_book", "backpack", grasp_verified=True,
+            visual_phase="LOWERING", controlled_lowering_verified=True, body_and_support_static_verified=True)
+        with self.assertRaisesRegex(WorkflowError, "moving hand static"):
+            h.flow.advance_native_time(h.now, false_static)
+
+    def test_transport_lease_survives_early_released_putdown_until_measured_ack(self):
+        h = Harness();claim=h.flow.supply_bag_claim("backpack", "human")
+        h.flow.ack_grasp("backpack", "human", h.ev("backpack", "human", grasp_verified=True))
+        h.now = .5
+        early=h.ev("backpack", "human", zone=claim["destination"], released=True, hand_empty=True,
+            support_verified=True, support_id=900, putdown_motion_verified=True,
+            putdown_started_native_time_seconds=0., measured_putdown_seconds=.5)
+        with self.assertRaisesRegex(WorkflowError,"common0.6s"):
+            h.flow.ack_release("backpack", "human", claim["destination"], early)
+        self.assertEqual(h.flow.current_progress()["slots"][BAG_SLOT],"backpack")
+        self.assertIsNone(h.flow.current_progress()["active_bag"])
+        self.assertEqual(h.flow.transport_choices("human"),[])
+        h.now=TRANSPORT_PUTDOWN_SECONDS
+        early.update(measured_native_time_seconds=h.now, measured_putdown_seconds=h.now)
+        h.flow.ack_release("backpack", "human", claim["destination"], early)
+        self.assertEqual(h.flow.current_progress()["active_bag"],"backpack")
+
+    def test_nonuniform_native_clock_crosses_nominal_phase_boundary_without_fake_static_motion(self):
+        h=Harness();h.transport("backpack","SupplyBag");h.transport("reading_book","SupplyItem")
+        h.begin_pack("reading_book","backpack");started=h.now;dt=.096
+        while h.flow._activity["visible_hold_elapsed"] + 1e-9 < PACK_VISIBLE_HOLD_SECONDS:
+            h.now+=dt
+            e=h.work_ev("reading_book","backpack",visual_phase="VISIBLE_HOLD",grasp_verified=True)
+            h.flow.advance_native_time(h.now,e)
+        self.assertAlmostEqual(h.flow._activity["visible_hold_elapsed"],4.224)
+        before=deepcopy(h.flow.__dict__)
+        extra=h.work_ev("reading_book","backpack",visual_phase="VISIBLE_HOLD",grasp_verified=True)
+        extra["measured_native_time_seconds"]=h.now+dt
+        with self.assertRaisesRegex(WorkflowError,"next interval must lower"):
+            h.flow.advance_native_time(h.now+dt,extra)
+        self.assertEqual(h.flow.__dict__,before)
+        while h.flow._activity["lowering_elapsed"] + 1e-9 < PACK_LOWER_SECONDS:
+            h.now+=dt
+            e=h.work_ev("reading_book","backpack",visual_phase="LOWERING",grasp_verified=True,
+                controlled_lowering_verified=True,body_and_support_static_verified=True)
+            e["static_hold_verified"]=False;h.flow.advance_native_time(h.now,e)
+        self.assertAlmostEqual(h.now-started,5.088)
+        h.now+=dt
+        with self.assertRaisesRegex(WorkflowError,"cannot resume"):
+            h.flow.advance_native_time(h.now,h.work_ev("reading_book","backpack",
+                visual_phase="VISIBLE_HOLD",grasp_verified=True))
+        h.now-=dt;h.commit_pack("reading_book","backpack")
 
 
 if __name__ == "__main__":

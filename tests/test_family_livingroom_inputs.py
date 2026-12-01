@@ -18,6 +18,20 @@ def fixture_directory():
 
 
 class LivingroomInputs(unittest.TestCase):
+    def test_public_timing_matches_canonical_builder_and_current_profile(self):
+        import importlib.util
+        from household_state_bench.family_livingroom_config import timing_config
+        root=Path(__file__).resolve().parents[1]
+        spec=importlib.util.spec_from_file_location('livingroom_protocol_builder',root/'scripts/prepare_family_livingroom_protocol.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        protocol=load_protocol()
+        self.assertEqual(protocol,module.build_protocol())
+        self.assertEqual(protocol['timing_profile'],timing_config())
+        self.assertEqual(protocol['pack_seconds'],5.)
+        self.assertEqual(protocol['pack_visible_hold_seconds']+protocol['pack_lower_seconds'],5.)
+        self.assertNotIn('30 native seconds',protocol['neutral_prompt'])
+        self.assertFalse(protocol['private_human_future_exposed'])
+
     def test_new_bag_command_and_no_pack_robot_command(self):
         protocol = load_protocol()
         self.assertEqual(parse_action('SUPPLY_BAG backpack', protocol)['verb'], 'SUPPLY_BAG')

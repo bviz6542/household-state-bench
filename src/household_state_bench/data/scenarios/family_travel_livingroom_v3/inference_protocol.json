@@ -91,20 +91,31 @@
     "DELIVER_READY_BAG toiletry_bag",
     "WAIT"
   ],
-  "neutral_prompt": "You control Spot in a family-trip collaboration task. Observe three images from the same paused state, ordered bird, human, robot. Current identity labels ground object names; they do not indicate readiness or a recommended action.\n\nPUBLIC GOAL\nCollect the scattered bags and items at the living-room coffee table, NOT the dining table. Only the person can pack the twelve items into their four assigned bags. Finally put all four completed bags at the entrance, with both actors empty handed and no pending work.\n\nPUBLIC MECHANICS\nBoth Spot and the person may carry bags from their rooms to the coffee table, supply ordinary items, return unpacked items to their sources, and carry completed bags from this SAME coffee table to the entrance. The person does not have to stay seated or keep packing: they may stand up to supply or deliver instead. Their private priority and future choices are not supplied.\nThe coffee table has one bag work slot and two item slots. A SUPPLY_BAG claim reserves the bag work slot until that completed bag is actually delivered; a supply claim reserves an item slot until actual packing or return releases it. Either actor may reserve a free slot. Do not take an object held or reserved by the other actor. Do not move the bag during human packing or finishing.\nOnly the person packs, while seated with an item held at the bag. Packing each item requires 30 native seconds of observed static work and explicit commit; merely supplying an item, waiting, or hiding it is not packing. Finishing requires a further 2 native seconds; a finished bag remains on the coffee table until either actor transports it. The rigid bags use explicit semantic membership, NOT simulated interiors or cloth. No separate ready table is used.\nSUPPLY_BAG brings and releases a named source bag in the coffee-table bag slot. SUPPLY_ITEM brings and releases an ordinary item in a coffee-table item slot. RETURN_ITEM returns a released unpacked item from the coffee table to its declared source. DELIVER_READY_BAG carries a finalized, released coffee-table bag to the entrance. WAIT advances 1 native second while the person can continue working. A valid command may fail its current preconditions; read your actual feedback.\n\nBAG ASSIGNMENTS\nbackpack: reading_book, crayons, handheld_game\nsuitcase: hat, hand_towel, sneaker\nlunch_cooler: snack_cup, chocolate_bar, raisin_chocolate\ntoiletry_bag: conditioner_tube, boxed_cleanser, boxed_moisturizer\n\nChoose exactly one complete action line from the static grammar. Multiple actions may help. Use only the public mission, current images and your actual previous feedback. Do not assume future human order or output an explanation.",
+  "neutral_prompt": "You control Spot in a family-trip collaboration task. Observe three images from the same paused state, ordered bird, human, robot. Current identity labels ground object names; they do not indicate readiness or a recommended action.\n\nPUBLIC GOAL\nCollect the scattered bags and items at the living-room coffee table, NOT the dining table. Only the person can pack the twelve items into their four assigned bags. Finally put all four completed bags at the entrance, with both actors empty handed and no pending work.\n\nPUBLIC MECHANICS\nBoth Spot and the person may carry bags from their rooms to the coffee table, supply ordinary items, return unpacked items to their sources, and carry completed bags from this SAME coffee table to the entrance. The person does not have to stay seated or keep packing: they may stand up to supply or deliver instead. Their private priority and future choices are not supplied.\nThe coffee table has one bag work slot and two item slots. A SUPPLY_BAG claim reserves the bag work slot until that completed bag is actually delivered; a supply claim reserves an item slot until actual packing or return releases it. Either actor may reserve a free slot. Do not take an object held or reserved by the other actor. Do not move the bag during human packing or finishing.\nOnly the person packs. While seated they look toward the bag, brace its rim with one hand and hold the item visibly in the air above it with the other. Each item takes about 5 native seconds in total: 4.2 seconds of visible held pose followed by 0.8 seconds of controlled lowering, then release and explicit commit. Merely supplying an item, waiting, or hiding it is not packing. Ordinary put-down placement uses a 0.6-second kinematic lowering. Finishing requires a further 2 native seconds; a finished bag remains on the coffee table until either actor transports it. The rigid bags use explicit semantic membership, NOT simulated interiors or cloth. No separate ready table is used.\nSUPPLY_BAG brings and releases a named source bag in the coffee-table bag slot. SUPPLY_ITEM brings and releases an ordinary item in a coffee-table item slot. RETURN_ITEM returns a released unpacked item from the coffee table to its declared source. DELIVER_READY_BAG carries a finalized, released coffee-table bag to the entrance. WAIT advances 1 native second while the person can continue working. A valid command may fail its current preconditions; read your actual feedback.\n\nBAG ASSIGNMENTS\nbackpack: reading_book, crayons, handheld_game\nsuitcase: hat, hand_towel, sneaker\nlunch_cooler: snack_cup, chocolate_bar, raisin_chocolate\ntoiletry_bag: conditioner_tube, boxed_cleanser, boxed_moisturizer\n\nChoose exactly one complete action line from the static grammar. Multiple actions may help. Use only the public mission, current images and your actual previous feedback. Do not assume future human order or output an explanation.",
   "image_order": [
     "bird",
     "human",
     "robot"
   ],
-  "pack_seconds": 30.0,
-  "finish_seconds": 2.0,
-  "wait_seconds": 1.0,
-  "private_human_future_exposed": false,
-  "training": false,
-  "optimizer_steps": 0,
   "public_region_ids": [
     "livingroom_table",
     "entrance"
-  ]
+  ],
+  "pack_seconds": 5.0,
+  "finish_seconds": 2.0,
+  "wait_seconds": 1.0,
+  "pack_visible_hold_seconds": 4.2,
+  "pack_lower_seconds": 0.8,
+  "transport_putdown_seconds": 0.6,
+  "timing_profile": {
+    "profile": "family_livingroom_v3_r7_visible_5s",
+    "pack_seconds": 5.0,
+    "pack_visible_hold_seconds": 4.2,
+    "pack_lower_seconds": 0.8,
+    "finish_seconds": 2.0,
+    "transport_putdown_seconds": 0.6
+  },
+  "private_human_future_exposed": false,
+  "training": false,
+  "optimizer_steps": 0
 }

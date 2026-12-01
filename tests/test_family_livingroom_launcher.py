@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import unittest
 import uuid
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('livingroom_launcher', ROOT/'scripts/run_family_livingroom_reference.py')
@@ -16,13 +17,19 @@ class LauncherBoundary(unittest.TestCase):
         root=shared/'outputs/operator_records/family_livingroom_v3/source01'
         root.mkdir(parents=True)
         source=root/'worker.py'; source.write_text('not_executed=True\n')
+        config=root/launcher.CONFIG_SOURCE;config.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT/launcher.CONFIG_SOURCE,config)
+        config_spec=importlib.util.spec_from_file_location('fixture_timing',config)
+        timing=importlib.util.module_from_spec(config_spec);config_spec.loader.exec_module(timing)
         asset=shared/'assets/existing.json'; asset.parent.mkdir(); asset.write_text('{}')
         runtime=shared/'runtime.json'; runtime.write_text('{}')
-        plan=dict(schema='family_livingroom_reference_prospective_v3',status='FROZEN_PROSPECTIVE',
-            mode='scripted_reference',model_calls=0,training=False,pack_seconds=30.,finish_seconds=2.,
+        plan=dict(schema='family_livingroom_reference_prospective_v7',status='FROZEN_PROSPECTIVE',
+            mode='scripted_reference',model_calls=0,training=False,pack_seconds=5.,finish_seconds=2.,
+            timing_profile=timing.timing_config(),
             physical_gpu=0,seed=106010000,max_seconds=1200.,repo=str(root),
             output=str(shared/'outputs/family_livingroom_v3/reference01'),runtime=str(runtime),
-            runtime_sha256=launcher.sha(runtime),source_files=[dict(path='worker.py',sha256=launcher.sha(source))],
+            runtime_sha256=launcher.sha(runtime),source_files=[dict(path='worker.py',sha256=launcher.sha(source)),
+                dict(path=launcher.CONFIG_SOURCE,sha256=launcher.sha(config))],
             asset_files=[dict(path=str(asset),sha256=launcher.sha(asset))])
         path=shared/'plan.json'
         path.write_text(json.dumps(plan))
@@ -56,6 +63,30 @@ class LauncherBoundary(unittest.TestCase):
             with self.assertRaises(FileExistsError):launcher.validate(path,launcher.sha(path))
             plan['pack_seconds']=4.;path.write_text(json.dumps(plan))
             with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path))
+        finally:launcher.SHARED=old
+
+    def test_probe_requires_explicit_cli_mode_scope_and_bound_not_full_reference(self):
+        shared,_,path,plan=self.fixture();old=launcher.SHARED;launcher.SHARED=shared
+        try:
+            plan.update(mode='visual_pose_probe',execution_scope='POSE_MOTION_PREREQUISITE_ONLY',max_seconds=120.)
+            path.write_text(json.dumps(plan))
+            with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path))
+            self.assertEqual(launcher.validate(path,launcher.sha(path),True)['mode'],'visual_pose_probe')
+            plan['execution_scope']='COMPLETE_TASK';path.write_text(json.dumps(plan))
+            with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path),True)
+            plan['execution_scope']='POSE_MOTION_PREREQUISITE_ONLY';plan['max_seconds']=181
+            path.write_text(json.dumps(plan))
+            with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path),True)
+        finally:launcher.SHARED=old
+
+    def test_config_must_be_pinned_and_phase_durations_exact(self):
+        shared,_,path,plan=self.fixture();old=launcher.SHARED;launcher.SHARED=shared
+        try:
+            plan['timing_profile']['pack_lower_seconds']=.7;path.write_text(json.dumps(plan))
+            with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path))
+            plan['timing_profile']['pack_lower_seconds']=.8
+            plan['source_files']=plan['source_files'][:1];path.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError,'authoritative R7'):launcher.validate(path,launcher.sha(path))
         finally:launcher.SHARED=old
 
 

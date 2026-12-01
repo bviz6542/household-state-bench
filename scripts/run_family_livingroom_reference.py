@@ -1,6 +1,7 @@
 """One explicit, frozen living-room reference on Pro6000 GPU0. No model startup."""
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import time
 
 GPU_UUID = 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
 SHARED = Path('/home/users/junwoojung/household-state-bench')
+CONFIG_SOURCE = 'src/household_state_bench/family_livingroom_config.py'
 
 
 def sha(path):
@@ -29,19 +31,16 @@ def publish(path, value):
     os.replace(str(temp), str(path))
 
 
-def validate(plan_path, expected):
+def validate(plan_path, expected, visual_pose_probe_only=False):
     plan_path = Path(plan_path)
     if sha(plan_path) != expected:
         raise ValueError('Exact prospective plan SHA differs')
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
-    if plan['schema'] != 'family_livingroom_reference_prospective_v3' or plan['status'] != 'FROZEN_PROSPECTIVE':
-        raise ValueError('A frozen living-room-only prospective plan is required')
-    if plan['mode'] != 'scripted_reference' or plan['model_calls'] != 0 or plan['training'] is not False:
+    if plan['schema'] != 'family_livingroom_reference_prospective_v7' or plan['status'] != 'FROZEN_PROSPECTIVE':
+        raise ValueError('A new frozen R7 living-room prospective plan is required; preserve old runs')
+    wanted_mode = 'visual_pose_probe' if visual_pose_probe_only else 'scripted_reference'
+    if plan['mode'] != wanted_mode or plan['model_calls'] != 0 or plan['training'] is not False:
         raise ValueError('This launcher is a native reference only; no model or training')
-    if plan['pack_seconds'] != 30.0 or plan['finish_seconds'] != 2.0 or plan['physical_gpu'] != 0:
-        raise ValueError('Fixed common task times/physical GPU differ')
-    if type(plan['seed']) is not int or plan['seed'] < 0 or not 360 < plan['max_seconds'] <= 1500:
-        raise ValueError('Invalid fresh seed or bounded episode horizon')
     root = Path(plan['repo']).resolve()
     allowed_source = SHARED/'outputs/operator_records/family_livingroom_v3'
     allowed_output = SHARED/'outputs/family_livingroom_v3'
@@ -51,6 +50,23 @@ def validate(plan_path, expected):
         path = (root/row['path']).resolve()
         if root not in path.parents or sha(path) != row['sha256']:
             raise ValueError('Frozen source/data bytes differ: '+row['path'])
+    if sum(row['path'] == CONFIG_SOURCE for row in plan['source_files']) != 1:
+        raise ValueError('Pin the single authoritative R7 timing module exactly once')
+    # Execute the pure config only AFTER its raw bytes passed the source gate.
+    spec = importlib.util.spec_from_file_location('livingroom_frozen_timing', root/CONFIG_SOURCE)
+    config = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(config)
+    if (plan['timing_profile'] != config.timing_config()
+            or plan['pack_seconds'] != config.PACK_SECONDS
+            or plan['finish_seconds'] != config.FINISH_SECONDS or plan['physical_gpu'] != 0):
+        raise ValueError('Frozen R7 timing profile/physical GPU differ')
+    if type(plan['seed']) is not int or plan['seed'] < 0:
+        raise ValueError('Invalid fresh seed')
+    if visual_pose_probe_only:
+        if plan.get('execution_scope') != 'POSE_MOTION_PREREQUISITE_ONLY' or not 0 < plan['max_seconds'] <= 180:
+            raise ValueError('Short probe requires bounded geometry/motion-only scope')
+    elif not config.PACK_SECONDS*12+config.FINISH_SECONDS*4 < plan['max_seconds'] <= 1500:
+        raise ValueError('Invalid full-reference native horizon')
     if not plan['asset_files']:
         raise ValueError('Pin the existing asset manifests and actual meshes/configs')
     for row in plan['asset_files']:
@@ -112,10 +128,14 @@ def execute(plan, plan_sha):
         write_new(out/'prospective_plan_exact.json', plan)
         write_new(out/'execution_gate.json', dict(pid=os.getpid(), physical_gpu=0, gpu_uuid=uuid,
             free_mib_before_env=int(free), seed=plan['seed'], plan_sha256=plan_sha,
-            previous_owner=old, kernel_flock_held=True, training=False, model_calls=0))
+            previous_owner=old, kernel_flock_held=True, training=False, model_calls=0,
+            mode=plan['mode'], timing_profile=plan['timing_profile'], success_not_inferred_from_mode=True))
         driver = LivingroomReference(world, plan['private_policy'], plan['max_seconds'])
         try:
-            driver.run()
+            if plan['mode'] == 'visual_pose_probe':
+                driver.run_visual_pose_probe()
+            else:
+                driver.run()
         finally:
             driver.close()
     except BaseException as failure:
@@ -156,8 +176,10 @@ def main():
     parser.add_argument('--plan', required=True)
     parser.add_argument('--plan-sha', required=True)
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--visual-pose-probe-only', action='store_true',
+                        help='Require a separate frozen geometry/motion probe; no task-success claim')
     args = parser.parse_args()
-    plan = validate(args.plan, args.plan_sha)
+    plan = validate(args.plan, args.plan_sha, args.visual_pose_probe_only)
     if not args.execute:
         print(json.dumps(dict(status='CPU_PLAN_VERIFIED_NO_EXECUTION', seed=plan['seed'])))
         return

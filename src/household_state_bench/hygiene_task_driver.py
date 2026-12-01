@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_named_approach_unit_walk_controls_v10'
+MOTOR_PROFILE = 'hygiene_absolute_heading_unit_walk_controls_v11'
 
 
 def projected_approach_record(nominal,snapped):
@@ -171,22 +171,27 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
                 yield;continue
             blocked_ticks=0
             if distance>1e-8:
-                self.actions[uid]='WALK toward '+region;actor.base_rot=math.atan2(-float(delta[2]),float(delta[0]))
-                actor.base_pos=w.mn.Vector3(candidate);actor.update()
+                self.actions[uid]='WALK toward '+region
+                if uid==0:
+                    actor.base_rot=math.atan2(-float(delta[2]),float(delta[0]))
+                    actor.base_pos=w.mn.Vector3(candidate);actor.update()
             if distance<=amount+1e-8:points.pop(0)
             if uid==1:
-                base=w.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.translate_and_rotate_with_gait(amount,0.)
-                from .hygiene_control_pose import native_walk_controls
+                from .hygiene_control_pose import native_walk_controls,human_navigation_base
+                yaw=math.atan2(-float(delta[2]),float(delta[0])) if distance>1e-8 else float(actor.base_rot)
+                base=human_navigation_base(w,actor,candidate,yaw)
+                self.walk.reset(base);self.walk.translate_and_rotate_with_gait(amount,0.)
                 joints,offset=native_walk_controls(w,actor,self.walk)
                 actor.set_joint_transform(joints,offset,base);actor.update()
             self.sync_held();yield
         if getattr(self,'access_detour_owner',None)==uid:self.access_detour_owner=None
         delta=np.asarray(target)-np.asarray(actor.base_pos)
-        actor.base_rot=float(w.layout['robot_yaw_radians']) if park else math.atan2(-float(delta[2]),float(delta[0]))
-        actor.update();self.sync_held()
+        yaw=float(w.layout['robot_yaw_radians']) if park else math.atan2(-float(delta[2]),float(delta[0]))
+        if uid==0:actor.base_rot=yaw;actor.update();self.sync_held()
         if uid==1:
-            base=w.mn.Matrix4(actor.base_transformation);self.walk.reset(base);self.walk.calculate_stop_pose()
-            from .hygiene_control_pose import native_walk_controls
+            from .hygiene_control_pose import native_walk_controls,human_navigation_base
+            base=human_navigation_base(w,actor,snapped,yaw)
+            self.walk.reset(base);self.walk.calculate_stop_pose()
             joints,offset=native_walk_controls(w,actor,self.walk)
             actor.set_joint_transform(joints,offset,base);actor.update();self.sync_held()
             self.event('native_walk_to_standing_pose',actor_uid=1,physical_contact_validated=False)

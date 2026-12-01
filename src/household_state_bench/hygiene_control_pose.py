@@ -30,3 +30,19 @@ def native_walk_controls(world,actor,walk):
     a=rigid_control(native_rows(walk.obj_transform_offset))
     offset=world.mn.Matrix4([[a[r,c] for r in range(4)] for c in range(4)])
     return spherical_control(actor,walk.joint_pose),offset
+
+
+def human_navigation_base(world,actor,ground,yaw):
+    """Absolute authored heading/ground, in the pinned SDK's base convention.
+
+    Do not feed inverse-offset readback into another base setter. That SDK
+    read/modify/write sequence can accumulate scale and mix gait tilt into yaw.
+    The current requested path point and heading remain the only controls.
+    """
+    if len(ground)!=3 or not all(math.isfinite(float(v)) for v in ground) or not math.isfinite(yaw):
+        raise ValueError('Finite authored ground point and heading required')
+    mn=world.mn
+    root=mn.Matrix4.rotation_y(mn.Rad(yaw-float(actor.offset_rot)))
+    base=root@actor.offset_transform_base
+    base.translation=mn.Vector3(ground)-actor.params.base_offset
+    return base

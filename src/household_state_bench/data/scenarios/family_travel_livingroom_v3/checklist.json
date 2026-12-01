@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "template_id": "household_task_authoring_checklist_v1",
+  "task_id": "family_travel_livingroom_v3",
+  "task_version": "3",
+  "stage": "CPU_CONTRACT_TESTED",
+  "allowed_stages": [
+    "DEFINITION_ONLY",
+    "CPU_CONTRACT_TESTED",
+    "NATIVE_LAYOUT_VALIDATED",
+    "NATIVE_REFERENCE_VALIDATED",
+    "MODEL_EVALUATED"
+  ],
+  "native_ready": false,
+  "allowed_check_statuses": [
+    "PENDING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
+  "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "private/human_policies.json"
+        }
+      ],
+      "note": "Describe intended household outcome, object-to-goal mapping and explicit semantic abstractions."
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "private/human_policies.json"
+        }
+      ],
+      "note": "Count logical instances, unique templates and supporting files separately."
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "private/human_policies.json"
+        }
+      ],
+      "note": "Existing16asset inventory/source-rights references retained unchanged; resource identity is not native validation for this new layout."
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Original16templates preserved. New dispersed-bag source surfaces/table10slots/chair pose require actual native support/nonoverlap checks."
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "One east-side original-chair candidate at actual table10; nearby-rug height is an authored reference, not a measured floor at the new seat XZ. Native seat/feet/hand/FK/path/grasp/release PENDING."
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "private/human_policies.json"
+        }
+      ],
+      "note": "Define meaningful work, private priority variation and conditional observed waiting; avoid hidden-next-item deadlock."
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Defined bag slot lease and both-actor transports; runtime/tests and actual same-ID ACK observations still require validation."
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "private/human_policies.json"
+        }
+      ],
+      "note": "Timers or visibility changes alone never complete work; distinguish semantic contents from simulated interiors."
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Freeze bird/human/robot camera definitions, visibility and object readability."
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "private/human_policies.json"
+        }
+      ],
+      "note": "No future plan, selected policy, oracle readiness/progress or evaluator answers in model inputs/captions."
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate factual assistance and privileged diagnostics; save presentation overlays separately from raw model inputs."
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate intentions from execution; freeze assets/layout/source/seed/private policy/timings/cameras and link actual process exit."
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/family_livingroom_v3/cpu_evidence_v1.json"
+      ],
+      "note": "24 CPU contracts, explicit fakes/source only; no native success or model inference."
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "No v3 native run, video or final audit exists. Old run08 is different dining-table workflow and supplies source geometry only."
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate reference from model results; do not claim training, reward learning or held-out generalization without evidence."
+    },
+    {
+      "id": "static_seated_postgrasp_30_seconds_and_inplace_finish_2_seconds",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Clock begins after actual same-ID grasp and one final seated pose. Every held/static native interval must verify ownership/residuals; native release/membership needed before hiding. Finish stays on same table."
+    },
+    {
+      "id": "one_bag_slot_two_inputs_finished_delivery_interlock",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Reservation lasts from accepted bag supply to same bag entrance release/support/empty-hand ACK; no completed side area or automatic swap."
+    },
+    {
+      "id": "human_self_supply_and_finished_delivery",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Both partners may fetch bags/items, return inputs or deliver finished bags. Demonstrate actual human transport rather than declarations only."
+    }
+  ],
+  "new_native_runs": 0,
+  "new_model_calls": 0,
+  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/cpu_evidence_v1.json"
+}

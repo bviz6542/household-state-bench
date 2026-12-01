@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "scenario_id": "family_travel_livingroom_v3",
+  "candidate_id": "livingroom_table10_single_slot_distributed_sources_v3",
+  "stage": "CPU_AUTHORED_SINGLE_CANDIDATE_NATIVE_VALIDATION_PENDING",
+  "native_ready": false,
+  "scene_id": "102817140",
+  "house_scaffold_episode": "9502",
+  "offset_convention": "WORLD_XZ metres relative to current native furniture translation; place object by rotated visual-AABB center, preserve native source frame/scale",
+  "surfaces": {
+    "work": "table_10",
+    "activity": "counter_53",
+    "activity_bag_source": "table_22",
+    "clothing": "table_13",
+    "snacks": "counter_19",
+    "care": "table_37"
+  },
+  "source_placements": {
+    "reading_book": {
+      "surface": "activity",
+      "offset_xz_m": [
+        -0.19,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -9.8196439743042,
+        0.9003952741622925,
+        -1.7922672033309937
+      ]
+    },
+    "crayons": {
+      "surface": "activity",
+      "offset_xz_m": [
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -9.630136489868164,
+        0.9004293084144592,
+        -1.7887616157531738
+      ]
+    },
+    "handheld_game": {
+      "surface": "activity",
+      "offset_xz_m": [
+        0.19,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -9.44014835357666,
+        0.9005593061447144,
+        -1.7887991666793823
+      ]
+    },
+    "hat": {
+      "surface": "clothing",
+      "offset_xz_m": [
+        -0.3,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -18.817781448364258,
+        0.7629826664924622,
+        -9.025599479675293
+      ]
+    },
+    "hand_towel": {
+      "surface": "clothing",
+      "offset_xz_m": [
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -18.517580032348633,
+        0.7630496621131897,
+        -9.02721118927002
+      ]
+    },
+    "sneaker": {
+      "surface": "clothing",
+      "offset_xz_m": [
+        0.25,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -18.267486572265625,
+        0.7631056308746338,
+        -9.026262283325195
+      ]
+    },
+    "snack_cup": {
+      "surface": "snacks",
+      "offset_xz_m": [
+        -0.19,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -12.638341903686523,
+        0.913837730884552,
+        -2.2644946575164795
+      ]
+    },
+    "chocolate_bar": {
+      "surface": "snacks",
+      "offset_xz_m": [
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -12.448265075683594,
+        0.9138287305831909,
+        -2.2639570236206055
+      ]
+    },
+    "raisin_chocolate": {
+      "surface": "snacks",
+      "offset_xz_m": [
+        0.19,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -12.258315086364746,
+        0.9138367176055908,
+        -2.2646846771240234
+      ]
+    },
+    "conditioner_tube": {
+      "surface": "care",
+      "offset_xz_m": [
+        -0.19,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -10.705443382263184,
+        0.816527247428894,
+        -8.74499797821045
+      ]
+    },
+    "boxed_cleanser": {
+      "surface": "care",
+      "offset_xz_m": [
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -10.515562057495117,
+        0.8165062069892883,
+        -8.744830131530762
+      ]
+    },
+    "boxed_moisturizer": {
+      "surface": "care",
+      "offset_xz_m": [
+        0.19,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "preserved_run08_source_group": true,
+      "prior_observed_native_position": [
+        -10.32596492767334,
+        0.8165062069892883,
+        -8.744941711425781
+      ]
+    },
+    "backpack": {
+      "surface": "activity_bag_source",
+      "offset_xz_m": [
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "suitcase": {
+      "surface": "clothing",
+      "offset_xz_m": [
+        0.02,
+        0.36
+      ],
+      "rotation_xyzw": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ]
+    },
+    "lunch_cooler": {
+      "surface": "snacks",
+      "offset_xz_m": [
+        0,
+        0.3
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "toiletry_bag": {
+      "surface": "care",
+      "offset_xz_m": [
+        0,
+        0.13
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "slots": {
+    "bag_work": {
+      "offset_xz_m": [
+        0.25,
+        0
+      ],
+      "bag_rotations_xyzw": {
+        "backpack": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "suitcase": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "lunch_cooler": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "toiletry_bag": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "packing_target_rule": {
+        "edge": "world_x_max",
+        "edge_inset_m": 0.025,
+        "y_from_visual_bottom": "min(.18, visual_height/2)",
+        "source": "Existing bounded target-height rule; edge mirrored for the east-side chair. Native held-item/seated fit PENDING."
+      }
+    },
+    "input_0": {
+      "offset_xz_m": [
+        -0.43,
+        -0.25
+      ]
+    },
+    "input_1": {
+      "offset_xz_m": [
+        -0.43,
+        0.25
+      ]
+    }
+  },
+  "seat": {
+    "asset_id": "packing_chair",
+    "asset_inventory": "assets/family_reference_context_v1.json",
+    "position_world": [
+      -1.82,
+      0.028180624961853026,
+      -2.0622098445892334
+    ],
+    "rotation_xyzw": [
+      0,
+      -0.7071067811865476,
+      0,
+      0.7071067811865476
+    ],
+    "local_seat_anchor": [
+      0,
+      0.46934287462891366,
+      0.08
+    ],
+    "source_anchor_receipt": "benchmark/visualization/chair_visual_seat_anchor.json",
+    "source_anchor_sha256": "82630a3ddae021e0d6bf12e169baa3aec25a05ec03d64cdfe5bb76d7367ec42c",
+    "pose_status": "ONE_AUTHORED_CANDIDATE_PENDING_NATIVE_FLOOR_SUPPORT_NAVIGATION_SEAT_FOOT_HAND_FIT",
+    "position_y_basis": "Nearby same-house exact rug92 ray top .026180624961853027 + .002m clearance; NOT a measurement at this new chair XZ",
+    "expected_nominal_visual_seat_world": [
+      -1.9,
+      0.4975234995907667,
+      -2.0622098445892334
+    ],
+    "expected_human_world_forward": [
+      -1,
+      0,
+      0
+    ],
+    "physical_contact_validated": false
+  },
+  "entrance_centers_xz_m": {
+    "backpack": [
+      -1.8,
+      -8.3
+    ],
+    "suitcase": [
+      -1.15,
+      -8.3
+    ],
+    "lunch_cooler": [
+      -1.8,
+      -7.65
+    ],
+    "toiletry_bag": [
+      -1.15,
+      -7.65
+    ]
+  },
+  "overhead": {
+    "eye": [
+      -10.3,
+      18.0,
+      -3.0
+    ],
+    "target": [
+      -10.3,
+      0.0,
+      -2.99
+    ]
+  },
+  "observed_geometry_references": {
+    "run08": {
+      "initial_geometry_sha256": "9296a6c82a59c9f83c1b0babc7c6378660879f14e12c70526bc692bfa49affca",
+      "initial_layout_audit_sha256": "1e6303cc7cbc08915e83ef17e9e1215b3567cd49195374163d4c90ea336ace50",
+      "scope": "Old dining-table workflow; source positions/bounds only, no v3 success transfer"
+    },
+    "table10": {
+      "native_handle": "0239c03b6896e4e4fad328885cf078995c913046_:0000",
+      "prior_native_id": 142,
+      "position_world": [
+        -2.880988359451294,
+        0.1711796671152115,
+        -2.0622098445892334
+      ],
+      "prior_surface_ray_top_y": 0.3549082279205322,
+      "role": "AUTHENTIC LIVING_ROOM_COFFEE_TABLE, not table32",
+      "prior_minus3p23_positions": "Old bag object origins, not the table-center coordinate"
+    },
+    "table32_excluded_as_work": {
+      "position_world": [
+        -6.810239791870117,
+        0.38100045919418335,
+        -7.670949459075928
+      ],
+      "prior_surface_ray_top_y": 0.7775180339813232,
+      "role": "DINING_TABLE_FROM_OLD_REFERENCE_NOT_USED_AS_WORK_IN_V3"
+    }
+  },
+  "initial_source_and_slot_support_native_validated": false,
+  "unchanged": {
+    "original16_asset_mesh_config_and_rights": true,
+    "source12_item_placements": true,
+    "no_ready_side_table": true
+  },
+  "future_execution": {
+    "seed": null,
+    "plan_sha256": null,
+    "model_calls": 0,
+    "native_runs": 0
+  }
+}

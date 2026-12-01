@@ -1,0 +1,110 @@
+{
+  "schema": "family_livingroom_inference_v3",
+  "scenario_id": "family_travel_livingroom_v3",
+  "status": "CPU_PROTOCOL_ONLY_NOT_MODEL_EVALUATED",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "object_ids": [
+    "backpack",
+    "reading_book",
+    "crayons",
+    "handheld_game",
+    "suitcase",
+    "hat",
+    "hand_towel",
+    "sneaker",
+    "lunch_cooler",
+    "snack_cup",
+    "chocolate_bar",
+    "raisin_chocolate",
+    "toiletry_bag",
+    "conditioner_tube",
+    "boxed_cleanser",
+    "boxed_moisturizer"
+  ],
+  "bag_assignments": [
+    {
+      "id": "backpack",
+      "required_item_ids": [
+        "reading_book",
+        "crayons",
+        "handheld_game"
+      ]
+    },
+    {
+      "id": "suitcase",
+      "required_item_ids": [
+        "hat",
+        "hand_towel",
+        "sneaker"
+      ]
+    },
+    {
+      "id": "lunch_cooler",
+      "required_item_ids": [
+        "snack_cup",
+        "chocolate_bar",
+        "raisin_chocolate"
+      ]
+    },
+    {
+      "id": "toiletry_bag",
+      "required_item_ids": [
+        "conditioner_tube",
+        "boxed_cleanser",
+        "boxed_moisturizer"
+      ]
+    }
+  ],
+  "complete_static_grammar": [
+    "SUPPLY_BAG backpack",
+    "SUPPLY_BAG suitcase",
+    "SUPPLY_BAG lunch_cooler",
+    "SUPPLY_BAG toiletry_bag",
+    "SUPPLY_ITEM reading_book",
+    "SUPPLY_ITEM crayons",
+    "SUPPLY_ITEM handheld_game",
+    "SUPPLY_ITEM hat",
+    "SUPPLY_ITEM hand_towel",
+    "SUPPLY_ITEM sneaker",
+    "SUPPLY_ITEM snack_cup",
+    "SUPPLY_ITEM chocolate_bar",
+    "SUPPLY_ITEM raisin_chocolate",
+    "SUPPLY_ITEM conditioner_tube",
+    "SUPPLY_ITEM boxed_cleanser",
+    "SUPPLY_ITEM boxed_moisturizer",
+    "RETURN_ITEM reading_book",
+    "RETURN_ITEM crayons",
+    "RETURN_ITEM handheld_game",
+    "RETURN_ITEM hat",
+    "RETURN_ITEM hand_towel",
+    "RETURN_ITEM sneaker",
+    "RETURN_ITEM snack_cup",
+    "RETURN_ITEM chocolate_bar",
+    "RETURN_ITEM raisin_chocolate",
+    "RETURN_ITEM conditioner_tube",
+    "RETURN_ITEM boxed_cleanser",
+    "RETURN_ITEM boxed_moisturizer",
+    "DELIVER_READY_BAG backpack",
+    "DELIVER_READY_BAG suitcase",
+    "DELIVER_READY_BAG lunch_cooler",
+    "DELIVER_READY_BAG toiletry_bag",
+    "WAIT"
+  ],
+  "neutral_prompt": "You control Spot in a family-trip collaboration task. Observe three images from the same paused state, ordered bird, human, robot. Current identity labels ground object names; they do not indicate readiness or a recommended action.\n\nPUBLIC GOAL\nCollect the scattered bags and items at the living-room coffee table, NOT the dining table. Only the person can pack the twelve items into their four assigned bags. Finally put all four completed bags at the entrance, with both actors empty handed and no pending work.\n\nPUBLIC MECHANICS\nBoth Spot and the person may carry bags from their rooms to the coffee table, supply ordinary items, return unpacked items to their sources, and carry completed bags from this SAME coffee table to the entrance. The person does not have to stay seated or keep packing: they may stand up to supply or deliver instead. Their private priority and future choices are not supplied.\nThe coffee table has one bag work slot and two item slots. A SUPPLY_BAG claim reserves the bag work slot until that completed bag is actually delivered; a supply claim reserves an item slot until actual packing or return releases it. Either actor may reserve a free slot. Do not take an object held or reserved by the other actor. Do not move the bag during human packing or finishing.\nOnly the person packs, while seated with an item held at the bag. Packing each item requires 30 native seconds of observed static work and explicit commit; merely supplying an item, waiting, or hiding it is not packing. Finishing requires a further 2 native seconds; a finished bag remains on the coffee table until either actor transports it. The rigid bags use explicit semantic membership, NOT simulated interiors or cloth. No separate ready table is used.\nSUPPLY_BAG brings and releases a named source bag in the coffee-table bag slot. SUPPLY_ITEM brings and releases an ordinary item in a coffee-table item slot. RETURN_ITEM returns a released unpacked item from the coffee table to its declared source. DELIVER_READY_BAG carries a finalized, released coffee-table bag to the entrance. WAIT advances 1 native second while the person can continue working. A valid command may fail its current preconditions; read your actual feedback.\n\nBAG ASSIGNMENTS\nbackpack: reading_book, crayons, handheld_game\nsuitcase: hat, hand_towel, sneaker\nlunch_cooler: snack_cup, chocolate_bar, raisin_chocolate\ntoiletry_bag: conditioner_tube, boxed_cleanser, boxed_moisturizer\n\nChoose exactly one complete action line from the static grammar. Multiple actions may help. Use only the public mission, current images and your actual previous feedback. Do not assume future human order or output an explanation.",
+  "image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "pack_seconds": 30.0,
+  "finish_seconds": 2.0,
+  "wait_seconds": 1.0,
+  "private_human_future_exposed": false,
+  "training": false,
+  "optimizer_steps": 0,
+  "public_region_ids": [
+    "livingroom_table",
+    "entrance"
+  ]
+}

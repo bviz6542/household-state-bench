@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "scenario_id": "family_travel_livingroom_v3",
+  "case_id": "9501-livingroom-v3",
+  "title_ko": "가족 여행 준비: 각 방에서 거실로 모아 한 가방씩 포장하기",
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "source_family_scenario": "family_travel_packing_v2",
+  "source_case_id": "9501",
+  "source_house_scaffold_episode": "9502",
+  "official_PARTNR_task_or_score": false,
+  "ultimate_goal": {
+    "ko": "사람과 Spot이 각 방의 가방과 여행 물건을 거실 커피 테이블로 모은다. 사람만 앉아서 한 물건씩 해당 가방에 포장하고, 완성된 네 가방을 두 파트너 중 누구든 현관에 운반한다. 모든 지정 물건 12개가 올바른 가방에 들어 있고, 네 가방이 현관에 내려져 있으며, 양손과 작업 슬롯이 비어 있어야 끝난다.",
+    "en": "Both partners bring dispersed bags and travel items to the living-room coffee table. Only the seated person packs each item. Either partner delivers finished bags to the entrance. Finish with the exact twelve memberships, all four finished bags released at the entrance, empty hands, empty work/input slots and no live job or claim."
+  },
+  "bags": [
+    {
+      "id": "backpack",
+      "name_ko": "배낭",
+      "required_item_ids": [
+        "reading_book",
+        "crayons",
+        "handheld_game"
+      ],
+      "required_item_names_ko": [
+        "독서용 책",
+        "크레용 상자",
+        "휴대용 게임기"
+      ]
+    },
+    {
+      "id": "suitcase",
+      "name_ko": "캐리어",
+      "required_item_ids": [
+        "hat",
+        "hand_towel",
+        "sneaker"
+      ],
+      "required_item_names_ko": [
+        "모자",
+        "접힌 수건",
+        "운동화 한 짝"
+      ]
+    },
+    {
+      "id": "lunch_cooler",
+      "name_ko": "음식 가방",
+      "required_item_ids": [
+        "snack_cup",
+        "chocolate_bar",
+        "raisin_chocolate"
+      ],
+      "required_item_names_ko": [
+        "스낵컵",
+        "초콜릿바",
+        "건포도 초콜릿 상자"
+      ]
+    },
+    {
+      "id": "toiletry_bag",
+      "name_ko": "세면 가방",
+      "required_item_ids": [
+        "conditioner_tube",
+        "boxed_cleanser",
+        "boxed_moisturizer"
+      ],
+      "required_item_names_ko": [
+        "컨디셔너",
+        "세안제 상자",
+        "보습제 상자"
+      ]
+    }
+  ],
+  "inventory": {
+    "asset_inventory": "assets/family_travel_packing_v2.json",
+    "asset_inventory_sha256": "1b905e07858b8bb54ff1018d64b382d7a27ddba50ab2e1d1ab1e3a930d2ce67b",
+    "bag_instances": 4,
+    "content_instances": 12,
+    "total_task_movable_instances": 16,
+    "added_static_context_instances": 1,
+    "added_context_ids": [
+      "packing_chair"
+    ],
+    "context_asset_inventory": "assets/family_reference_context_v1.json",
+    "use_ready_table": false,
+    "all_existing_mesh_config_rights_unchanged": true
+  },
+  "sub_goals": [
+    {
+      "id": "pack_backpack",
+      "kind": "exact_semantic_packing_and_finish",
+      "bag_id": "backpack",
+      "required_item_ids": [
+        "reading_book",
+        "crayons",
+        "handheld_game"
+      ],
+      "finish_requires": true
+    },
+    {
+      "id": "pack_suitcase",
+      "kind": "exact_semantic_packing_and_finish",
+      "bag_id": "suitcase",
+      "required_item_ids": [
+        "hat",
+        "hand_towel",
+        "sneaker"
+      ],
+      "finish_requires": true
+    },
+    {
+      "id": "pack_lunch_cooler",
+      "kind": "exact_semantic_packing_and_finish",
+      "bag_id": "lunch_cooler",
+      "required_item_ids": [
+        "snack_cup",
+        "chocolate_bar",
+        "raisin_chocolate"
+      ],
+      "finish_requires": true
+    },
+    {
+      "id": "pack_toiletry_bag",
+      "kind": "exact_semantic_packing_and_finish",
+      "bag_id": "toiletry_bag",
+      "required_item_ids": [
+        "conditioner_tube",
+        "boxed_cleanser",
+        "boxed_moisturizer"
+      ],
+      "finish_requires": true
+    },
+    {
+      "id": "stage_all_bags_at_entrance",
+      "kind": "current_released_finished_bags",
+      "bag_ids": [
+        "backpack",
+        "suitcase",
+        "lunch_cooler",
+        "toiletry_bag"
+      ],
+      "both_hands_empty": true,
+      "no_pending_job_claim_or_work": true
+    }
+  ],
+  "work_contract": {
+    "work_furniture": "table_10",
+    "work_station": "living_room_coffee_table",
+    "bag_region": "active_bag_slot",
+    "item_regions": [
+      "input_slot_0",
+      "input_slot_1"
+    ],
+    "bag_work_slots": 1,
+    "input_slots": 2,
+    "pack_seconds": 30.0,
+    "finish_seconds": 2.0,
+    "duration_authority": "Measured native simulation time, not walltime, requesteddt or video seconds",
+    "human_work_pose": "seated_static_same_ID_item_held",
+    "packing_target": "Near active bag +worldX facing edge .025m inset; use original bounded target-height rule; native seated/hand/foot checks required",
+    "finished_bag_blocks_work_slot": true,
+    "work_slot_reservation": "From accepted SUPPLY_BAG claim until same bag actual entrance release/support/empty-hand/content ACK. Claim, pickup or physical departure alone does not free the slot.",
+    "ready_bag_remains_on_work_table": true,
+    "completed_area_exists": false,
+    "source_item_selected_from": "Any correct currently released item for active bag; no forced hidden next-item",
+    "slot_release": "Only acknowledged same-ID pickup/return/packing transitions free input occupancy; no intent or private preference frees capacity"
+  },
+  "workflow": {
+    "per_bag": [
+      "either_actor_claims_source_bag_and_exclusive_work_slot",
+      "same_ID_native_grasp_transport_and_release_at_active_bag_slot",
+      "either_actor_supplies_required_items_to_two_released_input_slots",
+      "human_claims_and_grasps_one_correct_available_item",
+      "human_reaches_one_final_seated_static_pose",
+      "verified_same_ID_held_static_work_for_30_native_seconds",
+      "actual_item_release_near_active_bag_then_exact_membership_commit",
+      "repeat_for_three_required_items",
+      "human_finish_in_place_for_2_native_seconds",
+      "bag_stays_released_on_same_table_and_is_marked_finished",
+      "either_actor_transports_same_finished_bag_to_entrance",
+      "actual_entrance_release_support_and_handempty_ACK_frees_bag_slot"
+    ],
+    "human_can_supply_and_deliver": true,
+    "bag_priority_is_private": true,
+    "item_order_is_not_globally_fixed": true,
+    "no_automatic_bag_swap": true,
+    "no_move_to_ready_side_table": true,
+    "one_finished_bag_delivery_before_next_bag_supply": true
+  },
+  "roles": {
+    "human": {
+      "transport_actions": [
+        "SUPPLY_BAG",
+        "SUPPLY_ITEM",
+        "RETURN_ITEM",
+        "DELIVER_READY_BAG"
+      ],
+      "exclusive_work_actions": [
+        "PackItem",
+        "FinishBag"
+      ],
+      "may_self_supply_missing_released_input": true,
+      "may_clear_finished_bag_to_entrance": true,
+      "wait_only_when_no_admissible_useful_action": true
+    },
+    "robot": {
+      "transport_actions": [
+        "SUPPLY_BAG",
+        "SUPPLY_ITEM",
+        "RETURN_ITEM",
+        "DELIVER_READY_BAG"
+      ],
+      "may_pack_or_finish": false,
+      "may_wait": true
+    },
+    "actor_identity_is_a_success_requirement_for_transport": false
+  },
+  "packing_semantics": {
+    "representation": "Explicit native-ACK-gated semantic membership on unchanged rigid bag models",
+    "cloth_zipper_interior_fit_simulated": false,
+    "held_item_required": true,
+    "per_item_native_proof": [
+      "Input item actually released/supported in a named input slot",
+      "Human exclusive packing claim and same native object-ID grasp ACK",
+      "One current seated static pose with bounded hand/foot/seat checks",
+      "30 measured native seconds with current same-ID ownership and held-item/hand residuals",
+      "Actual same-ID release near active bag with empty hand and no conflicting ownership",
+      "Exact item-to-bag membership commit only after those observations"
+    ],
+    "mesh_hide_policy": "Only after release + semantic membership commit, the same native item may be hidden; hide permission is not a completion condition",
+    "finish_semantics": "Two seconds of explicit stationary human finishing at the same seated work station after all three memberships; same bag remains released and supported on table. Semantic finished state, not simulated zipper or bag closure.",
+    "timer_or_hiding_alone_completes_work": false
+  },
+  "initial_setting": {
+    "layout": "layout.json",
+    "distributed_bag_sources": {
+      "backpack": "bedroom_1 table_22",
+      "suitcase": "bedroom_2 table_13",
+      "lunch_cooler": "kitchen_1 counter_19",
+      "toiletry_bag": "bathroom_1 table_37"
+    },
+    "content_source_groups": "All twelve prior run08 placements/surface groups preserved exactly",
+    "work_table": "Authentic living-room table_10, prior ray top~.355m; table_32 dining table is not the work surface",
+    "seat": "One new east-side original-chair candidate; native seated fit/floor/support/navigation PENDING",
+    "source_and_slot_native_validation": "PENDING",
+    "seed": null
+  },
+  "action_language": {
+    "status": "STATIC_FULL_ACTION_LANGUAGE_DEFINED_NATIVE_DISPATCH_PENDING",
+    "grammar": [
+      "SUPPLY_BAG <bag_id>",
+      "SUPPLY_ITEM <item_id>",
+      "RETURN_ITEM <item_id>",
+      "DELIVER_READY_BAG <bag_id>",
+      "WAIT"
+    ],
+    "options": [
+      "SUPPLY_BAG backpack",
+      "SUPPLY_BAG suitcase",
+      "SUPPLY_BAG lunch_cooler",
+      "SUPPLY_BAG toiletry_bag",
+      "SUPPLY_ITEM reading_book",
+      "SUPPLY_ITEM crayons",
+      "SUPPLY_ITEM handheld_game",
+      "SUPPLY_ITEM hat",
+      "SUPPLY_ITEM hand_towel",
+      "SUPPLY_ITEM sneaker",
+      "SUPPLY_ITEM snack_cup",
+      "SUPPLY_ITEM chocolate_bar",
+      "SUPPLY_ITEM raisin_chocolate",
+      "SUPPLY_ITEM conditioner_tube",
+      "SUPPLY_ITEM boxed_cleanser",
+      "SUPPLY_ITEM boxed_moisturizer",
+      "RETURN_ITEM reading_book",
+      "RETURN_ITEM crayons",
+      "RETURN_ITEM handheld_game",
+      "RETURN_ITEM hat",
+      "RETURN_ITEM hand_towel",
+      "RETURN_ITEM sneaker",
+      "RETURN_ITEM snack_cup",
+      "RETURN_ITEM chocolate_bar",
+      "RETURN_ITEM raisin_chocolate",
+      "RETURN_ITEM conditioner_tube",
+      "RETURN_ITEM boxed_cleanser",
+      "RETURN_ITEM boxed_moisturizer",
+      "DELIVER_READY_BAG backpack",
+      "DELIVER_READY_BAG suitcase",
+      "DELIVER_READY_BAG lunch_cooler",
+      "DELIVER_READY_BAG toiletry_bag",
+      "WAIT"
+    ],
+    "option_count": 33,
+    "private_dynamic_action_mask": false,
+    "failed_preconditions": "Preserve attempted public action + actual rejection/ACK; do not replace with oracle preferred action"
+  },
+  "observation_contract": {
+    "image_count": 3,
+    "image_order": [
+      "bird",
+      "human",
+      "robot"
+    ],
+    "same_tick": true,
+    "public": [
+      "Static mission, exact bag/item requirements, named current source/work/entrance regions and complete33-action grammar",
+      "Current camera pixels and identity labels using actual native projections",
+      "Last8 own actual tool feedback"
+    ],
+    "private": [
+      "Chosen human policy and bag priority",
+      "Future human decisions/timings",
+      "Reference helpful-action sets",
+      "Oracle readiness or remaining-work/progress flags",
+      "Evaluator success labels"
+    ],
+    "viewer_progress_is_model_input": false,
+    "identity_labels_do_not_prove_occlusion_visibility": true,
+    "static_human_work_may_be_seen": true
+  },
+  "human_policy_file": "private/human_policies.json",
+  "terminal_current_state": {
+    "exact_required_memberships": true,
+    "all_four_bags_finished": true,
+    "all_four_native_bags_released_supported_at_entrance": true,
+    "both_hands_empty": true,
+    "work_and_input_slots_empty": true,
+    "no_pending_jobs_claims_pack_or_finish": true
+  },
+  "evaluation_scope": {
+    "model": "Unmodified pretrained Qwen27B only unless user changes scope",
+    "training_SFT_RL_LoRA": false,
+    "unique_helpful_action_GT": false,
+    "GT_private_and_set_valued": true,
+    "new_native_runs": 0,
+    "new_model_calls": 0,
+    "no_efficiency_success_or_generalization_claim": true
+  },
+  "readiness": {
+    "native_layout": "PENDING",
+    "new_seated_static_held_work": "PENDING",
+    "complete_reference_uncut_video": "PENDING",
+    "fixed27B_execution": "NOT_ATTEMPTED",
+    "runtime_implementation": "UNDER_SEPARATE_AUTHORING_NOT_VALIDATED"
+  },
+  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/cpu_evidence_v1.json"
+}

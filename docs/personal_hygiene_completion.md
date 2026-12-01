@@ -85,3 +85,11 @@ current care-specific suite passes84tests. Native readiness,
 complete reference video QA and Qwen27B evaluation remain pending.
 Only Pro6000 physical GPU0 is used under the shared lifetime kernel lock.
 No training, teacher or model inference is part of this reference-only run.
+
+H13 stopped on an API inventory error (Spot has one effector, the human two);
+H14 passed that boundary and brush delivery, then selected a disconnected
+raised navmesh island near the bedroom towel. The current motor projects once
+onto the actor's actual connected walking island at ground height. The saved
+map reproduces the old unreachable island2 and a15.13m reachable floor route
+on island0. Objects, work goals and success tolerances remain unchanged. H15 is
+staged; it has not established a completed reference or model result.

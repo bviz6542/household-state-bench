@@ -55,14 +55,31 @@
       "outcome": "PREMATURE_BLOCKED_ROUTE_DIAGNOSTIC",
       "owned_closed": true,
       "actual_partial": "Human toothpaste and cup supplies/releases verified; no work commit"
+    },
+    {
+      "case": "H13",
+      "seed": 107020007,
+      "Env": 1,
+      "ticks": 26,
+      "outcome": "WAIT_API_QUERIED_NONEXISTENT_SPOT_SECOND_EFFECTOR",
+      "owned_closed": true
+    },
+    {
+      "case": "H14",
+      "seed": 107020008,
+      "Env": 1,
+      "ticks": 159,
+      "outcome": "UNRESTRICTED_NAVMESH_SNAP_SELECTED_DISCONNECTED_RAISED_ISLAND2",
+      "owned_closed": true,
+      "actual_partial": "Brush transport/release plus human toothpaste/cup supplies verified; no care work commit"
     }
   ],
   "next_reference": {
-    "case": "H13",
-    "seed": 107020007,
+    "case": "H15",
+    "seed": 107020009,
     "status": "CPU_FROZEN_NOT_EXECUTED",
-    "plan_sha256": "b98fda269bc40f04ab64ebb1a486c9223cc59d3e29bb60d57d82e772dfa56917",
-    "controls": "Motion-aware access waiting, absolute human heading/base, bounded floor-anchored standing care and arm-only same-target work FK"
+    "plan_sha256": "19d95859979de7eb5863fdd8554b7b0b20612daaf79c677f93b75de72141baf4",
+    "controls": "One named approach on current connected walking island using actual ground height; actual native effector inventory; standing arm-only care"
   },
   "retained_limits": [
     "No measured native matrix normalization",
@@ -77,5 +94,16 @@
     "Simulator": 0,
     "new_actual_FK": false
   },
-  "raw_storage": "External PC/server operator records; failed raw/source/seeds remain preserved; media are not repository payloads"
+  "raw_storage": "External PC/server operator records; failed raw/source/seeds remain preserved; media are not repository payloads",
+  "native_pathfinder_readonly": {
+    "status": "PASS",
+    "Env": 0,
+    "Simulator": 0,
+    "model": 0,
+    "old_failed_goal_island": 2,
+    "new_floor_island": 0,
+    "actual_saved_map_sha256": "6e70a0a6866d982f4fb595cb96ce45559802a689c943dedcc3c1e5ecd102c6b4",
+    "new_geodesic_distance_m": 15.132468223571777,
+    "object_pose_or_goal_changed": false
+  }
 }

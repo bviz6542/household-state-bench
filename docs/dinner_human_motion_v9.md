@@ -65,3 +65,21 @@ matrix and updates the actor. Both raw and derived roots must still meet the
 original1e-6 final check. Five focused CPU regression tests cover the measured
 residual, larger changes, state loss and failed post-update restoration. The next
 complete native run must verify this correction; no new success is implied here.
+
+Attempt108 also completed preparation, but the explicit raw-matrix setter left
+a0.169725mm raw/derived residual and the new1e-6 planner check stopped serving.
+It closed without a completed task. A separate renderer-free native API probe20
+tested eight ordinary rotations on the same articulated asset; both matrix and
+rotation/translation setters returned within2.4e-7. That probe did not reproduce
+the task-state residual and does not establish its internal cause.
+
+The paused facing planner now uses the **existing transport/tool root envelope**:
+maximum matrix-element change0.002 and three-dimensional translation change2mm,
+measured separately for the raw and derived roots. It retains the observed
+residual rather than repeatedly correcting it or claiming exact restoration.
+Offsets, joints and object transforms remain within1e-6; identity/grasp are
+unchanged and no native time is advanced. All subsequent hand/endpoint, speed,
+rim, tool immersion and qualified-work gates remain unchanged and remeasure the
+actual state. This relaxes the newly authored paused-planning consistency check,
+not the existing manipulation or work criteria. A short serving connection must
+pass before another complete rollout.

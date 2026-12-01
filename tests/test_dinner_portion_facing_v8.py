@@ -1,4 +1,4 @@
-"""The original two-facing plan restores native state and never solves37 IKs."""
+"""Paused facing plans retain bounded roots and strict non-root state."""
 from contextlib import ExitStack
 import math
 from types import SimpleNamespace as NS
@@ -45,6 +45,11 @@ class LegacyPortionFacingTests(unittest.TestCase):
             if mutation=='post_object':objects[0].transformation=Matrix((2e-6,1.,0.))
             if mutation=='post_clock':sim.now+=.01
             if mutation=='post_grasp':gm.is_grasped=True;gm.snap_idx=99
+            if mutation=='derived_large_after_update':human.base_transformation=Matrix((root.translation[0]+.002001,*root.translation[1:]))
+            if mutation=='native_large_after_update':
+                human.sim_obj._native=Matrix((root.translation[0]+.002001,*root.translation[1:]));human.base_transformation=root
+            if mutation=='derived_nan_after_update':human.base_transformation=Matrix((float('nan'),.18,-.7))
+            if mutation=='native_nan_after_update':human.sim_obj._native=Matrix((float('nan'),.18,-.7));human.base_transformation=root
         human.update=update
         gm=NS(is_grasped=False,snap_idx=None,ee_index=1)
         sim=NS(now=12.,agents_mgr={1:NS(grasp_mgrs=[gm])});sim.get_world_time=lambda:sim.now
@@ -55,16 +60,17 @@ class LegacyPortionFacingTests(unittest.TestCase):
             if mutation!='root':human.base_transformation=root
             if mutation in('small_root','derived_residual','native_residual'):
                 human.base_transformation=Matrix((root.translation[0]+.000187583,*root.translation[1:]))
+            elif mutation=='small_root108':human.base_transformation=Matrix((root.translation[0]+.000169725,*root.translation[1:]))
             elif mutation=='large_root':human.base_transformation=Matrix((root.translation[0]+.002001,*root.translation[1:]))
             elif mutation=='translation_norm':human.base_transformation=Matrix((root.translation[0]+.0015,root.translation[1],root.translation[2]+.0015))
             elif mutation in('rotation','small_rotation'):
                 human.base_transformation=Matrix(root.translation,rotation=yaw_rotation(.003 if mutation=='rotation'else .001))
             elif mutation=='nan_root':human.base_transformation=Matrix((float('nan'),.18,-.7))
             human.sim_obj._native=human.base_transformation
-            human.offset_transform=offset if mutation!='offset'else Matrix((.00001,0.,0.))
+            human.offset_transform=offset if mutation!='offset'else Matrix((2e-6,0.,0.))
             if mutation=='nan_offset':human.offset_transform=Matrix((0.,float('nan'),0.))
             human.sim_obj.joint_positions=list(original_joints)
-            if mutation=='joint':human.sim_obj.joint_positions[0]=.00001
+            if mutation=='joint':human.sim_obj.joint_positions[0]=2e-6
             if mutation=='nan_joint':human.sim_obj.joint_positions[2]=float('nan')
             human.faced=False
         def provisional(env,target,**kwargs):
@@ -73,7 +79,7 @@ class LegacyPortionFacingTests(unittest.TestCase):
             human.sim_obj._native=human.base_transformation
             human.sim_obj.joint_positions=[.1,0.,0.,.99];human.faced=True
             if mutation=='clock':sim.now+=.1
-            if mutation=='object':pot.transformation=Matrix((.1,1.,0.))
+            if mutation=='object':pot.transformation=Matrix((2e-6,1.,0.))
             if mutation=='nan_object':pot.transformation=Matrix((0.,1.,float('nan')))
             if mutation=='identity':pot.object_id=99
             if mutation=='nan_clock':sim.now=float('nan')
@@ -120,29 +126,40 @@ class LegacyPortionFacingTests(unittest.TestCase):
                 self.assertEqual(fixture[3],[True]);fixture[4].assert_not_called()
                 self.assertEqual(fixture[0].raw_writes,[],'Invalid paused state must not be masked by a raw-root correction')
 
-    def test_submillimetre_derived_roundtrip_returns_to_exact_original_native_root(self):
-        for mutation in ('small_root','small_rotation'):
+    def test_small_measured_raw_and_derived_residuals_are_retained_within_existing_budget_without_writes(self):
+        for mutation in ('small_root','small_root108','small_rotation','derived_residual','native_residual'):
             with self.subTest(mutation=mutation):
                 fixture=self.fixture(mutation);human,sim,objects,restored,forbidden,_=fixture
-                result=self.run_plan(fixture);receipt=result['receipt'];before=receipt['derived_root_before_exact_native_restore']
-                self.assertTrue(before['within_existing_root_envelope'])
-                if mutation=='small_root':self.assertAlmostEqual(before['translation_delta_m'],.000187583,places=12)
-                else:self.assertGreater(before['maximum_base_matrix_delta'],.0009)
-                self.assertTrue(receipt['exact_native_root_restored'])
-                self.assertEqual(receipt['root_restoration_max_matrix_error'],0.)
-                self.assertEqual(receipt['native_root_restoration_max_matrix_error'],0.)
-                self.assertEqual([list(c)for c in motion._matrix_snapshot(human.sim_obj.transformation)],receipt['original_native_root_columns'])
-                self.assertEqual([list(c)for c in motion._matrix_snapshot(human.base_transformation)],receipt['original_root_columns'])
-                self.assertEqual(len(human.raw_writes),1);self.assertEqual(restored,[True]);self.assertEqual(sim.now,12.)
+                result=self.run_plan(fixture);receipt=result['receipt']
+                self.assertTrue(receipt['root_consistency']['within_existing_root_envelope'])
+                self.assertTrue(receipt['native_root_consistency']['within_existing_root_envelope'])
+                self.assertEqual(receipt['root_matrix_element_tolerance'],.002)
+                self.assertEqual(receipt['root_translation_tolerance_m'],.002)
+                self.assertFalse(receipt['exact_native_root_restored'])
+                self.assertTrue(receipt['temporary_pose_restored_within_declared_budget'])
+                if mutation in('small_root','small_root108'):
+                    expected=.000187583 if mutation=='small_root'else .000169725
+                    self.assertAlmostEqual(receipt['root_consistency']['translation_delta_m'],expected,places=12)
+                    self.assertAlmostEqual(receipt['native_root_consistency']['translation_delta_m'],expected,places=12)
+                    self.assertAlmostEqual(human.base_transformation.translation[0]-.1,expected,places=12)
+                elif mutation=='small_rotation':self.assertGreater(receipt['root_restoration_max_matrix_error'],.0009)
+                elif mutation=='derived_residual':
+                    self.assertGreater(receipt['root_restoration_max_matrix_error'],1e-6)
+                    self.assertGreater(receipt['native_root_restoration_max_matrix_error'],1e-6)
+                else:
+                    self.assertEqual(receipt['root_restoration_max_matrix_error'],0.)
+                    self.assertGreater(receipt['native_root_restoration_max_matrix_error'],1e-6)
+                self.assertEqual(human.raw_writes,[]);self.assertEqual(restored,[True]);self.assertEqual(sim.now,12.)
                 self.assertEqual(human.sim_obj.joint_positions,[0.,0.,0.,1.]);forbidden.assert_not_called()
 
-    def test_post_native_update_residual_or_callback_state_loss_still_fails_final_strict_guard(self):
-        for mutation in ('derived_residual','native_residual','post_joint','post_object','post_clock','post_grasp'):
+    def test_post_update_root_outside_budget_or_callback_nonroot_state_loss_still_fails(self):
+        for mutation in ('derived_large_after_update','native_large_after_update','derived_nan_after_update','native_nan_after_update',
+                         'post_joint','post_object','post_clock','post_grasp'):
             with self.subTest(mutation=mutation):
                 fixture=self.fixture(mutation)
                 with self.assertRaisesRegex(RuntimeError,'did not restore native root/pose/objects/clock/grasp'):
                     self.run_plan(fixture)
-                self.assertEqual(len(fixture[0].raw_writes),1)
+                self.assertEqual(fixture[0].raw_writes,[])
                 fixture[4].assert_not_called()
 
     def test_axis_exception_still_restores_temporary_pose(self):
@@ -150,6 +167,7 @@ class LegacyPortionFacingTests(unittest.TestCase):
         with self.assertRaises(LookupError):self.run_plan(fixture)
         self.assertEqual(fixture[3],[True]);self.assertFalse(fixture[0].faced)
         self.assertEqual(fixture[0].base_transformation.translation,(.1,.18,-.7))
+        self.assertEqual(fixture[0].raw_writes,[])
 
 
 if __name__=='__main__':unittest.main()

@@ -24,6 +24,7 @@ def main():
     parser.add_argument('--cook-seconds', type=float, default=None)
     parser.add_argument('--scenario-version',default='v4',choices=['v4','v5','v6'])
     parser.add_argument('--setup-only', action='store_true')
+    parser.add_argument('--tool-geometry-qa',action='store_true',help='Save actual drawable/body frames and skeleton setup for operator inspection')
     parser.add_argument('--bird-camera', default='original', choices=['original', 'fixed_public_v1'],
                         help='Optional setup-time fixed camera selected using public geometry only')
     parser.add_argument('--stove-closeup-qa', action='store_true',
@@ -33,6 +34,8 @@ def main():
     parser.add_argument('--max-decisions',type=int,default=64)
     parser.add_argument('--teacher-perturbation',default='none',choices=['none','duplicate_first_supply_once'])
     args = parser.parse_args()
+    if args.tool_geometry_qa and not args.setup_only:
+        raise ValueError('Geometry QA is a setup-only engineering probe, never a task rollout')
     if args.cook_seconds is None:
         args.cook_seconds=25. if args.scenario_version in('v5','v6') else 8.
     scenario_id='dinner_preparation_'+args.scenario_version
@@ -97,6 +100,7 @@ def main():
         v6_mechanics=None if args.scenario_version!='v6'else dict(stir_after_each_add_seconds=4.,
             human_can_supply_ingredients=True,chop_uses_tool_grasp=True,tool_ee=1),
         setup_only=args.setup_only, bird_camera=args.bird_camera, stove_closeup_qa=args.stove_closeup_qa,
+        tool_geometry_qa=args.tool_geometry_qa,
         max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,
         pid=os.getpid(), implementation='scripted_current_gt_teacher_no_model'if args.robot_controller=='scripted_teacher'else'scripted_kinematic_native_reference',
         robot_controller=args.robot_controller,protocol_version=args.protocol_version,max_decisions=args.max_decisions,

@@ -319,6 +319,42 @@ def _execute(args):
         agent=sim.agents_mgr[uid].articulated_agent
         agent.base_pos=sim.pathfinder.snap_point(mn.Vector3(home));agent.update()
 
+    if getattr(args,'tool_geometry_qa',False):
+        pot_food.set_filled(True,hot=False)
+        def matrix(value):
+            value=value()if callable(value)else value
+            return np.asarray(value,dtype=float).tolist()
+        receipt={}
+        for key,obj in [('pot',pot),('knife',knife),('ladle',ladle)]+[
+                ('meal_prop_'+str(i),entry[0])for i,entry in enumerate(pot_food.props)]:
+            if obj is None:continue
+            attributes=obj.creation_attributes
+            nodes=[]
+            for node in obj.visual_scene_nodes:
+                box=node.cumulative_bb
+                nodes.append(dict(absolute=matrix(node.absolute_transformation),local=matrix(node.transformation),
+                    bounds_min=list(box.min),bounds_max=list(box.max)))
+            attrs={}
+            for name in('COM','com','compute_COM_from_shape','scale','margin','render_asset_handle'):
+                if hasattr(attributes,name):
+                    value=getattr(attributes,name)
+                    try:value=list(value)
+                    except TypeError:pass
+                    attrs[name]=value
+            receipt[key]=dict(native_id=int(obj.object_id),handle=obj.handle,body=matrix(obj.transformation),
+                creation_attributes=attrs,visual_nodes=nodes)
+        skeletons={}
+        for uid in(0,1):
+            agent=sim.agents_mgr[uid].articulated_agent
+            skeletons[str(uid)]=dict(base_pos=list(agent.base_pos),base_offset=list(agent.params.base_offset),
+                leg_joints=list(agent.params.leg_joints or[]),leg_init_params=list(agent.params.leg_init_params or[]),
+                joint_positions=list(agent.sim_obj.joint_positions),
+                links=[dict(link=int(link),name=agent.sim_obj.get_link_name(link),
+                    joint_offset=int(agent.sim_obj.get_link_joint_pos_offset(link)),joint_positions=int(agent.sim_obj.get_link_num_joint_pos(link)),
+                    absolute=matrix(agent.sim_obj.get_link_scene_node(link).absolute_transformation))for link in agent.sim_obj.get_link_ids()])
+        write('tool_geometry_qa.json',dict(objects=receipt,skeletons=skeletons,native_time_seconds=float(sim.get_world_time()),
+            visual_stage='filled_engineering_geometry_only_no_semantic_progress',model_requests=0))
+
     pending_requests=[]
     def wash_pose(obj):
         target=sink_p.copy();target[1]-=.12

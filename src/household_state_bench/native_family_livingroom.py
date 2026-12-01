@@ -20,9 +20,10 @@ from .native_family_world import FamilyWorld
 from .native_family_reference import FamilyReference
 from .family_workflow import BAG_MEMBERS
 
-VERSION='family_livingroom_table10_static_hold_v3_r4_prop_top_grasp'
+VERSION='family_livingroom_table10_static_hold_v3_r5_seated_pack_start'
 GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
 GRASP_PROFILE='PROPS12_VISUAL_AABB_TOP_CENTER_BAGS4_ORIGINAL_70_PERCENT'
+PACK_START_PROFILE='KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH'
 STATIC_POSE_TOLERANCE=1e-5
 LAYOUT='benchmark/scenarios/family_travel_livingroom_v3/layout.json'
 NATIVE_SOURCE_FILES=(
@@ -156,7 +157,8 @@ class FamilyLivingroomWorld(FamilyWorld):
         self.write('run_config.json',dict(version=VERSION,seed=int(seed),scene_init='EMPTY_KNOWN_HOUSE_NEW_INITIAL_LAYOUT',
             no_ready_side_table_spawn=True,no_existing_dining_chair_removal=True,pack_seconds=30.,finish_seconds=2.,
             static_authored_sit_stand=True,arm_interpolation=False,physical_bag_interior_or_force=False,model_calls=0,native_ready=False,
-            grasp_anchor_profile=GRASP_PROFILE,grasp_anchor_rule='Props12 local visual-AABB top center; bags4 original centerXZ/Y70%; no clearance/fallback/search'))
+            grasp_anchor_profile=GRASP_PROFILE,grasp_anchor_rule='Props12 local visual-AABB top center; bags4 original centerXZ/Y70%; no clearance/fallback/search',
+            pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True))
         snapshot=self.out/'source_snapshot';snapshot.mkdir();self.source_rows=[]
         for relative in NATIVE_SOURCE_FILES:
             source=self.repo/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
@@ -269,7 +271,7 @@ class LivingroomReference(FamilyReference):
         self.initial_ids={k:int(v.object_id) for k,v in world.items.items()};self.flow.bind_native_ids(self.initial_ids)
         self.max_seconds=float(max_seconds);self.native_start=float(world.sim.get_world_time())
         if not math.isfinite(self.max_seconds) or self.max_seconds<=0:raise ValueError('Explicit finite positive native deadline required')
-        self.jobs={};self.events=[];self.pose_records=[];self.static_references=[];self.frame_records=[];self.walk_samples=[]
+        self.jobs={};self.events=[];self.pose_records=[];self.static_references=[];self.frame_records=[];self.walk_samples=[];self.idle_seated_pose=None
         self.packed=set();self.finished=set();self.delivered=set();self.supplied=set();self.member_ids={b:[] for b in BAG_MEMBERS}
         self.work_target=None;self.last_frame=None;self.input_samples=set();self.error=None;self.terminal_native=None
         self.source_surface=world.source_surfaces;self.protocol=load_protocol();self.robot_client=None;self.robot_feedback=[];self.decisions=[];self.model_requests=0
@@ -393,24 +395,65 @@ class LivingroomReference(FamilyReference):
         self.require(validation['static_hold_verified'] and row['pose_audit']['packing_work_pose_fit'],'Actual applied native static reference invalid')
         job['static_reference'],job['static_reference_id']=snapshot,row['reference_id']
 
+    def pack_source_evidence(self,item,bag,stage):
+        w=self.w;item_state=self.flow.object_state(item);bag_state=self.flow.object_state(bag)
+        item_id,bag_id=int(w.items[item].object_id),int(w.items[bag].object_id);support_id=int(w.surfaces['work'].object_id)
+        item_supported=bool(w.supported(item,'work'));bag_supported=bool(w.supported(bag,'work'))
+        item_holder,bag_holder=self.holder(item),self.holder(bag);hand_empty=not w.grasp(1).is_grasped
+        gates=dict(item_same_id=item_id==self.initial_ids[item],bag_same_id=bag_id==self.initial_ids[bag],human_hand_empty=hand_empty,
+            item_released=item_holder is None,bag_released=bag_holder is None,item_supported=item_supported,bag_supported=bag_supported,
+            item_support_authority=item_state['support_id']==support_id,bag_support_authority=bag_state['support_id']==support_id)
+        row=dict(stage=stage,profile=PACK_START_PROFILE,tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),item=item,bag=bag,
+            item_native_id=item_id,bag_native_id=bag_id,work_support_native_id=support_id,item_position_world=list(w.items[item].translation),
+            actual_hand_world=list(w.actor(1).ee_transform(0).translation),human_hand_empty=hand_empty,item_holder=item_holder,bag_holder=bag_holder,
+            subpredicates=gates,accepted=all(gates.values()),standing_pick_reach_claimed=False,physical_contact_validated=False)
+        w.append_evidence('seated_pack_start_measurements.jsonl',row)
+        self.require(all(gates.values()),'Current same-ID released table inputs and empty human hand required for seated pack start')
+        return self.evidence(item,bag_id=bag,bag_native_id=bag_id,item_released_at_table=item_supported,bag_released_at_table=bag_supported,
+            support_verified=item_supported,support_id=support_id,bag_support_id=support_id)
+
     def start_pack_job(self,item,bag):
-        item_state=self.flow.object_state(item);bag_state=self.flow.object_state(bag)
-        self.flow.claim_pack(item,bag,self.evidence(item,bag_id=bag,bag_native_id=self.initial_ids[bag],item_released_at_table=self.w.supported(item,'work'),
-            bag_released_at_table=self.w.supported(bag,'work'),support_verified=self.w.supported(item,'work'),support_id=item_state['support_id'],bag_support_id=bag_state['support_id']))
-        self.jobs[1]=dict(kind='PackItem',key=item,bag=bag,phase='approach',held=False,points=self.route(1,self.grip_world(item)))
+        self.flow.claim_pack(item,bag,self.pack_source_evidence(item,bag,'CLAIM_RELEASED_TABLE_INPUT'))
+        self.jobs[1]=dict(kind='PackItem',key=item,bag=bag,phase='to_seat',held=False,
+            points=[] if self.idle_seated_pose is not None else self.route(1,self.w.seat_world))
+
+    def seated_pack_grasp(self,job):
+        w=self.w;key,bag=job['key'],job['bag']
+        self.pack_source_evidence(key,bag,'SEATED_BEFORE_ATTACH')
+        before=w.np.asarray(w.items[key].translation,dtype=float).copy();hand=w.np.asarray(w.actor(1).ee_transform(0).translation,dtype=float).copy()
+        row=dict(profile=PACK_START_PROFILE,stage='BEFORE_NATIVE_ATTACH',tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),item=key,bag=bag,
+            item_native_id=int(w.items[key].object_id),original_table_position_world=before.tolist(),actual_seated_hand_world=hand.tolist(),
+            table_origin_to_hand_distance_m=float(w.np.linalg.norm(hand-before)),seated_pose_audit=job['pose'].audit(),
+            standing_pick_reach_claimed=False,physical_contact_validated=False,semantic_pack_start=True)
+        w.append_evidence('seated_pack_start_measurements.jsonl',row)
+        try:
+            self.require(row['seated_pose_audit']['packing_work_pose_fit'],'Actual final seated pose required before semantic item attachment')
+            # Existing snap/readback/ACK updates the same native object ID. Its
+            # source-to-hand relocation is an explicit work abstraction, not a
+            # standing Pick, contact grasp or verified collision-free transfer.
+            self.grasp(1,key,job)
+            row=dict(row,stage='ACTUAL_SAME_ID_ATTACH_ACK',actual_object_position_world=list(w.items[key].translation),
+                object_origin_displacement_m=float(w.np.linalg.norm(w.np.asarray(w.items[key].translation)-before)),
+                actual_grasp_native_id=int(w.grasp(1).snap_idx) if w.grasp(1).is_grasped else None,
+                input_slot_reservation='Retained by unchanged pure workflow through semantic commit')
+            w.append_evidence('seated_pack_start_measurements.jsonl',row)
+            self.event(PACK_START_PROFILE,**{k:v for k,v in row.items() if k not in {'tick','native_time_seconds'}})
+        except BaseException as error:
+            w.append_evidence('seated_pack_start_measurements.jsonl',dict(row,stage='ATTACH_FAILED',error=repr(error),
+                actual_object_position_world=list(w.items[key].translation),actual_grasp_native_id=int(w.grasp(1).snap_idx) if w.grasp(1).is_grasped else None))
+            raise
 
     def advance_human_work(self,job):
         w=self.w
-        if job['phase']=='approach':
-            arrived=self.move(1,job['points']);self.update_held(1,job)
-            if not arrived:return False
-            if job['kind']=='PackItem':
-                self.reach(self.grip_world(job['key']));self.grasp(1,job['key'],job)
-                job.update(phase='to_seat',points=self.route(1,w.seat_world));return False
-            job['phase']='to_seat'
         if job['phase']=='to_seat':
             if job.get('points') and not self.move(1,job['points']):self.update_held(1,job);return False
-            self.update_held(1,job);job['pose'],job['target']=self.seated_pose(job['bag']);self.update_held(1,job)
+            job['pose'],job['target']=self.seated_pose(job['bag'])
+            if self.idle_seated_pose is None:
+                self.idle_seated_pose=job['pose'];joints,offset,base=job['pose'].original
+                w.write('idle_seated_restore_reference.json',dict(tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),
+                    scope='First actual pre-seat native readback retained across subsequent seated work',joints=list(joints),
+                    offset=w.np.asarray(offset).tolist(),base=w.np.asarray(base).tolist(),physical_sit_stand_animation=False))
+            if job['kind']=='PackItem':self.seated_pack_grasp(job)
             self.snapshot_static_reference(job)
             evidence=self.hold_evidence(job)
             if job['kind']=='PackItem':evidence['packing_started_observed']=True;self.flow.start_pack(job['key'],evidence)
@@ -440,10 +483,18 @@ class LivingroomReference(FamilyReference):
                 support_id=int(w.surfaces['work'].object_id),committed_member_ids=list(self.member_ids[bag]),contents_retained=self.contents_retained(bag))
             self.flow.finish_bag(bag,evidence);self.finished.add(bag)
             self.event('FINISH_IN_PLACE_READY',bag=bag,actual_native_seconds=elapsed,bag_position=list(w.items[bag].translation),bag_moved=False)
-        # Explicit user-requested authored sit/stand, not an animated transition.
-        job['pose'].restore();self.work_target=None
-        self.event('AUTHORED_STATIC_STAND_RESTORE',physical_sit_stand_animation=False)
+        # Keep the actual seated pose between Pack/Finish intervals. Restore
+        # the first pre-seat state only when a real human transport starts.
+        self.work_target=None
+        self.event('ACTUAL_IDLE_SEATED_AFTER_WORK',physical_sit_stand_animation=False,restored_to_standing=False)
         return True
+
+    def leave_seat_for_transport(self):
+        if self.idle_seated_pose is not None:
+            before=list(self.w.actor(1).base_pos);native_before=native_pose_snapshot(self.w.actor(1));self.idle_seated_pose.restore();self.idle_seated_pose=None
+            self.event('AUTHORED_STATIC_STAND_RESTORE_FOR_TRANSPORT',before_base_pos=before,after_base_pos=list(self.w.actor(1).base_pos),
+                before_native_pose=native_before,after_native_pose=native_pose_snapshot(self.w.actor(1)),physical_sit_stand_animation=False)
+        self.work_target=None;self.standing_reset()
 
     def _reference_robot_choice(self):
         choices=self.flow.transport_choices('robot');progress=self.flow.current_progress()
@@ -501,10 +552,11 @@ class LivingroomReference(FamilyReference):
         if 1 not in self.jobs:
             choice=self.flow.private_next_step();kind=choice['kind']
             if kind in ('SupplyBag','SupplyItem','ReturnItem','DeliverBag'):
-                self.standing_reset();self.start_transport_for(1,kind,choice['object_id'])
+                self.leave_seat_for_transport();self.start_transport_for(1,kind,choice['object_id'])
             elif kind=='PackItem':self.start_pack_job(choice['item_id'],choice['bag_id'])
             elif kind=='FinishBag':
-                self.jobs[1]=dict(kind='FinishBag',key=choice['bag_id'],bag=choice['bag_id'],phase='approach',held=False,points=self.route(1,self.w.seat_world))
+                self.jobs[1]=dict(kind='FinishBag',key=choice['bag_id'],bag=choice['bag_id'],phase='to_seat',held=False,
+                    points=[] if self.idle_seated_pose is not None else self.route(1,self.w.seat_world))
 
     def capture(self,snapshot=None,final_hold=False,record=True):
         from .family_livingroom_inputs import export_input
@@ -518,7 +570,9 @@ class LivingroomReference(FamilyReference):
         progress=self.flow.current_progress()
         demo=dict(bags=[dict(id=b,label=b,packed_count=progress['committed_counts'][b],required_count=3,ready=b in self.finished,released_at_entrance=b in self.delivered) for b in self.members],
             both_hands_free=all(not w.grasp(uid).is_grasped for uid in (0,1)),pending_transport=bool(self.jobs))
-        viewer=dict(current,captions=['Authored static seated hold: semantic packing, not cloth or physical bag interior.','No arm interpolation; sit/stand and tool transport are kinematic authoring abstractions.'])
+        viewer=dict(current,captions=['Authored static seated hold: semantic packing, not cloth or physical bag interior.',
+            'Pack start explicitly attaches the same-ID table item to the seated hand; no standing-reach/contact claim.',
+            'No arm interpolation; sit/stand and tool transport are kinematic authoring abstractions.'])
         image=w.compose(views,viewer,demo,size=(1600,1200),font_path=w.font,title='Family living-room packing | '+('QWEN27B' if self.robot_client else 'SCRIPTED REFERENCE'),
             mode='model_evaluation' if self.robot_client else 'scripted_reference')
         if record:
@@ -580,7 +634,8 @@ class LivingroomReference(FamilyReference):
         self.w.write('result.json',dict(version=VERSION,status='ERROR' if self.error else 'CURRENT_TERMINAL_PENDING_OWNED_CLOSE' if self.terminal_native else 'INCOMPLETE',
             error=self.error,controller='qwen27b' if self.robot_client else 'scripted_reference',model_calls=self.model_requests if self.robot_client else 0,
             tick=self.w.tick,native_time_seconds=float(self.w.sim.get_world_time()),frame_count=len(self.frame_records),private_progress=self.flow.current_progress(),pending_jobs={str(u):{k:v for k,v in j.items() if k in scalar_job_fields} for u,j in self.jobs.items()},
-            native_ready=False,physical_bag_interior_or_force=False,arm_interpolation=False,semantic_pack_seconds=30.,finish_in_place_seconds=2.))
+            native_ready=False,physical_bag_interior_or_force=False,arm_interpolation=False,semantic_pack_seconds=30.,finish_in_place_seconds=2.,
+            pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True))
 
     def close(self):
         errors=[]

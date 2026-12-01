@@ -13,6 +13,7 @@ import numpy as np
 from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,actual_elapsed,recordable,native_pose_snapshot
 from household_state_bench.family_qwen_policy import feedback_prompt
 from household_state_bench.family_workflow import BAG_MEMBERS
+from household_state_bench.family_livingroom_workflow import LivingRoomFamilyWorkflow
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -26,6 +27,89 @@ def fixture():
 
 
 class LivingroomAdapterBoundaries(unittest.TestCase):
+    def seated_pack_context(self):
+        ref,unused,human,unused_gm,clock=self.fake_hold();clock[0]=0.;trace=[]
+        class Vector:
+            def __new__(cls,*v):return np.asarray(v[0] if len(v)==1 else v,dtype=float)
+            @staticmethod
+            def y_axis():return np.asarray([0.,1.,0.])
+        class Quaternion:
+            def __init__(self,*args):self.vector=np.zeros(3);self.scalar=1.
+            @staticmethod
+            def rotation(*args):return Quaternion()
+            def __mul__(self,other):return self
+            def transform_vector(self,v):return v
+        class Grasp:
+            is_grasped=False;snap_idx=None;wrong=False
+            def snap_to_obj(self,native_id,force):
+                trace.append('native_snap');self.is_grasped=True;self.snap_idx=999 if self.wrong else native_id
+            def desnap(self,force):self.is_grasped=False;self.snap_idx=None
+        gm=Grasp();robot_gm=NS(is_grasped=False,snap_idx=None)
+        keys=list(BAG_MEMBERS)+[i for values in BAG_MEMBERS.values() for i in values]
+        ref.initial_ids={key:i for i,key in enumerate(keys)}
+        items={key:NS(object_id=i,translation=np.asarray([.5,.4,1.]),rotation=Quaternion()) for key,i in ref.initial_ids.items()}
+        for obj in items.values():obj.transformation=NS(transform_point=lambda p,obj=obj:obj.rotation.transform_vector(p)+obj.translation)
+        # Bag transform storage uses one explicit numeric fake Matrix4.
+        items['backpack'].transformation=np.eye(4)
+        ref.w.items=items;ref.w.mn=NS(Vector3=Vector,Quaternion=Quaternion,Rad=float,Matrix4=lambda m:np.asarray(m).copy())
+        ref.w.bounds=lambda obj:(np.asarray([-.1,0.,-.1]),np.asarray([.1,.1,.1]))
+        ref.w.seat_world=np.asarray([0.,0.,0.]);human.base_pos=np.asarray([4.,0.,4.]);human.base_rot=0.
+        ref.w.grasp=lambda uid:robot_gm if uid==0 else gm
+        ref.flow=LivingRoomFamilyWorkflow();ref.flow.bind_native_ids(ref.initial_ids)
+        def stage(key,kind):
+            c=ref.flow.claim_transport(key,kind,'robot');ref.flow.ack_grasp(key,'robot',ref.evidence(key,'robot',grasp_verified=True))
+            ref.flow.ack_release(key,'robot',c['destination'],ref.evidence(key,'robot',zone=c['destination'],released=True,hand_empty=True,support_verified=True,support_id=142))
+        stage('backpack','SupplyBag');stage('reading_book','SupplyItem')
+        ref.jobs={};ref.idle_seated_pose=None;ref.pose_records=[];ref.packed=set();ref.finished=set();ref.member_ids={b:[] for b in BAG_MEMBERS};ref.work_target=None
+        ref.event=lambda *a,**kw:None;ref.reach=lambda *a:self.fail('Seated work must not call standing pickup reach')
+        ref.route=lambda uid,target:trace.append(('route',human.base_pos.tolist(),list(target))) or [np.asarray(target)]
+        def move(uid,points):trace.append('navigate_seat');human.base_pos=ref.w.seat_world.copy();points.clear();return True
+        ref.move=move
+        def restore():trace.append('restore');human.base_pos=np.asarray([4.,0.,4.])
+        pose=NS(joints=[0.,0.,0.,1.],offset=np.eye(4),base=np.eye(4),original=([0.,0.,0.,1.],np.eye(4),np.eye(4)),audit=lambda:dict(packing_work_pose_fit=True),restore=restore)
+        ref.seated_pose=lambda bag:(trace.append('seated_fit') or pose,np.zeros(3))
+        ref.standing_reset=lambda:trace.append('standing_reset')
+        return ref,human,gm,clock,trace,pose
+
+    def test_seated_pack_claim_navigation_same_id_attach_then_clock_start(self):
+        ref,human,gm,clock,trace,pose=self.seated_pack_context()
+        ref.start_pack_job('reading_book','backpack');job=ref.jobs[1]
+        self.assertFalse(gm.is_grasped);self.assertEqual(job['phase'],'to_seat')
+        self.assertEqual(trace[0][2],ref.w.seat_world.tolist())
+        self.assertEqual(ref.flow.current_progress()['slots']['input_slot_0'],'reading_book')
+        ref.advance_human_work(job)
+        self.assertLess(trace.index('seated_fit'),trace.index('native_snap'))
+        self.assertEqual(gm.snap_idx,ref.initial_ids['reading_book']);self.assertEqual(job['phase'],'static_hold')
+        self.assertEqual(job['hold_started'],clock[0]);self.assertEqual(ref.flow.current_progress()['committed_counts']['backpack'],0)
+        self.assertEqual(ref.flow.current_progress()['slots']['input_slot_0'],'reading_book')
+        attached=next(r for r in ref.evidence_rows if r.get('stage')=='ACTUAL_SAME_ID_ATTACH_ACK')
+        self.assertGreater(attached['table_origin_to_hand_distance_m'],0.)
+        self.assertFalse(attached['standing_pick_reach_claimed']);self.assertFalse(attached['physical_contact_validated'])
+
+    def test_failed_native_seated_attach_cannot_start_work_free_slot_or_hide(self):
+        ref,human,gm,clock,trace,pose=self.seated_pack_context();gm.wrong=True
+        ref.start_pack_job('reading_book','backpack')
+        with self.assertRaisesRegex(RuntimeError,'same-ID grasp'):ref.advance_human_work(ref.jobs[1])
+        self.assertEqual(ref.jobs[1]['phase'],'to_seat');self.assertFalse(ref.jobs[1]['held'])
+        self.assertEqual(ref.flow.current_progress()['slots']['input_slot_0'],'reading_book')
+        self.assertEqual(ref.flow.current_progress()['committed_counts']['backpack'],0);self.assertEqual(ref.packed,set())
+        self.assertEqual(ref.evidence_rows[-1]['stage'],'ATTACH_FAILED');self.assertEqual(ref.evidence_rows[-1]['actual_grasp_native_id'],999)
+
+    def test_idle_seated_work_does_not_restore_and_transport_restores_once_before_route(self):
+        ref,human,gm,clock,trace,pose=self.seated_pack_context()
+        ref.idle_seated_pose=pose;human.base_pos=ref.w.seat_world.copy()
+        ref.start_pack_job('reading_book','backpack');job=ref.jobs[1]
+        self.assertEqual(job['points'],[]);self.assertEqual(trace,[])
+        ref.advance_human_work(job);clock[0]=30.;ref.w.tick=300
+        self.assertTrue(ref.after_native_interval(job));del ref.jobs[1]
+        self.assertNotIn('restore',trace);self.assertIs(ref.idle_seated_pose,pose)
+        ref.jobs[0]=dict(kind='Wait');ref.flow.private_next_step=lambda:dict(kind='SupplyItem',object_id='crayons')
+        ref.schedule()
+        self.assertLess(trace.index('restore'),trace.index('standing_reset'))
+        transport_route=next(r for r in trace if isinstance(r,tuple) and r[0]=='route')
+        self.assertEqual(transport_route[1],[4.,0.,4.]);self.assertIsNone(ref.idle_seated_pose)
+        ref.leave_seat_for_transport();self.assertEqual(trace.count('restore'),1)
+
     def test_props_top_bags_seventy_and_inherited_carry_use_identical_anchor(self):
         class Vec:
             def __new__(cls,value):return np.asarray(value,dtype=float)

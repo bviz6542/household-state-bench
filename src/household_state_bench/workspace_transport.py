@@ -53,38 +53,7 @@ def bounded_FK_jacobian(apply,joints,lower,upper,epsilon=.006):
     return np.stack(columns,axis=1)
 
 
-def reach_residual(actual,target,release_region=False):
-    """Grasp a point; place within the already specified tabletop goal region.
-
-    The interior planar radius reserves two FK tolerances inside the existing
-    .08m release gate. Height remains a point constraint, so a floating prop
-    cannot pass merely because its 3D position is within eight centimetres.
-    Actual release/support/membership are still measured after native motion.
-    """
-    import numpy as np
-    error=np.asarray(target,dtype=float)-np.asarray(actual,dtype=float)
-    if release_region:
-        radius=RELEASE_LIMIT_M-2*FK_FIT_M
-        horizontal=float(np.linalg.norm(error[[0,2]]))
-        if horizontal>1e-12:error[[0,2]]*=max(0.,horizontal-radius)/horizontal
-    return error
-
-
-def reach_goal_jacobian(jacobian,actual,target,release_region=False):
-    """Only active goal directions constrain a placement-region step."""
-    import numpy as np
-    J=jacobian.copy()
-    if release_region:
-        delta=(np.asarray(target)-np.asarray(actual))[[0,2]]
-        distance=float(np.linalg.norm(delta))
-        if distance<=RELEASE_LIMIT_M-2*FK_FIT_M:J[[0,2],:]=0.
-        else:
-            normal=delta/distance
-            J[[0,2],:]=np.outer(normal,normal)@J[[0,2],:]
-    return J
-
-
-def robot_plan(w,target,release_region=False):
+def robot_plan(w,target):
     np=w.np;a=w.actor(0);original=np.asarray(a.arm_joint_pos,dtype=float).copy()
     target=np.asarray(target,dtype=float)
     if target.shape!=(3,)or not np.isfinite(target).all()or not np.isfinite(original).all():raise ValueError('Finite actual FK inputs required')
@@ -94,40 +63,31 @@ def robot_plan(w,target,release_region=False):
     if np.isnan(lower).any()or np.isnan(upper).any()or np.any(lower>upper):raise RuntimeError('Invalid native joint limits')
     if getattr(a,'_fix_joint_values',None)is not None:raise RuntimeError('Another fixed-arm controller is active')
     def apply(values):a.arm_joint_pos=values.tolist();a.update();return np.asarray(a.ee_transform(0).translation,dtype=float)
-    joints=original.copy();history=[];objective_history=[];final=None;final_goal=None;final_delta=None;endpoint=None
+    joints=original.copy();history=[];final=None
     try:
         for _ in range(70):
-            actual=apply(joints);error=reach_residual(actual,target,release_region)
-            history.append(float(np.linalg.norm(np.asarray(target)-actual)));objective_history.append(float(np.linalg.norm(error)))
-            if objective_history[-1]<=FK_FIT_M:break
-            jac=reach_goal_jacobian(bounded_FK_jacobian(apply,joints,lower,upper),actual,target,release_region)
+            actual=apply(joints);error=np.asarray(target)-actual;history.append(float(np.linalg.norm(error)))
+            if history[-1]<=FK_FIT_M:break
+            jac=bounded_FK_jacobian(apply,joints,lower,upper)
             update=jac.T@np.linalg.solve(jac@jac.T+np.eye(3)*.025**2,error)
             norm=float(np.linalg.norm(update))
             if norm>.18:update*=.18/norm
             improved=False
             for fraction in (1.,.5,.25,.1):
                 trial=np.clip(joints+update*fraction,lower,upper)
-                if np.linalg.norm(reach_residual(apply(trial),target,release_region))<objective_history[-1]-1e-7:
+                if np.linalg.norm(np.asarray(target)-apply(trial))<history[-1]-1e-7:
                     joints=trial;improved=True;break
             if not improved:break
-        actual=apply(joints);endpoint=actual.tolist();final_delta=np.asarray(target)-actual
-        final=float(np.linalg.norm(final_delta));final_goal=float(np.linalg.norm(reach_residual(actual,target,release_region)))
-        if not math.isfinite(final_goal)or final_goal>FK_FIT_M:raise RuntimeError('Native robot FK cannot reach declared point/placement region; no base/anchor search')
-        if release_region and (abs(float(final_delta[1]))>FK_FIT_M or final>RELEASE_LIMIT_M):
-            raise RuntimeError('Region plan violates unchanged release height/root bounds')
-        return dict(kind='robot',start=original,end=joints.copy(),history=history,endpoint_error_m=final,
-                    goal_residual_m=final_goal,vertical_error_m=abs(float(final_delta[1])),
-                    horizontal_error_m=float(np.linalg.norm(final_delta[[0,2]])),release_region=release_region,
-                    endpoint_ee_world=endpoint)
+        final=float(np.linalg.norm(np.asarray(target)-apply(joints)))
+        if not math.isfinite(final)or final>FK_FIT_M:raise RuntimeError('Native robot FK cannot reach fixed anchor; no base/anchor search')
+        return dict(kind='robot',start=original,end=joints.copy(),history=history,endpoint_error_m=final)
     finally:
         apply(original)
         w.event('native_robot_FK_plan_diagnostic',target=list(target),errors_m=history,
                 final_error_m=final,scene_clock_advanced=False,planning_only=True,
                 original_joint_positions=original.tolist(),final_planned_joint_positions=joints.tolist(),
                 lower_joint_limits=lower.tolist(),upper_joint_limits=upper.tolist(),
-                derivative='Bound-aware centered/one-sided finite difference; same fixed base, target and initial pose',
-                release_region=release_region,interior_horizontal_goal_radius_m=RELEASE_LIMIT_M-2*FK_FIT_M if release_region else 0.,
-                goal_residual_m=final_goal,objective_history=objective_history,endpoint_ee_world=endpoint)
+                derivative='Bound-aware centered/one-sided finite difference; same fixed base, target and initial pose')
 
 
 def human_plan(w,target):
@@ -159,7 +119,7 @@ def human_plan(w,target):
 
 def plan_reach(w,uid,target,*,item=None,phase='reach'):
     start_clock=float(w.sim.get_world_time());before={k:w.mn.Matrix4(o.transformation)for k,o in w.items.items()}
-    plan=robot_plan(w,target,release_region=phase=='release')if uid==0 else human_plan(w,target)
+    plan=robot_plan(w,target)if uid==0 else human_plan(w,target)
     if abs(float(w.sim.get_world_time())-start_clock)>1e-8:raise RuntimeError('FK planning advanced native clock')
     if any(w.np.max(w.np.abs(w.np.asarray(o.transformation)-w.np.asarray(before[k])))>1e-6 for k,o in w.items.items()):
         raise RuntimeError('FK planning moved an object; never correct an outcome silently')

@@ -74,6 +74,20 @@ def native_phase_fraction(elapsed,duration):
     return min(1.,max(0.,elapsed/duration))
 
 
+def human_held_pose_command(rotation_xyzw,hand_world,grip_body):
+    """One authored rigid pose command; never reuse a measured object's scale."""
+    import numpy as np
+    q=np.asarray(rotation_xyzw,dtype=float);hand=np.asarray(hand_world,dtype=float);grip=np.asarray(grip_body,dtype=float)
+    if q.shape!=(4,)or hand.shape!=(3,)or grip.shape!=(3,)or not np.isfinite(np.r_[q,hand,grip]).all()or np.linalg.norm(q)<1e-12:
+        raise ValueError('Finite human attachment command anchors required')
+    x,y,z,s=q/np.linalg.norm(q)
+    r=np.asarray([[1-2*(y*y+z*z),2*(x*y-z*s),2*(x*z+y*s)],
+                  [2*(x*y+z*s),1-2*(x*x+z*z),2*(y*z-x*s)],
+                  [2*(x*z-y*s),2*(y*z+x*s),1-2*(x*x+y*y)]])
+    result=np.eye(4);result[:3,:3]=r;result[:3,3]=hand-r@grip
+    return result.tolist()
+
+
 class ExerciseReferenceV2:
     def __init__(self, world, private_policy='block_first', max_seconds=240.):
         self.w, self.flow = world, ExerciseWorkflowV2(private_policy)
@@ -273,11 +287,21 @@ class ExerciseReferenceV2:
         self.require(gm.is_grasped and int(gm.snap_idx)==int(obj.object_id),'Lost actual same-ID grasp')
         rotation=w.mn.Quaternion.rotation(w.mn.Rad(float(w.actor(uid).base_rot)-job['grasp_yaw']),w.mn.Vector3.y_axis())*job['grasp_rotation']
         previous=w.mn.Matrix4(obj.transformation)
-        obj.rotation=rotation
-        obj.translation=w.actor(uid).ee_transform(0).translation-rotation.transform_vector(w.mn.Vector3(self.grip_local_body(key)))
+        raw_previous=w.matrix_rows(previous);measured_attachment_inverse(raw_previous)
+        command=human_held_pose_command(list(rotation.vector)+[float(rotation.scalar)],
+            list(w.actor(uid).ee_transform(0).translation),self.grip_local_body(key))
+        obj.transformation=w.native_matrix(command)
         self.sweep(key,previous,obj.transformation,uid)
         gm._keep_T=w.actor(uid).ee_transform(0).inverted()@obj.transformation
         gm.update_object_to_grasp()
+        observed=w.matrix_rows(obj.transformation);error=float(w.np.max(w.np.abs(w.np.asarray(observed)-w.np.asarray(command))))
+        with(w.out/'human_attachment_commands.jsonl').open('a')as stream:
+            import json
+            stream.write(json.dumps(dict(tick=w.tick,native_time=float(w.sim.get_world_time()),object_id=key,
+                raw_previous_body=raw_previous,raw_grasp_rotation_xyzw=list(job['grasp_rotation'].vector)+[float(job['grasp_rotation'].scalar)],
+                intended_rigid_body=command,raw_observed_body=observed,command_readback_max_error=error))+'\n')
+        self.require(error<=1e-5,'Human rigid pose command/readback exceeded native roundoff budget')
+        measured_attachment_inverse(observed)
 
     def sweep(self,key,before,after,uid,departure_zone=None,landing_zone=None):
         """Bounded actual native ray sweep of full retained object's box/shaft.
@@ -859,6 +883,18 @@ class ExerciseReferenceV2:
                 'native_seconds':float(w.sim.get_world_time()),'independent_physics_force_proof':False}
         except BaseException as exc:
             error=repr(exc)
+            # Preserve direct native values even when a later proper-transform
+            # validator refuses them. This is private audit data, never input.
+            try:
+                raw=dict(tick=w.tick,native_time=float(w.sim.get_world_time()),
+                    objects={key:dict(native_id=int(obj.object_id),raw_body=w.matrix_rows(obj.transformation))for key,obj in w.items.items()},
+                    actors={str(uid):dict(raw_root=w.matrix_rows(w.actor(uid).sim_obj.transformation),
+                        raw_base=w.matrix_rows(w.actor(uid).base_transformation),
+                        raw_joint_positions=[float(v)for v in w.actor(uid).sim_obj.joint_positions])for uid in (0,1)},
+                    grasp_slots=[dict(uid=uid,slot=slot,snap_idx=manager.snap_idx,is_grasped=bool(manager.is_grasped),
+                        raw_ee=w.matrix_rows(w.actor(uid).ee_transform(manager.ee_index)))for uid,slot,manager in w.manager_contract.slots(w.sim)])
+                w.write('failure_native_raw_state.json',raw)
+            except Exception as capture_error:w.write('failure_raw_state_capture_error.json',dict(error=repr(capture_error)))
             if self.recorder is not None and self.recorder.previous_tick != w.tick:
                 try: self.record('failure_actual_state')
                 except Exception as capture_error: w.write('failure_capture_error.json', {'error':repr(capture_error)})

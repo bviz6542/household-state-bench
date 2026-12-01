@@ -182,3 +182,13 @@ manager command with≤1e-5 elementwise change and verifies≤1e-5 actual applic
 change. Mesh geometry and raw measured matrices are untouched. Every later held
 measurement is archived before the held-relative gate. This command construction
 passed the real native3.9 CPU fixture without Env/Simulator/model creation.
+
+R27 identified an upstream origin: after the human's towel work, the object's
+raw body was already outside the same native rigidity bound before robot snap.
+The human held-object path now constructs one complete rigid pose command from
+the current hand and authored orientation each interval, replacing separate
+rotation/translation setters that retained prior transform roundoff. Incoming
+raw matrices are checked before the command, and raw readbacks afterward retain
+the same1e-5 gate. Full raw actor/object/grasp state is saved on a failure before
+any cleanup. The native3.9 CPU fixture checks the command's unit rotation and
+unchanged hand anchor; full reference execution remains a separate gate.

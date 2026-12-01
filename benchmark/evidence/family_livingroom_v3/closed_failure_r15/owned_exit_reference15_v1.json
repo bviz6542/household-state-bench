@@ -1,0 +1,17 @@
+{
+  "time": 1796157111.262621,
+  "pid": 809179,
+  "actual_proc_absent": true,
+  "owned_cleanup": {
+    "pid": 809179,
+    "environment_close_error": null,
+    "environment_close_called": true,
+    "error": "RuntimeError('No native navmesh route for actor 1')",
+    "physical_gpu": 0,
+    "signals_to_other_processes": 0
+  },
+  "plan_sha256": "60a2d7302c9c9499e665f7ad9f1f0890a0163b5c4461d3750f57ca975f002915",
+  "status": "ERROR",
+  "model_calls": 0,
+  "scope": "scripted_reference"
+}

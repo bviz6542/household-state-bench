@@ -1,5 +1,9 @@
 # Dinner fixed-center crop: four selected physical-cue queries
 
+**Follow-up:** the subsequent [native-v3 action episode](dinner_native_crop_v3_pilot_v1_results.md)
+also completed 0/1 tasks with the same 64 actions as v2. The observation-query
+result below remains separate from that task result.
+
 The frozen Qwen27B answered **PIECES_VISIBLE, SMOOTH_SURFACE,
 PIECES_VISIBLE, SMOOTH_SURFACE** after a fixed crop of existing stove pixels.
 All four requests returned verified responses, with no format, unknown or

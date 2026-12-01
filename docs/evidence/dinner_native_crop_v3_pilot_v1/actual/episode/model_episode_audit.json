@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checks": {
+    "native_owned_environment_closed": true,
+    "source_snapshots_preserved": true,
+    "verified_responses_match_decisions": true,
+    "bounded_real_model_calls": true,
+    "three_images_four_sources_and_paused_clock": true,
+    "video_frame_count": true,
+    "continuous_native_ticks": true,
+    "no_optimizer": true
+  },
+  "decoded_frames": 763,
+  "continuity": {
+    "status": "METADATA_CONTINUITY_PASS",
+    "actual_frames": 733,
+    "final_hold_frames": 30,
+    "first_tick": 0,
+    "last_tick": 732,
+    "native_start_seconds": 0.0,
+    "native_stop_seconds": 73.19999999999936,
+    "raw_capture_and_ACK_truth_verified": false
+  },
+  "model_calls": 64,
+  "training_steps": 0,
+  "optimizer_steps": 0,
+  "scope": "Recorded input/response/native-clock attestations, source snapshots, closure and full video decode; not full contact physics or pixel-to-codec equivalence."
+}

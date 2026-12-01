@@ -1,0 +1,123 @@
+{
+  "schema": "dinner_physical_native_rgb_identity_v1",
+  "status": "POSTHOC_READ_ONLY_PIXEL_COMPARISON",
+  "cases": [
+    {
+      "native_decision": 50,
+      "physical_probe_case": "case03",
+      "images": [
+        {
+          "path": "model_bird.png",
+          "native_png_sha256": "808f68556f41e3b79ff42d46b5f7a13113d68dbbff92cd5d300a2d089a168c4b",
+          "probe_png_sha256": "ed49566f80b3e7b04915cc81dbed334b474c7b04eaf23c407677721ca07f8357",
+          "png_bytes_equal": false,
+          "native_rgb_sha256": "a9a61d652a64b96f61f2a618c789370dac7ef55dd5fbe234c54fda34db9820cd",
+          "probe_rgb_sha256": "a9a61d652a64b96f61f2a618c789370dac7ef55dd5fbe234c54fda34db9820cd",
+          "RGB_pixels_equal": true,
+          "native_size": [
+            1200,
+            800
+          ],
+          "probe_size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "path": "human.png",
+          "native_png_sha256": "291fbf2a6656b546367ef158ade2f7a7fcdec5849e5bcd1b1910bb8fb8919a45",
+          "probe_png_sha256": "291fbf2a6656b546367ef158ade2f7a7fcdec5849e5bcd1b1910bb8fb8919a45",
+          "png_bytes_equal": true,
+          "native_rgb_sha256": "a0ef7abaf69a23d1d2726d71a9517af510095496cc0993a07f7574ba87d88201",
+          "probe_rgb_sha256": "a0ef7abaf69a23d1d2726d71a9517af510095496cc0993a07f7574ba87d88201",
+          "RGB_pixels_equal": true,
+          "native_size": [
+            776,
+            400
+          ],
+          "probe_size": [
+            776,
+            400
+          ]
+        },
+        {
+          "path": "robot.png",
+          "native_png_sha256": "d7959c8fa5b68b6660ecad75040114fa616226f7c577a5a7d9ef6349e7604247",
+          "probe_png_sha256": "d7959c8fa5b68b6660ecad75040114fa616226f7c577a5a7d9ef6349e7604247",
+          "png_bytes_equal": true,
+          "native_rgb_sha256": "4a68afae4bf97fe9c577542be0a20d4176e69ea40341607327cc1450d1d3e2ae",
+          "probe_rgb_sha256": "4a68afae4bf97fe9c577542be0a20d4176e69ea40341607327cc1450d1d3e2ae",
+          "RGB_pixels_equal": true,
+          "native_size": [
+            776,
+            400
+          ],
+          "probe_size": [
+            776,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "native_decision": 51,
+      "physical_probe_case": "case04",
+      "images": [
+        {
+          "path": "model_bird.png",
+          "native_png_sha256": "8b8e93d76892ff44ff9c12cd1c33752a535c77deb78cc5a40658835157c1b192",
+          "probe_png_sha256": "a96cb7691bc601233c7fcc1eecb2fe805a050abeea6c794a29b93ae97f0774e7",
+          "png_bytes_equal": false,
+          "native_rgb_sha256": "04783a84138fcf99cf20e525486e635e3cbe7fd0a94fb14c43510ab2e731fc50",
+          "probe_rgb_sha256": "04783a84138fcf99cf20e525486e635e3cbe7fd0a94fb14c43510ab2e731fc50",
+          "RGB_pixels_equal": true,
+          "native_size": [
+            1200,
+            800
+          ],
+          "probe_size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "path": "human.png",
+          "native_png_sha256": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+          "probe_png_sha256": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+          "png_bytes_equal": true,
+          "native_rgb_sha256": "6425f4f00503cf2639bd4f8bfbbd7ba528e87eefc6a5c2455525abac0200bb43",
+          "probe_rgb_sha256": "6425f4f00503cf2639bd4f8bfbbd7ba528e87eefc6a5c2455525abac0200bb43",
+          "RGB_pixels_equal": true,
+          "native_size": [
+            776,
+            400
+          ],
+          "probe_size": [
+            776,
+            400
+          ]
+        },
+        {
+          "path": "robot.png",
+          "native_png_sha256": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+          "probe_png_sha256": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+          "png_bytes_equal": true,
+          "native_rgb_sha256": "66f7c733ff51c7675236237bb9f029de2f8380ce3ec4734112b9433c4090b928",
+          "probe_rgb_sha256": "66f7c733ff51c7675236237bb9f029de2f8380ce3ec4734112b9433c4090b928",
+          "RGB_pixels_equal": true,
+          "native_size": [
+            776,
+            400
+          ],
+          "probe_size": [
+            776,
+            400
+          ]
+        }
+      ]
+    }
+  ],
+  "model_requests": 0,
+  "native_rollouts": 0,
+  "scope": "Raw PNG compression and decoded RGB identities are separate. Question/context/decoding differ; not model-belief, generic-accuracy or causal-task proof."
+}

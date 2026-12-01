@@ -54,11 +54,14 @@ class DinnerRecipeV5Tests(unittest.TestCase):
         self.assertEqual(len(receipt['files']), 10)
         self.assertFalse(receipt['external_meshes_used'])
         self.assertFalse(receipt['native_layout_validated'])
+        self.assertEqual(receipt['collision_margin_m'], .002)
         for kind, row in receipt['objects'].items():
             config = json.loads((self.base/row['config']).read_text())
             self.assertNotEqual(config['render_asset'], config['collision_asset'])
             self.assertTrue(config['is_collidable'])
             self.assertGreater(config['mass'], 0)
+            self.assertEqual(config['margin'], .002)
+            self.assertEqual(row['collision_margin_m'], config['margin'])
             for key in ('render_asset', 'collision_asset'):
                 mesh = self.base/config[key]
                 self.assertTrue(mesh.is_file())
@@ -82,6 +85,8 @@ class DinnerRecipeV5Tests(unittest.TestCase):
         self.assertEqual(tuple(definition['final_dining_object_ids']), recipe.FINAL_DINING_IDS)
         self.assertEqual(definition['authored_processing_times_seconds']['cook_after_all_adds'], 25.)
         self.assertTrue(definition['work_flow']['human_stir_required'])
+        self.assertEqual({k: tuple(v) for k, v in definition['initial_setting']['proposed_ingredient_offsets_xz_m'].items()},
+                         recipe.INGREDIENT_OFFSETS)
         self.assertIn(definition['status'], ('DEFINITION_ONLY', 'CPU_CONTRACT_TESTED',
             'NATIVE_LAYOUT_VALIDATED', 'NATIVE_REFERENCE_VALIDATED', 'MODEL_EVALUATED'))
         if definition['native_ready']:
@@ -97,8 +102,9 @@ class DinnerRecipeV5Tests(unittest.TestCase):
         for kind in ('carrot', 'onion'):
             bounds = recipe.procedural_food_geometry(kind, collision=True)['bounds']
             offset = recipe.INGREDIENT_OFFSETS[kind]
-            boxes.append(((bounds[0][0]+offset[0], bounds[0][2]+offset[1]),
-                          (bounds[1][0]+offset[0], bounds[1][2]+offset[1])))
+            margin = recipe.COLLISION_MARGIN_M
+            boxes.append(((bounds[0][0]+offset[0]-margin, bounds[0][2]+offset[1]-margin),
+                          (bounds[1][0]+offset[0]+margin, bounds[1][2]+offset[1]+margin)))
         (alo, ahi), (blo, bhi) = boxes
         self.assertTrue(any(ahi[i] < blo[i] or bhi[i] < alo[i] for i in (0, 1)))
 

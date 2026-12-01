@@ -158,8 +158,17 @@ def _execute(args):
 
     def load(kind):
         path = assets / manifest['objects'][kind]['config']
-        ids = sim.get_object_template_manager().load_configs(str(path))
-        obj = rom.add_object_by_template_id(ids[0])
+        manager=sim.get_object_template_manager()
+        ids = manager.load_configs(str(path))
+        template_id=ids[0]
+        if expanded and kind in ('tomato','potato'):
+            # Keep the original mesh size and v4 templates. The default 4 cm
+            # Bullet margin doubles small foods' footprint on this shelf.
+            from .dinner_recipe_v5 import COLLISION_MARGIN_M
+            attributes=manager.get_template_by_id(template_id)
+            attributes.margin=COLLISION_MARGIN_M
+            template_id=manager.register_template(attributes,'dinner_v5_'+kind+'_2mm')
+        obj = rom.add_object_by_template_id(template_id)
         obj.motion_type = habitat_sim.physics.MotionType.KINEMATIC
         return obj
 

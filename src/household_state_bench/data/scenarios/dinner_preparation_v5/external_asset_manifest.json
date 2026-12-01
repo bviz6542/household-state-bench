@@ -29,7 +29,8 @@
       "mass_kg": 0.08,
       "terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
       "external_mesh_used": false,
-      "native_scale_grasp_support_validated": false
+      "native_scale_grasp_support_validated": false,
+      "collision_margin_m": 0.002
     },
     {
       "id": "onion",
@@ -49,7 +50,8 @@
       "mass_kg": 0.14,
       "terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
       "external_mesh_used": false,
-      "native_scale_grasp_support_validated": false
+      "native_scale_grasp_support_validated": false,
+      "collision_margin_m": 0.002
     }
   ],
   "supporting_procedural_props": [
@@ -73,5 +75,6 @@
   },
   "native_generated_asset_receipt": "Each fresh run stores visual_assets/.../manifest.json and native_objects.json from the generator; actual directory bound by runner.",
   "no_new_redistribution_of_external_meshes": true,
-  "native_layout_validated": false
+  "native_layout_validated": false,
+  "v5_source_template_collision_margin_m": 0.002
 }

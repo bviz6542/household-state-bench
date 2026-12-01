@@ -274,7 +274,7 @@
     "all_initial_settings_in_actual_cupboard": true,
     "proposed_ingredient_offsets_xz_m": {
       "tomato_a": [
-        -0.11,
+        -0.12,
         -0.08
       ],
       "tomato_b": [
@@ -282,7 +282,7 @@
         -0.08
       ],
       "potato": [
-        0.11,
+        0.12,
         -0.08
       ],
       "carrot": [
@@ -294,7 +294,9 @@
         0.08
       ]
     },
-    "new_layout_validated": false
+    "new_layout_validated": false,
+    "v5_ingredient_collision_margin_m": 0.002,
+    "collision_margin_scope": "V5 source-template copies and new procedural payloads only; v4 templates and meshes remain unchanged."
   },
   "human_policy": {
     "private_file": "private/human_variations.json",

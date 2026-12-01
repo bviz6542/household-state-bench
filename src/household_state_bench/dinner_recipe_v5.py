@@ -15,13 +15,14 @@ TABLE_SETTING_IDS = ('plate_1', 'plate_2', 'spoon_1', 'spoon_2', 'napkin_1', 'na
 FINAL_DINING_IDS = ('meal_pot',) + TABLE_SETTING_IDS
 WASH_SECONDS, CHOP_SECONDS, COOK_SECONDS = 5., 4., 25.
 REQUIRE_HUMAN_STIR = True
+COLLISION_MARGIN_M = .002
 LABELS = dict(tomato_a='토마토 1', tomato_b='토마토 2', potato='감자', carrot='당근', onion='양파',
               plate_1='앞접시 1', plate_2='앞접시 2', spoon_1='수저 1', spoon_2='수저 2',
               napkin_1='냅킨 1', napkin_2='냅킨 2', bread_side='빵', meal_pot='채소 수프 냄비')
 TEMPLATE_KEYS = dict(tomato_a='tomato', tomato_b='tomato', potato='potato',
                      carrot='procedural_carrot_v5', onion='procedural_onion_v5')
 # Setup-only proposals. Native shelf containment/support/non-overlap must pass.
-INGREDIENT_OFFSETS = dict(tomato_a=(-.11, -.08), tomato_b=(0., -.08), potato=(.11, -.08),
+INGREDIENT_OFFSETS = dict(tomato_a=(-.12, -.08), tomato_b=(0., -.08), potato=(.12, -.08),
                           carrot=(-.04, .08), onion=(.11, .08))
 ASSET_TERMS = 'Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).'
 
@@ -145,17 +146,19 @@ def write_v5_extra_ingredient_assets(asset_dir):
         render, collider = procedural_food_geometry(kind), procedural_food_geometry(kind, collision=True)
         _write_geometry(root/(kind+'.obj'), render)
         _write_geometry(root/(kind+'_collision.obj'), collider)
-        config = dict(render_asset=kind+'.obj', collision_asset=kind+'_collision.obj', mass=mass,
+        config = dict(render_asset=kind+'.obj', collision_asset=kind+'_collision.obj', mass=mass, margin=COLLISION_MARGIN_M,
                       is_collidable=True, requires_lighting=True, up=[0, 1, 0], front=[0, 0, -1])
         _write_preserved(root/(kind+'.object_config.json'), json.dumps(config, indent=2)+'\n')
         objects[kind] = dict(config=kind+'.object_config.json', render=kind+'.obj', collision=kind+'_collision.obj',
-                             mass_kg=mass, render_dimensions_m=render['dimensions'], collision_dimensions_m=collider['dimensions'])
+                             mass_kg=mass, collision_margin_m=COLLISION_MARGIN_M,
+                             render_dimensions_m=render['dimensions'], collision_dimensions_m=collider['dimensions'])
     files = {p.name: dict(bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest())
              for p in sorted(root.iterdir()) if p.suffix in ('.obj', '.mtl', '.json') and p.name not in ('manifest.json', 'native_objects.json')}
     receipt = dict(schema='dinner_v5_original_procedural_food_assets_v1', scenario_id=SCENARIO_ID,
                    source_module='src/household_state_bench/dinner_recipe_v5.py', original_project_geometry=True,
                    external_meshes_used=False, terms=ASSET_TERMS, units='metres', objects=objects, files=files,
-                   collision_scope='Closed body mesh; tiny leaf/root render decorations omitted from collision.',
+                   collision_margin_m=COLLISION_MARGIN_M,
+                   collision_scope='Closed body mesh with explicit 2 mm native margin; tiny leaf/root render decorations omitted from collision.',
                    native_layout_validated=False, native_grasp_validated=False, food_cutting_physics=False)
     _write_preserved(root/'manifest.json', json.dumps(receipt, indent=2)+'\n')
     return receipt
@@ -175,6 +178,7 @@ def create_v5_extra_ingredients(env, asset_dir):
             attributes.render_asset_handle = str(root/row['render'])
             attributes.collision_asset_handle = str(root/row['collision'])
             attributes.mass, attributes.is_collidable = row['mass_kg'], True
+            attributes.margin = row['collision_margin_m']
             template = manager.register_template(attributes)
             obj = rom.add_object_by_template_id(template)
             if obj is None:
@@ -187,7 +191,8 @@ def create_v5_extra_ingredients(env, asset_dir):
             _need(all(math.isfinite(v) for v in low+high) and all(b > a for a, b in zip(low, high)), 'Invalid native food collision bounds')
             objects[kind] = obj
             native[kind] = dict(handle=obj.handle, native_id=int(obj.object_id), collision_min_m=low, collision_max_m=high,
-                                motion_type='KINEMATIC', collidable=True, same_id_payload=True)
+                                motion_type='KINEMATIC', collidable=True, same_id_payload=True,
+                                collision_margin_m=float(attributes.margin))
         _write_preserved(root/'native_objects.json', json.dumps(dict(native_instantiation_only=True,
                          native_layout_validated=False, native_grasp_validated=False, objects=native), indent=2)+'\n')
         return objects

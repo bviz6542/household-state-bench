@@ -37,7 +37,7 @@ def main():
         module=importlib.import_module(name);actual=Path(module.__file__).resolve()
         if actual!=(repo/relative).resolve() or hashlib.sha256(actual.read_bytes()).hexdigest()!=digest:raise RuntimeError('Loaded source differs: '+relative)
         modules[relative]=dict(actual_path=str(actual),sha256=digest)
-    from household_state_bench.hygiene_task_world import HygieneTaskWorld,numeric_json
+    from household_state_bench.hygiene_task_world import HygieneTaskWorld,numeric_json,needs_failure_frame
     from household_state_bench.hygiene_task_driver import HygieneTaskDriver
     world=HygieneTaskWorld.__new__(HygieneTaskWorld);driver=None;error=None;cleanup=None;result=None;started=time.time()
     report=dict(kind='hygiene_task_runtime_v1',mode=p['mode'],case_id=p['case_id'],seed=p['seed'],pid=os.getpid(),
@@ -53,11 +53,15 @@ def main():
         error=failure;report.update(status='ERROR',error=repr(failure),traceback=traceback.format_exc(),
             failure_classification='RUNTIME_OR_GEOMETRY_INCOMPLETE_NOT_AUTOMATIC_MODEL_POLICY_FAILURE')
         if hasattr(world,'out') and world.out.exists():
-            # Env initialization or an initial fixture gate can fail before the
-            # normal initial frame. Attempt exactly one actual-scene capture.
-            if hasattr(world,'env') and getattr(world,'frame_count',0)==0:
-                try:world.capture_frame('INITIALIZATION FAILED','observed native scene; incomplete layout')
-                except BaseException as capture_error:report['partial_initial_capture_error']=repr(capture_error)
+            # A post-step grasp/motion gate can reject AFTER the actual tick
+            # advanced but BEFORE its normal capture. Record that sole current
+            # interval once; never duplicate a captured tick or conceal a gap.
+            if hasattr(world,'env'):
+                try:
+                    if needs_failure_frame(world.tick,world.frame_count,world.frame_rows):
+                        world.capture_frame('RUNTIME FAILED','observed failed native interval; no new work ACK')
+                        report['failure_interval_captured_tick']=world.tick
+                except BaseException as capture_error:report['failure_interval_capture_error']=repr(capture_error)
             world.write('failure.json',report)
     finally:
         if driver is not None:

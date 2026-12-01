@@ -13,7 +13,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from household_state_bench.hygiene_task_world import hypothesis_anchor,numeric_json,approach_offsets
+from household_state_bench.hygiene_task_world import hypothesis_anchor,numeric_json,approach_offsets,needs_failure_frame
 from household_state_bench.hygiene_task_driver import GRAMMAR,model_sample,HygieneTaskDriver
 from household_state_bench.hygiene_task_plan import SOURCES
 from household_state_bench.hygiene_workflow import HygieneWorkflow,ITEMS
@@ -31,6 +31,13 @@ def fixture_folder():
 
 
 class TaskBoundaries(unittest.TestCase):
+    def test_only_one_uncaptured_failure_interval_can_be_added(self):
+        self.assertTrue(needs_failure_frame(0,0,[]))
+        self.assertTrue(needs_failure_frame(3,3,[dict(tick=i) for i in range(3)]))
+        self.assertFalse(needs_failure_frame(3,4,[dict(tick=i) for i in range(4)]))
+        with self.assertRaises(ValueError):needs_failure_frame(3,2,[dict(tick=0),dict(tick=1)])
+        with self.assertRaises(ValueError):needs_failure_frame(3,3,[dict(tick=0),dict(tick=2),dict(tick=3)])
+
     def candidate(self):
         return dict(status='PROVISIONAL_BOUNDS_CONSISTENT_CANDIDATE',FRAME_BOUND=False,anchor_ready=False,semantic_anchor_validated=False,
             provisional_body_from_source_rows=[[1,0,0,.2],[0,1,0,.3],[0,0,1,.4],[0,0,0,1]])

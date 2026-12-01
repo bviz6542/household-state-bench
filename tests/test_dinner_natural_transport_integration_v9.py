@@ -1,8 +1,10 @@
 """Execute isolated runner closures without importing/starting Habitat."""
 import ast
+import math
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock
 
 
 SOURCE=Path(__file__).parents[1]/'src/household_state_bench/native_dinner_reference.py'
@@ -15,6 +17,25 @@ def runner_functions(names,context):
     if len(nodes)!=len(names):raise AssertionError('Runner transport closure missing')
     exec(compile(ast.Module(body=nodes,type_ignores=[]),str(SOURCE),'exec'),context)
     return context
+
+
+class RigidTransform:
+    def __init__(self,translation=(0.,0.,0.),yaw=0.,rotation=None):
+        self.translation=tuple(translation)
+        self.rotation=rotation or ((math.cos(yaw),0.,math.sin(yaw)),(0.,1.,0.),(-math.sin(yaw),0.,math.cos(yaw)))
+    def transform_point(self,p):return tuple(sum(row[i]*p[i]for i in range(3))+t for row,t in zip(self.rotation,self.translation))
+    def __matmul__(self,other):
+        rotation=tuple(tuple(sum(self.rotation[r][k]*other.rotation[k][c]for k in range(3))for c in range(3))for r in range(3))
+        return RigidTransform(self.transform_point(other.translation),rotation=rotation)
+    def inverted(self):
+        rotation=tuple(zip(*self.rotation))
+        return RigidTransform(tuple(-sum(row[i]*self.translation[i]for i in range(3))for row in rotation),rotation=rotation)
+
+
+class Vector(list):
+    def __sub__(self,other):return Vector(a-b for a,b in zip(self,other))
+    def copy(self):return Vector(self)
+    def tolist(self):return list(self)
 
 
 class NaturalTransportIntegrationTests(unittest.TestCase):
@@ -60,6 +81,76 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
         self.assertTrue(context['natural_human_transport'](1));self.assertFalse(context['natural_human_transport'](0))
         context['args']=SimpleNamespace()
         self.assertFalse(context['natural_human_transport'](1))
+
+    def test_natural_destination_passes_actual_rotated_offcentre_keep_without_mutation(self):
+        object_transform=RigidTransform((1.12,.98,2.20),yaw=.7)
+        hand_transform=RigidTransform((1.,.9,2.),yaw=-.4)
+        obj=SimpleNamespace(object_id=73,transformation=object_transform)
+        gm=SimpleNamespace(is_grasped=True,snap_idx=73,_keep_T='different_native_cache')
+        agent=SimpleNamespace(ee_transform=lambda hand:hand_transform if hand==0 else self.fail('Wrong hand'))
+        preview=Mock(return_value=[3.,.85,-1.]);route=Mock(return_value=['actual_route'])
+        context=runner_functions({'natural_human_transport','destination_route'},dict(
+            args=SimpleNamespace(human_motion_profile='natural_v9'),objects={'plate_1':obj},
+            sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(articulated_agent=agent,grasp_mgr=gm)}),
+            place=preview,route=route,stations={'dining_table':[99.,99.,99.]}))
+        result=context['destination_route'](1,{'object_id':'plate_1','destination':'dining_table'})
+        preview.assert_called_once_with(obj,'dining_table','plate_1',apply=False)
+        self.assertEqual(result,['actual_route']);args,kwargs=route.call_args
+        self.assertEqual(args,(1,[3.,.85,-1.]));self.assertIs(kwargs['place_object'],obj)
+        self.assertEqual(set(kwargs),{'place_keep','place_object'})
+        keep=kwargs['place_keep'];expected=hand_transform.inverted()@object_transform
+        for point in ((0.,0.,0.),(1.,.2,-.3)):
+            self.assertLess(math.dist(keep.transform_point(point),expected.transform_point(point)),1e-12)
+        self.assertGreater(math.dist(keep.translation,(0.,0.,0.)),.1)
+        self.assertIs(obj.transformation,object_transform)
+        self.assertEqual((gm.is_grasped,gm.snap_idx,gm._keep_T),(True,73,'different_native_cache'))
+
+    def test_robot_and_legacy_human_destination_keep_original_station_route(self):
+        for uid,profile in ((0,'natural_v9'),(1,'legacy')):
+            with self.subTest(uid=uid,profile=profile):
+                route=Mock(return_value=['legacy_route']);preview=Mock(side_effect=AssertionError('Unexpected human place preview'))
+                context=runner_functions({'natural_human_transport','destination_route'},dict(
+                    args=SimpleNamespace(human_motion_profile=profile),route=route,place=preview,
+                    stations={'sink':[1.,.8,2.]}))
+                self.assertEqual(context['destination_route'](uid,{'object_id':'board','destination':'sink'}),['legacy_route'])
+                route.assert_called_once_with(uid,[1.,.8,2.]);preview.assert_not_called()
+
+    def heading_context(self,anchor_error=0.):
+        class Agent:
+            def __init__(self):self.point=Vector((0.,0.,0.));self.yaw=-.1
+            @property
+            def base_pos(self):return self.point
+            @base_pos.setter
+            def base_pos(self,p):self.point=Vector((p[0]+anchor_error,p[1],p[2]))
+            @property
+            def base_rot(self):return self.yaw
+            @base_rot.setter
+            def base_rot(self,yaw):self.yaw=yaw;self.point=Vector((self.point[0]+.01,self.point[1],self.point[2]-.02))
+            def update(self):pass
+        agent=Agent();logs=[];step=Mock();stop=Mock();hold=Mock()
+        context=runner_functions({'face_transport_target'},dict(
+            __package__='household_state_bench',__name__='household_state_bench.native_transport_closure_test',
+            sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(articulated_agent=agent)},get_world_time=lambda:5.),
+            np=SimpleNamespace(asarray=lambda p,**kw:Vector(p),linalg=SimpleNamespace(norm=lambda p:math.sqrt(sum(v*v for v in p)))),
+            mn=SimpleNamespace(Vector3=lambda p:Vector(p)),math=math,dt=.1,grounded=True,
+            locomotion=SimpleNamespace(step=step,stop=stop),update_transport_hold=hold,
+            log=lambda name,**kw:logs.append((name,kw))))
+        return context,agent,logs,step,stop,hold
+
+    def test_native_yaw_ground_shift_is_anchored_before_locomotion_gate(self):
+        context,agent,logs,step,stop,hold=self.heading_context()
+        self.assertTrue(context['face_transport_target'](1,{'held':False},(1.,0.,0.)))
+        self.assertEqual(tuple(agent.base_pos),(0.,0.,0.));self.assertEqual(len(logs),1)
+        self.assertGreater(logs[0][1]['raw_yaw_ground_displacement_m'],.02)
+        self.assertEqual(logs[0][1]['final_ground_error_m'],0.)
+        self.assertEqual(step.call_args.args[:3],(1,Vector((0.,0.,0.)),Vector((0.,0.,0.))))
+        stop.assert_called_once_with(1,carrying=False);hold.assert_not_called()
+
+    def test_three_mm_ground_residual_still_fails_existing_two_mm_gate(self):
+        context,agent,logs,step,stop,hold=self.heading_context(anchor_error=.003)
+        with self.assertRaisesRegex(RuntimeError,'Walking pose changed the authoritative path root'):
+            context['face_transport_target'](1,{'held':False},(1.,0.,0.))
+        step.assert_not_called();stop.assert_not_called();hold.assert_not_called()
 
 
 if __name__=='__main__':unittest.main()

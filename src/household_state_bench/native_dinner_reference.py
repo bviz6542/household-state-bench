@@ -1109,7 +1109,7 @@ def _execute(args):
         if not candidates: raise RuntimeError('No navmesh approach '+str(target))
         return candidates
 
-    def route(uid,target,max_distance=None):
+    def route(uid,target,max_distance=None,*,place_keep=None,place_object=None):
         agent=sim.agents_mgr[uid].articulated_agent
         start=sim.pathfinder.snap_point(agent.base_pos)
         best=None;reachable_candidates={}
@@ -1124,41 +1124,98 @@ def _execute(args):
                 if best is None or score<best[0]:
                     best=(score,[np.asarray(x,dtype=float) for x in path.points])
         if best is None:raise RuntimeError('No path for actor '+str(uid))
-        if natural_motion and uid==1 and not sim.agents_mgr[1].grasp_mgr.is_grasped:
+        if natural_motion and uid==1:
             # A navmesh point near a counter can still leave a prop beyond the
             # native arm. Test a bounded set of real approach points as a skill
             # planning operation, then WALK the selected route. No object,
             # clock, workflow state or observed frame is advanced by planning.
-            source_obj=next((obj for obj in objects.values()if np.linalg.norm(np.asarray(obj.translation)-np.asarray(target))<.001),None)
+            gm=sim.agents_mgr[1].grasp_mgr
+            placing=place_keep is not None
+            source_obj=place_object if placing else next((obj for obj in objects.values()if np.linalg.norm(np.asarray(obj.translation)-np.asarray(target))<.001),None)
+            if placing and(not gm.is_grasped or source_obj is None or gm.snap_idx!=source_obj.object_id):
+                raise RuntimeError('Destination reach planning requires actual same-ID held object')
+            if gm.is_grasped and not placing:source_obj=None
             if source_obj is not None:
-                from .dinner_human_transport_motion_v9 import _state,_apply_state,set_human_pickup_motion
+                from .dinner_human_transport_motion_v9 import _state,_apply_state,set_human_pickup_motion,_fit_existing_reach
                 original=_state(agent);attempts=[];chosen=None;clock=float(sim.get_world_time())
+                object_before=mn.Matrix4(source_obj.transformation)
+                owner_before=(bool(gm.is_grasped),gm.snap_idx,int(gm.ee_index))
+                keep_before=mn.Matrix4(gm._keep_T)if getattr(gm,'_kinematic_mode',False)and gm.is_grasped else None
+                if placing:
+                    from .workspace_pose import controller as reach_controller
+                    from .dinner_locomotion_v7 import merge_lower_body,wrapped_angle
+                    candidate_controller=reach_controller(env,1)
                 try:
                     for score,point,path_points in sorted(reachable_candidates.values(),key=lambda x:x[0])[:12]:
-                        _apply_state(agent,original);agent.base_pos=mn.Vector3(point)
-                        delta=np.asarray(target)-np.asarray(point);agent.base_rot=math.atan2(-float(delta[2]),float(delta[0]));agent.update()
+                        _apply_state(agent,original)
+                        delta=np.asarray(target)-np.asarray(point);agent.base_rot=math.atan2(-float(delta[2]),float(delta[0]))
+                        # Match actual walking/facing: changing SDK yaw alone
+                        # can shift the derived ground point with a mocap offset.
+                        agent.base_pos=mn.Vector3(point);agent.update()
                         try:
-                            plan=set_human_pickup_motion(env,source_obj,clock,sim.agents_mgr[1].grasp_mgr,human_uid=1,hand=0)
-                            attempts.append(dict(stance=point.tolist(),fit=True,duration_seconds=plan.duration_seconds))
+                            if placing:
+                                desired_yaw=math.atan2(-float(delta[2]),float(delta[0]))
+                                # Same standing lower body/carry arms as arrival.
+                                # Use a separate reach controller; never mutate
+                                # locomotion history or the held object/GM.
+                                stopped_ok=False
+                                for facing_attempt in range(3):
+                                    candidate_base=mn.Matrix4(agent.base_transformation)
+                                    candidate_controller.reset(candidate_base);candidate_controller.calculate_stop_pose()
+                                    candidate_joints=merge_lower_body(list(agent.sim_obj.joint_positions),list(candidate_controller.joint_pose),locomotion.human_lower)
+                                    agent.set_joint_transform(candidate_joints,candidate_controller.obj_transform_offset,candidate_base);agent.update()
+                                    if abs(wrapped_angle(desired_yaw-float(agent.base_rot)))<=.025:
+                                        stopped_ok=True;break
+                                    if facing_attempt<2:
+                                        agent.base_rot=desired_yaw;agent.base_pos=mn.Vector3(point);agent.update()
+                                if not stopped_ok:
+                                    raise RuntimeError('Candidate stopped carry heading did not match actual placement facing')
+                                candidate_root_error=float(np.linalg.norm(np.asarray(agent.base_pos)-point))
+                                if candidate_root_error>.002:raise RuntimeError('Candidate stopped carry root differs from actual path endpoint')
+                                # Predict the object rotation from this candidate
+                                # EE and the actual calibrated native keep. Its
+                                # off-centre grip rotates while the human walks.
+                                candidate_grip=np.asarray(target)-np.asarray(agent.ee_transform(0).transform_vector(place_keep.translation))
+                                _,receipt=_fit_existing_reach(env,agent,candidate_grip,human_uid=1,hand=0,base=_state(agent).base)
+                                attempts.append(dict(stance=point.tolist(),fit=True,grip_target=list(candidate_grip),endpoint_error_m=receipt['canonical_endpoint_error_m'],path_endpoint_root_error_m=candidate_root_error))
+                            else:
+                                plan=set_human_pickup_motion(env,source_obj,clock,gm,human_uid=1,hand=0)
+                                attempts.append(dict(stance=point.tolist(),fit=True,duration_seconds=plan.duration_seconds))
                             chosen=path_points;break
                         except RuntimeError as error:attempts.append(dict(stance=point.tolist(),fit=False,error=str(error)))
                 finally:_apply_state(agent,original)
                 restored=_state(agent)
                 restoration_error=max(max(abs(restored.base[c][r]-original.base[c][r])for c in range(4)for r in range(4)),
+                    max(abs(restored.offset[c][r]-original.offset[c][r])for c in range(4)for r in range(4)),
                     max(abs(a-b)for a,b in zip(restored.joints,original.joints)))
                 clock_delta=float(sim.get_world_time())-clock
-                if abs(clock_delta)>1e-7 or restoration_error>.002:raise RuntimeError('Reachable-approach planning failed to restore its actual actor/clock')
+                object_error=max(abs(source_obj.transformation[c][r]-object_before[c][r])for c in range(4)for r in range(4))
+                owner_unchanged=owner_before==(bool(gm.is_grasped),gm.snap_idx,int(gm.ee_index))
+                keep_error=max(abs(gm._keep_T[c][r]-keep_before[c][r])for c in range(4)for r in range(4))if keep_before is not None else 0.
+                if abs(clock_delta)>1e-7 or restoration_error>.002 or object_error>1e-7 or not owner_unchanged or keep_error>1e-7:
+                    raise RuntimeError('Reachable-approach planning failed to restore its actual actor/object/clock')
                 events.append(dict(type='native_human_reachable_approach_plan',tick=tick,native_time_seconds=clock,
                     target=list(target),object_native_id=int(source_obj.object_id),attempts=attempts,
+                    purpose='place'if placing else'pickup',grip_target=attempts[-1].get('grip_target')if placing else list(target),
                     actual_native_clock_advanced=abs(clock_delta)>1e-7,actual_actor_moved_by_planning=restoration_error>.002,
-                    actual_native_clock_delta=clock_delta,actual_pose_restoration_error=restoration_error,
+                    actual_native_clock_delta=clock_delta,actual_pose_restoration_error=restoration_error,actual_object_transform_error=object_error,
+                    actual_native_owner_unchanged=owner_unchanged,actual_native_keep_transform_error=keep_error,
                     temporary_unobserved_fk_candidate_poses=True))
-                if chosen is None:raise RuntimeError('No bounded actual navmesh approach passed native human pickup planning')
+                if chosen is None:raise RuntimeError('No bounded actual navmesh approach passed native human '+('place'if placing else'pickup')+' planning')
                 return chosen[1:]
         return best[1][1:]
 
     def natural_human_transport(uid):
         return uid==1 and getattr(args,'human_motion_profile','legacy')=='natural_v9'
+
+    def destination_route(uid,event):
+        if not natural_human_transport(uid):return route(uid,stations[event['destination']])
+        obj=objects[event['object_id']];agent=sim.agents_mgr[uid].articulated_agent
+        position=place(obj,event['destination'],event['object_id'],apply=False)
+        # The actual grasp may be off centre. Preserve that measured local
+        # point rather than navigating to the station centre and overreaching.
+        keep=agent.ee_transform(0).inverted()@obj.transformation
+        return route(uid,position,place_keep=keep,place_object=obj)
 
     def update_transport_hold(uid,job):
         agent=sim.agents_mgr[uid].articulated_agent;obj=objects[job['event']['object_id']]
@@ -1176,17 +1233,31 @@ def _execute(args):
             obj.rotation=job['carry_rotation']
 
     def face_transport_target(uid,job,target,angular_tolerance=.025):
-        from .dinner_locomotion_v7 import bounded_heading,wrapped_angle
+        from .dinner_locomotion_v7 import bounded_heading,wrapped_angle,_assert_path_root
         agent=sim.agents_mgr[uid].articulated_agent
         before=np.asarray(agent.base_pos,dtype=float).copy();delta=np.asarray(target,dtype=float)-before
         desired=math.atan2(-float(delta[2]),float(delta[0]))
-        agent.base_rot=bounded_heading(float(agent.base_rot),desired,dt,max_yaw_rate=math.pi/2);agent.update()
+        commanded_yaw=bounded_heading(float(agent.base_rot),desired,dt,max_yaw_rate=math.pi/2)
+        agent.base_rot=commanded_yaw
+        after_yaw=np.asarray(agent.base_pos,dtype=float).copy()
+        # SDK yaw changes the composite body transform. Reapply the same
+        # authoritative ground point, as the walking advance path already does.
+        agent.base_pos=mn.Vector3(before);agent.update()
+        anchored=np.asarray(agent.base_pos,dtype=float).copy()
+        if np.linalg.norm(after_yaw-before)>1e-6:
+            log('native_heading_ground_anchor',actor_uid=uid,native_time_seconds=float(sim.get_world_time()),
+                authoritative_world=before.tolist(),after_yaw_before_anchor_world=after_yaw.tolist(),
+                after_anchor_world=anchored.tolist(),raw_yaw_ground_displacement_m=float(np.linalg.norm(after_yaw-before)),
+                final_ground_error_m=float(np.linalg.norm(anchored-before)))
+        _assert_path_root(uid,before,anchored)
         if grounded:locomotion.step(uid,before,before,dt,carrying=job['held'])
         if job['held']:update_transport_hold(uid,job)
-        if abs(wrapped_angle(desired-float(agent.base_rot)))>angular_tolerance:return False
+        # Gait offset affects the SDK's composite yaw getter. Decide whether
+        # the command arrived first, then verify its stopped-pose heading.
+        if abs(wrapped_angle(desired-commanded_yaw))>angular_tolerance:return False
         if grounded:locomotion.stop(uid,carrying=job['held'])
         if job['held']:update_transport_hold(uid,job)
-        return True
+        return abs(wrapped_angle(desired-float(agent.base_rot)))<=angular_tolerance
 
     def carry_after_native_pickup(uid,job):
         if 'container' in job:
@@ -1194,7 +1265,7 @@ def _execute(args):
                 container=job['container'],audit=containers[job['container']].audit())
             job['phase']='pick_hold';job['phase_elapsed']=0.0
         else:
-            job['phase']='carry';job['points']=route(uid,stations[job['event']['destination']])
+            job['phase']='carry';job['points']=destination_route(uid,job['event'])
 
     def start_native(event):
         nonlocal pose
@@ -1209,7 +1280,7 @@ def _execute(args):
         if grounded and locomotion is not None:locomotion.stop(uid,carrying=keep_work_arms)
         if grasp.is_grasped and grasp.snap_idx!=obj.object_id:raise RuntimeError('Actor already holds another object')
         if uid==1 and grasp.is_grasped and grasp.snap_idx==obj.object_id:
-            jobs[uid]=dict(event=event,phase='carry',points=route(uid,stations[event['destination']]),held=True,
+            jobs[uid]=dict(event=event,phase='carry',points=destination_route(uid,event),held=True,
                 carry_rotation=mn.Quaternion(obj.rotation.vector,obj.rotation.scalar))
             if natural_human_transport(uid):
                 jobs[uid]['native_keep_transform']=sim.agents_mgr[uid].articulated_agent.ee_transform(0).inverted()@obj.transformation
@@ -1245,7 +1316,7 @@ def _execute(args):
             log('source_container_open_at_pick',actor_uid=uid,object_id=job['event']['object_id'],container=job['container'],audit=motion.audit())
             job['phase']='pick_hold';job['phase_elapsed']=0.0
         else:
-            job['phase']='carry';job['points']=route(uid,stations[job['event']['destination']])
+            job['phase']='carry';job['points']=destination_route(uid,job['event'])
 
     def advance(uid,job):
         agent=sim.agents_mgr[uid].articulated_agent
@@ -1369,7 +1440,7 @@ def _execute(args):
                 log('container_close_finished',actor_uid=uid,container=job['container'],audit=motion.audit())
                 if container_owners.pop(job['container'])!=uid:raise RuntimeError('Container ownership mismatch')
                 job['phase']='carry'
-                job['points']=route(uid,stations[job['event']['destination']])
+                job['points']=destination_route(uid,job['event'])
             return False
         points=job['points'];budget=1.35*dt
         previous=np.asarray(agent.base_pos,dtype=float).copy()

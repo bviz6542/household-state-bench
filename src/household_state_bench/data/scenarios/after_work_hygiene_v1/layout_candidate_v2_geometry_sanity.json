@@ -1,0 +1,552 @@
+{
+  "schema": "hygiene_layout_candidate_v2_source_geometry_sanity",
+  "status": "CPU_SOURCE_GEOMETRY_CHECKS_ONLY_PEER_REVIEW_REQUIRED",
+  "created_at_utc": "2026-12-01T00:44:51.750691+00:00",
+  "candidate_stage": "CPU_REVIEW_REQUIRED_CANDIDATE",
+  "old_DRAFT_sha256": "bad52e5ac007186230a12c83f12633603229deef99d3a52631b9a78595f3a617",
+  "geometry_inputs": {
+    "basin_fixture": {
+      "mesh": "assets/payloads/after_work_hygiene_v1/basin_fixture/mesh.glb",
+      "mesh_sha256": "970e39167653f645b0edf8b92fb1006e940056d6b0b2fe62d34c6e5409e46b3e",
+      "config": "assets/payloads/after_work_hygiene_v1/basin_fixture/basin_fixture.object_config.json",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d"
+    },
+    "faucet_fixture": {
+      "mesh": "assets/payloads/after_work_hygiene_v1/faucet_fixture/mesh.glb",
+      "mesh_sha256": "ce37600b3019272c9595fa4999a8e1a6b8cea86dc5458cf22c7e8aed925b4f30",
+      "config": "assets/payloads/after_work_hygiene_v1/faucet_fixture/faucet_fixture.object_config.json",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d"
+    },
+    "mirror_fixture": {
+      "mesh": "assets/payloads/after_work_hygiene_v1/mirror_fixture/mesh.glb",
+      "mesh_sha256": "1025c634cd0d91ed9f4a536469e3dbf2b70d02a9930cc372d7e322238bfb2a70",
+      "config": "assets/payloads/after_work_hygiene_v1/mirror_fixture/mirror_fixture.object_config.json",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d"
+    },
+    "brush_rest": {
+      "mesh": "assets/payloads/after_work_hygiene_v1/brush_rest/mesh.glb",
+      "mesh_sha256": "36b6284bfd5128b68405660039df624984c047d4ab52ed0b4b278d9d2e2eb569",
+      "config": "assets/payloads/after_work_hygiene_v1/brush_rest/brush_rest.object_config.json",
+      "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d"
+    }
+  },
+  "builder_source_sha256": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39",
+  "method": "Exact original GLB POSITION accessor min/max boxes for each existing authored box primitive; fixed source yaw0 orpi and deterministic visual-envelope-center/bottom placement. These are source-coordinate calculations, not native collision mesh, SDK bounds, support-ray or FRAME_BOUND measurements.",
+  "new_candidate_count": 1,
+  "pose_or_angle_searches": 0,
+  "source_geometry_scale_changes": 0,
+  "changed_fixtures": [
+    {
+      "id": "faucet_fixture",
+      "old_offset_m": [
+        0.12,
+        0.002,
+        -0.14
+      ],
+      "new_offset_m": [
+        0.2225,
+        0.002,
+        0.0
+      ],
+      "source_yaw_radians": 3.141592653589793,
+      "reason": "Stem outside basin solid; spout reaches inward above rim."
+    },
+    {
+      "id": "mirror_fixture",
+      "old_offset_m": [
+        0.0,
+        0.15,
+        -0.19
+      ],
+      "new_offset_m": [
+        0.0,
+        0.002,
+        -0.19
+      ],
+      "source_yaw_radians": 0.0,
+      "reason": "Existing panel bottom at counter instead of unsupported15cm lift."
+    }
+  ],
+  "measured_source_geometry": {
+    "basin_fixture": {
+      "source_primitive_boxes": [
+        [
+          [
+            -0.23,
+            0.0,
+            -0.17
+          ],
+          [
+            0.23,
+            0.016,
+            0.17
+          ]
+        ],
+        [
+          [
+            -0.23,
+            0.0,
+            -0.17
+          ],
+          [
+            -0.22,
+            0.11,
+            0.17
+          ]
+        ],
+        [
+          [
+            0.22,
+            0.0,
+            -0.17
+          ],
+          [
+            0.23,
+            0.11,
+            0.17
+          ]
+        ],
+        [
+          [
+            -0.22,
+            0.0,
+            -0.17
+          ],
+          [
+            0.22,
+            0.11,
+            -0.16
+          ]
+        ],
+        [
+          [
+            -0.22,
+            0.0,
+            0.16
+          ],
+          [
+            0.22,
+            0.11,
+            0.17
+          ]
+        ],
+        [
+          [
+            -0.0175,
+            0.016,
+            -0.0175
+          ],
+          [
+            0.0175,
+            0.019999999999999997,
+            0.0175
+          ]
+        ]
+      ],
+      "source_origin_world_offset_from_table_top_m": [
+        0.0,
+        0.002,
+        0.0
+      ],
+      "world_relative_primitive_boxes": [
+        [
+          [
+            -0.23,
+            0.002,
+            -0.17
+          ],
+          [
+            0.23,
+            0.018000000000000002,
+            0.17
+          ]
+        ],
+        [
+          [
+            -0.23,
+            0.002,
+            -0.17
+          ],
+          [
+            -0.22,
+            0.112,
+            0.17
+          ]
+        ],
+        [
+          [
+            0.22,
+            0.002,
+            -0.17
+          ],
+          [
+            0.23,
+            0.112,
+            0.17
+          ]
+        ],
+        [
+          [
+            -0.22,
+            0.002,
+            -0.17
+          ],
+          [
+            0.22,
+            0.112,
+            -0.16
+          ]
+        ],
+        [
+          [
+            -0.22,
+            0.002,
+            0.16
+          ],
+          [
+            0.22,
+            0.112,
+            0.17
+          ]
+        ],
+        [
+          [
+            -0.0175,
+            0.018000000000000002,
+            -0.0175
+          ],
+          [
+            0.0175,
+            0.022,
+            0.0175
+          ]
+        ]
+      ],
+      "world_relative_visual_bounds": {
+        "min": [
+          -0.23,
+          0.002,
+          -0.17
+        ],
+        "max": [
+          0.23,
+          0.112,
+          0.17
+        ]
+      }
+    },
+    "faucet_fixture": {
+      "source_primitive_boxes": [
+        [
+          [
+            -0.0175,
+            0.0,
+            -0.0175
+          ],
+          [
+            0.0175,
+            0.2,
+            0.0175
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.1775,
+            -0.0175
+          ],
+          [
+            0.11,
+            0.2025,
+            0.0175
+          ]
+        ],
+        [
+          [
+            0.08750000000000001,
+            0.14500000000000002,
+            -0.0175
+          ],
+          [
+            0.1125,
+            0.195,
+            0.0175
+          ]
+        ]
+      ],
+      "source_origin_world_offset_from_table_top_m": [
+        0.27,
+        0.002,
+        0.0
+      ],
+      "world_relative_primitive_boxes": [
+        [
+          [
+            0.2525,
+            0.002,
+            -0.0175
+          ],
+          [
+            0.28750000000000003,
+            0.202,
+            0.0175
+          ]
+        ],
+        [
+          [
+            0.16000000000000003,
+            0.1795,
+            -0.0175
+          ],
+          [
+            0.27,
+            0.20450000000000002,
+            0.0175
+          ]
+        ],
+        [
+          [
+            0.15750000000000003,
+            0.14700000000000002,
+            -0.0175
+          ],
+          [
+            0.1825,
+            0.197,
+            0.0175
+          ]
+        ]
+      ],
+      "world_relative_visual_bounds": {
+        "min": [
+          0.15750000000000003,
+          0.002,
+          -0.0175
+        ],
+        "max": [
+          0.28750000000000003,
+          0.20450000000000002,
+          0.0175
+        ]
+      }
+    },
+    "mirror_fixture": {
+      "source_primitive_boxes": [
+        [
+          [
+            -0.23,
+            0.0,
+            -0.0075
+          ],
+          [
+            0.23,
+            0.5,
+            0.0075
+          ]
+        ],
+        [
+          [
+            -0.21,
+            0.01999999999999999,
+            0.008
+          ],
+          [
+            0.21,
+            0.48,
+            0.012
+          ]
+        ]
+      ],
+      "source_origin_world_offset_from_table_top_m": [
+        0.0,
+        0.002,
+        -0.19225
+      ],
+      "world_relative_primitive_boxes": [
+        [
+          [
+            -0.23,
+            0.002,
+            -0.19975
+          ],
+          [
+            0.23,
+            0.502,
+            -0.18475
+          ]
+        ],
+        [
+          [
+            -0.21,
+            0.021999999999999992,
+            -0.18425
+          ],
+          [
+            0.21,
+            0.482,
+            -0.18025
+          ]
+        ]
+      ],
+      "world_relative_visual_bounds": {
+        "min": [
+          -0.23,
+          0.002,
+          -0.19975
+        ],
+        "max": [
+          0.23,
+          0.502,
+          -0.18025
+        ]
+      }
+    },
+    "brush_rest": {
+      "source_primitive_boxes": [
+        [
+          [
+            -0.025,
+            0.0,
+            -0.105
+          ],
+          [
+            0.025,
+            0.01,
+            0.105
+          ]
+        ],
+        [
+          [
+            -0.024999999999999998,
+            0.005,
+            -0.105
+          ],
+          [
+            -0.019,
+            0.019,
+            0.105
+          ]
+        ],
+        [
+          [
+            0.019,
+            0.005,
+            -0.105
+          ],
+          [
+            0.024999999999999998,
+            0.019,
+            0.105
+          ]
+        ]
+      ],
+      "source_origin_world_offset_from_table_top_m": [
+        -0.58,
+        0.002,
+        0.0
+      ],
+      "world_relative_primitive_boxes": [
+        [
+          [
+            -0.605,
+            0.002,
+            -0.105
+          ],
+          [
+            -0.5549999999999999,
+            0.012,
+            0.105
+          ]
+        ],
+        [
+          [
+            -0.605,
+            0.007,
+            -0.105
+          ],
+          [
+            -0.599,
+            0.020999999999999998,
+            0.105
+          ]
+        ],
+        [
+          [
+            -0.5609999999999999,
+            0.007,
+            -0.105
+          ],
+          [
+            -0.5549999999999999,
+            0.020999999999999998,
+            0.105
+          ]
+        ]
+      ],
+      "world_relative_visual_bounds": {
+        "min": [
+          -0.605,
+          0.002,
+          -0.105
+        ],
+        "max": [
+          -0.5549999999999999,
+          0.020999999999999998,
+          0.105
+        ]
+      }
+    }
+  },
+  "sanity_results": {
+    "faucet_vs_basin_positive_volume_primitive_AABB_intersections": [],
+    "faucet_stem_to_basin_outer_right_gap_m": 0.022499999999999992,
+    "faucet_nozzle_center_relative_to_table_top_m": [
+      0.17,
+      0.147,
+      0.0
+    ],
+    "basin_rim_top_relative_to_table_top_m": 0.112,
+    "nozzle_bottom_above_rim_m": 0.035,
+    "mirror_bottom_relative_to_table_top_m": 0.002,
+    "no_floating_15cm_bottom_lift": true
+  },
+  "table37_prior_metadata_only": {
+    "source": "benchmark/evidence/pro6000_9502_scene_survey_v1/outputs/pro6000_9502_scene_survey_v1/native_geometry.json",
+    "sha256": "19ae188cdc9b42cce0e9fb8c1a53f626e484cf205b0eaa293529ab3e90508dba",
+    "top_receptacle_world_axis_symmetric_XZ_envelope_relative_to_center_m": [
+      -0.6845000386238098,
+      0.6845000386238098,
+      -0.21460001170635223,
+      0.21459999680519104
+    ],
+    "limit": "Prior furniture surface envelope only; furniture/world transforms/support/accessibility must be remeasured. Mirror has only a narrow bottom footprint and no physical stand/tipping proof.",
+    "all_four_table_mounted_fixture_visual_footprints_fit_nominal_rect": true,
+    "floor_receiver_excluded_from_table_fit": true
+  },
+  "task_compatibility": {
+    "regions13_exact_value_equal_v1": true,
+    "same6tools_same5fixtures_same_meshes_configs_markers": true,
+    "source_locations_bench48_table22": "unchanged world offsets, not cabinet/real-shelf claims",
+    "same_clean_and_used_towel_anchor": "Unchanged phase alias for one same-ID towel. Used receiver requires DryFace+same-ID release then actual named-actor transport; no initialization or staticusedflag can satisfy it.",
+    "human_self_fetch": "Unchanged; no forced robot-only transport or hidden future order. Actual paths/grips and actual8gestures still pending.",
+    "original16_component_26_full_source_and_oldFRAME_BOUND_bound_anchor_gates": "Not changed; v2 is incompatible with the old constructor guard by design, pending a separately reviewed component adapter.",
+    "fixture_parent_frame_resolution": "Logical rows remain equal, but future adapter must use explicitly recorded authored source-frame origins for fixture-parent regions; raw native root origin alone is not authority. Exact current support ray and region anchor remain mandatory."
+  },
+  "limits": [
+    "No new layout was instantiated, snapped or rendered.",
+    "Initial candidateM may be used only to express these authored source poses; it is not semantic anchor or action authority.",
+    "Source AABB no-overlap is sufficient here to rule out the previous obvious box-solid overlap under this declared pose, not full swept collision/support/force safety.",
+    "No water/plumbing/realmirror/biologicalcleanliness/cloth/pose/workflow/nativePASS claim.",
+    "Runtime support/gap/region/actor access, same-ID6tool grip/tip operation and8gesture checks require separate evidence."
+  ],
+  "activity": {
+    "SDK_imports": 0,
+    "Env_native_GPU_model_runs": 0,
+    "seed_proposals_or_reservations": 0,
+    "plan_freezes": 0,
+    "native_success_searches": 0,
+    "old_audits_or_tests_repeated": 0
+  },
+  "native_validated": false,
+  "launch_authorized": false
+}

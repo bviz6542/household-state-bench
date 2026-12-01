@@ -22,7 +22,7 @@ class WorkspaceTransportTests(unittest.TestCase):
     def fixture(self):
         import numpy as np
         class Actor:
-            def __init__(self):self.q=np.zeros(3);self._fix_joint_values=None
+            def __init__(self):self.q=np.zeros(3);self._fix_joint_values=None;self.params=SimpleNamespace(arm_init_params=np.zeros(3))
             @property
             def arm_joint_pos(self):return self.q.copy()
             @arm_joint_pos.setter

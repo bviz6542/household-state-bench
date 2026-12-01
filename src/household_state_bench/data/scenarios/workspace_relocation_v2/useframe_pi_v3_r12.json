@@ -1,0 +1,60 @@
+{
+  "version": "workspace_dedicated_useframe_pi_v3_r12_fixed80",
+  "status": "CPU_AUTHORED_PENDING_NATIVE",
+  "native_ready": false,
+  "base_scenario": "workspace_relocation_v2",
+  "movable_count": 4,
+  "context_count": 5,
+  "work_count": 5,
+  "new_desk_use_yaw_rad": 3.141592653589793,
+  "old_desk_use_yaw_rad": 0.0,
+  "desk_centers_unchanged": true,
+  "old_source_poses_unchanged": true,
+  "front_distance_m": 0.625,
+  "snap_tolerance_m": 0.04,
+  "navmesh_radius_m": 0.25,
+  "workside": {
+    "old_desk": [
+      0,
+      0,
+      1
+    ],
+    "new_desk": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "rule": "One coherent use-frame rotation: negate new-desk local XZ offsets for goals and monitor/dock, add pi to initial context yaw, rotate human focus/hand-offset patterns, and approach from the new desk negative-Z user side. Actual transport rotation remains measured grasp_rotation plus bounded actor-yaw delta; never correct an object pose after release.",
+  "chair": "Existing west-side parked contextual chair pose/yaw unchanged; human work remains standing. No seated/contact proof.",
+  "goal_yaw": "unconstrained; work requires original actual front/up/body/reach predicates",
+  "unchanged": [
+    "four same logical/native instances throughout each episode",
+    "five genuine work ACKs",
+    "private adaptive choices",
+    "complete MOVE/WAIT grammar",
+    "300 native seconds",
+    "all original .2/.8/.95/.12 work gates",
+    "no new assets/scale/COM/radius/height/tolerance search"
+  ],
+  "stage_rule": "No all-five preflight success gate for this new runtime. Validate actual current work admission and keep failures in raw/video. This source declaration is not actual success.",
+  "transition_intervals": 80,
+  "transition_samples": 81,
+  "transition_rule": "Exactly80 predeclared intervals in bothENTRY andEXIT:79absolute-motion intervals plusoneactualendpoint barrier; nofailed-sample adaptiveN growth orsearch. Original delta/FK/reach/facing/restoration gates unchanged.",
+  "previous_actual_attempt": "W4seed105010030consumed;officialkeyboardnewdesksupporttruebutcustom8/9rayspassed,centerID304unprovenactor;oldrawunchanged",
+  "logging_fix": "event discriminator event_type permits unchanged kind=work-kind payload; no motion/task/goal/ACK semantics changed",
+  "snapshot_serialization_fix": "Exact exportedMagnumQuaternion vector3+scalar finite xyzw/type/sign preservation; no normalization/gate changes",
+  "post_retract_release_ACK": true,
+  "release_ACK_order": "Native desnap\u2192sameexistingboundedactualretract\u2192unchanged9/9ray/currentnativeis_on_top+destinationmembership\u2192same-IDflowreleaseACK; claim/jobretaineduntilpass",
+  "wait_intervals": 50,
+  "locomotion": "Same native mocap with single translation, one measured continuous gait bridge; unchanged per-interval gates, no adaptive retry",
+  "max_native_seconds": 300,
+  "facing": "Bounded world-Y turn preserves measured mocap tilt; no base_rot setter, real interval barrier",
+  "budget_reason": "Common ample engineering budget for five full entry/work/exit cycles and travel; no new model observation used",
+  "robot_FK_derivative": "Feasible centered/one-sided derivatives, bound-active free-column DLS,70iterations/.008m fixed-anchor fit",
+  "telemetry": "Append one measured interval once asJSONL; final full JSON on close; raw PNG compress1 lossless; model-input PNG encoder unchanged",
+  "latest_prior_attempt": "R10seed106030005 stopped firstkeyboardrelease at13.496native: constrained elbow atupperpi, endpoint error.048789m; model0. R11paused diagnostic oldstrictFalse/boundedstrictTrue/experimentalregionFalse; experimentreverted.",
+  "human_work_camera": "Current measured head/forward at lower eye height, unchanged current native head+hands ray tests, old fixed fallbacks retained",
+  "robot_FK_initialization": "One installed SDK params.arm_init_params seed for each solve; actual incoming pose restored then continuously interpolated, no multistart",
+  "robot_reach_path": "One linear scalar-joint segment; fixed192-subdivision actual FK sizing then one validation. EE<=.08m/joint<=.12rad each actual interval, max192intervals. No alternative path/retry."
+}

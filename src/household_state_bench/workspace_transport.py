@@ -53,6 +53,21 @@ def bounded_FK_jacobian(apply,joints,lower,upper,epsilon=.006):
     return np.stack(columns,axis=1)
 
 
+def constrained_FK_update(jac,error,joints,lower,upper):
+    """Re-solve on free columns when a bound forbids an outward update."""
+    import numpy as np
+    free=np.ones(len(joints),dtype=bool);update=np.zeros(len(joints))
+    for _ in range(len(joints)+1):
+        update[:]=0
+        if not free.any():return update
+        J=jac[:,free];update[free]=J.T@np.linalg.solve(J@J.T+np.eye(3)*.025**2,error)
+        if not np.isfinite(update).all():raise RuntimeError('Nonfinite constrained FK update')
+        blocked=free&(((joints<=lower+1e-7)&(update<0))|((joints>=upper-1e-7)&(update>0)))
+        if not blocked.any():return update
+        free[blocked]=False
+    raise RuntimeError('Constrained FK active set did not terminate')
+
+
 def robot_plan(w,target):
     np=w.np;a=w.actor(0);original=np.asarray(a.arm_joint_pos,dtype=float).copy()
     target=np.asarray(target,dtype=float)
@@ -63,13 +78,16 @@ def robot_plan(w,target):
     if np.isnan(lower).any()or np.isnan(upper).any()or np.any(lower>upper):raise RuntimeError('Invalid native joint limits')
     if getattr(a,'_fix_joint_values',None)is not None:raise RuntimeError('Another fixed-arm controller is active')
     def apply(values):a.arm_joint_pos=values.tolist();a.update();return np.asarray(a.ee_transform(0).translation,dtype=float)
-    joints=original.copy();history=[];final=None
+    canonical=np.asarray(a.params.arm_init_params,dtype=float)
+    if canonical.shape!=original.shape or not np.isfinite(canonical).all()or np.any(canonical<lower)or np.any(canonical>upper):
+        raise RuntimeError('Installed SDK canonical arm initialization must fit actual joint limits')
+    joints=canonical.copy();history=[];final=None;endpoint=None
     try:
         for _ in range(70):
             actual=apply(joints);error=np.asarray(target)-actual;history.append(float(np.linalg.norm(error)))
             if history[-1]<=FK_FIT_M:break
             jac=bounded_FK_jacobian(apply,joints,lower,upper)
-            update=jac.T@np.linalg.solve(jac@jac.T+np.eye(3)*.025**2,error)
+            update=constrained_FK_update(jac,error,joints,lower,upper)
             norm=float(np.linalg.norm(update))
             if norm>.18:update*=.18/norm
             improved=False
@@ -78,7 +96,7 @@ def robot_plan(w,target):
                 if np.linalg.norm(np.asarray(target)-apply(trial))<history[-1]-1e-7:
                     joints=trial;improved=True;break
             if not improved:break
-        final=float(np.linalg.norm(np.asarray(target)-apply(joints)))
+        endpoint=apply(joints);final=float(np.linalg.norm(np.asarray(target)-endpoint))
         if not math.isfinite(final)or final>FK_FIT_M:raise RuntimeError('Native robot FK cannot reach fixed anchor; no base/anchor search')
         return dict(kind='robot',start=original,end=joints.copy(),history=history,endpoint_error_m=final)
     finally:
@@ -86,8 +104,40 @@ def robot_plan(w,target):
         w.event('native_robot_FK_plan_diagnostic',target=list(target),errors_m=history,
                 final_error_m=final,scene_clock_advanced=False,planning_only=True,
                 original_joint_positions=original.tolist(),final_planned_joint_positions=joints.tolist(),
+                canonical_joint_positions=canonical.tolist(),solver_initialization_source='Installed SDK params.arm_init_params; single fixed initialization',
+                final_planned_ee_world=None if endpoint is None else endpoint.tolist(),
                 lower_joint_limits=lower.tolist(),upper_joint_limits=upper.tolist(),
-                derivative='Bound-aware centered/one-sided finite difference; same fixed base, target and initial pose')
+                derivative='Bound-aware finite differences and constrained free-column DLS; same fixed base and target')
+
+
+def robot_reach_path(w,plan):
+    """Validate one scalar-joint segment while paused; never choose a new pose.
+
+    A fixed 192-subdivision FK measurement sizes the executed segment once.
+    A second measurement checks that exact segment, including its reverse.
+    Both measurements restore the actual incoming pose and advance no clock.
+    """
+    np=w.np;a=w.actor(0);original=np.asarray(a.arm_joint_pos,dtype=float).copy()
+    start,end=plan['start'],plan['end'];delta=end-start;M=192
+    def sample(n):
+        points=[]
+        for i in range(n+1):
+            a.arm_joint_pos=(start+delta*(i/n)).tolist();a.update()
+            points.append(np.asarray(a.ee_transform(0).translation,dtype=float).copy())
+        return np.asarray(points)
+    try:
+        dense=sample(M);max_dense=float(np.linalg.norm(np.diff(dense,axis=0),axis=1).max())
+        steps=max(8,int(math.ceil(float(np.linalg.norm(dense[-1]-dense[0]))/.025)),
+                  int(math.ceil(2*M*max_dense/MAX_EE_STEP_M)),int(math.ceil(float(np.max(np.abs(delta)))/.12)))
+        if steps>192:raise RuntimeError('Single robot reach segment exceeds declared192 interval cap')
+        points=sample(steps);max_step=float(np.linalg.norm(np.diff(points,axis=0),axis=1).max())
+        if not np.isfinite(points).all()or max_step>MAX_EE_STEP_M or float(np.max(np.abs(delta)))/steps>.120001:
+            raise RuntimeError('Single robot reach segment fails paused actual-FK interval bounds')
+        plan.update(steps=steps,planned_ee_path=points.tolist(),planned_max_ee_step_m=max_step,
+                    path_rule='Single linear scalar-joint segment; fixed192 FK sizing, one validation, no path alternatives')
+        return steps
+    finally:
+        a.arm_joint_pos=original.tolist();a.update()
 
 
 def human_plan(w,target):
@@ -120,11 +170,12 @@ def human_plan(w,target):
 def plan_reach(w,uid,target,*,item=None,phase='reach'):
     start_clock=float(w.sim.get_world_time());before={k:w.mn.Matrix4(o.transformation)for k,o in w.items.items()}
     plan=robot_plan(w,target)if uid==0 else human_plan(w,target)
+    if uid==0:robot_reach_path(w,plan)
     if abs(float(w.sim.get_world_time())-start_clock)>1e-8:raise RuntimeError('FK planning advanced native clock')
     if any(w.np.max(w.np.abs(w.np.asarray(o.transformation)-w.np.asarray(before[k])))>1e-6 for k,o in w.items.items()):
         raise RuntimeError('FK planning moved an object; never correct an outcome silently')
     distance=float(w.np.linalg.norm(w.np.asarray(w.actor(uid).ee_transform(0).translation)-target))
-    plan.update(target=w.np.asarray(target),steps=max(8,min(48,int(math.ceil(distance/.025)))),index=0,
+    plan.update(target=w.np.asarray(target),steps=plan.get('steps',max(8,min(48,int(math.ceil(distance/.025))))),index=0,
                 previous_ee=w.np.asarray(w.actor(uid).ee_transform(0).translation).copy(),item=item,phase=phase)
     w.event('native_reach_planned',actor='human'if uid else 'robot',item=item,phase=phase,target=list(target),
             endpoint_error_m=plan['endpoint_error_m'],interpolation_steps=plan['steps'],source='bounded actual native FK')

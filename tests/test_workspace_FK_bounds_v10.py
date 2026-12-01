@@ -17,6 +17,7 @@ class BoundAwareFK(unittest.TestCase):
 
     def test_planner_can_move_inward_from_upper_bound_and_restores_actual_pose(self):
         class Actor:
+            params=SimpleNamespace(arm_init_params=[1.,.3,.2])
             arm_joint_pos=[1.,.3,.2]
             arm_joint_limits=([0.,0.,0.],[1.,1.,1.])
             _fix_joint_values=None

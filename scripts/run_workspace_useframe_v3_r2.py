@@ -19,7 +19,7 @@ NATIVE = '/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python'
 NATIVE_LIB = '/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/lib'
 SELF = 'scripts/run_workspace_useframe_v3_r2.py'
 PROFILE = 'benchmark/scenarios/workspace_relocation_v2/useframe_pi_v3_r2.json'
-PROTOCOL = 'benchmark/scenarios/workspace_relocation_v2/inference_protocol_useframe_v3.json'
+PROTOCOL = 'benchmark/scenarios/workspace_relocation_v2/inference_protocol_useframe_v3_r2.json'
 SOURCES = {SELF, *('src/household_state_bench/'+name+'.py' for name in (
     '__init__', 'workspace_useframe_v3_r2', 'workspace_transitions', 'workspace_transition_state', 'workspace_transition_world',
     'workspace_native', 'workspace_pose', 'workspace_workflow', 'workspace_transport', 'workspace_inputs', 'workspace_evidence',

@@ -342,5 +342,13 @@
     "fixed27B_execution": "NOT_ATTEMPTED",
     "runtime_implementation": "UNDER_SEPARATE_AUTHORING_NOT_VALIDATED"
   },
-  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/cpu_evidence_v1.json"
+  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/cpu_evidence_v1.json",
+  "grasp_anchor_contract": {
+    "profile": "livingroom_v3_r4_surface_grasp_proxy",
+    "ordinary_items": "Current local visual-AABB top center (local X/Z midpoint, local Y maximum) for all twelve ordinary items; same point for approach, measured human EE and held-object anchor. No extra height offset or retry/fallback.",
+    "bags": "Retain inherited local visual-AABB Y70% / XZ-center anchor for all four bags.",
+    "scope": "Shared by human and robot, scripted reference and future frozen27B. Kinematic visual interaction proxy, not verified contact, force closure or real-world grasp affordance.",
+    "unchanged": "Asset scales/rotations, source/work/entrance placements, chair/seat, .12m standing and .08m seated gates, 30s pack/2s finish; packing visual-top target is unchanged.",
+    "status": "PROSPECTIVE_CPU_SOURCE_ONLY_NATIVE_PENDING"
+  }
 }

@@ -154,3 +154,23 @@ that Spot helped. Preserve actor-specific successful transports, actual native
 completion time, human transport/idle time and invalid/repeated robot commands
 for analysis. The scripted reference is one feasible authored example, not a
 unique optimal action trace. These metrics have no learned reward here.
+
+
+## Reference03 and the declared surface-grasp profile
+
+Reference03 (seed106010002) stopped at250.496 native seconds /2506 video frames.
+Five30-second item packings were committed (three backpack, two lunch-cooler),
+and only the backpack was finished and delivered. The snack-cup pickup failed
+at the **final** bounded arm/spine FK check:0.127m versus the unchanged0.12m
+standing reach limit. The refinement ran; an initial-helper rejection was an
+incorrect preliminary explanation. This is a reference runtime error, not a VLM
+failure or a completed task. The raw failed attempt and consumed seed are kept.
+
+The next declared profile uses the current local visual-AABB **top center** for
+all twelve ordinary-item grasp anchors. The same anchor governs approach,
+measured hand fit and held-item placement. All four bags retain their prior70%
+height anchor. Both actors and both controllers use the same profile. There is
+no extra target-height offset, per-object sweep, fallback, threshold widening,
+layout change or retry of a consumed seed. These are kinematic visual proxies,
+not physical contact or force-closure validation. The new profile still needs
+its own full native reference; prior partial successes do not establish it.

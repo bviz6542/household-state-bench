@@ -1,5 +1,6 @@
 """New v2 CPU boundaries only. No SDK/Env/network/Popen."""
 import importlib.util
+import copy
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -29,6 +30,24 @@ class ExerciseV2Boundaries(unittest.TestCase):
         self.assertEqual(len(attachment.owners(False)),2)
         human.snap_idx=42
         with self.assertRaises(RuntimeError):attachment.owners(False)
+    def test_initial_floor_uses_one_ray_per_fixed_point_and_preserves_rejection(self):
+        from household_state_bench.exercise_world_v2 import ExerciseWorldV2
+        layout=json.loads((ROOT/'benchmark/scenarios/home_exercise_v1/layout_candidate_v2.json').read_text(encoding='utf-8'))
+        world=ExerciseWorldV2.__new__(ExerciseWorldV2);world.layout=copy.deepcopy(layout)
+        world.mn=SimpleNamespace(Vector3=lambda *args:list(args[0]) if len(args)==1 else list(args))
+        world.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda origin,direction:(origin,direction)))
+        world.actor=lambda uid:SimpleNamespace(sim_obj=SimpleNamespace(object_id=uid+100,link_object_ids={}))
+        calls=[];records=[]
+        world.write=lambda name,value:records.append(copy.deepcopy(value))
+        world.sim=SimpleNamespace(cast_ray=lambda ray:(calls.append(ray) or SimpleNamespace(hits=[SimpleNamespace(object_id=-1,point=[ray[0][0],.01,ray[0][2]])])))
+        world.bind_declared_floor_once()
+        self.assertEqual(len(calls),5);self.assertEqual(world.layout['floor_y'],.01)
+        self.assertEqual(records[-1]['status'],'MEASURED_INITIAL_FLOOR_ONLY')
+        world.layout=copy.deepcopy(layout);calls.clear();records.clear()
+        world.sim.cast_ray=lambda ray:(calls.append(ray) or SimpleNamespace(hits=[SimpleNamespace(object_id=-1,point=[0,.30,0])]))
+        with self.assertRaises(RuntimeError):world.bind_declared_floor_once()
+        self.assertEqual(len(calls),1);self.assertEqual(records[-1]['status'],'PARTIAL')
+        self.assertEqual(records[-1]['zones']['lift_zone']['actual_point'][1],.30)
     def test_qwen_wait_never_falls_back_to_private_reference_action(self):
         reference=ExerciseReferenceV2.__new__(ExerciseReferenceV2)
         reference.w=SimpleNamespace(tick=2)

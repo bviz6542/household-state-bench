@@ -192,6 +192,12 @@ def main():
         raise RuntimeError('Explicit reviewed Linux native3.9 execution required')
     parent = read(args.parent_control)
     control_path=Path(args.parent_control).resolve()
+    declared=plan.get('parent',{})
+    if (declared.get('pid')!=os.getppid() or declared.get('shared_gpu0_fd')!=args.parent_lock_fd
+            or declared.get('shared_lock_path')!=str(SHARED/'outputs/operator_records/pro6000_gpu0.lock')
+            or not isinstance(declared.get('contract_sha256'),str) or len(declared['contract_sha256'])!=64
+            or parent.get('contract_sha256')!=declared['contract_sha256']):
+        raise RuntimeError('Frozen owning-parent contract/FD binding differs')
     if (not control_path.is_relative_to(SHARED/'outputs/operator_records') or parent.get('status')!='RUNNING_CHILD'
             or parent.get('pid',parent.get('parent_pid'))!=os.getppid() or parent.get('plan_sha256')!=args.plan_sha256
             or parent.get('case_id')!=plan['case_id'] or parent.get('child_source_sha256')!=sha(__file__)

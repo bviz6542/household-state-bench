@@ -73,9 +73,18 @@ H20 retains the physical targets, joint limits and2.5cm fit criterion while
 using four declared numerical starts and bounded backtracking. It permits up to
 70updates per start/280total, keeps fitting paused, records every trial and
 restores the actual starting arm/attachment on failure. The executed reach still
-uses8native interpolation intervals. Its complete reference/video QA is pending.
+uses8native interpolation intervals. H20 also stopped on the floor robot towel placement; its four starts do not
+prove that primitive feasible or establish the exact failure cause. The installed
+continuous joint uses sentinel limits of+/-1e6. New seed angles are therefore
+limited to a current-centered one-turn span; actual limits and measured
+evidence are unchanged.
 
-The latest CPU suite ran567 tests with2 expected skips; the care subset ran98.
+The next reference demonstrates one valid supply-first division with human
+floor-towel cleanup. It does not mask model actions or alter the public grammar,
+objects or ultimate goals. The failed robot primitive remains unverified and
+model evaluation remains not ready. A complete reference/video is still pending.
+
+The latest CPU suite ran569 tests with2 expected skips; the care subset ran100.
 Saved-map PathFinder checks reproduce both blocked H16 routes and verify the
 new clear paths against the recorded fixture and actor clearances. They do not
 construct a Simulator or prove physical contact. Native readiness remains

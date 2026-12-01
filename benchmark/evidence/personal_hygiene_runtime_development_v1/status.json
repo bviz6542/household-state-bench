@@ -117,16 +117,27 @@
       "outcome": "SINGLE_START_ROBOT_FK_EXHAUSTED_AT_TOWEL_RECEIVER",
       "actual_partial": "3care; human post-return clearance passed; robot low towel release remained incomplete",
       "owned_closed": true
+    },
+    {
+      "case": "H20",
+      "seed": 107020014,
+      "Env": 1,
+      "ticks": 694,
+      "outcome": "FOUR_START_ROBOT_FK_EXHAUSTED_AT_FLOOR_TOWEL_RECEIVER",
+      "owned_closed": true,
+      "actual_partial": "Three care works passed; floor robot return remained incomplete",
+      "minimum_last_trial_maximum_point_error_m": 0.3457656566033878
     }
   ],
   "next_reference": {
-    "case": "H20",
-    "seed": 107020014,
-    "status": "MANUAL_KERNEL_QUEUE",
-    "plan_sha256": "8b9017f58b8139cdd104a9732b492b0ee5ed947905020047240cc3f02e94039c",
-    "source_commit": "d862145",
-    "parent": 787496,
-    "controls": "Same target/joint limits/.025m fit; four fixed numerical starts, 70updates each/max280, bounded backtracking; raw trial metadata and failure restore"
+    "case": "H21",
+    "seed": 107020015,
+    "status": "CPU_FROZEN_NOT_EXECUTED_WAIT_RESOURCE_OWNER",
+    "plan_sha256": "d93b49fa4b4fdb6bf211d832336cb746f8d079122ef38c9a44738ab2b54d9014",
+    "source_commit": "7108bef",
+    "controls": "One feasible supply-first reference; human performs floor towel cleanup; actual joint limits/goals/objects/public13grammar unchanged",
+    "robot_floor_return_verified": false,
+    "model_evaluation_ready": false
   },
   "retained_limits": [
     "No measured native matrix normalization",
@@ -154,9 +165,9 @@
     "object_pose_or_goal_changed": false
   },
   "CPU_suite": {
-    "run": 567,
+    "run": 569,
     "skipped": 2,
-    "care_subset": 98,
+    "care_subset": 100,
     "status": "PASS"
   },
   "interim_movie": {

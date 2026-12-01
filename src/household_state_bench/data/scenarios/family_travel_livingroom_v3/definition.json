@@ -170,8 +170,9 @@
       "either_actor_claims_source_bag_and_exclusive_work_slot",
       "same_ID_native_grasp_transport_and_release_at_active_bag_slot",
       "either_actor_supplies_required_items_to_two_released_input_slots",
-      "human_claims_and_grasps_one_correct_available_item",
+      "human_claims_one_correct_released_table_item",
       "human_reaches_one_final_seated_static_pose",
+      "explicit_same_ID_kinematic_table_to_hand_PackStart_not_contact_reach_proof",
       "verified_same_ID_held_static_work_for_30_native_seconds",
       "actual_item_release_near_active_bag_then_exact_membership_commit",
       "repeat_for_three_required_items",
@@ -350,5 +351,14 @@
     "scope": "Shared by human and robot, scripted reference and future frozen27B. Kinematic visual interaction proxy, not verified contact, force closure or real-world grasp affordance.",
     "unchanged": "Asset scales/rotations, source/work/entrance placements, chair/seat, .12m standing and .08m seated gates, 30s pack/2s finish; packing visual-top target is unchanged.",
     "status": "PROSPECTIVE_CPU_SOURCE_ONLY_NATIVE_PENDING"
+  },
+  "stationary_pack_start_contract": {
+    "profile": "livingroom_v3_r5_semantic_seated_pack_start",
+    "preconditions": "Correct active bag and exact input item are currently released and supported on table10; actor ownership and conservative claims/leases are rechecked immediately before attachment.",
+    "transition": "Navigate the person to the existing chair, attain one final seated pose, then explicitly kinematically attach that exact native item from the table to the human hand. Record actual before/after native positions and displacement. No standing table-pick reach or physical contact success is claimed.",
+    "duration": "Only after actual same-ID grasp ACK and current seated/hand fit: hold for30 measured native seconds; release, exact semantic membership commit, then hide. No claim/timer alone frees the input reservation or hides an item.",
+    "idle": "Remain seated between PackItem/FinishBag or waiting. Restore the first pre-seat standing pose once only when the human actually begins transport. Static sit/stand changes are authored; no transition animation is claimed.",
+    "unchanged": "Normal human transport retains native standing reach gates; seated.08m/static1e-5/pack30s/finish2s and all object/seat/layout positions unchanged.",
+    "native_validation": "PENDING_FOR_R5"
   }
 }

@@ -19,7 +19,7 @@ hands are empty, and no work/input slot, claim or job remains occupied.
 The twelve item source groups and offsets remain those observed in the old
 run08. In particular, the backpack contents still begin on counter_53; moving
 the backpack itself to bedroom table_22 does not silently move its contents.
-The new bag poses are single CPU-authored candidates with native checks pending.
+The bag poses were declared once. All sixteen bag/item source-support checks passed in the recorded reference attempts; complete-workflow validation remains separate.
 
 ## Work flow and choices
 
@@ -30,14 +30,15 @@ input slot or return an unpacked input to its original source. No selected
 private human priority is provided to Spot as an answer.
 
 For packing, the person selects any correct item that has actually arrived and
-been released. The person claims and grasps its exact native ID, reaches one
-final seated pose with the item near the active bag, then holds that static pose
+been released. The person claims the released input, navigates to the chair and attains one final seated pose. An explicitly kinematic PackStart attaches that exact native item from the table to the hand near the bag (actual position change is logged; this does not claim table-pick contact or standing reach). The person then holds that static pose
 for **30 measured native seconds**. Hand/held-item residuals and ownership must
 remain valid during the interval. This is deliberately stationary packing;
 there is no repeated reaching animation during those thirty seconds. Actual
 release near the bag and a correct membership commit are required afterwards.
 Only then may the same item be hidden. A timer or disappearance alone does not
 complete packing.
+
+The person remains seated between consecutive packing/finishing actions or waiting. A static standing restoration occurs only when the person begins a transport action; no sit/stand animation is claimed.
 
 After three items, the person finishes the bag for **two native seconds in
 place**. The finished bag stays released on the same coffee table. There is no
@@ -80,14 +81,12 @@ context, not validation of this workflow.
 
 The one proposed chair uses the unchanged `packing_chair` asset on the east
 side, facing the coffee table. Its original visual seat anchor is reused.
-Its authored height uses a nearby same-house rug observation; floor/support at
-the new chair point, seat/foot/hand fit and entry/exit motion remain unmeasured.
+Its authored height uses a nearby same-house rug observation. Actual seated pelvis, knee, foot-bound and hand checks were recorded during partial reference runs. This is skeleton/visual geometry rather than physical seat contact; a sit/stand transition animation is not implemented.
 The bag slot is on the right of table_10 and the two inputs on its left, allowing
 the old flat suitcase work orientation without overlapping the two input AABBs
 in the CPU layout calculation. Native geometry, clearance and reach still govern.
 
-`definition.json`, `layout.json`, `private/human_policies.json` and
-`checklist.json` have passed 24 combined CPU contracts. Native checks remain pending. No model call has been made for v3. The first native attempt is recorded below. A complete uncut scripted reference, actual acknowledgements
+The current R4 source/data pass29 combined CPU contracts and limited independent source review. Earlier native attempts provide partial transport/packing evidence and preserved failures, not complete-task validation. No model call has been made for v3. A complete uncut scripted reference, actual acknowledgements
 and current-state audit are required before readiness or efficiency claims.
 Subsequent model execution uses the unmodified pretrained Qwen27B; this work
 does not authorize SFT, RL, LoRA or other weight training. Rigid-bag membership
@@ -174,3 +173,21 @@ no extra target-height offset, per-object sweep, fallback, threshold widening,
 layout change or retry of a consumed seed. These are kinematic visual proxies,
 not physical contact or force-closure validation. The new profile still needs
 its own full native reference; prior partial successes do not establish it.
+
+
+## Reference04 and stationary PackStart
+
+Reference04 retained five packing commits and one delivered backpack, but the
+far-input snack cup again failed final standing FK (0.1355m against0.12m).
+The uniform top-grasp change did not solve it; its failed raw evidence and
+seed106010003 remain preserved. It is not a VLM failure or completed task.
+
+R5 removes that additional standing pickup from **PackItem**, consistent with
+the requested stationary packing depiction. Normal transport still uses its
+standing reach checks. PackStart is an explicit kinematic table-to-hand
+attachment after current table/support/ownership checks and final seated fit;
+it logs before/after positions and displacement. It is not a successful contact
+reach. Exact-ID native grasp ACK,30 seconds of measured unchanged seated hold,
+release and exact membership are still required before hiding an item. The
+person stays seated until a transport action requires standing. This new
+profile needs its own native validation; previous partial success is not copied.

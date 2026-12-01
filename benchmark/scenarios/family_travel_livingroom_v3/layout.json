@@ -464,5 +464,14 @@
     "scope": "Shared by human and robot, scripted reference and future frozen27B. Kinematic visual interaction proxy, not verified contact, force closure or real-world grasp affordance.",
     "unchanged": "Asset scales/rotations, source/work/entrance placements, chair/seat, .12m standing and .08m seated gates, 30s pack/2s finish; packing visual-top target is unchanged.",
     "status": "PROSPECTIVE_CPU_SOURCE_ONLY_NATIVE_PENDING"
+  },
+  "stationary_pack_start_contract": {
+    "profile": "livingroom_v3_r5_semantic_seated_pack_start",
+    "preconditions": "Correct active bag and exact input item are currently released and supported on table10; actor ownership and conservative claims/leases are rechecked immediately before attachment.",
+    "transition": "Navigate the person to the existing chair, attain one final seated pose, then explicitly kinematically attach that exact native item from the table to the human hand. Record actual before/after native positions and displacement. No standing table-pick reach or physical contact success is claimed.",
+    "duration": "Only after actual same-ID grasp ACK and current seated/hand fit: hold for30 measured native seconds; release, exact semantic membership commit, then hide. No claim/timer alone frees the input reservation or hides an item.",
+    "idle": "Remain seated between PackItem/FinishBag or waiting. Restore the first pre-seat standing pose once only when the human actually begins transport. Static sit/stand changes are authored; no transition animation is claimed.",
+    "unchanged": "Normal human transport retains native standing reach gates; seated.08m/static1e-5/pack30s/finish2s and all object/seat/layout positions unchanged.",
+    "native_validation": "PENDING_FOR_R5"
   }
 }

@@ -23,6 +23,16 @@ CRC and every member hash passed. Small exact metadata copies are in
 [`docs/evidence/workspace_front_routes_v1/`](evidence/workspace_front_routes_v1/).
 No complete task reference or model performance result is established.
 
+The separate [`v2 source`](../scripts/probe_workspace_front_routes_v2.py)
+records native root, base, joints and grasp state for both frozen actor roles.
+Only the humanoid must provide `offset_transform`; the Spot role records its
+explicit non-applicability. Missing humanoid state still fails closed. Four new
+CPU regressions, Python 3.9 syntax and an independent exact-source review passed.
+The fixed-query geometry and thresholds are unchanged. This is source readiness
+only: v2 has no execution evidence or frozen operator plan in this checkpoint.
+Its small review packet is in
+[`evidence/workspace_front_routes_v2_source/`](evidence/workspace_front_routes_v2_source/).
+
 ## Intended measurement protocol
 
 This child is a diagnostic, not a reference execution or model test.

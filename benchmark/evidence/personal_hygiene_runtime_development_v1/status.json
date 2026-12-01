@@ -4,7 +4,7 @@
   "task": "after_work_hygiene_v1",
   "model_calls": 0,
   "training": false,
-  "full_reference_completed": false,
+  "full_reference_completed": true,
   "source_branch": "codex/personal-hygiene-complete-v1",
   "attempts": [
     {
@@ -127,18 +127,18 @@
       "owned_closed": true,
       "actual_partial": "Three care works passed; floor robot return remained incomplete",
       "minimum_last_trial_maximum_point_error_m": 0.3457656566033878
+    },
+    {
+      "case": "H21",
+      "seed": 107020015,
+      "Env": 1,
+      "ticks": 896,
+      "outcome": "SUPPORTED_MOISTURIZER_PUMP_ARM_ONLY_FK_ERROR",
+      "owned_closed": true,
+      "actual_partial": "Three care works complete; moisturizer pump0samples/7.87cm residual"
     }
   ],
-  "next_reference": {
-    "case": "H21",
-    "seed": 107020015,
-    "status": "CPU_FROZEN_NOT_EXECUTED_WAIT_RESOURCE_OWNER",
-    "plan_sha256": "d93b49fa4b4fdb6bf211d832336cb746f8d079122ef38c9a44738ab2b54d9014",
-    "source_commit": "7108bef",
-    "controls": "One feasible supply-first reference; human performs floor towel cleanup; actual joint limits/goals/objects/public13grammar unchanged",
-    "robot_floor_return_verified": false,
-    "model_evaluation_ready": false
-  },
+  "next_reference": null,
   "retained_limits": [
     "No measured native matrix normalization",
     "Same hand/foot/current-support/identity/terminal gates",
@@ -165,9 +165,9 @@
     "object_pose_or_goal_changed": false
   },
   "CPU_suite": {
-    "run": 569,
+    "run": 570,
     "skipped": 2,
-    "care_subset": 100,
+    "care_subset": 101,
     "status": "PASS"
   },
   "interim_movie": {
@@ -178,5 +178,41 @@
     "all_frames_cpu_decoded": true,
     "full_task_success": false,
     "scope": "Complete recording of failed H18 attempt, not a completed task"
+  },
+  "full_reference_count": 1,
+  "global_native_ready": false,
+  "model_evaluation_ready": false,
+  "completed_reference": {
+    "case": "H22",
+    "seed": 107020016,
+    "source_commit": "5d13daa",
+    "plan_sha256": "7e4ebe1e35703e4e45c2dba11c1141271602b4ff1d6b3b1d9e24b42bb2013c7d",
+    "native_ticks": 1334,
+    "native_seconds": 133.4,
+    "work_ACKs": 4,
+    "phases": 8,
+    "measured_motion_samples": 128,
+    "current_released_tool_supports": 6,
+    "hands_empty": true,
+    "pending_jobs": 0,
+    "claims": 0,
+    "owned_environment_closed": true,
+    "owned_PIDs_absent": true,
+    "model_calls": 0,
+    "reference_policy": "supply_first_human_floor_towel_cleanup_v1",
+    "movie_frames": 1335,
+    "movie_presentation_seconds": 133.5,
+    "movie_sha256": "0862fa89bd66ccd99583716ee10ef52944dd4cea7990e0d29452f58e797e76bf",
+    "media_archive_sha256": "2041cdfc990e3c3432bd1a21fb48e830a4d0a0b1710cf86d7f8f222fb6325dad",
+    "media_archive_files": 143,
+    "media_archive_bytes": 64051735,
+    "CRC_all_SHA_full_CPU_decode": "PASS",
+    "saved_coordinate_and_held_ID_arithmetic": "PASS",
+    "visual_review": "Eight native phase images and final3views reviewed",
+    "remaining_limits": [
+      "Robot floor towel-return primitive unverified; human handles it in this reference",
+      "Visible body overlaps in moisturizer work",
+      "Brush/mouth optical alignment and gaze unbound; no physical/medical-contact proof"
+    ]
   }
 }

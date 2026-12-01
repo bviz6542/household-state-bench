@@ -38,57 +38,52 @@ Completion requires all four work ACKs, the six original native IDs currently
 released on their final supports, empty grasp managers and no pending work,
 transport, claim or interaction lease.
 
-## Native implementation and current evidence
+## Native reference evidence
 
-Transport uses the existing native reach motion, followed by bounded FK to the
-same grip or rigid three-point placement target. Newly authored quaternion
-controls are normalized; measured native evidence is never repaired. A target
-is projected once onto the actor's current connected walking island. Fixed
-fixture corners and eight declared points around the currently observed other
-actor permit walking detours without changing named goals or object poses.
+H22 completed one actual reference with the oral-first adaptive human policy:
+all four work ACKs, eight phases with16measured samples each, six original tool
+IDs released on their current final supports, empty grasp slots, and no pending
+jobs, claims or interaction leases. Its owned environment closed without errors
+and both owned processes exited. There were zero model calls and no training.
 
-Care work uses a floor-anchored standing posture and arm-only gestures. For
-transport, the native spine1–3 chain may bend along with the arm so that a person
-can reach a low towel receiver. The pelvis, legs, base, task targets, seventy-step
-fit budget and original 2.5cm hand gate are retained. The actual pinned URDF
-places the spine above the pelvis, outside both foot branches. Runtime endpoint
-and interval foot checks still apply. This is authored kinematics, not balance,
-contact force or medical cleanliness.
+The unmodified movie contains1335consecutive frames from tick0through1334,
+133.5presentation seconds and133.4measured native seconds. Transport CRC/all
+manifest SHA checks and full CPU video decoding passed. Saved-coordinate motion
+arithmetic and held-ID checks passed; model/native forward computations were
+not rerun. Raw native phase images and the final three views were inspected.
+Media remain external; hashes and attempt records are in
+`benchmark/evidence/personal_hygiene_runtime_development_v1/status.json`.
 
-After all four care blocks, the person first performs any available self-return,
-then physically steps back from the workstation while claimed robot cleanup
-finishes. This adds real walking time and no task credit. It applies to the
-shared human behavior, independent of which private preference is selected.
+This reference supplies tools first and lets the person return the used towel
+to its low receiver. It is one feasible division, not a unique optimal answer.
+The robot floor towel-return primitive remains unverified after preserved FK
+failures. The thirteen-command public grammar is unchanged; model evaluation
+and global native readiness remain false until primitive coverage is resolved.
 
-The preserved H16 attempt completed brushing, washing and drying, then stopped
-on a symmetric walking-access wait. H17 used the new radial path but stopped on
-a low towel placement: arm-only transport refinement left a 13.9cm residual.
-Their raw movies, failures, exact sources and consumed seeds remain immutable.
-H18 passed the low towel placement with a5.1mm residual and same-ID release,
-then stopped because the idle person occupied the next robot approach. H19
-cleared that human access after tool returns; a robot towel placement exhausted
-its single-start FK iteration budget. These runtime failures are not Qwen failures.
+## Motor and visual scope
 
-H20 retains the physical targets, joint limits and2.5cm fit criterion while
-using four declared numerical starts and bounded backtracking. It permits up to
-70updates per start/280total, keeps fitting paused, records every trial and
-restores the actual starting arm/attachment on failure. The executed reach still
-uses8native interpolation intervals. H20 also stopped on the floor robot towel placement; its four starts do not
-prove that primitive feasible or establish the exact failure cause. The installed
-continuous joint uses sentinel limits of+/-1e6. New seed angles are therefore
-limited to a current-centered one-turn span; actual limits and measured
-evidence are unchanged.
+Transport uses the pinned native reach seed and bounded same-target FK. Robot
+fitting has four fixed numerical starts,70updates each at most, bounded
+backtracking and the original2.5cm fit and native joint limits. Huge continuous
+joint sentinel limits are retained as evidence/command limits; numerical seed
+angles use a current-centered one-turn span. Fitting is paused and failures
+restore the actual starting arm and attachment. Executed reaching still uses
+eight native interpolation intervals. There are no object-pose repairs.
 
-The next reference demonstrates one valid supply-first division with human
-floor-towel cleanup. It does not mask model actions or alter the public grammar,
-objects or ultimate goals. The failed robot primitive remains unverified and
-model evaluation remains not ready. A complete reference/video is still pending.
+Walking uses the actor's current connected floor island, fixed fixture corners
+and declared radial detours around the observed other actor. Human tool returns
+include real standing and walking to clear the workstation. Body care keeps its
+floor/base fixed. Supported cleanser/moisturizer pump reaching may bend the
+native three-spine chain; head-relative face/lotion rubbing stays arm-only.
+The pelvis/legs and the existing foot, target and ownership gates are retained.
 
-The latest CPU suite ran569 tests with2 expected skips; the care subset ran100.
-Saved-map PathFinder checks reproduce both blocked H16 routes and verify the
-new clear paths against the recorded fixture and actor clearances. They do not
-construct a Simulator or prove physical contact. Native readiness remains
-false until the complete recorded reference and its visual QA pass.
+These are authored kinematic gestures. Skin/oral contact, fluids, balance and
+forces are not validated. Visual inspection also found overlapping human/Spot
+silhouettes during moisturizer work and brush/mouth/gaze alignment that needs
+further refinement. Completion of this semantic reference does not certify
+those visual or physical properties. Failed attempts and consumed seeds remain
+preserved; they are runtime failures and are not counted as Qwen failures.
 
-Execution uses Pro6000 physical GPU0 under one lifetime kernel flock. All
-reference runs have zero model calls; no training or teacher is involved.
+The current CPU suite ran570tests with2expected skips; the care subset ran101.
+Execution used only Pro6000 physical GPU0 under the shared lifetime kernel lock.
+No reference rerun or new model run is needed to view the saved full movie.

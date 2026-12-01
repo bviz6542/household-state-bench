@@ -1,5 +1,39 @@
 # Exercise v2 execution successor
 
+## Current exercise completion work (December 2, KST)
+
+The dedicated root launcher is `scripts/run_exercise_reference_v5.py`; its
+source/layout revisions are isolated on Pro6000, preserving all old failed runs.
+The original 2.2m barbell, original 505-frame three-repetition resource, four
+props and goal remain unchanged. R13 passed all 169 native motion samples, actual final bar release and one block
+transport. The complete reference remains pending; its later towel placement
+stopped at the unchanged native joint/release gate.
+
+The current authored corrections are:
+
+- separate native navmesh coordinates from actual robot ground coordinates;
+- apply one measured humanoid sole offset using the installed SDK's complete
+  `base @ inverse(offset_transform_base) @ offset` composition, then verify
+  the actual feet and unchanged navmesh base;
+- retain the original source hand path with a native-rest correction that fades
+  to zero at the original shaft anchors;
+- face actual manipulation targets, use bounded native arm FK, explicitly lift
+  held equipment, and check the complete retained bar's sampled carry sweep;
+- use one frozen detour around the occupied lift area; reuse its actually
+  traversed point for linen access, and place the common staging approach at
+  the two public tool targets’ XZ centroid plus 0.6m in X;
+- keep fixed floor measurement anchors independent of those approach points,
+  so changing a walking destination cannot move props to a different height;
+- copy the walking controller’s Matrix4 input, preventing its internal forward
+  update from translating the admitted human path a second time;
+- depict towel reach, raise, wiping, lowering and recovery as separate measured
+  native phases. A released towel stays reserved until the observed completion;
+- archive all same-tick public views separately from the viewer-only progress.
+
+These are authored runtime/visualization changes, not model training or learned
+improvement. Native joint limits, hand/foot/support gates and source geometry
+are not loosened. Pending validation must not be reported as a successful task.
+
 This task-local successor reuses the original 2.2m barbell and unchanged505-frame,
 30fps,16.8s authored3-repetition resource. At native0.1s it applies169 exact
 samples0..504 every3; it does not claim505 executed native frames. Robot supply

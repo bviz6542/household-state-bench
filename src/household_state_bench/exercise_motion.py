@@ -14,6 +14,29 @@ PREREQUISITE_FRAMES = (0, 78, 132, 186, 432, 504)
 CONTROL_DT = .1
 
 
+def empty_hand_targets(initial_native, source_initial, source_current, rotation):
+    """Retain actual native rest hands, replay original empty-hand displacement."""
+    import numpy as np
+    a,b,c=(np.asarray(x,dtype=float) for x in (initial_native,source_initial,source_current))
+    r=np.asarray(rotation,dtype=float)
+    if any(x.shape!=(2,3) or not np.isfinite(x).all() for x in (a,b,c)) or r.shape!=(3,3) or not np.isfinite(r).all() or not np.allclose(r.T@r,np.eye(3),atol=1e-6) or abs(np.linalg.det(r)-1)>1e-6:
+        raise ValueError('Two finite native/source hand positions and proper rotation required')
+    return a+(c-b)@r.T
+
+
+def rest_to_grip_targets(initial_native,source_initial,source_current,source_grips,scene):
+    """Fade rig-specific rest offset to zero at the actual shaft anchors."""
+    import numpy as np
+    native,rest,current,grips=(np.asarray(x,dtype=float) for x in (initial_native,source_initial,source_current,source_grips))
+    if any(x.shape!=(2,3) or not np.isfinite(x).all() for x in (native,rest,current,grips)):
+        raise ValueError('Two finite native/rest/current/grip positions required')
+    rigid_inverse(scene)
+    rest_world=transform_points(scene,rest);current_world=transform_points(scene,current)
+    remaining=np.linalg.norm(current-grips,axis=1);span=np.linalg.norm(rest-grips,axis=1)
+    weight=np.clip(remaining/np.maximum(span,1e-9),0.,1.)
+    return current_world+(native-rest_world)*weight[:,None]
+
+
 def playback_indices():
     """169 uniformly timed samples incl. t=0 and16.8; no discarded interval."""
     return tuple(range(0, 505, 3))
@@ -109,7 +132,7 @@ class NativeDeadliftRetarget:
     changes the source geometry, floor, timeline or solver tolerance.
     """
     def __init__(self, human, timeline, scene_transform, floor_y, urdf_path,
-                 hand_tolerance=.065, feet_tolerance=.045, iterations=35):
+                 hand_tolerance=.065, feet_tolerance=.045, iterations=65):
         import numpy as np
         import magnum as mn
         from .native_family_pose import _named_links, _joint_groups, _link_position, _urdf_visual_boxes
@@ -135,6 +158,7 @@ class NativeDeadliftRetarget:
         self.initial = {name: _link_position(human, self.names[name]) for name in required}
         self.pelvis0 = (self.initial['left_hip'] + self.initial['right_hip'])/2
         self.initial_feet = [self.initial[x].copy() for x in ('left_ankle', 'right_ankle', 'left_foot', 'right_foot')]
+        self.initial_hands = np.asarray([human.ee_transform(i).translation for i in (0,1)],dtype=float)
         self.urdf_geometry = _urdf_visual_boxes(urdf_path)
         self.native_metadata = {'joint_slices': self.groups, 'initial_native_links': {k: v.tolist() for k, v in self.initial.items()},
             'ee_link_names': [human.sim_obj.get_link_name(link) for link in human.params.ee_links],
@@ -173,7 +197,10 @@ class NativeDeadliftRetarget:
             if np.linalg.norm(initial_direction) < 1e-8 or np.linalg.norm(current_direction) < 1e-8:
                 raise ValueError("Degenerate authored body direction")
             targets[name] = targets['pelvis'] + current_direction / np.linalg.norm(current_direction) * length
-        targets['hands'] = transform_points(self.scene, sample['grips']) if sample['held'] or sample['phase'] in ('grip', 'release') else None
+        grip_phase=sample['held'] or sample['phase'] in ('grip','release')
+        targets['hands'] = (transform_points(self.scene,sample['grips']) if grip_phase else
+            rest_to_grip_targets(self.initial_hands,[self.source0[n] for n in ('left_hand','right_hand')],
+                [p[n] for n in ('left_hand','right_hand')],sample['grips'],self.scene))
         return targets
 
     def fit(self, index, *, strict=True):
@@ -188,12 +215,12 @@ class NativeDeadliftRetarget:
         def measured():
             feet = [_link_position(self.human, self.names[x]) for x in ('left_ankle', 'right_ankle', 'left_foot', 'right_foot')]
             body = [_link_position(self.human, self.names[x]) for x in ('left_knee', 'right_knee', 'spine3', 'neck', 'head')]
-            values = [np.asarray(feet).reshape(-1)*3., np.asarray(body).reshape(-1)*.35]
+            values = [np.asarray(feet).reshape(-1)*3., np.asarray(body).reshape(-1)*.65]
             if targets['hands'] is not None:
                 values.append(np.asarray([self.human.ee_transform(i).translation for i in (0, 1)]).reshape(-1)*4.)
             return np.concatenate(values)
         desired = [np.asarray(self.initial_feet).reshape(-1)*3.,
-                   np.asarray([targets[x] for x in ('left_knee', 'right_knee', 'spine3', 'neck', 'head')]).reshape(-1)*.35]
+                   np.asarray([targets[x] for x in ('left_knee', 'right_knee', 'spine3', 'neck', 'head')]).reshape(-1)*.65]
         if targets['hands'] is not None: desired.append(targets['hands'].reshape(-1)*4.)
         fit = _solve_fk(self, self.groups, measured, np.concatenate(desired), iterations=self.iterations, tolerance=.015)
         quaternions = np.asarray(self.joints).reshape(-1, 4)
@@ -216,7 +243,8 @@ class NativeDeadliftRetarget:
                'actual_hands_world': hands.tolist(), 'target_grips_world': None if targets['hands'] is None else targets['hands'].tolist(),
                'foot_anchor_max_drift_m': foot_drift, 'foot_visual_min_y': min_sole, 'floor_y': self.floor_y,
                'body_target_errors_m': body_errors, 'native_pose_verified': bool(hands_ok and feet_ok and max(body_errors.values()) <= .18),
-               'feet_verified': bool(feet_ok), 'bilateral_grip_verified': bool(hands_ok and len(hand_errors) == 2),
+               'feet_verified': bool(feet_ok), 'bilateral_grip_verified': bool(hands_ok and len(hand_errors) == 2 and (sample['held'] or sample['phase'] in ('grip','release'))),
+               'hands_target_profile': 'EXACT_AUTHORED_BAR_GRIPS' if sample['held'] or sample['phase'] in ('grip','release') else 'ORIGINAL_HAND_PATH_NATIVE_REST_OFFSET_FADES_TO_SHAFT',
                'solver': fit, 'native_joint_positions': list(self.joints), 'root_matrix_columns': [list(x) for x in self.base],
                'kinematic_authored_not_mocap': True, 'force_balance_or_dual_physical_contact_validated': False}
         self.history.append(row)

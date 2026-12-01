@@ -43,7 +43,7 @@ def validate_layout_v2(layout):
     keys = {'schema_version', 'scene_id', 'scene_transform_rows', 'floor_y', 'actor_starts',
             'human_lift', 'human_next', 'robot_approaches', 'object_initials', 'destinations',
             'lift_region_xz', 'overhead', 'grip_anchors_mesh', 'support_ids'}
-    if not isinstance(layout, dict) or set(layout) != keys or layout['scene_id'] != '102817140':
+    if not isinstance(layout, dict) or not keys <= set(layout) <= keys|{'robot_safety_waypoint','floor_measurement_points'} or layout['scene_id'] != '102817140':
         raise ValueError('Explicit authored exercise v2 layout schema/known house required')
     rigid_inverse(layout['scene_transform_rows'])
     def xyz(value):
@@ -62,6 +62,10 @@ def validate_layout_v2(layout):
     for name in ('human_lift', 'human_next'):
         xyz(layout[name]['position'])
         if not math.isfinite(layout[name]['yaw']): raise ValueError('Finite work yaw required')
+    if 'robot_safety_waypoint' in layout:xyz(layout['robot_safety_waypoint'])
+    if 'floor_measurement_points' in layout:
+        if set(layout['floor_measurement_points'])!=set(layout['robot_approaches']):raise ValueError('Exact floor anchor for each zone required')
+        for point in layout['floor_measurement_points'].values():xyz(point)
     for row in layout['object_initials'].values(): pose(row)
     if set(layout['object_initials']) != {'barbell', 'yoga_block', 'hand_towel', 'yoga_mat'}:
         raise ValueError('Four exact initial object poses required')
@@ -134,6 +138,13 @@ class ExerciseWorldV2:
         self.env, _, _ = initialize_native_scene(self.runtime, dataset, episode_id, int(seed), self.out,
                                                   initialization_audit=self.init_audit)
         self.sim = self.env.sim; self.rom = self.sim.get_rigid_object_manager()
+        # Retain the actual already-built native map for CPU-only diagnosis;
+        # neither rebuild geometry nor select an alternate live route here.
+        navfile=self.out/'actual_native_navmesh.navmesh'
+        saved=self.sim.pathfinder.save_nav_mesh(str(navfile))
+        if not saved or not navfile.is_file():raise RuntimeError('Could not preserve actual native navigation map')
+        self.write('native_navmesh_snapshot.json',dict(path=navfile.name,sha256=sha(navfile),
+            geometry_or_settings_changed=False,scope='Already built map; no route/target search'))
         self.capture_native = capture_native_views
         self.items, self.frames, self.template_metadata, self.frame_diagnostics = {}, {}, {}, {}
         self.bind_declared_floor_once()
@@ -164,6 +175,20 @@ class ExerciseWorldV2:
         for uid, name in ((0,'robot'), (1,'human')):
             actor = self.actor(uid); row = self.layout['actor_starts'][name]
             actor.base_rot, actor.base_pos = float(row['yaw']), mn.Vector3(row['position']); actor.update()
+            if uid==0:
+                nav=np.asarray(self.sim.pathfinder.snap_point(mn.Vector3(row['position'])),dtype=float)
+                if not np.isfinite(nav).all() or np.linalg.norm(nav-np.asarray(row['position']))>.08:
+                    raise RuntimeError('Initial robot navmesh frame cannot be bound')
+                floor=float(self.floor_heights['equipment_storage'])
+                self.robot_navmesh_floor_delta=float(nav[1]-floor)
+                if abs(self.robot_navmesh_floor_delta)>.5:raise RuntimeError('Robot navmesh/ground frame offset exceeds declared bound')
+                root_before=np.asarray(actor.sim_obj.transformation).tolist()
+                actor.base_pos=mn.Vector3(float(nav[0]),floor,float(nav[2]));actor.update()
+                self.write('robot_navmesh_ground_frame.json',dict(navmesh_point=nav.tolist(),measured_native_floor_y=floor,
+                    navmesh_minus_physical_ground_y=self.robot_navmesh_floor_delta,actual_native_base_pos=list(actor.base_pos),
+                    original_root_transform=root_before,grounded_root_transform=np.asarray(actor.sim_obj.transformation).tolist(),
+                    original_native_base_offset=list(actor.params.base_offset),joint_or_URDF_geometry_changed=False,
+                    convention='Native base_pos is physical ground; routes remain native navmesh coordinates; fixed Y mapping only'))
         self.walk = HumanoidRearrangeController(self.runtime['humanoid_motion'])
         self.stand()
         self.capture_native = capture_native_views
@@ -194,7 +219,7 @@ class ExerciseWorldV2:
                             if name in ('habitat_sim', 'habitat_sim._ext.habitat_sim_bindings')},
                         hardcoded_stage_id=False, FRAME_BOUND=False, anchor_ready=False)
         self.write('stage_identity.json', identity)
-        zones = self.layout['robot_approaches']; rows = {}; heights = {}; stage_heights = []
+        zones = self.layout.get('floor_measurement_points',self.layout['robot_approaches']); rows = {}; heights = {}; stage_heights = []
         own = set()
         for uid in (0, 1):
             actor = self.actor(uid).sim_obj
@@ -330,7 +355,45 @@ class ExerciseWorldV2:
     def stand(self):
         actor=self.actor(1); base=self.mn.Matrix4(actor.base_transformation)
         self.walk.reset(base); self.walk.calculate_stop_pose()
-        actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update()
+        calibrating=not hasattr(self,'human_render_floor_delta')
+        if calibrating:
+            from .native_family_pose import _named_links,_urdf_visual_boxes,_feet_geometry
+            actor.set_joint_transform(list(self.walk.joint_pose),self.walk.obj_transform_offset,base);actor.update()
+            geometry=_feet_geometry(actor,_named_links(actor),_urdf_visual_boxes(self.runtime['humanoid_urdf']))
+            sole=min(float(row['min_world'][1]) for row in geometry)
+            desired=float(self.floor_heights['lift_zone'])+.003
+            self.human_render_floor_delta=desired-sole
+            if not math.isfinite(self.human_render_floor_delta) or abs(self.human_render_floor_delta)>.40:
+                raise RuntimeError('Initial native standing sole convention exceeds one bounded calibration')
+            self.write('human_floor_convention.json',dict(profile='ONE_INITIAL_NATIVE_URDF_SOLE_TO_MEASURED_LIFT_FLOOR',
+                original_geometry=geometry,original_lowest_visual_y=sole,desired_lowest_visual_y=desired,
+                measured_floor_y=self.floor_heights['lift_zone'],world_vertical_offset=self.human_render_floor_delta,
+                navmesh_base_position_unchanged=True,per_frame_recalibration=False,physical_contact_validated=False))
+        self.apply_human_motion(list(self.walk.joint_pose),self.walk.obj_transform_offset,base)
+        if calibrating:
+            after=_feet_geometry(actor,_named_links(actor),_urdf_visual_boxes(self.runtime['humanoid_urdf']))
+            actual=min(float(row['min_world'][1]) for row in after)
+            errors=[]
+            for a,b in zip(geometry,after):
+                for field in ('min_world','max_world'):
+                    expected=self.np.asarray(a[field])+self.np.asarray([0.,self.human_render_floor_delta,0.])
+                    errors.append(float(self.np.max(self.np.abs(self.np.asarray(b[field])-expected))))
+            accepted=abs(actual-desired)<=1e-5 and max(errors)<=1e-5
+            self.write('human_floor_calibration_actual.json',dict(actual_geometry=after,actual_min_y=actual,
+                expected_min_y=desired,world_shift_max_error=max(errors),accepted=accepted,
+                installed_composition='root = base @ inverse(offset_transform_base) @ offset',
+                threshold_unchanged=True,physical_contact_validated=False))
+            if not accepted:raise RuntimeError('One initial world-vertical floor convention was not actually applied')
+
+    def apply_human_motion(self,joints,offset,base):
+        """Apply one fixed world-vertical render offset, keeping navmesh base."""
+        actor=self.actor(1);base=self.mn.Matrix4(base)
+        shift=self.mn.Matrix4.translation(self.mn.Vector3(0.,self.human_render_floor_delta,0.))
+        rig_base=base@actor.offset_transform_base.inverted()
+        corrected=rig_base.inverted()@shift@rig_base@offset
+        actor.set_joint_transform(list(joints),corrected,base);actor.update()
+        error=float(self.np.max(self.np.abs(self.np.asarray(actor.base_transformation)-self.np.asarray(base))))
+        if not math.isfinite(error) or error>1e-5:raise RuntimeError('Render-floor convention changed navmesh base')
 
     def step(self):
         before=float(self.sim.get_world_time());self.sim.step_physics(self.dt)

@@ -6,10 +6,14 @@ kinematic animation, not captured mocap. Native retargeting preserves that time
 axis and measured body/hand/foot deviations on the actual humanoid; it does not
 copy21XYZ markers into native quaternion slots or resize anatomy/equipment.
 
-The implemented CPU contract and explicit native driver are new. **No exercise
-native layout, six-pose prerequisite, grasp, transport, complete reference or
-video has yet passed.** `native_ready` remains false. CPU tests and successful
+The implemented CPU contract and explicit native driver are new. **R13 validated all 169 declared native samples of the original three-repetition
+deadlift and the first actual block transport. Complete towel delivery, next work
+and final cleanup remain unvalidated.** `native_ready` remains false. CPU tests and successful
 references from other tasks do not supply that missing evidence.
+
+The current root-operated entry point and measured ground/frame corrections are
+documented in [exercise_reference_v2.md](exercise_reference_v2.md). Older launch
+interfaces below are retained as development history.
 
 ## Intended flow
 

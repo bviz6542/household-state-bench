@@ -45,6 +45,16 @@ class FloorCoverV4(unittest.TestCase):
             self.assertEqual(w.layout['robot_approaches'][key][::2],before['robot_approaches'][key][::2])
         self.assertEqual(records[-1][1]['per_zone_floor_y']['lift_zone'],.0002)
 
+    def test_new_robot_approach_does_not_reauthor_the_prop_support_plane(self):
+        w,calls,records=self.fixture();before=copy.deepcopy(w.layout)
+        w.layout['floor_measurement_points']=copy.deepcopy(w.layout['robot_approaches'])
+        w.layout['robot_approaches']['next_station']=[-4.2,.18,-2.3]
+        w.bind_declared_floor_once()
+        self.assertEqual(calls[1][0][::2],before['robot_approaches']['next_station'][::2])
+        self.assertEqual(w.layout['robot_approaches']['next_station'][::2],[-4.2,-2.3])
+        self.assertAlmostEqual(w.layout['object_initials']['yoga_mat']['position'][1],.026180625)
+        self.assertAlmostEqual(w.layout['destinations']['next_station']['hand_towel']['position'][1],.032180625)
+
     def test_unrelated_or_dynamic_object_at_next_zone_is_not_a_floor_cover(self):
         for kwargs in ({'handle':'unrelated_rug_:0000'},{'motion':'DYNAMIC'}):
             w,calls,records=self.fixture(**kwargs)

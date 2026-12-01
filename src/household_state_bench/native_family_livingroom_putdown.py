@@ -9,8 +9,77 @@ import math
 from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01,_rigid_matrix,_matrix_quaternion,_quaternion_matrix
 from .family_livingroom_config import FACE_SECONDS,HUMAN_PUTDOWN_RETRACT_SECONDS,TRANSPORT_PUTDOWN_SECONDS
 
-PROFILE='R13_FIXED_NINE_FACE_PATH_FOOT_ENVELOPE_TABLE_PUTDOWN'
+PROFILE='R14_SINGLE_SPATIAL_RIGID_FK_TABLE_PUTDOWN'
 WALK_PROFILE='R12_ABSOLUTE_AUTHORED_HUMAN_WALK_CONTROLS_NOT_MEASUREMENT_NORMALIZATION'
+
+
+def rotation_log(np,rotation):
+    """Principal SO(3) logarithm, finite at identity and at pi, no pose repair."""
+    matrix=np.eye(4);r=np.asarray(rotation,dtype=float)
+    if r.shape!=(3,3):raise ValueError('Finite proper3x3 rotation required')
+    matrix[:3,:3]=r;rows=_rigid_matrix(matrix.tolist(),'rotation log input');q=np.asarray(_matrix_quaternion(rows),dtype=float)
+    if q[3]<0:q=-q
+    if abs(float(q[3]))<=1e-12 and q[int(np.argmax(np.abs(q[:3])))]<0:q=-q
+    size=float(np.linalg.norm(q[:3]))
+    if size<1e-12:return 2.*q[:3]
+    return q[:3]*(2.*math.atan2(size,max(0.,float(q[3])))/size)
+
+
+def held_rigid_error(np,actual,target):
+    """Fixed acceptance units:8mm translation and2degree rotation, not a lever."""
+    a=np.asarray(_rigid_matrix(np.asarray(actual,dtype=float).tolist(),'actual held transform'));b=np.asarray(_rigid_matrix(np.asarray(target,dtype=float).tolist(),'held target'))
+    translation=b[:3,3]-a[:3,3];angle=rotation_log(np,b[:3,:3]@a[:3,:3].T)
+    residual=np.r_[translation/.008,angle/math.radians(2.)]
+    markers=np.asarray([[0.,0.,0.],[.08,0.,0.],[0.,.08,0.]])
+    point_error=((b[:3,:3]@markers.T).T+b[:3,3])-((a[:3,:3]@markers.T).T+a[:3,3])
+    marker=float(np.max(np.linalg.norm(point_error,axis=1)));trace_angle=math.acos(max(-1.,min(1.,(float(np.trace(a[:3,:3].T@b[:3,:3]))-1.)/2.)))
+    return residual,dict(translation_error_m=float(np.linalg.norm(translation)),rotation_error_radians=float(np.linalg.norm(angle)),
+        marker_error_m=marker,independent_trace_angle_radians=trace_angle,scaled_error=float(np.linalg.norm(residual)),
+        held_endpoint_verified=marker<=.008 and trace_angle<=math.radians(2.))
+
+
+def solve_held_rigid_fk(pose,groups,measure,target,*,iterations=80):
+    """One bounded spatial6D DLS fit; fixed seed/root/groups and no alternatives.
+
+    Rotation Jacobian uses small candidate-to-current SO(3) displacement, so a
+    target near pi cannot flip its finite-difference branch. Existing damping,
+    finite-difference epsilon, joint step cap and line fractions are retained.
+    """
+    from .native_family_pose import _q_increment
+    w,np=pose.w,pose.w.np;target=np.asarray(target,dtype=float);_rigid_matrix(target.tolist(),'held target')
+    if type(iterations) is not int or not 0<iterations<=80:raise ValueError('Fixed maximum80 rigid FK iterations required')
+    joints=np.asarray(pose.joints,dtype=float).copy();history=[];reason='ITERATION_BUDGET';epsilon,damping=.008,.035
+    if joints.ndim!=1 or not joints.size or joints.size%4 or not np.isfinite(joints).all() or np.any(np.abs(np.linalg.norm(joints.reshape(-1,4),axis=1)-1.)>1e-5):raise ValueError('Finite actual spherical native FK joint state required')
+    starts=[g['start'] for g in groups]
+    if not starts or len(set(starts))!=len(starts) or any(type(s) is not int or s<0 or s%4 or s+4>len(joints) for s in starts) or any(g['count']!=4 for g in groups):raise ValueError('Declared unique actual spherical FK groups required')
+    variables=[(start,axis) for start in starts for axis in range(3)]
+    for index in range(iterations):
+        pose.joints=joints.tolist();pose.apply();actual=np.asarray(measure(),dtype=float);error,metrics=held_rigid_error(np,actual,target)
+        history.append(metrics);w.append_evidence('held_rigid_fk_iterations.jsonl',dict(iteration=index,tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),
+            method='SPATIAL_6D_DLS_ACCEPTANCE_UNITS',translation_scale_m=.008,rotation_scale_radians=math.radians(2.),metrics=metrics,
+            current_held_EE_attachment_transform=actual.tolist(),target_transform=target.tolist(),root_or_target_candidates=0))
+        if metrics['held_endpoint_verified']:reason='HELD_ENDPOINT_ACCEPTED';break
+        columns=[]
+        for start,axis in variables:
+            candidate=joints.copy();candidate[start:start+4]=_q_increment(candidate[start:start+4],axis,epsilon)
+            pose.joints=candidate.tolist();pose.apply();sample=np.asarray(measure(),dtype=float);_rigid_matrix(sample.tolist(),'FK differential sample')
+            columns.append(np.r_[(sample[:3,3]-actual[:3,3])/(epsilon*.008),rotation_log(np,sample[:3,:3]@actual[:3,:3].T)/(epsilon*math.radians(2.))])
+        pose.joints=joints.tolist();pose.apply();jac=np.stack(columns,axis=1)
+        step=jac.T@np.linalg.solve(jac@jac.T+np.eye(6)*damping*damping,error)
+        if not np.isfinite(step).all():raise RuntimeError('Nonfinite rigid FK joint step')
+        largest=max(float(np.linalg.norm(step[i:i+3])) for i in range(0,len(step),3))
+        if largest>.22:step*=.22/largest
+        accepted=False
+        for fraction in (1.,.5,.25,.1):
+            candidate=joints.copy()
+            for (start,axis),amount in zip(variables,step*fraction):candidate[start:start+4]=_q_increment(candidate[start:start+4],axis,float(amount))
+            pose.joints=candidate.tolist();pose.apply();trial,trial_metrics=held_rigid_error(np,np.asarray(measure(),dtype=float),target)
+            if float(np.linalg.norm(trial))<metrics['scaled_error']-1e-7:joints,accepted=candidate,True;break
+        if not accepted:reason='NO_DESCENT_FIXED_LINE_FRACTIONS';break
+    pose.joints=joints.tolist();pose.apply();_,final=held_rigid_error(np,np.asarray(measure(),dtype=float),target)
+    return dict(method='SINGLE_SEED_SPATIAL_6D_DLS_ACCEPTANCE_UNITS',joint_names=[g['name'] for g in groups],iterations=len(history),max_iterations=iterations,
+        stop_reason=reason,initial_metrics=history[0],final_metrics=final,epsilon_radians=epsilon,damping=damping,max_joint_step_radians=.22,
+        fixed_line_fractions=[1.,.5,.25,.1],translation_scale_m=.008,rotation_scale_radians=math.radians(2.))
 
 
 def foot_minima(feet):
@@ -260,12 +329,10 @@ class HumanHeldTablePutdown:
         w.items[self.key].transformation=native_matrix(w.mn,actual.tolist())
 
     def _plan_lower(self):
-        from .native_family_pose import _joint_groups,_arm_groups,_solve_fk,_feet_geometry,_urdf_visual_boxes
+        from .native_family_pose import _joint_groups,_arm_groups,_feet_geometry,_urdf_visual_boxes
         w,np=self.w,self.w.np;controller=w.walk;clock=float(w.sim.get_world_time());before=self._state()
         saved=self._controller_snapshot()
         pose=_JointPose(w,self.human);target_EE=self.target@np.linalg.inv(self.attachment);original_root=np.asarray(self.human.sim_obj.transformation).copy()
-        markers=np.asarray([[0.,0.,0.],[.08,0.,0.],[0.,.08,0.]])
-        def points(matrix):return ((matrix[:3,:3]@markers.T).T+matrix[:3,3]).reshape(-1)
         face_body=body_forward_measurement(w,self.human,self.names);toward=self.target[:3,3]-self.anchor;toward[1]=0.;toward/=np.linalg.norm(toward)
         self.toward=toward;self.face_lean=math.atan2(float(np.dot(face_body['torso_up_world'],toward)),float(face_body['torso_up_world'][1]))
         try:
@@ -280,10 +347,9 @@ class HumanHeldTablePutdown:
             self._row('ONE_NATIVE_JOINT_SEED_ROOT_PRESERVED',original=before,original_root_transform=original_root.tolist(),
                 sdk_controller_output_not_applied=sdk_seed,applied_native_joint_seed=seed,actual_seed_root_transform=seed_root.tolist(),root_error=root_error,seed_audit=seed_audit)
             if not math.isfinite(root_error) or root_error>1e-5:raise RuntimeError('Native joint seed changed the already faced root frame')
-            target=points(self.target)
-            # The actual held rigid-object target is the sole FK objective.
-            # Actual bend/facing/feet/root remain independent acceptance gates.
-            fit=_solve_fk(pose,groups,lambda:points(np.asarray(self.human.ee_transform(0))@self.attachment),target,iterations=80,tolerance=.003)
+            # One actual held spatial6D target; root/feet/facing/bend remain
+            # unchanged independent gates, including the original3markers.
+            fit=solve_held_rigid_fk(pose,groups,lambda:np.asarray(self.human.ee_transform(0))@self.attachment,self.target,iterations=80)
             self.follow_held();end=self._state();actual=np.asarray(w.items[self.key].transformation)
             body=body_forward_measurement(w,self.human,self.names);lean=math.atan2(float(np.dot(body['torso_up_world'],toward)),float(body['torso_up_world'][1]));bend=lean-self.face_lean
             endpoint=endpoint_measurement(np,actual,self.target,lean,self.face_lean)

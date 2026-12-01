@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 
 from household_state_bench.native_family_livingroom_putdown import (
-    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed,authored_walk_controls,proper_transform_metrics,face_path_foot_envelope)
+    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed,authored_walk_controls,proper_transform_metrics,face_path_foot_envelope,rotation_log,held_rigid_error,solve_held_rigid_fk)
 from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,native_pose_snapshot
 
 
@@ -20,6 +20,39 @@ def transform(axis,angle,translation):
 
 
 class PutdownBoundaries(unittest.TestCase):
+    def test_r14_rotation_log_identity_small_and_pi_are_finite_signed_and_proper_only(self):
+        axis=np.asarray([1.,-2.,3.]);axis/=np.linalg.norm(axis)
+        for angle in (0.,1e-9,.4,math.pi-1e-8,math.pi):
+            matrix=transform(axis,angle,[0,0,0])[:3,:3];value=rotation_log(np,matrix)
+            self.assertTrue(np.isfinite(value).all());self.assertAlmostEqual(np.linalg.norm(value),angle,places=7)
+            if 1e-8<angle<math.pi-1e-10:np.testing.assert_allclose(value,axis*angle,atol=1e-7)
+        for invalid in (np.eye(3)*1.01,np.full((3,3),float('nan')),np.diag([-1.,1.,1.])):
+            with self.assertRaises(ValueError):rotation_log(np,invalid)
+
+    def test_r14_single_fixed_spatial_solver_converges_coupled_pose_near_pi_without_touching_other_joint(self):
+        from household_state_bench.family_livingroom_motion import _quaternion_matrix
+        axis=np.asarray([1.,2.,-1.]);axis/=np.linalg.norm(axis);angle=math.pi-1e-7
+        groups=[dict(name='translation_coupled_joint',start=0,count=4),dict(name='orientation_joint',start=4,count=4)]
+        for sign in (1.,-1.):
+            q=np.r_[axis*math.sin(angle/2),math.cos(angle/2)]*sign;rows=[]
+            pose=NS(joints=[0.,0.,0.,1.]+q.tolist()+[0.,0.,0.,1.],apply=lambda:None,
+                w=NS(np=np,tick=0,sim=NS(get_world_time=lambda:0.),append_evidence=lambda name,row:rows.append(row)))
+            def measure():
+                matrix=np.eye(4);matrix[:3,:3]=np.asarray(_quaternion_matrix(pose.joints[:4]))[:3,:3]@np.asarray(_quaternion_matrix(pose.joints[4:8]))[:3,:3]
+                matrix[:3,3]=np.asarray([.1,.6,-.2])+.3*np.asarray(pose.joints[:3]);return matrix
+            target=transform([0,1,0],0.,[.145,.57,-.14]);fit=solve_held_rigid_fk(pose,groups,measure,target,iterations=80)
+            self.assertTrue(fit['final_metrics']['held_endpoint_verified']);self.assertLessEqual(fit['iterations'],80)
+            self.assertEqual(pose.joints[8:],[0.,0.,0.,1.]);self.assertGreater(fit['initial_metrics']['rotation_error_radians'],3.14)
+            self.assertTrue(endpoint_measurement(np,measure(),target,.15,0.)['accepted']);self.assertTrue(rows)
+
+    def test_r14_singular_pose_stops_without_descent_and_nonfinite_readback_cannot_pass(self):
+        rows=[];pose=NS(joints=[0.,0.,0.,1.],apply=lambda:None,w=NS(np=np,tick=0,sim=NS(get_world_time=lambda:0.),append_evidence=lambda name,row:rows.append(row)))
+        groups=[dict(name='singular_joint',start=0,count=4)];target=transform([0,1,0],math.pi,[.1,0,0])
+        fit=solve_held_rigid_fk(pose,groups,lambda:np.eye(4),target,iterations=80)
+        self.assertEqual(fit['stop_reason'],'NO_DESCENT_FIXED_LINE_FRACTIONS');self.assertEqual(fit['iterations'],1);self.assertFalse(fit['final_metrics']['held_endpoint_verified'])
+        invalid=np.eye(4);invalid[0,0]=float('nan')
+        with self.assertRaises(ValueError):solve_held_rigid_fk(pose,groups,lambda:invalid,target,iterations=80)
+
     def test_r13_nonlinear_face_path_envelope_keeps_floor_and_relative_margins_and_logs_branch(self):
         def feet(left,right):return [dict(link=side+'_foot',min_world=[0.,y,0.]) for side,y in (('left',left),('right',right))]
         samples=[feet(.20+.07*math.sin(math.pi*i/8),.18+.05*math.sin(math.pi*i/8)) for i in range(9)]
@@ -114,20 +147,17 @@ class PutdownBoundaries(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'actual native readback/proper-frame'):ref.move(1,[np.asarray([.3,0.,0.])])
         self.assertEqual(walk.walk_mocap_frame,1);self.assertFalse(rows[-1]['control_readback_comparison']['static_hold_verified'])
 
-    def test_r11_actual_solver_objective_is_only_held_rigid_markers_and_keeps_endpoint_gates(self):
+    def test_current_rigid_solver_uses_exact_held_transform_without_neck_and_keeps_marker_gate(self):
         source=Path(__file__).resolve().parents[1]/'src/household_state_bench/native_family_livingroom_putdown.py'
         tree=ast.parse(source.read_text(encoding='utf-8'),feature_version=(3,9));plan=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_plan_lower')
-        solver=next(n for n in ast.walk(plan) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='_solve_fk')
-        point_function=next(n for n in plan.body if isinstance(n,ast.FunctionDef) and n.name=='points')
-        env=dict(np=np,markers=np.asarray([[0.,0.,0.],[.08,0.,0.],[0.,.08,0.]]))
-        exec(compile(ast.Module(body=[point_function],type_ignores=[]),'<actual source point objective>','exec'),env)
+        solver=next(n for n in ast.walk(plan) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='solve_held_rigid_fk')
+        env=dict(np=np)
         current=[transform([0,1,0],.4,[.2,.5,-.1])];attachment=transform([1,0,0],.2,[0.,-.03,.04]);target=current[0]@attachment
         obj=NS(human=NS(ee_transform=lambda index:current[0]),attachment=attachment,target=target);env['self']=obj
         measure=eval(compile(ast.Expression(solver.args[2]),'<actual source solver lambda>','eval'),env)
-        target_assign=next(n for n in ast.walk(plan) if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='target')
-        desired=eval(compile(ast.Expression(target_assign.value),'<actual source target>','eval'),env)
-        self.assertEqual(measure().shape,(9,));np.testing.assert_allclose(measure(),desired)
-        self.assertNotIn('neck',ast.unparse(solver.args[2]));self.assertNotIn('neck',ast.unparse(target_assign.value))
+        desired=eval(compile(ast.Expression(solver.args[3]),'<actual source target>','eval'),env)
+        self.assertEqual(measure().shape,(4,4));np.testing.assert_allclose(measure(),desired)
+        self.assertNotIn('neck',ast.unparse(solver.args[2]));self.assertEqual(ast.unparse(solver.args[3]),'self.target')
         current[0]=transform([0,1,0],.4+math.radians(3),[.211,.5,-.1])
         self.assertGreater(np.linalg.norm(measure()-desired),.008)
         actual=current[0]@attachment;gate=endpoint_measurement(np,actual,target,.15,0.)
@@ -276,7 +306,7 @@ class PutdownBoundaries(unittest.TestCase):
         path=Path(__file__).resolve().parents[1]/'src/household_state_bench/native_family_livingroom_putdown.py';tree=ast.parse(path.read_text(encoding='utf-8'),feature_version=(3,9))
         plan=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_plan_lower')
         calls=[n.func.attr if isinstance(n.func,ast.Attribute) else n.func.id if isinstance(n.func,ast.Name) else '' for n in ast.walk(plan) if isinstance(n,ast.Call)]
-        self.assertEqual(calls.count('calculate_reach_pose'),1);self.assertEqual(calls.count('_solve_fk'),1)
+        self.assertEqual(calls.count('calculate_reach_pose'),1);self.assertEqual(calls.count('solve_held_rigid_fk'),1);self.assertNotIn('_solve_fk',calls)
         self.assertNotIn('base_rot',ast.unparse(next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_plan_face')))
         self.assertFalse(any(isinstance(n,(ast.Import,ast.ImportFrom)) and any(x.name.split('.')[0] in ('habitat_sim','habitat','magnum') for x in n.names) for n in tree.body))
 

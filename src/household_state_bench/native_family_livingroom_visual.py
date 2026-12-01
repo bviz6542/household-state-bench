@@ -19,6 +19,35 @@ AIR_CLEARANCE_M=.12
 MOTION_TOLERANCE=1e-5
 
 
+def apply_left_mild_curl(pose):
+    """Actuate one authored finger profile; preserve the rest of native pose."""
+    from .family_livingroom_hand import with_left_slight_curl,audit_left_slight_curl,LEFT_FINGER_NAMES
+    from .native_family_livingroom import native_pose_snapshot,compare_native_pose
+    w,np=pose.world,pose.world.np;clock=float(w.sim.get_world_time())
+    before=native_pose_snapshot(pose.human)
+    ee_before=[np.asarray(pose.human.ee_transform(i).translation,dtype=float).copy() for i in (0,1)]
+    pose.joints=with_left_slight_curl(pose.joints,before['joint_groups']);pose.apply()
+    after=native_pose_snapshot(pose.human)
+    curl=audit_left_slight_curl(after['joints'],after['joint_groups'],before['joints'])
+    masked=deepcopy(after)
+    for group in after['joint_groups']:
+        if group['name'] in LEFT_FINGER_NAMES:
+            start,count=group['start'],group['count'];masked['joints'][start:start+count]=before['joints'][start:start+count]
+    outside=compare_native_pose(before,masked)
+    ee_after=[np.asarray(pose.human.ee_transform(i).translation,dtype=float) for i in (0,1)]
+    ee_valid=all(v.shape==(3,) and np.isfinite(v).all() for v in ee_before+ee_after)
+    ee_error=[float(np.linalg.norm(ee_after[i]-ee_before[i])) if ee_valid else None for i in (0,1)]
+    accepted=bool(curl['accepted'] and outside['static_hold_verified'] and ee_valid
+        and all(e is not None and math.isfinite(e) and e<=MOTION_TOLERANCE for e in ee_error) and float(w.sim.get_world_time())==clock)
+    row=dict(stage='LEFT15_SLIGHT_CURL_ACTUAL_READBACK',bag=pose.bag,tick=w.tick,native_time_seconds=clock,
+        curl_audit=curl,outside_finger_pose_comparison=outside,EE_origins_valid=ee_valid,EE_origin_errors_m=ee_error,
+        actual_before=before,actual_after=after,accepted=accepted,physical_grasp_contact_validated=False)
+    w.append_evidence('visual_pose_construction.jsonl',row)
+    if not accepted:raise RuntimeError('Left mild finger curl changed nonfinger pose or EE origins')
+    pose.left_curl_required=True
+    return row
+
+
 def smooth_fraction(alpha):
     x=float(alpha)
     if not math.isfinite(x) or not 0.<=x<=1.:raise ValueError('Finite unit motion fraction required')
@@ -148,7 +177,13 @@ class VisualSeatedPose(SeatedPose):
         row.update(profile=PROFILE,gaze=gaze,right_hand_rim_target_world=self.targets['rim'],left_hand_target_world=self.hand_targets[0].tolist(),
             authored_rim_proxy_not_contact=True,motion_alpha=self.alpha)
         row['support_hand_at_bag_verified']=row['hand_target_errors_m'][1]<=.08
-        row['packing_work_pose_fit']=bool(row['packing_work_pose_fit'] and gaze['gaze_at_bag_verified'] and row['support_hand_at_bag_verified'])
+        if getattr(self,'left_curl_required',False):
+            from .family_livingroom_hand import audit_left_slight_curl
+            from .native_family_livingroom import native_pose_snapshot
+            current=native_pose_snapshot(self.human)
+            row['left_hand_curl']=audit_left_slight_curl(current['joints'],current['joint_groups'],self.joints)
+        else:row['left_hand_curl']=dict(required=False,accepted=True,visual_grip_validated=False)
+        row['packing_work_pose_fit']=bool(row['packing_work_pose_fit'] and gaze['gaze_at_bag_verified'] and row['support_hand_at_bag_verified'] and row['left_hand_curl']['accepted'])
         return row
 
     def expected_native_snapshot(self):
@@ -229,6 +264,7 @@ def create_visual_pose(world,bag,targets):
     required=('neck','head','left_eye_smplhf','right_eye_smplhf')
     if any(n not in pose.names for n in required):raise RuntimeError('Actual native neck/head/eye FK landmarks unavailable')
     refine_seated_bilateral(pose)
+    apply_left_mild_curl(pose)
     # Aim only neck/head. The same authored facial-forward proxy is actuated and
     # measured; the 27-degree-up head->eye vector remains diagnostic only.
     head_groups=_joint_groups(pose.human,[pose.names['neck'],pose.names['head']])

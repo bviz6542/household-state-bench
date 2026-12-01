@@ -1,0 +1,156 @@
+{
+  "schema": "family_livingroom_r9_core_author_readiness_v1",
+  "status": "AUTHOR_CPU_READY_PENDING_INDEPENDENT_SOURCE_REVIEW_AND_NATIVE",
+  "profile": "family_livingroom_v3_r9_staged_bags",
+  "prospective_schema": "family_livingroom_reference_prospective_v9",
+  "owned_source_map": [
+    {
+      "path": "src/household_state_bench/family_livingroom_config.py",
+      "sha256": "f4d3a5f4165d380052861c482848ba7142d525a0e8187a1fe2ba6b50db765c40",
+      "size_bytes": 1593
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_workflow.py",
+      "sha256": "6c22b13babb21fc605057f2095345fb982169a1ffcebc72cf422a5cabeba26f0",
+      "size_bytes": 36555
+    },
+    {
+      "path": "tests/test_family_livingroom_workflow.py",
+      "sha256": "a4a6a4e8b01aa8f9e52a2d671f0dc57013e76366d1e0582890867a06559f3741",
+      "size_bytes": 30037
+    },
+    {
+      "path": "scripts/run_family_livingroom_reference.py",
+      "sha256": "8336565f98a59e2c276e103636b6a5afb3d5e1206c1a9364a16aef3585323911",
+      "size_bytes": 9971
+    },
+    {
+      "path": "tests/test_family_livingroom_launcher.py",
+      "sha256": "16e25545d0495ea11f7a8c87e3b062b8ad1a06d061b749d51bc5e7eb3c49069b",
+      "size_bytes": 6367
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "84351f75e701686806c4690528f755523ffe906e76de30ae01f9a35cd45c2ec9",
+      "size_bytes": 29727
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "8d9679fe909530893e645345bf5bc206416d3c717ae7c7721742ea03c53c99f0",
+      "size_bytes": 25673
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "01d14056e26bc84360bf38cde3abd02e276c7f3e1ea1f1f3ee59b6fbe081a6bb",
+      "size_bytes": 27076
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "84351f75e701686806c4690528f755523ffe906e76de30ae01f9a35cd45c2ec9",
+      "size_bytes": 29727
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "8d9679fe909530893e645345bf5bc206416d3c717ae7c7721742ea03c53c99f0",
+      "size_bytes": 25673
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "01d14056e26bc84360bf38cde3abd02e276c7f3e1ea1f1f3ee59b6fbe081a6bb",
+      "size_bytes": 27076
+    }
+  ],
+  "scope": [
+    "One active bag + one released waiting bag + two shared inputs; no changes to four bags/twelve assignments or33staticcommands.",
+    "SUPPLY_BAG source→work/waiting or waiting→work physical promotion; both actors retain exclusive claims and destination reservations.",
+    "Origin capacity frees only after same-ID held native evidence and fully-vacated frozen-origin AABB; later ACK/commit/hide matches occupant identity.",
+    "Pack only current active bag. Its item/bag leases survive early input capacity release through release/membership commit and receipt-before-hide.",
+    "Public/current-state robot reference begins waitingbagcarry once first appropriate input is actually released or currentPack is acknowledged; never uses privatepriority or forces humanidle.",
+    "Human table lower chronology is FACE.4→LOWER.6→actualrelease/support→EMPTY_RETRACT.4→ACK/depart; other destinations keep original.6putdown.",
+    "Single approved work[.25,-.20]/waiting[.15,.25] layout, originalinputs[-.43,±.25], measurednative fit/nonoverlap pending.",
+    "Current R9 readiness reset; all prior frozen R8/R6 scopes/failed attempts are preserved as historical, not current proof."
+  ],
+  "author_cpu_results": {
+    "previous_modified_workflow_batch": {
+      "tests": 13,
+      "passed": 13,
+      "scope": "Existing affected workflow contracts ran after initial staging implementation; not repeated after later focused-only changes."
+    },
+    "new_staging_batch": {
+      "tests": 3,
+      "passed": 3,
+      "scope": "Physical promotion/late delivery; released futurebag+itemduringPack/privatepriorityindependence; humanretractchronology."
+    },
+    "new_late_origin_batch": {
+      "tests": 1,
+      "passed": 1,
+      "scope": "PackStart slotreuse→oldcommit/hide; ReturnlateACK; PromotelateACK preserve new occupants."
+    },
+    "new_early_prefetch_and_affected_recheck": {
+      "tests": 2,
+      "passed": 2,
+      "unique_new_tests": 1,
+      "scope": "Firstreleasedinput/currentPack preferswaitingbag before remainingcurrentsupplies; existingactualsyntheticprefetch test rechecked for changed priority."
+    },
+    "affected_launcher_batch": {
+      "tests": 6,
+      "passed": 6,
+      "scope": "Rawsource mutation, namespace, freshout, exacttiming/configpin, explicitprobemode, newR9schema/face/retractpins."
+    },
+    "unique_current_workflow_tests_executed_across_batches": 18,
+    "unique_launcher_tests_executed": 6,
+    "native39_grammar_only": {
+      "files": 5,
+      "passed": true,
+      "actual_native39_execution": false
+    },
+    "package_exact": true,
+    "invariant_comparisons_passed": [
+      "original16inventory",
+      "allbagassignments",
+      "subgoals",
+      "roles",
+      "public33options",
+      "sourceposes",
+      "seat",
+      "entranceposes",
+      "overhead",
+      "surfaces",
+      "workbagrotations",
+      "packingrimrule"
+    ],
+    "test_evidence_provenance": "Author tool command results in this task. This receipt records those results; it does not claim a new combined24test run or independent approval."
+  },
+  "native_gates_pending": [
+    "Independent ROOT core review and runtime peer review of final exact bytes.",
+    "New actual12pose seatedhands/gaze/leftfingers/motion prerequisite at moved work slot.",
+    "Actual all work/waiting bag pair fullregion fit/support/nonoverlap; CPU tablebounds are constraints, not nativeproof.",
+    "Actual originAABB/heldID clearance and lateACK scheduling; actual reference prefetchoverlap must be measured, not inferred from synthetic timings.",
+    "Actual human face/bend/6Dheldlower/native release/emptyretract beforeturn; no force/contact/cloth claim.",
+    "Fresh frozen plan/seed/GPU0owner/kernel-flock gate by ROOT, then one complete uncut reference and actualclosedterminal evidence.",
+    "Only after current runtime validation: frozenpretrained27B closedloop evaluation; no learning."
+  ],
+  "execution": {
+    "SSH": 0,
+    "SDK_imports": 0,
+    "Env_initializations": 0,
+    "GPU": 0,
+    "model_calls": 0,
+    "seed_reservations": 0,
+    "plan_freezes": 0,
+    "Popen": 0,
+    "Git_commit": false,
+    "Git_push": false
+  },
+  "runtime_owned_files_not_edited": [
+    "native_family_livingroom.py",
+    "native_family_livingroom_putdown.py",
+    "native_family_livingroom_visual.py",
+    "family_livingroom_hand.py"
+  ],
+  "limitations": [
+    "The purelayer validates supplied adapterattestations; it does not independently measure actualnative IDs/geometry.",
+    "NewR9 geometry/motion/reference may fail and no previous success is transferred.",
+    "Scriptedreference preference is one helpful policy, not unique optimalGT."
+  ]
+}

@@ -23,7 +23,7 @@ class LauncherBoundary(unittest.TestCase):
         timing=importlib.util.module_from_spec(config_spec);config_spec.loader.exec_module(timing)
         asset=shared/'assets/existing.json'; asset.parent.mkdir(); asset.write_text('{}')
         runtime=shared/'runtime.json'; runtime.write_text('{}')
-        plan=dict(schema='family_livingroom_reference_prospective_v7',status='FROZEN_PROSPECTIVE',
+        plan=dict(schema='family_livingroom_reference_prospective_v9',status='FROZEN_PROSPECTIVE',
             mode='scripted_reference',model_calls=0,training=False,pack_seconds=5.,finish_seconds=2.,
             timing_profile=timing.timing_config(),
             physical_gpu=0,seed=106010000,max_seconds=1200.,repo=str(root),
@@ -86,7 +86,22 @@ class LauncherBoundary(unittest.TestCase):
             with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path))
             plan['timing_profile']['pack_lower_seconds']=.8
             plan['source_files']=plan['source_files'][:1];path.write_text(json.dumps(plan))
-            with self.assertRaisesRegex(ValueError,'authoritative R7'):launcher.validate(path,launcher.sha(path))
+            with self.assertRaisesRegex(ValueError,'authoritative R9'):launcher.validate(path,launcher.sha(path))
+        finally:launcher.SHARED=old
+
+    def test_r9_requires_new_schema_and_frozen_human_table_phase_timings(self):
+        shared,_,path,plan=self.fixture();old=launcher.SHARED;launcher.SHARED=shared
+        try:
+            plan['schema']='family_livingroom_reference_prospective_v7';path.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError,'new frozen R9'):launcher.validate(path,launcher.sha(path))
+            plan['schema']='family_livingroom_reference_prospective_v9'
+            plan['timing_profile'].pop('human_table_retract_seconds');path.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError,'timing profile'):launcher.validate(path,launcher.sha(path))
+            plan['timing_profile']['human_table_retract_seconds']=.4
+            plan['timing_profile']['human_table_face_seconds']=.3;path.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError,'timing profile'):launcher.validate(path,launcher.sha(path))
+            plan['timing_profile']['human_table_face_seconds']=.4;path.write_text(json.dumps(plan))
+            self.assertEqual(launcher.validate(path,launcher.sha(path))['schema'],plan['schema'])
         finally:launcher.SHARED=old
 
 

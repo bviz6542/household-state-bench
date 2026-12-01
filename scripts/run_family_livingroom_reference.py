@@ -36,8 +36,8 @@ def validate(plan_path, expected, visual_pose_probe_only=False):
     if sha(plan_path) != expected:
         raise ValueError('Exact prospective plan SHA differs')
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
-    if plan['schema'] != 'family_livingroom_reference_prospective_v7' or plan['status'] != 'FROZEN_PROSPECTIVE':
-        raise ValueError('A new frozen R7 living-room prospective plan is required; preserve old runs')
+    if plan['schema'] != 'family_livingroom_reference_prospective_v9' or plan['status'] != 'FROZEN_PROSPECTIVE':
+        raise ValueError('A new frozen R9 living-room prospective plan is required; preserve old runs')
     wanted_mode = 'visual_pose_probe' if visual_pose_probe_only else 'scripted_reference'
     if plan['mode'] != wanted_mode or plan['model_calls'] != 0 or plan['training'] is not False:
         raise ValueError('This launcher is a native reference only; no model or training')
@@ -51,7 +51,7 @@ def validate(plan_path, expected, visual_pose_probe_only=False):
         if root not in path.parents or sha(path) != row['sha256']:
             raise ValueError('Frozen source/data bytes differ: '+row['path'])
     if sum(row['path'] == CONFIG_SOURCE for row in plan['source_files']) != 1:
-        raise ValueError('Pin the single authoritative R7 timing module exactly once')
+        raise ValueError('Pin the single authoritative R9 timing module exactly once')
     # Execute the pure config only AFTER its raw bytes passed the source gate.
     spec = importlib.util.spec_from_file_location('livingroom_frozen_timing', root/CONFIG_SOURCE)
     config = importlib.util.module_from_spec(spec)
@@ -59,7 +59,7 @@ def validate(plan_path, expected, visual_pose_probe_only=False):
     if (plan['timing_profile'] != config.timing_config()
             or plan['pack_seconds'] != config.PACK_SECONDS
             or plan['finish_seconds'] != config.FINISH_SECONDS or plan['physical_gpu'] != 0):
-        raise ValueError('Frozen R7 timing profile/physical GPU differ')
+        raise ValueError('Frozen R9 timing profile/physical GPU differ')
     if type(plan['seed']) is not int or plan['seed'] < 0:
         raise ValueError('Invalid fresh seed')
     if visual_pose_probe_only:

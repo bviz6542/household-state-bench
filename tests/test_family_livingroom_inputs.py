@@ -39,6 +39,17 @@ class LivingroomInputs(unittest.TestCase):
             with self.assertRaises(ValueError):
                 parse_action(wrong, protocol)
 
+    def test_staging_has_all_static_bag_commands_and_no_private_next_answer(self):
+        protocol=load_protocol();stage=protocol['staging_contract']
+        self.assertEqual((stage['bag_work_slots'],stage['bag_waiting_slots'],stage['shared_item_slots']),(1,1,2))
+        self.assertTrue(stage['other_bag_prefetch_permitted'])
+        self.assertEqual(stage['waiting_bag_promotion'],'EXPLICIT_SUPPLY_BAG_TRANSPORT')
+        self.assertFalse(stage['static_action_mask']);self.assertEqual(len(protocol['complete_static_grammar']),33)
+        for bag in ('backpack','suitcase','lunch_cooler','toiletry_bag'):
+            self.assertEqual(parse_action('SUPPLY_BAG '+bag,protocol)['object_id'],bag)
+        for private in ('private_priority_01','private_priority_02','private_priority_03','selected_private_policy'):
+            self.assertNotIn(private,protocol['neutral_prompt'])
+
     def test_actual_images_and_public_request_boundary(self):
         from PIL import Image
         with fixture_directory() as temp:

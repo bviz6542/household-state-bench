@@ -1,6 +1,10 @@
 # Household State Bench
 
-**Latest family-flow revision (2026-12-02):** the user's current goal is now
+**Latest family-flow revision (2026-12-02):** R9 adds next-bag staging, a mild
+packing-hand curl and held-item face/bend/place/retract. Its native validation
+is pending; the completed R8 reference below is historical for these changes.
+
+**Family goal:** the user's current goal is now
 [living-room packing v3](docs/family_livingroom_v3.md): collect scattered bags
 and items at the actual living-room coffee table; either partner can transport,
 but only the seated person packs. The current visual revision uses a nominal 5-second held-item

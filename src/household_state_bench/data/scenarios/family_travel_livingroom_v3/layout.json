@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "scenario_id": "family_travel_livingroom_v3",
-  "candidate_id": "livingroom_table10_single_slot_distributed_sources_v3",
-  "stage": "NATIVE_REFERENCE_VALIDATED",
-  "native_ready": true,
+  "candidate_id": "livingroom_table10_work1_waiting1_inputs2_r9",
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
   "scene_id": "102817140",
   "house_scaffold_episode": "9502",
   "offset_convention": "WORLD_XZ metres relative to current native furniture translation; place object by rotated visual-AABB center, preserve native source frame/scale",
@@ -301,7 +301,7 @@
     "bag_work": {
       "offset_xz_m": [
         0.25,
-        0
+        -0.2
       ],
       "bag_rotations_xyzw": {
         "backpack": [
@@ -337,19 +337,67 @@
         "z": "world_z_center",
         "semantic": "authored_packing_interaction_proxy_not_verified_opening",
         "source": "One common prospective rule for all four bags at their current work-slot rotation: visual-envelope top + .02m, near world-X-max edge inset .025m, Z midpoint. This interaction proxy is not a verified physical opening, cloth or contact model. Native two-hand seated fit remains PENDING; no transfer of reference02 backpack success is claimed."
-      }
+      },
+      "region_half_extents_xz_m": [
+        0.43,
+        0.22
+      ]
     },
     "input_0": {
       "offset_xz_m": [
         -0.43,
         -0.25
+      ],
+      "region_half_extents_xz_m": [
+        0.2,
+        0.2
       ]
     },
     "input_1": {
       "offset_xz_m": [
         -0.43,
         0.25
+      ],
+      "region_half_extents_xz_m": [
+        0.2,
+        0.2
       ]
+    },
+    "bag_waiting": {
+      "offset_xz_m": [
+        0.15,
+        0.25
+      ],
+      "region_half_extents_xz_m": [
+        0.27,
+        0.21
+      ],
+      "bag_rotations_xyzw": {
+        "backpack": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "suitcase": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "lunch_cooler": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "toiletry_bag": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
     }
   },
   "seat": {
@@ -462,208 +510,270 @@
     "ordinary_items": "Current local visual-AABB top center (local X/Z midpoint, local Y maximum) for all twelve ordinary items; same point for approach, measured human EE and held-object anchor. No extra height offset or retry/fallback.",
     "bags": "Retain inherited local visual-AABB Y70% / XZ-center anchor for all four bags.",
     "scope": "Shared by human and robot, scripted reference and future frozen27B. Kinematic visual interaction proxy, not verified contact, force closure or real-world grasp affordance.",
-    "unchanged": "Asset scales/rotations, source/work/entrance placements, chair/seat, .12m standing and .08m seated gates, and packing visual-top target unchanged. R7 explicitly changes packing5s and transportputdown0.6s.",
-    "status": "R6_ANCHOR_HISTORY_R7_PUTDOWN_UNVALIDATED"
+    "unchanged": "Original meshes/scales/source rotations and ordinary-prop top/bag70% anchor rules unchanged. R9 changes only declared table slots and human table motion, not reach tolerances.",
+    "status": "UNCHANGED_ANCHOR_RULE_R9_LAYOUT_PUTDOWN_NATIVE_PENDING"
   },
   "stationary_pack_start_contract": {
-    "profile": "family_livingroom_v3_r7_visible_5s",
-    "preconditions": "Correct active bag and exact input item are currently released and supported on table10; actor ownership and conservative claims/leases are rechecked immediately before attachment.",
+    "profile": "family_livingroom_v3_r9_staged_bags",
+    "preconditions": "Correct active bag and exact input item are currently released/supported on table10. Claim before same-ID attach; verify actual held body clears its frozen input region before start. Item/bag leases persist until semantic commit.",
     "transition": "Navigate the person to the existing chair, attain one final seated pose, then explicitly kinematically attach that exact native item from the table to the human hand. Record actual before/after native positions and displacement. No standing table-pick reach or physical contact success is claimed.",
     "duration": "Five measured native seconds total:4.2s visible AIR hold plus0.8s controlled left-arm lowering, then actual release, semantic commit and hide. Both phase observations are required; lowering is not falsely labeled static.",
     "idle": "Remain seated between PackItem/FinishBag or waiting. Restore the first pre-seat standing pose once only when the human actually begins transport. Static sit/stand changes are authored; no transition animation is claimed.",
-    "unchanged": "Normal human transport retains native standing reach gates; seated.08m/body-support1e-5/finish2s and all object/seat/layout positions unchanged. R7 pack5s consists of4.2s visible hold plus0.8s lowering.",
-    "native_validation": "REFERENCE08_R8_ONE_PRIMARY_CASE_VALIDATED"
+    "unchanged": "Source assets/poses, chair/seat, standing.12m/seated.08m gates, static1e-5 checks, Pack4.2+.8 about5s and Finish2s are retained. R9 changes workZ-.20, waiting slot, origin clearance and human table putdown; native validation is pending.",
+    "native_validation": "PENDING_R9_NEW_WORK_SLOT_AND_STAGING_LAYOUT"
   },
   "stationary_pose_reuse_contract": {
-    "profile": "family_livingroom_v3_r7_visible_5s",
+    "profile": "family_livingroom_v3_r9_staged_bags",
     "reuse": "Cache planned AIR and LOWER endpoint poses. Re-enter AIR only from the expected measured lower endpoint with an explicit empty-hand reset; body/gaze/support invariants checked. No full-body refit or drift rescue in reuse. R6 noapply semantics remain historical.",
     "failure": "Unexpected pose/target/bag change rejects; no unplanned refit/correction. Expected AIR/LOWER motion states use reviewed task-local validation.",
     "invalidate": "Actual human transport clears the seated-pose cache. A new bag or a new seated residency uses one existing fitter call; no seed/target search is added.",
-    "unchanged": "Source/seat/slot/entrance placements, bag assignments, ownership, .08 seated/.12 standing error gates and same-ID semantic commit rules unchanged; R7 explicitly changes work5s and putdown0.6s.",
-    "native_validation": "REFERENCE08_R8_ONE_PRIMARY_CASE_VALIDATED"
+    "unchanged": "No refit/correction fallback or gate changes. Current R9 work placement and staging geometry require fresh native proof.",
+    "native_validation": "PENDING_R9_NEW_WORK_SLOT_AND_STAGING_LAYOUT"
   },
   "native_attempt_count": 9,
-  "validated_reference_count": 1,
+  "validated_reference_count": 0,
   "evidence_scope": {
-    "validation": "ONE_SCRIPTED_REFERENCE_CURRENT_R8_CASE",
-    "profile": "family_livingroom_v3_r7_visible_5s",
-    "current_profile_native_attempt_count": 3,
-    "current_profile_validated_reference_count": 1,
-    "historical_native_attempt_count": 6,
-    "historical_validated_reference_count": 1,
-    "all_three_private_policies_current_profile": "PRIMARY_ONLY_OTHER2_NOT_ATTEMPTED",
+    "validation": "R9_CPU_CONTRACT_ONLY_NATIVE_PENDING",
+    "profile": "family_livingroom_v3_r9_staged_bags",
+    "current_profile_native_attempt_count": 0,
+    "current_profile_validated_reference_count": 0,
+    "historical_native_attempt_count": 9,
+    "historical_validated_reference_count": 2,
+    "all_three_private_policies_current_profile": "NOT_ATTEMPTED",
     "Qwen27B": "NOT_ATTEMPTED",
     "model_calls": 0,
     "training": false,
-    "historical_reference06": {
-      "validation": "ONE_SCRIPTED_REFERENCE_CASE_ONLY",
-      "case_id": "reference06",
-      "scenario_id": "family_travel_livingroom_v3",
-      "scene_id": "102817140",
-      "controller": "scripted_reference",
-      "private_policy": "private_priority_01",
-      "seed": 106010005,
-      "native_attempt_count": 6,
+    "historical_R8": {
+      "profile": "R8",
+      "status": "HISTORICAL_VALIDATED_PROFILE_NOT_R9_PROOF",
+      "native_attempt_count": 9,
       "validated_reference_count": 1,
-      "other_private_policies": {
-        "private_priority_02": "NOT_ATTEMPTED",
-        "private_priority_03": "NOT_ATTEMPTED"
-      },
-      "Qwen27B": "NOT_ATTEMPTED",
-      "model_calls": 0,
-      "training": false,
-      "raw_snapshot": "artifacts/flr6",
-      "frozen_runtime": {
-        "plan_sha256": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
-        "definition_sha256": "dcbde58a1afdfaf23d1194fb977cd79b902f0c81d7f9da05982adc1aa84a8df9",
-        "layout_sha256": "59d900e34fe325b28d662bd85c6006dacecbd81a193b3ec08226e533dd9c898b",
-        "native_source_sha256": "200724fd4a8e88d4b7a271e3902e25d18f57b5c8e05438c15c8598ca5076938c"
-      },
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
+      "prior_evidence_scope": {
+        "validation": "ONE_SCRIPTED_REFERENCE_CURRENT_R8_CASE",
+        "profile": "family_livingroom_v3_r7_visible_5s",
+        "current_profile_native_attempt_count": 3,
+        "current_profile_validated_reference_count": 1,
+        "historical_native_attempt_count": 6,
+        "historical_validated_reference_count": 1,
+        "all_three_private_policies_current_profile": "PRIMARY_ONLY_OTHER2_NOT_ATTEMPTED",
+        "Qwen27B": "NOT_ATTEMPTED",
+        "model_calls": 0,
+        "training": false,
+        "historical_reference06": {
+          "validation": "ONE_SCRIPTED_REFERENCE_CASE_ONLY",
+          "case_id": "reference06",
+          "scenario_id": "family_travel_livingroom_v3",
+          "scene_id": "102817140",
+          "controller": "scripted_reference",
+          "private_policy": "private_priority_01",
+          "seed": 106010005,
+          "native_attempt_count": 6,
+          "validated_reference_count": 1,
+          "other_private_policies": {
+            "private_priority_02": "NOT_ATTEMPTED",
+            "private_priority_03": "NOT_ATTEMPTED"
+          },
+          "Qwen27B": "NOT_ATTEMPTED",
+          "model_calls": 0,
+          "training": false,
+          "raw_snapshot": "artifacts/flr6",
+          "frozen_runtime": {
+            "plan_sha256": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
+            "definition_sha256": "dcbde58a1afdfaf23d1194fb977cd79b902f0c81d7f9da05982adc1aa84a8df9",
+            "layout_sha256": "59d900e34fe325b28d662bd85c6006dacecbd81a193b3ec08226e533dd9c898b",
+            "native_source_sha256": "200724fd4a8e88d4b7a271e3902e25d18f57b5c8e05438c15c8598ca5076938c"
+          },
+          "evidence": [
+            {
+              "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
+              "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
+            },
+            {
+              "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
+              "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
+            },
+            {
+              "path": "benchmark/evidence/family_livingroom_v3/reference06/limited_root_visual_review_v1.json",
+              "sha256": "d51f7743aadd01a59fb12c1735150208cb46090d67267cdbd4d0d39430be2f32"
+            }
+          ],
+          "observed": {
+            "pack_commits": 12,
+            "finish_intervals": 4,
+            "delivered_bags": 4,
+            "first_bag_fits": 4,
+            "accepted_pose_reuses": 12,
+            "public_input_triplets": 18,
+            "native_seconds": 560.0960000000074,
+            "uncut_video_frames": 5602,
+            "human_completed_transport": {
+              "SupplyBag": 0,
+              "SupplyItem": 11,
+              "ReturnItem": 5,
+              "DeliverBag": 0
+            },
+            "robot_completed_transport": {
+              "SupplyBag": 4,
+              "SupplyItem": 7,
+              "ReturnItem": 1,
+              "DeliverBag": 4
+            }
+          },
+          "unvalidated": [
+            "Other two private policies",
+            "Actual human SupplyBag/DeliverBag paths",
+            "All possible human/robot transport choices",
+            "Full-frame occlusion/readability",
+            "Physical contact/force closure, cloth/bag interiors, swept whole-body collision and animated sit/stand",
+            "Qwen27B closed-loop task behavior, comparisons, time advantage or generalization"
+          ],
+          "prospective_annotations": "Frozen authored target/source text and layout.future_execution remain prospective history; this separate post-validation scope does not rewrite frozen run files or their prevalidation native_ready=false self-tags."
         },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
+        "limitation": "R6 demonstrated the distinct30s static profile only. Its raw source/definition/layout/receipts/video remain immutable history, not R7 success. New5s visiblehold+lowering, gaze/support hand and0.6s released-kinematic putdown require separate native probe/reference.",
+        "current_reference08": {
+          "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
+          "case_id": "reference08",
+          "source_profile": "R8",
+          "private_policy": "private_priority_01",
+          "seed": 106020002,
+          "native_seconds": 318.0000000000075,
+          "control_ticks": 3180,
+          "video_frames": 3181,
+          "pack_commits": 12,
+          "finish_commits": 4,
+          "delivered_bags": [
+            "backpack",
+            "suitcase",
+            "lunch_cooler",
+            "toiletry_bag"
+          ],
+          "model_calls": 0,
+          "training": false,
+          "other_private_policies": "NOT_ATTEMPTED",
+          "Qwen27B": "NOT_ATTEMPTED",
+          "human_bag_supply_or_delivery": "NOT_OBSERVED",
+          "public_samples": 18,
+          "role_counts": {
+            "human": {
+              "SupplyBag": 0,
+              "SupplyItem": 13,
+              "ReturnItem": 4,
+              "DeliverBag": 0
+            },
+            "robot": {
+              "SupplyBag": 4,
+              "SupplyItem": 4,
+              "ReturnItem": 1,
+              "DeliverBag": 4
+            }
+          }
         },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/limited_root_visual_review_v1.json",
-          "sha256": "d51f7743aadd01a59fb12c1735150208cb46090d67267cdbd4d0d39430be2f32"
-        }
-      ],
-      "observed": {
+        "evidence": [
+          "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json"
+        ]
+      },
+      "prior_current_validation": {
+        "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
+        "case_id": "reference08",
+        "source_profile": "R8",
+        "private_policy": "private_priority_01",
+        "seed": 106020002,
+        "native_seconds": 318.0000000000075,
+        "control_ticks": 3180,
+        "video_frames": 3181,
         "pack_commits": 12,
-        "finish_intervals": 4,
-        "delivered_bags": 4,
-        "first_bag_fits": 4,
-        "accepted_pose_reuses": 12,
-        "public_input_triplets": 18,
-        "native_seconds": 560.0960000000074,
-        "uncut_video_frames": 5602,
-        "human_completed_transport": {
-          "SupplyBag": 0,
-          "SupplyItem": 11,
-          "ReturnItem": 5,
-          "DeliverBag": 0
-        },
-        "robot_completed_transport": {
-          "SupplyBag": 4,
-          "SupplyItem": 7,
-          "ReturnItem": 1,
-          "DeliverBag": 4
+        "finish_commits": 4,
+        "delivered_bags": [
+          "backpack",
+          "suitcase",
+          "lunch_cooler",
+          "toiletry_bag"
+        ],
+        "model_calls": 0,
+        "training": false,
+        "other_private_policies": "NOT_ATTEMPTED",
+        "Qwen27B": "NOT_ATTEMPTED",
+        "human_bag_supply_or_delivery": "NOT_OBSERVED",
+        "public_samples": 18,
+        "role_counts": {
+          "human": {
+            "SupplyBag": 0,
+            "SupplyItem": 13,
+            "ReturnItem": 4,
+            "DeliverBag": 0
+          },
+          "robot": {
+            "SupplyBag": 4,
+            "SupplyItem": 4,
+            "ReturnItem": 1,
+            "DeliverBag": 4
+          }
         }
       },
-      "unvalidated": [
-        "Other two private policies",
-        "Actual human SupplyBag/DeliverBag paths",
-        "All possible human/robot transport choices",
-        "Full-frame occlusion/readability",
-        "Physical contact/force closure, cloth/bag interiors, swept whole-body collision and animated sit/stand",
-        "Qwen27B closed-loop task behavior, comparisons, time advantage or generalization"
-      ],
-      "prospective_annotations": "Frozen authored target/source text and layout.future_execution remain prospective history; this separate post-validation scope does not rewrite frozen run files or their prevalidation native_ready=false self-tags."
+      "frozen_document_sha256": {
+        "definition": "25287dc22dad306afd1e682e1fe9153034a4ef9e561c8d1cc64011459e57c95c",
+        "layout": "36fa08810a4bb62fd073190cb393bec67d490d67a2f9fff70c926d321aead060",
+        "checklist": "cea491e93473d6c279084df1d15a8ec1e1e8fe0789c90610148fe587933a9325"
+      },
+      "scope": "R6 and R8 receipts/videos/consumed attempts remain original history; no success transfers to R9."
     },
-    "limitation": "R6 demonstrated the distinct30s static profile only. Its raw source/definition/layout/receipts/video remain immutable history, not R7 success. New5s visiblehold+lowering, gaze/support hand and0.6s released-kinematic putdown require separate native probe/reference.",
-    "current_reference08": {
-      "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
-      "case_id": "reference08",
-      "source_profile": "R8",
-      "private_policy": "private_priority_01",
-      "seed": 106020002,
-      "native_seconds": 318.0000000000075,
-      "control_ticks": 3180,
-      "video_frames": 3181,
-      "pack_commits": 12,
-      "finish_commits": 4,
-      "delivered_bags": [
-        "backpack",
-        "suitcase",
-        "lunch_cooler",
-        "toiletry_bag"
-      ],
-      "model_calls": 0,
-      "training": false,
-      "other_private_policies": "NOT_ATTEMPTED",
-      "Qwen27B": "NOT_ATTEMPTED",
-      "human_bag_supply_or_delivery": "NOT_OBSERVED",
-      "public_samples": 18,
-      "role_counts": {
-        "human": {
-          "SupplyBag": 0,
-          "SupplyItem": 13,
-          "ReturnItem": 4,
-          "DeliverBag": 0
-        },
-        "robot": {
-          "SupplyBag": 4,
-          "SupplyItem": 4,
-          "ReturnItem": 1,
-          "DeliverBag": 4
-        }
-      }
-    },
-    "evidence": [
-      "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json"
-    ]
+    "limitation": "New work/waiting layout, early physical slot clearance, staged promotion, human facing/bend/retract and hand pose require a fresh geometry/motion probe and complete reference."
   },
-  "historical_validated_reference_count": 1,
+  "historical_validated_reference_count": 2,
   "visible_pack_work_contract": {
-    "profile": "family_livingroom_v3_r7_visible_5s",
+    "profile": "family_livingroom_v3_r9_staged_bags",
     "timing_profile": {
-      "profile": "family_livingroom_v3_r7_visible_5s",
+      "profile": "family_livingroom_v3_r9_staged_bags",
       "pack_seconds": 5.0,
       "pack_visible_hold_seconds": 4.2,
       "pack_lower_seconds": 0.8,
       "finish_seconds": 2.0,
-      "transport_putdown_seconds": 0.6
+      "transport_putdown_seconds": 0.6,
+      "human_table_face_seconds": 0.4,
+      "human_table_retract_seconds": 0.4
     },
     "gaze": "Current native head/eye-derived direction proxy toward bag, with recorded landmarks/transforms; not optical eye-tracking or attention proof.",
     "holding_hand": "Left EE holds same native item visibly above bag, then follows the reviewed0.8s lowering path; no hide before final release/semantic commit.",
     "support_hand": "Right EE stays at authored bag-rim proxy; not physical contact or stabilizing-force proof.",
     "air_height": "Reviewed task-local pose helper derives one common clearance from the bag and required item bounds; no success-seeking height/angle fallback.",
     "pose_reuse": "Cache planned AIR and LOWER endpoint poses. Re-enter AIR only from the expected measured lower endpoint with an explicit empty-hand reset; body/gaze/support invariants checked. No full-body refit or drift rescue in reuse. R6 noapply semantics remain historical.",
-    "native_validation": "REFERENCE08_R8_ONE_PRIMARY_CASE_VALIDATED",
+    "native_validation": "PENDING_R9_NEW_WORK_SLOT_AND_STAGING_LAYOUT",
     "phase_timing": "Nominal total5s=4.2s verified visible hold then0.8s verified lowering. Whole native sampling intervals may overrun phase minima; record every actual second. Do not assume exact4.2s boundaries, relabel moving hand static, or add another0.8s after a5s hold."
   },
-  "native_ready_scope": "R8/reference08/private_priority_01/106020002 only",
+  "native_ready_scope": "R9_NATIVE_PENDING_NO_CURRENT_REFERENCE",
   "current_validation": {
-    "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
-    "case_id": "reference08",
-    "source_profile": "R8",
-    "private_policy": "private_priority_01",
-    "seed": 106020002,
-    "native_seconds": 318.0000000000075,
-    "control_ticks": 3180,
-    "video_frames": 3181,
-    "pack_commits": 12,
-    "finish_commits": 4,
-    "delivered_bags": [
-      "backpack",
-      "suitcase",
-      "lunch_cooler",
-      "toiletry_bag"
-    ],
-    "model_calls": 0,
-    "training": false,
-    "other_private_policies": "NOT_ATTEMPTED",
-    "Qwen27B": "NOT_ATTEMPTED",
-    "human_bag_supply_or_delivery": "NOT_OBSERVED",
-    "public_samples": 18,
-    "role_counts": {
-      "human": {
-        "SupplyBag": 0,
-        "SupplyItem": 13,
-        "ReturnItem": 4,
-        "DeliverBag": 0
-      },
-      "robot": {
-        "SupplyBag": 4,
-        "SupplyItem": 4,
-        "ReturnItem": 1,
-        "DeliverBag": 4
-      }
-    }
+    "profile": "family_livingroom_v3_r9_staged_bags",
+    "status": "NATIVE_PENDING",
+    "native_runs": 0,
+    "validated_reference_count": 0,
+    "model_calls": 0
+  },
+  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json",
+  "runtime_profile": "family_livingroom_v3_r9_staged_bags",
+  "staging_geometry_contract": {
+    "slot_key_to_workflow_zone": {
+      "bag_work": "active_bag_slot",
+      "bag_waiting": "bag_waiting_slot",
+      "input_0": "input_slot_0",
+      "input_1": "input_slot_1"
+    },
+    "region_frame": "WORLD_XZ center=actual native table translation+offset_xz_m; bounds=center +/- region_half_extents_xz_m. Y is not a clearance dimension.",
+    "table_cpu_surface_bounds_xz_m": {
+      "min": [
+        -3.57121276,
+        -2.57059253
+      ],
+      "max": [
+        -2.19076605,
+        -1.55382619
+      ]
+    },
+    "table_cpu_source": "benchmark/native_authoring/asset_geometry.json#original_source_surfaces.table_10.surface_components[0].world_render_surface_bounds",
+    "basis": "Single authored two-lane candidate: work and waiting are Z-separated, inputs remain on negative-X side. Prior measured suitcase workAABB.806998x.468046x.277683 and backpack.357656x.440148x.369346 support this CPU candidate only, not actual fit in new slots.",
+    "admission": "Require current released AABB fully inside destination XZ region, exact native support and no overlap with other released table props. Held/committed-hidden props are not released occupancy.",
+    "origin_clearance": "Exact same native-ID currently held and its entire current AABB outside the frozen origin XZ region; preserve raw body/held IDs and numeric bounds, then free origin only. Never infer clearance from intent, private goal, or timer.",
+    "native_validation": "PENDING_NEW12_POSE_AND_WORK_WAITING_PAIR_PROBE",
+    "native_frame_verified": false,
+    "search_or_asset_resize": false
   }
 }

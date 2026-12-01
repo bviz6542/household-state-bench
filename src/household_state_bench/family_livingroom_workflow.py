@@ -11,13 +11,15 @@ from .family_workflow import BAG_MEMBERS, PRIVATE_BAG_PRIORITIES, WorkflowError
 from .family_livingroom_config import (
     PACK_SECONDS, PACK_VISIBLE_HOLD_SECONDS, PACK_LOWER_SECONDS, FINISH_SECONDS,
     TIME_EPSILON_SECONDS, TRANSPORT_PUTDOWN_SECONDS,
+    FACE_SECONDS, HUMAN_PUTDOWN_RETRACT_SECONDS,
 )
 
 
-VERSION = "family_livingroom_single_bag_v2_visible_5s"
+VERSION = "family_livingroom_staged_bags_v3"
 ACTORS = frozenset(("human", "robot"))
 ITEM_SLOTS = ("input_slot_0", "input_slot_1")
 BAG_SLOT = "active_bag_slot"
+WAITING_BAG_SLOT = "bag_waiting_slot"
 TRANSPORT_KINDS = frozenset(("SupplyBag", "SupplyItem", "ReturnItem", "DeliverBag"))
 
 
@@ -34,7 +36,7 @@ def _number(value, positive=False):
 
 
 class LivingRoomFamilyWorkflow:
-    """One shared bag slot, two item slots, symmetric physical transport.
+    """One working bag, one waiting bag, two shared item slots.
 
     ``claim_transport`` returns its reserved destination; every grasp/release
     carries the bound native ID. Claims last until an acknowledged release.
@@ -50,13 +52,13 @@ class LivingRoomFamilyWorkflow:
         self.pack_seconds = _number(pack_seconds, True)
         self.finish_seconds = _number(finish_seconds, True)
         _require(self.pack_seconds == PACK_SECONDS and self.finish_seconds == FINISH_SECONDS,
-                 "Use the one frozen R7 timing profile; historical30s runs are separate")
+                 "Use the frozen current timing profile; historical30s runs are separate")
         self._item_bag = {item: bag for bag, members in BAG_MEMBERS.items() for item in members}
         self._objects = {obj: {"zone": "source_" + obj, "held_by": None,
                                "claim": None, "support_id": None, "grasp_native_time_seconds": None}
                          for obj in (*BAG_MEMBERS, *self._item_bag)}
         self._native_ids = None
-        self._slots = {slot: None for slot in (BAG_SLOT, *ITEM_SLOTS)}
+        self._slots = {slot: None for slot in (BAG_SLOT, WAITING_BAG_SLOT, *ITEM_SLOTS)}
         self._members = {bag: set() for bag in BAG_MEMBERS}
         self._finished = set()
         self._active_bag = None
@@ -112,10 +114,15 @@ class LivingRoomFamilyWorkflow:
         obj = self._object(object_id)
         _require(obj["held_by"] is None and obj["claim"] is None, "Object held or leased")
         if kind == "SupplyBag":
-            _require(object_id in BAG_MEMBERS and obj["zone"] == "source_" + object_id,
-                     "SupplyBag requires a source bag")
-            _require(self._slots[BAG_SLOT] is None, "Single bag table slot is reserved until delivery")
-            return BAG_SLOT
+            _require(object_id in BAG_MEMBERS and object_id not in self._finished,
+                     "SupplyBag requires an unfinished bag")
+            if obj["zone"] == WAITING_BAG_SLOT:
+                _require(self._slots[BAG_SLOT] is None, "Work slot must clear before physical promotion")
+                return BAG_SLOT
+            _require(obj["zone"] == "source_" + object_id, "SupplyBag requires source or released waiting bag")
+            destination = next((s for s in (BAG_SLOT, WAITING_BAG_SLOT) if self._slots[s] is None), None)
+            _require(destination is not None, "Both bag slots are reserved")
+            return destination
         if kind == "SupplyItem":
             _require(object_id in self._item_bag and not self._packed(object_id)
                      and obj["zone"] == "source_" + object_id, "SupplyItem requires an unpacked source item")
@@ -151,12 +158,47 @@ class LivingRoomFamilyWorkflow:
         _require(purpose in TRANSPORT_KINDS, "Unknown transport kind")
         destination = self._destination(object_id, purpose)
         obj = self._objects[object_id]
+        origin = obj["zone"]
+        origin_slot = origin if origin in self._slots else None
         if purpose in {"SupplyBag", "SupplyItem"}:
             self._slots[destination] = object_id
-        obj["claim"] = {"actor": actor, "purpose": purpose, "destination": destination}
+        obj["claim"] = {"actor": actor, "purpose": purpose, "destination": destination,
+                        "origin": origin, "origin_slot": origin_slot, "origin_cleared": origin_slot is None}
         self._event("transport_claimed", actor=actor, object_id=object_id,
                     purpose=purpose, destination=destination)
         return deepcopy(obj["claim"])
+
+    def ack_slot_cleared(self, object_id, actor, slot, native_evidence):
+        """Release only a measured vacated origin; never the live object lease.
+
+        Bounds come from the frozen-layout native adapter. The pure contract
+        checks the supplied finite XZ separation, not native geometry identity.
+        """
+        obj = self._object(object_id);claim = obj["claim"]
+        _require(claim is not None and claim["actor"] == actor and obj["held_by"] == actor
+                 and claim.get("origin_slot") == slot and claim.get("origin_cleared") is False
+                 and self._slots.get(slot) == object_id, "Matching held origin-slot lease required")
+        now = self._attest(native_evidence, object_id, actor,
+                           ("grasp_verified", "origin_slot_clear_verified"), {"origin_slot": slot})
+        vectors = []
+        for key in ("object_aabb_world_min", "object_aabb_world_max", "slot_region_world_min", "slot_region_world_max"):
+            value = native_evidence.get(key)
+            _require(isinstance(value, (list, tuple)) and len(value) == 3
+                     and all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                             and math.isfinite(v) for v in value), "Finite measured object/slot bounds required")
+            vectors.append(tuple(float(v) for v in value))
+        lo, hi, slot_lo, slot_hi = vectors
+        _require(all(a <= b for a, b in zip(lo, hi)) and all(a <= b for a, b in zip(slot_lo, slot_hi))
+                 and all(lo[i] < hi[i] and slot_lo[i] < slot_hi[i] for i in (0, 2)),
+                 "Ordered nondegenerate XZ bounds required")
+        _require(any(hi[i] <= slot_lo[i] or lo[i] >= slot_hi[i] for i in (0, 2)),
+                 "Actual held object still overlaps its origin slot")
+        self._slots[slot] = None;claim["origin_cleared"] = True
+        if slot == BAG_SLOT and self._active_bag == object_id:self._active_bag = None
+        self._native_time = now
+        self._event("origin_slot_clearance_acknowledged", object_id=object_id, actor=actor, slot=slot,
+                    object_aabb_world_min=list(lo), object_aabb_world_max=list(hi),
+                    slot_region_world_min=list(slot_lo), slot_region_world_max=list(slot_hi))
 
     def supply_bag_claim(self, bag_id, actor="robot"):
         return self.claim_transport(bag_id, "SupplyBag", actor)
@@ -196,16 +238,32 @@ class LivingRoomFamilyWorkflow:
         claim = obj["claim"]
         _require(obj["held_by"] == actor and claim is not None and claim["actor"] == actor
                  and claim["purpose"] in TRANSPORT_KINDS, "Matching actual transport grasp required")
+        _require(claim["origin_cleared"], "Actual origin-slot clearance ACK required before destination release")
         _require(zone == claim["destination"], "Release at wrong reserved destination")
         now = self._attest(native_evidence, object_id, actor,
                            ("released", "hand_empty", "support_verified", "putdown_motion_verified"), {"zone": zone})
         putdown_start = _number(native_evidence.get("putdown_started_native_time_seconds"))
+        putdown_end = _number(native_evidence.get("putdown_finished_native_time_seconds"))
         putdown_elapsed = _number(native_evidence.get("measured_putdown_seconds"), True)
         _require(putdown_start + TIME_EPSILON_SECONDS >= obj["grasp_native_time_seconds"]
-                 and abs(now - putdown_start - putdown_elapsed) <= TIME_EPSILON_SECONDS
+                 and putdown_end <= now + TIME_EPSILON_SECONDS
+                 and abs(putdown_end - putdown_start - putdown_elapsed) <= TIME_EPSILON_SECONDS
                  and putdown_elapsed + TIME_EPSILON_SECONDS >= TRANSPORT_PUTDOWN_SECONDS,
                  "Actual common0.6s putdown after grasp must precede final release ACK")
         _require(native_evidence.get("support_id") is not None, "Actual support ID required")
+        if zone in self._slots:
+            _require(native_evidence.get("destination_nonoverlap_verified") is True,
+                     "Current released destination non-overlap required")
+            if actor == "human":
+                face_seconds = _number(native_evidence.get("measured_face_seconds"), True)
+                retract_seconds = _number(native_evidence.get("measured_retract_seconds"), True)
+                _require(native_evidence.get("human_table_facing_verified") is True
+                         and native_evidence.get("empty_retract_verified") is True
+                         and face_seconds + TIME_EPSILON_SECONDS >= FACE_SECONDS
+                         and retract_seconds + TIME_EPSILON_SECONDS >= HUMAN_PUTDOWN_RETRACT_SECONDS
+                         and putdown_start - obj["grasp_native_time_seconds"] + TIME_EPSILON_SECONDS >= face_seconds
+                         and now - putdown_end + TIME_EPSILON_SECONDS >= retract_seconds,
+                         "Human table placement requires face and empty-hand retract before ACK/departure")
         if claim["purpose"] == "DeliverBag":
             self._contents(object_id, native_evidence)
         # Release old item slots by actual object identity, never by caller index.
@@ -213,9 +271,9 @@ class LivingRoomFamilyWorkflow:
             for slot, occupant in self._slots.items():
                 if occupant == object_id:
                     self._slots[slot] = None
-        if claim["purpose"] == "SupplyBag":
+        if claim["purpose"] == "SupplyBag" and zone == BAG_SLOT:
             self._active_bag = object_id
-        if claim["purpose"] == "DeliverBag":
+        if claim["purpose"] == "DeliverBag" and self._active_bag == object_id:
             self._active_bag = None
         obj.update(zone=zone, held_by=None, claim=None, support_id=native_evidence["support_id"],
                    grasp_native_time_seconds=None)
@@ -252,12 +310,14 @@ class LivingRoomFamilyWorkflow:
                            {"bag_id": bag_id, "bag_native_id": self._native_ids[bag_id],
                             "support_id": self._objects[item_id]["support_id"],
                             "bag_support_id": self._objects[bag_id]["support_id"]})
-        self._objects[item_id]["claim"] = {"actor": "human", "purpose": "PackItem"}
+        self._objects[item_id]["claim"] = {"actor": "human", "purpose": "PackItem",
+            "origin": self._objects[item_id]["zone"], "origin_slot": self._objects[item_id]["zone"], "origin_cleared": False}
         self._objects[bag_id]["claim"] = {"actor": "human", "purpose": "PackBagLease"}
         self._activity = {"kind": "PackItem", "item_id": item_id, "bag_id": bag_id,
                           "phase": "CLAIMED", "elapsed": 0.0, "last_time": now}
         self._native_time = now
         self._event("pack_claimed", item_id=item_id, bag_id=bag_id)
+        return deepcopy(self._objects[item_id]["claim"])
 
     def start_pack(self, item_id, native_evidence):
         """Start measured hold only AFTER actual grasp and seated hand-in-bag pose."""
@@ -265,6 +325,8 @@ class LivingRoomFamilyWorkflow:
         _require(work is not None and work["kind"] == "PackItem" and work["item_id"] == item_id
                  and work["phase"] == "CLAIMED" and self._objects[item_id]["held_by"] == "human",
                  "Matching claimed and actually grasped item required")
+        _require(self._objects[item_id]["claim"]["origin_cleared"],
+                 "Actual attached item must clear its input slot before work starts")
         bag_id = work["bag_id"]
         now = self._start_work_evidence(native_evidence, item_id, bag_id, "PackItem")
         _require(native_evidence.get("grasp_verified") is True
@@ -418,6 +480,56 @@ class LivingRoomFamilyWorkflow:
             result.append({"kind": "FinishBag", "bag_id": bag})
         return result
 
+    def _missing_source_items(self, bag):
+        if bag is None or bag in self._finished:return []
+        return [item for item in BAG_MEMBERS[bag] if not self._packed(item)
+                and self._objects[item]["zone"] == "source_" + item
+                and self._objects[item]["claim"] is None and self._objects[item]["held_by"] is None]
+
+    def _released_current_inputs(self, bag):
+        return [] if bag is None else [item for item in BAG_MEMBERS[bag]
+            if self._objects[item]["zone"] in ITEM_SLOTS and self._objects[item]["claim"] is None
+            and self._objects[item]["held_by"] is None]
+
+    def choose_robot_reference(self):
+        """Scripted baseline using public assignments/current ACK state only.
+
+        This is not a VLM mask or optimal GT, and never reads the selected
+        private human priority. Other-bag items are useful staged inputs, not
+        automatically returned just because they belong to a different bag.
+        """
+        choices = self.transport_choices("robot")
+        bag_order = {bag: i for i, bag in enumerate(BAG_MEMBERS)}
+        def pick(rows):
+            return deepcopy(min(rows, key=lambda c: (bag_order.get(c["object_id"],
+                bag_order.get(self._item_bag.get(c["object_id"]), 99)), c["object_id"]))) if rows else None
+        bag = self._active_bag or self._slots[BAG_SLOT]
+        if bag is None:
+            staged = [c for c in choices if c["kind"] == "SupplyBag"
+                      and self._objects[c["object_id"]]["zone"] == WAITING_BAG_SLOT]
+            return pick(staged) or pick([c for c in choices if c["kind"] == "SupplyBag"])
+        if bag in self._finished:
+            return pick([c for c in choices if c["kind"] == "DeliverBag" and c["object_id"] == bag])
+        staged = [c for c in choices if c["kind"] == "SupplyBag" and c["object_id"] != bag]
+        current_pack = (self._activity is not None and self._activity["kind"] == "PackItem"
+                        and self._activity["bag_id"] == bag)
+        if staged and (self._released_current_inputs(bag) or current_pack):
+            # Begin the longer next-bag carry while current observed work or a
+            # released appropriate input lets the person pack/self-supply.
+            return pick(staged)
+        missing = self._missing_source_items(bag)
+        needed = [c for c in choices if c["kind"] == "SupplyItem" and c["object_id"] in missing]
+        if needed:return pick(needed)
+        if missing and not self._released_current_inputs(bag) and all(self._slots[s] is not None for s in ITEM_SLOTS):
+            returned = [c for c in choices if c["kind"] == "ReturnItem" and self._item_bag[c["object_id"]] != bag]
+            if returned:return pick(returned)
+        if staged:return pick(staged)
+        if not missing:
+            future = [c for c in choices if c["kind"] == "SupplyItem" and self._item_bag[c["object_id"]] != bag]
+            waiting = self._slots[WAITING_BAG_SLOT]
+            return pick([c for c in future if self._item_bag[c["object_id"]] == waiting]) or pick(future)
+        return None
+
     def private_next_step(self):
         """Side-effect-free adaptive selection; never export this as model input."""
         if self._activity is not None:
@@ -426,16 +538,15 @@ class LivingRoomFamilyWorkflow:
         if self._busy("human"):
             return {"kind": "Wait", "reason": "human_transport_in_progress"}
         choices = self.enabled_human_choices()
-        bag = self._active_bag
-        next_bag = next((b for b in self._priority if self._objects[b]["zone"] != "entrance"), None)
+        bag = self._active_bag or self._slots[BAG_SLOT]
+        next_bag = next((b for b in self._priority if b not in self._finished), None)
         candidates = []
         for choice in choices:
             kind, obj = choice["kind"], choice.get("object_id")
-            if kind == "SupplyBag" and obj != next_bag:
+            if kind == "SupplyItem" and self._item_bag[obj] != (bag or next_bag) and (bag is None or self._missing_source_items(bag)):
                 continue
-            if kind == "SupplyItem" and self._item_bag[obj] != (bag or next_bag):
-                continue
-            if kind == "ReturnItem" and self._item_bag[obj] == bag:
+            if kind == "ReturnItem" and (self._item_bag[obj] == bag or not self._missing_source_items(bag)
+                    or self._released_current_inputs(bag) or any(self._slots[s] is None for s in ITEM_SLOTS)):
                 continue
             candidates.append(choice)
         order = {
@@ -445,6 +556,7 @@ class LivingRoomFamilyWorkflow:
         }[self._policy]
         if candidates:
             return deepcopy(min(candidates, key=lambda choice: (order.index(choice["kind"]),
+                                                                 self._priority.index(choice["object_id"]) if choice["kind"] == "SupplyBag" else 0,
                                                                  choice.get("object_id", choice.get("item_id", "")))))
         return {"kind": "Wait", "reason": "no_current_enabled_private_choice"}
 

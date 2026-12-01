@@ -2,8 +2,8 @@
   "schema_version": 1,
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "family_travel_livingroom_v3",
-  "task_version": "3",
-  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "task_version": "3-r9",
+  "stage": "CPU_CONTRACT_TESTED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -11,7 +11,7 @@
     "NATIVE_REFERENCE_VALIDATED",
     "MODEL_EVALUATED"
   ],
-  "native_ready": true,
+  "native_ready": false,
   "allowed_check_statuses": [
     "PENDING",
     "PASS",
@@ -21,6 +21,415 @@
   ],
   "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
   "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json"
+        }
+      ],
+      "note": "Current R9 CPU semantic/inventory contract only; native layout/actors/work/video are not established by synthetic adapter tests."
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json"
+        }
+      ],
+      "note": "Current R9 CPU semantic/inventory contract only; native layout/actors/work/video are not established by synthetic adapter tests."
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json"
+        }
+      ],
+      "note": "Current R9 CPU semantic/inventory contract only; native layout/actors/work/video are not established by synthetic adapter tests."
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json"
+        }
+      ],
+      "note": "Current R9 CPU semantic/inventory contract only; native layout/actors/work/video are not established by synthetic adapter tests."
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json"
+        }
+      ],
+      "note": "Current R9 CPU semantic/inventory contract only; native layout/actors/work/video are not established by synthetic adapter tests."
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "definition.json"
+        },
+        {
+          "path": "layout.json"
+        },
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json"
+        }
+      ],
+      "note": "Current R9 CPU semantic/inventory contract only; native layout/actors/work/video are not established by synthetic adapter tests."
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "seated_visible_pack_5_seconds_and_inplace_finish_2_seconds",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "work1_waiting1_inputs2_explicit_promotion_and_early_clearance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current same-ID held + frozen-origin AABB clearance frees origin only; physical promotion and released destination fit/non-overlap require fresh native proof."
+    },
+    {
+      "id": "human_self_supply_and_finished_delivery",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "gaze_support_hand_visible_air_hold_and_slow_lowering",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "common_both_actor_transport_putdown_0p6_seconds",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "R9 native/model evidence pending. Prior R8 PASS is preserved under prior_R8_checks and historical_R8; it does not validate changed mechanics."
+    },
+    {
+      "id": "late_ack_and_pack_hide_preserve_reused_slot_occupants",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json"
+        }
+      ],
+      "note": "Synthetic PackStart→slotreuse→oldcommit/hide, ReturnlateACK, PromotelateACK and DeliverlateACK regressions pass. Native scheduling remains pending."
+    },
+    {
+      "id": "public_current_state_reference_prefetch_before_active_pack_finishes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json"
+        }
+      ],
+      "note": "Pure scripted robot actually releases a waiting bag and future-bag item before active Pack commit in a synthetic trace; private bag priority changes do not change its choice. Native parallel execution remains pending."
+    },
+    {
+      "id": "human_table_face_lower_empty_retract_before_departure",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Current facing/body bend,0.4s FACE,0.6s LOWER, same-ID release/support and0.4s EMPTY_RETRACT must be measured before ACK/turn/departure. CPU chronology rejection is not native proof."
+    }
+  ],
+  "new_native_runs": 0,
+  "new_model_calls": 0,
+  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/r9_core_author_readiness.json",
+  "native_attempt_count": 9,
+  "validated_reference_count": 0,
+  "evidence_scope": {
+    "validation": "R9_CPU_CONTRACT_ONLY_NATIVE_PENDING",
+    "profile": "family_livingroom_v3_r9_staged_bags",
+    "current_profile_native_attempt_count": 0,
+    "current_profile_validated_reference_count": 0,
+    "historical_native_attempt_count": 9,
+    "historical_validated_reference_count": 2,
+    "all_three_private_policies_current_profile": "NOT_ATTEMPTED",
+    "Qwen27B": "NOT_ATTEMPTED",
+    "model_calls": 0,
+    "training": false,
+    "historical_R8": {
+      "profile": "R8",
+      "status": "HISTORICAL_VALIDATED_PROFILE_NOT_R9_PROOF",
+      "native_attempt_count": 9,
+      "validated_reference_count": 1,
+      "prior_evidence_scope": {
+        "validation": "ONE_SCRIPTED_REFERENCE_CURRENT_R8_CASE",
+        "profile": "family_livingroom_v3_r7_visible_5s",
+        "current_profile_native_attempt_count": 3,
+        "current_profile_validated_reference_count": 1,
+        "historical_native_attempt_count": 6,
+        "historical_validated_reference_count": 1,
+        "all_three_private_policies_current_profile": "PRIMARY_ONLY_OTHER2_NOT_ATTEMPTED",
+        "Qwen27B": "NOT_ATTEMPTED",
+        "model_calls": 0,
+        "training": false,
+        "historical_reference06": {
+          "validation": "ONE_SCRIPTED_REFERENCE_CASE_ONLY",
+          "case_id": "reference06",
+          "scenario_id": "family_travel_livingroom_v3",
+          "scene_id": "102817140",
+          "controller": "scripted_reference",
+          "private_policy": "private_priority_01",
+          "seed": 106010005,
+          "native_attempt_count": 6,
+          "validated_reference_count": 1,
+          "other_private_policies": {
+            "private_priority_02": "NOT_ATTEMPTED",
+            "private_priority_03": "NOT_ATTEMPTED"
+          },
+          "Qwen27B": "NOT_ATTEMPTED",
+          "model_calls": 0,
+          "training": false,
+          "raw_snapshot": "artifacts/flr6",
+          "frozen_runtime": {
+            "plan_sha256": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
+            "definition_sha256": "dcbde58a1afdfaf23d1194fb977cd79b902f0c81d7f9da05982adc1aa84a8df9",
+            "layout_sha256": "59d900e34fe325b28d662bd85c6006dacecbd81a193b3ec08226e533dd9c898b",
+            "native_source_sha256": "200724fd4a8e88d4b7a271e3902e25d18f57b5c8e05438c15c8598ca5076938c"
+          },
+          "evidence": [
+            {
+              "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
+              "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
+            },
+            {
+              "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
+              "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
+            },
+            {
+              "path": "benchmark/evidence/family_livingroom_v3/reference06/limited_root_visual_review_v1.json",
+              "sha256": "d51f7743aadd01a59fb12c1735150208cb46090d67267cdbd4d0d39430be2f32"
+            }
+          ],
+          "observed": {
+            "pack_commits": 12,
+            "finish_intervals": 4,
+            "delivered_bags": 4,
+            "first_bag_fits": 4,
+            "accepted_pose_reuses": 12,
+            "public_input_triplets": 18,
+            "native_seconds": 560.0960000000074,
+            "uncut_video_frames": 5602,
+            "human_completed_transport": {
+              "SupplyBag": 0,
+              "SupplyItem": 11,
+              "ReturnItem": 5,
+              "DeliverBag": 0
+            },
+            "robot_completed_transport": {
+              "SupplyBag": 4,
+              "SupplyItem": 7,
+              "ReturnItem": 1,
+              "DeliverBag": 4
+            }
+          },
+          "unvalidated": [
+            "Other two private policies",
+            "Actual human SupplyBag/DeliverBag paths",
+            "All possible human/robot transport choices",
+            "Full-frame occlusion/readability",
+            "Physical contact/force closure, cloth/bag interiors, swept whole-body collision and animated sit/stand",
+            "Qwen27B closed-loop task behavior, comparisons, time advantage or generalization"
+          ],
+          "prospective_annotations": "Frozen authored target/source text and layout.future_execution remain prospective history; this separate post-validation scope does not rewrite frozen run files or their prevalidation native_ready=false self-tags."
+        },
+        "limitation": "R6 demonstrated the distinct30s static profile only. Its raw source/definition/layout/receipts/video remain immutable history, not R7 success. New5s visiblehold+lowering, gaze/support hand and0.6s released-kinematic putdown require separate native probe/reference.",
+        "current_reference08": {
+          "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
+          "case_id": "reference08",
+          "source_profile": "R8",
+          "private_policy": "private_priority_01",
+          "seed": 106020002,
+          "native_seconds": 318.0000000000075,
+          "control_ticks": 3180,
+          "video_frames": 3181,
+          "pack_commits": 12,
+          "finish_commits": 4,
+          "delivered_bags": [
+            "backpack",
+            "suitcase",
+            "lunch_cooler",
+            "toiletry_bag"
+          ],
+          "model_calls": 0,
+          "training": false,
+          "other_private_policies": "NOT_ATTEMPTED",
+          "Qwen27B": "NOT_ATTEMPTED",
+          "human_bag_supply_or_delivery": "NOT_OBSERVED",
+          "public_samples": 18,
+          "role_counts": {
+            "human": {
+              "SupplyBag": 0,
+              "SupplyItem": 13,
+              "ReturnItem": 4,
+              "DeliverBag": 0
+            },
+            "robot": {
+              "SupplyBag": 4,
+              "SupplyItem": 4,
+              "ReturnItem": 1,
+              "DeliverBag": 4
+            }
+          }
+        },
+        "evidence": [
+          "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json"
+        ]
+      },
+      "prior_current_validation": {
+        "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
+        "case_id": "reference08",
+        "source_profile": "R8",
+        "private_policy": "private_priority_01",
+        "seed": 106020002,
+        "native_seconds": 318.0000000000075,
+        "control_ticks": 3180,
+        "video_frames": 3181,
+        "pack_commits": 12,
+        "finish_commits": 4,
+        "delivered_bags": [
+          "backpack",
+          "suitcase",
+          "lunch_cooler",
+          "toiletry_bag"
+        ],
+        "model_calls": 0,
+        "training": false,
+        "other_private_policies": "NOT_ATTEMPTED",
+        "Qwen27B": "NOT_ATTEMPTED",
+        "human_bag_supply_or_delivery": "NOT_OBSERVED",
+        "public_samples": 18,
+        "role_counts": {
+          "human": {
+            "SupplyBag": 0,
+            "SupplyItem": 13,
+            "ReturnItem": 4,
+            "DeliverBag": 0
+          },
+          "robot": {
+            "SupplyBag": 4,
+            "SupplyItem": 4,
+            "ReturnItem": 1,
+            "DeliverBag": 4
+          }
+        }
+      },
+      "frozen_document_sha256": {
+        "definition": "25287dc22dad306afd1e682e1fe9153034a4ef9e561c8d1cc64011459e57c95c",
+        "layout": "36fa08810a4bb62fd073190cb393bec67d490d67a2f9fff70c926d321aead060",
+        "checklist": "cea491e93473d6c279084df1d15a8ec1e1e8fe0789c90610148fe587933a9325"
+      },
+      "scope": "R6 and R8 receipts/videos/consumed attempts remain original history; no success transfers to R9."
+    },
+    "limitation": "New work/waiting layout, early physical slot clearance, staged promotion, human facing/bend/retract and hand pose require a fresh geometry/motion probe and complete reference."
+  },
+  "historical_validated_reference_count": 2,
+  "native_ready_scope": "R9_NATIVE_PENDING_NO_CURRENT_REFERENCE",
+  "current_validation": {
+    "profile": "family_livingroom_v3_r9_staged_bags",
+    "status": "NATIVE_PENDING",
+    "native_runs": 0,
+    "validated_reference_count": 0,
+    "model_calls": 0
+  },
+  "prior_R8_checks": [
     {
       "id": "believable_goal_and_exact_current_terminal_state",
       "status": "PASS",
@@ -253,174 +662,5 @@
       ],
       "note": "Observed R8 primary case only: exact native IDs/ACKs, current-state and uncut recording evidence; no model/other-policy/physical-force generalization claim."
     }
-  ],
-  "new_native_runs": 9,
-  "new_model_calls": 0,
-  "cpu_evidence": "benchmark/evidence/family_livingroom_v3/revision08_source/core_author_readiness_v2.json",
-  "native_attempt_count": 9,
-  "validated_reference_count": 1,
-  "evidence_scope": {
-    "validation": "ONE_SCRIPTED_REFERENCE_CURRENT_R8_CASE",
-    "profile": "family_livingroom_v3_r7_visible_5s",
-    "current_profile_native_attempt_count": 3,
-    "current_profile_validated_reference_count": 1,
-    "historical_native_attempt_count": 6,
-    "historical_validated_reference_count": 1,
-    "all_three_private_policies_current_profile": "PRIMARY_ONLY_OTHER2_NOT_ATTEMPTED",
-    "Qwen27B": "NOT_ATTEMPTED",
-    "model_calls": 0,
-    "training": false,
-    "historical_reference06": {
-      "validation": "ONE_SCRIPTED_REFERENCE_CASE_ONLY",
-      "case_id": "reference06",
-      "scenario_id": "family_travel_livingroom_v3",
-      "scene_id": "102817140",
-      "controller": "scripted_reference",
-      "private_policy": "private_priority_01",
-      "seed": 106010005,
-      "native_attempt_count": 6,
-      "validated_reference_count": 1,
-      "other_private_policies": {
-        "private_priority_02": "NOT_ATTEMPTED",
-        "private_priority_03": "NOT_ATTEMPTED"
-      },
-      "Qwen27B": "NOT_ATTEMPTED",
-      "model_calls": 0,
-      "training": false,
-      "raw_snapshot": "artifacts/flr6",
-      "frozen_runtime": {
-        "plan_sha256": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
-        "definition_sha256": "dcbde58a1afdfaf23d1194fb977cd79b902f0c81d7f9da05982adc1aa84a8df9",
-        "layout_sha256": "59d900e34fe325b28d662bd85c6006dacecbd81a193b3ec08226e533dd9c898b",
-        "native_source_sha256": "200724fd4a8e88d4b7a271e3902e25d18f57b5c8e05438c15c8598ca5076938c"
-      },
-      "evidence": [
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
-          "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
-          "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
-        },
-        {
-          "path": "benchmark/evidence/family_livingroom_v3/reference06/limited_root_visual_review_v1.json",
-          "sha256": "d51f7743aadd01a59fb12c1735150208cb46090d67267cdbd4d0d39430be2f32"
-        }
-      ],
-      "observed": {
-        "pack_commits": 12,
-        "finish_intervals": 4,
-        "delivered_bags": 4,
-        "first_bag_fits": 4,
-        "accepted_pose_reuses": 12,
-        "public_input_triplets": 18,
-        "native_seconds": 560.0960000000074,
-        "uncut_video_frames": 5602,
-        "human_completed_transport": {
-          "SupplyBag": 0,
-          "SupplyItem": 11,
-          "ReturnItem": 5,
-          "DeliverBag": 0
-        },
-        "robot_completed_transport": {
-          "SupplyBag": 4,
-          "SupplyItem": 7,
-          "ReturnItem": 1,
-          "DeliverBag": 4
-        }
-      },
-      "unvalidated": [
-        "Other two private policies",
-        "Actual human SupplyBag/DeliverBag paths",
-        "All possible human/robot transport choices",
-        "Full-frame occlusion/readability",
-        "Physical contact/force closure, cloth/bag interiors, swept whole-body collision and animated sit/stand",
-        "Qwen27B closed-loop task behavior, comparisons, time advantage or generalization"
-      ],
-      "prospective_annotations": "Frozen authored target/source text and layout.future_execution remain prospective history; this separate post-validation scope does not rewrite frozen run files or their prevalidation native_ready=false self-tags."
-    },
-    "limitation": "R6 demonstrated the distinct30s static profile only. Its raw source/definition/layout/receipts/video remain immutable history, not R7 success. New5s visiblehold+lowering, gaze/support hand and0.6s released-kinematic putdown require separate native probe/reference.",
-    "current_reference08": {
-      "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
-      "case_id": "reference08",
-      "source_profile": "R8",
-      "private_policy": "private_priority_01",
-      "seed": 106020002,
-      "native_seconds": 318.0000000000075,
-      "control_ticks": 3180,
-      "video_frames": 3181,
-      "pack_commits": 12,
-      "finish_commits": 4,
-      "delivered_bags": [
-        "backpack",
-        "suitcase",
-        "lunch_cooler",
-        "toiletry_bag"
-      ],
-      "model_calls": 0,
-      "training": false,
-      "other_private_policies": "NOT_ATTEMPTED",
-      "Qwen27B": "NOT_ATTEMPTED",
-      "human_bag_supply_or_delivery": "NOT_OBSERVED",
-      "public_samples": 18,
-      "role_counts": {
-        "human": {
-          "SupplyBag": 0,
-          "SupplyItem": 13,
-          "ReturnItem": 4,
-          "DeliverBag": 0
-        },
-        "robot": {
-          "SupplyBag": 4,
-          "SupplyItem": 4,
-          "ReturnItem": 1,
-          "DeliverBag": 4
-        }
-      }
-    },
-    "evidence": [
-      "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json"
-    ]
-  },
-  "historical_validated_reference_count": 1,
-  "native_ready_scope": "R8/reference08/private_priority_01/106020002 only",
-  "current_validation": {
-    "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
-    "case_id": "reference08",
-    "source_profile": "R8",
-    "private_policy": "private_priority_01",
-    "seed": 106020002,
-    "native_seconds": 318.0000000000075,
-    "control_ticks": 3180,
-    "video_frames": 3181,
-    "pack_commits": 12,
-    "finish_commits": 4,
-    "delivered_bags": [
-      "backpack",
-      "suitcase",
-      "lunch_cooler",
-      "toiletry_bag"
-    ],
-    "model_calls": 0,
-    "training": false,
-    "other_private_policies": "NOT_ATTEMPTED",
-    "Qwen27B": "NOT_ATTEMPTED",
-    "human_bag_supply_or_delivery": "NOT_OBSERVED",
-    "public_samples": 18,
-    "role_counts": {
-      "human": {
-        "SupplyBag": 0,
-        "SupplyItem": 13,
-        "ReturnItem": 4,
-        "DeliverBag": 0
-      },
-      "robot": {
-        "SupplyBag": 4,
-        "SupplyItem": 4,
-        "ReturnItem": 1,
-        "DeliverBag": 4
-      }
-    }
-  }
+  ]
 }

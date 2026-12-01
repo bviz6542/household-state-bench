@@ -1,0 +1,115 @@
+{
+  "schema": "family_livingroom_r9_putdown_math_source_peer_v1",
+  "status": "INDEPENDENT_NARROW_SOURCE_MATH_API_PASS",
+  "reviewed_source": {
+    "path": "src/household_state_bench/native_family_livingroom_putdown.py",
+    "sha256": "0535a44addc9a91ccacd244b822c56acdad2aa3e407920de4e5825d52c67fd8d"
+  },
+  "scope": "Independent static source and algebra review of the runtime-owned putdown helper only. This does not approve the reviewer's own core/config/launcher, the broader controller, geometry, or actual native readiness.",
+  "findings": [],
+  "resolved_during_draft_review": [
+    {
+      "id": "WORLD_Y_COMPOSITION_NOT_BASE_ROT_GETTER_DELTA",
+      "original_problem": "Installed KinematicHumanoid.base_rot reads the full root-quaternion angle with an offset, while its setter replaces root rotation with a world-Y quaternion. Adding an anatomical facing delta to that getter is not a world-Y composition when C/O are nontrivial.",
+      "resolution": "yaw_about_fixed_base left-composes measured B.rotation by Ry(delta), preserves actual B.translation/O/joints, then checks actual signed hip/torso frontal cosine and ground anchor. No getter or target-directed sign flip supplies facing authority."
+    },
+    {
+      "id": "RESTORE_COMPARE_REQUIRES_FULL_ACTUAL_NATIVE_SNAPSHOT",
+      "original_problem": "A draft restore packet with only J/O/B lacked native_actor_id and joint_groups required by compare_native_pose and would always reject restoration.",
+      "resolution": "_state records the full actual native snapshot before each paused plan; restoration compares actual actor identity/topology/J/O/B with q/-q equivalence and the original1e-5 gates. Controller numeric readbacks and unchanged native clock are checked separately."
+    },
+    {
+      "id": "NONFINITE_RELEASED_TRANSFORM_CANNOT_PASS_UNCHANGED_GUARD",
+      "original_problem": "NaN in a released transform made max(abs(delta))>1e-5 false and could pass the draft empty-retract unchanged-object guard.",
+      "resolution": "The final source validates both current and saved released matrices as finite proper rigid4x4 transforms before tolerance comparison, and requires the exact current native object ID and empty actual grasp manager. No pose correction or threshold change was added."
+    }
+  ],
+  "reviewed_contracts": [
+    {
+      "id": "full_6d_held_object_attachment",
+      "result": "PASS_SOURCE",
+      "reason": "K=inv(actualEE)*actualObject is measured once; held object follows actualEE*K with same native-ID manager checks. targetEE=targetObject*inv(K) is the correct endpoint seed. Proper-rigid prevalidation rejects scale/shear/reflection/nonfinite matrices. Native matrix construction transposes row data into explicit Magnum columns."
+    },
+    {
+      "id": "signed_world_y_facing_and_fixed_base",
+      "result": "PASS_SOURCE_ALGEBRA",
+      "reason": "atan2(fz*dx-fx*dz,dot) has the correct sign for right-handed Ry acting in XZ. Under installed F=(B*C^-1)*O, world-Y composition of B.rotation with fixed B.translation rotates the body about the base anchor without double-applying O. Actual anatomical proxy, native anchor readback and finite nonzero planar vectors gate the result."
+    },
+    {
+      "id": "one_seed_one_fk_fixed_path",
+      "result": "PASS_SOURCE",
+      "reason": "One installed left-hand reach-mocap seed precedes one bounded spine/left-arm FK objective using three rigid-object markers plus the seed neck. The endpoint must meet0.008m marker,2degree orientation and positive5degree additional forward lean gates, with unchanged B. There is no alternate seed/height/angle/radius search or root nudge. Nine declared interpolation samples test the planned feet envelope."
+    },
+    {
+      "id": "joint_offset_base_interpolation",
+      "result": "PASS_SOURCE_ALGEBRA",
+      "reason": "Actual spherical joint slices use shortest unit-xyzw SLERP with one smoothstep; O and B each use the same one-easing rigid interpolation. The helper does not overwrite a source frame or add B/O deltas twice. Elapsed native time is finite/nonnegative and phases clamp to their fixed endpoints; whole sampling-interval overruns remain measured."
+    },
+    {
+      "id": "native_readback_restore_and_foot_lean_checks",
+      "result": "PASS_SOURCE",
+      "reason": "Both paused plans finally restore actual J/O/B/controller state and verify numeric readback/native time. FACE and bend/retract record actual native foot proxies with finite floor/envelope checks. Actual release repeats endpoint rigid/marker/orientation/finite-lean validation; a paused planned endpoint alone cannot authorize release."
+    },
+    {
+      "id": "release_then_empty_retract",
+      "result": "PASS_SOURCE_WITH_CALLER_CONTRACT",
+      "reason": "The helper returns RELEASE_AND_CHECK_SUPPORT only after actual held endpoint validation and measured lower duration. begin_empty_retract requires the actual manager no longer grasping; subsequent motion keeps the released object fixed and exact-ID while retracting the empty hand for the full declared duration. DONE is returned only after that interval. The helper itself never acknowledges workflow completion. The caller's native support/desnap and final ACK order require the separate broader runtime review."
+    },
+    {
+      "id": "failure_and_private_boundary",
+      "result": "PASS_SOURCE",
+      "reason": "Failed paused fits retain measured state/endpoint and exception before restoration; actual motion rows retain native time/actor/object/feet/body. The helper reads current actual targets only, calls no model or private priority chooser, and never invents a successful flow transition or hidden progress."
+    }
+  ],
+  "read_only_dependency_context": [
+    {
+      "path": "src/household_state_bench/family_livingroom_motion.py",
+      "sha256": "6058c24a5edabe923c118b1445b1388baea7a57440249d0de1332fce7a7b1f49",
+      "scope": "Read rigid validation/row convention/SLERP/easing algebra; no tests or runtime call."
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "scope": "Read spherical joint metadata, native link measurements, bounded FK and foot-proxy contracts. No import or execution."
+    }
+  ],
+  "installed_sdk_source_only_context": [
+    {
+      "local_path": "C:/Users/mraz9/Documents/ChatGPT/HRI/household-state-bench/build/workspace_setup_operator_v1/heading_API_sources_v1/kinematic_humanoid.py",
+      "sha256": "14403bb58ea3661db12046c438fa58f1e164ca9c555358e950f344ea3c8e8f5e",
+      "contract": "set_joint_transform: F=(B*inverse(offset_transform_base))*O; base_transformation recovers B; base_pos=B.translation+base_offset; base_rot getter is not general yaw."
+    },
+    {
+      "local_path": "C:/Users/mraz9/Documents/ChatGPT/HRI/household-state-bench/build/workspace_setup_operator_v1/heading_API_sources_v1/humanoid_rearrange_controller.py",
+      "sha256": "ea9b9982278ee5343e380579ae9b9d59ec266dd381210eb04fcb67ce90491955",
+      "contract": "calculate_stop_pose and calculate_reach_pose update declared joint/offset controller state; index_hand0 denotes left_hand with explicit processed-data availability guard."
+    },
+    {
+      "local_path": "C:/Users/mraz9/Documents/ChatGPT/HRI/household-state-bench/build/humanoid_base_controller_source_v1/humanoid_base_controller.py",
+      "sha256": "62dbdd3c3dca7ea0c20155e6ea3c256a303a6cb78f3ca5377b06982e15b6da1e",
+      "contract": "reset initializes O/B/prev_orientation; the helper requires an initialized actual walking controller and copies its four declared fields. This source copy is not new actual SDK execution proof."
+    }
+  ],
+  "source_grammar": {
+    "python39_ast_parse_only": true,
+    "actual_native39_execution": false
+  },
+  "peer_execution": {
+    "author_tests_reexecuted": 0,
+    "new_tests": 0,
+    "SDK_imports": 0,
+    "Env": 0,
+    "Simulator": 0,
+    "GPU": 0,
+    "model_calls": 0,
+    "SSH": 0,
+    "source_edits": 0
+  },
+  "not_established": [
+    "Actual source compatibility/fit of this new helper on Pro native runtime; fresh source-frozen probe remains required.",
+    "Actual all-bag staging fit/nonoverlap/support, actor navigation and full-reference scheduling; broader peer and native evidence are separate.",
+    "Rendered naturalness, visible waist bend and table-facing, finger appearance and full-clip QA; these need actual uncut native video.",
+    "Physical contact, force closure, foot planting, swept whole-body collision clearance, comfort or biomechanical realism.",
+    "Model policy performance, learning, time advantage, unique GT or generalization."
+  ]
+}

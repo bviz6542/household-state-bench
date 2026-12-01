@@ -1,10 +1,12 @@
-"""R7 timing contract only; no simulator, model, seed or execution side effects."""
-PROFILE = "family_livingroom_v3_r7_visible_5s"
+"""R9 staging/placement timing contract; no simulator or execution side effects."""
+PROFILE = "family_livingroom_v3_r9_staged_bags"
 PACK_SECONDS = 5.0
 PACK_VISIBLE_HOLD_SECONDS = 4.2
 PACK_LOWER_SECONDS = 0.8
 FINISH_SECONDS = 2.0
 TRANSPORT_PUTDOWN_SECONDS = 0.6
+FACE_SECONDS = 0.4
+HUMAN_PUTDOWN_RETRACT_SECONDS = 0.4
 TIME_EPSILON_SECONDS = 1e-9
 
 
@@ -14,7 +16,9 @@ def timing_config():
             "pack_visible_hold_seconds": PACK_VISIBLE_HOLD_SECONDS,
             "pack_lower_seconds": PACK_LOWER_SECONDS,
             "finish_seconds": FINISH_SECONDS,
-            "transport_putdown_seconds": TRANSPORT_PUTDOWN_SECONDS}
+            "transport_putdown_seconds": TRANSPORT_PUTDOWN_SECONDS,
+            "human_table_face_seconds": FACE_SECONDS,
+            "human_table_retract_seconds": HUMAN_PUTDOWN_RETRACT_SECONDS}
 
 
 def pack_visual_phase(verified_visible_seconds):

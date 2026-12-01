@@ -4,12 +4,13 @@ import json
 import unittest
 
 from household_state_bench.family_livingroom_workflow import (
-    BAG_MEMBERS, BAG_SLOT, ITEM_SLOTS, PRIVATE_BAG_PRIORITIES,
+    BAG_MEMBERS, BAG_SLOT, WAITING_BAG_SLOT, ITEM_SLOTS, PRIVATE_BAG_PRIORITIES,
     LivingRoomFamilyWorkflow, WorkflowError,
 )
 from household_state_bench.family_livingroom_config import (
     PACK_SECONDS, PACK_VISIBLE_HOLD_SECONDS, PACK_LOWER_SECONDS, FINISH_SECONDS,
     PROFILE, TRANSPORT_PUTDOWN_SECONDS, pack_visual_phase, timing_config,
+    FACE_SECONDS, HUMAN_PUTDOWN_RETRACT_SECONDS,
 )
 
 
@@ -33,14 +34,26 @@ class Harness:
         claim = self.flow.claim_transport(obj, kind, actor)
         contents = self.contents(obj) if kind == "DeliverBag" else {}
         self.flow.ack_grasp(obj, actor, self.ev(obj, actor, grasp_verified=True, **contents))
-        self.now += 1.0
+        if claim["origin_slot"] is not None:self.clear_origin(obj,actor,claim["origin_slot"])
+        human_table=actor=="human" and claim['destination'] in (BAG_SLOT,WAITING_BAG_SLOT,*ITEM_SLOTS)
+        start=self.now+(FACE_SECONDS if human_table else 0.)
+        end=start+TRANSPORT_PUTDOWN_SECONDS
+        self.now=end+(HUMAN_PUTDOWN_RETRACT_SECONDS if human_table else 0.)
         self.flow.ack_release(obj, actor, claim["destination"], self.ev(
             obj, actor, zone=claim["destination"], released=True, hand_empty=True,
             support_verified=True, support_id=900 if claim["destination"] != "entrance" else 901,
-            putdown_motion_verified=True, putdown_started_native_time_seconds=self.now-TRANSPORT_PUTDOWN_SECONDS,
+            destination_nonoverlap_verified=True,human_table_facing_verified=True,empty_retract_verified=True,
+            measured_face_seconds=FACE_SECONDS,measured_retract_seconds=HUMAN_PUTDOWN_RETRACT_SECONDS,
+            putdown_motion_verified=True, putdown_started_native_time_seconds=start,putdown_finished_native_time_seconds=end,
             measured_putdown_seconds=TRANSPORT_PUTDOWN_SECONDS,
             **contents))
         return claim
+
+    def clear_origin(self,obj,actor,slot):
+        self.flow.ack_slot_cleared(obj,actor,slot,self.ev(obj,actor,origin_slot=slot,
+            grasp_verified=True,origin_slot_clear_verified=True,
+            object_aabb_world_min=[2.,0.,2.],object_aabb_world_max=[3.,1.,3.],
+            slot_region_world_min=[-1.,0.,-1.],slot_region_world_max=[1.,0.,1.]))
 
     def work_ev(self, obj, bag, **extra):
         return self.ev(obj, "human", bag_id=bag, bag_native_id=self.ids[bag],
@@ -54,6 +67,7 @@ class Harness:
             item, bag, item_released_at_table=True, support_verified=True,
             support_id=900, bag_support_id=900))
         self.flow.ack_grasp(item, "human", self.ev(item, "human", grasp_verified=True))
+        self.clear_origin(item,"human",self.flow.object_state(item)['claim']['origin_slot'])
         self.flow.start_pack(item, self.work_ev(item, bag, grasp_verified=True,
             hand_in_bag_verified=True, packing_started_observed=True))
 
@@ -116,15 +130,13 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
     def test_atomic_slot_reservations_and_actor_busy_prevent_double_supply(self):
         h = Harness()
         self.assertEqual(h.flow.supply_bag_claim("backpack", "human")["destination"], BAG_SLOT)
-        with self.assertRaises(WorkflowError):
-            h.flow.supply_bag_claim("suitcase", "robot")
+        self.assertEqual(h.flow.supply_bag_claim("suitcase", "robot")["destination"], WAITING_BAG_SLOT)
         with self.assertRaises(WorkflowError):
             h.flow.supply_claim("reading_book", "human")
-        self.assertEqual(h.flow.supply_claim("reading_book", "robot")["destination"], ITEM_SLOTS[0])
         with self.assertRaises(WorkflowError):
             h.flow.ack_grasp("reading_book", "human", h.ev("reading_book", "human", grasp_verified=True))
         # A claim reserves the slot even before native grasp or release.
-        self.assertEqual(h.flow.current_progress()["slots"][ITEM_SLOTS[0]], "reading_book")
+        self.assertEqual(h.flow.current_progress()["slots"][WAITING_BAG_SLOT], "suitcase")
         self.assertEqual(h.flow.transport_choices("robot"), [])
 
     def test_wrong_native_identity_and_release_leave_claim_and_slots_unchanged(self):
@@ -154,6 +166,7 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
         with self.assertRaises(WorkflowError):
             h.flow.advance_native_time(h.now, h.work_ev("reading_book", "backpack", hold_interval_verified=True))
         h.flow.ack_grasp("reading_book", "human", h.ev("reading_book", "human", grasp_verified=True))
+        h.clear_origin("reading_book","human",h.flow.object_state("reading_book")['claim']['origin_slot'])
         h.flow.start_pack("reading_book", h.work_ev("reading_book", "backpack",
             grasp_verified=True, hand_in_bag_verified=True, packing_started_observed=True))
         h.advance("reading_book", "backpack", PACK_SECONDS - .1)
@@ -195,15 +208,15 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
         with self.assertRaises(WorkflowError):
             h.flow.supply_claim("reading_book", "human")
         h.transport("hat", "ReturnItem", "human")
-        self.assertEqual(set(h.flow.current_progress()["slots"]), {BAG_SLOT, *ITEM_SLOTS})
+        self.assertEqual(set(h.flow.current_progress()["slots"]), {BAG_SLOT, WAITING_BAG_SLOT, *ITEM_SLOTS})
         self.assertEqual(h.flow.current_progress()["slots"][ITEM_SLOTS[1]], "hand_towel")
         h.transport("hand_towel", "ReturnItem")
         for item in BAG_MEMBERS["backpack"]:
             h.transport(item, "SupplyItem")
             h.pack(item, "backpack")
         h.finish("backpack")
-        with self.assertRaises(WorkflowError):
-            h.flow.supply_bag_claim("suitcase", "human")
+        h.transport("suitcase","SupplyBag","human")
+        with self.assertRaises(WorkflowError):h.flow.supply_bag_claim("toiletry_bag","robot")
         h.transport("backpack", "DeliverBag", "human")
         self.assertEqual(h.flow.supply_bag_claim("suitcase")["destination"], BAG_SLOT)
 
@@ -302,14 +315,18 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
         h.now = .5
         early=h.ev("backpack", "human", zone=claim["destination"], released=True, hand_empty=True,
             support_verified=True, support_id=900, putdown_motion_verified=True,
-            putdown_started_native_time_seconds=0., measured_putdown_seconds=.5)
+            putdown_started_native_time_seconds=0.,putdown_finished_native_time_seconds=.5, measured_putdown_seconds=.5,
+            destination_nonoverlap_verified=True,human_table_facing_verified=True,empty_retract_verified=True,
+            measured_face_seconds=FACE_SECONDS,measured_retract_seconds=HUMAN_PUTDOWN_RETRACT_SECONDS)
         with self.assertRaisesRegex(WorkflowError,"common0.6s"):
             h.flow.ack_release("backpack", "human", claim["destination"], early)
         self.assertEqual(h.flow.current_progress()["slots"][BAG_SLOT],"backpack")
         self.assertIsNone(h.flow.current_progress()["active_bag"])
         self.assertEqual(h.flow.transport_choices("human"),[])
-        h.now=TRANSPORT_PUTDOWN_SECONDS
-        early.update(measured_native_time_seconds=h.now, measured_putdown_seconds=h.now)
+        h.now=FACE_SECONDS+TRANSPORT_PUTDOWN_SECONDS+HUMAN_PUTDOWN_RETRACT_SECONDS
+        early.update(measured_native_time_seconds=h.now,putdown_started_native_time_seconds=FACE_SECONDS,
+                     putdown_finished_native_time_seconds=FACE_SECONDS+TRANSPORT_PUTDOWN_SECONDS,
+                     measured_putdown_seconds=TRANSPORT_PUTDOWN_SECONDS)
         h.flow.ack_release("backpack", "human", claim["destination"], early)
         self.assertEqual(h.flow.current_progress()["active_bag"],"backpack")
 
@@ -338,6 +355,119 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
             h.flow.advance_native_time(h.now,h.work_ev("reading_book","backpack",
                 visual_phase="VISIBLE_HOLD",grasp_verified=True))
         h.now-=dt;h.commit_pack("reading_book","backpack")
+
+    def test_staged_physical_promotion_and_late_delivery_ack_preserve_new_active(self):
+        h=Harness();h.transport("backpack","SupplyBag");h.transport("suitcase","SupplyBag")
+        self.assertEqual(h.flow.object_state("suitcase")['zone'],WAITING_BAG_SLOT)
+        for item in BAG_MEMBERS['backpack']:h.transport(item,'SupplyItem');h.pack(item,'backpack')
+        h.finish('backpack');h.flow.deliver_claim('backpack','robot')
+        h.flow.ack_grasp('backpack','robot',h.ev('backpack','robot',grasp_verified=True,**h.contents('backpack')))
+        with self.assertRaises(WorkflowError):h.flow.supply_bag_claim('suitcase','human')
+        before=deepcopy(h.flow.__dict__)
+        overlapping=h.ev('backpack','robot',origin_slot=BAG_SLOT,grasp_verified=True,origin_slot_clear_verified=True,
+            object_aabb_world_min=[-.5,0.,-.5],object_aabb_world_max=[.5,1.,.5],
+            slot_region_world_min=[-1.,0.,-1.],slot_region_world_max=[1.,0.,1.])
+        with self.assertRaisesRegex(WorkflowError,'still overlaps'):h.flow.ack_slot_cleared('backpack','robot',BAG_SLOT,overlapping)
+        self.assertEqual(h.flow.__dict__,before)
+        h.clear_origin('backpack','robot',BAG_SLOT)
+        self.assertIsNone(h.flow.current_progress()['active_bag'])
+        promotion=h.transport('suitcase','SupplyBag','human')
+        self.assertEqual(promotion['origin_slot'],WAITING_BAG_SLOT)
+        self.assertEqual(h.flow.current_progress()['active_bag'],'suitcase')
+        self.assertIsNone(h.flow.current_progress()['slots'][WAITING_BAG_SLOT])
+        start=h.now;h.now+=TRANSPORT_PUTDOWN_SECONDS
+        h.flow.ack_release('backpack','robot','entrance',h.ev('backpack','robot',zone='entrance',released=True,
+            hand_empty=True,support_verified=True,support_id=901,putdown_motion_verified=True,
+            putdown_started_native_time_seconds=start,putdown_finished_native_time_seconds=h.now,
+            measured_putdown_seconds=TRANSPORT_PUTDOWN_SECONDS,**h.contents('backpack')))
+        self.assertEqual(h.flow.current_progress()['active_bag'],'suitcase')
+        self.assertEqual(h.flow.current_progress()['slots'][BAG_SLOT],'suitcase')
+
+    def test_reference_releases_future_bag_and_item_while_current_pack_is_active_without_private_priority(self):
+        h=Harness();h.transport('backpack','SupplyBag');h.transport('reading_book','SupplyItem');h.pack('reading_book','backpack')
+        for item in ['crayons','handheld_game']:h.transport(item,'SupplyItem')
+        h.begin_pack('crayons','backpack')
+        choice=h.flow.choose_robot_reference();self.assertEqual(choice['kind'],'SupplyBag')
+        h.transport(choice['object_id'],choice['kind']);self.assertEqual(h.flow.object_state(choice['object_id'])['zone'],WAITING_BAG_SLOT)
+        before=h.flow.choose_robot_reference();h.flow._priority=('toiletry_bag','lunch_cooler','suitcase','backpack')
+        self.assertEqual(h.flow.choose_robot_reference(),before)
+        self.assertEqual(before['kind'],'SupplyItem');self.assertIn(before['object_id'],BAG_MEMBERS['suitcase'])
+        h.transport(before['object_id'],'SupplyItem')
+        self.assertIn(h.flow.object_state(before['object_id'])['zone'],ITEM_SLOTS)
+        self.assertEqual(h.flow.current_progress()['committed_counts']['backpack'],1)
+        self.assertEqual(h.flow._activity['item_id'],'crayons')
+        self.assertIsNone(h.flow.choose_robot_reference())
+
+    def test_human_table_ack_waits_for_actual_retract_after_lowering(self):
+        h=Harness();claim=h.flow.supply_bag_claim('backpack','human')
+        h.flow.ack_grasp('backpack','human',h.ev('backpack','human',grasp_verified=True))
+        end=FACE_SECONDS+TRANSPORT_PUTDOWN_SECONDS;h.now=end
+        e=h.ev('backpack','human',zone=claim['destination'],released=True,hand_empty=True,support_verified=True,
+            support_id=900,putdown_motion_verified=True,putdown_started_native_time_seconds=FACE_SECONDS,
+            putdown_finished_native_time_seconds=end,measured_putdown_seconds=TRANSPORT_PUTDOWN_SECONDS,
+            destination_nonoverlap_verified=True,human_table_facing_verified=True,empty_retract_verified=True,
+            measured_face_seconds=FACE_SECONDS,measured_retract_seconds=HUMAN_PUTDOWN_RETRACT_SECONDS)
+        with self.assertRaisesRegex(WorkflowError,'retract before ACK'):h.flow.ack_release('backpack','human',claim['destination'],e)
+        self.assertIsNone(h.flow.current_progress()['active_bag'])
+        h.now+=HUMAN_PUTDOWN_RETRACT_SECONDS;e['measured_native_time_seconds']=h.now
+        h.flow.ack_release('backpack','human',claim['destination'],e)
+        self.assertEqual(h.flow.current_progress()['active_bag'],'backpack')
+
+    def test_late_pack_return_and_promotion_acks_do_not_erase_reused_origins(self):
+        h=Harness();h.transport('backpack','SupplyBag');h.transport('reading_book','SupplyItem')
+        old_input=h.flow.object_state('reading_book')['zone']
+        h.begin_pack('reading_book','backpack')
+        h.transport('crayons','SupplyItem')
+        self.assertEqual(h.flow.object_state('crayons')['zone'],old_input)
+        h.advance('reading_book','backpack',PACK_SECONDS)
+        h.commit_pack('reading_book','backpack')
+        self.assertEqual(h.flow.current_progress()['slots'][old_input],'crayons')
+        # A held returned prop clears only its origin. Its delayed source ACK
+        # must not free a different prop released into that same input slot.
+        claim=h.flow.return_item_claim('crayons','robot')
+        h.flow.ack_grasp('crayons','robot',h.ev('crayons','robot',grasp_verified=True))
+        h.clear_origin('crayons','robot',claim['origin_slot'])
+        h.transport('handheld_game','SupplyItem','human')
+        start=h.now;h.now+=TRANSPORT_PUTDOWN_SECONDS
+        h.flow.ack_release('crayons','robot',claim['destination'],h.ev('crayons','robot',
+            zone=claim['destination'],released=True,hand_empty=True,support_verified=True,support_id=902,
+            putdown_motion_verified=True,putdown_started_native_time_seconds=start,
+            putdown_finished_native_time_seconds=h.now,measured_putdown_seconds=TRANSPORT_PUTDOWN_SECONDS))
+        self.assertEqual(h.flow.current_progress()['slots'][old_input],'handheld_game')
+        # Promotion keeps a destination reservation while its vacated waiting
+        # origin is reused. Late promotion completion cannot clear that bag.
+        p=Harness();p.transport('backpack','SupplyBag');p.transport('suitcase','SupplyBag')
+        for item in BAG_MEMBERS['backpack']:p.transport(item,'SupplyItem');p.pack(item,'backpack')
+        p.finish('backpack');p.transport('backpack','DeliverBag')
+        promote=p.flow.supply_bag_claim('suitcase','human')
+        p.flow.ack_grasp('suitcase','human',p.ev('suitcase','human',grasp_verified=True))
+        p.clear_origin('suitcase','human',WAITING_BAG_SLOT)
+        p.transport('lunch_cooler','SupplyBag','robot')
+        start=p.now+FACE_SECONDS;end=start+TRANSPORT_PUTDOWN_SECONDS
+        p.now=end+HUMAN_PUTDOWN_RETRACT_SECONDS
+        p.flow.ack_release('suitcase','human',promote['destination'],p.ev('suitcase','human',
+            zone=promote['destination'],released=True,hand_empty=True,support_verified=True,support_id=900,
+            destination_nonoverlap_verified=True,putdown_motion_verified=True,
+            putdown_started_native_time_seconds=start,putdown_finished_native_time_seconds=end,
+            measured_putdown_seconds=TRANSPORT_PUTDOWN_SECONDS,human_table_facing_verified=True,
+            empty_retract_verified=True,measured_face_seconds=FACE_SECONDS,
+            measured_retract_seconds=HUMAN_PUTDOWN_RETRACT_SECONDS))
+        self.assertEqual(p.flow.current_progress()['slots'][WAITING_BAG_SLOT],'lunch_cooler')
+        self.assertEqual(p.flow.current_progress()['slots'][BAG_SLOT],'suitcase')
+
+    def test_reference_prefetch_starts_after_first_released_input_before_remaining_current_supplies(self):
+        for observed in ('released_input','current_pack'):
+            h=Harness();h.transport('backpack','SupplyBag');h.transport('reading_book','SupplyItem')
+            if observed=='current_pack':h.begin_pack('reading_book','backpack')
+            self.assertEqual(set(h.flow._missing_source_items('backpack')),{'crayons','handheld_game'})
+            before=deepcopy(h.flow.__dict__)
+            choice=h.flow.choose_robot_reference()
+            self.assertEqual(h.flow.__dict__,before)
+            self.assertEqual(choice,{'kind':'SupplyBag','object_id':'suitcase','destination':WAITING_BAG_SLOT})
+            # This preference begins useful transport, never forces human idle
+            # or changes the unrestricted current physical action choices.
+            self.assertTrue(any(c['kind']=='SupplyItem' and c['object_id']=='crayons'
+                                for c in h.flow.transport_choices('robot')))
 
 
 if __name__ == "__main__":

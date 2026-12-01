@@ -1,7 +1,26 @@
 # Family travel: living-room packing v3
 
 
-## Current five-second visual profile — R8 reference validated
+## R9: staged preparation and human table placement — native validation pending
+
+The current revision adds a same-table waiting-bag area alongside the work bag
+and two shared item inputs. Either partner may prefetch a different bag or its
+items before the current bag is finished. SUPPLY_BAG also performs an explicit
+pick/carry/release from the waiting area into an empty work area. Native origin
+clearance frees physical capacity while retaining the object lease; late ACKs
+must preserve a newer occupant. The scripted robot uses current released inputs
+to start next-bag transport early, without reading the human private priority.
+
+Human table placement now faces the actual table direction, lowers the still-held
+object while bending, releases after actual endpoint/support checks, and retracts
+empty before another task may turn/depart. Nominal phases are0.4/0.6/0.4seconds.
+The left packing hand has an authored mild15-joint curl. Camera direction uses
+current native hip/neck geometry rather than a scalar root-angle approximation.
+All these new behaviors and the single two-lane layout candidate require new
+combined visual/geometry prerequisites and a full native reference. R8 below
+remains immutable prior evidence, not automatic R9 success.
+
+## Historical five-second profile — R8 reference validated
 
 The user requested bag-directed head pose, a right-hand bag-bracing gesture,
 and a clearly visible item held in the left hand above the bag. R7 uses one
@@ -62,7 +81,7 @@ The bag poses were declared once. All sixteen bag/item source-support checks pas
 
 ## Work flow and choices
 
-There is one bag work slot and two item input slots. A partner claims an
+There is one bag work slot, one waiting-bag slot and two shared item input slots. A partner claims an
 available bag and the exclusive work slot, then actually picks, carries and
 releases the same bag there. Either partner can supply an item to an available
 input slot or return an unpacked input to its original source. No selected
@@ -86,19 +105,20 @@ Release and exact semantic membership must commit before hiding the item. A time
 or disappearance alone cannot complete work. This depicts insertion into a
 rigid closed bag rather than simulating cloth or its interior.
 
-General transport putdown lasts **0.6 native seconds**. The native item is
-released, its rigid transform follows the declared visual path, and the task
-claim/slot remains reserved until the final same-ID/support/empty-hand ACK.
-This released kinematic motion does not establish contact or hand tracking.
+General robot/source/floor transport retains its **0.6-second** released
+kinematic depiction. Human table placement instead keeps the native item attached
+to the actual hand during a body bend and lower, then releases and retracts empty.
+The task claim remains held until the final same-ID/support/non-overlap ACK.
+These authored paths do not establish force contact or foot planting.
 
 The person remains seated between consecutive packing/finishing actions or waiting. A static standing restoration occurs only when the person begins a transport action; no sit/stand animation is claimed.
 
 After three items, the person finishes the bag for **two native seconds in
 place**. The finished bag stays released on the same coffee table. There is no
-completed-bag side table or hidden swap. Either actor may deliver it. The
-conservative bag-slot reservation remains held until that same bag's entrance
-release, support, contents and empty-hand acknowledgement. Pickup or intent
-alone cannot admit the next bag.
+completed-bag side table or hidden swap. Either actor may deliver it. The work slot frees only when the held bag has actually cleared its frozen
+region. The delivery claim remains held until the entrance release/support ACK.
+Another actor may then physically promote a waiting bag; pickup intent alone
+cannot free capacity. A late delivery ACK cannot erase the new work bag.
 
 The human may self-supply a missing bag or item, return a blocking input, and
 deliver a finished bag. Private policies change bag preference and current-action

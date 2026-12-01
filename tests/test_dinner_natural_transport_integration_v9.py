@@ -64,11 +64,11 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
         context=runner_functions({'natural_human_transport','update_transport_hold'},dict(
             args=SimpleNamespace(human_motion_profile='natural_v9'),objects={'plate_1':obj},
             sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(articulated_agent=object(),grasp_mgr=gm)})))
-        context['update_transport_hold'](1,{'event':{'object_id':'plate_1'},'native_keep_transform':'actual_keep'})
+        context['update_transport_hold'](1,{'event':{'transport_id':'hold-plate-1','object_id':'plate_1'},'native_keep_transform':'actual_keep'})
         self.assertEqual(gm._keep_T,'actual_keep');self.assertEqual(calls,['native_update'])
         self.assertFalse(hasattr(obj,'translation'))
         gm.snap_idx=99
-        with self.assertRaises(RuntimeError):context['update_transport_hold'](1,{'event':{'object_id':'plate_1'},'native_keep_transform':'actual_keep'})
+        with self.assertRaises(RuntimeError):context['update_transport_hold'](1,{'event':{'transport_id':'hold-plate-1','object_id':'plate_1'},'native_keep_transform':'actual_keep'})
 
     def test_natural_pickup_begins_facing_reach_before_any_native_snap(self):
         class Position(list):pass
@@ -79,7 +79,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
             sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(grasp_mgr=gm)}),
             mn=SimpleNamespace(Quaternion=lambda *a:'original_rotation'),
             np=SimpleNamespace(asarray=lambda p,**k:Position(p))))
-        job={'event':{'object_id':'plate_1','actor':'human','destination':'sink'}}
+        job={'event':{'transport_id':'pickup-plate-1','object_id':'plate_1','actor':'human','destination':'sink'}}
         context['pickup'](1,job)
         self.assertEqual(job['phase'],'human_face_pick');self.assertEqual(job['human_pick_target'],[1.,1.,2.])
         self.assertFalse(gm.is_grasped)
@@ -100,8 +100,9 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
         context=runner_functions({'natural_human_transport','transport_destination_position','destination_route'},dict(
             args=SimpleNamespace(human_motion_profile='natural_v9'),objects={'plate_1':obj},
             sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(articulated_agent=agent,grasp_mgr=gm)}),
-            place=preview,route=route,stations={'dining_table':[99.,99.,99.]},ingredients=set()))
-        result=context['destination_route'](1,{'object_id':'plate_1','destination':'dining_table'})
+            place=preview,route=route,stations={'dining_table':[99.,99.,99.]},ingredients=set(),natural_motion=True,
+            soup_bowls=('soup_bowl_1','soup_bowl_2'),dining_positions={}))
+        result=context['destination_route'](1,{'transport_id':'place-plate-1','actor':'human','object_id':'plate_1','destination':'dining_table'})
         preview.assert_called_once_with(obj,'dining_table','plate_1',apply=False)
         self.assertEqual(result,['actual_route']);args,kwargs=route.call_args
         self.assertEqual(args,(1,[3.,.85,-1.]));self.assertIs(kwargs['place_object'],obj)
@@ -119,8 +120,10 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
                 route=Mock(return_value=['legacy_route']);preview=Mock(side_effect=AssertionError('Unexpected human place preview'))
                 context=runner_functions({'natural_human_transport','destination_route'},dict(
                     args=SimpleNamespace(human_motion_profile=profile),route=route,place=preview,
-                    stations={'sink':[1.,.8,2.]}))
-                self.assertEqual(context['destination_route'](uid,{'object_id':'board','destination':'sink'}),['legacy_route'])
+                    stations={'sink':[1.,.8,2.]},natural_motion=profile=='natural_v9',
+                    soup_bowls=('soup_bowl_1','soup_bowl_2'),dining_positions={}))
+                self.assertEqual(context['destination_route'](uid,{'transport_id':'legacy-board','actor':'robot'if uid==0 else'human',
+                    'object_id':'board','destination':'sink'}),['legacy_route'])
                 route.assert_called_once_with(uid,[1.,.8,2.]);preview.assert_not_called()
 
     def heading_context(self,anchor_error=0.,getter_bias=0.):
@@ -204,7 +207,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
 
     def test_already_held_human_routes_only_after_upright_recovery_and_keeps_same_grasp(self):
         context,obj,gm,motion,factory,module,clock,route,order,old_pose=self.recovery_context()
-        original_transform=obj.transformation;event={'actor':'human','object_id':'plate_1','destination':'dining_table'}
+        original_transform=obj.transformation;event={'transport_id':'already-held-plate-1','actor':'human','object_id':'plate_1','destination':'dining_table'}
         with patch.dict('sys.modules',{'household_state_bench.dinner_carry_recovery_v9':module}):
             context['start_native'](event);job=context['jobs'][1]
             self.assertEqual(job['phase'],'human_stand_motion');route.assert_not_called();old_pose.restore.assert_not_called()
@@ -223,7 +226,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
     def test_completed_pickup_enters_recovery_and_lost_native_owner_blocks_progress(self):
         context,obj,gm,motion,factory,module,clock,route,order,old_pose=self.recovery_context()
         pickup=SimpleNamespace(apply=Mock(),audit=lambda:dict(ready_to_grasp=False,completed=True))
-        job=dict(event={'actor':'human','object_id':'plate_1','destination':'dining_table'},phase='human_pick_motion',
+        job=dict(event={'transport_id':'picked-plate-1','actor':'human','object_id':'plate_1','destination':'dining_table'},phase='human_pick_motion',
             held=True,human_transport_motion=pickup,native_keep_transform='existing_pickup_keep')
         with patch.dict('sys.modules',{'household_state_bench.dinner_carry_recovery_v9':module}):
             self.assertFalse(context['advance'](1,job))
@@ -239,7 +242,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
             with self.subTest(profile=profile,actor=actor):
                 context,obj,gm,motion,factory,module,clock,route,order,old_pose=self.recovery_context(profile)
                 if actor=='robot':gm.is_grasped=False;gm.snap_idx=None
-                event={'actor':actor,'object_id':'plate_1','destination':'dining_table'}
+                event={'transport_id':'start-'+actor+'-plate-1','actor':actor,'object_id':'plate_1','destination':'dining_table'}
                 with patch.dict('sys.modules',{'household_state_bench.dinner_carry_recovery_v9':module}):
                     context['start_native'](event)
                 factory.assert_not_called()
@@ -261,7 +264,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
                 actual_yaw=agent.base_rot,actual_error_radians=.0142067,tolerance_radians=angular_tolerance)
             return False
         face=Mock(side_effect=not_faced);context['face_transport_target']=face
-        job=dict(event={'actor':'human','object_id':'plate_1','destination':'dining_table'},phase='human_face_place',held=True,
+        job=dict(event={'transport_id':'face-plate-1','actor':'human','object_id':'plate_1','destination':'dining_table'},phase='human_face_place',held=True,
             human_place_position=(1.,.9,2.),human_place_facing_target=(1.,.9,3.),human_place_angular_tolerance=.001)
         transform=obj.transformation
         with patch.dict('sys.modules',{'household_state_bench.dinner_human_transport_motion_v9':SimpleNamespace(set_human_place_motion=place_fk)}):
@@ -299,6 +302,7 @@ class QualifiedWashTransportIntegrationTests(unittest.TestCase):
         finder=SimpleNamespace(snap_point=snap,find_path=Mock(side_effect=find_path))
         context=runner_functions({'natural_human_transport','wash_handoff_target','transport_destination_position','destination_route'},dict(
             args=SimpleNamespace(human_motion_profile='natural_v9'),objects={'potato':obj},ingredients={'potato'},
+            natural_motion=True,soup_bowls=('soup_bowl_1','soup_bowl_2'),dining_positions={},
             wash_approach=SimpleNamespace(materials={'potato':spec}),
             sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(articulated_agent=agent,grasp_mgr=gm)},pathfinder=finder,get_world_time=lambda:22.),
             np=SimpleNamespace(asarray=lambda p,**kw:Vector(p),isfinite=lambda p:SimpleNamespace(all=lambda:all(math.isfinite(v)for v in p)),
@@ -311,7 +315,7 @@ class QualifiedWashTransportIntegrationTests(unittest.TestCase):
     def test_qualified_sink_route_returns_exact_walk_path_without_actor_or_object_teleport(self):
         context,obj,agent,gm,spec,finder,logs,route=self.fixture()
         original_root=tuple(agent.base_pos);original_transform=obj.transformation
-        points=context['destination_route'](1,dict(object_id='potato',destination='sink'))
+        points=context['destination_route'](1,dict(transport_id='wash-potato',actor='human',object_id='potato',destination='sink'))
         self.assertEqual(tuple(points[-1]),spec.stance_world);self.assertEqual(len(points),2)
         path=finder.find_path.call_args.args[0]
         self.assertEqual(tuple(path.requested_start),original_root);self.assertEqual(tuple(path.requested_end),spec.stance_world)
@@ -328,7 +332,7 @@ class QualifiedWashTransportIntegrationTests(unittest.TestCase):
                 context,obj,agent,gm,spec,finder,logs,route=self.fixture(**kwargs)
                 before=tuple(agent.base_pos);transform=obj.transformation
                 with self.assertRaisesRegex(RuntimeError,error):
-                    context['destination_route'](1,dict(object_id='potato',destination='sink'))
+                    context['destination_route'](1,dict(transport_id='wash-potato',actor='human',object_id='potato',destination='sink'))
                 self.assertEqual(tuple(agent.base_pos),before);self.assertIs(obj.transformation,transform)
                 self.assertEqual(logs,[]);route.assert_not_called()
 
@@ -342,9 +346,9 @@ class QualifiedWashTransportIntegrationTests(unittest.TestCase):
             wash_approach=SimpleNamespace(materials={'potato':SimpleNamespace(target_world=target)}),
             np=SimpleNamespace(asarray=lambda p,**kw:Vector(p)),
             stations={'sink':Vector((-1.,.9,2.)),'input_counter':Vector((0.,.8,0.))},
-            grounded=False,soups=False,natural_motion=True,offsets={'potato':(.1,.2)},last_placed={},
+            grounded=False,soups=False,natural_motion=True,offsets={'potato':(.1,.2)},last_placed={},dining_positions={},
             mn=SimpleNamespace(Vector3=lambda p:Vector(p))))
-        event=dict(object_id='potato',destination='sink')
+        event=dict(transport_id='wash-centre-potato',actor='human',object_id='potato',destination='sink')
         self.assertEqual(tuple(context['transport_destination_position'](1,event)),target)
         surface=context['place'](obj,'sink','potato',apply=False)
         self.assertNotEqual(tuple(surface),target);self.assertAlmostEqual(surface[1],.936)

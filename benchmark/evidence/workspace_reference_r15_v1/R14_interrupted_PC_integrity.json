@@ -1,0 +1,22 @@
+{
+  "status": "PC_INTEGRITY_AND_COMPLETE_DECODE_PASS",
+  "archive": {
+    "sha256": "bc5ebb3fc094dc290d394580ce9c65c2d8cc25cca74c7b342b4da1823157998a",
+    "bytes": 221814085,
+    "files": 631,
+    "video_frames": 2681,
+    "video_sha256": "6d2a19c3235121d90123a2a2e0e2448da0e115e90b99603c74b6bb0e6b08a579",
+    "native_ticks": 2680,
+    "success": false,
+    "error": "RuntimeError(\"Fixed transition interval exceeded: {'root_translation': 0.003758257432937918, 'root_rotation': 0.0053975917446774995, 'joint_rotation': 0.09694893207822011, 'EE': 0.11618823805018844, 'foot': 0.014022179896866303}\")",
+    "model_calls": 52
+  },
+  "all_manifest_files_SHA": true,
+  "CRC": true,
+  "decoded_frames": 2681,
+  "video_original_sha256": "6d2a19c3235121d90123a2a2e0e2448da0e115e90b99603c74b6bb0e6b08a579",
+  "snapshot": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\ws14q",
+  "scope": "CLOSED_SINGLE_QWEN27B_R14_KEEP_ALL_OUTCOMES_REFERENCE_REUSED",
+  "all_raw_frames_PC": false,
+  "all_raw_frames_server": true
+}

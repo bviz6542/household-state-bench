@@ -1,0 +1,31 @@
+{
+  "status": "PRIMARY_REFERENCE_VALIDATED_R15_MODEL_PENDING",
+  "scope": "Knownhouse primaryprepare_first only; not generalization/realhuman/force/visionaccuracy. ROOTauthorreview, notindependent.",
+  "reference_evidence": "../workspace_reference_r13_v1/summary.json",
+  "reference_source_commit": "58b8b8c",
+  "reference_native_seconds": 200.00000000000628,
+  "reference_video_SHA": "8fdedf0d96599f8c348ffb0d9efbd025f27e4f1c305dbafc917d809fe84a1a6c",
+  "reference_not_rerun": true,
+  "current_runtime_source_commit": "cc6c143",
+  "human_reach_fix_R14b": {
+    "status": "SINGLE_HUMAN_REACH_PATH_PASS",
+    "external_PC": "artifacts/workspace_human_path_v14_closed/PC_verification.json",
+    "archive_SHA": "0062c0038e68703dc6375c2cb4275678e090cea0092b6504aafbe5189e7deaaf",
+    "old_curve_exactly_reproduced": false
+  },
+  "R14_interrupted_outcome": null,
+  "R15_registered_parent": 868185,
+  "R15_model_seed": 106030009,
+  "R15_manifest_SHA": "e3cf34cd258961cb1f453ef3bf970e314e5628fccb3237da5037d00d928d6f33",
+  "R15_task_outcome": null,
+  "model_identity": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "training_steps": 0,
+  "other_two_human_variations": "NOT_NATIVE_VALIDATED",
+  "remaining": [
+    "Actual R15pilot end+ownedexit+PCdecode+currentstate/input/ACK analysis",
+    "Independentpeerreview notperformed",
+    "Other2privatehumanpolicies notfullnativevalidated"
+  ],
+  "reference_reuse_scope": "R13used0humantransportreaches; exactunheldv8 delegationandusedrobotbranch retained. No newR15reference or freshsame-seedpair claimed."
+}

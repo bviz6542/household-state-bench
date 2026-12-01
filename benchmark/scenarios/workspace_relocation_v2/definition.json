@@ -1,6 +1,6 @@
 {
   "schema": "workspace_relocation_v2",
-  "stage": "CPU_CONTRACT_TESTED",
+  "stage": "NATIVE_REFERENCE_VALIDATED",
   "native_ready": false,
   "authored_household_reason": "Free the temporary shared work table for the household meal and resume personal work at the dedicated desk. Move laptop, keyboard and mouse from old_desk to new_desk. The human prepares the in-use laptop, installs the arrived devices and verifies work at the new desk. After work verification, move usb_cable from old_desk to cable_storage on new_desk. Finish with the old table clear of task items, all required devices released on the new desk, cable released in cable_storage, completed human work, both actors empty handed and no pending jobs.",
   "reason_provenance": "New authored scenario motivation; not a quotation of an earlier user agreement.",
@@ -85,7 +85,7 @@
     ],
     "source_scene_files_unchanged": true
   },
-  "model_or_training_runs": 0,
+  "model_or_training_runs": 2,
   "scope_limits": [
     "Historical313tick prototype does not validate this new cleanup/current-input task.",
     "No dynamic contact-force manipulation, hinge, wiring, electrical or OS execution.",
@@ -94,7 +94,7 @@
     "Runtime transport uses bounded actual FK, measured hand proximity, same-ID retained kinematic grasp, actual desnap with zero pose correction and current support checks; not dynamic Place/contact forces."
   ],
   "native_clock_policy": "Each explicit step uses measured get_world_time after-before for work/WAIT elapsed. Nominal request0.1s is not elapsed. Nonpositive/>2xrequested jumps or any hidden dispatch-time advance fail closed.",
-  "transport_reach_implementation": "Bounded nativeFK/EE interpolation, <=.08m grasp/release gates, zero postrelease pose correction + current9support rays. Independent source/candidate review and native fit PENDING.",
+  "transport_reach_implementation": "R13all8actualrobot FK/reachpaths and4release-support/full reference PASS. R14humanreach97interval pausedpath PASS; R15heldgait45interval pausedpath PASS. All originalfit/hand/support/intervalbounds retained. Fullcurrent27Bpilot pending; not dynamicforce/otherpolicies proof.",
   "prospective_layout_candidate": {
     "id": "workspace_fixed_front_yaw_free_v1",
     "status": "AUTHOR_PROSPECTIVE_NOT_NATIVE_VALIDATED",
@@ -180,7 +180,8 @@
         -0.01,
         0.03
       ]
-    }
+    },
+    "historical_status_note": "Original candidate declaration retained; subsequent tested useframe/poses/current supports are reported in current_evidence and versioned runtime profiles."
   },
   "installed_native_API_source_pins": [
     {
@@ -219,5 +220,13 @@
     "both_required": true,
     "baseline_and_raw_samples_saved": true,
     "not_proof_of": "OS/physical keys/skin contact/skinned-vertex deformation"
-  }
+  },
+  "native_ready_scope": "Primary R13 complete reference validated. R15 held-gait runtime and current27Bpilot remain pending final; global/otherpolicy readiness not claimed.",
+  "model_run_accounting": {
+    "completed_scored": 0,
+    "runtime_interrupted_unscored": 2,
+    "current_R15": "RUNNING_NOT_COUNTED_AS_COMPLETE",
+    "training": 0
+  },
+  "current_evidence": "benchmark/evidence/workspace_reference_r15_v1/summary.json"
 }

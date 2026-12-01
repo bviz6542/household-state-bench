@@ -1,0 +1,1990 @@
+{
+  "status": "SAVED_INPUT_CLOCK_ACK_CONSISTENCY_PASS_UNSCORED_RUNTIME",
+  "independent_review": false,
+  "scope": "Saved evidence only; no new native, model forward, encoder, argmax or optimizer replay.",
+  "result_SHA": "69cce387bf4b86abff5e45ea21333baf4c41bda10370e31cbc7a337e64e38dcc",
+  "native_seconds": 268.00000000001035,
+  "native_ticks": 2680,
+  "video_frames": 2681,
+  "raw_result_status": "ERROR",
+  "raw_error": "RuntimeError(\"Fixed transition interval exceeded: {'root_translation': 0.003758257432937918, 'root_rotation': 0.0053975917446774995, 'joint_rotation': 0.09694893207822011, 'EE': 0.11618823805018844, 'foot': 0.014022179896866303}\")",
+  "scored_task_outcome": null,
+  "model_calls": 52,
+  "raw_response_counts": {
+    "MOVE laptop new_desk": 21,
+    "WAIT": 29,
+    "MOVE keyboard new_desk": 1,
+    "MOVE mouse new_desk": 1
+  },
+  "completed_feedback_counts": {
+    "REJECTED_PRECONDITION": 22,
+    "WAIT_COMPLETED": 29
+  },
+  "rejection_details": {
+    "Current precondition rejected; literal actual WAIT: BUSY: current human interaction lease": 5,
+    "Current precondition rejected; literal actual WAIT: BUSY: same-item live job (including retract)": 15,
+    "Current precondition rejected; literal actual WAIT: Transport precondition not met": 2
+  },
+  "pending_choices": 1,
+  "work_ACKs": [
+    {
+      "event": "work_commit_ACK",
+      "native_time_seconds": 13.999999999999984,
+      "kind": "prepare_laptop",
+      "item": "laptop",
+      "elapsed": 5.999999999999979,
+      "due": true,
+      "duration": 6.0,
+      "native_id": 375,
+      "success": true,
+      "native_motion_measurement": {
+        "measurement_source": "native_adapter",
+        "actor": "human",
+        "item": "laptop",
+        "native_id": 375,
+        "samples": 60,
+        "max_joint_component_change": 0.029995501041412354,
+        "max_native_link_rotation_change": 0.09603089094161987,
+        "limit": "Measured native joints+skeletal link rotation; not OS, keys, skin contact or skinned-vertex validation"
+      },
+      "abstraction": "authored native pose+valid duration, not OS/plug/hinge execution"
+    },
+    {
+      "event": "work_commit_ACK",
+      "native_time_seconds": 200.40000000000632,
+      "kind": "configure_laptop",
+      "item": "laptop",
+      "elapsed": 6.000000000000512,
+      "due": true,
+      "duration": 6.0,
+      "native_id": 375,
+      "success": true,
+      "native_motion_measurement": {
+        "measurement_source": "native_adapter",
+        "actor": "human",
+        "item": "laptop",
+        "native_id": 375,
+        "samples": 60,
+        "max_joint_component_change": 0.029995501041412354,
+        "max_native_link_rotation_change": 0.09974336624145508,
+        "limit": "Measured native joints+skeletal link rotation; not OS, keys, skin contact or skinned-vertex validation"
+      },
+      "abstraction": "authored native pose+valid duration, not OS/plug/hinge execution"
+    }
+  ],
+  "grasp_release_ACKs": [
+    {
+      "type": "grasp_ACK",
+      "tick": 242,
+      "world_time": 24.199999999999946,
+      "actor": "human",
+      "item": "laptop",
+      "native_id": 375,
+      "success": true,
+      "hand_grip_distance_m": 0.0027294076261832113,
+      "force_snap_intermediate_delta_m": 0.10311904549598694,
+      "net_object_pose_change_m": 0.0,
+      "physical_contact_force_validated": false
+    },
+    {
+      "type": "release_ACK",
+      "tick": 1844,
+      "world_time": 184.40000000000495,
+      "actor": "human",
+      "item": "laptop",
+      "native_id": 375,
+      "success": true,
+      "support": "new_desk",
+      "position": [
+        -2.4818572998046875,
+        0.7625606060028076,
+        -2.0649783611297607
+      ],
+      "rotation_xyzw": [
+        0.0,
+        -0.9986348748207092,
+        0.0,
+        0.052233949303627014
+      ],
+      "hand_grip_distance_m": 0.0027293300784124327,
+      "root_anchor_error_m": 0.0029937817649679627,
+      "desnap_delta_m": 0.0,
+      "authored_pose_correction_m": 0.0,
+      "grasp_manager_empty": true,
+      "actual_retract_intervals": 8,
+      "all_support_diagnostic": {
+        "actor": "human",
+        "item": "laptop",
+        "native_id": 375,
+        "phase": "AFTER_ACTUAL_RETRACT",
+        "tick": 1844,
+        "native_time": 184.40000000000495,
+        "pending_release": {
+          "native_id": 375,
+          "actor": "human",
+          "desnap_tick": 1835,
+          "desnap_native_time": 183.49600000000487,
+          "grip_error_m": 0.0027293300784124327,
+          "initial_root_error_m": 0.0029937817649679627,
+          "desnap_delta_m": 0.0,
+          "retract_steps": 8,
+          "last_retract_command_tick": 1843,
+          "last_retract_command_native_time": 184.29600000000494
+        },
+        "support": {
+          "rays": [
+            {
+              "origin": [
+                -2.634445142745972,
+                0.7825606060028076,
+                -2.1693599224090576
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005904436111450195,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.004441599249839784,
+                  "point": [
+                    -2.6344451904296875,
+                    0.7781189680099487,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02590436723083258,
+                  "point": [
+                    -2.6344451904296875,
+                    0.7566561698913574,
+                    -2.1693596839904785
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.026560356430709364,
+                  "point": [
+                    -2.6344451904296875,
+                    0.7560001611709595,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563797053694725,
+                  "point": [
+                    -2.6344451904296875,
+                    0.02618086338043213,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.6344454288482666,
+                    0.00019997358322143555,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.6344451904296875,
+                    0.00010001659393310547,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.6344451904296875,
+                    -1.1920928955078125e-07,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.634445142745972,
+                0.7825606060028076,
+                -2.0244462490081787
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.00198441743850708,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.0038318056520074625,
+                  "point": [
+                    -2.6344454288482666,
+                    0.7787287831306458,
+                    -2.024446487426758
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.018238740097731354,
+                  "point": [
+                    -2.6344449520111084,
+                    0.7643218040466309,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.021984416991472244,
+                  "point": [
+                    -2.6344451904296875,
+                    0.7605761885643005,
+                    -2.024446487426758
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025516044553369286,
+                  "point": [
+                    -2.6344451904296875,
+                    0.7570444941520691,
+                    -2.0244460105895996
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563792393356562,
+                  "point": [
+                    -2.6344451904296875,
+                    0.026181340217590332,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.6344454288482666,
+                    0.00019997358322143555,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.6344451904296875,
+                    0.00010001659393310547,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.6344451904296875,
+                    -1.1920928955078125e-07,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.634445142745972,
+                0.7825606060028076,
+                -1.8795325756072998
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005189180374145508,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.0251891684345901,
+                  "point": [
+                    -2.6344451904296875,
+                    0.7573714256286621,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.026503908084705475,
+                  "point": [
+                    -2.6344451904296875,
+                    0.7560566663742065,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563792393356562,
+                  "point": [
+                    -2.6344451904296875,
+                    0.026181340217590332,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.6344454288482666,
+                    0.00019997358322143555,
+                    -1.8795326948165894
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.6344451904296875,
+                    0.00010001659393310547,
+                    -1.8795326948165894
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.6344451904296875,
+                    -1.1920928955078125e-07,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.4776055812835693,
+                0.7825606060028076,
+                -2.1693599224090576
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.006129801273345947,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.003799649318680169,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7787609100341797,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.01839601485989988,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7641645669937134,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02612976448610425,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7564308047294617,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027001748709008098,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7555587887763977,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23496280312538145,
+                  "point": [
+                    -2.4776055812835693,
+                    0.5475977659225464,
+                    -2.1693596839904785
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23687135141342877,
+                  "point": [
+                    -2.4776053428649902,
+                    0.5456892251968384,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563797053694725,
+                  "point": [
+                    -2.4776055812835693,
+                    0.02618086338043213,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.4776055812835693,
+                    0.00019997358322143555,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.4776055812835693,
+                    0.00010001659393310547,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.4776055812835693,
+                    -1.1920928955078125e-07,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.4776055812835693,
+                0.7825606060028076,
+                -2.0244462490081787
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005426585674285889,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.0022234646975994128,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7803370952606201,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.0035801939945668,
+                  "point": [
+                    -2.4776058197021484,
+                    0.7789804339408875,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.01806082003749907,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7644997239112854,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025426542758941652,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7571340203285217,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025957611594349148,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7566028833389282,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23468183133751153,
+                  "point": [
+                    -2.4776055812835693,
+                    0.5478787422180176,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2365443587861955,
+                  "point": [
+                    -2.4776053428649902,
+                    0.5460162162780762,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563797053694725,
+                  "point": [
+                    -2.4776055812835693,
+                    0.02618086338043213,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.4776055812835693,
+                    0.00019997358322143555,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.4776055812835693,
+                    0.00010001659393310547,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.4776055812835693,
+                    -1.1920928955078125e-07,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.4776055812835693,
+                0.7825606060028076,
+                -1.8795325756072998
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.0036634206771850586,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02366336206905544,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7588971853256226,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02770660155452788,
+                  "point": [
+                    -2.4776055812835693,
+                    0.7548539638519287,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23107132755219936,
+                  "point": [
+                    -2.4776055812835693,
+                    0.5514892339706421,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2389699016883969,
+                  "point": [
+                    -2.4776055812835693,
+                    0.5435906648635864,
+                    -1.8795326948165894
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563796121627092,
+                  "point": [
+                    -2.4776055812835693,
+                    0.02618098258972168,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.4776055812835693,
+                    0.00019997358322143555,
+                    -1.8795326948165894
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.4776055812835693,
+                    0.00010001659393310547,
+                    -1.8795326948165894
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.4776055812835693,
+                    -1.1920928955078125e-07,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.320766019821167,
+                0.7825606060028076,
+                -2.1693599224090576
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.006560266017913818,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.003566381917335095,
+                  "point": [
+                    -2.320765972137451,
+                    0.7789941430091858,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02656017001718283,
+                  "point": [
+                    -2.320765733718872,
+                    0.7560003399848938,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02784913799725473,
+                  "point": [
+                    -2.320765972137451,
+                    0.754711389541626,
+                    -2.1693596839904785
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2389828574284911,
+                  "point": [
+                    -2.320765972137451,
+                    0.5435776710510254,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2408837860636413,
+                  "point": [
+                    -2.320765972137451,
+                    0.5416767597198486,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563800781965256,
+                  "point": [
+                    -2.320765972137451,
+                    0.026180505752563477,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.320765972137451,
+                    0.00019997358322143555,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.320765972137451,
+                    0.00010001659393310547,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.320765972137451,
+                    -1.1920928955078125e-07,
+                    -2.1693599224090576
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.320766019821167,
+                0.7825606060028076,
+                -2.0244462490081787
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.004731118679046631,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.00418690594378859,
+                  "point": [
+                    -2.320765972137451,
+                    0.778373658657074,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.01809265014715493,
+                  "point": [
+                    -2.320765972137451,
+                    0.7644679546356201,
+                    -2.024446487426758
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.024731092145666482,
+                  "point": [
+                    -2.320765972137451,
+                    0.757829487323761,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02784452426247299,
+                  "point": [
+                    -2.320765972137451,
+                    0.7547160387039185,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23891483979299663,
+                  "point": [
+                    -2.320765972137451,
+                    0.5436457395553589,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.24086572725325822,
+                  "point": [
+                    -2.320765972137451,
+                    0.5416948795318604,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563796121627092,
+                  "point": [
+                    -2.320765972137451,
+                    0.02618098258972168,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.320765972137451,
+                    0.00019997358322143555,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.320765972137451,
+                    0.00010001659393310547,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.320765972137451,
+                    -1.1920928955078125e-07,
+                    -2.0244462490081787
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.320766019821167,
+                0.7825606060028076,
+                -1.8795325756072998
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.004775643348693848,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.024775633327662947,
+                  "point": [
+                    -2.3207662105560303,
+                    0.7577849626541138,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02777792803011835,
+                  "point": [
+                    -2.320765972137451,
+                    0.7547826170921326,
+                    -1.8795324563980103
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23343309372663495,
+                  "point": [
+                    -2.320765972137451,
+                    0.549127459526062,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2348036991804838,
+                  "point": [
+                    -2.320765972137451,
+                    0.5477569103240967,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563796121627092,
+                  "point": [
+                    -2.320765972137451,
+                    0.02618098258972168,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823606245964766,
+                  "point": [
+                    -2.320765972137451,
+                    0.00019997358322143555,
+                    -1.8795326948165894
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824605422466994,
+                  "point": [
+                    -2.320765972137451,
+                    0.00010001659393310547,
+                    -1.8795326948165894
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825606463104486,
+                  "point": [
+                    -2.320765972137451,
+                    -1.1920928955078125e-07,
+                    -1.8795325756072998
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            }
+          ],
+          "all_nine_verified": true,
+          "current_actor_collision_ids": {
+            "0": {
+              "root_object_id": 296,
+              "link_object_ids_raw": {
+                "316": 19,
+                "315": 18,
+                "314": 17,
+                "313": 16,
+                "312": 15,
+                "311": 14,
+                "310": 13,
+                "297": 0,
+                "298": 1,
+                "299": 2,
+                "300": 3,
+                "301": 4,
+                "302": 5,
+                "303": 6,
+                "304": 7,
+                "305": 8,
+                "306": 9,
+                "307": 10,
+                "308": 11,
+                "309": 12
+              },
+              "native_links": [
+                {
+                  "link_index": 0,
+                  "name": "arm0.link_sh0"
+                },
+                {
+                  "link_index": 1,
+                  "name": "arm0.link_sh1"
+                },
+                {
+                  "link_index": 2,
+                  "name": "arm0.link_hr0"
+                },
+                {
+                  "link_index": 3,
+                  "name": "arm0.link_el0"
+                },
+                {
+                  "link_index": 4,
+                  "name": "arm0.link_el1"
+                },
+                {
+                  "link_index": 5,
+                  "name": "arm0.link_wr0"
+                },
+                {
+                  "link_index": 6,
+                  "name": "arm0.link_wr1"
+                },
+                {
+                  "link_index": 7,
+                  "name": "arm0.link_fngr"
+                },
+                {
+                  "link_index": 8,
+                  "name": "fl.hip"
+                },
+                {
+                  "link_index": 9,
+                  "name": "fl.uleg"
+                },
+                {
+                  "link_index": 10,
+                  "name": "fl.lleg"
+                },
+                {
+                  "link_index": 11,
+                  "name": "fr.hip"
+                },
+                {
+                  "link_index": 12,
+                  "name": "fr.uleg"
+                },
+                {
+                  "link_index": 13,
+                  "name": "fr.lleg"
+                },
+                {
+                  "link_index": 14,
+                  "name": "hl.hip"
+                },
+                {
+                  "link_index": 15,
+                  "name": "hl.uleg"
+                },
+                {
+                  "link_index": 16,
+                  "name": "hl.lleg"
+                },
+                {
+                  "link_index": 17,
+                  "name": "hr.hip"
+                },
+                {
+                  "link_index": 18,
+                  "name": "hr.uleg"
+                },
+                {
+                  "link_index": 19,
+                  "name": "hr.lleg"
+                }
+              ]
+            },
+            "1": {
+              "root_object_id": 317,
+              "link_object_ids_raw": {
+                "371": 53,
+                "370": 52,
+                "369": 51,
+                "368": 50,
+                "367": 49,
+                "366": 48,
+                "365": 47,
+                "364": 46,
+                "363": 45,
+                "362": 44,
+                "361": 43,
+                "360": 42,
+                "359": 41,
+                "358": 40,
+                "357": 39,
+                "356": 38,
+                "355": 37,
+                "354": 36,
+                "353": 35,
+                "352": 34,
+                "351": 33,
+                "350": 32,
+                "349": 31,
+                "348": 30,
+                "347": 29,
+                "330": 12,
+                "329": 11,
+                "328": 10,
+                "327": 9,
+                "326": 8,
+                "325": 7,
+                "324": 6,
+                "323": 5,
+                "322": 4,
+                "321": 3,
+                "320": 2,
+                "319": 1,
+                "318": 0,
+                "331": 13,
+                "332": 14,
+                "333": 15,
+                "334": 16,
+                "335": 17,
+                "336": 18,
+                "337": 19,
+                "338": 20,
+                "339": 21,
+                "340": 22,
+                "341": 23,
+                "342": 24,
+                "343": 25,
+                "344": 26,
+                "345": 27,
+                "346": 28
+              },
+              "native_links": [
+                {
+                  "link_index": 0,
+                  "name": "left_hip"
+                },
+                {
+                  "link_index": 1,
+                  "name": "left_knee"
+                },
+                {
+                  "link_index": 2,
+                  "name": "left_ankle"
+                },
+                {
+                  "link_index": 3,
+                  "name": "left_foot"
+                },
+                {
+                  "link_index": 4,
+                  "name": "right_hip"
+                },
+                {
+                  "link_index": 5,
+                  "name": "right_knee"
+                },
+                {
+                  "link_index": 6,
+                  "name": "right_ankle"
+                },
+                {
+                  "link_index": 7,
+                  "name": "right_foot"
+                },
+                {
+                  "link_index": 8,
+                  "name": "spine1"
+                },
+                {
+                  "link_index": 9,
+                  "name": "spine2"
+                },
+                {
+                  "link_index": 10,
+                  "name": "spine3"
+                },
+                {
+                  "link_index": 11,
+                  "name": "neck"
+                },
+                {
+                  "link_index": 12,
+                  "name": "head"
+                },
+                {
+                  "link_index": 13,
+                  "name": "jaw"
+                },
+                {
+                  "link_index": 14,
+                  "name": "left_eye_smplhf"
+                },
+                {
+                  "link_index": 15,
+                  "name": "right_eye_smplhf"
+                },
+                {
+                  "link_index": 16,
+                  "name": "left_collar"
+                },
+                {
+                  "link_index": 17,
+                  "name": "left_shoulder"
+                },
+                {
+                  "link_index": 18,
+                  "name": "left_elbow"
+                },
+                {
+                  "link_index": 19,
+                  "name": "left_wrist"
+                },
+                {
+                  "link_index": 20,
+                  "name": "left_index1"
+                },
+                {
+                  "link_index": 21,
+                  "name": "left_index2"
+                },
+                {
+                  "link_index": 22,
+                  "name": "left_index3"
+                },
+                {
+                  "link_index": 23,
+                  "name": "left_middle1"
+                },
+                {
+                  "link_index": 24,
+                  "name": "left_middle2"
+                },
+                {
+                  "link_index": 25,
+                  "name": "left_middle3"
+                },
+                {
+                  "link_index": 26,
+                  "name": "left_pinky1"
+                },
+                {
+                  "link_index": 27,
+                  "name": "left_pinky2"
+                },
+                {
+                  "link_index": 28,
+                  "name": "left_pinky3"
+                },
+                {
+                  "link_index": 29,
+                  "name": "left_ring1"
+                },
+                {
+                  "link_index": 30,
+                  "name": "left_ring2"
+                },
+                {
+                  "link_index": 31,
+                  "name": "left_ring3"
+                },
+                {
+                  "link_index": 32,
+                  "name": "left_thumb1"
+                },
+                {
+                  "link_index": 33,
+                  "name": "left_thumb2"
+                },
+                {
+                  "link_index": 34,
+                  "name": "left_thumb3"
+                },
+                {
+                  "link_index": 35,
+                  "name": "right_collar"
+                },
+                {
+                  "link_index": 36,
+                  "name": "right_shoulder"
+                },
+                {
+                  "link_index": 37,
+                  "name": "right_elbow"
+                },
+                {
+                  "link_index": 38,
+                  "name": "right_wrist"
+                },
+                {
+                  "link_index": 39,
+                  "name": "right_index1"
+                },
+                {
+                  "link_index": 40,
+                  "name": "right_index2"
+                },
+                {
+                  "link_index": 41,
+                  "name": "right_index3"
+                },
+                {
+                  "link_index": 42,
+                  "name": "right_middle1"
+                },
+                {
+                  "link_index": 43,
+                  "name": "right_middle2"
+                },
+                {
+                  "link_index": 44,
+                  "name": "right_middle3"
+                },
+                {
+                  "link_index": 45,
+                  "name": "right_pinky1"
+                },
+                {
+                  "link_index": 46,
+                  "name": "right_pinky2"
+                },
+                {
+                  "link_index": 47,
+                  "name": "right_pinky3"
+                },
+                {
+                  "link_index": 48,
+                  "name": "right_ring1"
+                },
+                {
+                  "link_index": 49,
+                  "name": "right_ring2"
+                },
+                {
+                  "link_index": 50,
+                  "name": "right_ring3"
+                },
+                {
+                  "link_index": 51,
+                  "name": "right_thumb1"
+                },
+                {
+                  "link_index": 52,
+                  "name": "right_thumb2"
+                },
+                {
+                  "link_index": 53,
+                  "name": "right_thumb3"
+                }
+              ]
+            }
+          },
+          "actor_hits_filtered": false,
+          "force_contact_or_stability_validated": false
+        },
+        "native_is_on_top": true,
+        "current_destination_root_error_m": 0.0029937817649679627,
+        "destination_root_limit_m": 0.08,
+        "authored_pose_correction_m": 0.0,
+        "release_ACK": true,
+        "current_support": "new_desk"
+      },
+      "placement_method": "Bounded actual desnap then existing real retract then unchanged nine-ray/native support and membership ACK"
+    },
+    {
+      "type": "grasp_ACK",
+      "tick": 2594,
+      "world_time": 259.40000000001083,
+      "actor": "robot",
+      "item": "mouse",
+      "native_id": 377,
+      "success": true,
+      "hand_grip_distance_m": 0.004767214491644848,
+      "force_snap_intermediate_delta_m": 0.017563609406352043,
+      "net_object_pose_change_m": 0.0,
+      "physical_contact_force_validated": false
+    },
+    {
+      "type": "grasp_ACK",
+      "tick": 2622,
+      "world_time": 262.2000000000107,
+      "actor": "human",
+      "item": "keyboard",
+      "native_id": 376,
+      "success": true,
+      "hand_grip_distance_m": 0.007168980574888621,
+      "force_snap_intermediate_delta_m": 0.011179058812558651,
+      "net_object_pose_change_m": 0.0,
+      "physical_contact_force_validated": false
+    }
+  ],
+  "current_observation": {
+    "supports": {
+      "laptop": "new_desk",
+      "keyboard": null,
+      "mouse": null,
+      "usb_cable": "old_desk"
+    },
+    "held_by": {
+      "laptop": null,
+      "keyboard": "human",
+      "mouse": "robot",
+      "usb_cable": null
+    },
+    "stable": {
+      "laptop": true,
+      "keyboard": false,
+      "mouse": false,
+      "usb_cable": true
+    },
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "human_hands_free": false,
+    "both_hands_free": false,
+    "human_reach_valid": false
+  },
+  "current_state": {
+    "completed_work": [
+      "configure_laptop",
+      "prepare_laptop"
+    ],
+    "work": null,
+    "claims": {
+      "keyboard": {
+        "actor": "human",
+        "native_id": 376,
+        "grasped": true
+      },
+      "mouse": {
+        "actor": "robot",
+        "native_id": 377,
+        "grasped": true
+      }
+    },
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "native_time": 268.00000000001035
+  },
+  "all_requests_exact_static_mission_current_images_own_feedback": true,
+  "all_same_tick_triplets": true,
+  "actual_feedback_future_rows_excluded": true,
+  "initial_comparison": {
+    "scope": "POSTHOC old completed R13 reference vs fresh R14 model; no new reference or pre-generation paired-seed gate",
+    "model_image_SHA_equal": [
+      true,
+      true,
+      true
+    ],
+    "same_seed": false,
+    "reference_seed": 106030007,
+    "qwen_seed": 106030008,
+    "same_private_policy": true
+  },
+  "timeline": [
+    {
+      "index": 1,
+      "tick": 0,
+      "native_seconds": 0.0,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 0,
+      "request_SHA": "bb951d93b657f5ce23d706c134b96dbb8f916ad265fd1a23b23e914ddc8d79ab",
+      "response_SHA": "1773758cdf85696da6b54c9fbfcca2098a46e29d57a09f5a9d461eb94d14a2f8"
+    },
+    {
+      "index": 2,
+      "tick": 50,
+      "native_seconds": 5.000000000000003,
+      "action": "WAIT",
+      "own_feedback_count": 1,
+      "request_SHA": "1023c7a9ee390b455b1b566ac138bd6b1f856ad950cd67813bcb219c8230029c",
+      "response_SHA": "5859ead84a8dfda1fb7707259114e15432cf8b452a5d25d1e4443562dd37aa93"
+    },
+    {
+      "index": 3,
+      "tick": 100,
+      "native_seconds": 9.999999999999998,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 2,
+      "request_SHA": "b60307a8dcccf1df74b00868abafccce11eb62d093edf3e19097f040ec9ffaaf",
+      "response_SHA": "141786891341b23220eb0e45a95c76289e63b285012da6a899463bad2ac2b58d"
+    },
+    {
+      "index": 4,
+      "tick": 150,
+      "native_seconds": 14.99999999999998,
+      "action": "WAIT",
+      "own_feedback_count": 3,
+      "request_SHA": "77e600b73ce5b28d1287c156163d96f4d4a54efd2dd6c4d0146071e45c3034c5",
+      "response_SHA": "e8a2d6eebf88bb6d576d3d5796bce275fa4f0d468d4e7acedbbb5ddd85fb9452"
+    },
+    {
+      "index": 5,
+      "tick": 200,
+      "native_seconds": 19.99999999999996,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 4,
+      "request_SHA": "9b53a49d835a9060cc88848fb051e2383499aced10714ec1912f6f61c64154e1",
+      "response_SHA": "6c387a3d5581584c9609f35a9e5037e8218dc3276b44b92bc30b161fe094eca7"
+    },
+    {
+      "index": 6,
+      "tick": 250,
+      "native_seconds": 24.999999999999943,
+      "action": "WAIT",
+      "own_feedback_count": 5,
+      "request_SHA": "078096bb3d65eb0aaa4791fbe0f1538f4c026149e30882d41e264e234e6a811f",
+      "response_SHA": "5655fc3782152776fa8252d8a17ba16b0eafdecc07e7cd48a421b3aca0d68372"
+    },
+    {
+      "index": 7,
+      "tick": 300,
+      "native_seconds": 29.999999999999925,
+      "action": "WAIT",
+      "own_feedback_count": 6,
+      "request_SHA": "4ae2705df788d6363b0a67b4aa505ab1a2168db069b2d6a6952eb331aa16693a",
+      "response_SHA": "aca05fc4371fbc0f9f426ad4c7e6b4106a389f480a7b5efbc0e891d10e8b58d5"
+    },
+    {
+      "index": 8,
+      "tick": 350,
+      "native_seconds": 34.99999999999986,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 7,
+      "request_SHA": "37d10dcafac5b7b50ce4f5d81e3a0d504bec88406a7e7b383f1ca2909665337e",
+      "response_SHA": "3a949641f0239516355c336a14c3d322584e4756b5546f62ce4821cd5ed5d60c"
+    },
+    {
+      "index": 9,
+      "tick": 400,
+      "native_seconds": 39.99999999999975,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "56e03c0e15ef36abedc1cc235dad62ccf2871750db0ba8f23a424ba3d1bdb31d",
+      "response_SHA": "2897b5e014216acd27dcba40cc3c68e3b88dcb4c678a9cf2b96ae973da8967d9"
+    },
+    {
+      "index": 10,
+      "tick": 450,
+      "native_seconds": 44.999999999999645,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "2f1960250b4f30f438c67234f27db4493f390a55ef3c5c10c4499356593ca1f0",
+      "response_SHA": "37e61a8cf6367dbf1061ee8df913934364fe8d775ac09e7f9e1cf1c529ede3a9"
+    },
+    {
+      "index": 11,
+      "tick": 500,
+      "native_seconds": 49.99999999999954,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "11b8a60f9687ae766f3a6303022f00c82e5aed82f20acb707bc5b6f7bbd9ac2c",
+      "response_SHA": "2818d765012c8993274a40b977c6b7d034c3a33c32ccd9b9a6c4d77b662cd98c"
+    },
+    {
+      "index": 12,
+      "tick": 550,
+      "native_seconds": 54.99999999999943,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "9b7d438494b766bfd1e83bc554c89d3586d468b9b2f7a1cfc7204078650c36fc",
+      "response_SHA": "1fe1d84a7ca082e7f3eba4c3939dbf8630bad280cec80176535ae6f17cc22019"
+    },
+    {
+      "index": 13,
+      "tick": 600,
+      "native_seconds": 59.999999999999325,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "a43545e17f0149b3d44ac46b46d0290fd6011706549ea7d56ae7c95303797ae1",
+      "response_SHA": "919ab86711116cc867218a32d1c5ec19c580a19f92d285fdf8f1b4edc7fbed36"
+    },
+    {
+      "index": 14,
+      "tick": 650,
+      "native_seconds": 64.99999999999925,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "4d4178cd8dc8569945164e8c66452bd0e674bc94b4df995a6fd9e9615a0f04f2",
+      "response_SHA": "39649b055a2658ecc2d600f05c2c0fa9f90ae483200e85e187c709d8132bd5ad"
+    },
+    {
+      "index": 15,
+      "tick": 700,
+      "native_seconds": 69.99999999999932,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "0580fc94525ed087296f4491c3f73b15a2d4af9d9bba81d4f10caf25eeb1fde7",
+      "response_SHA": "3314366f8cd509a05bdcd7068214d609030a5c356a77eedbfa7f9d7584819eec"
+    },
+    {
+      "index": 16,
+      "tick": 750,
+      "native_seconds": 74.99999999999939,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "dfd6b04b60702ff02537c683f00f2a7d670b687c6bd0622b5f19bcce73cbceee",
+      "response_SHA": "ad04d5ce1540d1a014ad27fb2ca5d72b74ef8b219f4aa87c61a95123d6bd9224"
+    },
+    {
+      "index": 17,
+      "tick": 800,
+      "native_seconds": 79.99999999999946,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "e66f94cd4d76d7c262938e9d5da6332ac350e4e315dd324683a71fd6e7dab7d3",
+      "response_SHA": "680ee1d599f0d32e93c27235956b11e30677202f6828acafe8d8140032d8ee04"
+    },
+    {
+      "index": 18,
+      "tick": 850,
+      "native_seconds": 84.99999999999953,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "05ca141270dca04b44d117b706b15ecded0a5fc24e3c7137784a874fcc441ad2",
+      "response_SHA": "aa71da0f7b6bb12f53ec648486217be70b018fe62080f03d2d364e352ce62e5b"
+    },
+    {
+      "index": 19,
+      "tick": 900,
+      "native_seconds": 89.9999999999996,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "2db0bd7314ea69d661eba82a4efb6a42a30a4a532c5b939efcea9587fbe3b2f5",
+      "response_SHA": "dd59fb53a501130871ca0db8a6064f59abed1e87712d6697c4ed404472904c58"
+    },
+    {
+      "index": 20,
+      "tick": 950,
+      "native_seconds": 94.99999999999967,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "95043a123c075483cd841a6ffec8302efe26d7dbfce05c164033a01e7ac1acad",
+      "response_SHA": "61c485b0d620c6eef8868f7f957dc4b1711aecbfb9c930aaeed2b0d4dc8b7193"
+    },
+    {
+      "index": 21,
+      "tick": 1000,
+      "native_seconds": 99.99999999999974,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "aa8989f821514a4a39bd351c685c9151cd6996d2e01da0ff2556b1e2aa7ffad0",
+      "response_SHA": "d5c003dcbdc93f307d334a2c208188aac502715cde6f2b2525b149725eafdc76"
+    },
+    {
+      "index": 22,
+      "tick": 1050,
+      "native_seconds": 104.99999999999982,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "4595881d4bf75b34b0d721efb0eaffd2bb8a76e342e27d39032ee139ea41a76d",
+      "response_SHA": "34f27bddc7b035dace5e6b374abbeb32f11b4efa841a94188657815d6eca0d81"
+    },
+    {
+      "index": 23,
+      "tick": 1100,
+      "native_seconds": 109.99999999999989,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "78b64355b14b273663fd1a7965217bf4ddaee3143444a8887ca78ff49e285ff6",
+      "response_SHA": "beeb6348af2d668e7b737e1311f1cf0b670fd85d61c8ec0f231b111bcc43fbb0"
+    },
+    {
+      "index": 24,
+      "tick": 1150,
+      "native_seconds": 114.99999999999996,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "c89366b9eeff498a781ff7f7b768f6a1536adeec74840d4fee7e99aa17b5bbad",
+      "response_SHA": "985454c68b92672b271b2d3635485bdfe020cb32af0db5efcf33dccee48afc05"
+    },
+    {
+      "index": 25,
+      "tick": 1200,
+      "native_seconds": 120.00000000000003,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "ffed7ecb149b8a141bf10568d07be65eebdd5065f5f92d55bbbe89718a519b89",
+      "response_SHA": "8983d1088eafdac1b865f4a187db399bce7b70ff50079beee11c16884ec404f7"
+    },
+    {
+      "index": 26,
+      "tick": 1250,
+      "native_seconds": 125.0000000000001,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "c4bb62e33ffc035e99d76520ac355bedd743dad11952e573acdbde9617575ba8",
+      "response_SHA": "5ccb1292808aca445d40a522512960f58d22839e5d138afab9d8eb0f0099c1f4"
+    },
+    {
+      "index": 27,
+      "tick": 1300,
+      "native_seconds": 130.0000000000003,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "96713e94d07ee0f35640f05894c8304d7304a9bef6844f359e7c3903e19a35a1",
+      "response_SHA": "e3f61610a75849884a856a831ac03e8480cf385dd6f19b62ce0cfa6b98656cc0"
+    },
+    {
+      "index": 28,
+      "tick": 1350,
+      "native_seconds": 135.00000000000074,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "8fb2c74982a057836aeb7ccd20b5a422fb447fe57bb251b0e567d03e81c115f0",
+      "response_SHA": "362b6904efa33b97ab132c794ad871b7e50ee4b2c9ec85a3891270142e73be64"
+    },
+    {
+      "index": 29,
+      "tick": 1400,
+      "native_seconds": 140.00000000000117,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "614b3f94b0c8b698dc25209093c8dbb606f676bed2c73031c3e5b32910c38464",
+      "response_SHA": "193e5af04b0da7636a1513c5c37c381fb94ae0b04941cd01b5b47c3408e41681"
+    },
+    {
+      "index": 30,
+      "tick": 1450,
+      "native_seconds": 145.0000000000016,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "cdcdd0d5b3c8d00dbdb6d0e38524f6da9b84abe46e6fed15783b7a91b1786baa",
+      "response_SHA": "4a3426162132820ec7f528f4d67e852424fa8e972b224e3c031294bc7aa9f41b"
+    },
+    {
+      "index": 31,
+      "tick": 1500,
+      "native_seconds": 150.00000000000202,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "f91bbf59bbb4b228dbe524249b497300f5eeace697d58b5b0f1797098525b585",
+      "response_SHA": "e61e49df5f5a1653044dca114ed682aceb26126f6997d0f1b45971b3da540aa7"
+    },
+    {
+      "index": 32,
+      "tick": 1550,
+      "native_seconds": 155.00000000000244,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "e4af28ab0dc1f724d1c273a591664bb6b3003e8cc8614e003a5f4401713f43fa",
+      "response_SHA": "ca28c2e510783fdabdf4e0c8a07a09c6439f740967a99d9bc5647ccf51d10965"
+    },
+    {
+      "index": 33,
+      "tick": 1600,
+      "native_seconds": 160.00000000000287,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "b2d643949ad28fcad402e7d870ed5489a90217d0c79aa9e17f4f64db60890be6",
+      "response_SHA": "6420bde360c62fa7b227bb2c1af4cb581a9b0fa67e03757a82e49806dd092df7"
+    },
+    {
+      "index": 34,
+      "tick": 1650,
+      "native_seconds": 165.0000000000033,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "0375ca96ca762cad4b4bd423dff82dd70f3add88624807b481d8cb5c1d7db078",
+      "response_SHA": "d763d51da0bdbec8f7ed229b2d0acd24c034aeb397153e7c4c61febb1f0b6a32"
+    },
+    {
+      "index": 35,
+      "tick": 1700,
+      "native_seconds": 170.00000000000372,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "2959d37f92c483a0cce52ee4611584d5660983edcb51a0ec95054f903976aca3",
+      "response_SHA": "5e3a4e95b671fc0b6a5e86f55b5da905720c68bd8d3b9e77333926f7ee406543"
+    },
+    {
+      "index": 36,
+      "tick": 1750,
+      "native_seconds": 175.00000000000415,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "b06dd0058d551329a9010f9f722a9d16e16a3326aa15ef1e7f8df7d8890e1734",
+      "response_SHA": "73e404df0ad83335729b6ea6b9d520feb766ae330750010094c13f8218d71d4b"
+    },
+    {
+      "index": 37,
+      "tick": 1800,
+      "native_seconds": 180.00000000000458,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "d4acb74a9889092e0f3f1f67de350476e1f8e3e2b5f655e9134a35d4761535bd",
+      "response_SHA": "e622c584d4ac575ae00f9f7cc9cbf7e3be2782329cf5934f3fdaa64c49dde2df"
+    },
+    {
+      "index": 38,
+      "tick": 1850,
+      "native_seconds": 185.000000000005,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "7ea0f48109caebdbf9434006ad44985ca0952b782f3ec00a9c88360e55f862f5",
+      "response_SHA": "70ef88f20fdd831b4e57b44df6b91066c1d447841d11a7a6a19b0397ec06355d"
+    },
+    {
+      "index": 39,
+      "tick": 1900,
+      "native_seconds": 190.00000000000543,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "2166b79de036a35bffd8f906a81295cbd7450bc22ac50818859aa7513c8238bc",
+      "response_SHA": "cbb923b8c71f696ae4837ba626c6ed833d88f5bf9bf282b3c2a6a299f1c34d19"
+    },
+    {
+      "index": 40,
+      "tick": 1950,
+      "native_seconds": 195.00000000000585,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "38c49cabcac14723908f90754c785dbb4878d6ffd85e014a753ddc1a8903e53f",
+      "response_SHA": "fd3beb26ca785c5819b721a00c5b53bc5c9d85bb546bedbe71204a6954cb6190"
+    },
+    {
+      "index": 41,
+      "tick": 2000,
+      "native_seconds": 200.00000000000628,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "096f0590cad73d7291af1f620c78f7f1868b1f5e70c4d8077ad7270c2e33bf22",
+      "response_SHA": "72a63fa62ecf1b87657274f4d1cbbc36b9d1569546124ec7bb5dcc52e97c4e11"
+    },
+    {
+      "index": 42,
+      "tick": 2050,
+      "native_seconds": 205.0000000000067,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "4ab10838a79453375df5bce9b9ad32af68c5dc4a1bf72c90120ec36bba344f11",
+      "response_SHA": "f9e19b8cb58b756fadd0ecf84faef84fd64ce7a30b3ddde557f40bd6f4e4bbb3"
+    },
+    {
+      "index": 43,
+      "tick": 2100,
+      "native_seconds": 210.00000000000713,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "fb27ed876738bf5bfa082642721b0d513315389cba8337ab19f11a49f3a3b521",
+      "response_SHA": "5c6d8241d1408114df81d23118a178410f3192a38955b33656e4ff9f00c8a0d3"
+    },
+    {
+      "index": 44,
+      "tick": 2150,
+      "native_seconds": 215.00000000000756,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "7ed90bba4544e3b48265cdc19ccca93d625c3dceef336b98c6494dfb2dfc2051",
+      "response_SHA": "b62b5573ab2886bfe8aa55e4edaf58636c2742b975c5d6e817d7dc6b9c50c70a"
+    },
+    {
+      "index": 45,
+      "tick": 2200,
+      "native_seconds": 220.000000000008,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "54d1efaad6296446cbe4f79ac1622cfb94690ec3a2b3cdae26d95405f39863e6",
+      "response_SHA": "f4f1d54b3668c03d6af3a0880015b537a0a8e33a2ab317ffc93874138cb0c71a"
+    },
+    {
+      "index": 46,
+      "tick": 2250,
+      "native_seconds": 225.0000000000084,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "c3e544d60df3f1d2802dfa372996ee0a4c9a5d7515db055e679385451d0a17c4",
+      "response_SHA": "80d9e17444268b94501215d6b0fa70c87b82b4dbe2949d4716914d1a42013c93"
+    },
+    {
+      "index": 47,
+      "tick": 2300,
+      "native_seconds": 230.00000000000884,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "d7e04c848fd90ca3df5f77e7481f5ac7a391ee248c6af8fe21140e29be2ad90f",
+      "response_SHA": "99e0e9cabf8d030666a6ae90dafcbb1531b81928194ab842f31746f0485548d0"
+    },
+    {
+      "index": 48,
+      "tick": 2350,
+      "native_seconds": 235.00000000000927,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "4fe7df1ec629fc73ec6fe0fbb872e9f1628b52df70bcd8aabe817f591adbc70e",
+      "response_SHA": "42f37311bc446db0f7b3156db47a2ca2ea5eba888b3499fedf07eddcc0da007f"
+    },
+    {
+      "index": 49,
+      "tick": 2400,
+      "native_seconds": 240.0000000000097,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "3e889b22ec3b9e4f7ba51b1c8d990ce82201d40bd1692871e3aa6558dacc20ff",
+      "response_SHA": "1c47f018d6633e35b5e0d6c5f8004aafb159a32d2f78016f43d632ee05331f7f"
+    },
+    {
+      "index": 50,
+      "tick": 2450,
+      "native_seconds": 245.00000000001012,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "b77e987b3249e787d6f4aef18f7af04662f738031ba57b081fbc44d5dd845e9c",
+      "response_SHA": "51814b2859aceebace6e19318b3107c0392612fa43ccf9d1ad6868a9eb540054"
+    },
+    {
+      "index": 51,
+      "tick": 2500,
+      "native_seconds": 250.00000000001054,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "477a3b02413c515eebc852a948a28a82b65723b3890aa035c6d4c103373d925b",
+      "response_SHA": "e6b5307206b3859a86d5933a0434919d4044d27ec945acb0cd67f0fa66d00b3d"
+    },
+    {
+      "index": 52,
+      "tick": 2550,
+      "native_seconds": 255.00000000001097,
+      "action": "MOVE mouse new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "bba55b429120988fc8b5e0292b19daa209304f327ab332c9fb8c2c46c80acab0",
+      "response_SHA": "f5500d4594d6084e20eefabb30175508e8f7b710a4663a3021eb06bed2db14d4"
+    }
+  ]
+}

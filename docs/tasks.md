@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | [Home exercise](home_exercise.md) | Human deadlifts the retained2.2mbarbell, then stretches/wipes; partners prepare and clear released props. | CPU source reviewed. First native origin import stopped at a frame-calibration guard; layout/work/video pending. |
 | [After-work personal care](after_work_hygiene.md) | Human brushes teeth, washes/dries face and moisturizes; robot supplies and returns tools. | CPU component source reviewed; tool-frame binding and full native workflow/video pending. |
-| [Workspace relocation](workspace_relocation.md) | Free the shared table, move devices, prepare/work at the dedicated desk and physically clear the cable. | Primary scripted reference completed; first27Bpilot runtime-interrupted/unscored, human-path fix awaiting native check. |
+| [Workspace relocation](workspace_relocation.md) | Free the shared table, move devices, prepare/work at the dedicated desk and physically clear the cable. | Complete primary native reference/video; two27B runtime interruptions preserved/unscored; held-gait correction passed paused native FK, fresh pilot pending. |
 
 Definitions live under the corresponding versioned scenario IDs. Their task-owned
 reference scripts have fresh-seed and GPU-owner gates. The historical final-state
@@ -91,7 +91,7 @@ extra action or completion condition.
 
 ## 9505: workspace
 
-Current authored workflow: [workspace relocation v2](workspace_reference_v14.md). The older final-state contract below is retained as historical source, and does not replace the new prepare/setup/use/cleanup goal.
+Current authored workflow: [workspace relocation v2](workspace_reference_v15.md). The older final-state contract below is retained as historical source, and does not replace the new prepare/setup/use/cleanup goal.
 
 - Loose equipment: `laptop`, `monitor`, `keyboard`, `mouse`, `dock`.
 - Bin 1 exact contents: `drive`, `ink`, `cable`.

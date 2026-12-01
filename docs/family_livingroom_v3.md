@@ -1,5 +1,16 @@
 # Family travel: living-room packing v3
 
+
+Current validation: **one complete scripted native reference** for
+`private_priority_01`, fresh seed`106010005`, source profileR6. All twelve item
+memberships and four finished bags at the entrance passed the final current-state
+checks; hands and pending jobs were empty, and the owned environment closed.
+Native duration560.096 seconds,5601 control ticks,5602 uncut video frames at10fps.
+This is a feasibility reference, not a unique optimal solution or a Qwen result.
+The other two private policies and the new-version Qwen27B evaluation remain
+unexecuted. See the [scoped evidence](../benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json)
+and [PC/video integrity receipt](../benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json).
+
 This new authored task reuses the four original bags, twelve original items and
 their existing source/license records. Both the person and Spot bring bags and
 items from the rooms to the **living-room coffee table, table_10**. Only the
@@ -19,7 +30,7 @@ hands are empty, and no work/input slot, claim or job remains occupied.
 The twelve item source groups and offsets remain those observed in the old
 run08. In particular, the backpack contents still begin on counter_53; moving
 the backpack itself to bedroom table_22 does not silently move its contents.
-The bag poses were declared once. All sixteen bag/item source-support checks passed in the recorded reference attempts; complete-workflow validation remains separate.
+The bag poses were declared once. All sixteen bag/item source-support checks passed, and the R6 primary-policy case completed the full workflow. This does not validate every legal transport choice or private-policy variation.
 
 ## Work flow and choices
 
@@ -81,13 +92,12 @@ context, not validation of this workflow.
 
 The one proposed chair uses the unchanged `packing_chair` asset on the east
 side, facing the coffee table. Its original visual seat anchor is reused.
-Its authored height uses a nearby same-house rug observation. Actual seated pelvis, knee, foot-bound and hand checks were recorded during partial reference runs. This is skeleton/visual geometry rather than physical seat contact; a sit/stand transition animation is not implemented.
+Its authored height uses a nearby same-house rug observation. Actual seated pelvis, knee, foot-bound and hand checks were recorded in the complete R6 primary-policy reference as well as the preserved earlier partial runs. This is skeleton/visual geometry rather than physical seat contact; a sit/stand transition animation is not implemented.
 The bag slot is on the right of table_10 and the two inputs on its left, allowing
 the old flat suitcase work orientation without overlapping the two input AABBs
 in the CPU layout calculation. Native geometry, clearance and reach still govern.
 
-The current R4 source/data pass29 combined CPU contracts and limited independent source review. Earlier native attempts provide partial transport/packing evidence and preserved failures, not complete-task validation. No model call has been made for v3. A complete uncut scripted reference, actual acknowledgements
-and current-state audit are required before readiness or efficiency claims.
+The current R6 source/data pass35 combined CPU contracts and limited independent source review. One complete native reference is now preserved with actual transitions, all final current-state checks, clean owned exit and an uncut three-view video. Earlier failed attempts remain separate development evidence. No model call has been made for v3; no efficiency or model-performance improvement is established.
 Subsequent model execution uses the unmodified pretrained Qwen27B; this work
 does not authorize SFT, RL, LoRA or other weight training. Rigid-bag membership
 and stationary human work are semantic abstractions, not cloth, zipper,
@@ -207,4 +217,27 @@ and bag transform must still match the saved readback within1e-5, and the curren
 seated audit must pass. This branch neither reapplies a pose nor reruns FK to
 hide drift. A real human transport clears the cache; a new bag or seat residency
 gets one existing fit. No layout, target, tolerance, duration or canonical-seed
-search was added. A fresh full native reference is required for this version.
+search was added. The complete R6 primary-policy reference linked above provides this version's observed-case evidence. Other policy and model coverage remain separate.
+
+
+## Current evidence and interpretation
+
+The frozen R6 execution payload remains unchanged in the raw archive: source
+`200724fd...`, definition`dcbde58a...`, layout`59d900e3...`, prospective plan
+`2033297e...`. Later readiness fields in the current declaration/checklist are
+post-validation metadata; their [explicit semantic-delta receipt](../benchmark/evidence/family_livingroom_v3/reference06/post_validation_metadata_delta_v1.json) preserves the
+original hashes and confirms that goals, assets, poses, mechanics, grammar and
+private policies were not changed.
+
+The original server video is
+`outputs/family_livingroom_v3/reference06/family_livingroom_reference.mp4`.
+It includes all30-second packing intervals. Its duration560.2 seconds differs
+slightly from native simulation duration because it contains the initial frame.
+No edited or generated scene replaces the native recording.
+
+Only the observed primary-policy paths are validated. Physical contact/forces,
+cloth or bag interiors, swept collision safety, exhaustive occlusion/readability
+and real human participants are not validated by this reference. The exported
+three-view public inputs are saved examples, not model generations. The old
+version-specific `family_tasks`/`hsb inspect9501` compatibility API still exposes
+v2; use this versioned declaration and its dedicated guarded launcher for v3.

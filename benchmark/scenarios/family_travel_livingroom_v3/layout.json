@@ -2,8 +2,8 @@
   "schema_version": 1,
   "scenario_id": "family_travel_livingroom_v3",
   "candidate_id": "livingroom_table10_single_slot_distributed_sources_v3",
-  "stage": "CPU_AUTHORED_SINGLE_CANDIDATE_NATIVE_VALIDATION_PENDING",
-  "native_ready": false,
+  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "native_ready": true,
   "scene_id": "102817140",
   "house_scaffold_episode": "9502",
   "offset_convention": "WORLD_XZ metres relative to current native furniture translation; place object by rotated visual-AABB center, preserve native source frame/scale",
@@ -445,7 +445,7 @@
       "role": "DINING_TABLE_FROM_OLD_REFERENCE_NOT_USED_AS_WORK_IN_V3"
     }
   },
-  "initial_source_and_slot_support_native_validated": false,
+  "initial_source_and_slot_support_native_validated": true,
   "unchanged": {
     "original16_asset_mesh_config_and_rights": true,
     "source12_item_placements": true,
@@ -463,7 +463,7 @@
     "bags": "Retain inherited local visual-AABB Y70% / XZ-center anchor for all four bags.",
     "scope": "Shared by human and robot, scripted reference and future frozen27B. Kinematic visual interaction proxy, not verified contact, force closure or real-world grasp affordance.",
     "unchanged": "Asset scales/rotations, source/work/entrance placements, chair/seat, .12m standing and .08m seated gates, 30s pack/2s finish; packing visual-top target is unchanged.",
-    "status": "PROSPECTIVE_CPU_SOURCE_ONLY_NATIVE_PENDING"
+    "status": "VALIDATED_EXECUTED_ROLES_REFERENCE06_ONLY"
   },
   "stationary_pack_start_contract": {
     "profile": "livingroom_v3_r5_semantic_seated_pack_start",
@@ -472,7 +472,7 @@
     "duration": "Only after actual same-ID grasp ACK and current seated/hand fit: hold for30 measured native seconds; release, exact semantic membership commit, then hide. No claim/timer alone frees the input reservation or hides an item.",
     "idle": "Remain seated between PackItem/FinishBag or waiting. Restore the first pre-seat standing pose once only when the human actually begins transport. Static sit/stand changes are authored; no transition animation is claimed.",
     "unchanged": "Normal human transport retains native standing reach gates; seated.08m/static1e-5/pack30s/finish2s and all object/seat/layout positions unchanged.",
-    "native_validation": "PENDING_FOR_R5"
+    "native_validation": "PASS_REFERENCE06_R6_PRIMARY_POLICY_ONLY"
   },
   "stationary_pose_reuse_contract": {
     "profile": "livingroom_v3_r6_one_pose_per_bag_seated_residency",
@@ -480,6 +480,78 @@
     "failure": "Pose drift, changed bag transform or target rejects reuse; no corrective apply/refit/fallback is allowed in this branch. Persist measured checks before rejection.",
     "invalidate": "Actual human transport clears the seated-pose cache. A new bag or a new seated residency uses one existing fitter call; no seed/target search is added.",
     "unchanged": "All placements/targets/nativeIDs, .08 seated/.12 standing gates,30sPack/2sFinish, semanticPackStart and firstpreseatstanding restoration remain unchanged.",
-    "native_validation": "PENDING_FOR_R6"
+    "native_validation": "PASS_REFERENCE06_R6_PRIMARY_POLICY_ONLY"
+  },
+  "native_attempt_count": 6,
+  "validated_reference_count": 1,
+  "evidence_scope": {
+    "validation": "ONE_SCRIPTED_REFERENCE_CASE_ONLY",
+    "case_id": "reference06",
+    "scenario_id": "family_travel_livingroom_v3",
+    "scene_id": "102817140",
+    "controller": "scripted_reference",
+    "private_policy": "private_priority_01",
+    "seed": 106010005,
+    "native_attempt_count": 6,
+    "validated_reference_count": 1,
+    "other_private_policies": {
+      "private_priority_02": "NOT_ATTEMPTED",
+      "private_priority_03": "NOT_ATTEMPTED"
+    },
+    "Qwen27B": "NOT_ATTEMPTED",
+    "model_calls": 0,
+    "training": false,
+    "raw_snapshot": "artifacts/flr6",
+    "frozen_runtime": {
+      "plan_sha256": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
+      "definition_sha256": "dcbde58a1afdfaf23d1194fb977cd79b902f0c81d7f9da05982adc1aa84a8df9",
+      "layout_sha256": "59d900e34fe325b28d662bd85c6006dacecbd81a193b3ec08226e533dd9c898b",
+      "native_source_sha256": "200724fd4a8e88d4b7a271e3902e25d18f57b5c8e05438c15c8598ca5076938c"
+    },
+    "evidence": [
+      {
+        "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
+        "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
+      },
+      {
+        "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
+        "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
+      },
+      {
+        "path": "benchmark/evidence/family_livingroom_v3/reference06/limited_root_visual_review_v1.json",
+        "sha256": "d51f7743aadd01a59fb12c1735150208cb46090d67267cdbd4d0d39430be2f32"
+      }
+    ],
+    "observed": {
+      "pack_commits": 12,
+      "finish_intervals": 4,
+      "delivered_bags": 4,
+      "first_bag_fits": 4,
+      "accepted_pose_reuses": 12,
+      "public_input_triplets": 18,
+      "native_seconds": 560.0960000000074,
+      "uncut_video_frames": 5602,
+      "human_completed_transport": {
+        "SupplyBag": 0,
+        "SupplyItem": 11,
+        "ReturnItem": 5,
+        "DeliverBag": 0
+      },
+      "robot_completed_transport": {
+        "SupplyBag": 4,
+        "SupplyItem": 7,
+        "ReturnItem": 1,
+        "DeliverBag": 4
+      }
+    },
+    "unvalidated": [
+      "Other two private policies",
+      "Actual human SupplyBag/DeliverBag paths",
+      "All possible human/robot transport choices",
+      "Full-frame occlusion/readability",
+      "Physical contact/force closure, cloth/bag interiors, swept whole-body collision and animated sit/stand",
+      "Qwen27B closed-loop task behavior, comparisons, time advantage or generalization"
+    ],
+    "prospective_annotations": "Frozen authored target/source text and layout.future_execution remain prospective history; this separate post-validation scope does not rewrite frozen run files or their prevalidation native_ready=false self-tags."
   }
 }

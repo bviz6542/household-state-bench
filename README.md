@@ -1,12 +1,14 @@
 # Household State Bench
 
-**Latest family-flow revision (2026-12-01):** the user's current goal is now
+**Latest family-flow revision (2026-12-02):** the user's current goal is now
 [living-room packing v3](docs/family_livingroom_v3.md): collect scattered bags
 and items at the actual living-room coffee table; either partner can transport,
 but only the seated person packs. Each item uses a 30-second static held-item
 work pose. Finished bags remain on that same table until either partner carries
-them to the entrance. This new runtime requires its own native evidence; the
-v2 reference and model results below do **not** validate v3. The version-specific
+them to the entrance. One full R6 scripted reference is now validated for the primary private policy
+([scoped evidence](benchmark/evidence/family_livingroom_v3/reference06/completion_link_v1.json)).
+The new v3 Qwen evaluation and the other two policy variations are not yet run.
+The v2 reference and model results below remain separate historical evidence. The version-specific
 legacy `family_tasks`/`hsb inspect 9501` APIs still describe v2; use the new v3
 definition and dedicated guarded launcher for this revised task.
 

@@ -495,7 +495,7 @@ class ExerciseReferenceV2:
             self.require(abs(float(w.sim.get_world_time())-before)<1e-8,
                          'A zero-time six-pose prerequisite unexpectedly advanced native world time')
             report={'status':'EXERCISE_SIX_POSE_PREREQUISITES_OBSERVED','scope':'Env initialization and six static native FK samples only',
-                    'frames':self.prerequisite_rows,'actual_template_frames':w.frames,'initial_bar_support':initial_support,
+                    'frames':self.prerequisite_rows,'native_retarget_metadata':self.retarget.native_metadata,'actual_template_frames':w.frames,'initial_bar_support':initial_support,
                     'initial_object_supports':initial_supports,'source_freeze_sha256':sha(w.out/'source_freeze.json'),
                     'native_world_before':before,'native_world_after':float(w.sim.get_world_time()),
                     'layout_sha256':sha(w.out/'layout.frozen.json'),'asset_manifest_sha256':sha(w.repo/'assets/home_exercise_v1.json'),

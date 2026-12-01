@@ -22,7 +22,7 @@ if __name__=='__main__':unittest.main()
 
 
 class PoseResidualNormalization(unittest.TestCase):
-    def test_same_fraction_of_each_native_gate_has_equal_objective_scale(self):
+    def test_same_fraction_of_each_declared_scale_has_equal_objective_weight(self):
         from household_state_bench.exercise_motion import pose_objective_weights
         w=pose_objective_weights(.065,.045)
         for f in (.1,.5,1.):

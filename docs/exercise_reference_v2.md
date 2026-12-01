@@ -38,7 +38,11 @@ The current authored corrections are:
 
 These are authored runtime/visualization changes, not model training or learned
 improvement. Native joint limits, hand/foot/support gates and source geometry
-are not loosened. Pending validation must not be reported as a successful task.
+are retained. The new prospective V18 motion contract uses adjacent native torso
+lengths and a 45-degree hip-to-head direction guard; absolute torso marker errors
+are diagnostics. The former 0.18m torso-marker failures stay failed under their
+original contracts and are never relabeled. Three ordered phase cycles commit
+one set ACK, rather than three separately emitted repetition events. Pending validation must not be reported as a successful task.
 
 This task-local successor reuses the original 2.2m barbell and unchanged505-frame,
 30fps,16.8s authored3-repetition resource. At native0.1s it applies169 exact

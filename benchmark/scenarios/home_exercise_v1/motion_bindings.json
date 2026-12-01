@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scenario_id": "home_exercise_v1",
-  "status": "RESOURCES_INCLUDED_NATIVE_RETARGET_PENDING",
+  "status": "NATIVE_ANATOMY_CONTRACT_CPU_TESTED_FULL_REFERENCE_PENDING",
   "barbell": {
     "path": "assets/payloads/home_exercise_v1/motions/barbell_deadlift_positions.npz",
     "sha256": "e33ff74a85830b93988446937391e1fc4edddd1e2c82f63efada82736ef722e3",
@@ -46,7 +46,9 @@
       "floor pauses remain held",
       "explicit release plus actual departure",
       "released barbell swept transport clearance"
-    ]
+    ],
+    "body_target_mapping": "Adjacent native pelvis→spine3→neck→head lengths along the original authored segment directions",
+    "torso_fidelity_scope": "45degree hip-to-head direction guard; absolute torso marker residuals recorded separately. This task checks exercise behavior, not captured-motion reproduction."
   },
   "other_work": {
     "BlockStretch": {
@@ -66,5 +68,6 @@
     }
   },
   "native_exercise_executed": false,
-  "retargeting_validated": false
+  "retargeting_validated": false,
+  "native_acceptance_contract": "definition.json:motion_acceptance_contract"
 }

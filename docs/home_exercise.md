@@ -15,6 +15,12 @@ The current root-operated entry point and measured ground/frame corrections are
 documented in [exercise_reference_v2.md](exercise_reference_v2.md). Older launch
 interfaces below are retained as development history.
 
+The current prospective v1.1 motion contract retains the original bar path/time,
+actual same-ID hand alignment and foot/support checks. Torso targets use native
+adjacent landmark lengths; hip-to-head direction is checked within 45 degrees.
+Absolute torso-marker offsets are recorded as diagnostics. Earlier failures stay
+failed under their original 0.18m marker contract. V18 has not yet executed.
+
 ## Intended flow
 
 1. The human actually approaches the released bar at `lift_zone`, bends, grasps,

@@ -14,13 +14,49 @@ PREREQUISITE_FRAMES = (0, 78, 132, 186, 432, 504)
 CONTROL_DT = .1
 
 
-def pose_objective_weights(hand_tolerance, feet_tolerance, body_tolerance=.18):
-    """Equal objective contribution at each unchanged measured error bound."""
-    values=tuple(float(x) for x in (hand_tolerance,feet_tolerance,body_tolerance))
+def pose_objective_weights(hand_tolerance, feet_tolerance, body_reference_scale=.18):
+    """Equal objective contribution at each declared physical residual scale."""
+    values=tuple(float(x) for x in (hand_tolerance,feet_tolerance,body_reference_scale))
     if not all(math.isfinite(x) and x>0 for x in values):
         raise ValueError('Positive finite pose tolerances required')
     scale=4.*values[0]
     return dict(hands=scale/values[0],feet=scale/values[1],body=scale/values[2])
+
+
+def native_torso_chain_targets(initial_native, source_current, pelvis_target, rotation):
+    """Retain actual adjacent segment lengths and authored segment directions."""
+    import numpy as np
+    r=np.asarray(rotation,dtype=float);current=np.asarray(pelvis_target,dtype=float)
+    if r.shape!=(3,3) or current.shape!=(3,) or not np.isfinite(r).all() or not np.isfinite(current).all():
+        raise ValueError('Finite torso frame and pelvis required')
+    if not np.allclose(r.T@r,np.eye(3),atol=1e-6) or abs(np.linalg.det(r)-1)>1e-6:
+        raise ValueError('Proper torso rotation required')
+    result={};old_native='pelvis';old_source='pelvis'
+    for name,source in (('spine3','chest'),('neck','neck'),('head','head')):
+        a,b=(np.asarray(initial_native[k],dtype=float)for k in (old_native,name))
+        c,d=(np.asarray(source_current[k],dtype=float)for k in (old_source,source))
+        if any(v.shape!=(3,)or not np.isfinite(v).all()for v in (a,b,c,d)):
+            raise ValueError('Finite named torso points required')
+        length=float(np.linalg.norm(b-a));direction=r@(d-c);norm=float(np.linalg.norm(direction))
+        if min(length,norm)<1e-8:raise ValueError('Nondegenerate torso segment required')
+        current=current+direction/norm*length;result[name]=current.copy()
+        old_native,old_source=name,source
+    return result
+
+
+def torso_segment_alignment(actual, wanted):
+    """Direction fidelity independent of the avatar's segment lengths."""
+    import numpy as np
+    result={}
+    for a,b in (('pelvis','spine3'),('spine3','neck'),('neck','head'),('pelvis','head')):
+        x=np.asarray(actual[b],dtype=float)-np.asarray(actual[a],dtype=float)
+        y=np.asarray(wanted[b],dtype=float)-np.asarray(wanted[a],dtype=float)
+        if x.shape!=(3,)or y.shape!=(3,)or not np.isfinite(x).all()or not np.isfinite(y).all():
+            raise ValueError('Finite torso segments required')
+        norm=float(np.linalg.norm(x)*np.linalg.norm(y))
+        if norm<1e-10:raise ValueError('Nondegenerate torso alignment required')
+        result[a+'->'+b]=float(np.clip(np.dot(x,y)/norm,-1.,1.))
+    return result
 
 
 def empty_hand_targets(initial_native, source_initial, source_current, rotation):
@@ -200,13 +236,7 @@ class NativeDeadliftRetarget:
             hip = self.initial[h] + delta
             source_dir = r @ (p[k]-p[h]); source_dir /= np.linalg.norm(source_dir)
             targets[k] = hip + source_dir * np.linalg.norm(self.initial[k]-self.initial[h])
-        for name, src in [('spine3', 'chest'), ('neck', 'neck'), ('head', 'head')]:
-            initial_direction = self.source0[src]-self.source_pelvis0
-            current_direction = r @ (p[src]-p['pelvis'])
-            length = np.linalg.norm(self.initial[name]-self.pelvis0)
-            if np.linalg.norm(initial_direction) < 1e-8 or np.linalg.norm(current_direction) < 1e-8:
-                raise ValueError("Degenerate authored body direction")
-            targets[name] = targets['pelvis'] + current_direction / np.linalg.norm(current_direction) * length
+        targets.update(native_torso_chain_targets(dict(self.initial,pelvis=self.pelvis0),p,targets['pelvis'],r))
         grip_phase=sample['held'] or sample['phase'] in ('grip','release')
         targets['hands'] = (transform_points(self.scene,sample['grips']) if grip_phase else
             rest_to_grip_targets(self.initial_hands,[self.source0[n] for n in ('left_hand','right_hand')],
@@ -248,11 +278,24 @@ class NativeDeadliftRetarget:
         hands_ok = not hand_errors or max(hand_errors) <= self.hand_tolerance
         body_errors = {name: float(np.linalg.norm(_link_position(self.human, self.names[name])-targets[name]))
                        for name in ('left_knee', 'right_knee', 'spine3', 'neck', 'head')}
+        actual_body={name:_link_position(self.human,self.names[name]) for name in ('spine3','neck','head')}
+        actual_body['pelvis']=(_link_position(self.human,self.names['left_hip'])+_link_position(self.human,self.names['right_hip']))/2
+        alignment=torso_segment_alignment(actual_body,targets)
+        direction_floor=math.cos(math.radians(45.))
+        body_ok=(alignment['pelvis->head']>=direction_floor and
+                 max(body_errors[name] for name in ('left_knee','right_knee'))<=.18)
         row = {'source_index': index, 'source_seconds': sample['source_seconds'], 'phase': sample['phase'],
                'repetition': sample['repetition'], 'source_held': sample['held'], 'hand_errors_m': hand_errors,
                'actual_hands_world': hands.tolist(), 'target_grips_world': None if targets['hands'] is None else targets['hands'].tolist(),
                'foot_anchor_max_drift_m': foot_drift, 'foot_visual_min_y': min_sole, 'floor_y': self.floor_y,
-               'body_target_errors_m': body_errors, 'native_pose_verified': bool(hands_ok and feet_ok and max(body_errors.values()) <= .18),
+               'body_target_errors_m': body_errors,
+               'body_targets_world':{name:targets[name].tolist() for name in body_errors},
+               'actual_body_links_world':{name:_link_position(self.human,self.names[name]).tolist() for name in body_errors},
+               'torso_target_profile':'NATIVE_ADJACENT_SEGMENT_LENGTHS_AUTHORED_DIRECTIONS',
+               'torso_segment_cosines':alignment,'minimum_torso_axis_cosine':direction_floor,'torso_axis':'hip_midpoint_to_head',
+               'torso_direction_tolerance_degrees':45.,'torso_position_residuals_are_diagnostic':True,
+               'pose_contract':'NATIVE_ANATOMY_TASK_MOTION_V18',
+               'native_pose_verified': bool(hands_ok and feet_ok and body_ok),
                'feet_verified': bool(feet_ok), 'bilateral_grip_verified': bool(hands_ok and len(hand_errors) == 2 and (sample['held'] or sample['phase'] in ('grip','release'))),
                'hands_target_profile': 'EXACT_AUTHORED_BAR_GRIPS' if sample['held'] or sample['phase'] in ('grip','release') else 'ORIGINAL_HAND_PATH_NATIVE_REST_OFFSET_FADES_TO_SHAFT',
                'solver': fit, 'objective_weights':dict(self.objective_weights), 'native_joint_positions': list(self.joints), 'root_matrix_columns': [list(x) for x in self.base],

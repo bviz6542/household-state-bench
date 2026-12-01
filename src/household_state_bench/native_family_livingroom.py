@@ -20,7 +20,7 @@ from .native_family_world import FamilyWorld
 from .native_family_reference import FamilyReference
 from .family_workflow import BAG_MEMBERS
 
-VERSION='family_livingroom_table10_static_hold_v3_r5_seated_pack_start'
+VERSION='family_livingroom_table10_static_hold_v3_r6_same_bag_pose_reuse'
 GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
 GRASP_PROFILE='PROPS12_VISUAL_AABB_TOP_CENTER_BAGS4_ORIGINAL_70_PERCENT'
 PACK_START_PROFILE='KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH'
@@ -158,7 +158,7 @@ class FamilyLivingroomWorld(FamilyWorld):
             no_ready_side_table_spawn=True,no_existing_dining_chair_removal=True,pack_seconds=30.,finish_seconds=2.,
             static_authored_sit_stand=True,arm_interpolation=False,physical_bag_interior_or_force=False,model_calls=0,native_ready=False,
             grasp_anchor_profile=GRASP_PROFILE,grasp_anchor_rule='Props12 local visual-AABB top center; bags4 original centerXZ/Y70%; no clearance/fallback/search',
-            pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True))
+            pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse=True))
         snapshot=self.out/'source_snapshot';snapshot.mkdir();self.source_rows=[]
         for relative in NATIVE_SOURCE_FILES:
             source=self.repo/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
@@ -271,7 +271,7 @@ class LivingroomReference(FamilyReference):
         self.initial_ids={k:int(v.object_id) for k,v in world.items.items()};self.flow.bind_native_ids(self.initial_ids)
         self.max_seconds=float(max_seconds);self.native_start=float(world.sim.get_world_time())
         if not math.isfinite(self.max_seconds) or self.max_seconds<=0:raise ValueError('Explicit finite positive native deadline required')
-        self.jobs={};self.events=[];self.pose_records=[];self.static_references=[];self.frame_records=[];self.walk_samples=[];self.idle_seated_pose=None
+        self.jobs={};self.events=[];self.pose_records=[];self.static_references=[];self.frame_records=[];self.walk_samples=[];self.idle_seated_pose=None;self.current_seated_cache=None
         self.packed=set();self.finished=set();self.delivered=set();self.supplied=set();self.member_ids={b:[] for b in BAG_MEMBERS}
         self.work_target=None;self.last_frame=None;self.input_samples=set();self.error=None;self.terminal_native=None
         self.source_surface=world.source_surfaces;self.protocol=load_protocol();self.robot_client=None;self.robot_feedback=[];self.decisions=[];self.model_requests=0
@@ -349,6 +349,47 @@ class LivingroomReference(FamilyReference):
             facing_yaw=yaw,floor_y=self.w.floor_y,urdf_path=self.w.runtime['humanoid_urdf'])
         audit=pose.audit();self.pose_records.append(dict(tick=self.w.tick,kind='ONE_STATIC_SEATED_HOLD',bag=bag,audit=audit))
         self.require(audit['packing_work_pose_fit'],'Actual static seated bag-target fit failed; no alternate pose')
+        return pose,target
+
+    def seated_work_pose(self,bag):
+        """Reuse one actual accepted pose while the same bag/person stay still."""
+        w=self.w;cache=self.current_seated_cache
+        if self.idle_seated_pose is not None and cache is not None and cache['bag']==bag:
+            errors={}
+            def read(name,call):
+                try:return call()
+                except Exception as error:errors[name]=repr(error);return None
+            def delta(reference,current,shape):
+                a,b=w.np.asarray(reference,dtype=float),w.np.asarray(current,dtype=float)
+                if a.shape!=shape or b.shape!=shape or not w.np.isfinite(a).all() or not w.np.isfinite(b).all():raise ValueError('Finite same-shaped cached/current values required')
+                return float(w.np.max(w.np.abs(a-b)))
+            current=read('current_native_pose',lambda:native_pose_snapshot(w.actor(1)))
+            comparison=compare_native_pose(cache['native_readback'],current or {})
+            bag_transform=read('current_bag_transform',lambda:w.np.asarray(w.items[bag].transformation,dtype=float).tolist())
+            target=read('current_target_world',lambda:w.np.asarray(w.packing_target(bag),dtype=float).tolist())
+            transform_error=read('bag_transform_error',lambda:delta(cache['bag_transform'],bag_transform,(4,4)))
+            target_error=read('target_error',lambda:delta(cache['target'],target,(3,)))
+            audit=read('current_pose_audit',cache['pose'].audit)
+            gates=dict(current_native_pose=comparison['static_hold_verified'],bag_unchanged=transform_error is not None and transform_error<=STATIC_POSE_TOLERANCE,
+                target_unchanged=target_error is not None and target_error<=STATIC_POSE_TOLERANCE,current_pose_fit=bool(audit and audit.get('packing_work_pose_fit')),measurements_available=not errors)
+            w.append_evidence('seated_pose_cache_measurements.jsonl',dict(stage='REUSE_CURRENT_SEATED_POSE',cache_id=cache['cache_id'],bag=bag,tick=w.tick,
+                native_time_seconds=float(w.sim.get_world_time()),actual_native_pose=current,original_native_readback=cache['native_readback'],static_comparison=comparison,
+                actual_bag_transform=bag_transform,cached_bag_transform=cache['bag_transform'],bag_transform_error=transform_error,current_target_world=target,
+                cached_target_world=cache['target'],target_error=target_error,pose_audit=audit,subpredicates=gates,measurement_errors=errors,accepted=all(gates.values()),
+                did_apply_pose=False,did_run_FK=False,drift_correction_applied=False))
+            self.require(all(gates.values()),'Same-bag seated pose/target/bag changed; no refit or drift correction fallback')
+            return cache['pose'],w.np.asarray(cache['target'],dtype=float).copy()
+        # A different bag, or a new seated period after real transport, gets
+        # exactly one new fit. The first pre-seat restoration handle is separate.
+        pose,target=self.seated_pose(bag);actual=native_pose_snapshot(w.actor(1));validation=compare_native_pose(actual,actual);audit=pose.audit()
+        accepted=validation['static_hold_verified'] and bool(audit.get('packing_work_pose_fit'))
+        cache=dict(cache_id=bag+'@'+str(w.tick),bag=bag,pose=pose,target=w.np.asarray(target,dtype=float).tolist(),native_readback=actual,
+            bag_transform=w.np.asarray(w.items[bag].transformation,dtype=float).tolist())
+        w.append_evidence('seated_pose_cache_measurements.jsonl',dict(stage='NEW_BAG_SINGLE_SEATED_FIT',cache_id=cache['cache_id'],bag=bag,tick=w.tick,
+            native_time_seconds=float(w.sim.get_world_time()),actual_native_pose=actual,static_comparison=validation,target_world=cache['target'],bag_transform=cache['bag_transform'],
+            pose_audit=audit,did_run_FK=True,did_apply_pose=True,drift_correction_applied=False,accepted=accepted))
+        self.require(accepted,'New accepted seated pose needs valid actual native readback and current fit')
+        self.current_seated_cache=cache
         return pose,target
 
     def hold_evidence(self,job):
@@ -447,7 +488,7 @@ class LivingroomReference(FamilyReference):
         w=self.w
         if job['phase']=='to_seat':
             if job.get('points') and not self.move(1,job['points']):self.update_held(1,job);return False
-            job['pose'],job['target']=self.seated_pose(job['bag'])
+            job['pose'],job['target']=self.seated_work_pose(job['bag'])
             if self.idle_seated_pose is None:
                 self.idle_seated_pose=job['pose'];joints,offset,base=job['pose'].original
                 w.write('idle_seated_restore_reference.json',dict(tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),
@@ -494,6 +535,7 @@ class LivingroomReference(FamilyReference):
             before=list(self.w.actor(1).base_pos);native_before=native_pose_snapshot(self.w.actor(1));self.idle_seated_pose.restore();self.idle_seated_pose=None
             self.event('AUTHORED_STATIC_STAND_RESTORE_FOR_TRANSPORT',before_base_pos=before,after_base_pos=list(self.w.actor(1).base_pos),
                 before_native_pose=native_before,after_native_pose=native_pose_snapshot(self.w.actor(1)),physical_sit_stand_animation=False)
+        self.current_seated_cache=None
         self.work_target=None;self.standing_reset()
 
     def _reference_robot_choice(self):
@@ -635,7 +677,7 @@ class LivingroomReference(FamilyReference):
             error=self.error,controller='qwen27b' if self.robot_client else 'scripted_reference',model_calls=self.model_requests if self.robot_client else 0,
             tick=self.w.tick,native_time_seconds=float(self.w.sim.get_world_time()),frame_count=len(self.frame_records),private_progress=self.flow.current_progress(),pending_jobs={str(u):{k:v for k,v in j.items() if k in scalar_job_fields} for u,j in self.jobs.items()},
             native_ready=False,physical_bag_interior_or_force=False,arm_interpolation=False,semantic_pack_seconds=30.,finish_in_place_seconds=2.,
-            pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True))
+            pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse=True))
 
     def close(self):
         errors=[]

@@ -50,7 +50,7 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
         items={key:NS(object_id=i,translation=np.asarray([.5,.4,1.]),rotation=Quaternion()) for key,i in ref.initial_ids.items()}
         for obj in items.values():obj.transformation=NS(transform_point=lambda p,obj=obj:obj.rotation.transform_vector(p)+obj.translation)
         # Bag transform storage uses one explicit numeric fake Matrix4.
-        items['backpack'].transformation=np.eye(4)
+        for bag in BAG_MEMBERS:items[bag].transformation=np.eye(4)
         ref.w.items=items;ref.w.mn=NS(Vector3=Vector,Quaternion=Quaternion,Rad=float,Matrix4=lambda m:np.asarray(m).copy())
         ref.w.bounds=lambda obj:(np.asarray([-.1,0.,-.1]),np.asarray([.1,.1,.1]))
         ref.w.seat_world=np.asarray([0.,0.,0.]);human.base_pos=np.asarray([4.,0.,4.]);human.base_rot=0.
@@ -60,7 +60,7 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
             c=ref.flow.claim_transport(key,kind,'robot');ref.flow.ack_grasp(key,'robot',ref.evidence(key,'robot',grasp_verified=True))
             ref.flow.ack_release(key,'robot',c['destination'],ref.evidence(key,'robot',zone=c['destination'],released=True,hand_empty=True,support_verified=True,support_id=142))
         stage('backpack','SupplyBag');stage('reading_book','SupplyItem')
-        ref.jobs={};ref.idle_seated_pose=None;ref.pose_records=[];ref.packed=set();ref.finished=set();ref.member_ids={b:[] for b in BAG_MEMBERS};ref.work_target=None
+        ref.jobs={};ref.idle_seated_pose=None;ref.current_seated_cache=None;ref.pose_records=[];ref.packed=set();ref.finished=set();ref.member_ids={b:[] for b in BAG_MEMBERS};ref.work_target=None
         ref.event=lambda *a,**kw:None;ref.reach=lambda *a:self.fail('Seated work must not call standing pickup reach')
         ref.route=lambda uid,target:trace.append(('route',human.base_pos.tolist(),list(target))) or [np.asarray(target)]
         def move(uid,points):trace.append('navigate_seat');human.base_pos=ref.w.seat_world.copy();points.clear();return True
@@ -70,6 +70,40 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
         ref.seated_pose=lambda bag:(trace.append('seated_fit') or pose,np.zeros(3))
         ref.standing_reset=lambda:trace.append('standing_reset')
         return ref,human,gm,clock,trace,pose
+
+    def test_same_bag_reuses_actual_pose_without_second_FK_or_apply(self):
+        ref,human,gm,clock,trace,pose=self.seated_pack_context()
+        ref.start_pack_job('reading_book','backpack');ref.advance_human_work(ref.jobs[1])
+        clock[0]=30.;ref.w.tick=300;self.assertTrue(ref.after_native_interval(ref.jobs[1]))
+        baseline=ref.current_seated_cache['native_readback']
+        ref.seated_pose=lambda bag:self.fail('Same bag must not refit')
+        pose.apply=lambda:self.fail('Same bag must not reapply or correct drift')
+        reused,target=ref.seated_work_pose('backpack')
+        self.assertIs(reused,pose);self.assertIs(ref.current_seated_cache['native_readback'],baseline)
+        self.assertEqual(trace.count('seated_fit'),1)
+        row=ref.evidence_rows[-1];self.assertTrue(row['accepted']);self.assertFalse(row['did_run_FK']);self.assertFalse(row['did_apply_pose'])
+
+    def test_new_bag_or_real_transport_gets_one_new_fit_and_clears_cache(self):
+        ref,human,gm,clock,trace,pose=self.seated_pack_context()
+        ref.start_pack_job('reading_book','backpack');ref.advance_human_work(ref.jobs[1])
+        ref.seated_work_pose('suitcase');self.assertEqual(trace.count('seated_fit'),2)
+        self.assertIs(ref.idle_seated_pose,pose);self.assertEqual(ref.current_seated_cache['bag'],'suitcase')
+        ref.leave_seat_for_transport();self.assertIsNone(ref.current_seated_cache);self.assertIsNone(ref.idle_seated_pose)
+        ref.seated_work_pose('backpack');self.assertEqual(trace.count('seated_fit'),3)
+        self.assertEqual(ref.current_seated_cache['bag'],'backpack')
+
+    def test_same_bag_pose_target_or_transform_drift_rejects_without_refit(self):
+        for failure,gate in [('joint','current_native_pose'),('bag','bag_unchanged'),('target','target_unchanged'),('fit','current_pose_fit')]:
+            with self.subTest(failure=failure):
+                ref,human,gm,clock,trace,pose=self.seated_pack_context()
+                ref.start_pack_job('reading_book','backpack');ref.advance_human_work(ref.jobs[1])
+                ref.seated_pose=lambda bag:self.fail('Invalid same-bag cache must not trigger a fallback refit')
+                if failure=='joint':human.sim_obj.joint_positions[:]=[np.sin(.001),0.,0.,np.cos(.001)]
+                elif failure=='bag':ref.w.items['backpack'].transformation[0,3]+=.001
+                elif failure=='target':ref.w.packing_target=lambda bag:np.asarray([0.,.001,0.])
+                else:pose.audit=lambda:dict(packing_work_pose_fit=False)
+                with self.assertRaisesRegex(RuntimeError,'no refit or drift correction'):ref.seated_work_pose('backpack')
+                row=ref.evidence_rows[-1];self.assertFalse(row['accepted']);self.assertFalse(row['subpredicates'][gate]);self.assertFalse(row['did_run_FK'])
 
     def test_seated_pack_claim_navigation_same_id_attach_then_clock_start(self):
         ref,human,gm,clock,trace,pose=self.seated_pack_context()

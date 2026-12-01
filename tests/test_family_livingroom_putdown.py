@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 
 from household_state_bench.native_family_livingroom_putdown import (
-    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed)
+    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed,authored_walk_controls,proper_transform_metrics)
 from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,native_pose_snapshot
 
 
@@ -20,6 +20,66 @@ def transform(axis,angle,translation):
 
 
 class PutdownBoundaries(unittest.TestCase):
+    def test_r12_new_authored_controls_match_sdk_formula_without_normalizing_measurements(self):
+        yaw=.73;ground=np.asarray([-2.7,.177,-2.86]);raw=transform([1.,2.,3.],.18,[.023,.011,0.]);raw[0,0]+=1e-7
+        q,offset,base,audit=authored_walk_controls(np,[0.,0.,0.,1.+2e-7],raw.tolist(),yaw,ground)
+        C=transform([0,0,1],-math.pi/2,[0,0,0])@transform([0,1,0],-math.pi/2,[0,0,0]);B=np.asarray(base);O=np.asarray(offset)
+        np.testing.assert_allclose(B[:3,:3],(transform([0,1,0],yaw+math.pi/2,[0,0,0])@C)[:3,:3],atol=1e-12)
+        np.testing.assert_allclose(B[:3,3]+np.asarray([0.,-.9,0.]),ground,atol=1e-12)
+        F=B@np.linalg.inv(C)@O;back=F@np.linalg.inv(O)@C;np.testing.assert_allclose(back,B,atol=1e-12)
+        self.assertEqual(q,[0.,0.,0.,1.]);self.assertTrue(audit['new_control_only']);self.assertFalse(audit['actual_measurement_normalized'])
+        np.testing.assert_array_equal(O[:3,3],raw[:3,3]);self.assertTrue(proper_transform_metrics(np,O)['accepted'])
+        bad=B.copy();bad[0,0]*=1.0001;original=bad.copy()
+        self.assertFalse(proper_transform_metrics(np,bad)['accepted']);np.testing.assert_array_equal(bad,original)
+
+    def test_r12_invalid_new_mocap_controls_reject_before_normalization_or_apply(self):
+        for bad in ('qscale','qzero','qnan','offsetscale','offsetreflection','groundnan'):
+            joints=[0.,0.,0.,1.];offset=np.eye(4);ground=[0.,0.,0.]
+            if bad=='qscale':joints[3]=1.01
+            elif bad=='qzero':joints[3]=0.
+            elif bad=='qnan':joints[0]=float('nan')
+            elif bad=='offsetscale':offset[0,0]=1.01
+            elif bad=='offsetreflection':offset[0,0]=-1.
+            else:ground[0]=float('nan')
+            with self.subTest(bad=bad),self.assertRaises(ValueError):authored_walk_controls(np,joints,offset.tolist(),.3,ground)
+
+    def test_r12_move_keeps_route_budget_gait_schedule_and_rejects_actual_bad_readback(self):
+        C=np.asarray([[0.,1.,0.,0.],[0.,0.,1.,0.],[1.,0.,0.,0.],[0.,0.,0.,1.]])
+        class Human:
+            offset_rot=-math.pi/2;offset_transform_base=C;params=NS(base_offset=np.asarray([0.,-.9,0.]));corrupt=False
+            def __init__(self):
+                self.offset_transform=np.eye(4);self.sim_obj=NS(object_id=317,joint_positions=np.asarray([0.,0.,0.,1.]),transformation=transform([0,1,0],math.pi/2,[0.,.9,0.]),get_link_ids=lambda:[0],get_link_num_joint_pos=lambda _:4,get_link_joint_pos_offset=lambda _:0,get_link_name=lambda _:'left_wrist')
+            @property
+            def base_rot(self):raise AssertionError('No measured scalar-angle cycling')
+            @property
+            def base_transformation(self):return self.sim_obj.transformation@np.linalg.inv(self.offset_transform)@C
+            @property
+            def base_pos(self):return self.base_transformation[:3,3]+self.params.base_offset
+            def set_joint_transform(self,joints,offset,base):
+                self.sim_obj.joint_positions=np.asarray(joints);self.offset_transform=np.asarray(offset);self.sim_obj.transformation=np.asarray(base)@np.linalg.inv(C)@self.offset_transform
+                if self.corrupt:self.sim_obj.transformation[0,0]+=1e-4
+            def update(self):pass
+        def context():
+            human=Human();rows=[];calls=[];ref=LivingroomReference.__new__(LivingroomReference);ref._human_route_yaw=0.;ref.walk_samples=[]
+            walk=NS(walk_mocap_frame=0)
+            walk.reset=lambda base:calls.append(('reset',np.asarray(base)))
+            def gait(distance,turn):
+                calls.append(('gait',distance,turn));walk.walk_mocap_frame+=1;walk.joint_pose=[0.,0.,0.,1.+2e-7];walk.obj_transform_offset=transform([1,0,0],.12,[.02,.01,0.])
+            walk.translate_and_rotate_with_gait=gait
+            ref.w=NS(np=np,dt=.1,tick=0,sim=NS(get_world_time=lambda:0.),actor=lambda uid:human,walk=walk,append_evidence=lambda name,row:rows.append(row),
+                mn=NS(Matrix4=lambda *cols:np.asarray(cols[0]) if len(cols)==1 else np.column_stack(cols),Vector4=lambda *vals:np.asarray(vals)))
+            return ref,human,walk,rows,calls
+        ref,human,walk,rows,calls=context();points=[np.asarray([.05,0.,0.]),np.asarray([.3,0.,0.])]
+        self.assertFalse(ref.move(1,points));np.testing.assert_allclose(human.base_pos,[.11,0,0],atol=1e-12);self.assertEqual(len(points),1)
+        self.assertAlmostEqual(calls[-1][1],.11);self.assertEqual(calls[-1][2],0.);self.assertEqual(walk.walk_mocap_frame,1)
+        self.assertTrue(rows[-1]['control_readback_comparison']['static_hold_verified']);self.assertTrue(all(v['accepted'] for v in rows[-1]['actual_proper_metrics'].values()))
+        count=len(calls);self.assertTrue(ref.move(1,[]));self.assertEqual(len(calls),count)
+        with patch('household_state_bench.native_family_reference.FamilyReference.move',return_value='robot_delegate') as delegated:
+            self.assertEqual(ref.move(0,points),'robot_delegate');delegated.assert_called_once_with(0,points)
+        ref,human,walk,rows,calls=context();human.corrupt=True
+        with self.assertRaisesRegex(RuntimeError,'actual native readback/proper-frame'):ref.move(1,[np.asarray([.3,0.,0.])])
+        self.assertEqual(walk.walk_mocap_frame,1);self.assertFalse(rows[-1]['control_readback_comparison']['static_hold_verified'])
+
     def test_r11_actual_solver_objective_is_only_held_rigid_markers_and_keeps_endpoint_gates(self):
         source=Path(__file__).resolve().parents[1]/'src/household_state_bench/native_family_livingroom_putdown.py'
         tree=ast.parse(source.read_text(encoding='utf-8'),feature_version=(3,9));plan=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_plan_lower')

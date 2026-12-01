@@ -20,12 +20,12 @@ from .native_family_world import FamilyWorld
 from .native_family_reference import FamilyReference
 from .family_workflow import BAG_MEMBERS
 from .family_livingroom_config import PACK_SECONDS,PACK_VISIBLE_HOLD_SECONDS,PACK_LOWER_SECONDS,FINISH_SECONDS,TRANSPORT_PUTDOWN_SECONDS,pack_visual_phase,timing_config
+from .native_family_livingroom_putdown import PROFILE as HUMAN_TABLE_PUTDOWN_PROFILE,WALK_PROFILE as HUMAN_WALK_PROFILE
 
-VERSION='family_livingroom_table10_r9_held_human_place_and_staging'
+VERSION='family_livingroom_table10_r12_absolute_authored_human_walk'
 GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
 GRASP_PROFILE='PROPS12_VISUAL_AABB_TOP_CENTER_BAGS4_ORIGINAL_70_PERCENT'
 PACK_START_PROFILE='KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH'
-HUMAN_TABLE_PUTDOWN_PROFILE='R9_HUMAN_FACE_HELD_BEND_LOWER_RELEASE_EMPTY_RETRACT'
 STATIC_POSE_TOLERANCE=1e-5
 LAYOUT='benchmark/scenarios/family_travel_livingroom_v3/layout.json'
 NATIVE_SOURCE_FILES=(
@@ -163,7 +163,7 @@ class FamilyLivingroomWorld(FamilyWorld):
             static_authored_sit_stand=True,arm_interpolation='PACK_LEFT_ARM_AND_HELD_HUMAN_TABLE_FULL_BODY',physical_bag_interior_or_force=False,model_calls=0,native_ready=False,
             grasp_anchor_profile=GRASP_PROFILE,grasp_anchor_rule='Props12 local visual-AABB top center; bags4 original centerXZ/Y70%; no clearance/fallback/search',
             pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse=True,
-            human_table_putdown_profile=HUMAN_TABLE_PUTDOWN_PROFILE,bag_capacity=dict(work=1,waiting=1,input=2)))
+            human_table_putdown_profile=HUMAN_TABLE_PUTDOWN_PROFILE,human_walk_profile=HUMAN_WALK_PROFILE,bag_capacity=dict(work=1,waiting=1,input=2)))
         snapshot=self.out/'source_snapshot';snapshot.mkdir();self.source_rows=[]
         for relative in NATIVE_SOURCE_FILES:
             source=self.repo/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
@@ -312,6 +312,46 @@ class LivingroomReference(FamilyReference):
         elif any(key in members for members in BAG_MEMBERS.values()):center[1]=hi[1]
         else:raise ValueError('Only the declared four bags and twelve props have a grasp anchor')
         return center
+
+    def move(self,uid,points):
+        if uid==0:return super().move(uid,points)
+        if uid!=1:raise ValueError('Only declared human/robot transport actors')
+        from .native_family_livingroom_putdown import authored_walk_controls,native_matrix,body_forward_measurement,proper_transform_metrics
+        from .native_family_pose import _named_links
+        w,np,human=self.w,self.w.np,self.w.actor(1);position=np.asarray(human.base_pos,dtype=float).copy();before=position.copy();budget=1.1*w.dt
+        if not hasattr(self,'_human_route_yaw'):
+            forward=body_forward_measurement(w,human,_named_links(human))['forward_world'];self._human_route_yaw=math.atan2(-float(forward[2]),float(forward[0]))
+        yaw=self._human_route_yaw
+        # Identical route consumption and1.1*requested-dt speed budget as the
+        # legacy path; no measured base-angle or measured-B feedback cycle.
+        while points and budget>1e-8:
+            delta=points[0]-position;distance=float(np.linalg.norm(delta))
+            if np.linalg.norm(delta[[0,2]])>.001:yaw=math.atan2(-float(delta[2]),float(delta[0]))
+            if distance<=budget:position,budget=points.pop(0),budget-distance
+            else:position,budget=position+delta*budget/distance,0.
+        travelled=float(np.linalg.norm(position-before));self._human_route_yaw=yaw
+        if travelled>1e-6:
+            expected_C=np.asarray([[0.,1.,0.,0.],[0.,0.,1.,0.],[1.,0.,0.,0.],[0.,0.,0.,1.]])
+            actual_C=np.asarray(human.offset_transform_base,dtype=float)
+            self.require(np.isfinite(actual_C).all() and np.max(np.abs(actual_C-expected_C))<=1e-5 and abs(float(human.offset_rot)+math.pi/2)<=1e-5
+                and np.max(np.abs(np.asarray(human.params.base_offset)-np.asarray([0.,-.9,0.])))<=1e-5,'Pinned SDK human base-frame constants differ')
+            _,_,base,_=authored_walk_controls(np,[0.,0.,0.,1.],np.eye(4).tolist(),yaw,position)
+            w.walk.reset(native_matrix(w.mn,base));w.walk.translate_and_rotate_with_gait(travelled,0.)
+            raw_joint=list(w.walk.joint_pose);raw_offset=np.asarray(w.walk.obj_transform_offset).tolist()
+            joints,offset,base,audit=authored_walk_controls(np,raw_joint,raw_offset,yaw,position)
+            topology=native_pose_snapshot(human)
+            self.require(len(joints)==len(topology['joints']) and all(g['count']==4 for g in topology['joint_groups']),'Native authored walking joint topology differs')
+            human.set_joint_transform(joints,native_matrix(w.mn,offset),native_matrix(w.mn,base));human.update()
+            actual=native_pose_snapshot(human);expected=dict(actual,joints=joints,offset=offset,base=base);comparison=compare_native_pose(expected,actual)
+            actual_root=np.asarray(human.sim_obj.transformation);metrics={k:proper_transform_metrics(np,v) for k,v in dict(base=actual['base'],offset=actual['offset'],root=actual_root).items()}
+            ground_error=float(np.linalg.norm(np.asarray(human.base_pos)-position))
+            w.append_evidence('human_authored_walk_controls.jsonl',dict(tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),profile=HUMAN_WALK_PROFILE,
+                requested_ground=position.tolist(),requested_yaw_radians=yaw,travelled_m=travelled,mocap_frame=int(w.walk.walk_mocap_frame),raw_controller_joints=raw_joint,
+                raw_controller_offset=raw_offset,authored_controls=dict(joints=joints,offset=offset,base=base),control_audit=audit,actual_native_state=actual,
+                actual_root_transform=actual_root.tolist(),actual_proper_metrics=metrics,actual_ground_error_m=ground_error,control_readback_comparison=comparison,actual_measurement_normalized=False))
+            self.require(comparison['static_hold_verified'] and math.isfinite(ground_error) and ground_error<=1e-5 and all(v['accepted'] for v in metrics.values()),'Authored walking actual native readback/proper-frame gate failed')
+            if len(self.walk_samples)<20:self.walk_samples.append(dict(tick=w.tick,base_pos=list(human.base_pos),mocap_frame=int(w.walk.walk_mocap_frame),profile=HUMAN_WALK_PROFILE))
+        return not points
 
     def start_transport_for(self,uid,kind,key):
         claim=self.flow.claim_transport(key,kind,'human' if uid else 'robot')
@@ -999,7 +1039,7 @@ class LivingroomReference(FamilyReference):
             tick=self.w.tick,native_time_seconds=float(self.w.sim.get_world_time()),frame_count=len(self.frame_records),private_progress=self.flow.current_progress(),pending_jobs={str(u):{k:v for k,v in j.items() if k in scalar_job_fields} for u,j in self.jobs.items()},
             native_ready=False,physical_bag_interior_or_force=False,arm_interpolation='PACK_LEFT_ARM_AND_HELD_HUMAN_TABLE_FULL_BODY',semantic_pack_seconds=PACK_SECONDS,finish_in_place_seconds=FINISH_SECONDS,
             pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse='KNOWN_AIR_AND_LOWER_ENDPOINTS',
-            timing=timing_config(),human_table_putdown_profile=HUMAN_TABLE_PUTDOWN_PROFILE,bag_capacity=dict(work=1,waiting=1,input=2),visual_pose_probe=self.probe_result))
+            timing=timing_config(),human_table_putdown_profile=HUMAN_TABLE_PUTDOWN_PROFILE,human_walk_profile=HUMAN_WALK_PROFILE,bag_capacity=dict(work=1,waiting=1,input=2),visual_pose_probe=self.probe_result))
 
     def close(self):
         errors=[]

@@ -6,10 +6,41 @@ foot-plant or collision-free path claim; actual native IDs/support gate release.
 from copy import deepcopy
 import math
 
-from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01
+from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01,_rigid_matrix,_matrix_quaternion,_quaternion_matrix
 from .family_livingroom_config import FACE_SECONDS,HUMAN_PUTDOWN_RETRACT_SECONDS,TRANSPORT_PUTDOWN_SECONDS
 
-PROFILE='R11_ROOT_PRESERVING_HELD_OBJECT_ONLY_TABLE_PUTDOWN'
+PROFILE='R12_AUTHORED_WALK_BASE_AND_HELD_OBJECT_ONLY_TABLE_PUTDOWN'
+WALK_PROFILE='R12_ABSOLUTE_AUTHORED_HUMAN_WALK_CONTROLS_NOT_MEASUREMENT_NORMALIZATION'
+
+
+def proper_transform_metrics(np,matrix):
+    """Measure without repairing an actual transform; original1e-5 bound."""
+    a=np.asarray(matrix,dtype=float)
+    if a.shape!=(4,4) or not np.isfinite(a).all():return dict(accepted=False,finite=False,gram_max_error=None,determinant=None,bottom_row_error=None)
+    gram=float(np.max(np.abs(a[:3,:3].T@a[:3,:3]-np.eye(3))));det=float(np.linalg.det(a[:3,:3]));bottom=float(np.max(np.abs(a[3]-np.asarray([0,0,0,1]))))
+    return dict(accepted=gram<=1e-5 and abs(det-1.)<=1e-5 and bottom<=1e-5,finite=True,gram_max_error=gram,determinant=det,bottom_row_error=bottom)
+
+
+def authored_walk_controls(np,joints,offset,yaw,ground):
+    """Canonicalize NEW mocap controls and build B without measured-B cycling.
+
+    Exact pinned SDK: C=Rz(-pi/2)Ry(-pi/2), F=B C^-1 O,
+    root setter Ry(yaw-offset_rot), offset_rot=-pi/2, base_offset=(0,-.9,0).
+    Only source controls are normalized. No actual native measurement is input.
+    """
+    q=np.asarray(joints,dtype=float);p=np.asarray(ground,dtype=float);yaw=float(yaw)
+    if q.ndim!=1 or not q.size or q.size%4 or not np.isfinite(q).all() or p.shape!=(3,) or not np.isfinite(p).all() or not math.isfinite(yaw):raise ValueError('Finite authored mocap joints/yaw/ground controls required')
+    norms=np.linalg.norm(q.reshape(-1,4),axis=1)
+    if np.any(np.abs(norms-1.)>1e-5):raise ValueError('New mocap source quaternion must be unit within1e-5 before control canonicalization')
+    normalized=(q.reshape(-1,4)/norms[:,None]).reshape(-1)
+    raw=_rigid_matrix(offset,'new authored walking offset');out=_quaternion_matrix(_matrix_quaternion(raw))
+    for i in range(3):out[i][3]=raw[i][3]
+    # For the SDK's exact fixed C, this is Ry(yaw+pi/2)@C.
+    c,s=math.cos(yaw),math.sin(yaw);base=np.asarray([[c,-s,0.,p[0]], [0.,0.,1.,p[1]+.9], [-s,-c,0.,p[2]], [0.,0.,0.,1.]])
+    return normalized.tolist(),out,base.tolist(),dict(profile=WALK_PROFILE,new_control_only=True,actual_measurement_normalized=False,
+        requested_yaw_radians=yaw,requested_ground=p.tolist(),raw_source_q_norm_max_error=float(np.max(np.abs(norms-1.))),
+        control_q_max_delta=float(np.max(np.abs(normalized-q))),raw_offset_metrics=proper_transform_metrics(np,raw),
+        control_offset_max_delta=float(np.max(np.abs(np.asarray(out)-np.asarray(raw)))),absolute_base_metrics=proper_transform_metrics(np,base))
 
 
 def root_preserving_joint_seed(np,original,sdk_seed,groups):
@@ -96,6 +127,9 @@ class HumanHeldTablePutdown:
         self.attachment=self.w.np.linalg.inv(self.w.np.asarray(self.human.ee_transform(0)))@self.w.np.asarray(self.w.items[self.key].transformation)
         interpolate_rigid_transform(self.target.tolist(),self.attachment.tolist(),0.,1.)
         self.native_id=int(self.w.items[self.key].object_id);self.start=self._state();self.last_actual=native_pose_snapshot(self.human)
+        arrival={key:proper_transform_metrics(self.w.np,value) for key,value in dict(base=self.start['base'],offset=self.start['offset'],root=self.w.np.asarray(self.human.sim_obj.transformation)).items()}
+        self._row('ACTUAL_TABLE_ARRIVAL_PROPER_FRAME_GATE',actual_state=self.start,actual_root_transform=self.w.np.asarray(self.human.sim_obj.transformation).tolist(),metrics=arrival)
+        if not all(row['accepted'] for row in arrival.values()):raise RuntimeError('Actual human table-arrival transform is not proper; no measured repair')
         self.joint_slices=[]
         for link in self.human.sim_obj.get_link_ids():
             count=int(self.human.sim_obj.get_link_num_joint_pos(link));start=int(self.human.sim_obj.get_link_joint_pos_offset(link))

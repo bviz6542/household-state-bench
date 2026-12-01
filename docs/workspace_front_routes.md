@@ -1,0 +1,58 @@
+# Fixed workspace frontpoint diagnostic
+
+This child is a proposed diagnostic, not a reference execution or model test.
+It preserves the reviewed 17 workspace files, the original layout, `.625m`
+front offset, `.04m` XZ snap gate and constructor navmesh overrides (radius
+`.25m`, height `1.5m`, climb `.20m`, static objects included). No old attempt or
+seed is replayed. A new ROOT-reviewed operator, source review, actual SDK pins,
+global seed inventory and separately frozen plan are still required.
+
+The unchanged constructor initializes the environment, replaces furniture,
+creates the task props, recomputes its navmesh and performs its original two
+initial actor placements. Those operations happen **before** the query baseline.
+The child then saves one navmesh file and measures the five hypothetical work
+frontpoints in fixed order: prepare laptop, install keyboard, install mouse,
+configure laptop, typing. It takes one current-human-start snap and one endpoint
+snap per point. It never calls `route`, `setup_probe`, pose fitting, render,
+transport, work scheduling, `step`, random sampling or a model in this phase.
+
+Every attempted desired point and every returned raw snap is saved before its
+gate decision. Nonfinite components are the literal strings `NaN`, `+Infinity`
+or `-Infinity` with per-axis finite flags; they are never changed to zero. A
+failed point does not stop the other fixed measurements. A path query is made
+only for finite start/end coordinates and an endpoint passing the original
+gate. All path results use the same saved current-human start. An API exception
+stops collection as an error and preserves the partial raw file without retry.
+
+The child compares exact before/after clock, declared objects (including hidden
+replaced furniture), actor native roots/joints/offsets, grasp state, workflow,
+jobs and logs. It closes its owned environment even if this check fails. A
+normal completed negative is `COMPLETE_WITH_BLOCKED_POINTS`; completing all
+five records is distinct from all points passing. Neither result establishes
+task success, human pose validity, full-body clearance or a complete video.
+These five hypothetical future work locations are private diagnostic records,
+never model-input captions or observations.
+The old world's `SETUP_ONLY` close record is bookkeeping only; the new child
+record is the authority for the diagnostic scope, with `native_ready=false`.
+
+The current official [PathFinder API](https://aihabitat.org/docs/habitat-sim/habitat_sim.nav.PathFinder.html)
+documents `save_nav_mesh`, `snap_point` and `find_path`. This page is not proof
+of installed 0.3.3 compatibility. The CLI must first measure the actual SDK
+class/MRO, exact loaded wrapper/extension file hashes and required C-backed
+descriptors without constructing an environment. Missing required descriptors
+give `UNSUPPORTED_PRE_ENV`. The old `acbe6f49` binding source was not available
+in the local packet and could not be retrieved by the bounded web inspection.
+No installed-revision equivalence is claimed.
+
+The latest `nav_mesh_settings` property is optional. If absent, it is recorded
+as `NOT_EXPOSED`, along with the unchanged constructor hash and declared
+overrides; there is no substitute API call. Available documented fields are
+recorded, with missing/read-error fields kept explicit. The exact saved navmesh
+is retained; complete runtime-setting reconstruction is not claimed.
+
+The new child requires a parent control record, an inherited FD for the shared
+kernel GPU lock and the parent's exclusive global seed reservation. It also
+owns a separate task-local lock and exclusive local ledger. It closes its FD
+without unlocking the parent's shared open-file description. This narrow guard
+is new source and needs independent review; it is not a launcher or authority
+to run. The preparation skeleton keeps seed, runtime and output unset.

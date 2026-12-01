@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_connected_floor_approaches_v15'
+MOTOR_PROFILE = 'hygiene_open_front_fixture_routes_v16'
 
 
 def projected_approach_record(nominal,snapped):
@@ -147,7 +147,11 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
                 for x in (box.min[0],box.max[0]) for y in (box.min[1],box.max[1]) for z in (box.min[2],box.max[2])]
             added.append(dict(min_world=np.min(corners,axis=0).tolist(),max_world=np.max(corners,axis=0).tolist()))
         if not path_clear([np.asarray(w.actor(uid).base_pos)]+points,added,radius=CONTROLS['added_fixture_clearance_m']):
-            raise RuntimeError('Actual native route crosses added fixture footprint; no hidden navmesh correction')
+            from .hygiene_actor_routes import static_fixture_route
+            fixed=static_fixture_route(self,w.actor(uid).base_pos,snapped,added)
+            self.event('native_fixed_fixture_detour',actor_uid=uid,region=region,**fixed)
+            if not fixed['points']:raise RuntimeError('No actual native route around added fixture footprint')
+            points=[np.asarray(p,dtype=float) for p in fixed['points']]
         self.event('native_route',actor_uid=uid,region=region,nominal_world=record['nominal_world'],
             canonical_sdk_endpoint_world=record['canonical_sdk_endpoint_world'],points=[p.tolist() for p in points],motor_profile=MOTOR_PROFILE)
         actor=w.actor(uid);self.actions[uid]='WALK toward '+region

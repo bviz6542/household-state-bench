@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import numpy as np
 
 from household_state_bench.hygiene_actor_routes import (
-    detour_vertices,segment_clear,plan_actor_detour,actor_motion_state,connected_floor_approach,
+    detour_vertices,segment_clear,plan_actor_detour,actor_motion_state,connected_floor_approach,static_fixture_route,
 )
 
 
@@ -50,6 +50,18 @@ class CurrentActorRoutes(unittest.TestCase):
     def test_no_current_walking_island_rejects_without_fallback(self):
         pf=NS(get_island=lambda p:-1)
         with self.assertRaises(ValueError):connected_floor_approach(pf,np.asarray,[1,.8,2],[0,.177,0])
+
+    def test_fixed_fixture_path_uses_clear_native_segments_without_goal_edit(self):
+        from household_state_bench.family_navigation import path_clear
+        boxes=[dict(min_world=[-.1,0,-.1],max_world=[.1,.5,.1])]
+        result=static_fixture_route(self.world(),[-1,0,0],[1,0,0],boxes)
+        self.assertIsNotNone(result['points']);self.assertEqual(result['points'][-1],[1.,0.,0.])
+        self.assertTrue(path_clear([[-1,0,0]]+result['points'],boxes,.25))
+        self.assertEqual(result['actual_native_seconds'],17.5)
+
+    def test_fixture_endpoint_inside_clearance_is_rejected(self):
+        boxes=[dict(min_world=[-.1,0,-.1],max_world=[.1,.5,.1])]
+        self.assertIsNone(static_fixture_route(self.world(),[-1,0,0],[0,0,0],boxes)['points'])
 
     def test_declared_sides_clear_near_boundary_without_changing_goal(self):
         start=[-.46,0,0];goal=[1,0,0];other=[0,0,0]

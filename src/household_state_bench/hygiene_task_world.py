@@ -114,7 +114,11 @@ def approach_offsets(regions):
         if row['parent'] in ('bench_48','table_22'):
             result[key]={'0':[.35,0,.55],'1':[-.35,0,.50]}
         elif key=='used_towel_receiver':
-            result[key]={'0':[.30,0,.40],'1':[-.30,0,.40]}
+            result[key]={'0':[.15,0,.50],'1':[-.15,0,.50]}
+        elif key in ('clean_towel_stage','used_towel_stage','moisturizer_stage'):
+            # The rear side projects into the floor hamper's footprint.
+            # Use the open front, preserving every prop/support destination.
+            result[key]={'0':[0,0,.60],'1':[0,0,.55]}
         else:
             result[key]={'0':[0,0,-.60],'1':[0,0,.50]}
     return result

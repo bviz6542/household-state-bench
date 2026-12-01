@@ -22,6 +22,45 @@ def connected_floor_approach(pathfinder,vector,nominal,start):
         raise ValueError('No finite point on the current connected walking island')
     return requested,snapped,island
 
+
+def static_fixture_route(driver,start,goal,added):
+    """Join native paths around the existing inflated fixed AABB corners."""
+    import heapq
+    from .family_navigation import path_clear,obstacle_waypoints
+    from .hygiene_reference import CONTROLS
+    w,np=driver.w,driver.w.np;r=CONTROLS['added_fixture_clearance_m'];clock=float(w.sim.get_world_time())
+    start,goal=np.asarray(start,dtype=float),np.asarray(goal,dtype=float)
+    if not path_clear([start],added,r) or not path_clear([goal],added,r):
+        return dict(points=None,reason='Fixed start or named goal inside added-fixture clearance',trials=[])
+    nodes=[start,goal];trials=[];island=int(w.sim.pathfinder.get_island(w.mn.Vector3(start)))
+    for x,z in obstacle_waypoints(added,radius=r,margin=.06):
+        nominal=np.asarray([x,start[1],z]);p=np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(nominal),island),dtype=float)
+        accepted=bool(np.isfinite(p).all() and np.linalg.norm((p-nominal)[[0,2]])<=.04 and path_clear([p],added,r))
+        trials.append(dict(requested=nominal.tolist(),snapped=p.tolist(),accepted=accepted))
+        if accepted:nodes.append(p)
+    if len(nodes)>34:raise RuntimeError('Fixed fixture waypoint cap exceeded')
+    edges={i:[] for i in range(len(nodes))}
+    for i,a in enumerate(nodes):
+        for j,b in enumerate(nodes):
+            if i==j:continue
+            path=w.hs.ShortestPath();path.requested_start=w.mn.Vector3(a);path.requested_end=w.mn.Vector3(b)
+            if not w.sim.pathfinder.find_path(path):continue
+            points=[np.asarray(p,dtype=float) for p in path.points]
+            if not all(np.isfinite(p).all() for p in points) or not path_clear(points,added,r):continue
+            length=sum(float(np.linalg.norm(b-a)) for a,b in zip(points,points[1:]))
+            edges[i].append((j,length,points[1:]))
+    queue=[(0.,0)];cost={0:0.};routes={0:[]}
+    while queue:
+        distance,i=heapq.heappop(queue)
+        if distance>cost[i]+1e-8:continue
+        for j,length,points in edges[i]:
+            if distance+length<cost.get(j,float('inf')):
+                cost[j]=distance+length;routes[j]=routes[i]+points;heapq.heappush(queue,(cost[j],j))
+    if float(w.sim.get_world_time())!=clock:raise RuntimeError('Static route planning advanced native time')
+    return dict(points=[p.tolist() for p in routes[1]] if 1 in routes else None,
+                trials=trials,reason=None if 1 in routes else 'No native path around fixed fixture corners',
+                fixed_final_destination=goal.tolist(),actual_native_seconds=clock)
+
 def segment_clear(a,b,center,radius):
     ax,az=float(a[0]),float(a[2]);dx,dz=float(b[0])-ax,float(b[2])-az
     u=max(0.,min(1.,((float(center[0])-ax)*dx+(float(center[2])-az)*dz)/max(dx*dx+dz*dz,1e-12)))

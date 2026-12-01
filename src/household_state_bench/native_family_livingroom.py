@@ -22,11 +22,11 @@ from .family_workflow import BAG_MEMBERS
 from .family_livingroom_config import PACK_SECONDS,PACK_VISIBLE_HOLD_SECONDS,PACK_LOWER_SECONDS,FINISH_SECONDS,TRANSPORT_PUTDOWN_SECONDS,pack_visual_phase,timing_config
 from .native_family_livingroom_putdown import PROFILE as HUMAN_TABLE_PUTDOWN_PROFILE,WALK_PROFILE as HUMAN_WALK_PROFILE,HumanHeldTablePutdown,BODY_LEAN_SPEC,declared_body_reach
 
-VERSION='family_livingroom_table10_r16_declared_full_body_lean'
+VERSION='family_livingroom_table10_r17_single_heading_constrained_half_step'
 GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
 GRASP_PROFILE='PROPS12_VISUAL_AABB_TOP_CENTER_BAGS4_ORIGINAL_70_PERCENT'
 PACK_START_PROFILE='KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH'
-HUMAN_TABLE_ACCESS_PROFILE='R16_DECLARED_BODY_ENVELOPE_GUARDED_REAL_WALK_TABLE_ACCESS'
+HUMAN_TABLE_ACCESS_PROFILE='R17_DECLARED_HALF_STEP_ENVELOPE_GUARDED_REAL_WALK_TABLE_ACCESS'
 STATIC_POSE_TOLERANCE=1e-5
 LAYOUT='benchmark/scenarios/family_travel_livingroom_v3/layout.json'
 
@@ -896,9 +896,9 @@ class LivingroomReference(FamilyReference):
         progress=self.flow.current_progress()
         demo=dict(bags=[dict(id=b,label=b,packed_count=progress['committed_counts'][b],required_count=3,ready=b in self.finished,released_at_entrance=b in self.delivered) for b in self.members],
             both_hands_free=all(not w.grasp(uid).is_grasped for uid in (0,1)),pending_transport=bool(self.jobs))
-        held_probe=self.probe_mode and self.probe_result.get('probe_selection')=='HELD_TABLE_PLACEMENT_ONLY'
+        held_probe=self.probe_mode and self.probe_result.get('probe_selection') in ('HELD_TABLE_PLACEMENT_ONLY','LOW_WAITING_BAG_ONLY')
         captions=['Authored full-body held lowering: bounded body lean and small weight shift, not physical footplant or force.',
-            'Three fixed authored stand/held fixtures; no task transport ACK, packing progress or task-success evaluation.'] if held_probe else ['Authored static seated hold: semantic packing, not cloth or physical bag interior.',
+            'Authored stand/held prerequisite fixtures; no whole-world replay, task transport ACK, packing progress or task-success evaluation.'] if held_probe else ['Authored static seated hold: semantic packing, not cloth or physical bag interior.',
             'Pack start explicitly attaches the same-ID table item to the seated hand; no standing-reach/contact claim.',
             'Human table placement faces, bends while holding, releases, then retracts; other transport uses released kinematic visual placement.']
         viewer=dict(current,captions=captions)
@@ -1082,45 +1082,84 @@ class LivingroomReference(FamilyReference):
         finally:
             for key,transform in original.items():w.items[key].transformation=transform
 
-    def run_held_table_placement_probe(self):
+    def run_low_waiting_bag_probe(self,fixture):
+        """New single literal faced-pose fixture, not a whole-world/oldseed replay."""
+        return self.run_held_table_placement_probe(low_fixture=fixture)
+
+    def run_held_table_placement_probe(self,low_fixture=None):
         """Three fixed authored stand/held fixtures; no task transport/ACK claim."""
         from .native_family_livingroom_putdown import authored_walk_controls,native_matrix,body_forward_measurement,facing_delta,yaw_about_fixed_base
         from .native_family_pose import _named_links
-        w=self.w;self.probe_mode=True;self.probe_result=dict(status='RUNNING',probe_selection='HELD_TABLE_PLACEMENT_ONLY',task_success_evaluated=False)
+        w=self.w;self.probe_mode=True;selection='LOW_WAITING_BAG_ONLY' if low_fixture is not None else 'HELD_TABLE_PLACEMENT_ONLY'
+        pass_status='LOW_WAITING_BAG_PREREQUISITE_PASS' if low_fixture is not None else 'HELD_TABLE_PLACEMENT_PREREQUISITE_PASS'
+        self.probe_result=dict(status='RUNNING',probe_selection=selection,task_success_evaluated=False)
         original={k:w.mn.Matrix4(o.transformation) for k,o in w.items.items()};human=w.actor(1);actor_original=(list(human.sim_obj.joint_positions),w.mn.Matrix4(human.offset_transform),w.mn.Matrix4(human.base_transformation))
         actor_snapshot=native_pose_snapshot(human);flow_before=self.flow.private_audit_log();cases=[];completed=False;current=None
         fixtures=[('BOOK_TOWARD','reading_book','input_slot_0',[-3.3104922771453857,.177588552236557,-2.961670398712158],0.),
             ('BOOK_AWAY','reading_book','input_slot_0',[-3.3104922771453857,.177588552236557,-2.961670398712158],math.pi),
             ('SUITCASE_FAILED_FRONT','suitcase','bag_waiting_slot',[-2.7499632835388184,.1775885820388794,-2.8622281551361084],0.)]
+        if low_fixture is not None:
+            self.require(low_fixture['fixture_id']=='SAVED_R16_LOW_TOILETRY' and low_fixture['key']=='toiletry_bag' and low_fixture['destination']=='bag_waiting_slot','Only the frozen low waiting-bag fixture is permitted')
+            fixtures=[(low_fixture['fixture_id'],low_fixture['key'],low_fixture['destination'],None,0.)]
         try:
-            self.capture('held_probe_initial')
+            if low_fixture is None:self.capture('held_probe_initial')
             for fixture,key,zone,endpoint,extra in fixtures:
                 current=fixture
                 for k,transform in original.items():w.items[k].transformation=transform
                 human.set_joint_transform(*actor_original);human.update()
-                projected=w.np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(endpoint)));self.require(w.np.isfinite(projected).all() and w.np.linalg.norm(projected-endpoint)<=.04,'Declared fixed probe stand is not on the native map; no alternate')
-                _,_,base,_=authored_walk_controls(w.np,human.rest_joints,w.np.eye(4).tolist(),0.,endpoint)
-                w.walk.reset(native_matrix(w.mn,base));w.walk.calculate_stop_pose()
-                q,offset,base,_=authored_walk_controls(w.np,list(w.walk.joint_pose),w.np.asarray(w.walk.obj_transform_offset).tolist(),0.,endpoint)
-                human.set_joint_transform(q,native_matrix(w.mn,offset),native_matrix(w.mn,base));human.update()
                 job=dict(key=key,kind='VisualHumanTablePlacement',destination=zone,probe_no_task_ACK=True,origin_cleared=True,origin_slot=None,held=False,phase='carry')
-                target,_=self.transport_target(job);direction=w.np.asarray(target.translation)-w.np.asarray(endpoint);direction[1]=0.
-                body=body_forward_measurement(w,human,_named_links(human));authored=yaw_about_fixed_base(w.np,native_pose_snapshot(human),facing_delta(body['forward_world'],direction)+extra)
-                human.set_joint_transform(authored['joints'],native_matrix(w.mn,authored['offset']),native_matrix(w.mn,authored['base']));human.update()
-                w.items['backpack'].transformation=w.work_transform('backpack')
+                target,_=self.transport_target(job)
+                if low_fixture is not None:
+                    from .family_livingroom_motion import _rigid_matrix
+                    state=low_fixture['faced_state'];current_pose=native_pose_snapshot(human)
+                    self.require(current_pose['joint_groups']==low_fixture['joint_groups'],'Saved current native joint topology/order differs')
+                    q=w.np.asarray(state['joints'],dtype=float)
+                    self.require(q.shape==(216,) and w.np.isfinite(q).all() and w.np.all(w.np.abs(w.np.linalg.norm(q.reshape(-1,4),axis=1)-1.)<=1e-5),'Frozen actual joint quaternion controls are invalid; no repair')
+                    for name,matrix in [('offset',state['offset']),('base',state['base']),('attachment',low_fixture['attachment']),('target',low_fixture['target_object_transform'])]:_rigid_matrix(matrix,'literal '+name)
+                    target_error=float(w.np.max(w.np.abs(w.np.asarray(target)-w.np.asarray(low_fixture['target_object_transform']))))
+                    self.require(math.isfinite(target_error) and target_error<=1e-5,'Current same-layout target differs from frozen literal')
+                    human.set_joint_transform(state['joints'],native_matrix(w.mn,state['offset']),native_matrix(w.mn,state['base']));human.update()
+                    actual_pose=native_pose_snapshot(human);comparison=compare_native_pose(dict(current_pose,**state),actual_pose)
+                    w.append_evidence('low_waiting_bag_fixture.jsonl',dict(stage='ACTUAL_LITERAL_FACED_STATE_READBACK',literal=low_fixture,actual_pose=actual_pose,comparison=comparison,target_max_error=target_error,
+                        task_success_evaluated=False,pure_task_ACK=False,whole_world_or_oldseed_replay=False))
+                    self.require(comparison['static_hold_verified'],'Literal faced state was not applied exactly; no repair')
+                    endpoint=list(human.base_pos);w.walk.reset(w.mn.Matrix4(human.base_transformation));w.walk.calculate_stop_pose()
+                    w.items['suitcase'].transformation=w.work_transform('suitcase')
+                else:
+                    projected=w.np.asarray(w.sim.pathfinder.snap_point(w.mn.Vector3(endpoint)));self.require(w.np.isfinite(projected).all() and w.np.linalg.norm(projected-endpoint)<=.04,'Declared fixed probe stand is not on the native map; no alternate')
+                    _,_,base,_=authored_walk_controls(w.np,human.rest_joints,w.np.eye(4).tolist(),0.,endpoint)
+                    w.walk.reset(native_matrix(w.mn,base));w.walk.calculate_stop_pose()
+                    q,offset,base,_=authored_walk_controls(w.np,list(w.walk.joint_pose),w.np.asarray(w.walk.obj_transform_offset).tolist(),0.,endpoint)
+                    human.set_joint_transform(q,native_matrix(w.mn,offset),native_matrix(w.mn,base));human.update()
+                    direction=w.np.asarray(target.translation)-w.np.asarray(endpoint);direction[1]=0.
+                    body=body_forward_measurement(w,human,_named_links(human));authored=yaw_about_fixed_base(w.np,native_pose_snapshot(human),facing_delta(body['forward_world'],direction)+extra)
+                    human.set_joint_transform(authored['joints'],native_matrix(w.mn,authored['offset']),native_matrix(w.mn,authored['base']));human.update()
+                    w.items['backpack'].transformation=w.work_transform('backpack')
                 gm=w.grasp(1);self.require(not gm.is_grasped,'Fixed probe starts with empty human hand');gm.snap_to_obj(self.initial_ids[key],force=True)
                 self.require(gm.is_grasped and int(gm.snap_idx)==self.initial_ids[key],'Fixed probe actual same-ID attachment absent')
-                rotation=w.items[key].rotation;job.update(held=True,carry_yaw=float(human.base_rot),carry_rotation=w.mn.Quaternion(rotation.vector,rotation.scalar));self.jobs={1:job};self.update_held(1,job)
+                job['held']=True;self.jobs={1:job}
+                if low_fixture is not None:
+                    obj_transform=w.np.asarray(human.ee_transform(0))@w.np.asarray(low_fixture['attachment']);w.items[key].transformation=native_matrix(w.mn,obj_transform.tolist())
+                    w.append_evidence('low_waiting_bag_fixture.jsonl',dict(stage='ACTUAL_SAME_ID_FIXED_ATTACHMENT',native_id=int(w.items[key].object_id),gm_is_grasped=bool(gm.is_grasped),gm_snap_idx=int(gm.snap_idx),
+                        actual_EE=w.np.asarray(human.ee_transform(0)).tolist(),actual_object=w.np.asarray(w.items[key].transformation).tolist(),fixed_attachment=low_fixture['attachment'],kinematic_fixture_not_transport=True))
+                else:
+                    rotation=w.items[key].rotation;job.update(carry_yaw=float(human.base_rot),carry_rotation=w.mn.Quaternion(rotation.vector,rotation.scalar));self.update_held(1,job)
                 w.append_evidence('held_probe_fixtures.jsonl',dict(fixture_id=fixture,tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),native_id=self.initial_ids[key],declared_stand=endpoint,
                     actual_stand=list(human.base_pos),actual_human=native_pose_snapshot(human),actual_object_transform=w.np.asarray(w.items[key].transformation).tolist(),authored_fixture_not_walk=True,pure_task_ACK=False))
-                self.begin_transport_putdown(1,job);self.capture('held_'+fixture+'_start',record=False)
+                self.begin_transport_putdown(1,job)
+                if low_fixture is not None:
+                    attachment_error=float(w.np.max(w.np.abs(job['human_table_motion'].attachment-w.np.asarray(low_fixture['attachment']))))
+                    w.append_evidence('low_waiting_bag_fixture.jsonl',dict(stage='ACTUAL_CONSTRUCTOR_ATTACHMENT_READBACK',attachment_max_error=attachment_error,accepted=math.isfinite(attachment_error) and attachment_error<=1e-5))
+                    self.require(math.isfinite(attachment_error) and attachment_error<=1e-5,'Native fixed same-ID attachment differs after constructor')
+                    self.capture('held_probe_initial')
+                self.capture('held_'+fixture+'_start',record=False)
                 while True:
                     self.require(float(w.sim.get_world_time())-self.native_start<self.max_seconds,'Held-only native horizon exhausted')
                     done=self.advance_transport(1,job);before=float(w.sim.get_world_time());w.sim.step_physics(w.dt);actual_elapsed(before,float(w.sim.get_world_time()));w.tick+=1
                     self.update_held(1,job);self.capture()
                     if done:break
                 support=w.supported(key,'work');self.require(support and not gm.is_grasped,'Fixed probe actual released support/emptyhand absent')
-                cases.append(dict(fixture_id=fixture,status='HELD_TABLE_PLACEMENT_PREREQUISITE_PASS',native_id=self.initial_ids[key],measured_face_seconds=job['measured_face_seconds'],
+                cases.append(dict(fixture_id=fixture,status=pass_status,native_id=self.initial_ids[key],measured_face_seconds=job['measured_face_seconds'],
                     measured_lower_seconds=job['putdown_finished']-job['putdown_started'],measured_retract_seconds=job['measured_retract_seconds'],support_verified=support,pure_task_ACK=False,task_success_evaluated=False))
                 self.capture('held_'+fixture+'_end',record=False);self.jobs={}
             self.require(self.flow.private_audit_log()==flow_before,'Held-only probe mutated task workflow');completed=True
@@ -1141,9 +1180,9 @@ class LivingroomReference(FamilyReference):
                 w.write('held_probe_restoration.json',dict(actor=restored,objects=object_restore))
             except BaseException as error:errors.append(repr(error))
             if errors and not self.error:self.error='Held-only restoration: '+repr(errors)
-            self.jobs={};self.probe_result=dict(status='HELD_TABLE_PLACEMENT_PREREQUISITE_PASS' if completed and not errors else 'ERROR',probe_selection='HELD_TABLE_PLACEMENT_ONLY',completed_cases=len(cases),required_cases=3,cases=cases,
+            self.jobs={};self.probe_result=dict(status=pass_status if completed and not errors else 'ERROR',probe_selection=selection,completed_cases=len(cases),required_cases=len(fixtures),cases=cases,
                 current_fixture=current,pure_workflow_unchanged=self.flow.private_audit_log()==flow_before,task_success_evaluated=False,pure_task_ACK=False,cleanup_errors=errors,error=self.error,model_calls=0)
-            w.write('held_table_placement_probe.json',self.probe_result);self.write_result()
+            w.write('low_waiting_bag_probe.json' if low_fixture is not None else 'held_table_placement_probe.json',self.probe_result);self.write_result()
         return self.probe_result
 
     def probe_human_table_placement(self,original,actor_original):

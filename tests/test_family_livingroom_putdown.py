@@ -10,7 +10,7 @@ import numpy as np
 
 from household_state_bench.native_family_livingroom_putdown import (
     HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed,authored_walk_controls,proper_transform_metrics,face_path_foot_envelope,rotation_log,held_rigid_error,solve_held_rigid_fk,
-    minimal_forward_shift,plan_full_body_lean,body_root_metrics,declared_body_reach,BODY_LEAN_SPEC,foot_centers)
+    minimal_forward_shift,plan_full_body_lean,body_root_metrics,declared_body_reach,BODY_LEAN_SPEC,foot_centers,signed_heading_measurement)
 from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,native_pose_snapshot
 
 
@@ -21,6 +21,40 @@ def transform(axis,angle,translation):
 
 
 class PutdownBoundaries(unittest.TestCase):
+    def test_r17_signed_heading_wrap_and_degeneracy_never_flip_or_repair_forward(self):
+        angle=math.pi-.001;forward=np.asarray([math.sin(angle),0,math.cos(angle)]);saved=forward.copy()
+        a=signed_heading_measurement(np,forward,[0,0,1]);self.assertAlmostEqual(a['angle'],angle)
+        b=signed_heading_measurement(np,[-math.sin(angle),0,math.cos(angle)],[0,0,1]);delta=b['angle']-a['angle']
+        self.assertAlmostEqual(math.atan2(math.sin(delta),math.cos(delta)),.002)
+        np.testing.assert_array_equal(forward,saved)
+        for bad in ([0,1,0],[float('nan'),0,1],[float('inf'),0,1]):
+            with self.assertRaises(ValueError):signed_heading_measurement(np,bad,[0,0,1])
+
+    def test_r17_one_7d_fit_preserves_hand_units_and_matches_current_heading_near_pi(self):
+        from household_state_bench.family_livingroom_motion import _quaternion_matrix
+        history=[];pose=NS(joints=[0,0,0,1]+[0,0,0,1]+[0,math.sin((math.pi-.02)/2),0,math.cos((math.pi-.02)/2)]+[0,0,0,1],apply=lambda:None,
+            w=NS(np=np,tick=0,sim=NS(get_world_time=lambda:0.),append_evidence=lambda name,row:history.append(row)))
+        target=transform([0,1,0],.3,[.03,-.02,.01])
+        def actual():
+            result=np.asarray(_quaternion_matrix(pose.joints[4:8]));result[:3,3]=pose.joints[:3];return result
+        def heading():return signed_heading_measurement(np,np.asarray(_quaternion_matrix(pose.joints[8:12]))[:3,:3]@np.asarray([0,0,1]),[0,0,1])
+        groups=[dict(name=n,start=s,count=4) for n,s in [('translation',0),('orientation',4),('body_yaw',8)]]
+        fit=solve_held_rigid_fk(pose,groups,actual,target,iterations=80,heading_measure=heading)
+        self.assertEqual(fit['stop_reason'],'HAND_AND_HEADING_ACCEPTED');self.assertTrue(fit['final_metrics']['held_endpoint_verified']);self.assertTrue(fit['final_metrics']['planning_heading_verified'])
+        self.assertGreaterEqual(heading()['cosine'],.95);self.assertEqual(pose.joints[12:],[0,0,0,1]);self.assertEqual(fit['heading_scale_radians'],.2)
+        self.assertEqual((fit['translation_scale_m'],fit['rotation_scale_radians']),(.008,math.radians(2.)))
+
+    def test_r17_degenerate_line_candidate_is_rejected_and_applied_state_restored(self):
+        from household_state_bench.family_livingroom_motion import _quaternion_matrix
+        applied=[];pose=NS(joints=[0,math.sin(.4/2),0,math.cos(.4/2)]+[0,0,0,1],w=NS(np=np,tick=0,sim=NS(get_world_time=lambda:0.),append_evidence=lambda *a:None))
+        pose.apply=lambda:applied.append(list(pose.joints))
+        def heading():
+            forward=np.asarray(_quaternion_matrix(pose.joints[:4]))[:3,:3]@np.asarray([0,0,1]);angle=math.atan2(forward[0],forward[2])
+            return signed_heading_measurement(np,[0,0,0] if angle<.2 else forward,[0,0,1])
+        fit=solve_held_rigid_fk(pose,[dict(name='body_yaw',start=0,count=4)],lambda:np.eye(4),np.eye(4),iterations=3,heading_measure=heading)
+        self.assertGreater(fit['degenerate_line_candidates_rejected'],0);self.assertTrue(fit['final_metrics']['planning_heading_verified']);self.assertEqual(pose.joints[4:],[0,0,0,1])
+        np.testing.assert_array_equal(applied[-1],pose.joints);self.assertGreaterEqual(heading()['cosine'],.95)
+
     def test_r16_single_forward_quadratic_uses_wrist_rigid_target_without_mutating_inputs(self):
         faced=np.eye(4);faced[1,3]=1.;sdk=faced.copy();sdk[2,3]=.08
         wrist_target=transform([0,1,0],.3,[0.,1.1,1.]);wrist_to_EE=transform([1,0,0],.1,[.095,-.015,.019])
@@ -34,9 +68,9 @@ class PutdownBoundaries(unittest.TestCase):
         self.assertAlmostEqual(minimal_forward_shift(np,[0,0,0],[.3,0,1.],[0,0,1],.9),1.-math.sqrt(.9**2-.3**2))
         with self.assertRaises(RuntimeError):minimal_forward_shift(np,[0,0,0],[1.,0,1.],[0,0,1],.9)
         with self.assertRaises(ValueError):minimal_forward_shift(np,[0,0,0],[0,0,1.],[0,float('nan'),1],.9)
-        moved=wrist_target.copy();moved[2,3]=1.13
+        moved=wrist_target.copy();moved[2,3]=1.33
         _,rejected=plan_full_body_lean(np,faced,sdk,0.,direction,moved@wrist_to_EE,wrist_to_EE,model)
-        self.assertFalse(rejected['accepted']);self.assertGreater(rejected['root_metrics']['root_xz_displacement_m'],.25)
+        self.assertFalse(rejected['accepted']);self.assertGreater(rejected['root_metrics']['root_xz_displacement_m'],BODY_LEAN_SPEC['root_xz_max_m'])
 
     def test_r16_body_cylinder_is_only_necessary_and_all_root_caps_remain_hard(self):
         model=dict(spine1_origin=[-.004639,.094661,-.021864],chain_radius_m=.966498626020863,base_offset_y=-.9)
@@ -44,7 +78,7 @@ class PutdownBoundaries(unittest.TestCase):
         self.assertTrue(declared_body_reach(model,old_stand,hand)['accepted'])
         self.assertFalse(declared_body_reach(model,[old_stand[0],old_stand[1],-3.7],hand)['accepted'])
         original=np.eye(4);original[1,3]=1.
-        for name,value in (('xz',.25002),('high',.05002),('low',-.10002),('tilt',math.radians(45.01))):
+        for name,value in (('xz',BODY_LEAN_SPEC['root_xz_max_m']+.00002),('high',.05002),('low',BODY_LEAN_SPEC['root_y_min_m']-.00002),('tilt',math.radians(BODY_LEAN_SPEC['root_tilt_max_degrees']+.01))):
             current=original.copy()
             if name=='xz':current[0,3]=value
             elif name=='tilt':current[:3,:3]=transform([1,0,0],value,[0,0,0])[:3,:3]
@@ -58,8 +92,8 @@ class PutdownBoundaries(unittest.TestCase):
         motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);root=np.eye(4)
         motion.w=NS(np=np);motion.human=NS(sim_obj=NS(transformation=root));motion.body_reference_root=root.copy();motion.body_reference_feet=foot_centers(feet())
         rows=[];motion._row=lambda stage,**kw:rows.append(dict(stage=stage,**kw))
-        motion._verify_body_and_step(feet(.30));self.assertTrue(rows[-1]['foot_step_verified'])
-        with self.assertRaisesRegex(RuntimeError,'small foot-step'):motion._verify_body_and_step(feet(.30002))
+        motion._verify_body_and_step(feet(BODY_LEAN_SPEC['foot_xz_step_max_m']));self.assertTrue(rows[-1]['foot_step_verified'])
+        with self.assertRaisesRegex(RuntimeError,'small foot-step'):motion._verify_body_and_step(feet(BODY_LEAN_SPEC['foot_xz_step_max_m']+.00002))
         motion.full_body_motion=True;motion.floor_y=0.;motion.lean_path_foot_bounds=face_path_foot_envelope([feet()]*9)
         with self.assertRaises(RuntimeError):motion._verify_feet(feet(y=-.006))
         self.assertFalse(rows[-1]['predicates']['left']['absolute_floor'])

@@ -9,10 +9,12 @@ import math
 from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01,_rigid_matrix,_matrix_quaternion,_quaternion_matrix
 from .family_livingroom_config import FACE_SECONDS,HUMAN_PUTDOWN_RETRACT_SECONDS,TRANSPORT_PUTDOWN_SECONDS
 
-PROFILE='R16_DECLARED_FULL_BODY_LEAN_AND_SINGLE_RIGID_FK_TABLE_PUTDOWN'
+PROFILE='R17_DECLARED_HALF_STEP_SINGLE_HELD_6D_AND_HEADING_FK_TABLE_PUTDOWN'
 WALK_PROFILE='R12_ABSOLUTE_AUTHORED_HUMAN_WALK_CONTROLS_NOT_MEASUREMENT_NORMALIZATION'
-BODY_LEAN_SPEC=dict(root_xz_max_m=.25,root_y_min_m=-.10,root_y_max_m=.05,root_tilt_max_degrees=45.,
-    foot_xz_step_max_m=.30,planned_chain_margin_m=.015,native_readback_tolerance=1e-5)
+BODY_LEAN_SPEC=dict(root_xz_max_m=.45,root_y_min_m=-.15,root_y_max_m=.05,root_tilt_max_degrees=50.,
+    foot_xz_step_max_m=.50,planned_chain_margin_m=.015,native_readback_tolerance=1e-5)
+HEADING_SCALE_RADIANS=.2
+PLANNING_HEADING_COSINE=.95
 
 
 def declared_body_reach(model,candidate,target_hand):
@@ -95,7 +97,16 @@ def held_rigid_error(np,actual,target):
         held_endpoint_verified=marker<=.008 and trace_angle<=math.radians(2.))
 
 
-def solve_held_rigid_fk(pose,groups,measure,target,*,iterations=80):
+def signed_heading_measurement(np,forward,toward):
+    a,b=[np.asarray(v,dtype=float).copy() for v in (forward,toward)]
+    if any(v.shape!=(3,) or not np.isfinite(v).all() for v in (a,b)):raise ValueError('Finite signed current and target heading required')
+    a[1]=b[1]=0.;na,nb=float(np.linalg.norm(a)),float(np.linalg.norm(b))
+    if min(na,nb)<1e-8:raise ValueError('Degenerate signed current or target heading')
+    a/=na;b/=nb
+    return dict(angle=math.atan2(float(a[0]*b[2]-a[2]*b[0]),float(np.dot(a,b))),cosine=float(np.dot(a,b)),forward=a.tolist(),toward=b.tolist())
+
+
+def solve_held_rigid_fk(pose,groups,measure,target,*,iterations=80,heading_measure=None):
     """One bounded spatial6D DLS fit; fixed seed/root/groups and no alternatives.
 
     Rotation Jacobian uses small candidate-to-current SO(3) displacement, so a
@@ -105,24 +116,39 @@ def solve_held_rigid_fk(pose,groups,measure,target,*,iterations=80):
     from .native_family_pose import _q_increment
     w,np=pose.w,pose.w.np;target=np.asarray(target,dtype=float);_rigid_matrix(target.tolist(),'held target')
     if type(iterations) is not int or not 0<iterations<=80:raise ValueError('Fixed maximum80 rigid FK iterations required')
-    joints=np.asarray(pose.joints,dtype=float).copy();history=[];reason='ITERATION_BUDGET';epsilon,damping=.008,.035
+    joints=np.asarray(pose.joints,dtype=float).copy();history=[];reason='ITERATION_BUDGET';epsilon,damping=.008,.035;invalid_candidates=0
+    dimension=7 if heading_measure is not None else 6
+    def measured():
+        actual=np.asarray(measure(),dtype=float);error,metrics=held_rigid_error(np,actual,target)
+        if heading_measure is not None:
+            heading=heading_measure()
+            if not all(math.isfinite(float(heading[k])) for k in ('angle','cosine')):raise ValueError('Nonfinite current heading')
+            error=np.r_[error,-heading['angle']/HEADING_SCALE_RADIANS];metrics.update(heading=heading,planning_heading_verified=heading['cosine']>=PLANNING_HEADING_COSINE)
+        metrics['scaled_error']=float(np.linalg.norm(error))
+        return actual,error,metrics
     if joints.ndim!=1 or not joints.size or joints.size%4 or not np.isfinite(joints).all() or np.any(np.abs(np.linalg.norm(joints.reshape(-1,4),axis=1)-1.)>1e-5):raise ValueError('Finite actual spherical native FK joint state required')
     starts=[g['start'] for g in groups]
     if not starts or len(set(starts))!=len(starts) or any(type(s) is not int or s<0 or s%4 or s+4>len(joints) for s in starts) or any(g['count']!=4 for g in groups):raise ValueError('Declared unique actual spherical FK groups required')
     variables=[(start,axis) for start in starts for axis in range(3)]
     for index in range(iterations):
-        pose.joints=joints.tolist();pose.apply();actual=np.asarray(measure(),dtype=float);error,metrics=held_rigid_error(np,actual,target)
+        pose.joints=joints.tolist();pose.apply();actual,error,metrics=measured()
         history.append(metrics);w.append_evidence('held_rigid_fk_iterations.jsonl',dict(iteration=index,tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),
-            method='SPATIAL_6D_DLS_ACCEPTANCE_UNITS',translation_scale_m=.008,rotation_scale_radians=math.radians(2.),metrics=metrics,
+            method='SPATIAL_%dD_DLS_ACCEPTANCE_UNITS'%dimension,translation_scale_m=.008,rotation_scale_radians=math.radians(2.),heading_scale_radians=HEADING_SCALE_RADIANS if heading_measure is not None else None,metrics=metrics,
             current_held_EE_attachment_transform=actual.tolist(),target_transform=target.tolist(),root_or_target_candidates=0))
-        if metrics['held_endpoint_verified']:reason='HELD_ENDPOINT_ACCEPTED';break
+        if metrics['held_endpoint_verified'] and metrics.get('planning_heading_verified',True):reason='HAND_AND_HEADING_ACCEPTED' if heading_measure is not None else 'HELD_ENDPOINT_ACCEPTED';break
         columns=[]
         for start,axis in variables:
             candidate=joints.copy();candidate[start:start+4]=_q_increment(candidate[start:start+4],axis,epsilon)
-            pose.joints=candidate.tolist();pose.apply();sample=np.asarray(measure(),dtype=float);_rigid_matrix(sample.tolist(),'FK differential sample')
-            columns.append(np.r_[(sample[:3,3]-actual[:3,3])/(epsilon*.008),rotation_log(np,sample[:3,:3]@actual[:3,:3].T)/(epsilon*math.radians(2.))])
+            pose.joints=candidate.tolist();pose.apply()
+            try:
+                sample,_,sample_metrics=measured();_rigid_matrix(sample.tolist(),'FK differential sample')
+                column=np.r_[(sample[:3,3]-actual[:3,3])/(epsilon*.008),rotation_log(np,sample[:3,:3]@actual[:3,:3].T)/(epsilon*math.radians(2.))]
+                if heading_measure is not None:
+                    delta=sample_metrics['heading']['angle']-metrics['heading']['angle'];column=np.r_[column,math.atan2(math.sin(delta),math.cos(delta))/(epsilon*HEADING_SCALE_RADIANS)]
+                columns.append(column)
+            finally:pose.joints=joints.tolist();pose.apply()
         pose.joints=joints.tolist();pose.apply();jac=np.stack(columns,axis=1)
-        step=jac.T@np.linalg.solve(jac@jac.T+np.eye(6)*damping*damping,error)
+        step=jac.T@np.linalg.solve(jac@jac.T+np.eye(dimension)*damping*damping,error)
         if not np.isfinite(step).all():raise RuntimeError('Nonfinite rigid FK joint step')
         largest=max(float(np.linalg.norm(step[i:i+3])) for i in range(0,len(step),3))
         if largest>.22:step*=.22/largest
@@ -130,13 +156,17 @@ def solve_held_rigid_fk(pose,groups,measure,target,*,iterations=80):
         for fraction in (1.,.5,.25,.1):
             candidate=joints.copy()
             for (start,axis),amount in zip(variables,step*fraction):candidate[start:start+4]=_q_increment(candidate[start:start+4],axis,float(amount))
-            pose.joints=candidate.tolist();pose.apply();trial,trial_metrics=held_rigid_error(np,np.asarray(measure(),dtype=float),target)
+            pose.joints=candidate.tolist();pose.apply()
+            try:_,trial,trial_metrics=measured()
+            except (ValueError,RuntimeError):invalid_candidates+=1;continue
+            finally:pose.joints=joints.tolist();pose.apply()
             if float(np.linalg.norm(trial))<metrics['scaled_error']-1e-7:joints,accepted=candidate,True;break
         if not accepted:reason='NO_DESCENT_FIXED_LINE_FRACTIONS';break
-    pose.joints=joints.tolist();pose.apply();_,final=held_rigid_error(np,np.asarray(measure(),dtype=float),target)
-    return dict(method='SINGLE_SEED_SPATIAL_6D_DLS_ACCEPTANCE_UNITS',joint_names=[g['name'] for g in groups],iterations=len(history),max_iterations=iterations,
+    pose.joints=joints.tolist();pose.apply();_,_,final=measured()
+    return dict(method='SINGLE_SEED_SPATIAL_%dD_DLS_ACCEPTANCE_UNITS'%dimension,joint_names=[g['name'] for g in groups],iterations=len(history),max_iterations=iterations,
         stop_reason=reason,initial_metrics=history[0],final_metrics=final,epsilon_radians=epsilon,damping=damping,max_joint_step_radians=.22,
-        fixed_line_fractions=[1.,.5,.25,.1],translation_scale_m=.008,rotation_scale_radians=math.radians(2.))
+        fixed_line_fractions=[1.,.5,.25,.1],translation_scale_m=.008,rotation_scale_radians=math.radians(2.),heading_scale_radians=HEADING_SCALE_RADIANS if heading_measure is not None else None,
+        planning_heading_cosine=PLANNING_HEADING_COSINE if heading_measure is not None else None,degenerate_line_candidates_rejected=invalid_candidates)
 
 
 def foot_minima(feet):
@@ -425,22 +455,25 @@ class HumanHeldTablePutdown:
             if not metrics['accepted'] or np.max(np.abs(np.asarray(seed['base'])-np.asarray(before['base'])))>1e-5:raise RuntimeError('Declared body seed violated fixed base anchor or root bounds')
             # One actual held spatial6D target; root/feet/facing/bend remain
             # unchanged independent gates, including the original3markers.
-            fit=solve_held_rigid_fk(pose,groups,lambda:np.asarray(self.human.ee_transform(0))@self.attachment,self.target,iterations=80)
+            fit=solve_held_rigid_fk(pose,groups,lambda:np.asarray(self.human.ee_transform(0))@self.attachment,self.target,iterations=80,
+                heading_measure=lambda:signed_heading_measurement(np,body_forward_measurement(w,self.human,self.names)['forward_world'],toward))
             self.follow_held();end=self._state();actual=np.asarray(w.items[self.key].transformation)
             body=body_forward_measurement(w,self.human,self.names);lean=math.atan2(float(np.dot(body['torso_up_world'],toward)),float(body['torso_up_world'][1]));bend=lean-self.face_lean
             endpoint=endpoint_measurement(np,actual,self.target,lean,self.face_lean)
             self._row('PAUSED_ONE_NATIVE_SEED_ONE_HELD_OBJECT_FK',native_seed_calls=1,seed=seed,original=before,endpoint=end,fit=fit,
                 actual_object_transform=actual.tolist(),target_transform=self.target.tolist(),endpoint_metrics=endpoint,
                 face_torso_lean_radians=self.face_lean,endpoint_torso_lean_radians=lean,body=body,physical_floor_y=self.floor_y)
-            if not endpoint['accepted'] or np.max(np.abs(np.asarray(end['base'])-np.asarray(before['base'])))>1e-4:raise RuntimeError('Held table endpoint pose/base/positive5degreebend gate failed')
+            if not endpoint['accepted'] or not fit['final_metrics']['planning_heading_verified'] or np.max(np.abs(np.asarray(end['base'])-np.asarray(before['base'])))>1e-4:raise RuntimeError('Held table endpoint pose/base/heading/positive5degreebend gate failed')
             self.bend=end;self.feet_bend=_feet_geometry(self.human,self.names,self.floor_geometry)
             foot_samples=[]
             for i in range(9):
                 state=self._interpolate(self.face,self.bend,i/8.,1.);self._apply(state);self.follow_held();feet=_feet_geometry(self.human,self.names,self.floor_geometry)
                 minima=foot_minima(feet);floor_pass=all(y>=self.floor_y-.005 for y in minima.values())
-                self._row('PAUSED_FIXED_NINE_BEND_PATH_SAMPLES',fraction=i/8.,feet=feet,body=body_forward_measurement(w,self.human,self.names),
+                body=body_forward_measurement(w,self.human,self.names);heading=signed_heading_measurement(np,body['forward_world'],toward)
+                self._row('PAUSED_FIXED_NINE_BEND_PATH_SAMPLES',fraction=i/8.,feet=feet,body=body,heading=heading,
                     actual_object_transform=np.asarray(w.items[self.key].transformation).tolist(),absolute_floor_verified=floor_pass,authored_weight_shift=True,physical_footplant_validated=False)
                 if not floor_pass:raise RuntimeError('Declared full-body path sample failed unchanged floor gate')
+                if heading['cosine']<.85:raise RuntimeError('Declared full-body path sample failed unchanged current facing gate')
                 self._verify_body_and_step(feet);foot_samples.append(feet)
             self.lean_path_foot_bounds=face_path_foot_envelope(foot_samples)
             self._row('DECLARED_WEIGHT_SHIFT_FOOT_PATH_ENVELOPE',path_foot_y_bounds=self.lean_path_foot_bounds,reverse_retract_uses_same_path=True,body_motion_spec=dict(BODY_LEAN_SPEC))

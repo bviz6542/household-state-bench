@@ -1,5 +1,42 @@
 # Fixed workspace frontpoint diagnostic
 
+## Actual v2: all five planned measurements completed
+
+The role-specific successor ran once on 2026-12-01 with new seed `104720004`
+under its separately frozen plan. It returned `COMPLETE_WITH_BLOCKED_POINTS`:
+
+| Planned work endpoint | XZ snap displacement | 4cm gate | Path query |
+| --- | ---: | --- | --- |
+| Prepare laptop, old desk | 0.000000064m | PASS | Found, start=end, 0m |
+| Install keyboard, new desk | 0.772349m | FAIL | Not attempted |
+| Install mouse, new desk | 0.448074m | FAIL | Not attempted |
+| Configure laptop, new desk | 0.233329m | FAIL | Not attempted |
+| Typing, new desk | 0.233329m | FAIL | Not attempted |
+
+The five rows contain four unique coordinates: configuring and typing share
+one endpoint. Four gate failures do not establish four failed path searches.
+No actor walked or performed work during these measurements. Exact before and
+after state files match; clock and video frames stayed at zero. The constructor
+had already initialized the scene and placed the actors before that baseline.
+
+The recomputed navmesh was saved once (26,484 bytes, SHA256
+`62bdf24b644cd40e9be655d362353760e1319081d0dfd09ce728af9ce80f727f`).
+The owned environment closed, the child exited with code 0, both owned PIDs
+were absent, and the global lock was available at the recorded observation.
+The 87-file PC archive passed CRC/all hashes and a separate raw consistency
+review. [Exact small metadata](evidence/workspace_front_routes_v2/) preserves
+the negative gates. The input layout, thresholds and previous attempts were
+unchanged. This establishes neither task success nor a full reference video.
+
+The blocking geometry's cause remains unresolved. The original source-only
+AABB calculation is insufficient to identify the navmesh obstacle. Upstream
+[Habitat-Sim v0.3.3 source](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/src/esp/sim/Simulator.cpp#L765-L864)
+combines stage geometry with static-object collision assets and their visual
+transforms for recomputation. That source context is not proof of the exact
+installed binary's implementation or the cause of these four gates. The saved
+mesh can be inspected before authoring a separate explicit approach/layout
+candidate; no automatic coordinate or radius search is authorized here.
+
 ## Actual v1 attempt: stopped before measurements
 
 On 2026-12-01, the independently reviewed v1 child ran once with seed
@@ -28,9 +65,8 @@ records native root, base, joints and grasp state for both frozen actor roles.
 Only the humanoid must provide `offset_transform`; the Spot role records its
 explicit non-applicability. Missing humanoid state still fails closed. Four new
 CPU regressions, Python 3.9 syntax and an independent exact-source review passed.
-The fixed-query geometry and thresholds are unchanged. This is source readiness
-only: v2 has no execution evidence or frozen operator plan in this checkpoint.
-Its small review packet is in
+The fixed-query geometry and thresholds are unchanged. That earlier source-only
+checkpoint predates the actual v2 measurements above. Its review packet is in
 [`evidence/workspace_front_routes_v2_source/`](evidence/workspace_front_routes_v2_source/).
 
 ## Intended measurement protocol

@@ -1,0 +1,408 @@
+{
+  "actor": "human",
+  "current_start": {
+    "raw_xyz": [
+      -7.100240230560303,
+      0.1775885820388794,
+      -7.045949935913086
+    ],
+    "finite_xyz": [
+      true,
+      true,
+      true
+    ],
+    "all_finite": true,
+    "minimum": -7.100240230560303,
+    "maximum": 0.1775885820388794
+  },
+  "fixed_start_snap": {
+    "raw_xyz": [
+      -7.100240230560303,
+      0.177588552236557,
+      -7.045949935913086
+    ],
+    "finite_xyz": [
+      true,
+      true,
+      true
+    ],
+    "all_finite": true,
+    "minimum": -7.100240230560303,
+    "maximum": 0.177588552236557
+  },
+  "start_snap_calls": 1,
+  "endpoint_snap_calls": 5,
+  "rows": [
+    {
+      "order": 1,
+      "kind": "prepare_laptop",
+      "station": "old_desk",
+      "target": [
+        -7.100240230560303,
+        0.7852999935625121,
+        -7.520950031280518
+      ],
+      "path_status": "PATH_FOUND",
+      "path_found": true,
+      "path_points": [
+        {
+          "raw_xyz": [
+            -7.100240230560303,
+            0.177588552236557,
+            -7.045949935913086
+          ],
+          "finite_xyz": [
+            true,
+            true,
+            true
+          ],
+          "all_finite": true,
+          "minimum": -7.100240230560303,
+          "maximum": 0.177588552236557
+        },
+        {
+          "raw_xyz": [
+            -7.100240230560303,
+            0.177588552236557,
+            -7.045949935913086
+          ],
+          "finite_xyz": [
+            true,
+            true,
+            true
+          ],
+          "all_finite": true,
+          "minimum": -7.100240230560303,
+          "maximum": 0.177588552236557
+        }
+      ],
+      "geodesic_distance": 0.0,
+      "desired_before_call": {
+        "raw_xyz": [
+          -7.100240230560303,
+          0.18,
+          -7.04595
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -7.100240230560303,
+        "maximum": 0.18
+      },
+      "desired": {
+        "raw_xyz": [
+          -7.100240230560303,
+          0.18,
+          -7.04595
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -7.100240230560303,
+        "maximum": 0.18
+      },
+      "snapped": {
+        "raw_xyz": [
+          -7.100240230560303,
+          0.177588552236557,
+          -7.045949935913086
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -7.100240230560303,
+        "maximum": 0.177588552236557
+      },
+      "xz_error_m": 6.408691444192982e-08,
+      "tolerance_m": 0.04,
+      "gate_pass": true,
+      "requested_start": {
+        "raw_xyz": [
+          -7.100240230560303,
+          0.177588552236557,
+          -7.045949935913086
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -7.100240230560303,
+        "maximum": 0.177588552236557
+      },
+      "requested_end": {
+        "raw_xyz": [
+          -7.100240230560303,
+          0.177588552236557,
+          -7.045949935913086
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -7.100240230560303,
+        "maximum": 0.177588552236557
+      }
+    },
+    {
+      "order": 2,
+      "kind": "install_keyboard",
+      "station": "new_desk",
+      "target": [
+        -2.74099,
+        0.7842999935625121,
+        -1.91221
+      ],
+      "path_status": "NOT_ATTEMPTED_FRONT_SNAP_GATE",
+      "path_found": null,
+      "path_points": null,
+      "geodesic_distance": null,
+      "desired_before_call": {
+        "raw_xyz": [
+          -2.74099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -2.74099,
+        "maximum": 0.18
+      },
+      "desired": {
+        "raw_xyz": [
+          -2.74099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -2.74099,
+        "maximum": 0.18
+      },
+      "snapped": {
+        "raw_xyz": [
+          -3.5129165649414062,
+          0.177588552236557,
+          -1.4116697311401367
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -3.5129165649414062,
+        "maximum": 0.177588552236557
+      },
+      "xz_error_m": 0.7723489671098636,
+      "tolerance_m": 0.04,
+      "gate_pass": false
+    },
+    {
+      "order": 3,
+      "kind": "install_mouse",
+      "station": "new_desk",
+      "target": [
+        -2.36099,
+        0.7842999935625121,
+        -1.83221
+      ],
+      "path_status": "NOT_ATTEMPTED_FRONT_SNAP_GATE",
+      "path_found": null,
+      "path_points": null,
+      "geodesic_distance": null,
+      "desired_before_call": {
+        "raw_xyz": [
+          -2.36099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -2.36099,
+        "maximum": 0.18
+      },
+      "desired": {
+        "raw_xyz": [
+          -2.36099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -2.36099,
+        "maximum": 0.18
+      },
+      "snapped": {
+        "raw_xyz": [
+          -1.9129161834716797,
+          0.177588552236557,
+          -1.437209963798523
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -1.9129161834716797,
+        "maximum": 0.177588552236557
+      },
+      "xz_error_m": 0.44807381652832184,
+      "tolerance_m": 0.04,
+      "gate_pass": false
+    },
+    {
+      "order": 4,
+      "kind": "configure_laptop",
+      "station": "new_desk",
+      "target": [
+        -3.28099,
+        0.7852999935625121,
+        -2.01221
+      ],
+      "path_status": "NOT_ATTEMPTED_FRONT_SNAP_GATE",
+      "path_found": null,
+      "path_points": null,
+      "geodesic_distance": null,
+      "desired_before_call": {
+        "raw_xyz": [
+          -3.28099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -3.28099,
+        "maximum": 0.18
+      },
+      "desired": {
+        "raw_xyz": [
+          -3.28099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -3.28099,
+        "maximum": 0.18
+      },
+      "snapped": {
+        "raw_xyz": [
+          -3.5129165649414062,
+          0.177588552236557,
+          -1.4116697311401367
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -3.5129165649414062,
+        "maximum": 0.177588552236557
+      },
+      "xz_error_m": 0.23332860274504363,
+      "tolerance_m": 0.04,
+      "gate_pass": false
+    },
+    {
+      "order": 5,
+      "kind": "typing",
+      "station": "new_desk",
+      "target": [
+        -3.28099,
+        0.7852999935625121,
+        -2.01221
+      ],
+      "path_status": "NOT_ATTEMPTED_FRONT_SNAP_GATE",
+      "path_found": null,
+      "path_points": null,
+      "geodesic_distance": null,
+      "desired_before_call": {
+        "raw_xyz": [
+          -3.28099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -3.28099,
+        "maximum": 0.18
+      },
+      "desired": {
+        "raw_xyz": [
+          -3.28099,
+          0.18,
+          -1.4372099999999999
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -3.28099,
+        "maximum": 0.18
+      },
+      "snapped": {
+        "raw_xyz": [
+          -3.5129165649414062,
+          0.177588552236557,
+          -1.4116697311401367
+        ],
+        "finite_xyz": [
+          true,
+          true,
+          true
+        ],
+        "all_finite": true,
+        "minimum": -3.5129165649414062,
+        "maximum": 0.177588552236557
+      },
+      "xz_error_m": 0.23332860274504363,
+      "tolerance_m": 0.04,
+      "gate_pass": false
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "kind": "exercise_operational_prerequisite_independent_source_review_v2",
+  "status": "PASS",
+  "scope": "exercise_operational_prerequisite_v1_source",
+  "created_utc": "2026-12-01T01:36:05.016272+00:00",
+  "author_commit": "0ef269cc4241e124913dc5ab54b3b9cae2376e5a",
+  "source_sha256": {
+    "scripts/probe_exercise_operational_prerequisite_v1.py": "0af8c327fd123a16007562ab57fa7f59d3b564150be4b91f3664c335876d0167",
+    "src/household_state_bench/__init__.py": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+    "src/household_state_bench/exercise_motion.py": "27210d9fad2bfd078844f51c0c92286bfe177595b12066aea7131b7b88b4ab52",
+    "src/household_state_bench/exercise_native_reference.py": "8d2c40e3a15124bfb1ca5aeba87fb3d27175eab6e3aa23a10e962a937e22abd8",
+    "src/household_state_bench/exercise_native_world.py": "e19814ba4a5a452f12c2f607027407d74940c94df8a416adb0adc91ec90a4014",
+    "src/household_state_bench/exercise_operational_prerequisite_v1.py": "64151bf419c4a046eb01750b949c4d62d90bc72a41e193b69599c66493fa6501",
+    "src/household_state_bench/exercise_recording.py": "2e11eb8013de361a39b3bd3b5c64fde41e166944b164df8f34de15d2411d4a37",
+    "src/household_state_bench/exercise_workflow.py": "22e711dfa4f4c046e449bbadc31d15e7e20d9df525b48f4a2acf534e6bbefe0c",
+    "src/household_state_bench/family_navigation.py": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+    "src/household_state_bench/family_visualization.py": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+    "src/household_state_bench/geometry_inspection.py": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/native_runtime_adapter.py": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+    "src/household_state_bench/native_visual_candidate_v1.py": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf",
+    "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586"
+  },
+  "runtime_source_count": 16,
+  "author_readiness": {
+    "path": "build/exercise_operational_prerequisite_source_v1/author_readiness_v2.json",
+    "sha256": "021c8bc633a281ced3ae43ad2ac9b7bb26e96df92ddc63d4cdc555c95a3e57d8"
+  },
+  "runtime_source_map": {
+    "path": "build/exercise_operational_prerequisite_source_v1/runtime_source_map_v2.json",
+    "sha256": "cb42c31740aa23640357ff6f91819425d329bc134a84448e9980aef24d615396",
+    "count": 16
+  },
+  "predecessor_review": {
+    "path": "build/exercise_operational_prerequisite_source_v1/independent_source_review_v1.json",
+    "sha256": "62487709ad0e39b643dd6aec6a2d6dfd61f16ff278db8eae276fd46234f93ae1",
+    "status": "CHANGES_REQUESTED",
+    "preserved": true,
+    "superseded_for_exact_successor_only": true
+  },
+  "authored_file_sha256": {
+    "scripts/probe_exercise_operational_prerequisite_v1.py": "0af8c327fd123a16007562ab57fa7f59d3b564150be4b91f3664c335876d0167",
+    "src/household_state_bench/exercise_operational_prerequisite_v1.py": "64151bf419c4a046eb01750b949c4d62d90bc72a41e193b69599c66493fa6501",
+    "tests/test_exercise_operational_evidence_regressions.py": "9435b69ef0580e15ac002f3b8fa59ca08d9e65bf0d7230c0cdce95871e085b07",
+    "docs/exercise_operational_prerequisite_v1.md": "2140985146f707cd81c629e57d304473f69e090e37791f3d6ac207cc2bfb843a"
+  },
+  "AST_delta": {
+    "scripts/probe_exercise_operational_prerequisite_v1.py": {
+      "added_functions": [
+        "record_initialization_attempt"
+      ],
+      "existing_top_functions_changed": [
+        "main"
+      ],
+      "class_methods_changed": []
+    },
+    "src/household_state_bench/exercise_operational_prerequisite_v1.py": {
+      "added_functions": [
+        "_failure_json",
+        "fit_sample_preserving_failure",
+        "stored_joint_values"
+      ],
+      "existing_top_functions_changed": [],
+      "class_methods_changed": [
+        "ComponentTrial.six_static"
+      ]
+    }
+  },
+  "unchanged_runtime_sources": 14,
+  "resolved_findings": [
+    {
+      "id": "STATIC_FIT_FAILURE_NOT_PERSISTED_BEFORE_RESTORE",
+      "status": "RESOLVED",
+      "evidence": "six_static now delegates exactly the same one strict fit to fit_sample_preserving_failure. On rejection it writes an exclusive, flushed+fsynced pre-restore file containing attempted index/original exception/history and independently guarded current tick/time/joints/root/base/offset/bar/hands/feet/body markers. No restore/update/step/render or retry occurs in this observer. A secondary record failure is attached to world metadata and the original exception is re-raised. Existing caller finally then performs unchanged numeric restore. The author new regression source checks record-before-restore order and original exception identity; it was not rerun."
+    },
+    {
+      "id": "PARTIAL_ENV_CONSTRUCTOR_ATTEMPT_REPORTED_AS_ZERO",
+      "status": "RESOLVED",
+      "evidence": "Outer finally now invokes record_initialization_attempt before its separate owned-env conditional. world.init_audit is retained in result even when world.env was never assigned, and Env explicitly counts constructor attempts rather than completed initialization. Existing Env close ownership/exception/FD cleanup remains conditional and unchanged. The author new partial-init fixture source expects attempt1 with no env and preserved cleanup metadata; not rerun."
+    }
+  ],
+  "resolved_conditional_observation": {
+    "id": "STATIC_RESTORE_RAW_JOINT_SCALAR_NORMALIZATION",
+    "status": "RESOLVED_FOR_STORED_COPY",
+    "evidence": "Only saved/after packet copies call stored_joint_values→builtin float. original native tuple remains untouched for human.set_joint_transform. New float32 regression source checks numeric JSON and original element types; actual SDK getter dtype remains unmeasured."
+  },
+  "carried_forward": {
+    "scope": "Old source624877 positive API/operation/authority observations only; original tests/mesh/NPZ/old49 or actual audits not repeated.",
+    "forceFalse_Kbody_allslot_KRM_native_only_carry_release_support_and_20steps": "UNCHANGED",
+    "budgets_and_retained_source505_motion": "UNCHANGED",
+    "FRAME_BOUND_anchor_ready_native_ready_full_reference_workflow_authority": "UNCHANGED_FALSE",
+    "preflight_layout_runtime_source_external_seed_parent_guards": "UNCHANGED"
+  },
+  "source_input_contract": {
+    "new_skeleton": {
+      "path": "build/exercise_operational_prerequisite_source_v1/prospective_plan_skeleton_v2.json",
+      "sha256": "4bd3281046ffd3e161f9e5b4902e66368cf6051797e5905990ffe9f756958f1e",
+      "status": "DRAFT seed/runtime/layout/output/null; no plan freeze"
+    },
+    "source_payload_rows": 34,
+    "constructor_copy_only_rows": 5,
+    "external_roles": 13,
+    "same_nonpython_payload_pins_reused": true,
+    "new_stdlib_imports": [
+      "numbers",
+      "os"
+    ],
+    "no_new_project_dependency_outside16": true,
+    "layout_runtime_seed_parent_plan_still_missing": true
+  },
+  "checks": {
+    "exact16_actual_bytes_match": true,
+    "changed_runtime_files": [
+      "scripts/probe_exercise_operational_prerequisite_v1.py",
+      "src/household_state_bench/exercise_operational_prerequisite_v1.py"
+    ],
+    "Python39_AST": "PASS_SOURCE_GRAMMAR_ONLY",
+    "new3_author_regression_sources_read_not_executed": true,
+    "old9_test_bytes_unchanged": true,
+    "new_independent_test_executions": 0
+  },
+  "findings": [],
+  "activity": {
+    "source_edits": 0,
+    "author_or_old_tests_repeated": 0,
+    "old_actual_or_mesh_NPZ_audits_repeated": 0,
+    "SDK_Env_GPU_model_SSH_calls": 0,
+    "main_fcntl_or_global_lock_calls": 0,
+    "seed_layout_parent_plan_or_freeze": 0
+  },
+  "limits": [
+    "PASS is exact successor source approval, not actual installed class/manager/constructor/six-fit/transport/video evidence.",
+    "Independent one-layout/runtime/deployment/fresh seed/manual parent/final frozen plan plus live GPU0/owner/kernel lease gates remain required."
+  ],
+  "native_ready": false,
+  "launch_authorized": false
+}

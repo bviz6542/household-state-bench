@@ -17,6 +17,7 @@ from .hygiene_reference import HygieneReference, CONTROLS, ROBOT_API_SOURCE_SHA2
 from .hygiene_workflow import ITEMS, MAP, NEEDS, PRIOR, POLICIES, ContractError
 from .hygiene_protocol import prompt, parse_action
 from .native_mesh_frames import native_rows
+from .hygiene_human_reach_v4 import HygieneHumanReachV4,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
@@ -56,10 +57,11 @@ def model_sample(saved, destination):
     return destination
 
 
-class HygieneTaskDriver(HygieneReference):
+class HygieneTaskDriver(HygieneHumanReachV4,HygieneReference):
     def __init__(self,world):
         if world.profile!='hygiene_task_geometry_hypothesis_v1':raise ValueError('Explicit task-local profile required')
         if world.plan.get('motor_profile')!=MOTOR_PROFILE:raise ValueError('Explicit v2 one-projection motor profile required')
+        if world.plan.get('human_reach_profile')!=HUMAN_REACH_PROFILE:raise ValueError('Explicit one-native-mocap-seed human reach profile required')
         self.w,self.flow=world,world.flow;self.policy=world.plan['private_policy'];self.budget=world.plan['control_budget']
         if self.policy not in POLICIES:raise ValueError('Unknown private human policy')
         self.jobs={};self.actions={0:'WAIT',1:'WAIT'};self.attachments={};self.pose_records=[]
@@ -72,11 +74,13 @@ class HygieneTaskDriver(HygieneReference):
           'articulated_agent_base.py':'habitat.articulated_agents.articulated_agent_base',
           'humanoids/kinematic_humanoid.py':'habitat.articulated_agents.humanoids.kinematic_humanoid',
           'humanoid_rearrange_controller.py':'habitat.articulated_agent_controllers.humanoid_rearrange_controller',
+          'humanoid_base_controller.py':'habitat.articulated_agent_controllers.humanoid_base_controller',
           'grasp_manager.py':'habitat.tasks.rearrange.rearrange_grasp_manager',
           'agent_manager.py':'habitat.tasks.rearrange.articulated_agent_manager',
           'relationships.py':'habitat.sims.habitat_simulator.kinematic_relationship_manager'}
         hashes=dict(ROBOT_API_SOURCE_SHA256,**HUMAN_API_SOURCE_SHA256)
         hashes.update({'grasp_manager.py':GRASP_SHA,'agent_manager.py':'0bb334978626c8d206149bbd54e02a68a920e2c61c15182eb5f45006439f2e00',
+          'humanoid_base_controller.py':'62dbdd3c3dca7ea0c20155e6ea3c256a303a6cb78f3ca5377b06982e15b6da1e',
           'relationships.py':'d5b7af86a6a025502450c6ce57f6a3487bdd3d5cc1541df2e42395883e12a163'});loaded={}
         for key,name in modules.items():
             module=importlib.import_module(name);path=Path(module.__file__).resolve()
@@ -89,6 +93,8 @@ class HygieneTaskDriver(HygieneReference):
         path=world.repo/'vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py'
         spec=importlib.util.spec_from_file_location('hygiene_task_walk',path);module=importlib.util.module_from_spec(spec)
         sys.modules[spec.name]=module;spec.loader.exec_module(module);self.walk=module._controller(world.env,1)
+        if type(self.walk) is not sys.modules[modules['humanoid_rearrange_controller.py']].HumanoidRearrangeController:
+            raise RuntimeError('Actual authored reach controller class differs from the pinned native API')
         self.client=None
         if world.plan['mode']=='qwen':
             from .public_scene_qwen import PublicSceneQwenClient
@@ -112,6 +118,7 @@ class HygieneTaskDriver(HygieneReference):
         snap result defines the real route endpoint. There is no second snap,
         pose/angle/radius search or direct actor placement at that endpoint.
         """
+        if uid==1:yield from self.return_to_standing()
         w,np=self.w,self.w.np;offsets=w.layout.get('approach_offsets_m',{})
         park=uid==0 and region=='internal_robot_initial_park'
         if park:end=np.asarray(w.work_center)+np.asarray(w.layout['robot_initial_offset_m'])

@@ -35,6 +35,23 @@ that native time advanced exactly 0.1 seconds. Zero/backward/nonfinite native
 progress is rejected. No old source, failed case, video or consumed seed is
 relabelled or retried.
 
+Human-reach successor `hygiene_native_reach_mocap_seed_once_v4` supplies the
+missing authored body pose before the unchanged same-target, 70-iteration
+bounded arm FK. Exactly one pinned native `calculate_reach_pose` for left hand0
+is called per transfer reach. There is no alternative pose/angle/height/seed or
+manual fallback. Original/seed/refined actual EE, shoulder, root, base, feet and
+target values are retained, including failures before restoration. Rigid held
+placement goals determine the seed EE geometrically; their original three-point
+FK objective is unchanged.
+
+All native spherical joints and the measured root offset interpolate through
+the original eight actual reach intervals, keeping the base anchor fixed.
+Before subsequent walking, the same eight-interval motion returns to the pinned
+native stop pose; a low reaching pose is never instantly reset into a gait.
+Original 2.5cm hand/target and visual-foot/floor gates remain. These are authored
+kinematic motions, with force, skin contact, anatomical safety and foot planting
+unvalidated. Both policy arms must pin this same new profile with a fresh case.
+
 Reference mode uses the existing adaptive human and robot heuristic. Qwen mode
 replaces only the robot choice. Both execute actual navigation, bounded FK,
 no-force same-ID native acquisition, measured fixed EE attachment and release

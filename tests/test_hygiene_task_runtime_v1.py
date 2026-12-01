@@ -19,6 +19,7 @@ from household_state_bench.hygiene_task_driver import GRAMMAR,model_sample,Hygie
 from household_state_bench.hygiene_task_plan import SOURCES
 from household_state_bench.hygiene_workflow import HygieneWorkflow,ITEMS
 from household_state_bench.public_scene_qwen import public_request
+from household_state_bench.hygiene_human_reach_v4 import seed_hand_target
 
 
 @contextmanager
@@ -32,6 +33,23 @@ def fixture_folder():
 
 
 class TaskBoundaries(unittest.TestCase):
+    def test_v4_one_native_seed_preserves_same_transfer_target_and_api(self):
+        import numpy as np
+        actual=np.asarray([[0.,0.,0.],[.1,0.,0.],[0.,.1,0.]])
+        R=np.asarray([[0.,-1.,0.],[1.,0.,0.],[0.,0.,1.]])
+        goal=(R@actual.T).T+np.asarray([1.,2.,3.]);hand=np.asarray([.2,.3,.4])
+        self.assertTrue(np.allclose(seed_hand_target(hand,actual,goal),R@hand+[1.,2.,3.]))
+        self.assertTrue(np.allclose(seed_hand_target([0,1,0],[[0,0,0]],[[0,.4,0]]),[0,1.4,0]))
+        self.assertTrue(np.allclose(seed_hand_target(hand,actual[:2],goal[:2],True),goal[0]))
+        bad=goal.copy();bad[1,0]+=.5
+        with self.assertRaises(ValueError):seed_hand_target(hand,actual,bad)
+        tree=ast.parse((ROOT/'src/household_state_bench/hygiene_human_reach_v4.py').read_text(encoding='utf-8'),feature_version=(3,9))
+        method=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='human_fit')
+        calls=[n for n in ast.walk(method) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='calculate_reach_pose']
+        self.assertEqual(len(calls),1);self.assertEqual(next(k.value.value for k in calls[0].keywords if k.arg=='index_hand'),0)
+        fk=next(n for n in ast.walk(method) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='_solve_fk')
+        self.assertEqual(fk.args[3].id,'target')
+
     def test_v3_wait_request_cannot_masquerade_as_actual_elapsed(self):
         driver=HygieneTaskDriver.__new__(HygieneTaskDriver)
         driver.w=SimpleNamespace(tick=1,sim=SimpleNamespace(get_world_time=lambda:.096),events=[])

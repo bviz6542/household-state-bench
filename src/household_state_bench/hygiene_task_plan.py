@@ -11,7 +11,7 @@ from .hygiene_provisional_layout import DATA_FILES, META_SHA, LAUNCH_SHA, PREDIC
 from .hygiene_workflow import POLICIES
 from .hygiene_task_driver import MOTOR_PROFILE
 from .hygiene_task_world import CLOCK_PROFILE,CAMERA_PROFILE
-from .hygiene_human_reach_v4 import HUMAN_REACH_PROFILE
+from .hygiene_human_reach_v5 import HUMAN_REACH_PROFILE
 
 GPU_UUID='GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
 PROFILE='hygiene_task_geometry_hypothesis_v1'
@@ -19,7 +19,7 @@ SOURCES=set(REFERENCE_SOURCES)|DATA_FILES|{
  'scripts/run_hygiene_task_v1.py','src/household_state_bench/hygiene_task_world.py',
  'src/household_state_bench/hygiene_task_driver.py','src/household_state_bench/hygiene_task_plan.py',
  'src/household_state_bench/hygiene_provisional_layout.py','src/household_state_bench/native_visual_candidate_v1.py',
- 'src/household_state_bench/hygiene_human_reach_v4.py','src/household_state_bench/workspace_transitions.py',
+ 'src/household_state_bench/hygiene_human_reach_v5.py','src/household_state_bench/workspace_transitions.py',
  'src/household_state_bench/public_scene_qwen.py','src/household_state_bench/family_qwen_policy.py'}
 
 
@@ -37,7 +37,7 @@ def validate(repo,plan_path,digest):
     if p.get('kind')!='hygiene_task_runtime_v1' or p.get('profile')!=PROFILE:raise ValueError('Explicit new task-local runtime profile required')
     if p.get('motor_profile')!=MOTOR_PROFILE:raise ValueError('Explicit one-projection v2 motor profile required')
     if p.get('clock_profile')!=CLOCK_PROFILE:raise ValueError('Explicit measured-native-interval v3 clock profile required')
-    if p.get('human_reach_profile')!=HUMAN_REACH_PROFILE:raise ValueError('Explicit native authored reach seed v4 required')
+    if p.get('human_reach_profile')!=HUMAN_REACH_PROFILE:raise ValueError('Explicit native authored reach seed and transition envelope v5 required')
     if p.get('camera_profile')!=CAMERA_PROFILE:raise ValueError('Both arms require explicit current-geometry camera selection v4')
     if p.get('mode') not in ('reference','qwen') or p.get('physical_gpu')!=0 or p.get('gpu_uuid')!=GPU_UUID:raise ValueError('Mode / physical GPU0 UUID differs')
     if p.get('private_policy') not in POLICIES or p.get('observation_condition') not in ('identity_captioned','raw_vision'):raise ValueError('Frozen human policy/current-only observation condition required')

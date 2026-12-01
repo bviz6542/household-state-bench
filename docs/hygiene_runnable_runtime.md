@@ -61,6 +61,19 @@ change actors/objects, use future state or annotate hidden GT. If every fixed
 candidate is obstructed, the selector's honest blocked-fallback flag remains;
 ray clearance is not a claim that every face/tool pixel is unobstructed.
 
+Reach successor v5 keeps the same one native seed, original target/FK and eight
+full-pose intervals. The retained v4 input stop-pose foot proxies were already
+47.8/74.7mm above the navmesh reference, outside the static work-pose 40mm band;
+the accepted reach endpoint was inside that band. A transition now uses a
+fixed envelope derived once from its exact measured start/end proxy minima:
+the original floor-minus-5mm lower bound and per-side upper
+`max(start_min_y,end_min_y,floor+40mm)`, with the existing 1e-5 numeric readback
+tolerance only at the upper endpoint. No root height, target, pose or IK result
+is corrected. The same rule applies on return to the native walking stop pose.
+Actual WORK gestures retain the original absolute static-foot check. This
+distinguishes an authored transition from static standing and does not assert
+physical foot planting, skin sole contact or correctness of the old stop pose.
+
 Reference mode uses the existing adaptive human and robot heuristic. Qwen mode
 replaces only the robot choice. Both execute actual navigation, bounded FK,
 no-force same-ID native acquisition, measured fixed EE attachment and release

@@ -20,6 +20,7 @@ from household_state_bench.hygiene_task_plan import SOURCES
 from household_state_bench.hygiene_workflow import HygieneWorkflow,ITEMS
 from household_state_bench.public_scene_qwen import public_request
 from household_state_bench.hygiene_human_reach_v4 import seed_hand_target
+from household_state_bench.hygiene_human_reach_v5 import transition_proxy_envelope,require_transition_proxy
 
 
 @contextmanager
@@ -33,6 +34,17 @@ def fixture_folder():
 
 
 class TaskBoundaries(unittest.TestCase):
+    def test_v5_transition_envelope_rejects_excess_nonfinite_and_penetration(self):
+        def feet(left,right):
+            return [dict(link=s+'_foot',min_world=[0.,y,0.],max_world=[.1,y+.02,.1]) for s,y in (('left',left),('right',right))]
+        env=transition_proxy_envelope(feet(.25230834,.22540748),feet(.18089849,.19438404),.17758855)
+        self.assertFalse(env['original_start_static_standing_gate']);self.assertTrue(env['original_end_static_standing_gate'])
+        require_transition_proxy(feet(.23670399,.20959279),env)
+        with self.assertRaises(RuntimeError):require_transition_proxy(feet(.26,.21),env)
+        with self.assertRaises(RuntimeError):require_transition_proxy(feet(.17,.21),env)
+        with self.assertRaises(ValueError):require_transition_proxy(feet(float('nan'),.21),env)
+        with self.assertRaises(RuntimeError):transition_proxy_envelope(feet(.17,.2),feet(.19,.2),.17758855)
+
     def test_v4_current_camera_ray_rejects_wall_but_not_target_actor(self):
         self.assertTrue(camera_ray_clear(2.,[dict(object_id=42,ray_distance=.3)],{42}))
         self.assertFalse(camera_ray_clear(2.,[dict(object_id=99,ray_distance=.3)],{42}))

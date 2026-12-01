@@ -17,7 +17,7 @@ from .hygiene_reference import HygieneReference, CONTROLS, ROBOT_API_SOURCE_SHA2
 from .hygiene_workflow import ITEMS, MAP, NEEDS, PRIOR, POLICIES, ContractError
 from .hygiene_protocol import prompt, parse_action
 from .native_mesh_frames import native_rows
-from .hygiene_human_reach_v4 import HygieneHumanReachV4,HUMAN_REACH_PROFILE
+from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
@@ -57,7 +57,7 @@ def model_sample(saved, destination):
     return destination
 
 
-class HygieneTaskDriver(HygieneHumanReachV4,HygieneReference):
+class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
     def __init__(self,world):
         if world.profile!='hygiene_task_geometry_hypothesis_v1':raise ValueError('Explicit task-local profile required')
         if world.plan.get('motor_profile')!=MOTOR_PROFILE:raise ValueError('Explicit v2 one-projection motor profile required')

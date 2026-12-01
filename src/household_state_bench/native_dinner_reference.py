@@ -97,13 +97,20 @@ def _execute(args):
 
     tool_grasp=sim.agents_mgr[1].grasp_mgr
     default_human_ee=int(tool_grasp.ee_index)
+    original_tool_ee_link=None
+    right_wrist_link=None
     if interleaved:
         human=sim.agents_mgr[1].articulated_agent
         ee_names=[human.sim_obj.get_link_name(link)for link in human.params.ee_links]
         if len(ee_names)!=2 or 'right'not in ee_names[1].lower():
             raise RuntimeError('V6 requires an actual native right-hand end effector at index1')
+        wrists=[link for link in human.sim_obj.get_link_ids()if human.sim_obj.get_link_name(link).lower()=='right_wrist']
+        if len(wrists)!=1:raise RuntimeError('Expected exactly one anatomical native right wrist')
+        right_wrist_link=int(wrists[0]);original_tool_ee_link=int(human.params.ee_links[1])
         write('human_tool_mapping.json',dict(native_ee_links=list(human.params.ee_links),
             native_ee_link_names=ee_names,default_transport_ee=default_human_ee,tool_ee=1,
+            tool_wrist_link=right_wrist_link,tool_wrist_name=human.sim_obj.get_link_name(right_wrist_link),
+            original_tool_ee_link_restored_after_release=True,
             grasp_manager_count=len(sim.agents_mgr[1].grasp_mgrs),
             finger_links=[dict(link=int(link),name=human.sim_obj.get_link_name(link),
                 joint_positions=int(human.sim_obj.get_link_num_joint_pos(link)))
@@ -113,12 +120,16 @@ def _execute(args):
     def select_tool_hand():
         if tool_grasp.is_grasped:
             raise RuntimeError('Release food before selecting the right tool hand')
-        if interleaved:tool_grasp.ee_index=1
+        if interleaved:
+            sim.agents_mgr[1].articulated_agent.params.ee_links[1]=right_wrist_link
+            tool_grasp.ee_index=1
 
     def restore_transport_hand():
         if tool_grasp.is_grasped:
             raise RuntimeError('Release the native tool before restoring the transport hand')
-        if interleaved:tool_grasp.ee_index=default_human_ee
+        if interleaved:
+            tool_grasp.ee_index=default_human_ee
+            sim.agents_mgr[1].articulated_agent.params.ee_links[1]=original_tool_ee_link
 
     def nearest(kind, x, z):
         rows = [f for f in furniture if f['properties'].get('type') == kind]
@@ -463,7 +474,10 @@ def _execute(args):
             supported=(consumed and name in hidden_membership) or (False if human_holds else native_support(name,destination)),
             pot_id='meal_pot',pot_native_object_id=int(pot.object_id),
             added_to_pot_verified=bool(consumed and name in hidden_membership),
-            source_container_closed=containers[e['source']].is_closed() if e['source'] in containers else True)
+            source_container_closed=(job.get('source_closed_at_departure')is True if interleaved else
+                containers[e['source']].is_closed())if e['source']in containers else True,
+            source_container_currently_closed=containers[e['source']].is_closed()if e['source']in containers else True,
+            source_closed_departure_tick=job.get('source_closed_departure_tick'))
 
     hidden_membership={}
     def release_stir_pose(boundary,object_id=None):
@@ -682,6 +696,8 @@ def _execute(args):
                 job['phase']='open_hold';job['phase_elapsed']=0.0
             else:
                 if not motion.is_closed():raise RuntimeError('Source container must be closed before carrying')
+                if interleaved:
+                    job['source_closed_at_departure']=True;job['source_closed_departure_tick']=tick
                 log('container_close_finished',actor_uid=uid,container=job['container'],audit=motion.audit())
                 if container_owners.pop(job['container'])!=uid:raise RuntimeError('Container ownership mismatch')
                 job['phase']='carry'

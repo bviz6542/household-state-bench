@@ -233,4 +233,77 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
                     self.assertEqual(context['jobs'][0]['phase'],'approach');route.assert_not_called()
 
 
+class NaturalWashEvidenceGuardTests(unittest.TestCase):
+    def fixture(self,natural=True):
+        clock=SimpleNamespace(now=10.)
+        obj=SimpleNamespace(object_id=42,translation=Vector((1.,.8,2.)))
+        gm=SimpleNamespace(is_grasped=True,snap_idx=42)
+        audit=dict(hand_target_distances_m=[.01,.02],natural_arm_pose_valid=True,work_motion_valid=False,
+            native_reason={'wrist_above_rim':False,'actual_wrist_world':[1.,.7,2.]})
+        pose=SimpleNamespace(work_active=True,native_wash_start_time=9.,audit=lambda:audit)
+        workflow=SimpleNamespace(washing_object='potato',chopping_object=None,cooking=False,observe_work=Mock())
+        write=Mock();timers={}
+        context=runner_functions({'update_work_evidence'},dict(
+            workflow=workflow,objects={'potato':obj},pose=pose,natural_motion=natural,interleaved=False,
+            sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(grasp_mgr=gm,
+                articulated_agent=SimpleNamespace(base_pos=(.1,.18,.2),base_rot=.3))},get_world_time=lambda:clock.now),
+            np=SimpleNamespace(asarray=lambda p,**kw:Vector(p),linalg=SimpleNamespace(norm=lambda p:math.sqrt(sum(v*v for v in p)))),
+            last_placed={'potato':Vector((1.,.8,2.))},actual={'potato':'sink'},invalid_wash_since=timers,
+            tick=2500,write=write))
+        return context,clock,obj,gm,audit,pose,workflow,write,timers
+
+    def test_active_invalid_wash_is_bounded_by_actual_three_seconds_and_preserves_full_audit(self):
+        context,clock,obj,gm,audit,pose,workflow,write,timers=self.fixture()
+        context['update_work_evidence']()
+        self.assertEqual(timers,{'potato':10.});write.assert_not_called()
+        clock.now=13.;context['update_work_evidence']();write.assert_not_called()
+        clock.now=13.001
+        with self.assertRaisesRegex(RuntimeError,'Persistent invalid native washing geometry: potato'):
+            context['update_work_evidence']()
+        write.assert_called_once();name,receipt=write.call_args.args
+        self.assertEqual(name,'wash_work_failure_v9.json')
+        self.assertEqual(receipt['scope'],'NATIVE_WASH_GEOMETRY_EXECUTION_ERROR_NOT_MODEL_TASK_FAILURE')
+        self.assertEqual((receipt['object_id'],receipt['native_object_id'],receipt['tick']),('potato',42,2500))
+        self.assertAlmostEqual(receipt['consecutive_invalid_seconds'],3.001)
+        self.assertEqual(receipt['audit'],audit);self.assertEqual(receipt['actual_food_position'],[1.,.8,2.])
+        self.assertEqual(receipt['work_anchor'],[1.,.8,2.]);self.assertEqual(receipt['actual_food_anchor_distance_m'],0.)
+        self.assertTrue(receipt['ownership_proof']['human_holds']);self.assertFalse(receipt['ownership_proof']['pose_valid'])
+        self.assertEqual(workflow.observe_work.call_count,2)
+        self.assertEqual((gm.is_grasped,gm.snap_idx),(True,42));self.assertEqual(obj.translation,[1.,.8,2.])
+
+    def test_valid_observation_resets_consecutive_invalid_native_timer(self):
+        context,clock,obj,gm,audit,pose,workflow,write,timers=self.fixture()
+        context['update_work_evidence']()
+        clock.now=12.5;audit['work_motion_valid']=True;context['update_work_evidence']()
+        self.assertEqual(timers,{});self.assertTrue(workflow.observe_work.call_args.args[0]['pose_valid'])
+        clock.now=15.;audit['work_motion_valid']=False;context['update_work_evidence']()
+        self.assertEqual(timers,{'potato':15.});write.assert_not_called()
+        clock.now=18.001
+        with self.assertRaisesRegex(RuntimeError,'Persistent invalid native washing geometry'):
+            context['update_work_evidence']()
+        self.assertAlmostEqual(write.call_args.args[1]['consecutive_invalid_seconds'],3.001)
+
+    def test_entry_transition_is_not_timed_and_first_zero_dt_work_sample_is_not_credited(self):
+        context,clock,obj,gm,audit,pose,workflow,write,timers=self.fixture()
+        pose.work_active=False
+        for value in (10.,100.):
+            clock.now=value;context['update_work_evidence']()
+        self.assertEqual(timers,{});write.assert_not_called()
+        pose.work_active=True;pose.native_wash_start_time=100.;audit['work_motion_valid']=True
+        context['update_work_evidence']()
+        self.assertFalse(workflow.observe_work.call_args.args[0]['pose_valid'])
+        self.assertEqual(timers,{'potato':100.});write.assert_not_called()
+        clock.now=100.1;context['update_work_evidence']()
+        self.assertTrue(workflow.observe_work.call_args.args[0]['pose_valid'])
+        self.assertEqual(timers,{});write.assert_not_called()
+
+    def test_legacy_invalid_wash_retains_existing_behavior_without_natural_timeout(self):
+        context,clock,obj,gm,audit,pose,workflow,write,timers=self.fixture(natural=False)
+        audit['hand_target_distances_m']=[.09,.02]
+        for value in (10.,100.):
+            clock.now=value;context['update_work_evidence']()
+            self.assertFalse(workflow.observe_work.call_args.args[0]['pose_valid'])
+        self.assertEqual(timers,{});write.assert_not_called()
+
+
 if __name__=='__main__':unittest.main()

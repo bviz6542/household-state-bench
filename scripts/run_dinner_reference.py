@@ -60,7 +60,7 @@ def main():
     parser.add_argument('--portion-motion-profile',default='match_human',choices=['match_human','legacy'],
                         help='A full revised-preparation reference can retain validated legacy serving motions')
     parser.add_argument('--motion-showcase',action='store_true',help='Operator-only bounded human motion engineering render, not a task trial')
-    parser.add_argument('--motion-showcase-stage',default='all',choices=['all','preparation','pickup_place','wash','chop','stir','portion'],
+    parser.add_argument('--motion-showcase-stage',default='all',choices=['all','preparation','pickup_place','wash','chop','stir','portion','wash_materials'],
                         help='Isolate one operator-only motion without replaying completed stages')
     parser.add_argument('--natural-portion-calibration',action='store_true',
                         help='Setup-only bounded native serving-stance calibration for natural_v9')

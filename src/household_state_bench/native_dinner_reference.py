@@ -826,6 +826,7 @@ def _execute(args):
             record=dict(boundary='started',native_time_seconds=float(sim.get_world_time()),audit=stir_pose.audit())
             record.update(stir_context);stir_records.append(record);stir_context['work_started_recorded']=True
 
+    invalid_wash_since={}
     def update_work_evidence():
         name=workflow.washing_object or workflow.chopping_object
         if name is not None:
@@ -844,6 +845,22 @@ def _execute(args):
             proof=dict(object_id=name,native_object_id=int(obj.object_id),actor='human',
                 station=station,pose_valid=valid,at_station=actual[name]==station,
                 human_holds=bool(gm.is_grasped and gm.snap_idx==obj.object_id),same_id_verified=True)
+            if natural_motion and workflow.washing_object and pose is not None and pose.work_active:
+                now=float(sim.get_world_time())
+                if valid:invalid_wash_since.pop(name,None)
+                else:
+                    since=invalid_wash_since.setdefault(name,now)
+                    if now-since>3.:
+                        write('wash_work_failure_v9.json',dict(
+                            scope='NATIVE_WASH_GEOMETRY_EXECUTION_ERROR_NOT_MODEL_TASK_FAILURE',
+                            object_id=name,native_object_id=int(obj.object_id),tick=tick,
+                            native_time_seconds=now,consecutive_invalid_seconds=now-since,
+                            actual_food_position=position.tolist(),work_anchor=target.tolist(),
+                            actual_food_anchor_distance_m=float(np.linalg.norm(position-target)),
+                            human_base_position=list(sim.agents_mgr[1].articulated_agent.base_pos),
+                            human_base_rotation=float(sim.agents_mgr[1].articulated_agent.base_rot),
+                            ownership_proof=proof,audit=audit))
+                        raise RuntimeError('Persistent invalid native washing geometry: '+name)
             if interleaved and workflow.chopping_object:
                 knife_grasped=bool(gm.is_grasped and gm.snap_idx==knife.object_id and gm.ee_index==1)
                 proof.update(tool_native_object_id=int(knife.object_id),food_released=not(gm.is_grasped and gm.snap_idx==obj.object_id),

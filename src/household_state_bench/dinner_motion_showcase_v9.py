@@ -6,6 +6,48 @@ probe is sent to a model and no workflow work/success credit is produced.
 import json
 import math
 from pathlib import Path
+from copy import deepcopy
+
+
+WASH_MATERIAL_IDS=('tomato_a','tomato_b','potato','carrot','onion')
+
+
+def wash_material_config(material_id,width,sink_position):
+    """Match the full native wash geometry; do not use the old .12m default."""
+    target=[float(v)for v in sink_position];width=float(width)
+    if material_id not in WASH_MATERIAL_IDS or len(target)!=3 or not all(math.isfinite(v)for v in target+[width])or width<=0:
+        raise ValueError('Known wash material, actual width and sink position required')
+    target[1]-=.02
+    return dict(material_id=material_id,actual_world_aabb_width_m=width,target_world=target,
+                hand_separation_m=min(.15,max(.075,width*.95)),
+                source='same_native_full_wash_size_formula_and_sink_target')
+
+
+def wash_material_sample_summary(audits):
+    """Separate captured work samples from validity, including invalid anatomy."""
+    work=[a for a in audits if a.get('work_active')is True or a.get('phase')=='work']
+    times=[float(a['native_time_seconds'])for a in work if a.get('native_time_seconds')is not None]
+    return dict(sample_count=len(audits),work_phase_sample_count=len(work),
+        work_phase_native_span_seconds=None if len(times)!=len(work)or not times else times[-1]-times[0],
+        valid_work_sample_count=sum(a.get('work_motion_valid')is True for a in work),
+        natural_arm_valid_work_sample_count=sum(a.get('natural_arm_pose_valid')is True for a in work),
+        rim_clear_work_sample_count=sum(a.get('elbows_and_wrists_above_counter_rim')is True for a in work),
+        attachment_fit_work_sample_count=sum(a.get('natural_arms',{}).get('attachment_target_fit')is True for a in work),
+        any_valid_work=any(a.get('work_motion_valid')is True for a in work),
+        all_work_samples_valid=bool(work)and all(a.get('work_motion_valid')is True for a in work))
+
+
+def _sample_wash_material(sim,motion,capture,update_food,*,maximum_steps=18,work_samples=11):
+    """Bounded .6s entry plus about1s work; invalid work is still recorded."""
+    if type(maximum_steps)is not int or type(work_samples)is not int or not 1<=work_samples<=maximum_steps<=18:
+        raise ValueError('Bounded wash diagnostic sample count required')
+    audits=[deepcopy(motion.audit())];capture(audits[-1]);count=0
+    for _ in range(maximum_steps):
+        sim.step_physics(.1);motion.apply(float(sim.get_world_time()));update_food()
+        audit=deepcopy(motion.audit());audits.append(audit);capture(audit)
+        if audit.get('work_active')is True or audit.get('phase')=='work':count+=1
+        if count>=work_samples:break
+    return audits
 
 
 def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
@@ -27,10 +69,14 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
     writer=imageio.get_writer(str(out/'human_motion_showcase.mp4'),fps=10,codec='libx264',quality=8,macro_block_size=1)
     records=[];stages=[];frames=0;cameras=[];active=None
     def save():
-        (out/'human_motion_showcase.json').write_text(json.dumps(dict(
+        report=dict(
             mode='OPERATOR_STAGED_MOTION_AUTHORING_NOT_TASK_OR_MODEL',model_requests=0,training_steps=0,
             explicit_setup_repositioning=True,requested_stages=list(requested_stages),portion_motion_profile=portion_motion_profile,
-            frames=frames,stages=stages,records=records),indent=2))
+            frames=frames,stages=stages,records=records)
+        if 'wash_materials'in requested_stages:
+            report.update(wash_material_fixture_ids=list(WASH_MATERIAL_IDS),declared_material_fixture_count=5,
+                wash_materials_diagnostic_only=True,task_trials=0,workflow_work_credit=0)
+        (out/'human_motion_showcase.json').write_text(json.dumps(report,indent=2))
     def setup(target,stance=None,work_kind=None):
         nonlocal cameras
         if gm.is_grasped:gm.desnap(force=True)
@@ -150,6 +196,60 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
                         sim.step_physics(.1);active.apply(float(sim.get_world_time()));capture('wash_return',active.audit())
                         if active.return_complete:break
                     if not active.return_complete:raise RuntimeError('Wash return did not finish actual native release')
+                elif kind=='wash_materials':
+                    from .dinner_human_transport_motion_v9 import _state,_apply_state
+                    fixture_pose=_state(human);row['fixtures']=[]
+                    for material_id in WASH_MATERIAL_IDS:
+                        food=objects[material_id];original_food=mn.Matrix4(food.transformation)
+                        fixture=dict(material_id=material_id,start_frame=frames,start_native_time_seconds=float(sim.get_world_time()))
+                        row['fixtures'].append(fixture);active=None
+                        def snapshot():
+                            state=_state(human)
+                            return dict(human_base_position=list(human.base_pos),
+                                human_base_columns=[list(c)for c in state.base],human_offset_columns=[list(c)for c in state.offset],
+                                human_native_joint_positions=list(state.joints),
+                                actual_hand_world=[list(human.ee_transform(h).translation)for h in(0,1)],
+                                food_native_id=int(food.object_id),food_transform_columns=[list(food.transformation[c])for c in range(4)],
+                                food_world_aabb_size=list(food.aabb.size()),food_collision_aabb_size=list(food.collision_shape_aabb.size()),
+                                native_gm_is_grasped=bool(gm.is_grasped),native_gm_snap_idx=gm.snap_idx,native_gm_ee_index=int(gm.ee_index))
+                        try:
+                            target=np.asarray(stations['sink'],dtype=float).copy();target[1]-=.02
+                            setup(target);food.translation=mn.Vector3(target);gm.snap_to_obj(food.object_id,force=True)
+                            width=max(float(food.aabb.size()[0]),float(food.aabb.size()[2]))
+                            config=wash_material_config(material_id,width,stations['sink']);fixture['geometry']=config
+                            fixture['actual_before_factory']=snapshot()
+                            active=set_supported_wash_pose(env,food,target,grasp_manager=gm,
+                                basin_counter_y=float(stations['sink'][1]),hand_separation=config['hand_separation_m'])
+                            fixture['factory_receipt']=deepcopy(active.receipt)
+                            label='wash_materials_'+material_id
+                            audits=_sample_wash_material(sim,active,lambda audit:capture(label,audit),lambda:pot_food.update(frames))
+                            fixture.update(status='RENDERED_REQUIRES_VISUAL_REVIEW',final_audit=deepcopy(audits[-1]),
+                                actual_after_sampling=snapshot(),**wash_material_sample_summary(audits),
+                                wash_return_attempted=False,validity_is_independent_of_rendered_status=True)
+                        except Exception as error:
+                            fixture.update(status='FAILED_AUTHORING',error=repr(error),actual_at_failure=snapshot(),wash_return_attempted=False)
+                            if active is not None:
+                                try:fixture['failure_audit']=deepcopy(active.audit())
+                                except Exception as audit_error:fixture['failure_audit_error']=repr(audit_error)
+                            capture('wash_materials_'+material_id+'_FAILED',dict(fixture=deepcopy(fixture)))
+                        finally:
+                            if gm.is_grasped:gm.desnap(force=True)
+                            if active is not None:active.restore()
+                            _apply_state(human,fixture_pose);food.transformation=mn.Matrix4(original_food);restore_transport_hand()
+                            state=_state(human)
+                            fixture.update(end_frame=frames,end_native_time_seconds=float(sim.get_world_time()),
+                                explicit_fixture_cleanup=True,actual_gm_empty_after_cleanup=not gm.is_grasped,
+                                actual_pose_restore_max_error=max(
+                                    max(abs(state.base[c][r]-fixture_pose.base[c][r])for c in range(4)for r in range(4)),
+                                    max(abs(state.offset[c][r]-fixture_pose.offset[c][r])for c in range(4)for r in range(4)),
+                                    max(abs(a-b)for a,b in zip(state.joints,fixture_pose.joints))),
+                                actual_food_restore_max_error=max(abs(food.transformation[c][r]-original_food[c][r])for c in range(4)for r in range(4)))
+                            active=None;save()
+                    work_final=dict(diagnostic_only=True,material_fixture_ids=list(WASH_MATERIAL_IDS),material_fixture_count=len(row['fixtures']),
+                        rendered_fixture_count=sum(x['status']=='RENDERED_REQUIRES_VISUAL_REVIEW'for x in row['fixtures']),
+                        any_valid_work_fixture_count=sum(x.get('any_valid_work')is True for x in row['fixtures']),
+                        material_validity={x['material_id']:x.get('any_valid_work',False)for x in row['fixtures']},
+                        model_requests=0,task_trials=0,workflow_work_credit=0,wash_return_attempted=False)
                 elif kind=='chop':
                     place(food,'chopping_board','tomato_a');setup(food.translation,work_kind='chop');select_tool_hand()
                     work_final=tool_work(kind,knife,lambda:set_natural_chop_pose(env,food,cutting,native_time_seconds=float(sim.get_world_time()),grasp_manager=gm,food_position=food.translation),4.2)
@@ -175,7 +275,8 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
                             soup_object=pot_food.props[0][0],cycle_seconds=8.,cycles=2)
                         duration=16.1
                     work_final=tool_work(kind,ladle,factory,duration)
-                row.update(status='RENDERED_REQUIRES_VISUAL_REVIEW',final=work_final if work_final is not None else None if active is None else active.audit(),
+                rendered=kind!='wash_materials'or work_final['rendered_fixture_count']==5
+                row.update(status='RENDERED_REQUIRES_VISUAL_REVIEW'if rendered else'FAILED_AUTHORING',final=work_final if work_final is not None else None if active is None else active.audit(),
                     transition_final=None if active is None else active.audit())
             except Exception as error:
                 row.update(status='FAILED_AUTHORING',error=repr(error));capture(kind+'_FAILED',None)
@@ -188,15 +289,24 @@ def run_motion_showcase(env,out,*,objects,stations,cutting,pot_food,ladle,
         writer.close()
         for visualizer in visualizers:visualizer.remove_dbv_agent()
         save()
-    return dict(status='MOTION_ENGINEERING_RENDERED',human_motion_profile='natural_v9',task_trials=0,model_requests=0,frames=frames,
+    result=dict(status='MOTION_ENGINEERING_RENDERED',human_motion_profile='natural_v9',task_trials=0,model_requests=0,frames=frames,
                 requested_stages=list(requested_stages),
                 all_stages_rendered=len(requested_stages)==5 and all(r['status']=='RENDERED_REQUIRES_VISUAL_REVIEW'for r in stages),
                 all_requested_stages_rendered=all(r['status']=='RENDERED_REQUIRES_VISUAL_REVIEW'for r in stages))
+    if 'wash_materials'in requested_stages:
+        fixtures=[fixture for stage in stages for fixture in stage.get('fixtures',[])]
+        result.update(wash_material_fixture_ids=list(WASH_MATERIAL_IDS),material_fixture_count=len(fixtures),
+            all_material_fixtures_rendered=len(fixtures)==5 and all(x['status']=='RENDERED_REQUIRES_VISUAL_REVIEW'for x in fixtures),
+            any_valid_work_fixture_count=sum(x.get('any_valid_work')is True for x in fixtures),
+            all_materials_any_valid_work=len(fixtures)==5 and all(x.get('any_valid_work')is True for x in fixtures),
+            wash_return_attempted=False,workflow_work_credit=0)
+    return result
 
 
 def motion_stages(selected_stage):
     stages=('pickup_place','wash','chop','stir','portion')
     if selected_stage=='all':return stages
     if selected_stage=='preparation':return stages[:-1]
+    if selected_stage=='wash_materials':return ('wash_materials',)
     if selected_stage not in stages:raise ValueError('Unknown operator-only motion stage')
     return (selected_stage,)

@@ -91,5 +91,25 @@ class NativeModelBridgeTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'no selected fixed stove'):self.invoke(loop)
         self.assertEqual(self.queried,[])
 
+    def test_explicit_head_saves_classifier_decisions_and_rejects_generated_answer(self):
+        for invalid in(False,True):
+            with self.subTest(invalid=invalid):
+                original=self.fixture();out=original.output/'head';out.mkdir()
+                def exporter(*args,**kwargs):Path(args[0]).mkdir()
+                exporter.public_protocol_version='v3'
+                record=dict(status='RESPONSE_RECEIVED',model_request_sent=True,image_groups=3,raw_text='WAIT',
+                    policy_kind='frozen_mlp_head',generation_mode='NONE_CLASSIFIER_ARGMAX',generated_tokens=1 if invalid else 0,
+                    backbone_forward_calls=1,head_forward_calls=1,head_predictions=1,head_checkpoint_sha256='a'*64,head_config_sha256='b'*64)
+                model=SimpleNamespace(head_sha='a'*64,config_sha='b'*64,choose=lambda *args:record)
+                loop=DinnerNativeModelLoop(out,port=8851,model_root='unused',region_anchors={},native_clock=lambda:self.clock[0],
+                    max_decisions=1,model=model,protocol={'public_protocol_version':'v3'},exporter=exporter,
+                    protocol_version='v3',policy_kind='frozen_mlp_head')
+                if invalid:
+                    with self.assertRaisesRegex(RuntimeError,'not a generated Qwen'):self.invoke(loop)
+                    self.assertEqual(self.dispatcher.calls,[])
+                else:
+                    self.invoke(loop);self.assertTrue((out/'head_decisions.json').is_file())
+                    self.assertFalse((out/'model_decisions.json').exists());self.assertEqual(loop.decisions[0]['generated_tokens'],0)
+
 
 if __name__=='__main__':unittest.main()

@@ -150,6 +150,27 @@ class DinnerControllerTests(unittest.TestCase):
                     binding['source_freeze']['sha256']=CTRL.sha(freeze);path.write_text(json.dumps(binding));args.parent_binding_sha256=CTRL.sha(path)
                     with self.assertRaisesRegex(RuntimeError,'Frozen.*private-policy'):CTRL.verify_worker_binding(args)
 
+    def test_explicit_head_argv_and_parent_freeze_bind_the_two_checkpoint_files(self):
+        args,helper,fake_os,binding,path,runtime=self.binding_fixture()
+        folder=Path(args.repo)/'outputs/head';folder.mkdir();(folder/'head_state.pt').write_bytes(b'CPU fixture, not Torch weights')
+        self.save('unused.json',{})
+        (folder/'head_config.json').write_text('{}')
+        extra=dict(robot_controller='frozen_mlp_head',protocol_version='v3',head_dir=str(folder),
+            head_checkpoint_sha256=CTRL.sha(folder/'head_state.pt'),head_config_sha256=CTRL.sha(folder/'head_config.json'))
+        for key,value in extra.items():setattr(args,key,value)
+        binding['episode'].update(extra);freeze=Path(args.source_freeze);record=CTRL.read(freeze);record.update(extra)
+        freeze.write_text(json.dumps(record));binding['source_freeze']['sha256']=CTRL.sha(freeze)
+        path.write_text(json.dumps(binding));args.parent_binding_sha256=CTRL.sha(path)
+        config=dict(repo=args.repo,native_python='/native',runtime='/runtime',assets='/assets',output='/out',seed=1,model_root='/model',**extra)
+        argv=CTRL.worker_command(config,path,args.parent_binding_sha256,freeze,binding['parent'],17)
+        for key in('robot_controller','head_dir','head_checkpoint_sha256','head_config_sha256'):
+            self.assertEqual(argv[argv.index('--'+key.replace('_','-'))+1],extra[key])
+        with patch.object(CTRL,'load_helper',return_value=helper),patch.object(CTRL,'os',fake_os),patch.object(CTRL,'prove_lock_held',return_value=True):
+            self.assertEqual(CTRL.verify_worker_binding(args)['episode']['robot_controller'],'frozen_mlp_head')
+            record['head_checkpoint_sha256']='0'*64;freeze.write_text(json.dumps(record));binding['source_freeze']['sha256']=CTRL.sha(freeze)
+            path.write_text(json.dumps(binding));args.parent_binding_sha256=CTRL.sha(path)
+            with self.assertRaisesRegex(RuntimeError,'Frozen explicit head'):CTRL.verify_worker_binding(args)
+
     def test_cleanup_wait_keeps_group_unreleased_until_both_owned_children_exit(self):
         events=[]
         class Child:

@@ -41,12 +41,12 @@ class DinnerWorkerAuditTests(unittest.TestCase):
         write(sample/'decision.json',dict(image_groups=3))
         return out
 
-    def audit(self,out,expected_version='v2',result_version='v2',model_calls=1,private_policy='private_dinner_priority_01'):
+    def audit(self,out,expected_version='v2',result_version='v2',model_calls=1,private_policy='private_dinner_priority_01',result_extra=None,freeze_extra=None):
         module=ModuleType('imageio.v2');module.get_reader=lambda path:Reader()
         parent=ModuleType('imageio');parent.v2=module
         with patch.dict(sys.modules,{'imageio':parent,'imageio.v2':module}):
-            return worker.audit_model_episode(out,dict(model_calls=model_calls,frames=2,optimizer_steps=0,protocol_version=result_version),
-                {'source_sha256':{},'protocol_version':expected_version,'private_policy':private_policy})
+            return worker.audit_model_episode(out,dict(model_calls=model_calls,frames=2,optimizer_steps=0,protocol_version=result_version,**(result_extra or{})),
+                dict(source_sha256={},protocol_version=expected_version,private_policy=private_policy,**(freeze_extra or{})))
 
     def test_actual_four_source_field_and_recorded_response_are_required(self):
         result=self.audit(self.fixture())
@@ -80,6 +80,27 @@ class DinnerWorkerAuditTests(unittest.TestCase):
                 binding.write_text(json.dumps(dict(private_policy=policy,native_argument_private_policy='private_dinner_priority_01')),encoding='utf-8')
                 audit=self.audit(out,private_policy=policy)
                 self.assertEqual(audit['status'],'FAIL');self.assertFalse(audit['checks']['private_policy_launch_bound'])
+
+    def test_head_artifacts_and_real_forward_counts_are_separate_from_generations(self):
+        out=self.fixture();sample=out/'model_inputs/decision_0000'
+        rows=json.loads((out/'model_decisions.json').read_text());rows[0].update(policy_kind='frozen_mlp_head',raw_text='WAIT')
+        (out/'head_decisions.json').write_text(json.dumps(rows),encoding='utf-8')
+        meta=json.loads((sample/'metadata.json').read_text());meta.update(protocol_version='v3',source_v2={'metadata_sha256':'x'*64},model_images=[{'sha256':'a'*64}]*3)
+        (sample/'metadata.json').write_text(json.dumps(meta),encoding='utf-8')
+        body=dict(policy_kind='frozen_mlp_head',generation_mode='NONE_CLASSIFIER_ARGMAX',image_groups=3,
+            backbone_forward_calls=1,head_forward_calls=1,head_predictions=1,generated_tokens=0,head_checkpoint_sha256='a'*64,head_config_sha256='b'*64)
+        for name,value in [('head_request.json',{}),('head_response.json',dict(body,schema='dinner_frozen_head_action_response_v1',action='WAIT')),
+                           ('head_decision.json',dict(body,raw_text='WAIT'))]:(sample/name).write_text(json.dumps(value),encoding='utf-8')
+        result=dict(policy_kind='frozen_mlp_head',mode='frozen_backbone_sft_head_native_evaluation',llm_generation_calls=0,
+            **{k:body[k]for k in('generated_tokens','backbone_forward_calls','head_forward_calls','head_predictions','head_checkpoint_sha256','head_config_sha256')})
+        freeze=dict(robot_controller='frozen_mlp_head',head_checkpoint_sha256='a'*64,head_config_sha256='b'*64)
+        with patch('household_state_bench.dinner_native_crop_input.validate_native_crop_sample'):
+            audit=self.audit(out,'v3','v3',result_extra=result,freeze_extra=freeze)
+        self.assertEqual(audit['status'],'PASS');self.assertTrue(audit['checks']['explicit_head_counts_without_text_generation'])
+        (out/'native_v3_first_final_input_proof.json').unlink();result['generated_tokens']=1
+        with patch('household_state_bench.dinner_native_crop_input.validate_native_crop_sample'):
+            audit=self.audit(out,'v3','v3',result_extra=result,freeze_extra=freeze)
+        self.assertEqual(audit['status'],'FAIL');self.assertFalse(audit['checks']['explicit_head_counts_without_text_generation'])
 
 
 if __name__=='__main__':unittest.main()

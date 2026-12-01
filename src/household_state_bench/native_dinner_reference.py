@@ -20,15 +20,17 @@ def _execute(args):
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
     root = Path(args.repo).resolve()
     robot_controller=getattr(args,'robot_controller','scripted_reference')
-    if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher'):
+    if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
         raise ValueError('Explicit supported Dinner robot controller required')
     qwen_mode=robot_controller=='frozen_qwen27b'
+    head_mode=robot_controller=='frozen_mlp_head'
+    neural_mode=qwen_mode or head_mode
     teacher_mode=robot_controller=='scripted_teacher'
-    decision_mode=qwen_mode or teacher_mode
-    if teacher_mode and(getattr(args,'protocol_version',None)!='v3'or args.max_decisions!=64 or args.seconds!=500
+    decision_mode=neural_mode or teacher_mode
+    if(teacher_mode or head_mode)and(getattr(args,'protocol_version',None)!='v3'or args.max_decisions!=64 or args.seconds!=500
             or args.setup_only or args.bird_camera!='original'or not args.stove_closeup_qa
             or(args.wash_seconds,args.chop_seconds,args.cook_seconds)!=(5.,4.,8.)):
-        raise ValueError('Teacher collection keeps v3,64choices,500native seconds and the unchanged cameras/timings')
+        raise ValueError('Teacher/head mode keeps v3,64choices,500native seconds and the unchanged cameras/timings')
     from .dinner_native_bootstrap import prepare_archive_runtime
     bootstrap_root = prepare_archive_runtime(root, args.runtime, args.out)
     assets, out = Path(args.assets).resolve(), Path(args.out).resolve()
@@ -548,17 +550,18 @@ def _execute(args):
         if args.setup_only:
             write('result.json',dict(status='setup_only',stations={k:v.tolist() for k,v in stations.items()},food=pot_food.audit()))
             return
-        if qwen_mode:
+        if neural_mode:
             from .dinner_native_model import DinnerNativeModelLoop
             decision_loop=DinnerNativeModelLoop(out,port=args.port,model_root=args.model_root,
                 region_anchors=public_stations,native_clock=sim.get_world_time,
-                max_decisions=args.max_decisions,protocol_version=getattr(args,'protocol_version','v2'))
+                max_decisions=args.max_decisions,protocol_version=getattr(args,'protocol_version','v2'),
+                policy_kind=robot_controller,head_dir=getattr(args,'head_dir',None))
         elif teacher_mode:
             from .dinner_native_teacher import DinnerNativeTeacherLoop
             decision_loop=DinnerNativeTeacherLoop(out,workflow=workflow,region_anchors=public_stations,
                 native_clock=sim.get_world_time,max_decisions=args.max_decisions)
         import imageio
-        video_name='dinner_qwen.mp4' if qwen_mode else 'dinner_teacher.mp4' if teacher_mode else 'dinner_reference.mp4'
+        video_name='dinner_qwen.mp4' if qwen_mode else 'dinner_frozen_head.mp4'if head_mode else'dinner_teacher.mp4' if teacher_mode else 'dinner_reference.mp4'
         writer=imageio.get_writer(str(out/video_name),fps=10,codec='libx264',quality=7,macro_block_size=1)
         writer.append_data(np.asarray(last_frame));frame_count+=1
         while (float(sim.get_world_time()) if decision_mode else tick*dt)<args.seconds and not workflow.semantic_complete:
@@ -639,15 +642,22 @@ def _execute(args):
         model_fields={}
         if decision_mode:
             status='complete' if workflow.success and supported else 'NATIVE_TERMINAL_CHECK_FAILED' if workflow.semantic_complete else 'DECISION_LIMIT' if decision_limit_reached else 'TASK_TIMEOUT'
-            model_fields=dict(model_calls=len(decision_loop.decisions)if qwen_mode else 0,optimizer_steps=0,training_steps=0,
+            model_fields=dict(model_calls=len(decision_loop.decisions)if neural_mode else 0,optimizer_steps=0,training_steps=0,
                 protocol_version=decision_loop.protocol['public_protocol_version'],model_image_count=3,native_source_view_count=4,
                 max_decisions=args.max_decisions,max_native_seconds=args.seconds,
                 inflight_robot_choice_at_terminal=dispatcher.pending,video_file=video_name,
                 invalid_or_rejected_choice_native_step_seconds=dt)
             if teacher_mode:model_fields.update(teacher_steps=len(decision_loop.decisions),private_policy=args.private_policy,
                 teacher_label_source='CURRENT_WORKFLOW_ROBOT_TASKS_NOT_FUTURE_HUMAN_PLAN',model_requests=0)
+            if head_mode:model_fields.update(policy_kind='frozen_mlp_head',generation_mode='NONE_CLASSIFIER_ARGMAX',
+                llm_generation_calls=0,generated_tokens=0,backbone_forward_calls=sum(r['backbone_forward_calls']for r in decision_loop.decisions),
+                head_forward_calls=sum(r['head_forward_calls']for r in decision_loop.decisions),
+                head_predictions=sum(r['head_predictions']for r in decision_loop.decisions),
+                head_checkpoint_sha256=decision_loop.model.head_sha,head_config_sha256=decision_loop.model.config_sha,
+                model_calls_semantics='Verified neural-policy queries, not LLM text generations',
+                prior_training='Supervised MLP head; backbone frozen; no RL or online optimizer updates')
         write('result.json',dict(status=status,success=workflow.success and supported,
-            mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else 'scripted_teacher_native_collection_no_model' if teacher_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
+            mode='frozen_qwen27b_native_evaluation_no_training' if qwen_mode else'frozen_backbone_sft_head_native_evaluation'if head_mode else 'scripted_teacher_native_collection_no_model' if teacher_mode else 'scripted_kinematic_native_reference_not_VLM_or_RL',gpu='physical_0',
             workflow=workflow.snapshot(),world_time_seconds=float(sim.get_world_time()),final_native_on_dining_table=supports,
             same_cooking_and_serving_pot_native_id=int(pot.object_id),cooking_stove_checks=stove_checks,pot_carried_by_spot=pot_carried_by_spot,
             human_table_settings=human_settings,both_actors_empty_handed=both_empty,source_containers_closed=closed,container_audits={k:m.audit() for k,m in containers.items()},

@@ -1,0 +1,18 @@
+{
+  "schema": "dinner_frozen_head_closed_loop_plan_v1",
+  "status": "PROSPECTIVE_NOT_A_RESULT",
+  "method": "FROZEN_QWEN_SUPERVISED_MLP_HEAD_NOT_RL",
+  "training_source": "outputs/dinner_teacher_and_head_v1/dataset.json",
+  "training_policies": ["private_dinner_priority_01", "private_dinner_priority_02"],
+  "reference_only_policy": "private_dinner_priority_03",
+  "fixed_training": {"width": 256, "epochs": 100, "batch_size": 32, "learning_rate": 0.001, "seed": 17},
+  "evaluation_cases": [
+    {"case": "same_authored_policy_positive_control", "private_policy": "private_dinner_priority_01", "candidate_fresh_seed": 104650001},
+    {"case": "heldout_authored_policy_example", "private_policy": "private_dinner_priority_03", "candidate_fresh_seed": 104650002}
+  ],
+  "task_contract": {"protocol_version": "v3", "model_images": 3, "native_source_cameras": 4, "static_actions": 12, "own_ack_window": 8, "max_decisions": 64, "max_native_seconds": 500, "wait_native_seconds": 1},
+  "actor_contract": {"backbone_trainable_parameters": 0, "head_training_during_evaluation": false, "generation_mode": "NONE_CLASSIFIER_ARGMAX", "generated_tokens": 0, "dynamic_feasibility_mask": false, "teacher_or_human_future_in_actor_input": false},
+  "analysis": ["actual completed native task", "supplied ingredients", "table-setting and pot delivery attempts and completions", "WAIT and rejection runs", "phase transitions", "censored native time on failure"],
+  "known_training_coverage_before_evaluation": {"train_samples": 16, "distinct_supported_actions": 8, "train_wait_samples": 0, "unsupported_train_actions": ["PLACE_SETTING plate_1", "PLACE_SETTING napkin_2", "PLACE_SETTING bread_side", "WAIT"]},
+  "limits": "Tiny teacher-imitation PoC. Policy01 is a training-condition control; one heldout authored policy is not a generalization estimate. No hyperparameter or checkpoint selection using heldout03. Do not repair failed actions with GT or change budgets to obtain success. Teacher label accuracy is not closed-loop task success."
+}

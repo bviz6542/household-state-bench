@@ -12,7 +12,7 @@ import sys
 import time
 
 SHARED = Path('/home/users/junwoojung/household-state-bench')
-TASK = SHARED/'task_worktrees/exercise-reference-v2-r2'
+TASK = SHARED/'task_worktrees/exercise-reference-v2-r3'
 GROUP = SHARED/'outputs/operator_records/exercise_reference_v2'
 SELF = 'scripts/run_exercise_reference_v2.py'
 UUID = 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8'

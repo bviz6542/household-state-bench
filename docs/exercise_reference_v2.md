@@ -46,3 +46,13 @@ marshal's reference/intern encoding. File, module, class, method and globals
 identity gates remain. Each actual method records filename, flags, lines/tables,
 bytecode, recursively typed constants/names and any differences before refusal.
 Old6415 code, the failed105010000case and its raw files remain unchanged.
+
+The r3 isolated root is `task_worktrees/exercise-reference-v2-r3`. The floor
+identity gate now reads the strict integer `habitat_sim.stage_id` export from
+the already byte-verified loaded SDK, following upstream PARTNR's floor helper.
+It records that value and the verified module paths, requires each unchanged
+single down-ray to hit that exact ID, and uses the same ID in released-support
+checks (including the mat destination). The layout's historical `[-1]` entries
+are declarations only. Heights, five XZ points, common-plane tolerance, native
+routes, support rays, FK and carry-sweep gates are unchanged. The old r2 failed
+case/seed105010010 is preserved; this correction is not native task success.

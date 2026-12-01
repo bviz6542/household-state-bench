@@ -35,7 +35,7 @@ class ExerciseV2Boundaries(unittest.TestCase):
         layout=json.loads((ROOT/'benchmark/scenarios/home_exercise_v1/layout_candidate_v2.json').read_text(encoding='utf-8'))
         world=ExerciseWorldV2.__new__(ExerciseWorldV2);world.layout=copy.deepcopy(layout)
         world.mn=SimpleNamespace(Vector3=lambda *args:list(args[0]) if len(args)==1 else list(args))
-        world.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda origin,direction:(origin,direction)))
+        world.hs=SimpleNamespace(stage_id=-1,geo=SimpleNamespace(Ray=lambda origin,direction:(origin,direction)))
         world.actor=lambda uid:SimpleNamespace(sim_obj=SimpleNamespace(object_id=uid+100,link_object_ids={}))
         calls=[];records=[]
         world.write=lambda name,value:records.append(copy.deepcopy(value))

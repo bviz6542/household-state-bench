@@ -14,6 +14,14 @@ import shutil
 from .exercise_recording import write_json, sha
 
 
+def sdk_stage_id(sdk):
+    """Use the installed SDK export, never a guessed stage object ID."""
+    value = getattr(sdk, 'stage_id', None)
+    if type(value) is not int:
+        raise RuntimeError('Actual habitat_sim.stage_id integer export is required')
+    return value
+
+
 def validate_layout_v2(layout):
     from .exercise_motion import rigid_inverse
     keys = {'schema_version', 'scene_id', 'scene_transform_rows', 'floor_y', 'actor_starts',
@@ -131,7 +139,7 @@ class ExerciseWorldV2:
         for zone, targets in self.layout['destinations'].items():
             for key, pose in targets.items():
                 targets[key] = self.source_pose_to_body(key, pose)
-        self.layout['support_ids']['next_station'] = [-1, int(self.items['yoga_mat'].object_id)]
+        self.layout['support_ids']['next_station'] = [self.stage_id, int(self.items['yoga_mat'].object_id)]
         self.write('initial_runtime_layout.json', self.layout)
         for uid, name in ((0,'robot'), (1,'human')):
             actor = self.actor(uid); row = self.layout['actor_starts'][name]
@@ -154,9 +162,18 @@ class ExerciseWorldV2:
     def bind_declared_floor_once(self):
         """One down-ray per declared zone, before object/actor authored placements.
 
-        Expected stage ID -1 is a declaration, not an observed ID. Bind only
-        actual stage hits. No alternate point, height search or repaired mesh.
+        The layout's -1 is only a historical placeholder. The installed SDK's
+        stage_id export identifies the stage; require that exact ray hit ID.
+        No alternate point, height search or repaired mesh.
         """
+        self.stage_id = sdk_stage_id(self.hs)
+        records = getattr(getattr(self, 'descriptor_binding', None), 'records', {})
+        identity = dict(export='habitat_sim.stage_id', value=self.stage_id,
+                        module_file=getattr(self.hs, '__file__', None),
+                        verified_loaded_sdk_files={name: row for name, row in records.items()
+                            if name in ('habitat_sim', 'habitat_sim._ext.habitat_sim_bindings')},
+                        hardcoded_stage_id=False, FRAME_BOUND=False, anchor_ready=False)
+        self.write('stage_identity.json', identity)
         zones = self.layout['robot_approaches']; rows = {}; heights = []
         own = set()
         for uid in (0, 1):
@@ -167,11 +184,12 @@ class ExerciseWorldV2:
             hits = self.sim.cast_ray(self.hs.geo.Ray(origin, self.mn.Vector3(0,-1,0))).hits
             hit = next((h for h in hits if int(h.object_id) not in own), None)
             row = dict(declared_point=list(point), ray_origin=list(origin), expected_kind='stage_floor',
+                       expected_stage_id=self.stage_id,
                        actual_id=None if hit is None else int(hit.object_id),
                        actual_point=None if hit is None else [float(x) for x in hit.point])
             rows[zone] = row
             self.write('initial_floor_binding.json', dict(status='PARTIAL', zones=rows, search=False))
-            if hit is None or int(hit.object_id) != -1 or abs(float(hit.point[1])-float(self.layout['floor_y'])) > .10:
+            if hit is None or int(hit.object_id) != self.stage_id or abs(float(hit.point[1])-float(self.layout['floor_y'])) > .10:
                 raise RuntimeError('Declared single floor point is missing/blocked: '+zone)
             heights.append(float(hit.point[1])); self.layout['support_ids'][zone] = [int(hit.object_id)]
         if max(heights)-min(heights) > .015:

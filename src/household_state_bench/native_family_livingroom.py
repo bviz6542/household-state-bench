@@ -20,8 +20,9 @@ from .native_family_world import FamilyWorld
 from .native_family_reference import FamilyReference
 from .family_workflow import BAG_MEMBERS
 
-VERSION='family_livingroom_table10_static_hold_v3_r3_visual_top_proxy'
+VERSION='family_livingroom_table10_static_hold_v3_r4_prop_top_grasp'
 GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
+GRASP_PROFILE='PROPS12_VISUAL_AABB_TOP_CENTER_BAGS4_ORIGINAL_70_PERCENT'
 STATIC_POSE_TOLERANCE=1e-5
 LAYOUT='benchmark/scenarios/family_travel_livingroom_v3/layout.json'
 NATIVE_SOURCE_FILES=(
@@ -154,7 +155,8 @@ class FamilyLivingroomWorld(FamilyWorld):
         self.write('runtime_paths.json',self.runtime);self.write('livingroom_layout.json',self.layout)
         self.write('run_config.json',dict(version=VERSION,seed=int(seed),scene_init='EMPTY_KNOWN_HOUSE_NEW_INITIAL_LAYOUT',
             no_ready_side_table_spawn=True,no_existing_dining_chair_removal=True,pack_seconds=30.,finish_seconds=2.,
-            static_authored_sit_stand=True,arm_interpolation=False,physical_bag_interior_or_force=False,model_calls=0,native_ready=False))
+            static_authored_sit_stand=True,arm_interpolation=False,physical_bag_interior_or_force=False,model_calls=0,native_ready=False,
+            grasp_anchor_profile=GRASP_PROFILE,grasp_anchor_rule='Props12 local visual-AABB top center; bags4 original centerXZ/Y70%; no clearance/fallback/search'))
         snapshot=self.out/'source_snapshot';snapshot.mkdir();self.source_rows=[]
         for relative in NATIVE_SOURCE_FILES:
             source=self.repo/relative;target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
@@ -279,6 +281,15 @@ class LivingroomReference(FamilyReference):
         return dict(object_id=key,actor=actor,native_id=int(self.w.items[key].object_id),measurement_source='native_adapter',same_id_verified=int(self.w.items[key].object_id)==self.initial_ids[key],
             measured_native_time_seconds=float(self.w.sim.get_world_time()),**fields)
 
+    def local_grip(self,key):
+        # The same anchor is dispatched by inherited grip_world AND update_held.
+        # A changed objective is explicit authoring, not a tolerance/FK fallback.
+        lo,hi=self.w.bounds(self.w.items[key]);center=(lo+hi)*.5
+        if key in BAG_MEMBERS:center[1]=lo[1]+(hi[1]-lo[1])*.70
+        elif any(key in members for members in BAG_MEMBERS.values()):center[1]=hi[1]
+        else:raise ValueError('Only the declared four bags and twelve props have a grasp anchor')
+        return center
+
     def start_transport_for(self,uid,kind,key):
         claim=self.flow.claim_transport(key,kind,'human' if uid else 'robot')
         self.jobs[uid]=dict(kind=kind,key=key,phase='approach',held=False,destination=claim['destination'],start_tick=self.w.tick,points=self.route(uid,self.grip_world(key)))
@@ -294,7 +305,8 @@ class LivingroomReference(FamilyReference):
         if job['kind']=='DeliverBag':evidence.update(committed_member_ids=list(self.member_ids[key]),contents_retained=self.contents_retained(key))
         self.flow.ack_grasp(key,evidence['actor'],evidence)
         job.update(held=True,carry_rotation=rotation,carry_yaw=float(self.w.actor(uid).base_rot));self.update_held(uid,job)
-        self.event('native_kinematic_grasp',actor_uid=uid,object_id=key,native_id=int(obj.object_id),before_position=before,after_position=list(obj.translation),force=True,physical_contact_force=False)
+        self.event('native_kinematic_grasp',actor_uid=uid,object_id=key,native_id=int(obj.object_id),before_position=before,after_position=list(obj.translation),force=True,physical_contact_force=False,
+            grasp_anchor_profile=GRASP_PROFILE,grasp_anchor_local=self.local_grip(key).tolist())
 
     def destination(self,job):
         zone,key=job['destination'],job['key'];w=self.w

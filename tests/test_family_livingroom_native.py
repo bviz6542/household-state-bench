@@ -12,6 +12,7 @@ import numpy as np
 
 from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,actual_elapsed,recordable,native_pose_snapshot
 from household_state_bench.family_qwen_policy import feedback_prompt
+from household_state_bench.family_workflow import BAG_MEMBERS
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -25,6 +26,38 @@ def fixture():
 
 
 class LivingroomAdapterBoundaries(unittest.TestCase):
+    def test_props_top_bags_seventy_and_inherited_carry_use_identical_anchor(self):
+        class Vec:
+            def __new__(cls,value):return np.asarray(value,dtype=float)
+            @staticmethod
+            def y_axis():return np.asarray([0.,1.,0.])
+        class Quaternion:
+            def __init__(self,matrix=None):self.matrix=np.eye(3) if matrix is None else matrix
+            @staticmethod
+            def rotation(yaw,axis):
+                c,s=np.cos(yaw),np.sin(yaw)
+                return Quaternion(np.asarray([[c,0.,s],[0.,1.,0.],[-s,0.,c]]))
+            def __mul__(self,other):return Quaternion(self.matrix@other.matrix)
+            def transform_vector(self,p):return self.matrix@p
+        ref=LivingroomReference.__new__(LivingroomReference)
+        lo,hi=np.asarray([-.4,-.25,-.1]),np.asarray([.3,.2,.5])
+        keys=list(BAG_MEMBERS)+[key for values in BAG_MEMBERS.values() for key in values]
+        items={key:NS(object_id=i,translation=np.asarray([-2.,.5,3.]),rotation=Quaternion()) for i,key in enumerate(keys)}
+        ee=np.asarray([1.2,1.4,-.7]);actor=NS(base_rot=.6,ee_transform=lambda hand:NS(translation=ee))
+        ref.w=NS(np=np,items=items,bounds=lambda obj:(lo.copy(),hi.copy()),actor=lambda uid:actor,
+            mn=NS(Quaternion=Quaternion,Vector3=Vec,Rad=float))
+        for key,obj in items.items():
+            expected=(lo+hi)*.5;expected[1]=lo[1]+.7*(hi[1]-lo[1]) if key in BAG_MEMBERS else hi[1]
+            np.testing.assert_allclose(ref.local_grip(key),expected)
+            ref.w.grasp=lambda uid: NS(is_grasped=True,snap_idx=obj.object_id)
+            obj.transformation=NS(transform_point=lambda p,obj=obj:obj.rotation.transform_vector(p)+obj.translation)
+            # Both actors' inherited attachment path must place exactly this
+            # same local objective at the actual EE, including a carried yaw.
+            for uid in (0,1):
+                ref.update_held(uid,dict(key=key,held=True,carry_yaw=0.,carry_rotation=Quaternion()))
+                np.testing.assert_allclose(ref.grip_world(key),ee,atol=1e-12)
+        self.assertNotEqual(ref.local_grip('backpack')[1],ref.local_grip('snack_cup')[1])
+
     def test_common_visual_top_goal_all_bags_and_no_alternate_rule_fallback(self):
         rule=json.loads((ROOT/'benchmark/scenarios/family_travel_livingroom_v3/layout.json').read_text(encoding='utf-8'))['slots']['bag_work']['packing_target_rule']
         world=FamilyLivingroomWorld.__new__(FamilyLivingroomWorld);world.np=np

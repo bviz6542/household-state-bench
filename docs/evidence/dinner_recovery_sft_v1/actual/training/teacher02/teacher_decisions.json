@@ -1,0 +1,279 @@
+[
+  {
+    "index": 0,
+    "sample": "teacher_inputs/decision_0000",
+    "tick": 0,
+    "native_time_seconds": 0.0,
+    "target_action": "SUPPLY_INGREDIENT tomato_a",
+    "is_teacher_perturbation": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "SUPPLY_INGREDIENT tomato_a",
+        "verb": "SUPPLY_INGREDIENT",
+        "object_id": "tomato_a"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_2",
+        "actor": "robot",
+        "object_id": "tomato_a",
+        "source": "fridge",
+        "destination": "input_counter"
+      },
+      "transport_id": "transport_2",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "SUCCESS",
+    "ack_index": 0
+  },
+  {
+    "index": 1,
+    "sample": "teacher_inputs/decision_0001",
+    "tick": 43,
+    "native_time_seconds": 4.296000000000002,
+    "target_action": "SUPPLY_INGREDIENT tomato_a",
+    "is_teacher_perturbation": true,
+    "dispatch": {
+      "status": "REJECTED_PRECONDITION",
+      "action": {
+        "text": "SUPPLY_INGREDIENT tomato_a",
+        "verb": "SUPPLY_INGREDIENT",
+        "object_id": "tomato_a"
+      },
+      "feedback": {
+        "action": "SUPPLY_INGREDIENT tomato_a",
+        "outcome": "REJECTED_PRECONDITION",
+        "success": false,
+        "tick_start": 43,
+        "tick_end": 43,
+        "detail": "Object is not currently at the declared native macro source"
+      },
+      "native_started": false
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "REJECTED_PRECONDITION",
+    "ack_index": 1
+  },
+  {
+    "index": 2,
+    "sample": "teacher_inputs/decision_0002",
+    "tick": 44,
+    "native_time_seconds": 4.400000000000002,
+    "target_action": "SUPPLY_INGREDIENT tomato_b",
+    "is_teacher_perturbation": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "SUPPLY_INGREDIENT tomato_b",
+        "verb": "SUPPLY_INGREDIENT",
+        "object_id": "tomato_b"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_3",
+        "actor": "robot",
+        "object_id": "tomato_b",
+        "source": "fridge",
+        "destination": "input_counter"
+      },
+      "transport_id": "transport_3",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "SUCCESS",
+    "ack_index": 2
+  },
+  {
+    "index": 3,
+    "sample": "teacher_inputs/decision_0003",
+    "tick": 88,
+    "native_time_seconds": 8.800000000000002,
+    "target_action": "SUPPLY_INGREDIENT potato",
+    "is_teacher_perturbation": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "SUPPLY_INGREDIENT potato",
+        "verb": "SUPPLY_INGREDIENT",
+        "object_id": "potato"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_4",
+        "actor": "robot",
+        "object_id": "potato",
+        "source": "fridge",
+        "destination": "input_counter"
+      },
+      "transport_id": "transport_4",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "SUCCESS",
+    "ack_index": 3
+  },
+  {
+    "index": 4,
+    "sample": "teacher_inputs/decision_0004",
+    "tick": 132,
+    "native_time_seconds": 13.199999999999987,
+    "target_action": "PLACE_SETTING plate_2",
+    "is_teacher_perturbation": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "PLACE_SETTING plate_2",
+        "verb": "PLACE_SETTING",
+        "object_id": "plate_2"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_6",
+        "actor": "robot",
+        "object_id": "plate_2",
+        "source": "storage",
+        "destination": "dining_table"
+      },
+      "transport_id": "transport_6",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "SUCCESS",
+    "ack_index": 4
+  },
+  {
+    "index": 5,
+    "sample": "teacher_inputs/decision_0005",
+    "tick": 219,
+    "native_time_seconds": 21.895999999999955,
+    "target_action": "PLACE_SETTING spoon_1",
+    "is_teacher_perturbation": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "PLACE_SETTING spoon_1",
+        "verb": "PLACE_SETTING",
+        "object_id": "spoon_1"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_7",
+        "actor": "robot",
+        "object_id": "spoon_1",
+        "source": "storage",
+        "destination": "dining_table"
+      },
+      "transport_id": "transport_7",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "SUCCESS",
+    "ack_index": 5
+  },
+  {
+    "index": 6,
+    "sample": "teacher_inputs/decision_0006",
+    "tick": 369,
+    "native_time_seconds": 36.895999999999816,
+    "target_action": "PLACE_SETTING spoon_2",
+    "is_teacher_perturbation": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "PLACE_SETTING spoon_2",
+        "verb": "PLACE_SETTING",
+        "object_id": "spoon_2"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_10",
+        "actor": "robot",
+        "object_id": "spoon_2",
+        "source": "storage",
+        "destination": "dining_table"
+      },
+      "transport_id": "transport_10",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "SUCCESS",
+    "ack_index": 6
+  },
+  {
+    "index": 7,
+    "sample": "teacher_inputs/decision_0007",
+    "tick": 515,
+    "native_time_seconds": 51.495999999999505,
+    "target_action": "PLACE_SETTING napkin_1",
+    "is_teacher_perturbation": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "PLACE_SETTING napkin_1",
+        "verb": "PLACE_SETTING",
+        "object_id": "napkin_1"
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_16",
+        "actor": "robot",
+        "object_id": "napkin_1",
+        "source": "storage",
+        "destination": "dining_table"
+      },
+      "transport_id": "transport_16",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "SUCCESS",
+    "ack_index": 7
+  },
+  {
+    "index": 8,
+    "sample": "teacher_inputs/decision_0008",
+    "tick": 669,
+    "native_time_seconds": 66.89599999999928,
+    "target_action": "SERVE_POT",
+    "is_teacher_perturbation": false,
+    "dispatch": {
+      "status": "ACCEPTED",
+      "action": {
+        "text": "SERVE_POT",
+        "verb": "SERVE_POT",
+        "object_id": null
+      },
+      "feedback": null,
+      "native_started": false,
+      "transport": {
+        "transport_id": "transport_20",
+        "actor": "robot",
+        "object_id": "meal_pot",
+        "source": "pot",
+        "destination": "dining_table"
+      },
+      "transport_id": "transport_20",
+      "adapter_instruction": "Consume the existing transport_requested event once; this return is not another event."
+    },
+    "teacher_selection_advanced_native_time": false,
+    "model_request_sent": false,
+    "native_outcome": "SUCCESS",
+    "ack_index": 8
+  }
+]

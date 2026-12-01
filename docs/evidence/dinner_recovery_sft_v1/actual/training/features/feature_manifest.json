@@ -1,0 +1,1771 @@
+{
+  "schema": "dinner_frozen_head_feature_cache_v1",
+  "status": "COMPLETE",
+  "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "model_config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+  "dataset_path": "/home/users/junwoojung/household-state-bench/outputs/dinner_recovery_sft_v1/dataset.json",
+  "dataset_sha256": "fa30608939563f834025fc57433ab3aed89cf4e0cfaf663a842796cfb2ea851e",
+  "repo": "/home/users/junwoojung/household-state-bench",
+  "teacher_sources_verified": true,
+  "hidden_dim": 5120,
+  "action_catalog": [
+    "SUPPLY_INGREDIENT tomato_a",
+    "SUPPLY_INGREDIENT tomato_b",
+    "SUPPLY_INGREDIENT potato",
+    "PLACE_SETTING plate_1",
+    "PLACE_SETTING plate_2",
+    "PLACE_SETTING spoon_1",
+    "PLACE_SETTING spoon_2",
+    "PLACE_SETTING napkin_1",
+    "PLACE_SETTING napkin_2",
+    "PLACE_SETTING bread_side",
+    "SERVE_POT",
+    "WAIT"
+  ],
+  "samples": [
+    {
+      "sample_id": "teacher01/decision_0000",
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "target_action": "SUPPLY_INGREDIENT tomato_a",
+      "target_index": 0,
+      "feature_file": "feature_000000.npy",
+      "feature_sha256": "ce180b7fc6e451784e423b2d5f0dce40ced85d87364de8bb7321b1172c75fa67",
+      "metadata_sha256": "81acb53814b2109fb67878c64b713c4c3d60b1b5baf4517ac29dcc135ad908d9",
+      "own_ack_prefix_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "174edde337284494c91be6d63e14fa13d89eeb03dad664a15a7d6f756447151a",
+            "tick": 0
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "40ca236d2676f95dd2b0676c6819a24ee9c27625112b79b9b6abc980f529f33c",
+            "tick": 0
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "a3dcb81416206bd055c1a8ef2ae05c4bcb87aa7698308faf37cacdfb3d45911a",
+            "tick": 0
+          }
+        ],
+        "public_text_sha256": "e43d9ad9818f5f1b7f1b70677b6aa2ddcac8e79d5e7bb1214eb861024f10ed47",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 0,
+        "frame_id": 1,
+        "ack_id": 1,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "prefix_count": 0,
+          "selected_count": 0,
+          "event_prefix_ack_id": 1,
+          "capture_tick": 0,
+          "capture_frame_id": 1,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "174edde337284494c91be6d63e14fa13d89eeb03dad664a15a7d6f756447151a",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "40ca236d2676f95dd2b0676c6819a24ee9c27625112b79b9b6abc980f529f33c",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "a3dcb81416206bd055c1a8ef2ae05c4bcb87aa7698308faf37cacdfb3d45911a",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2637,
+      "selected_token_index": 2636,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher01/decision_0002",
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "target_action": "SUPPLY_INGREDIENT tomato_b",
+      "target_index": 1,
+      "feature_file": "feature_000001.npy",
+      "feature_sha256": "9503690625109b21f591ad5ee9f769f33dc4c36ba58c81104e92b102133a73f4",
+      "metadata_sha256": "3225854f283f21f587a9f93ac041f1b3c779a7c53ca5e036bdcda1f7431be3ac",
+      "own_ack_prefix_sha256": "b26bdfaac26ffa17acb2c4cb1419f649051fe5167e7253d566850484346e7557",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "f90f4afd7c0d99c85b25739d6ad1d7eb77924e8d085989f0908f3bbee9e8ad5a",
+            "tick": 44
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "bba453ef139246c2a0b34c48a8be8a352c6e58544e01ce00c2da40a91d000b5a",
+            "tick": 44
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "f3f17bbfee083352c1fb34a6caa968225fae152216500544d064e7dc51442f2a",
+            "tick": 44
+          }
+        ],
+        "public_text_sha256": "2cc54ce066992ede8229c3f3d6c20748d90f181865442df226a39b4a39313037",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 44,
+        "frame_id": 45,
+        "ack_id": 20,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "b26bdfaac26ffa17acb2c4cb1419f649051fe5167e7253d566850484346e7557",
+          "prefix_count": 2,
+          "selected_count": 2,
+          "event_prefix_ack_id": 20,
+          "capture_tick": 44,
+          "capture_frame_id": 45,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "f90f4afd7c0d99c85b25739d6ad1d7eb77924e8d085989f0908f3bbee9e8ad5a",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "bba453ef139246c2a0b34c48a8be8a352c6e58544e01ce00c2da40a91d000b5a",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "f3f17bbfee083352c1fb34a6caa968225fae152216500544d064e7dc51442f2a",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2750,
+      "selected_token_index": 2749,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher01/decision_0003",
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "target_action": "SUPPLY_INGREDIENT potato",
+      "target_index": 2,
+      "feature_file": "feature_000002.npy",
+      "feature_sha256": "6f002fb4afe7a858dd42e01f9a96b7cd7d7aeafbf9d25e8ad20aa5cc02df7aaa",
+      "metadata_sha256": "16ee593b8b1a74008869dad32706f53f5a512dee1f2a942786697b30a623d792",
+      "own_ack_prefix_sha256": "7c3154c5c1362c71f95263f645cdad653c378af51bfd1be6eb12523c3fa80603",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "7b2f11f778fbe51e52d80df955f69e4b78e6ef00da697291bc38ce2d9705dbf5",
+            "tick": 88
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "faa9ddcb10bc699e3dac211636a359c9bccc649e8a7cbe9b31b5d7131143d282",
+            "tick": 88
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "13e22789eac64ab8a9577601d834169f98335850d9d657b92459c17e54e1c123",
+            "tick": 88
+          }
+        ],
+        "public_text_sha256": "c4b6e47f1b6f4ef25a73114ccd47988ef9d938a2983a46ad203122e9b9c331c8",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 88,
+        "frame_id": 89,
+        "ack_id": 31,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "7c3154c5c1362c71f95263f645cdad653c378af51bfd1be6eb12523c3fa80603",
+          "prefix_count": 3,
+          "selected_count": 3,
+          "event_prefix_ack_id": 31,
+          "capture_tick": 88,
+          "capture_frame_id": 89,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "7b2f11f778fbe51e52d80df955f69e4b78e6ef00da697291bc38ce2d9705dbf5",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "faa9ddcb10bc699e3dac211636a359c9bccc649e8a7cbe9b31b5d7131143d282",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "13e22789eac64ab8a9577601d834169f98335850d9d657b92459c17e54e1c123",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2808,
+      "selected_token_index": 2807,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher01/decision_0004",
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "target_action": "PLACE_SETTING plate_2",
+      "target_index": 4,
+      "feature_file": "feature_000003.npy",
+      "feature_sha256": "5d88ba12b99e44b86a32fcf6e40e6c27cb66af4e8b6644040a6b7383e4064889",
+      "metadata_sha256": "91fc376701e54c055043d6101dd0b09c202461f1e9eac655a8cddf006c879d8f",
+      "own_ack_prefix_sha256": "b47975d44f4b0b17bbf9b2ebf8ee8da73fa4ab0176e7d2b9b45cccdffcbfa2d3",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "875a0e8c081de0f188ae23df3b4829b1f0171a914849d8778096ddb7aaa3fdf7",
+            "tick": 132
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "f796ea769cd4a64d028f774d5871589b428c5285ff8dce8fd658018ea60f8140",
+            "tick": 132
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "1311e449b2c546e6b1ad11ac7da72f90486b6978d11aba60c93dae8382ceff1a",
+            "tick": 132
+          }
+        ],
+        "public_text_sha256": "19acb8391be534532e96f6cfb4bb7cc94459a5c0c0ff911780365266007bd877",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 132,
+        "frame_id": 133,
+        "ack_id": 45,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "b47975d44f4b0b17bbf9b2ebf8ee8da73fa4ab0176e7d2b9b45cccdffcbfa2d3",
+          "prefix_count": 4,
+          "selected_count": 4,
+          "event_prefix_ack_id": 45,
+          "capture_tick": 132,
+          "capture_frame_id": 133,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "875a0e8c081de0f188ae23df3b4829b1f0171a914849d8778096ddb7aaa3fdf7",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "f796ea769cd4a64d028f774d5871589b428c5285ff8dce8fd658018ea60f8140",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "1311e449b2c546e6b1ad11ac7da72f90486b6978d11aba60c93dae8382ceff1a",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2866,
+      "selected_token_index": 2865,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher01/decision_0005",
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "target_action": "PLACE_SETTING spoon_1",
+      "target_index": 5,
+      "feature_file": "feature_000004.npy",
+      "feature_sha256": "e4c918032995f1b8ce2c3837d5360e599806498e945cbaa0e2b398c8090efadf",
+      "metadata_sha256": "f2a8f4b231a337e18c3fd4464d3f28d671e2968a74635edf38939ecf23ba01b5",
+      "own_ack_prefix_sha256": "7dfc4673d4d5db23701d0ab42d55852e4d5d51e1f118e79863c3fc6d8e7f0387",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "f0ff49a3a84e1344ad19c527923866b7449f609904c8b1c6e3cf1fffdc0a4f85",
+            "tick": 219
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "39ad35c4fbaf532584b7cbeaa8852737a7a269bb2cfd454901d51766905f9a0d",
+            "tick": 219
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "93769d9fcb554ccefa926e0ab0c6b76a2337c139b6ca8563ded00023846d8487",
+            "tick": 219
+          }
+        ],
+        "public_text_sha256": "d893b25d7eca9c72deaf0305682d441b665db0ccc26038824b73df0a0bbb740c",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 219,
+        "frame_id": 220,
+        "ack_id": 62,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "7dfc4673d4d5db23701d0ab42d55852e4d5d51e1f118e79863c3fc6d8e7f0387",
+          "prefix_count": 5,
+          "selected_count": 5,
+          "event_prefix_ack_id": 62,
+          "capture_tick": 219,
+          "capture_frame_id": 220,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "f0ff49a3a84e1344ad19c527923866b7449f609904c8b1c6e3cf1fffdc0a4f85",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "39ad35c4fbaf532584b7cbeaa8852737a7a269bb2cfd454901d51766905f9a0d",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "93769d9fcb554ccefa926e0ab0c6b76a2337c139b6ca8563ded00023846d8487",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2925,
+      "selected_token_index": 2924,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher01/decision_0006",
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "target_action": "PLACE_SETTING spoon_2",
+      "target_index": 6,
+      "feature_file": "feature_000005.npy",
+      "feature_sha256": "13659c4c73bd31b04177448d75a26c97bcf27f3cd8bb5c166b0ba548dfda5a61",
+      "metadata_sha256": "001951e4e7d54474c0e4a8c51a83c8396ac718dea6074f7550ae4fee41507dd6",
+      "own_ack_prefix_sha256": "dc25b5b3d150c4920ec61ff3e1b847984b43176edf335240ebb4476b3e9cc81d",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "9d51e8deee8404b8654c8e10aeb71c69836a336910980e7fae2deea4e05e3e1c",
+            "tick": 369
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "0bb0b12e855245a2c2e421eb71577f2de98765aa5a9cd04fc50bde1e3685e093",
+            "tick": 369
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "a5505305cbc8372d8c44db2388057901874e494c599092d3673d91b032273b2c",
+            "tick": 369
+          }
+        ],
+        "public_text_sha256": "367a068e0b218be49cafa965b7b6e67c378af2de24d0db77b89b9d95c883dc77",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 369,
+        "frame_id": 370,
+        "ack_id": 105,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "dc25b5b3d150c4920ec61ff3e1b847984b43176edf335240ebb4476b3e9cc81d",
+          "prefix_count": 6,
+          "selected_count": 6,
+          "event_prefix_ack_id": 105,
+          "capture_tick": 369,
+          "capture_frame_id": 370,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "9d51e8deee8404b8654c8e10aeb71c69836a336910980e7fae2deea4e05e3e1c",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "0bb0b12e855245a2c2e421eb71577f2de98765aa5a9cd04fc50bde1e3685e093",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "a5505305cbc8372d8c44db2388057901874e494c599092d3673d91b032273b2c",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2984,
+      "selected_token_index": 2983,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher01/decision_0007",
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "target_action": "PLACE_SETTING napkin_1",
+      "target_index": 7,
+      "feature_file": "feature_000006.npy",
+      "feature_sha256": "1eb7d30ea8ce8049c9886e0fc70ad6a4d5b92cb64f7fae68f600dc8f25408365",
+      "metadata_sha256": "640004db78972dcbb5d6ba4a82c9cacf0d752fce26fcfe431bc6930ec8ed71bf",
+      "own_ack_prefix_sha256": "9e6938c8b6c65b26ffb9d835118a2e5beac8502ed654867ac89e8491420e9e9e",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "a0197881df66afcbfd4f3862aff4d7e19d101029133b02e797deecc22d95ec4b",
+            "tick": 515
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "369860f1048140d7833b05c47d1af413d622e9980ef2255ede87236700a31d16",
+            "tick": 515
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "72c0e5eb18cda5e1b6afa72616413f563dec622b9b64a2173602ac52ae412b9b",
+            "tick": 515
+          }
+        ],
+        "public_text_sha256": "cbbe26e7e04ed63db737d3101f76a125537a9050c6c0b4bd193deedefc341f31",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 515,
+        "frame_id": 516,
+        "ack_id": 139,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "9e6938c8b6c65b26ffb9d835118a2e5beac8502ed654867ac89e8491420e9e9e",
+          "prefix_count": 7,
+          "selected_count": 7,
+          "event_prefix_ack_id": 139,
+          "capture_tick": 515,
+          "capture_frame_id": 516,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "a0197881df66afcbfd4f3862aff4d7e19d101029133b02e797deecc22d95ec4b",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "369860f1048140d7833b05c47d1af413d622e9980ef2255ede87236700a31d16",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "72c0e5eb18cda5e1b6afa72616413f563dec622b9b64a2173602ac52ae412b9b",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 3043,
+      "selected_token_index": 3042,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher01/decision_0008",
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "target_action": "SERVE_POT",
+      "target_index": 10,
+      "feature_file": "feature_000007.npy",
+      "feature_sha256": "806aff0b59d96ec6876e502196303a18447dddcc8b9545d665be2ef595915fda",
+      "metadata_sha256": "79befaf35d05cbe0ea50a85ad646c98c78c69bcf8d596c2cfd1cd75b1261759d",
+      "own_ack_prefix_sha256": "c5eceb97ab715ad408a439f4d7b85ea8459a7d0773f42de87d6e5706124eaa14",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "f81f2aefa2e70c583e1b71c348a1a5c74d454041feed21f54268666616005b8c",
+            "tick": 669
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "fefab28cc6386d2da3fd646eeaf7b18ecc5cf581f64084565c869e02d957c417",
+            "tick": 669
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "005478f745b255b4b00d019ffe52bdbd256eba3f9fd9d589d37159f563fd6c18",
+            "tick": 669
+          }
+        ],
+        "public_text_sha256": "332e4ce9a0cc2229c54e3f6310a874f641c1ce210ce9f3bd2b4b3b0430016a7b",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 669,
+        "frame_id": 670,
+        "ack_id": 171,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "c5eceb97ab715ad408a439f4d7b85ea8459a7d0773f42de87d6e5706124eaa14",
+          "prefix_count": 8,
+          "selected_count": 8,
+          "event_prefix_ack_id": 171,
+          "capture_tick": 669,
+          "capture_frame_id": 670,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "f81f2aefa2e70c583e1b71c348a1a5c74d454041feed21f54268666616005b8c",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "fefab28cc6386d2da3fd646eeaf7b18ecc5cf581f64084565c869e02d957c417",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "005478f745b255b4b00d019ffe52bdbd256eba3f9fd9d589d37159f563fd6c18",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 3103,
+      "selected_token_index": 3102,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher02/decision_0000",
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "target_action": "SUPPLY_INGREDIENT tomato_a",
+      "target_index": 0,
+      "feature_file": "feature_000008.npy",
+      "feature_sha256": "37cd59ce03b2b36a95aad1689e99d6ac2527fbfd164caad8f7d69b74e61fc8e3",
+      "metadata_sha256": "af334da40adda2c97d9739c31ea2a0ffe17d3b8403618aa8c99fd689bab97268",
+      "own_ack_prefix_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "7a5b976ae7d307311d4f7fb7fcbd212930e68113d293a168ae2e170f85a058c8",
+            "tick": 0
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "94804010b410c20474075dcb650b62bcc9c97a458775b59c3f468b2c71db7e6a",
+            "tick": 0
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "7031ef7fa70dfa90fdb1f962301bb85cdc590fedee3737db291e95ba1a60ff02",
+            "tick": 0
+          }
+        ],
+        "public_text_sha256": "e43d9ad9818f5f1b7f1b70677b6aa2ddcac8e79d5e7bb1214eb861024f10ed47",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 0,
+        "frame_id": 1,
+        "ack_id": 1,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "prefix_count": 0,
+          "selected_count": 0,
+          "event_prefix_ack_id": 1,
+          "capture_tick": 0,
+          "capture_frame_id": 1,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "7a5b976ae7d307311d4f7fb7fcbd212930e68113d293a168ae2e170f85a058c8",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "94804010b410c20474075dcb650b62bcc9c97a458775b59c3f468b2c71db7e6a",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "7031ef7fa70dfa90fdb1f962301bb85cdc590fedee3737db291e95ba1a60ff02",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2637,
+      "selected_token_index": 2636,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher02/decision_0002",
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "target_action": "SUPPLY_INGREDIENT tomato_b",
+      "target_index": 1,
+      "feature_file": "feature_000009.npy",
+      "feature_sha256": "9503690625109b21f591ad5ee9f769f33dc4c36ba58c81104e92b102133a73f4",
+      "metadata_sha256": "7dbe15e7e19dcb1f7eebcabd5993e2efbd7ff959352f9154ba8a34ec566451c8",
+      "own_ack_prefix_sha256": "b26bdfaac26ffa17acb2c4cb1419f649051fe5167e7253d566850484346e7557",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "f90f4afd7c0d99c85b25739d6ad1d7eb77924e8d085989f0908f3bbee9e8ad5a",
+            "tick": 44
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "bba453ef139246c2a0b34c48a8be8a352c6e58544e01ce00c2da40a91d000b5a",
+            "tick": 44
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "f3f17bbfee083352c1fb34a6caa968225fae152216500544d064e7dc51442f2a",
+            "tick": 44
+          }
+        ],
+        "public_text_sha256": "2cc54ce066992ede8229c3f3d6c20748d90f181865442df226a39b4a39313037",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 44,
+        "frame_id": 45,
+        "ack_id": 20,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "b26bdfaac26ffa17acb2c4cb1419f649051fe5167e7253d566850484346e7557",
+          "prefix_count": 2,
+          "selected_count": 2,
+          "event_prefix_ack_id": 20,
+          "capture_tick": 44,
+          "capture_frame_id": 45,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "f90f4afd7c0d99c85b25739d6ad1d7eb77924e8d085989f0908f3bbee9e8ad5a",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "bba453ef139246c2a0b34c48a8be8a352c6e58544e01ce00c2da40a91d000b5a",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "f3f17bbfee083352c1fb34a6caa968225fae152216500544d064e7dc51442f2a",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2750,
+      "selected_token_index": 2749,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher02/decision_0003",
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "target_action": "SUPPLY_INGREDIENT potato",
+      "target_index": 2,
+      "feature_file": "feature_000010.npy",
+      "feature_sha256": "6f002fb4afe7a858dd42e01f9a96b7cd7d7aeafbf9d25e8ad20aa5cc02df7aaa",
+      "metadata_sha256": "a5c5da245f0c3210ea2f5bad3704f9db352b0fb9c3eda43e51b32ee617b5d964",
+      "own_ack_prefix_sha256": "7c3154c5c1362c71f95263f645cdad653c378af51bfd1be6eb12523c3fa80603",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "7b2f11f778fbe51e52d80df955f69e4b78e6ef00da697291bc38ce2d9705dbf5",
+            "tick": 88
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "faa9ddcb10bc699e3dac211636a359c9bccc649e8a7cbe9b31b5d7131143d282",
+            "tick": 88
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "13e22789eac64ab8a9577601d834169f98335850d9d657b92459c17e54e1c123",
+            "tick": 88
+          }
+        ],
+        "public_text_sha256": "c4b6e47f1b6f4ef25a73114ccd47988ef9d938a2983a46ad203122e9b9c331c8",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 88,
+        "frame_id": 89,
+        "ack_id": 31,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "7c3154c5c1362c71f95263f645cdad653c378af51bfd1be6eb12523c3fa80603",
+          "prefix_count": 3,
+          "selected_count": 3,
+          "event_prefix_ack_id": 31,
+          "capture_tick": 88,
+          "capture_frame_id": 89,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "7b2f11f778fbe51e52d80df955f69e4b78e6ef00da697291bc38ce2d9705dbf5",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "faa9ddcb10bc699e3dac211636a359c9bccc649e8a7cbe9b31b5d7131143d282",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "13e22789eac64ab8a9577601d834169f98335850d9d657b92459c17e54e1c123",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2808,
+      "selected_token_index": 2807,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher02/decision_0004",
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "target_action": "PLACE_SETTING plate_2",
+      "target_index": 4,
+      "feature_file": "feature_000011.npy",
+      "feature_sha256": "5d88ba12b99e44b86a32fcf6e40e6c27cb66af4e8b6644040a6b7383e4064889",
+      "metadata_sha256": "136514967eda5d62f16e80650e0ef47e52c08f1eec547ffb0f7534e5e71e59e0",
+      "own_ack_prefix_sha256": "b47975d44f4b0b17bbf9b2ebf8ee8da73fa4ab0176e7d2b9b45cccdffcbfa2d3",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "875a0e8c081de0f188ae23df3b4829b1f0171a914849d8778096ddb7aaa3fdf7",
+            "tick": 132
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "f796ea769cd4a64d028f774d5871589b428c5285ff8dce8fd658018ea60f8140",
+            "tick": 132
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "1311e449b2c546e6b1ad11ac7da72f90486b6978d11aba60c93dae8382ceff1a",
+            "tick": 132
+          }
+        ],
+        "public_text_sha256": "19acb8391be534532e96f6cfb4bb7cc94459a5c0c0ff911780365266007bd877",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 132,
+        "frame_id": 133,
+        "ack_id": 45,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "b47975d44f4b0b17bbf9b2ebf8ee8da73fa4ab0176e7d2b9b45cccdffcbfa2d3",
+          "prefix_count": 4,
+          "selected_count": 4,
+          "event_prefix_ack_id": 45,
+          "capture_tick": 132,
+          "capture_frame_id": 133,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "875a0e8c081de0f188ae23df3b4829b1f0171a914849d8778096ddb7aaa3fdf7",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "f796ea769cd4a64d028f774d5871589b428c5285ff8dce8fd658018ea60f8140",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "1311e449b2c546e6b1ad11ac7da72f90486b6978d11aba60c93dae8382ceff1a",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2866,
+      "selected_token_index": 2865,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher02/decision_0005",
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "target_action": "PLACE_SETTING spoon_1",
+      "target_index": 5,
+      "feature_file": "feature_000012.npy",
+      "feature_sha256": "242a1be8897bbaa32ef61b028de1ae384b3bbbfcca25182805fbb62bd27b811c",
+      "metadata_sha256": "df3b665c1bf1dc7ef262d1bd0c1859752e5006f69391fa88ba41a46ceb870fb3",
+      "own_ack_prefix_sha256": "7dfc4673d4d5db23701d0ab42d55852e4d5d51e1f118e79863c3fc6d8e7f0387",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "7d8b58249eb3cbf3a807f36be0ff4cbfbc3e4658e75cff21598125d93769d021",
+            "tick": 219
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "c84162e5a1e0de38ab7e8dd45b2ba0c892e6e9948432c9d4b5c9c13e89d497e4",
+            "tick": 219
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "93769d9fcb554ccefa926e0ab0c6b76a2337c139b6ca8563ded00023846d8487",
+            "tick": 219
+          }
+        ],
+        "public_text_sha256": "d893b25d7eca9c72deaf0305682d441b665db0ccc26038824b73df0a0bbb740c",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 219,
+        "frame_id": 220,
+        "ack_id": 62,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "7dfc4673d4d5db23701d0ab42d55852e4d5d51e1f118e79863c3fc6d8e7f0387",
+          "prefix_count": 5,
+          "selected_count": 5,
+          "event_prefix_ack_id": 62,
+          "capture_tick": 219,
+          "capture_frame_id": 220,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "7d8b58249eb3cbf3a807f36be0ff4cbfbc3e4658e75cff21598125d93769d021",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "c84162e5a1e0de38ab7e8dd45b2ba0c892e6e9948432c9d4b5c9c13e89d497e4",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "93769d9fcb554ccefa926e0ab0c6b76a2337c139b6ca8563ded00023846d8487",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2925,
+      "selected_token_index": 2924,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher02/decision_0006",
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "target_action": "PLACE_SETTING spoon_2",
+      "target_index": 6,
+      "feature_file": "feature_000013.npy",
+      "feature_sha256": "9982a764908dc05fd6a8a02c5979f99e09b4167038108e1d10c29c4727ac8461",
+      "metadata_sha256": "b00efe114f022b71c498f773bc6b82f9a0f725d8a740525b035ac519aee1f0c0",
+      "own_ack_prefix_sha256": "dc25b5b3d150c4920ec61ff3e1b847984b43176edf335240ebb4476b3e9cc81d",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "df278cb428a2d692cfeb1b2cb153f50c32688b50a55eb1f2c64e934c6e31ea72",
+            "tick": 369
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "27d8ffff5b9ad59c0da93f1b996d41ed5a2b27b08e16a30627960f18d85f77b2",
+            "tick": 369
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "a5505305cbc8372d8c44db2388057901874e494c599092d3673d91b032273b2c",
+            "tick": 369
+          }
+        ],
+        "public_text_sha256": "367a068e0b218be49cafa965b7b6e67c378af2de24d0db77b89b9d95c883dc77",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 369,
+        "frame_id": 370,
+        "ack_id": 91,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "dc25b5b3d150c4920ec61ff3e1b847984b43176edf335240ebb4476b3e9cc81d",
+          "prefix_count": 6,
+          "selected_count": 6,
+          "event_prefix_ack_id": 91,
+          "capture_tick": 369,
+          "capture_frame_id": 370,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "df278cb428a2d692cfeb1b2cb153f50c32688b50a55eb1f2c64e934c6e31ea72",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "27d8ffff5b9ad59c0da93f1b996d41ed5a2b27b08e16a30627960f18d85f77b2",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "a5505305cbc8372d8c44db2388057901874e494c599092d3673d91b032273b2c",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 2984,
+      "selected_token_index": 2983,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher02/decision_0007",
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "target_action": "PLACE_SETTING napkin_1",
+      "target_index": 7,
+      "feature_file": "feature_000014.npy",
+      "feature_sha256": "6b03e4f2e442bae8895ec8de74e00fe34189e58403a2bdb4397c3465df2d2f7c",
+      "metadata_sha256": "52b1c88f95d998bce49c5d3288701ff8a3ea45b5f15aac7ed085782cf9169efb",
+      "own_ack_prefix_sha256": "9e6938c8b6c65b26ffb9d835118a2e5beac8502ed654867ac89e8491420e9e9e",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "ec63c7674a468a94c828c556c0b0c7881cdd2a79f9a3eb59cdbc93487372d240",
+            "tick": 515
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "d3bb3bc6f4675f0f52ced79e670109dd911f01387485c6c96dbcf03f461c4139",
+            "tick": 515
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "72c0e5eb18cda5e1b6afa72616413f563dec622b9b64a2173602ac52ae412b9b",
+            "tick": 515
+          }
+        ],
+        "public_text_sha256": "cbbe26e7e04ed63db737d3101f76a125537a9050c6c0b4bd193deedefc341f31",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 515,
+        "frame_id": 516,
+        "ack_id": 139,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "9e6938c8b6c65b26ffb9d835118a2e5beac8502ed654867ac89e8491420e9e9e",
+          "prefix_count": 7,
+          "selected_count": 7,
+          "event_prefix_ack_id": 139,
+          "capture_tick": 515,
+          "capture_frame_id": 516,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "ec63c7674a468a94c828c556c0b0c7881cdd2a79f9a3eb59cdbc93487372d240",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "d3bb3bc6f4675f0f52ced79e670109dd911f01387485c6c96dbcf03f461c4139",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "72c0e5eb18cda5e1b6afa72616413f563dec622b9b64a2173602ac52ae412b9b",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 3043,
+      "selected_token_index": 3042,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    },
+    {
+      "sample_id": "teacher02/decision_0008",
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "target_action": "SERVE_POT",
+      "target_index": 10,
+      "feature_file": "feature_000015.npy",
+      "feature_sha256": "46bcd7e98b039a89f36a2bfd627c7f482eaa4e7960d95f6dd39eaf790b774802",
+      "metadata_sha256": "80ead341ae9f5f51fd8c280d4017d797d8264df13f61c6933632e62d19586944",
+      "own_ack_prefix_sha256": "c5eceb97ab715ad408a439f4d7b85ea8459a7d0773f42de87d6e5706124eaa14",
+      "public_input": {
+        "model_images": [
+          {
+            "view": "bird",
+            "path": "model_bird.png",
+            "sha256": "ae9a4620c92a2913f5e9b65be8be1513dc36d660dbb422b23395310ab9ae4105",
+            "tick": 669
+          },
+          {
+            "view": "human",
+            "path": "human.png",
+            "sha256": "0372601868817a3747600e315ce6088c389e47e87a8696789691d079ab8042d7",
+            "tick": 669
+          },
+          {
+            "view": "robot",
+            "path": "robot.png",
+            "sha256": "005478f745b255b4b00d019ffe52bdbd256eba3f9fd9d589d37159f563fd6c18",
+            "tick": 669
+          }
+        ],
+        "public_text_sha256": "332e4ce9a0cc2229c54e3f6310a874f641c1ce210ce9f3bd2b4b3b0430016a7b",
+        "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+        "protocol_version": "v3",
+        "static_action_count": 12,
+        "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+        "privileged_current_state": false,
+        "tick": 669,
+        "frame_id": 670,
+        "ack_id": 171,
+        "own_ack_boundary": {
+          "schema": "dinner_own_ack_boundary_v1",
+          "path": "own_ack_prefix.json",
+          "sha256": "c5eceb97ab715ad408a439f4d7b85ea8459a7d0773f42de87d6e5706124eaa14",
+          "prefix_count": 8,
+          "selected_count": 8,
+          "event_prefix_ack_id": 171,
+          "capture_tick": 669,
+          "capture_frame_id": 670,
+          "prefix_frozen_before_capture": true,
+          "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+        }
+      },
+      "images": [
+        {
+          "sha256": "ae9a4620c92a2913f5e9b65be8be1513dc36d660dbb422b23395310ab9ae4105",
+          "size": [
+            1200,
+            800
+          ]
+        },
+        {
+          "sha256": "0372601868817a3747600e315ce6088c389e47e87a8696789691d079ab8042d7",
+          "size": [
+            776,
+            400
+          ]
+        },
+        {
+          "sha256": "005478f745b255b4b00d019ffe52bdbd256eba3f9fd9d589d37159f563fd6c18",
+          "size": [
+            776,
+            400
+          ]
+        }
+      ],
+      "hidden_dim": 5120,
+      "prompt_tokens": 3103,
+      "selected_token_index": 3102,
+      "selected_token_id": 271,
+      "image_grid_thw": [
+        [
+          1,
+          50,
+          76
+        ],
+        [
+          1,
+          24,
+          48
+        ],
+        [
+          1,
+          24,
+          48
+        ]
+      ],
+      "forward_options": {
+        "output_hidden_states": true,
+        "use_cache": false,
+        "return_dict": true,
+        "logits_to_keep": 1
+      },
+      "gradient_enabled": false,
+      "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+      "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+    }
+  ],
+  "actual_forward_calls": 16,
+  "backbone_training": false,
+  "trainable_backbone_parameters": 0,
+  "optimizer_steps": 0,
+  "labels_passed_to_backbone": false,
+  "private_policy_passed_to_backbone": false,
+  "torch_version": "2.7.1+cu128",
+  "transformers_version": "5.5.4",
+  "model_class": "Qwen3_5ForConditionalGeneration",
+  "processor_class": "Qwen3VLProcessor",
+  "dtype": "bfloat16",
+  "attention_implementation": "sdpa",
+  "min_pixels": 65536,
+  "max_pixels": 1048576
+}

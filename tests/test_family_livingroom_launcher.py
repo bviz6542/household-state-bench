@@ -104,6 +104,38 @@ class LauncherBoundary(unittest.TestCase):
             self.assertEqual(launcher.validate(path,launcher.sha(path))['schema'],plan['schema'])
         finally:launcher.SHARED=old
 
+    def test_r17_one_saved_low_fixture_is_private_and_cannot_be_full_or_old_probe(self):
+        shared,_,path,plan=self.fixture();old=launcher.SHARED;launcher.SHARED=shared
+        identity=[[float(r==c) for c in range(4)] for r in range(4)]
+        pins={p:'a'*64 for p in ('scripts/run_family_livingroom_reference.py','src/household_state_bench/native_family_livingroom.py',
+            'src/household_state_bench/native_family_livingroom_putdown.py','src/household_state_bench/native_family_reference.py')}
+        fixture=dict(fixture_id='SAVED_R16_LOW_TOILETRY',key='toiletry_bag',destination='bag_waiting_slot',
+            faced_state=dict(joints=[0.,0.,0.,1.]*54,offset=identity,base=identity),attachment=identity,target_object_transform=identity,
+            joint_groups=[dict(link_id=i,name='joint_'+str(i),start=i*4,count=4) for i in range(54)],
+            provenance=dict(raw_path='saved/human_table_putdown.jsonl',raw_sha256='b'*64,record_line_1based=1,source_plan_sha256='c'*64,source_sha256=pins))
+        try:
+            plan.update(mode='visual_pose_probe',probe_selection='LOW_WAITING_BAG_ONLY',execution_scope='LOW_WAITING_BAG_PREREQUISITE_ONLY',
+                fixture_count=1,max_seconds=15.,held_fixture=fixture)
+            path.write_text(json.dumps(plan))
+            self.assertEqual(launcher.validate(path,launcher.sha(path),False,False,True)['held_fixture'],fixture)
+            for flags in [(False,False,False),(True,False,False),(False,True,False),(False,True,True)]:
+                with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path),*flags)
+            for field,value in [('fixture_count',3),('fixture_count',True),('max_seconds',15.1),('max_seconds',True)]:
+                previous=plan[field];plan[field]=value;path.write_text(json.dumps(plan))
+                with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path),False,False,True)
+                plan[field]=previous
+            for mutate in [lambda f:f['faced_state']['joints'].pop(),lambda f:f['attachment'][0].__setitem__(0,float('nan')),
+                    lambda f:f['joint_groups'][1].__setitem__('start',0),
+                    lambda f:f['provenance'].__setitem__('record_line_1based',0),lambda f:f.__setitem__('key','suitcase')]:
+                bad=json.loads(json.dumps(fixture));mutate(bad);plan['held_fixture']=bad;path.write_text(json.dumps(plan))
+                with self.assertRaises(ValueError):launcher.validate(path,launcher.sha(path),False,False,True)
+            plan.update(mode='scripted_reference',max_seconds=1200.,held_fixture=fixture)
+            plan.pop('probe_selection');path.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError,'belongs only'):launcher.validate(path,launcher.sha(path))
+            self.assertFalse(Path(plan['output']).exists())
+            self.assertFalse((shared/'outputs/operator_records/family_seeds').exists())
+        finally:launcher.SHARED=old
+
     def test_r16_held_selection_needs_dedicated_flag_three_cases_and_short_scope(self):
         shared,_,path,plan=self.fixture();old=launcher.SHARED;launcher.SHARED=shared
         try:

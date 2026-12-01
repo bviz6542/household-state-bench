@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -31,8 +32,53 @@ def publish(path, value):
     os.replace(str(temp), str(path))
 
 
-def validate(plan_path, expected, visual_pose_probe_only=False, held_table_placement_probe_only=False):
-    if visual_pose_probe_only and held_table_placement_probe_only:
+def validate_low_fixture(fixture):
+    """One private saved-state literal; shape checks confer no native authority."""
+    required={'fixture_id','key','destination','faced_state','joint_groups','attachment','target_object_transform','provenance'}
+    if not isinstance(fixture,dict) or set(fixture)!=required:
+        raise ValueError('Pin the exact saved low-waiting fixture schema')
+    if (fixture['fixture_id']!='SAVED_R16_LOW_TOILETRY' or fixture['key']!='toiletry_bag'
+            or fixture['destination']!='bag_waiting_slot'):
+        raise ValueError('Only the saved R16 low toiletry fixture is authorized')
+    state=fixture['faced_state']
+    if not isinstance(state,dict) or set(state)!={'joints','offset','base'}:
+        raise ValueError('Exact actual faced J/O/B required')
+    numeric=lambda value:type(value) in (int,float) and math.isfinite(value)
+    if not isinstance(state['joints'],list) or len(state['joints'])!=216 or not all(numeric(v) for v in state['joints']):
+        raise ValueError('Exact finite54 native joint quaternions required')
+    groups=fixture['joint_groups']
+    if not isinstance(groups,list) or len(groups)!=54:
+        raise ValueError('Pin exact54 native joint group descriptors')
+    for index,group in enumerate(groups):
+        if (not isinstance(group,dict) or set(group)!={'link_id','name','start','count'}
+                or type(group['link_id']) is not int or group['link_id']<0
+                or not isinstance(group['name'],str) or not group['name']
+                or type(group['start']) is not int or group['start']!=index*4
+                or type(group['count']) is not int or group['count']!=4):
+            raise ValueError('Saved native joint order/group shape differs')
+    if len({g['link_id'] for g in groups})!=54 or len({g['name'] for g in groups})!=54:
+        raise ValueError('Native joint group identities must be unique')
+    for matrix in (state['offset'],state['base'],fixture['attachment'],fixture['target_object_transform']):
+        if not isinstance(matrix,list) or len(matrix)!=4 or any(not isinstance(row,list) or len(row)!=4 or not all(numeric(v) for v in row) for row in matrix):
+            raise ValueError('Finite literal4x4 native transforms required')
+    provenance=fixture['provenance']
+    if not isinstance(provenance,dict) or set(provenance)!={'raw_path','raw_sha256','record_line_1based','source_plan_sha256','source_sha256'}:
+        raise ValueError('Pin raw record, source plan and four-source provenance')
+    bindings={'scripts/run_family_livingroom_reference.py','src/household_state_bench/native_family_livingroom.py',
+        'src/household_state_bench/native_family_livingroom_putdown.py','src/household_state_bench/native_family_reference.py'}
+    pins=provenance['source_sha256']
+    if not isinstance(pins,dict) or set(pins)!=bindings:
+        raise ValueError('Saved source provenance must bind exactfour sources')
+    hashes=[provenance['raw_sha256'],provenance['source_plan_sha256']]+list(pins.values())
+    if any(not isinstance(value,str) or len(value)!=64 or any(c not in '0123456789abcdef' for c in value) for value in hashes):
+        raise ValueError('Saved provenance requires SHA256 bytes')
+    if (type(provenance['record_line_1based']) is not int or provenance['record_line_1based']<1
+            or not isinstance(provenance['raw_path'],str) or not provenance['raw_path']):
+        raise ValueError('Saved source raw record path/line required')
+
+
+def validate(plan_path, expected, visual_pose_probe_only=False, held_table_placement_probe_only=False, low_waiting_bag_probe_only=False):
+    if sum(bool(value) for value in (visual_pose_probe_only,held_table_placement_probe_only,low_waiting_bag_probe_only))>1:
         raise ValueError('Choose exactly one explicit probe selection')
     plan_path = Path(plan_path)
     if sha(plan_path) != expected:
@@ -40,7 +86,7 @@ def validate(plan_path, expected, visual_pose_probe_only=False, held_table_place
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
     if plan['schema'] != 'family_livingroom_reference_prospective_v9' or plan['status'] != 'FROZEN_PROSPECTIVE':
         raise ValueError('A new frozen R9 living-room prospective plan is required; preserve old runs')
-    wanted_mode = 'visual_pose_probe' if visual_pose_probe_only or held_table_placement_probe_only else 'scripted_reference'
+    wanted_mode = 'visual_pose_probe' if visual_pose_probe_only or held_table_placement_probe_only or low_waiting_bag_probe_only else 'scripted_reference'
     if plan['mode'] != wanted_mode or plan['model_calls'] != 0 or plan['training'] is not False:
         raise ValueError('This launcher is a native reference only; no model or training')
     root = Path(plan['repo']).resolve()
@@ -64,7 +110,16 @@ def validate(plan_path, expected, visual_pose_probe_only=False, held_table_place
         raise ValueError('Frozen R9 timing profile/physical GPU differ')
     if type(plan['seed']) is not int or plan['seed'] < 0:
         raise ValueError('Invalid fresh seed')
-    if held_table_placement_probe_only:
+    if low_waiting_bag_probe_only:
+        if (plan.get('probe_selection')!='LOW_WAITING_BAG_ONLY'
+                or plan.get('execution_scope')!='LOW_WAITING_BAG_PREREQUISITE_ONLY'
+                or type(plan.get('fixture_count')) is not int or plan['fixture_count']!=1
+                or type(plan['max_seconds']) not in (int,float) or not 0<plan['max_seconds']<=15):
+            raise ValueError('Low waiting probe requires exactlyone saved fixture and at most15 native seconds')
+        validate_low_fixture(plan.get('held_fixture'))
+    elif 'held_fixture' in plan:
+        raise ValueError('Saved fixture belongs only to its dedicated low-waiting probe')
+    elif held_table_placement_probe_only:
         if (plan.get('probe_selection') != 'HELD_TABLE_PLACEMENT_ONLY'
                 or plan.get('execution_scope') != 'HELD_TABLE_PLACEMENT_PREREQUISITE_ONLY'
                 or plan.get('fixture_count') != 3 or type(plan['max_seconds']) not in (int,float)
@@ -143,7 +198,9 @@ def execute(plan, plan_sha):
         driver = LivingroomReference(world, plan['private_policy'], plan['max_seconds'])
         try:
             if plan['mode'] == 'visual_pose_probe':
-                if plan.get('probe_selection') == 'HELD_TABLE_PLACEMENT_ONLY':
+                if plan.get('probe_selection') == 'LOW_WAITING_BAG_ONLY':
+                    driver.run_low_waiting_bag_probe(plan['held_fixture'])
+                elif plan.get('probe_selection') == 'HELD_TABLE_PLACEMENT_ONLY':
                     driver.run_held_table_placement_probe()
                 else:
                     driver.run_visual_pose_probe()
@@ -194,8 +251,10 @@ def main():
                         help='Require a separate frozen geometry/motion probe; no task-success claim')
     probes.add_argument('--held-table-placement-probe-only', action='store_true',
                         help='Require exactly three short held-placement fixtures; no task-success claim')
+    probes.add_argument('--low-waiting-bag-probe-only', action='store_true',
+                        help='Require one literal saved low-waiting fixture; no task-success claim')
     args = parser.parse_args()
-    plan = validate(args.plan, args.plan_sha, args.visual_pose_probe_only, args.held_table_placement_probe_only)
+    plan = validate(args.plan, args.plan_sha, args.visual_pose_probe_only, args.held_table_placement_probe_only, args.low_waiting_bag_probe_only)
     if not args.execute:
         print(json.dumps(dict(status='CPU_PLAN_VERIFIED_NO_EXECUTION', seed=plan['seed'])))
         return

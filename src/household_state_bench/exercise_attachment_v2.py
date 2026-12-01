@@ -1,9 +1,109 @@
 """Task-local measured robot BODY attachment; permits unrelated human work. No force-contact claim."""
 import copy
+import hashlib
+import inspect
+import json
 import math
+import marshal
+from pathlib import Path
+import struct
+import sys
+import types
 from .exercise_operational_prerequisite_v1 import require, proper, pose_within, matrix_error, BUDGET
+from .exercise_operational_prerequisite_v1 import InstalledManagers, compiled_class, GRASP_SHA, AGENTS_SHA, KRM_SHA, METHODS
 from .geometry_inspection import multiply,transform
 from .native_mesh_frames import rigid_inverse
+
+
+def code_semantics(code):
+    """Complete CodeType content, independent of marshal's intern/ref encoding.
+
+    This is code-object equivalence, not permission to execute arbitrary code.
+    Installed module bytes, filename, class/method/global identities are checked
+    separately. Line/exception tables stay exact within the actual interpreter.
+    """
+    require(type(code) is types.CodeType, 'Actual CodeType required')
+    def constant(value):
+        if value is None: return {'type':'None'}
+        if value is Ellipsis: return {'type':'Ellipsis'}
+        if type(value) in (bool, int, str): return {'type':type(value).__name__, 'value':value}
+        if type(value) is bytes: return {'type':'bytes', 'hex':value.hex()}
+        if type(value) is float: return {'type':'float64', 'bits':struct.pack('>d', value).hex()}
+        if type(value) is complex:
+            return {'type':'complex', 'real':constant(value.real), 'imag':constant(value.imag)}
+        if type(value) is tuple: return {'type':'tuple', 'values':[constant(v) for v in value]}
+        if type(value) is frozenset:
+            values=[constant(v) for v in value]
+            return {'type':'frozenset', 'values':sorted(values, key=lambda v:json.dumps(v,sort_keys=True))}
+        if type(value) is types.CodeType: return {'type':'code', 'value':code_semantics(value)}
+        raise TypeError('Unsupported immutable code constant: '+type(value).__name__)
+    result={name:getattr(code,name) for name in (
+        'co_argcount','co_kwonlyargcount','co_nlocals','co_stacksize','co_flags',
+        'co_firstlineno','co_name')}
+    for name in ('co_posonlyargcount','co_qualname'):
+        if hasattr(code,name): result[name]=getattr(code,name)
+    result['co_filename']=str(Path(code.co_filename).resolve())
+    for name in ('co_code','co_lnotab','co_linetable','co_exceptiontable'):
+        if hasattr(code,name): result[name]=getattr(code,name).hex()
+    for name in ('co_names','co_varnames','co_freevars','co_cellvars'):
+        result[name]=list(getattr(code,name))
+    result['co_consts']=[constant(value) for value in code.co_consts]
+    return result
+
+
+def compare_code_objects(actual, expected):
+    a,b=code_semantics(actual),code_semantics(expected)
+    differences={name:{'actual':a.get(name),'expected':b.get(name)}
+                 for name in sorted(set(a)|set(b)) if a.get(name)!=b.get(name)}
+    def digest(value):
+        return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    return dict(equivalent=not differences, actual=a, expected=b, differences=differences,
+        actual_filename_raw=actual.co_filename, expected_filename_raw=expected.co_filename,
+        actual_semantic_sha256=digest(a), expected_semantic_sha256=digest(b),
+        actual_marshal_sha256=hashlib.sha256(marshal.dumps(actual)).hexdigest(),
+        expected_marshal_sha256=hashlib.sha256(marshal.dumps(expected)).hexdigest(),
+        marshal_bytes_are_diagnostic_only=True)
+
+
+class InstalledManagersV2(InstalledManagers):
+    """Task-scoped semantic code binding; old6415 source remains frozen."""
+    def __init__(self, grasp_link, agents_link, krm_link, diagnostic_path=None):
+        import habitat.tasks.rearrange.rearrange_grasp_manager as gm
+        import habitat.tasks.rearrange.articulated_agent_manager as am
+        import habitat.sims.habitat_simulator.kinematic_relationship_manager as km
+        self.gm,self.am,self.km=gm,am,km
+        self.classes=(gm.RearrangeGraspManager,am.ArticulatedAgentManager,am.ArticulatedAgentData,
+                      km.KinematicRelationshipManager,km.RelationshipGraph)
+        self.methods=[]
+        self.report=dict(scope='TASK_SCOPED_CODE_SEMANTICS_V2_NO_ENV',modules=[],
+                         FRAME_BOUND=False,anchor_ready=False,native_ready=False)
+        def preserve():
+            if diagnostic_path is not None:
+                Path(diagnostic_path).write_text(json.dumps(self.report,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+        for module,link,digest,selections in (
+            (gm,grasp_link,GRASP_SHA,{'RearrangeGraspManager':METHODS}),
+            (am,agents_link,AGENTS_SHA,{'ArticulatedAgentManager':('__getitem__','__len__')}),
+            (km,krm_link,KRM_SHA,{'KinematicRelationshipManager':('get_root_parents_snapshot',),
+                                'RelationshipGraph':('get_root_parents','remove_obj_relations','remove_relation')})):
+            path=Path(module.__file__).resolve()
+            require(path==Path(link['path']).resolve() and hashlib.sha256(path.read_bytes()).hexdigest()==digest==link['sha256'],
+                    'Installed manager source differs')
+            row=dict(module=module.__name__,path=str(path),sha256=digest,methods=[])
+            self.report['modules'].append(row);preserve()
+            for name,methods in selections.items():
+                cls=getattr(module,name)
+                for method in methods:
+                    function=inspect.getattr_static(cls,method)
+                    require(type(function) is types.FunctionType and function.__globals__ is module.__dict__,
+                            'Nonoriginal manager method')
+                    require(Path(function.__code__.co_filename).resolve()==path,'Manager code filename differs')
+                    codes=compiled_class(path.read_bytes(),function.__code__.co_filename,name)
+                    target=next(x for x in codes.co_consts if type(x) is types.CodeType and x.co_name==method)
+                    comparison=compare_code_objects(function.__code__,target)
+                    row['methods'].append(dict(class_name=name,method=method,comparison=comparison));preserve()
+                    require(comparison['equivalent'],'Loaded manager code semantic fields differ: '+name+'.'+method)
+                    self.methods.append((cls,method,function,function.__code__))
+        self.check();self.report['status']='INSTALLED_CODE_SEMANTICS_PASS_NO_ENV';preserve()
 
 class TaskAttachmentV2:
     """Task-owned measured BODY offset; source-only CPU doubles are nonnative."""

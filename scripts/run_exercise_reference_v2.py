@@ -12,7 +12,7 @@ import sys
 import time
 
 SHARED = Path('/home/users/junwoojung/household-state-bench')
-TASK = SHARED/'task_worktrees/exercise-reference-v2'
+TASK = SHARED/'task_worktrees/exercise-reference-v2-r2'
 GROUP = SHARED/'outputs/operator_records/exercise_reference_v2'
 SELF = 'scripts/run_exercise_reference_v2.py'
 UUID = 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
@@ -219,6 +219,7 @@ def main():
     error = None
     outcome = dict(status='ERROR', pid=os.getpid(), parent_pid=os.getppid(), seed=plan['seed'],
         plan_sha256=args.plan_sha256, Env=0, model_calls=0, workflow_commits=0,
+        manager_binding_version='task_code_semantics_v2',
         FRAME_BOUND=False, anchor_ready=False, native_ready=False, full_reference=False, mode=plan['mode'], case_id=plan['case_id'])
     try:
         reserved = read(SHARED/'outputs/operator_records/exercise_seeds'/(str(plan['seed'])+'_'+plan['case_id']+'.json'))
@@ -241,7 +242,7 @@ def main():
         write(records/'frozen_plan.json', plan)
         sys.path.insert(0, str(repo/'src'))
         from household_state_bench.native_mesh_frames import verify_loaded_descriptor_binding
-        from household_state_bench.exercise_operational_prerequisite_v1 import InstalledManagers
+        from household_state_bench.exercise_attachment_v2 import InstalledManagersV2
         from household_state_bench.exercise_world_v2 import ExerciseWorldV2
         from household_state_bench.exercise_reference_v2 import ExerciseReferenceV2
         loaded_api = {}
@@ -254,7 +255,8 @@ def main():
         write(records/'loaded_actor_API.json', loaded_api)
         proof = plan['descriptor_proof']
         binding = verify_loaded_descriptor_binding(read(repo/proof['metadata']['path']), read(repo/proof['parent_launch']['path']))
-        managers = InstalledManagers(roles['grasp_manager'], roles['agent_manager'], roles['kinematic_relationship_manager'])
+        managers = InstalledManagersV2(roles['grasp_manager'], roles['agent_manager'], roles['kinematic_relationship_manager'],
+            diagnostic_path=records/'installed_manager_code_comparison.json')
         write(records/'installed_manager_source_binding.json', managers.report)
         world = ExerciseWorldV2.__new__(ExerciseWorldV2)
         world.descriptor_binding=binding; world.execution_mode=plan['mode']; world.manager_contract=managers

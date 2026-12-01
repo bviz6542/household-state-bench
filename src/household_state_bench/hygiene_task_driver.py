@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_motion_aware_routes_standing_care_v13'
+MOTOR_PROFILE = 'hygiene_native_effector_inventory_care_v14'
 
 
 def projected_approach_record(nominal,snapped):
@@ -158,8 +158,9 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
             other=np.asarray(w.actor(1-uid).base_pos,dtype=float)
             if np.linalg.norm(candidate[[0,2]]-other[[0,2]])<CONTROLS['actor_clearance_m']:
                 blocked_ticks+=1
+                from .hygiene_actor_routes import actor_motion_state
                 other_actor=w.actor(1-uid)
-                other_state=np.concatenate([other,np.asarray(other_actor.ee_transform(0).translation),np.asarray(other_actor.ee_transform(1).translation)])
+                other_state=np.asarray(actor_motion_state(other_actor))
                 if previous_other_state is None or np.max(np.abs(other_state-previous_other_state))>1e-5:stationary_ticks=0
                 else:stationary_ticks+=1
                 previous_other_state=other_state
@@ -175,7 +176,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
                 # not a deadlock while the other actor is actually moving.
                 if stationary_ticks>=120 and self.actions[1-uid].startswith('WAIT'):
                     self.event('observed_static_access_deadlock',actor_uid=uid,other_actor_uid=1-uid,stationary_ticks=stationary_ticks,
-                               other_current_action=self.actions[1-uid],other_base_and_two_EE=other_state.tolist())
+                               other_current_action=self.actions[1-uid],other_actual_EE_count=len(other_actor.params.ee_links),other_base_and_EEs=other_state.tolist())
                     raise RuntimeError('Observed static access deadlock; preserve current-state evidence')
                 self.actions[uid]='WAIT occupied actor access';self.event('observed_wait',actor_uid=uid,reason='other_actor_current_footprint',duration_seconds=w.dt)
                 yield;continue

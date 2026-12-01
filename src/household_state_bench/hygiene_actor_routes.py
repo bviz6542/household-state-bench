@@ -1,6 +1,16 @@
 """Bounded current-actor avoidance for the shared care motor interface."""
 import math
 
+
+def actor_motion_state(actor):
+    """Read only the actor's actual native effector inventory (Spot1/human2)."""
+    count=len(actor.params.ee_links)
+    if count<1:raise ValueError('Actual actor effector inventory required')
+    points=[list(actor.base_pos)]+[list(actor.ee_transform(i).translation) for i in range(count)]
+    if any(len(p)!=3 or not all(math.isfinite(float(v)) for v in p) for p in points):
+        raise ValueError('Finite observed actor base and actual effectors required')
+    return [float(v) for p in points for v in p]
+
 def segment_clear(a,b,center,radius):
     ax,az=float(a[0]),float(a[2]);dx,dz=float(b[0])-ax,float(b[2])-az
     u=max(0.,min(1.,((float(center[0])-ax)*dx+(float(center[2])-az)*dz)/max(dx*dx+dz*dz,1e-12)))

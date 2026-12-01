@@ -3,11 +3,29 @@ from types import SimpleNamespace as NS
 import numpy as np
 
 from household_state_bench.hygiene_actor_routes import (
-    detour_vertices,segment_clear,plan_actor_detour,
+    detour_vertices,segment_clear,plan_actor_detour,actor_motion_state,
 )
 
 
 class CurrentActorRoutes(unittest.TestCase):
+    def test_spot_motion_reads_just_one_actual_effector(self):
+        calls=[]
+        def ee(index):
+            calls.append(index)
+            if index!=0:raise ValueError('No such Spot effector')
+            return NS(translation=[4,5,6])
+        actor=NS(base_pos=[1,2,3],params=NS(ee_links=[17]),ee_transform=ee)
+        self.assertEqual(actor_motion_state(actor),[1,2,3,4,5,6])
+        self.assertEqual(calls,[0])
+
+    def test_human_motion_includes_both_actual_effectors(self):
+        actor=NS(base_pos=[1,2,3],params=NS(ee_links=[17,21]),ee_transform=lambda i:NS(translation=[4+i,5,6]))
+        self.assertEqual(actor_motion_state(actor),[1,2,3,4,5,6,5,5,6])
+
+    def test_nonfinite_motion_is_not_silent_wait(self):
+        actor=NS(base_pos=[1,2,3],params=NS(ee_links=[17]),ee_transform=lambda i:NS(translation=[4,float('nan'),6]))
+        with self.assertRaises(ValueError):actor_motion_state(actor)
+
     def world(self,snap_error=0.):
         def snap(p):return np.asarray(p)+[snap_error,0,0]
         def find(path):

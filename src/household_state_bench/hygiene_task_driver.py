@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_absolute_heading_unit_walk_controls_v11'
+MOTOR_PROFILE = 'hygiene_observed_motion_aware_wait_v12'
 
 
 def projected_approach_record(nominal,snapped):
@@ -147,7 +147,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         self.event('native_route',actor_uid=uid,region=region,nominal_world=record['nominal_world'],
             canonical_sdk_endpoint_world=record['canonical_sdk_endpoint_world'],points=[p.tolist() for p in points],motor_profile=MOTOR_PROFILE)
         actor=w.actor(uid);self.actions[uid]='WALK toward '+region
-        blocked_ticks=0;detours=0
+        blocked_ticks=0;detours=0;stationary_ticks=0;previous_other_state=None
         while points:
             detour_owner=getattr(self,'access_detour_owner',None)
             if detour_owner is not None and detour_owner!=uid:
@@ -158,6 +158,11 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
             other=np.asarray(w.actor(1-uid).base_pos,dtype=float)
             if np.linalg.norm(candidate[[0,2]]-other[[0,2]])<CONTROLS['actor_clearance_m']:
                 blocked_ticks+=1
+                other_actor=w.actor(1-uid)
+                other_state=np.concatenate([other,np.asarray(other_actor.ee_transform(0).translation),np.asarray(other_actor.ee_transform(1).translation)])
+                if previous_other_state is None or np.max(np.abs(other_state-previous_other_state))>1e-5:stationary_ticks=0
+                else:stationary_ticks+=1
+                previous_other_state=other_state
                 if blocked_ticks>=3 and detours<2:
                     from .hygiene_actor_routes import plan_actor_detour
                     route=plan_actor_detour(self,position,snapped,other,added)
@@ -166,10 +171,15 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
                     if route['points']:
                         points=[np.asarray(p,dtype=float) for p in route['points']];self.access_detour_owner=uid;blocked_ticks=0
                         continue
-                if blocked_ticks>=30:raise RuntimeError('No bounded current-actor detour; retain blocked navigation evidence')
+                # Normal preparation/release takes time. A blocked interval is
+                # not a deadlock while the other actor is actually moving.
+                if stationary_ticks>=120 and self.actions[1-uid].startswith('WAIT'):
+                    self.event('observed_static_access_deadlock',actor_uid=uid,other_actor_uid=1-uid,stationary_ticks=stationary_ticks,
+                               other_current_action=self.actions[1-uid],other_base_and_two_EE=other_state.tolist())
+                    raise RuntimeError('Observed static access deadlock; preserve current-state evidence')
                 self.actions[uid]='WAIT occupied actor access';self.event('observed_wait',actor_uid=uid,reason='other_actor_current_footprint',duration_seconds=w.dt)
                 yield;continue
-            blocked_ticks=0
+            blocked_ticks=0;stationary_ticks=0;previous_other_state=None
             if distance>1e-8:
                 self.actions[uid]='WALK toward '+region
                 if uid==0:

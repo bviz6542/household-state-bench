@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 
 from household_state_bench.native_family_livingroom_putdown import (
-    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed,authored_walk_controls,proper_transform_metrics)
+    HumanHeldTablePutdown,endpoint_measurement,facing_delta,yaw_about_fixed_base,root_preserving_joint_seed,authored_walk_controls,proper_transform_metrics,face_path_foot_envelope)
 from household_state_bench.native_family_livingroom import FamilyLivingroomWorld,LivingroomReference,native_pose_snapshot
 
 
@@ -20,6 +20,40 @@ def transform(axis,angle,translation):
 
 
 class PutdownBoundaries(unittest.TestCase):
+    def test_r13_nonlinear_face_path_envelope_keeps_floor_and_relative_margins_and_logs_branch(self):
+        def feet(left,right):return [dict(link=side+'_foot',min_world=[0.,y,0.]) for side,y in (('left',left),('right',right))]
+        samples=[feet(.20+.07*math.sin(math.pi*i/8),.18+.05*math.sin(math.pi*i/8)) for i in range(9)]
+        motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);motion.floor_y=.17;motion.feet_start=motion.feet_face=feet(.20,.18);motion.feet_bend=feet(.21,.19)
+        motion.face_path_foot_bounds=face_path_foot_envelope(samples);rows=[];motion._row=lambda stage,**fields:rows.append(dict(stage=stage,**fields))
+        self.assertGreater(.27,.20+.04) # Endpoint-only assumption rejects a legitimate authored midpath peak.
+        motion._verify_feet(feet(.27,.23),face=True);self.assertTrue(rows[-1]['accepted'])
+        self.assertEqual(rows[-1]['relative_lower_margin_m'],.02);self.assertEqual(rows[-1]['relative_upper_margin_m'],.04);self.assertEqual(rows[-1]['absolute_floor_margin_m'],.005)
+        with self.assertRaises(RuntimeError):motion._verify_feet(feet(.311,.23),face=True)
+        self.assertFalse(rows[-1]['predicates']['left']['relative_upper']);self.assertTrue(rows[-1]['predicates']['left']['absolute_floor'])
+        with self.assertRaises(RuntimeError):motion._verify_feet(feet(.16,.18),face=True)
+        self.assertFalse(rows[-1]['predicates']['left']['absolute_floor'])
+        with self.assertRaises(RuntimeError):motion._verify_feet(feet(.26,.19),face=False)
+        self.assertEqual(rows[-1]['scope'],'UNCHANGED_BEND_RETRACT_ENDPOINTS');self.assertEqual(rows[-1]['reference_y_bounds']['left'],[.20,.21])
+        for bad in (samples[:8],samples[:8]+[feet(float('nan'),.18)]):
+            with self.assertRaises(ValueError):face_path_foot_envelope(bad)
+
+    def test_r13_face_planning_is_nine_fixed_native_fk_samples_and_stops_on_floor_failure(self):
+        motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);motion.start={'start':True};face={'end':True};state=[0.];rows=[];fractions=[];following=[]
+        motion.w=NS(sim=NS(get_world_time=lambda:0.));motion.human=object();motion.names={};motion.floor_geometry={};motion.floor_y=.17
+        motion.feet_start=motion.feet_face=[dict(link=side+'_foot',min_world=[0.,.20,0.]) for side in ('left','right')]
+        def interpolate(a,b,elapsed,duration):
+            self.assertIs(a,motion.start);self.assertIs(b,face);self.assertEqual(duration,1.);fractions.append(elapsed);return elapsed
+        motion._interpolate=interpolate;motion._apply=lambda value:state.__setitem__(0,value);motion.follow_held=lambda:following.append(state[0]);motion._row=lambda stage,**fields:rows.append(dict(stage=stage,**fields))
+        def measure(*args):return [dict(link=side+'_foot',min_world=[0.,.20+.07*math.sin(math.pi*state[0]),0.]) for side in ('left','right')]
+        with patch('household_state_bench.native_family_pose._feet_geometry',side_effect=measure):motion._plan_face_foot_envelope(face)
+        self.assertEqual(fractions,[i/8 for i in range(9)]);self.assertEqual(following,fractions);self.assertEqual(rows[-1]['sample_count'],9)
+        self.assertAlmostEqual(motion.face_path_foot_bounds['left'][1],.27);self.assertTrue(all(r['accepted'] for r in rows[:-1]))
+        fractions.clear();rows.clear()
+        def invalid(*args):return [dict(link=side+'_foot',min_world=[0.,.16 if state[0]==.5 else .20,0.]) for side in ('left','right')]
+        with patch('household_state_bench.native_family_pose._feet_geometry',side_effect=invalid):
+            with self.assertRaisesRegex(RuntimeError,'unchanged absolute floor'):motion._plan_face_foot_envelope(face)
+        self.assertEqual(fractions,[i/8 for i in range(5)]);self.assertFalse(rows[-1]['accepted']);self.assertEqual(rows[-1]['fraction'],.5)
+
     def test_r12_new_authored_controls_match_sdk_formula_without_normalizing_measurements(self):
         yaw=.73;ground=np.asarray([-2.7,.177,-2.86]);raw=transform([1.,2.,3.],.18,[.023,.011,0.]);raw[0,0]+=1e-7
         q,offset,base,audit=authored_walk_controls(np,[0.,0.,0.,1.+2e-7],raw.tolist(),yaw,ground)
@@ -217,9 +251,10 @@ class PutdownBoundaries(unittest.TestCase):
         self.assertFalse(rows[-1]['accepted'])
 
     def test_actual_foot_envelope_rejects_penetration_nonfinite_and_unplanned_lift(self):
-        motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);motion.floor_y=0.
+        motion=HumanHeldTablePutdown.__new__(HumanHeldTablePutdown);motion.floor_y=0.;motion._row=lambda *args,**fields:None
         def feet(y):return [dict(link=side+'_foot',min_world=[0.,y,0.]) for side in ('left','right')]
         motion.feet_start=feet(.01);motion.feet_face=feet(.01);motion.feet_bend=feet(.02)
+        motion.face_path_foot_bounds=face_path_foot_envelope([feet(.01)]*9)
         motion._verify_feet(feet(.015));motion._verify_feet(feet(.01),face=True)
         for y in (-.006,.061,float('nan')):
             with self.assertRaises(RuntimeError):motion._verify_feet(feet(y))

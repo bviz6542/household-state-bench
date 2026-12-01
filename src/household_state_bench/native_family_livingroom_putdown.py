@@ -9,8 +9,23 @@ import math
 from .family_livingroom_motion import interpolate_rigid_transform,slerp_xyzw,smoothstep01,_rigid_matrix,_matrix_quaternion,_quaternion_matrix
 from .family_livingroom_config import FACE_SECONDS,HUMAN_PUTDOWN_RETRACT_SECONDS,TRANSPORT_PUTDOWN_SECONDS
 
-PROFILE='R12_AUTHORED_WALK_BASE_AND_HELD_OBJECT_ONLY_TABLE_PUTDOWN'
+PROFILE='R13_FIXED_NINE_FACE_PATH_FOOT_ENVELOPE_TABLE_PUTDOWN'
 WALK_PROFILE='R12_ABSOLUTE_AUTHORED_HUMAN_WALK_CONTROLS_NOT_MEASUREMENT_NORMALIZATION'
+
+
+def foot_minima(feet):
+    result={}
+    for side in ('left','right'):
+        values=[float(row['min_world'][1]) for row in feet if side in row['link']]
+        if not values or not all(math.isfinite(v) for v in values):raise ValueError('Actual native foot proxy missing/nonfinite')
+        result[side]=min(values)
+    return result
+
+
+def face_path_foot_envelope(samples):
+    if len(samples)!=9:raise ValueError('Exactly nine fixed FACE path FK samples required')
+    minima=[foot_minima(feet) for feet in samples]
+    return {side:[min(row[side] for row in minima),max(row[side] for row in minima)] for side in ('left','right')}
 
 
 def proper_transform_metrics(np,matrix):
@@ -179,6 +194,28 @@ class HumanHeldTablePutdown:
         if not floor_hits:raise RuntimeError('No measured physical floor under fixed human table-placement anchor')
         self.floor_y=float(floor_hits[0].point[1])
         if not math.isfinite(self.floor_y):raise RuntimeError('Nonfinite physical floor')
+        self._row('MEASURED_ARRIVAL_FLOOR_AND_START_FEET',physical_floor_y=self.floor_y,source_floor_upper_y=float(self.anchor[1])+.02,
+            actual_floor_hit=dict(native_id=int(floor_hits[0].object_id),point=list(floor_hits[0].point),normal=list(floor_hits[0].normal)),feet_start=self.feet_start)
+
+    def _plan_face_foot_envelope(self,face):
+        from .native_family_pose import _feet_geometry
+        samples=[];clock=float(self.w.sim.get_world_time())
+        for i in range(9):
+            state=self._interpolate(self.start,face,i/8.,1.);self._apply(state);self.follow_held()
+            feet=_feet_geometry(self.human,self.names,self.floor_geometry)
+            try:low=foot_minima(feet)
+            except (KeyError,TypeError,ValueError) as error:
+                self._row('PAUSED_FACE_FOOT_MEASUREMENT_ERROR',fraction=i/8.,physical_floor_y=self.floor_y,feet_repr=repr(feet),error=repr(error),accepted=False)
+                raise RuntimeError('Fixed FACE path foot measurement invalid') from error
+            floor_pass={side:value>=self.floor_y-.005 for side,value in low.items()}
+            self._row('PAUSED_FIXED_NINE_FACE_FK_SAMPLES',fraction=i/8.,physical_floor_y=self.floor_y,feet=feet,foot_minima=low,
+                absolute_floor_predicates=floor_pass,accepted=all(floor_pass.values()),pose_candidates=0,native_time_advanced=False)
+            if not all(floor_pass.values()):raise RuntimeError('Fixed FACE path sample fails unchanged absolute floor gate')
+            samples.append(feet)
+        self.face_path_foot_bounds=face_path_foot_envelope(samples)
+        self._row('FIXED_FACE_PATH_FOOT_ENVELOPE',sample_count=9,physical_floor_y=self.floor_y,feet_start=self.feet_start,feet_face=self.feet_face,
+            path_min_max_foot_y=self.face_path_foot_bounds,relative_lower_margin_m=.02,relative_upper_margin_m=.04,continuous_footplant_validated=False)
+        if float(self.w.sim.get_world_time())!=clock:raise RuntimeError('Paused FACE foot planning advanced native time')
 
     def _plan_face(self):
         from .native_family_pose import _feet_geometry
@@ -197,12 +234,13 @@ class HumanHeldTablePutdown:
             cosine=float(np.dot(np.asarray(actual['forward_world'])[[0,2]],direction[[0,2]])/np.linalg.norm(direction[[0,2]]))
             self._row('PAUSED_ONE_ANALYTIC_FACE_PLAN',before=before,after=actual,yaw_delta_radians=delta,target_transform=self.target.tolist(),face_cosine=cosine)
             if not math.isfinite(cosine) or cosine<.95 or not np.isfinite(self.human.base_pos).all() or np.linalg.norm(np.asarray(self.human.base_pos)-self.anchor)>1e-5:raise RuntimeError('Analytic face plan failed actual frontal/ground-anchor gate')
+            self._plan_face_foot_envelope(final)
             return final
         except BaseException as failure:
             self._row('PAUSED_FACE_PLAN_FAILED',error=repr(failure),actual_state=self._state(),fallback=False)
             raise
         finally:
-            self._restore_planning(self.start,saved,'PAUSED_FACE_RESTORE_READBACK')
+            self._restore_planning(self.start,saved,'PAUSED_FACE_RESTORE_READBACK');self.follow_held()
             if float(w.sim.get_world_time())!=clock:raise RuntimeError('Paused facing plan advanced native time')
 
     def _interpolate(self,a,b,elapsed,duration):
@@ -267,13 +305,24 @@ class HumanHeldTablePutdown:
             if float(w.sim.get_world_time())!=clock:raise RuntimeError('Paused held placement planning advanced native time')
 
     def _verify_feet(self,feet,face=False):
-        for side in ('left','right'):
-            def low(rows):
-                values=[float(r['min_world'][1]) for r in rows if side in r['link']]
-                if not values or not all(math.isfinite(v) for v in values):raise RuntimeError('Actual native foot proxy missing/nonfinite')
-                return min(values)
-            current=low(feet);a,b=(low(self.feet_start),low(self.feet_face)) if face else (low(self.feet_face),low(self.feet_bend))
-            if current<self.floor_y-.005 or current<min(a,b)-.02 or current>max(a,b)+.04:raise RuntimeError('Authored held bend/retract native foot envelope failed')
+        try:
+            current=foot_minima(feet)
+            if face:
+                if not hasattr(self,'face_path_foot_bounds'):raise ValueError('Fixed FACE path envelope has not been measured')
+                bounds=self.face_path_foot_bounds
+            else:
+                a,b=foot_minima(self.feet_face),foot_minima(self.feet_bend)
+                bounds={side:[min(a[side],b[side]),max(a[side],b[side])] for side in current}
+            predicates={side:dict(absolute_floor=value>=self.floor_y-.005,relative_lower=value>=bounds[side][0]-.02,
+                relative_upper=value<=bounds[side][1]+.04) for side,value in current.items()}
+            accepted=all(all(row.values()) for row in predicates.values())
+            self._row('FOOT_ENVELOPE_BRANCHES',scope='FIXED_FACE_PATH' if face else 'UNCHANGED_BEND_RETRACT_ENDPOINTS',physical_floor_y=self.floor_y,
+                feet=feet,foot_minima=current,reference_y_bounds=bounds,absolute_floor_margin_m=.005,relative_lower_margin_m=.02,relative_upper_margin_m=.04,
+                predicates=predicates,accepted=accepted)
+        except (KeyError,TypeError,ValueError) as error:
+            self._row('FOOT_ENVELOPE_MEASUREMENT_ERROR',error=repr(error),feet_repr=repr(feet),accepted=False)
+            raise RuntimeError('Actual native foot envelope measurement invalid') from error
+        if not accepted:raise RuntimeError('Authored held bend/retract native foot envelope failed')
 
     def advance(self):
         from .native_family_livingroom import native_pose_snapshot

@@ -25,6 +25,7 @@ TRANSPORT_KINDS = frozenset(("SupplyBag", "SupplyItem", "ReturnItem", "DeliverBa
 # catalog or expose this selected human preference to the model.
 LIVINGROOM_PRIVATE_BAG_PRIORITIES = dict(PRIVATE_BAG_PRIORITIES)
 LIVINGROOM_PRIVATE_BAG_PRIORITIES["private_priority_04"] = PRIVATE_BAG_PRIORITIES["private_priority_01"]
+LIVINGROOM_PRIVATE_BAG_PRIORITIES["private_priority_05"] = PRIVATE_BAG_PRIORITIES["private_priority_01"]
 
 
 def _require(condition, message):
@@ -547,10 +548,15 @@ class LivingRoomFamilyWorkflow:
         candidates = []
         for choice in choices:
             kind, obj = choice["kind"], choice.get("object_id")
-            if (self._policy == "private_priority_04" and kind == "SupplyBag"
+            if (self._policy in {"private_priority_04", "private_priority_05"} and kind == "SupplyBag"
                     and self._objects[obj]["zone"] == WAITING_BAG_SLOT):
                 # Uniform preference, not a capability/precondition mask or
                 # failure-triggered fallback. Other current help remains valid.
+                continue
+            if (self._policy == "private_priority_05" and kind == "SupplyBag"
+                    and choice["destination"] == BAG_SLOT and self._slots[WAITING_BAG_SLOT] is not None):
+                # Respect the current waiting reservation/occupant before
+                # preferring a fresh source bag for the empty work slot.
                 continue
             if kind == "SupplyItem" and self._item_bag[obj] != (bag or next_bag) and (bag is None or self._missing_source_items(bag)):
                 continue
@@ -563,6 +569,7 @@ class LivingRoomFamilyWorkflow:
             "private_priority_02": ("FinishBag", "DeliverBag", "SupplyBag", "SupplyItem", "PackItem", "ReturnItem"),
             "private_priority_03": ("FinishBag", "DeliverBag", "ReturnItem", "PackItem", "SupplyBag", "SupplyItem"),
             "private_priority_04": ("FinishBag", "DeliverBag", "PackItem", "SupplyBag", "SupplyItem", "ReturnItem"),
+            "private_priority_05": ("FinishBag", "DeliverBag", "PackItem", "SupplyBag", "SupplyItem", "ReturnItem"),
         }[self._policy]
         if candidates:
             return deepcopy(min(candidates, key=lambda choice: (order.index(choice["kind"]),

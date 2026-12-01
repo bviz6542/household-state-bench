@@ -109,6 +109,53 @@ class Harness:
 
 
 class LivingRoomWorkflowContracts(unittest.TestCase):
+    def test_r19_private05_respects_released_or_reserved_queue_without_masking_capabilities(self):
+        for source_bag in BAG_MEMBERS:
+            other=[bag for bag in BAG_MEMBERS if bag!=source_bag]
+            active,waiting=other[:2]
+            for released in (False,True):
+                h=Harness('private_priority_05');h.transport(active,'SupplyBag')
+                if released:h.transport(waiting,'SupplyBag')
+                else:h.flow.claim_transport(waiting,'SupplyBag','robot')
+                for item in BAG_MEMBERS[active]:h.transport(item,'SupplyItem','human');h.pack(item,active)
+                h.finish(active);h.transport(active,'DeliverBag','human')
+                choice={'kind':'SupplyBag','object_id':source_bag,'destination':BAG_SLOT}
+                self.assertIn(choice,h.flow.enabled_human_choices())
+                before=deepcopy(h.flow.__dict__);selected=h.flow.private_next_step();self.assertEqual(h.flow.__dict__,before)
+                self.assertNotEqual(selected['kind'],'Wait')
+                self.assertFalse(selected['kind']=='SupplyBag' and selected['destination']==BAG_SLOT)
+                claim=h.flow.claim_transport(source_bag,'SupplyBag','human')
+                self.assertEqual(claim['destination'],BAG_SLOT)  # Legal capability remains.
+        h=Harness('private_priority_05')
+        self.assertEqual(h.flow.private_next_step()['destination'],BAG_SLOT)  # No queue.
+        h.transport('backpack','SupplyBag')
+        selected=h.flow.private_next_step()
+        self.assertEqual((selected['kind'],selected['destination']),('SupplyBag',WAITING_BAG_SLOT))
+        h.transport(selected['object_id'],'SupplyBag','human')  # Source-to-waiting remains legal/preferred.
+        old=self._waiting_with_empty_work('private_priority_04','suitcase')
+        self.assertEqual(old.flow.private_next_step(),{'kind':'SupplyBag','object_id':'toiletry_bag','destination':BAG_SLOT})
+
+    def test_r19_private05_cooperative_pure_four_bag_completion_preserves_public_boundary(self):
+        h=Harness('private_priority_05');robot_promotions=0;human_promotions=0
+        for _ in range(160):
+            if h.flow.current_progress()['complete']:break
+            robot=h.flow.choose_robot_reference()
+            if robot:
+                claim=h.transport(robot['object_id'],robot['kind'],'robot')
+                robot_promotions+=int(claim['purpose']=='SupplyBag' and claim['origin_slot']==WAITING_BAG_SLOT)
+            if h.flow.current_progress()['complete']:break
+            human=h.flow.private_next_step()
+            if human['kind']=='PackItem':h.pack(human['item_id'],human['bag_id'])
+            elif human['kind']=='FinishBag':h.finish(human['bag_id'])
+            elif human['kind']=='Wait':self.assertIsNotNone(robot,'Unexpected pure cooperative deadlock')
+            else:
+                claim=h.transport(human['object_id'],human['kind'],'human')
+                human_promotions+=int(claim['purpose']=='SupplyBag' and claim['origin_slot']==WAITING_BAG_SLOT)
+        self.assertTrue(h.flow.current_progress()['complete'])
+        self.assertGreater(robot_promotions,0);self.assertEqual(human_promotions,0)
+        public=json.dumps(h.flow.public_facts(h.ids,True))
+        self.assertNotIn('private_priority_05',public);self.assertNotIn('WAITING_QUEUE',public)
+
     def _waiting_with_empty_work(self, policy, waiting_bag):
         h=Harness(policy)
         active=next(bag for bag in BAG_MEMBERS if bag!=waiting_bag)

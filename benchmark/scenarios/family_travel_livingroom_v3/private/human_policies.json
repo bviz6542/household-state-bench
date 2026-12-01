@@ -119,6 +119,39 @@
         "validation": "NEW_CONDITION_NATIVE_REFERENCE_PENDING",
         "model_input": false
       }
+    },
+    {
+      "policy_id": "private_priority_05",
+      "bag_priority": [
+        "backpack",
+        "suitcase",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "current_choice_priority": [
+        "FinishBag",
+        "DeliverBag",
+        "PackItem",
+        "SupplyBag",
+        "SupplyItem",
+        "ReturnItem"
+      ],
+      "selection_preference": {
+        "waiting_to_work_bag_promotion": "DEFER_TO_ROBOT_FOR_ALL_FOUR_BAGS",
+        "source_bag_to_work_when_waiting_reserved_or_occupied": "DEFER_UNTIL_CURRENT_WAITING_QUEUE_CLEARS",
+        "source_bag_to_waiting_remains_preferred_and_enabled": true,
+        "human_all_transport_capabilities_remain_enabled": true,
+        "other_current_help_before_wait": true,
+        "per_bag_exception": false,
+        "runtime_failure_fallback": false
+      },
+      "development_reference_condition": {
+        "selected_after": "preserved private_priority_04 full18 runtime failure",
+        "purpose": "One new queue-respecting division of work, not physics repair, unique optimal GT, efficiency gain or causal comparison.",
+        "known_limit": "Observed human waiting pickup and a source-to-work body-plan cap remain unsupported; all native gates and global native_ready=false remain.",
+        "validation": "NEW_CONDITION_NATIVE_REFERENCE_PENDING",
+        "model_input": false
+      }
     }
   ],
   "runtime_selection": "ROOT freezes one policy before a new run; this catalog reserves no seed or execution",

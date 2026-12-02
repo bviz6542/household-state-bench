@@ -46,6 +46,17 @@ def packet():
 
 
 class DinnerV9Bridge(unittest.TestCase):
+    def test_common_terminal_requires_raw_success_error_free_and_actual_close(self):
+        import runpy
+        worker=runpy.run_path(str(Path(__file__).resolve().parents[1]/'scripts/run_dinner_v9_qwen_worker_v1.py'))
+        check=worker['closed_current_terminal'];raw=dict(success=True,current_terminal=True)
+        self.assertTrue(check(raw,None,True))
+        for error,closed in((None,False),('cleanup error',True),('runtime error',False)):
+            self.assertFalse(check(raw,error,closed))
+        self.assertFalse(check(None,None,True))
+        self.assertFalse(check(dict(success=False,current_terminal=True),None,True))
+        self.assertEqual(raw,dict(success=True,current_terminal=True))
+
     def test_child_output_aliases_cannot_diverge(self):
         import runpy
         worker=runpy.run_path(str(Path(__file__).resolve().parents[1]/'scripts/run_dinner_v9_qwen_worker_v1.py'))

@@ -35,6 +35,12 @@ def output_from_plan(plan):
     return Path(plan['output']).resolve()
 
 
+def closed_current_terminal(raw, error, owned_environment_closed):
+    """A pre-cleanup success cannot certify a failed or still-open episode."""
+    return bool(raw and raw.get('success')is True and raw.get('current_terminal')is True
+        and error is None and owned_environment_closed is True)
+
+
 def source_paths(repo):
     """Small code/config pins only; no model weight rehash or environment import."""
     repo=Path(repo)
@@ -180,7 +186,7 @@ def execute(args):
         errors=list((out/'model_inputs').glob('decision_*/inference_error.json'))
         choices=read(out/'model_decisions.json')if(out/'model_decisions.json').exists()else[]
         closed=read(out/'owned_cleanup.json').get('owned_environment_closed')is True if(out/'owned_cleanup.json').exists()else False
-        current=bool(raw and raw.get('success')is True and raw.get('current_terminal')is True)
+        current=closed_current_terminal(raw,error,closed)
         classification=('UNSCORED_RUNTIME_INTERRUPTION'if error or not closed else
             'CURRENT_TERMINAL_REACHED'if current else'BOUNDED_TASK_INCOMPLETE')
         write_new(out/'end_result.json',dict(classification=classification,model_calls=len(responses),

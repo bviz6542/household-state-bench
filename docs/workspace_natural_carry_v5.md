@@ -48,7 +48,7 @@ Pro6000 GPU0에서 새 seed108410001로 실제 전체 reference를 한 번 실�
 
 PC archive847payload/83,696,231B의 전체SHA/CRC와 새 current terminal/ACK·ID·해제/지지·공개 입력·모든4028프레임 CPU 디코딩을 확인했다. 실제 운반1043개 sample의 손 높이는 base 기준0.970–1.067m, 머리 아래 최소0.426m였다. 이는 원래 과도하게 올라간 팔을 목표로 한 실행 시점 검사이며 모든 skinned mesh의 충돌이나 접촉력 증명이 아니다. 실제 인코딩된 운반2장·최종1장과 원본 사람카메라3장을 작성자가 검토했다. 카메라의 벽 가림·top-down fallback·bird ID 밀집은 보존한다.
 
-실행한 Python164파일은 현재 공개 소스와 SHA가 정확히 같다. 실행용 definition/profile은 동결 당시 CPU_AUTHORING 표기를 유지하고, 이후 실제 확인된 준비도는 checklist/evidence에 기록한다. Checklist와 private policy의 검증 metadata만 실행 이후에 갱신했으며 원본은 archive에 보존했다. 독립 peer 감사가 아닌 작성자 검토다.
+실행 당시 고정한 Python164파일은 최초 공개 코드와 SHA가 같았다. 최신 main 통합 후에는 별도 갱신된 Dinner2파일만 차이가 있고, workspace 및 해당 pose/gait/transport 코드는 동일하다. 실제 전체 실행 closure의 원문 bytes는 archive에 보존했다. 통합한 최종 트리의1362개 CPU 테스트(예상 skip10개)도 통과했다. 실행용 definition/profile은 동결 당시 CPU_AUTHORING 표기를 유지하고, 이후 실제 확인된 준비도는 checklist/evidence에 기록한다. Checklist와 private policy의 검증 metadata만 실행 이후에 갱신했으며 원본은 archive에 보존했다. 독립 peer 감사가 아닌 작성자 검토다.
 
 [원시 증거·해시](../benchmark/evidence/workspace_natural_carry_v5b/manifest.json) · [체크리스트](../benchmark/scenarios/workspace_relocation_v5/checklist.json) · [동결 공개 입력](../benchmark/scenarios/workspace_relocation_v5/inference_protocol.json)
 

@@ -322,7 +322,7 @@ class HygieneTaskWorld(HygieneWorld):
         folder=self.out/'inputs'/('%06d'%self.tick);raw=export_inputs(folder,views,current,condition=self.plan['observation_condition'])
         viewer=copy.deepcopy(current);viewer['captions']=['Authored kinematic care motion; no fluid/skin/oral/force proof.',
             'Observed work ACKs: '+', '.join(sorted(self.flow.completed)) if self.flow else 'INITIALIZATION INCOMPLETE']
-        frame=compose_frame(viewer_views(views),viewer,title='After-work hygiene | '+('SCRIPTED REFERENCE' if self.plan['mode']=='reference' else 'QWEN27B'),font_path=self.font)
+        frame=compose_frame(viewer_views(views),viewer,title='After-work hygiene | '+('SCRIPTED REFERENCE' if self.plan['mode']=='reference' else 'QWEN27B'),font_path=self.font,mode='scripted_reference' if self.plan['mode']=='reference' else 'model_evaluation')
         image=self.out/'frames'/('%06d.png'%self.tick);frame.save(image,compress_level=1);self.writer.append_data(self.np.asarray(frame))
         row=dict(tick=self.tick,native_time_seconds=before,frame_index=self.frame_count,capture_time_before=before,capture_time_after=before,
             cameras=views['cameras'],model_images=raw['model_images'],input_metadata_sha256=hashlib.sha256((folder/'metadata.json').read_bytes()).hexdigest(),

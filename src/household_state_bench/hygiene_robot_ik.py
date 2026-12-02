@@ -8,7 +8,7 @@ class BoundedFKError(RuntimeError):
         super().__init__('Declared native FK starts exhausted; original arm restored')
 
 
-def bounded_fk_fit(start,low,high,command,measure,target,*,iterations=70,tolerance=.025):
+def bounded_fk_fit(start,low,high,command,measure,target,*,iterations=70,tolerance=.025,seed_hint=None):
     from .hygiene_reference import finite_difference_probe
     start,low,high,target=[np.asarray(x,dtype=float).copy() for x in (start,low,high,target)]
     target=target.reshape(-1)
@@ -23,10 +23,18 @@ def bounded_fk_fit(start,low,high,command,measure,target,*,iterations=70,toleran
     seed_low=np.maximum(low,start-np.pi);seed_high=np.minimum(high,start+np.pi)
     alternate=np.where(np.arange(len(start))%2,.75,.25)
     seeds=[start,(seed_low+seed_high)/2,seed_low+(seed_high-seed_low)*alternate,seed_low+(seed_high-seed_low)*(1-alternate)]
-    report=dict(method='bounded_native_FK_four_fixed_starts_backtracking',target=target.tolist(),
+    hint=None
+    if seed_hint is not None:
+        hint=np.asarray(seed_hint,dtype=float).copy()
+        if hint.shape!=start.shape or not np.isfinite(hint).all() or np.any(hint<low) or np.any(hint>high):
+            raise ValueError('Declared native seed hint must match actual shape and limits')
+        # Four starts and the existing per-start iteration cap stay fixed.
+        seeds=[hint,seeds[0],seeds[1],seeds[2]]
+    report=dict(method='bounded_native_FK_four_fixed_starts_optional_declared_hint_v1',target=target.tolist(),
         actual_start=start.tolist(),lower_limits=low.tolist(),upper_limits=high.tolist(),
         iterations_per_start=iterations,maximum_starts=4,tolerance_m=tolerance,trials=[])
     report.update(seed_lower=seed_low.tolist(),seed_upper=seed_high.tolist(),actual_joint_evidence_wrapped=False)
+    report['declared_seed_hint']=None if hint is None else hint.tolist()
     try:
         for index,seed in enumerate(seeds):
             if any(np.array_equal(seed,earlier) for earlier in seeds[:index]):continue

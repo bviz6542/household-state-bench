@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_supported_pump_torso_v22'
+MOTOR_PROFILE = 'hygiene_oral_source_seed_candidate_v23'
 REFERENCE_POLICY_PROFILE = 'supply_first_human_floor_towel_cleanup_v1'
 
 
@@ -294,11 +294,17 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         from .hygiene_robot_ik import bounded_fk_fit,BoundedFKError
         w,np=self.w,self.w.np;actor=w.actor(0);clock=float(w.sim.get_world_time())
         start=np.asarray(actor.arm_joint_pos,dtype=float).copy();low,high=self.robot_arm_limits(start)
+        hint=None;lease=self.access.get(0) or {}
+        if measure is None and lease.get('operation')=='SUPPLY_ITEM' and lease.get('item')=='toothpaste' and self.flow.support['toothpaste']=='care_storage_oral_shelf':
+            proof=w.plan.get('robot_oral_source_seed_v1')
+            if not isinstance(proof,dict) or proof.get('source_sha256')!='7cf17c91542d7d001edf74c978ba451f58f575df3170a3a05fce4e39e579fc15':
+                raise RuntimeError('New executor requires its exact declared H22 native seed evidence')
+            hint=proof['joints']
         measure=measure or (lambda:np.asarray(actor.ee_transform(0).translation))
         if not hasattr(self,'robot_ik_records'):self.robot_ik_records=[]
         try:
             result=bounded_fk_fit(start,low,high,self.command_robot_arm,measure,target,
-                iterations=CONTROLS['ik_iterations'],tolerance=CONTROLS['fit_tolerance_m'])
+                iterations=CONTROLS['ik_iterations'],tolerance=CONTROLS['fit_tolerance_m'],seed_hint=hint)
         except BoundedFKError as failure:
             self.robot_ik_records.append(dict(tick=w.tick,**failure.report));w.write('robot_ik_fits.json',self.robot_ik_records);raise
         self.robot_ik_records.append(dict(tick=w.tick,**result));w.write('robot_ik_fits.json',self.robot_ik_records)

@@ -1,0 +1,239 @@
+{
+  "schema": "hygiene_evening_motion_bindings_v2",
+  "scenario_id": "after_work_hygiene_v2",
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "native_runs": 0,
+  "authority": "Latest user: basin cleansing/shampoo/brushing/towel; dry vanity lotion/dryer; bedroom change then sleep. No shower/bodywash.",
+  "module": "household_state_bench.hygiene_v2_motions",
+  "version": "hygiene_evening_care_motion_v2",
+  "work_phases": {
+    "WashFace": [
+      "cleanser_dispense",
+      "face_wash_bent"
+    ],
+    "ShampooHair": [
+      "shampoo_dispense",
+      "scalp_wash_bent",
+      "hair_rinse_bent"
+    ],
+    "BrushTeeth": [
+      "toothpaste_dispense",
+      "brush_strokes",
+      "rinse"
+    ],
+    "TowelDry": [
+      "towel_face_dry",
+      "towel_hair_dry"
+    ],
+    "Moisturize": [
+      "moisturizer_dispense",
+      "lotion_rub"
+    ],
+    "BlowDryHair": [
+      "hair_dry_sweep"
+    ],
+    "ChangeClothes": [
+      "change_clothes"
+    ],
+    "Sleep": [
+      "sleep"
+    ]
+  },
+  "phase_sample_count_candidates": {
+    "cleanser_dispense": 16,
+    "face_wash_bent": 100,
+    "shampoo_dispense": 20,
+    "scalp_wash_bent": 100,
+    "hair_rinse_bent": 80,
+    "toothpaste_dispense": 16,
+    "brush_strokes": 100,
+    "rinse": 24,
+    "towel_face_dry": 40,
+    "towel_hair_dry": 60,
+    "moisturizer_dispense": 16,
+    "lotion_rub": 60,
+    "hair_dry_sweep": 120,
+    "change_clothes": 80,
+    "sleep": 30
+  },
+  "sample_count_status": "AUTHOR_CANDIDATES_NOT_FROZEN_NOT_MEASURED_HUMAN_TIMINGS",
+  "native_elapsed_not_sample_count_is_duration": true,
+  "resident_tools_used_in_place": [
+    "face_cleanser",
+    "shampoo",
+    "toothbrush",
+    "toothpaste",
+    "rinse_cup",
+    "moisturizer",
+    "hairdryer"
+  ],
+  "no_required_adjacent_stage_transfer": true,
+  "new_bent_posture": {
+    "phase_ids": [
+      "face_wash_bent",
+      "scalp_wash_bent",
+      "hair_rinse_bent"
+    ],
+    "api": "bend_targets(actual_head,actual_spine3,actual_forward,actual_basin) then yield from enter_basin_bend(driver,targets)",
+    "candidate_offsets_m": {
+      "head_drop": 0.22,
+      "head_advance": 0.12,
+      "upper_torso_drop": 0.06,
+      "upper_torso_advance": 0.05
+    },
+    "target_search": false,
+    "native_fit_groups": [
+      "spine1",
+      "spine2",
+      "spine3",
+      "native neck/head if spherical"
+    ],
+    "controls_preserved": [
+      "fixed base/ground anchor",
+      "original0.025m actual fit bound",
+      "original measured-standing-feet gate",
+      "original paused70update FK budget",
+      "actual executed transition intervals"
+    ],
+    "rendered_face_gaze": "PENDING_RGB_REVIEW_NOT_PROVEN_BY_HEAD_EYE_PROXY"
+  },
+  "care_execution": {
+    "api": "execute_care_phase(driver,phase,CareContext,item=...,sample_count=explicit)",
+    "yields": "Caller executes actual step, same-ID sync and uncut capture per yield",
+    "return": "Measured phase evidence only; does not commit workflow",
+    "phase_count": 13,
+    "driver_methods": [
+      "return_to_standing",
+      "_body_transition",
+      "_human_pose_measurement",
+      "_reach_record",
+      "sync_held",
+      "all_grasps"
+    ],
+    "world_fields": [
+      "np",
+      "mn",
+      "actor",
+      "grasp",
+      "items",
+      "anchor_body",
+      "runtime.humanoid_urdf",
+      "floor_at",
+      "head_point",
+      "sim.get_world_time",
+      "tick",
+      "write",
+      "frame_rows",
+      "out"
+    ]
+  },
+  "shampoo": {
+    "held_same_native_id": true,
+    "tip_local_m": [
+      0,
+      0.23,
+      0.01
+    ],
+    "dispense_axis_tail_local_m": [
+      0,
+      0.17,
+      0.01
+    ],
+    "axis_length_m": 0.06,
+    "semantic_cap_down_dispensing_into_other_palm": true,
+    "cap_or_liquid_physics": false
+  },
+  "dryer": {
+    "held_same_native_id": true,
+    "tip_local_m": [
+      0,
+      0.15,
+      0.16
+    ],
+    "air_axis_tail_local_m": [
+      0,
+      0.15,
+      0.08
+    ],
+    "axis_length_m": 0.08,
+    "tail_to_tip_is_air_direction": true,
+    "nozzle_aims_at_head_via_two_actual_tool_markers": true,
+    "electricity_heat_hair_deformation": false,
+    "grip_local_m": [
+      0,
+      0.062,
+      -0.04
+    ],
+    "orientation_measurement": "Actual tip+air_axis_tail+grip three-point objective; handle remains below nozzle rather than unconstrained free roll."
+  },
+  "change_clothes": {
+    "api": "execute_change_clothes(driver,garment,sample_count=...,authorize_representation=...)",
+    "requires": [
+      "Actual night_clothes_bundle grasp",
+      "Measured nonstatic bilateral dressing path",
+      "Same-ID native release",
+      "Acknowledged dressing-use transaction before representation",
+      "Seven preloaded full-pajama visual parts attached to actual native bones",
+      "Actual RAW human before/after PNG, identical human pose and camera",
+      "Native rendered object-ID or per-part raw-RGB ROI visibility witness"
+    ],
+    "visual_part_keys": [
+      "torso",
+      "left_upper_arm",
+      "right_upper_arm",
+      "left_thigh",
+      "right_thigh",
+      "left_shin",
+      "right_shin"
+    ],
+    "native_visual_binding": "bone_from_visual matrices must be actually calibrated, not identity/axis guessed",
+    "collidable": false,
+    "semantic_limits": "Folded bundle explicitly consumed into worn rigid visual representation after use/release. No cloth physics; viewer text/sock colour/timer alone cannot pass."
+  },
+  "sleep": {
+    "api": [
+      "bed_motion_contract(actual_bed_geometry,actual_entry_floor_world)",
+      "fit_native_bed_waypoints(driver,contract)",
+      "execute_bed_transition(driver,waypoints,contract,rest_samples=...,garment=...)"
+    ],
+    "actual_geometry_schema": [
+      "native_id",
+      "handle",
+      "mattress_support_world_m",
+      "mattress_usable_world_bounds.min/max",
+      "head_direction_world"
+    ],
+    "body_COM_is_not_mattress": true,
+    "requires": [
+      "Single declared native bed-edge sit fit",
+      "Single actual-body-axis recline endpoint",
+      "Every joint/base/offset interval captured",
+      "Current head,pelvis,left/right ankle within mattress footprint",
+      "Actual bed-only support-ray IDs/gaps",
+      "Current empty hands",
+      "At least3strictly advancing measured rest samples",
+      "Current worn garment bindings sync during recline"
+    ],
+    "physiological_sleep_or_contact_physics": false,
+    "missing_geometry_or_native_fit": "BLOCKED_NO_TIMER_FALLBACK",
+    "ray_exclusions": "Actual human root + all actual human link_object_ids + garment context IDs; unrelated obstacles remain",
+    "body_marker_Y_lower_bound": {
+      "source": "Actual measured mattress_surface_y_m, or explicitly flat mattress usable bounds",
+      "numeric_readback_tolerance_m": 1e-05,
+      "body_COM_fallback": false
+    },
+    "evidence_scalar_types": "Literal True flags; nonnegative integer IDs; finite nonboolean native times and explicit ray distances <= unchanged contract gap"
+  },
+  "evidence_status": {
+    "pure_targets_and_guards": "13_FOCUSED_CPU_TESTS_PASS_NATIVE_PENDING",
+    "actual_native_motion": "PENDING",
+    "same_ID_clothing_visual_transition": "PENDING",
+    "actual_bed_endpoints_and_support": "PENDING",
+    "complete_uncut_reference": "PENDING",
+    "model_or_training": "NOT_RUN",
+    "bed_source_review_revision": "Independent CPU/source review completed; actual bed geometry, endpoint fits, support rays and rendered lying pose remain pending",
+    "care_and_garment_source": "Native adapters authored and peer reviewed; source-only evidence, not rendered/native validation"
+  },
+  "native_runs_scope": "Actual V2 care/change/sleep motion executions only. Two static Env-initialization attempts executed zero motions."
+}

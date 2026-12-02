@@ -1,0 +1,44 @@
+{
+  "status": "PASS_CPU_SOURCE_COMPATIBILITY_REVIEW_PENDING_ACTUAL_NATIVE_TYPE",
+  "scope": "New V2 finite numeric range reader and inherited initial-authoring candidate path; no scenario readiness promotion",
+  "source_sha256": {
+    "src/household_state_bench/hygiene_v2_native_scene.py": "afc432559937915218ab9f60efb249d4a957db85120b88465371cc6341bae8bb",
+    "tests/test_hygiene_v2_native_scene.py": "90fb9ea01c9f3fe4111739e619ede3cf4b1fe8e554f3f48f24008bd48741cc79",
+    "src/household_state_bench/hygiene_task_world.py": "4d483b92a5b92a5b10bb1b8925246c2316547b062ae7e3fa05eaba0480330699",
+    "src/household_state_bench/native_mesh_frames.py": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416",
+    "src/household_state_bench/native_visual_candidate_v1.py": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf",
+    "src/household_state_bench/hygiene_provisional_layout.py": "2dc148900db9c99936ec16b08024e777407f9e17c4beedf4a38d204e603830d2",
+    "tests/test_native_visual_candidate_v1.py": "c82a2be2bc7a1b3a851c72a1725e0f73e51fc9d0c4aed30697e1b68e32ce93d7"
+  },
+  "tests": {
+    "run": 5,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "log": "test_explicit_empty_true_cannot_contradict_positive_or_nonliteral_bounds (test_hygiene_v2_native_scene.NativeV2RangeBoundaryTests.test_explicit_empty_true_cannot_contradict_positive_or_nonliteral_bounds) ... ok\ntest_point_nan_inverse_or_infinite_unknown_range_stays_unsupported (test_hygiene_v2_native_scene.NativeV2RangeBoundaryTests.test_point_nan_inverse_or_infinite_unknown_range_stays_unsupported) ... ok\ntest_positive_actual_range_without_empty_API_preserves_measured_numbers (test_hygiene_v2_native_scene.NativeV2RangeBoundaryTests.test_positive_actual_range_without_empty_API_preserves_measured_numbers) ... ok\ntest_exact_saved_legacy_missing_api_error_is_supported_by_existing_candidate_path (__main__.NativeRangeDownstreamCompatibility.test_exact_saved_legacy_missing_api_error_is_supported_by_existing_candidate_path) ... ok\ntest_unrecognized_missing_api_error_is_not_silently_supported (__main__.NativeRangeDownstreamCompatibility.test_unrecognized_missing_api_error_is_not_silently_supported) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nOK\n"
+  },
+  "findings": [],
+  "observations": [
+    "V2 read_v2_native_range accepts finite ordered positive measured endpoints without requiring a missing empty API, while retaining explicit-empty contradiction/literal checks.",
+    "Point, NaN, inverse and infinite unknown ranges remain unsupported; bounds_basis and raw cached-before/computed/after snapshots remain recorded.",
+    "Inherited HygieneTaskWorld.spawn_initial calls collect_native_mesh_observation then evaluate_provisional_visual_candidate rather than the strict evaluate_native_mesh_observation path.",
+    "Shared collector still records missing is_empty as unavailable with endpoints. Existing provisional _range explicitly supports only the exact saved _magnum.Range3D legacy empty-getter error; initial_body_pose and positive_world_boxes then use that nonauthoritative candidate path.",
+    "No remaining deterministic downstream is_empty blocker was found in initial-authoring source. Other actual object ownership/frame/geometry gates can still refuse, and were not reclassified.",
+    "Shared historical native_mesh_frames, native_visual_candidate and HygieneTaskWorld were not modified."
+  ],
+  "limits": [
+    "CPU doubles only. Actual Native3.9 Range3D object acceptance has not been executed for this source.",
+    "No SSH, Habitat/Simulator/Env import or construction, GPU, model, native step, geometry authoring or new seed consumed.",
+    "No full V2 native scene, reference movie, garment visibility, transport, care, bed pose or Qwen result follows from this review.",
+    "Actual first attempt did not preserve enough range detail to identify its exact cause; actual second error does not retroactively establish the first cause."
+  ],
+  "execution": {
+    "native": 0,
+    "SSH": 0,
+    "GPU": 0,
+    "model": 0,
+    "shared_source_edits": 0,
+    "scenario_or_docs_edits": 0
+  },
+  "forbidden_modules_loaded": []
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "NATIVE39_CURRENT_SCENE_NODE_BOUNDS_API_DOCS_ONLY",
+  "pid": 1938850,
+  "python": "3.9.23 | packaged by conda-forge | (main, Jun  4 2025, 17:57:12) \n[GCC 13.3.0]",
+  "module": "habitat_sim._ext.habitat_sim_bindings",
+  "docs": {
+    "compute_cumulative_bb": "compute_cumulative_bb(self: habitat_sim._ext.habitat_sim_bindings.SceneNode) -> _magnum.Range3D\n\nRecursively compute the approximate axis aligned bounding boxes of the SceneGraph sub-tree rooted at this node.\n",
+    "cumulative_bb": "The approximate axis aligned bounding box of the SceneGraph sub-tree rooted at this node.",
+    "mesh_bb": "The axis aligned bounding box of the mesh drawables attached to this node."
+  },
+  "Env": 0,
+  "Simulator": 0,
+  "model": 0,
+  "property_invocations_on_instances": 0
+}

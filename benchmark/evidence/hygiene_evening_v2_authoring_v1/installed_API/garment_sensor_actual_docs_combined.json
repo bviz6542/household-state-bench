@@ -1,0 +1,53 @@
+{
+  "garment_sensor_installed_api_readonly.json": {
+    "sha256": "c2aaf8b405e70f99e0ea172e0f7c22ef3af3b5c9a0b3bff5c0c1e71580226937",
+    "data": {
+      "kind": "NATIVE39_SENSOR_API_SOURCE_ONLY_NO_ENV",
+      "pid": 1912505,
+      "python": "3.9.23 | packaged by conda-forge | (main, Jun  4 2025, 17:57:12) \n[GCC 13.3.0]",
+      "docs": {
+        "CameraSensorSpec": {
+          "semantic_target": "The type of information rendered by the semantic sensor. If this sensor is not semantic,\n            this is ignored. Acceptable values : [SEMANTIC_ID(default), OBJECT_ID]",
+          "sensor_type": "",
+          "uuid": ""
+        },
+        "SensorSpec": {
+          "sensor_type": "",
+          "uuid": ""
+        },
+        "ManagedRigidObject": {
+          "object_id": "System-generated ID for this Rigid Object construct.  Will be unique among Rigid Objects.",
+          "semantic_id": "Get or set this Rigid Object's semantic ID."
+        },
+        "SceneNode": {
+          "drawable_semantic_id": "This node's drawable's ID, for instance-based semantics",
+          "object_semantic_id": "This node's owning object's ID, for instance-based semantics",
+          "semantic_id": ""
+        }
+      },
+      "Env": 0,
+      "Simulator": 0,
+      "model": 0
+    }
+  },
+  "garment_sensor_enum_readonly.json": {
+    "sha256": "f7009da4782f5f92013a7a3f4097d69ac412135605d315dbfd3c7c6523435bb0",
+    "data": {
+      "kind": "EXACT_INSTALLED_SENSOR_SPEC_ENUM_NO_ENV",
+      "pid": 1914339,
+      "type_module": "habitat_sim._ext.habitat_sim_bindings",
+      "type_name": "SemanticSensorTarget",
+      "members": {
+        "DRAWABLE_ID": "SemanticSensorTarget.DRAWABLE_ID",
+        "SEMANTIC_ID": "SemanticSensorTarget.SEMANTIC_ID",
+        "OBJECT_ID": "SemanticSensorTarget.OBJECT_ID"
+      },
+      "binding_exports": [],
+      "default": "SemanticSensorTarget.SEMANTIC_ID",
+      "config_objects_only": 1,
+      "Env": 0,
+      "Simulator": 0,
+      "model": 0
+    }
+  }
+}

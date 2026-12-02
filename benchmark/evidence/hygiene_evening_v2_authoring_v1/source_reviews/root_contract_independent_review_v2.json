@@ -1,0 +1,65 @@
+{
+  "status": "PASS_CPU_SOURCE_REVIEW_FINDINGS_CLOSED",
+  "supersedes": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\washing-runnable-v1\\build\\hygiene-v2\\root_contract_independent_review.json",
+  "supersedes_sha256": "251b53abb4c8121c2aaef2dc2db9081969075240db41674e4ea8e11e17dd0641",
+  "old_review_preserved": true,
+  "reviewed_source_sha256": {
+    "src/household_state_bench/hygiene_v2_workflow.py": "2b485a05f8b194a94581ca08280cfac03b53336e9976dc0a13febc8af59b154a",
+    "src/household_state_bench/hygiene_v2_protocol.py": "9a2015c1cba00e6177584e2d9e3328951f716185b9f8878410668012ebc33e13",
+    "tests/test_hygiene_v2_workflow.py": "bf5925419c77ab2e720f6ab690ee57dc81ac7479a315fb2cf6c406d725d2fe19",
+    "tests/test_hygiene_v2_protocol.py": "6841b9cf7ef2d6de5d873fd47a31ea0eef64046eac4294bf4a143a0845f2b8a1",
+    "benchmark/scenarios/after_work_hygiene_v2/definition.json": "c4ef4ffd0a418988019097b52276ca5369d71b242da39adac5a56d83ae3f8084",
+    "benchmark/scenarios/after_work_hygiene_v2/inference_protocol.json": "be43cd3962925bf2bae0ce439ce9f08f56f6514b1c44750ad0c6b1ae15e52e18"
+  },
+  "source_unchanged_during_review": true,
+  "old_finding_ids_resolved": [
+    "F1",
+    "F2"
+  ],
+  "new_CPU_boundaries": [
+    {
+      "case": "string_false_bent_pose",
+      "rejected": true,
+      "error": "Visible supported bent-basin posture required",
+      "state_unchanged": true
+    },
+    {
+      "case": "string_false_current_bed_terminal",
+      "rejected": true,
+      "terminal": false
+    },
+    {
+      "case": "string_false_empty_hand_release",
+      "rejected": true,
+      "error": "Measured released support without pose repair required",
+      "state_unchanged": true
+    },
+    {
+      "case": "negative_native_id",
+      "rejected": true,
+      "error": "Distinct integer tool IDs required"
+    }
+  ],
+  "existing_root_tests_repeated": false,
+  "protocol_new_tests_source_review": [
+    "PNG raw_vision export explicitly selects bird/human/robot original images rather than arbitrary projected label text",
+    "Private inside-membership object key is rejected before output directory creation",
+    "Identity caption source uses fixed known IDs, not supplied free-text labels; prompt remains static and private scheduler is not imported"
+  ],
+  "scope": [
+    "Same user-confirmed basin -> vanity -> change -> bed partial order",
+    "Resident seven tools already at real use/home supports",
+    "Exact integer nonnegative native IDs and same-ID transport",
+    "Strict bool work/release/current terminal attestations",
+    "Visible clothing-after-release and actual current worn/bed support requirements",
+    "Default static19grammar and current-fact whitelist"
+  ],
+  "limits": [
+    "Pure typed attestations remain trusted native-adapter inputs, not CPU proof of real motion/grasp/support",
+    "New actual PNG test bodies reviewed only; Root ran them, reviewer did not repeat",
+    "Same-native-tick capture and free-text truth still require future reviewed native adapter; export image objects alone are not that proof",
+    "No native/model/GT-actor execution"
+  ],
+  "native_runs": 0,
+  "model_runs": 0
+}

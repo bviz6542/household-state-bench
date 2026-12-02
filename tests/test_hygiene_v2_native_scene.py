@@ -1,0 +1,219 @@
+"""Focused scene boundary doubles; no SDK import/Env/model execution."""
+import copy
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+import unittest
+
+from household_state_bench.hygiene_v2_native_scene import (
+    PROFILE, EveningCareWorld, asset_rows, reviewed_bed_evidence, validate_scene_inputs,
+    read_current_native_world_bounds,read_v2_native_range)
+from household_state_bench.hygiene_v2_workflow import ITEMS
+
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def inventory():
+    rows=[dict(id=i,root='repository',mesh='m',object_config='c',mesh_sha256='a'*64,
+               config_sha256='b'*64) for i in ITEMS]
+    rows.append(dict(rows[0],id='mirror_fixture'))
+    alias=dict(instance_id='dry_vanity_mirror',template_asset_id='mirror_fixture',
+               source_mesh_sha256='a'*64,source_config_sha256='b'*64)
+    return dict(reused_assets=rows,generated_assets=[],logical_movable_count=9,
+                reused_instance_bindings=[alias])
+
+
+class NativeSceneBoundaryTests(unittest.TestCase):
+    def test_import_does_not_load_sdk_or_model_runtime(self):
+        self.assertFalse(any(n in sys.modules for n in ('habitat_sim','torch','transformers','magnum')))
+
+    def test_alias_keeps_original_mesh_config_and_logical_count(self):
+        rows=asset_rows(inventory())
+        self.assertEqual(rows['dry_vanity_mirror']['mesh_sha256'],rows['mirror_fixture']['mesh_sha256'])
+        self.assertEqual(rows['dry_vanity_mirror']['unchanged_template_id'],'mirror_fixture')
+        self.assertTrue(set(ITEMS)<=set(rows))
+
+    def test_alias_digest_change_or_duplicate_id_is_rejected(self):
+        a=inventory();a['reused_instance_bindings'][0]['source_mesh_sha256']='c'*64
+        with self.assertRaisesRegex(ValueError,'altered'):asset_rows(a)
+        a=inventory();a['generated_assets']=[copy.deepcopy(a['reused_assets'][0])]
+        with self.assertRaisesRegex(ValueError,'Duplicate'):asset_rows(a)
+
+    def test_geometry_mode_cannot_instantiate_model_scope(self):
+        p=dict(profile=PROFILE,physical_gpu=0,geometry_survey_mode=True,mode='qwen')
+        with self.assertRaisesRegex(ValueError,'never runs a model'):
+            validate_scene_inputs(ROOT,p,True)
+
+    def test_missing_source_closure_fails_before_env_and_output(self):
+        p=dict(profile=PROFILE,physical_gpu=0,geometry_survey_mode=True,mode='component')
+        target=ROOT/'build/hygiene-v2/SHOULD_NOT_BE_CREATED_BY_FILE_FAILURE'
+        self.assertFalse(target.exists())
+        with self.assertRaisesRegex(ValueError,'source closure'):
+            EveningCareWorld(ROOT,p,target,geometry_survey_mode=True)
+        self.assertFalse(target.exists())
+
+    def test_bed_never_guesses_body_com_as_mattress(self):
+        raw=dict(handle='bed',native_id=7,translation_world_m=[0,.7,0])
+        with self.assertRaisesRegex(ValueError,'geometry review'):
+            reviewed_bed_evidence(raw,{})
+
+    def test_changed_current_bed_transform_invalidates_review(self):
+        raw=dict(handle='bed',native_id=7,translation_world_m=[0,.7,0],
+            world_transform_rows=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+            actual_world_bounds_min=[-1,0,-1],actual_world_bounds_max=[1,1,1],
+            center_support_ray=dict(first_named_upward_hit_world_m=[0,.9,0]))
+        proof=dict(status='REVIEWED_BED_GEOMETRY_FOR_V2_INITIAL_AUTHORING',reviewed_surface_not_body_COM=True,
+            scene_id='102817140',bed_handle='bed',world_transform_rows=copy.deepcopy(raw['world_transform_rows']),
+            actual_world_bounds_min=raw['actual_world_bounds_min'],actual_world_bounds_max=raw['actual_world_bounds_max'],
+            bed_geometry=dict(mattress_support_world_m=[0,.9,0]))
+        proof['world_transform_rows'][0][3]=.01
+        with self.assertRaisesRegex(ValueError,'differs'):reviewed_bed_evidence(raw,proof)
+
+    def test_current_bed_first_foreign_hit_cannot_reuse_a_named_lower_point(self):
+        raw=dict(handle='bed',native_id=7,translation_world_m=[0,.7,0],
+            world_transform_rows=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+            actual_world_bounds_min=[-1,0,-1],actual_world_bounds_max=[1,1,1],
+            center_support_ray=dict(first_named_upward_hit_world_m=[0,.9,0],hits=[
+                dict(object_id=99,point_world_m=[0,1,0],normal=[0,1,0],distance=.1),
+                dict(object_id=7,point_world_m=[0,.9,0],normal=[0,1,0],distance=.2)]))
+        proof=dict(status='REVIEWED_BED_GEOMETRY_FOR_V2_INITIAL_AUTHORING',reviewed_surface_not_body_COM=True,
+            scene_id='102817140',bed_handle='bed',world_transform_rows=raw['world_transform_rows'],
+            actual_world_bounds_min=raw['actual_world_bounds_min'],actual_world_bounds_max=raw['actual_world_bounds_max'],
+            bed_geometry=dict(mattress_support_world_m=[0,.9,0]))
+        with self.assertRaisesRegex(ValueError,'first unoccluded'):reviewed_bed_evidence(raw,proof)
+        raw['center_support_ray']['hits'][0]['distance']=.3
+        self.assertEqual(reviewed_bed_evidence(raw,proof)['native_id'],7)
+
+    def test_lower_shelf_surface_callback_uses_one_declared_height_ray(self):
+        w=EveningCareWorld.__new__(EveningCareWorld);calls=[]
+        obj=SimpleNamespace(object_id=42)
+        hit=SimpleNamespace(object_id=42,point=[1,.50,2],normal=[0,1,0],ray_distance=.05)
+        w.fixtures={'shelf':obj};w.furniture={}
+        w.mn=SimpleNamespace(Vector3=lambda *args:list(args))
+        w.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda start,direction:(start,direction)))
+        def cast(ray):calls.append(ray);return SimpleNamespace(hits=[hit])
+        w.sim=SimpleNamespace(cast_ray=cast,get_world_time=lambda:0.)
+        result=w.surface_callback('shelf',1,2,'lower_shelf',.50)
+        self.assertEqual(len(calls),1);self.assertEqual(calls[0][0],[1,.55,2])
+        self.assertEqual(result['height_y_world_m'],.50)
+        hit.object_id=99
+        with self.assertRaisesRegex(RuntimeError,'named-parent'):w.surface_callback('shelf',1,2,'lower_shelf',.50)
+
+    def test_named_support_cannot_hide_behind_a_nearer_foreign_hit(self):
+        w=EveningCareWorld.__new__(EveningCareWorld)
+        w.fixtures={'shelf':SimpleNamespace(object_id=42)};w.furniture={}
+        w.mn=SimpleNamespace(Vector3=lambda *args:list(args))
+        w.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda start,direction:(start,direction)))
+        named=SimpleNamespace(object_id=42,point=[1,.50,2],normal=[0,1,0],ray_distance=.05)
+        foreign=SimpleNamespace(object_id=99,point=[1,.54,2],normal=[0,1,0],ray_distance=.01)
+        hits=[named,foreign]  # SDK enumeration order is not a visibility guarantee.
+        w.sim=SimpleNamespace(cast_ray=lambda ray:SimpleNamespace(hits=hits),get_world_time=lambda:0.)
+        with self.assertRaisesRegex(RuntimeError,'First unexcluded'):
+            w.surface_callback('shelf',1,2,'foreign_occluder',.50)
+        raw=w.support_rays['foreign_occluder']
+        self.assertFalse(raw['accepted']);self.assertEqual(raw['excluded_hit_ids'],[])
+        self.assertEqual(raw['first_hit']['object_id'],99)
+        self.assertEqual([r['object_id'] for r in raw['ray_hits']],[42,99])
+        foreign.ray_distance=.10
+        self.assertTrue(w.surface_callback('shelf',1,2,'named_first',.50)['accepted'])
+
+
+def node(low,high,translation=(0,0,0),empty=False):
+    # Native Matrix4 indexing is columns, exactly as native_rows reads it.
+    matrix=[[1.,0.,0.,0.],[0.,1.,0.,0.],[0.,0.,1.,0.],list(translation)+[1.]]
+    box=SimpleNamespace(min=low,max=high,is_empty=empty)
+    return SimpleNamespace(cumulative_bb=box,compute_cumulative_bb=lambda:box,
+                           absolute_transformation=lambda:matrix)
+
+
+class NativeBoundsUnionBoundaryTests(unittest.TestCase):
+    def test_stale_cached_box_uses_one_explicit_compute_return_and_records_both(self):
+        n=node([float('inf')]*3,[-float('inf')]*3,empty=True);calls=[]
+        fresh=SimpleNamespace(min=[-1,0,-2],max=[1,1,2],is_empty=False)
+        def compute():calls.append('compute');n.cumulative_bb=fresh;return fresh
+        n.compute_cumulative_bb=compute
+        obj=SimpleNamespace(object_id=6,handle='CPU_STALE_CACHE',root_scene_node=n)
+        records=[];low,high=read_current_native_world_bounds(obj,records.append,'table_37')
+        self.assertEqual(calls,['compute']);self.assertEqual(low,[-1.,0.,-2.]);self.assertEqual(high,[1.,1.,2.])
+        row=records[-1]['nodes'][0]
+        self.assertEqual(row['cached_range_before']['classification'],'STRUCTURAL_EMPTY')
+        self.assertEqual(row['computed_range']['classification'],'GEOMETRY_BEARING')
+        self.assertEqual(row['cached_range_after']['classification'],'GEOMETRY_BEARING')
+        self.assertEqual(row['compute_cumulative_bb_calls'],1)
+
+    def test_missing_explicit_compute_method_never_uses_positive_cache(self):
+        n=node([0,0,0],[1,1,1]);del n.compute_cumulative_bb
+        obj=SimpleNamespace(object_id=6,handle='CPU_MISSING_API',root_scene_node=n)
+        records=[]
+        with self.assertRaisesRegex(RuntimeError,'no cached fallback'):
+            read_current_native_world_bounds(obj,records.append,'table_37')
+        self.assertEqual(records[-1]['status'],'BOUNDS_READ_ERROR')
+
+    def test_empty_articulated_root_uses_each_actual_link_world_transform(self):
+        empty=node([float('inf')]*3,[-float('inf')]*3,empty=True)
+        links={-1:node([-1,0,-1],[0,.2,0]),0:node([0,0,0],[1,1,1],(2,0,0)),
+               1:node([-1,0,0],[0,2,1],(0,1,0))}
+        links[1].absolute_transformation=lambda:[[0,0,-1,0],[0,1,0,0],[1,0,0,0],[0,1,0,1]]
+        obj=SimpleNamespace(object_id=7,handle='CPU_ARTICULATED',root_scene_node=empty,
+            get_link_ids=lambda:[0,1],get_link_scene_node=lambda i:links[i])
+        records=[];low,high=read_current_native_world_bounds(obj,records.append,'bed_45')
+        self.assertEqual(low,[-1.,0.,-1.]);self.assertEqual(high,[3.,3.,1.])
+        self.assertEqual(records[-1]['nodes'][0]['range']['classification'],'STRUCTURAL_EMPTY')
+        self.assertEqual(records[-1]['logical_id'],'bed_45')
+        self.assertEqual([r['link_id'] for r in records[-1]['nodes'][1:]],[-1,0,1])
+
+    def test_rigid_positive_root_stays_actual_source_without_catalog_substitution(self):
+        obj=SimpleNamespace(object_id=8,handle='CPU_RIGID',root_scene_node=node([-1,-2,-3],[1,2,3],(4,5,6)))
+        records=[];low,high=read_current_native_world_bounds(obj,records.append,'table_37')
+        self.assertEqual(low,[3.,3.,3.]);self.assertEqual(high,[5.,7.,9.])
+        self.assertFalse(records[-1]['catalog_or_zero_fallback'])
+
+    def test_all_empty_ranges_reject_with_per_object_attempt_before_exception(self):
+        empty=node([float('inf')]*3,[-float('inf')]*3,empty=True)
+        obj=SimpleNamespace(object_id=9,handle='CPU_EMPTY',root_scene_node=empty,
+            get_link_ids=lambda:[0],get_link_scene_node=lambda i:empty)
+        w=EveningCareWorld.__new__(EveningCareWorld);saved=[]
+        w.write=lambda name,value:saved.append((name,copy.deepcopy(value)))
+        with self.assertRaisesRegex(RuntimeError,'No actual geometry-bearing'):
+            w.native_identity(obj,logical_id='unknown_furniture')
+        self.assertEqual(saved[-1][0],'native_bounds_attempts.json')
+        row=saved[-1][1][-1]
+        self.assertEqual(row['native_id'],9);self.assertEqual(row['logical_id'],'unknown_furniture')
+        self.assertEqual(row['status'],'BOUNDS_READ_ERROR')
+
+    def test_ambiguous_nonfinite_root_cannot_skip_to_a_positive_link(self):
+        invalid=node([float('nan'),0,0],[1,1,1],empty=False)
+        obj=SimpleNamespace(object_id=10,handle='CPU_INVALID',root_scene_node=invalid,
+            get_link_ids=lambda:[0],get_link_scene_node=lambda i:node([0,0,0],[1,1,1]))
+        records=[]
+        with self.assertRaisesRegex(RuntimeError,'Unsupported actual native node range'):
+            read_current_native_world_bounds(obj,records.append,'unresolved')
+        self.assertEqual(records[-1]['status'],'BOUNDS_READ_ERROR')
+
+
+class NativeV2RangeBoundaryTests(unittest.TestCase):
+    def test_positive_actual_range_without_empty_API_preserves_measured_numbers(self):
+        box=SimpleNamespace(min=[-.251,-.26665,-.25014],max=[.251,.26665,.25014])
+        row=read_v2_native_range(box)
+        self.assertEqual(row['classification'],'GEOMETRY_BEARING')
+        self.assertFalse(row['explicit_empty_API_available']);self.assertEqual(row['min'],box.min)
+        n=node([0,0,0],[1,1,1]);n.cumulative_bb=box;n.compute_cumulative_bb=lambda:box
+        obj=SimpleNamespace(object_id=46,handle='CPU_TABLE46',root_scene_node=n)
+        records=[];low,high=read_current_native_world_bounds(obj,records.append,'table_22')
+        self.assertEqual(low,box.min);self.assertEqual(high,box.max)
+
+    def test_explicit_empty_true_cannot_contradict_positive_or_nonliteral_bounds(self):
+        positive=SimpleNamespace(min=[0,0,0],max=[1,1,1],is_empty=True)
+        self.assertEqual(read_v2_native_range(positive)['classification'],'UNSUPPORTED')
+        positive.is_empty=1
+        self.assertEqual(read_v2_native_range(positive)['classification'],'UNSUPPORTED')
+
+    def test_point_nan_inverse_or_infinite_unknown_range_stays_unsupported(self):
+        for low,high in (([0,0,0],[0,0,0]),([float('nan'),0,0],[1,1,1]),
+                         ([1,1,1],[0,0,0]),([float('inf')]*3,[-float('inf')]*3)):
+            with self.subTest(low=low,high=high):
+                self.assertEqual(read_v2_native_range(SimpleNamespace(min=low,max=high))['classification'],'UNSUPPORTED')
+
+
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,39 @@
+{
+  "schema": "hygiene_v2_private_human_preferences_v1",
+  "model_input_allowed": false,
+  "private_priority_variants": {
+    "face_hair_teeth": [
+      "WashFace",
+      "ShampooHair",
+      "BrushTeeth",
+      "TowelDry",
+      "Moisturize",
+      "BlowDryHair",
+      "ChangeClothes",
+      "Sleep"
+    ],
+    "teeth_face_hair": [
+      "BrushTeeth",
+      "WashFace",
+      "ShampooHair",
+      "TowelDry",
+      "BlowDryHair",
+      "Moisturize",
+      "ChangeClothes",
+      "Sleep"
+    ],
+    "hair_teeth_face": [
+      "ShampooHair",
+      "BrushTeeth",
+      "WashFace",
+      "TowelDry",
+      "Moisturize",
+      "BlowDryHair",
+      "ChangeClothes",
+      "Sleep"
+    ]
+  },
+  "selection": "Choose currently ready work by preference; use another ready work when preferred unavailable. Self-fetch a missing currently prerequisite-eligible towel/clothing; clear remaining released used props before bed. No forced idle. ",
+  "native_executions": 0,
+  "heldout_or_measured_human_distribution": false
+}

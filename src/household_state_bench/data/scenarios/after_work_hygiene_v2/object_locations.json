@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "scenario_id": "after_work_hygiene_v2",
+  "stage": "DEFINITION_ONLY",
+  "native_validated": false,
+  "layout_candidate": "layout_candidate.json",
+  "item_count": 9,
+  "object_locations": [
+    {
+      "item_id": "toothbrush",
+      "role": "resident_care_tool",
+      "initial": {
+        "kind": "released_support",
+        "region": "brush_rest_home"
+      },
+      "use": {
+        "station": "basin",
+        "region": "brush_rest_home"
+      },
+      "final": {
+        "kind": "released_support",
+        "region": "brush_rest_home"
+      },
+      "default_preparatory_transport": false,
+      "why_no_transport": "Already at the actual use station; direct human grasp/use/release, no artificial adjacent source→stage move.",
+      "shared_transport_if_displaced": "Either actor may restore an actually displaced/released unclaimed tool; no mandatory role",
+      "native_initial_and_final_for_v2": "PENDING"
+    },
+    {
+      "item_id": "toothpaste",
+      "role": "resident_care_tool",
+      "initial": {
+        "kind": "released_support",
+        "region": "oral_prep_stage"
+      },
+      "use": {
+        "station": "basin",
+        "region": "oral_prep_stage"
+      },
+      "final": {
+        "kind": "released_support",
+        "region": "oral_prep_stage"
+      },
+      "default_preparatory_transport": false,
+      "why_no_transport": "Already at the actual use station; direct human grasp/use/release, no artificial adjacent source→stage move.",
+      "shared_transport_if_displaced": "Either actor may restore an actually displaced/released unclaimed tool; no mandatory role",
+      "native_initial_and_final_for_v2": "PENDING"
+    },
+    {
+      "item_id": "rinse_cup",
+      "role": "resident_care_tool",
+      "initial": {
+        "kind": "released_support",
+        "region": "basin_cup_home"
+      },
+      "use": {
+        "station": "basin",
+        "region": "basin_cup_home"
+      },
+      "final": {
+        "kind": "released_support",
+        "region": "basin_cup_home"
+      },
+      "default_preparatory_transport": false,
+      "why_no_transport": "Already at the actual use station; direct human grasp/use/release, no artificial adjacent source→stage move.",
+      "shared_transport_if_displaced": "Either actor may restore an actually displaced/released unclaimed tool; no mandatory role",
+      "native_initial_and_final_for_v2": "PENDING"
+    },
+    {
+      "item_id": "face_cleanser",
+      "role": "resident_care_tool",
+      "initial": {
+        "kind": "released_support",
+        "region": "cleanser_stage"
+      },
+      "use": {
+        "station": "basin",
+        "region": "cleanser_stage"
+      },
+      "final": {
+        "kind": "released_support",
+        "region": "cleanser_stage"
+      },
+      "default_preparatory_transport": false,
+      "why_no_transport": "Already at the actual use station; direct human grasp/use/release, no artificial adjacent source→stage move.",
+      "shared_transport_if_displaced": "Either actor may restore an actually displaced/released unclaimed tool; no mandatory role",
+      "native_initial_and_final_for_v2": "PENDING"
+    },
+    {
+      "item_id": "shampoo",
+      "role": "resident_care_tool",
+      "initial": {
+        "kind": "released_support",
+        "region": "shampoo_home"
+      },
+      "use": {
+        "station": "basin",
+        "region": "shampoo_home"
+      },
+      "final": {
+        "kind": "released_support",
+        "region": "shampoo_home"
+      },
+      "default_preparatory_transport": false,
+      "why_no_transport": "Already at the actual use station; direct human grasp/use/release, no artificial adjacent source→stage move.",
+      "shared_transport_if_displaced": "Either actor may restore an actually displaced/released unclaimed tool; no mandatory role",
+      "native_initial_and_final_for_v2": "PENDING"
+    },
+    {
+      "item_id": "moisturizer",
+      "role": "resident_care_tool",
+      "initial": {
+        "kind": "released_support",
+        "region": "vanity_lotion_home"
+      },
+      "use": {
+        "station": "vanity",
+        "region": "vanity_lotion_home"
+      },
+      "final": {
+        "kind": "released_support",
+        "region": "vanity_lotion_home"
+      },
+      "default_preparatory_transport": false,
+      "why_no_transport": "Already at the actual use station; direct human grasp/use/release, no artificial adjacent source→stage move.",
+      "shared_transport_if_displaced": "Either actor may restore an actually displaced/released unclaimed tool; no mandatory role",
+      "native_initial_and_final_for_v2": "PENDING"
+    },
+    {
+      "item_id": "hairdryer",
+      "role": "resident_care_tool",
+      "initial": {
+        "kind": "released_support",
+        "region": "vanity_dryer_home"
+      },
+      "use": {
+        "station": "vanity",
+        "region": "vanity_dryer_home"
+      },
+      "final": {
+        "kind": "released_support",
+        "region": "vanity_dryer_home"
+      },
+      "default_preparatory_transport": false,
+      "why_no_transport": "Already at the actual use station; direct human grasp/use/release, no artificial adjacent source→stage move.",
+      "shared_transport_if_displaced": "Either actor may restore an actually displaced/released unclaimed tool; no mandatory role",
+      "native_initial_and_final_for_v2": "PENDING"
+    },
+    {
+      "item_id": "face_towel",
+      "role": "one_clean_towel_for_face_and_hair_then_used_textile",
+      "initial": {
+        "kind": "released_support",
+        "region": "linen_storage",
+        "cleanliness": "clean"
+      },
+      "use": {
+        "station": "basin",
+        "region": "basin_towel_stage",
+        "same_native_id_through_face_and_hair": true
+      },
+      "final": {
+        "kind": "released_inside_container",
+        "region": "used_towel_receiver",
+        "cleanliness": "used"
+      },
+      "default_preparatory_transport": true,
+      "shared_actions": [
+        "linen_storage→basin_towel_stage before actual need",
+        "basin_towel_stage→used_towel_receiver only after both uses/actual released unclaimed towel"
+      ],
+      "why_transport": "Clean linen is stored in bedroom storage; wet/used textiles belong in the laundry receiver, not on the vanity or clean shelf.",
+      "clean_unused_return": "linen_storage",
+      "used_return": "used_towel_receiver",
+      "used_cannot_become_clean_by_return": true,
+      "native_initial_and_final_for_v2": "PENDING"
+    },
+    {
+      "item_id": "night_clothes_bundle",
+      "role": "folded_night_clothes_and_later_explicit_worn_representation",
+      "initial": {
+        "kind": "released_support",
+        "region": "night_clothes_storage"
+      },
+      "use": {
+        "station": "bedroom_change",
+        "region": "bedroom_change_stage"
+      },
+      "final": {
+        "kind": "semantic_worn",
+        "region": "human_worn_semantic",
+        "physical_support": null
+      },
+      "default_preparatory_transport": false,
+      "shared_actions": [
+        "Either actor may prepare bundle from open shelf at changing bench",
+        "Human may fetch it directly instead; preparation is not a robot-only gate"
+      ],
+      "why_transport": "Preparing the change-bench while the person is occupied at basin/vanity can avoid a storage detour; benefit must be measured, not presumed.",
+      "changing_commit": "Same-ID native pickup and authored changing gesture plus explicit visual garment state evidence; no timer-only success or silent teleport.",
+      "render_contract": "A folded bundle must not remain visibly duplicated on the bench while counted as worn. Any semantic representation change requires explicit actor/work commit and raw pre/post images.",
+      "worn_semantic_native_visual_implementation": "PENDING",
+      "native_initial_and_final_for_v2": "PENDING"
+    }
+  ],
+  "station_order": [
+    "basin",
+    "vanity",
+    "bedroom_change",
+    "bedroom_bed"
+  ],
+  "shared_capabilities": {
+    "human_can_self_fetch": true,
+    "human_can_clear": true,
+    "robot_can_supply_and_clear_released_unclaimed_objects": true,
+    "no_forced_idle_or_transport_owner": true
+  },
+  "old_results_reused_as_v2_success": false,
+  "source_implemented_native_unvalidated": [
+    "Nine-tool initial/use/final scene authoring and actual-support guards",
+    "Resident in-place tool work plus shared transport/claim/release adapter",
+    "Fixed-size seven-part garment/bone initializer and raw RGB/OBJECT_ID evidence adapter",
+    "Bed declaration/review and measured lying/support guards",
+    "Full native reference entry and lifetime-flock parent"
+  ],
+  "actual_native_validation_pending": [
+    "New scene fixture/tool placement",
+    "New supports/reach/grasp/route",
+    "Garment visual commit",
+    "Bed support/lying pose",
+    "Full native rollout"
+  ],
+  "native_scene_attempts": 2,
+  "attempt_scope": "Both Env initializations stopped before authoring these objects; no location in this file is native validated."
+}

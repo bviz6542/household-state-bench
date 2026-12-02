@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "tests": 96,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 0.6874566078186035,
+  "patterns": [
+    "test_hygiene_v2_workflow.py",
+    "test_hygiene_v2_protocol.py",
+    "test_hygiene_v2_private_policy.py",
+    "test_hygiene_v2_layout.py",
+    "test_hygiene_v2_native_scene.py",
+    "test_hygiene_v2_native_driver.py",
+    "test_hygiene_v2_spatial_access.py",
+    "test_hygiene_v2_bed_review.py",
+    "test_hygiene_v2_garment_binding.py",
+    "test_hygiene_v2_garment_capture.py",
+    "test_hygiene_v2_garment_evidence.py"
+  ],
+  "reason": "Combined new-source integration after spatial authority, callable camera/bone identity and current-bounds refresh changes; unchanged geometry generation/motion suites excluded.",
+  "source_sha256": {
+    "src/household_state_bench/hygiene_v2_assets.py": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+    "src/household_state_bench/hygiene_v2_bed_review.py": "e68e64efdc1e7492b5f1fe44d5214c913e4d746df892abd10da8bdd2a3899be4",
+    "src/household_state_bench/hygiene_v2_garment_binding.py": "5c61b5e49548cd3ad23650c217522843d740319132cf1a682eed1fab0a3a5254",
+    "src/household_state_bench/hygiene_v2_garment_capture.py": "3bbd57613cc938342aa9eb3d7399274a3103236d402439f2895aaffc8dbb4d44",
+    "src/household_state_bench/hygiene_v2_garment_evidence.py": "f2361b3335f1b4294832b9ef128812f9d1528e85db368d34a91156e4341ba3c1",
+    "src/household_state_bench/hygiene_v2_layout.py": "d9ae9c8006ebceb2212f8dcd5cd1acb7ba89e3d4c86fcce09b58aee539d603da",
+    "src/household_state_bench/hygiene_v2_motions.py": "fae7ede032adbefb16b1a9b980483f2ab3a47359f1159f95494243d6a66f53d7",
+    "src/household_state_bench/hygiene_v2_native_driver.py": "af0cea607887115cddd03dca9d5aa96e989e02fc1b0498f4b1b0eab332b1ec5d",
+    "src/household_state_bench/hygiene_v2_native_scene.py": "1d412b8e50431bfdadf26b5fabb070143e6288f5d4ea4151b537810bb4cc570c",
+    "src/household_state_bench/hygiene_v2_private_policy.py": "383c350739bbf5370ea2d23c0e72cca15741e0c5ce3af66c34c1f0aba11a55ee",
+    "src/household_state_bench/hygiene_v2_protocol.py": "9a2015c1cba00e6177584e2d9e3328951f716185b9f8878410668012ebc33e13",
+    "src/household_state_bench/hygiene_v2_spatial_access.py": "1387cea32bf2ab1b0bd19c23e3c21cf402ad5e44124ddcfdfa27513a4b206812",
+    "src/household_state_bench/hygiene_v2_workflow.py": "2b485a05f8b194a94581ca08280cfac03b53336e9976dc0a13febc8af59b154a",
+    "scripts/run_hygiene_v2_reference.py": "091fd7384520429c9e7b4d3a14f807c7c24f6f90e34483a279e50f30515df0b7",
+    "scripts/launch_hygiene_v2_reference.py": "a17350e554a99a3e339118877ca08321036434c55550ccd08855ea2e077938a4"
+  },
+  "forbidden_runtime_modules": [],
+  "native_Env": 0,
+  "model": 0,
+  "log_sha256": "582dc82d78fc9d38b200960491931ebd24c4dd115d3adbaa97fd3fa6ee3fd061"
+}

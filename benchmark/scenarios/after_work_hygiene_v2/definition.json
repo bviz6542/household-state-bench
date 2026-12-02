@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "scenario_id": "after_work_hygiene_v2",
+  "title_ko": "귀가 후 세면·헤어 관리와 취침 준비",
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "runtime_implemented_for_this_version": true,
+  "native_runs": 2,
+  "model_runs": 0,
+  "training_steps": 0,
+  "authority": {
+    "kind": "EXPLICIT_USER_SCENARIO_AGREEMENT",
+    "date": "2026-12-02",
+    "user_agreement_ko": "세면대에서 세수(클렌징), 머리 감기(샴푸), 양치(치약, 칫솔), 닦기(수건)하고, 방 화장대에서 보습(로션), 머리 말리기(드라이어기)까지 하고나서 침실에 가서 옷 갈아입고 자는 흐름",
+    "replaces_draft_only": [
+      "Shower/body washing proposal",
+      "Separate extra shower room"
+    ],
+    "historical_runs_preserved": [
+      "H22 reference",
+      "V24 Qwen development episode"
+    ]
+  },
+  "ultimate_goal": {
+    "ko": "사람이 세면대에서 세안·머리 감기·양치·수건 닦기를 마치고, 화장대에서 보습·머리 말리기를 한 뒤 잠옷으로 갈아입고 침대에서 쉬도록 돕는다. 사용한 수건은 세탁물 수거 장소에, 재사용 도구는 실제 보관·사용 위치에 정리하고 양손과 작업·운반·공간 예약을 비운다."
+  },
+  "station_sequence": [
+    "basin",
+    "vanity",
+    "bedroom_change",
+    "bedroom_bed"
+  ],
+  "same_bedroom_functional_zones_allowed": true,
+  "reference_work_order": [
+    "WashFace",
+    "ShampooHair",
+    "BrushTeeth",
+    "TowelDry",
+    "Moisturize",
+    "BlowDryHair",
+    "ChangeClothes",
+    "Sleep"
+  ],
+  "public_partial_order": {
+    "WashFace": [],
+    "ShampooHair": [],
+    "BrushTeeth": [],
+    "TowelDry": [
+      "WashFace",
+      "ShampooHair",
+      "BrushTeeth"
+    ],
+    "Moisturize": [
+      "WashFace",
+      "ShampooHair",
+      "BrushTeeth",
+      "TowelDry"
+    ],
+    "BlowDryHair": [
+      "WashFace",
+      "ShampooHair",
+      "BrushTeeth",
+      "TowelDry"
+    ],
+    "ChangeClothes": [
+      "Moisturize",
+      "BlowDryHair"
+    ],
+    "Sleep": [
+      "ChangeClothes"
+    ]
+  },
+  "human_work": [
+    {
+      "id": "WashFace",
+      "station": "basin",
+      "needs": [
+        "face_cleanser"
+      ],
+      "phases": [
+        "cleanser_dispense",
+        "face_wash_bent"
+      ]
+    },
+    {
+      "id": "ShampooHair",
+      "station": "basin",
+      "needs": [
+        "shampoo"
+      ],
+      "phases": [
+        "shampoo_dispense",
+        "scalp_wash_bent",
+        "hair_rinse_bent"
+      ]
+    },
+    {
+      "id": "BrushTeeth",
+      "station": "basin",
+      "needs": [
+        "toothbrush",
+        "toothpaste",
+        "rinse_cup"
+      ],
+      "phases": [
+        "toothpaste_dispense",
+        "brush_strokes",
+        "rinse"
+      ]
+    },
+    {
+      "id": "TowelDry",
+      "station": "basin",
+      "needs": [
+        "face_towel"
+      ],
+      "phases": [
+        "towel_face_dry",
+        "towel_hair_dry"
+      ]
+    },
+    {
+      "id": "Moisturize",
+      "station": "vanity",
+      "needs": [
+        "moisturizer"
+      ],
+      "phases": [
+        "moisturizer_dispense",
+        "lotion_rub"
+      ]
+    },
+    {
+      "id": "BlowDryHair",
+      "station": "vanity",
+      "needs": [
+        "hairdryer"
+      ],
+      "phases": [
+        "hair_dry_sweep"
+      ]
+    },
+    {
+      "id": "ChangeClothes",
+      "station": "bedroom_change",
+      "needs": [
+        "night_clothes_bundle"
+      ],
+      "phases": [
+        "change_clothes"
+      ]
+    },
+    {
+      "id": "Sleep",
+      "station": "bedroom_bed",
+      "needs": [],
+      "phases": [
+        "sleep"
+      ]
+    }
+  ],
+  "tool_count": 9,
+  "tool_ids": [
+    "toothbrush",
+    "toothpaste",
+    "rinse_cup",
+    "face_cleanser",
+    "face_towel",
+    "moisturizer",
+    "shampoo",
+    "hairdryer",
+    "night_clothes_bundle"
+  ],
+  "logical_object_map": [
+    {
+      "item": "toothbrush",
+      "initial": "brush_rest_home",
+      "use": "brush_rest_home",
+      "final": "brush_rest_home",
+      "resident_use_in_place": true
+    },
+    {
+      "item": "toothpaste",
+      "initial": "oral_prep_stage",
+      "use": "oral_prep_stage",
+      "final": "oral_prep_stage",
+      "resident_use_in_place": true
+    },
+    {
+      "item": "rinse_cup",
+      "initial": "basin_cup_home",
+      "use": "basin_cup_home",
+      "final": "basin_cup_home",
+      "resident_use_in_place": true
+    },
+    {
+      "item": "face_cleanser",
+      "initial": "cleanser_stage",
+      "use": "cleanser_stage",
+      "final": "cleanser_stage",
+      "resident_use_in_place": true
+    },
+    {
+      "item": "face_towel",
+      "initial": "linen_storage",
+      "use": "basin_towel_stage",
+      "final": "used_towel_receiver",
+      "resident_use_in_place": false
+    },
+    {
+      "item": "moisturizer",
+      "initial": "vanity_lotion_home",
+      "use": "vanity_lotion_home",
+      "final": "vanity_lotion_home",
+      "resident_use_in_place": true
+    },
+    {
+      "item": "shampoo",
+      "initial": "shampoo_home",
+      "use": "shampoo_home",
+      "final": "shampoo_home",
+      "resident_use_in_place": true
+    },
+    {
+      "item": "hairdryer",
+      "initial": "vanity_dryer_home",
+      "use": "vanity_dryer_home",
+      "final": "vanity_dryer_home",
+      "resident_use_in_place": true
+    },
+    {
+      "item": "night_clothes_bundle",
+      "initial": "night_clothes_storage",
+      "use": "bedroom_change_stage",
+      "final": "human_worn_semantic",
+      "resident_use_in_place": false
+    }
+  ],
+  "resident_tool_rule": "세면대의 칫솔·치약·컵·클렌저·샴푸, 화장대의 로션·드라이어는 제자리에서 사용한다. 운반 횟수를 늘리기 위한 옆자리 공급은 요구하지 않는다.",
+  "transport_meaning_ko": "실제 수납 장소에서 깨끗한 수건을 준비하고, 배치상 도움이 되는 경우 잠옷을 준비하며, 사용 후 놓인 수건을 세탁물 수거 장소로 옮긴다. 사람도 직접 운반할 수 있고 로봇의 이득을 위해 강제로 기다리게 하지 않는다.",
+  "human_capabilities": {
+    "exclusive_personal_work": [
+      "WashFace",
+      "ShampooHair",
+      "BrushTeeth",
+      "TowelDry",
+      "Moisturize",
+      "BlowDryHair",
+      "ChangeClothes",
+      "Sleep"
+    ],
+    "may_fetch_and_clear": true,
+    "may_choose_currently_feasible_work": true,
+    "no_forced_idle_for_robot_benefit": true
+  },
+  "robot_capabilities": {
+    "transport_actions": [
+      "SUPPLY_ITEM",
+      "RETURN_ITEM"
+    ],
+    "may_wait": true,
+    "may_perform_personal_hygiene": false,
+    "all_public_arguments_static": true,
+    "private_correct_action_mask": false
+  },
+  "terminal_current": {
+    "human_work_ACKs": [
+      "WashFace",
+      "ShampooHair",
+      "BrushTeeth",
+      "TowelDry",
+      "Moisturize",
+      "BlowDryHair",
+      "ChangeClothes",
+      "Sleep"
+    ],
+    "physical_tool_supports": {
+      "toothbrush": "brush_rest_home",
+      "toothpaste": "oral_prep_stage",
+      "rinse_cup": "basin_cup_home",
+      "face_cleanser": "cleanser_stage",
+      "face_towel": "used_towel_receiver",
+      "moisturizer": "vanity_lotion_home",
+      "shampoo": "shampoo_home",
+      "hairdryer": "vanity_dryer_home"
+    },
+    "clothing": "Verified visible declared worn representation, same avatar; no claim of cloth simulation",
+    "rest": "Verified actual bed-aligned lying/rest pose; no physiological sleep claim",
+    "empty_native_grippers": true,
+    "pending_work_transports_claims_space_leases": 0
+  },
+  "observation_contract": {
+    "images": [
+      "bird",
+      "human",
+      "robot"
+    ],
+    "same_native_tick": true,
+    "static_public_goal_and_grammar": true,
+    "human_future_private_policy_GT_progress_excluded": true,
+    "viewer_overlays_not_model_input": true,
+    "temporal_input_ablation": "PROPOSAL_ONLY_NOT_IMPLEMENTED"
+  },
+  "asset_inventory": "assets/after_work_hygiene_v2.json",
+  "layout": "layout_candidate.json",
+  "locations": "object_locations.json",
+  "motion_bindings": "motion_bindings.json",
+  "motion_and_semantic_limits": [
+    "Bent face/hair washing requires measured supported posture and visual review",
+    "Standing drying/lotion/dryer motions with actual same-ID tools; dryer nozzle faces head",
+    "All new motion/native-layout readiness remains pending",
+    "ChangeClothes requires verified dressing motion plus declared visible representation transition after real release; no timer-only clothing flag",
+    "Sleep means authored bed-rest pose, not physiological sleep",
+    "No fluid/skin/oral contact, cloth dynamics, heat, electricity, biological hygiene or medical efficacy validation"
+  ],
+  "readiness": {
+    "pure_workflow_boundaries": "13 focused CPU cases PASS; strict native-attestation contract doubles, not simulator evidence",
+    "native_layout": "BLOCKED: both static Env initializations stopped before fixture/tool authoring. Attempt2 recorded finite positive table_22 bounds but the reader required an unavailable _magnum.Range3D.is_empty API. Current V2-only range-reader fix is CPU source only; actual Native3.9 class and scene validation pending.",
+    "complete_native_reference": "NOT_ATTEMPTED",
+    "uncut_native_video": "NOT_YET_AVAILABLE_FOR_V2",
+    "Qwen27B": "NOT_ATTEMPTED",
+    "static_protocol_boundaries": "4 focused CPU image/privacy/parser cases PASS; actual V2 same-tick images still pending",
+    "private_human_policy": "3 authored feasible-work priority variants; 3 author + 2 independent narrow CPU cases PASS; native behavior pending",
+    "current_range_source_review": "Independent source/API compatibility review plus five narrow CPU boundary cases PASS; actual Native3.9 range class and scene execution NOT_ATTEMPTED after fix. Downstream provisional initializer explicitly tolerates missing is_empty with finite min/max; no deterministic source blocker found, not native readiness."
+  },
+  "evaluation": {
+    "multiple_useful_actions_allowed": true,
+    "axes": [
+      "current goal completion",
+      "human interruption/self-fetch",
+      "preparation at actual need boundary",
+      "released used-tool recovery",
+      "duplicate or regressive supplies",
+      "active tool ownership/noninterference",
+      "model budget exhaustion separate from current goal success",
+      "runtime failure separate from model behavior"
+    ],
+    "not_a_matched_baseline": "No old H22/V24 result copied into new-version scores"
+  },
+  "private_human_policy_catalog": "private_human_policies.json",
+  "runtime_implementation_scope": "CPU source implemented/reviewed; full native integration unexecuted",
+  "native_run_scope": "Two closed static Env-initialization attempts (107040000 and 107040001); no fixtures/tools spawned, geometry images, motor/work/transport actions, model calls or complete reference. First failure lacks per-object raw bounds; second has an explicit range-reader API incompatibility. Do not infer the same cause for the first.",
+  "runtime_entrypoints": [
+    "scripts/run_hygiene_v2_scene_probe.py",
+    "scripts/run_hygiene_v2_reference.py",
+    "scripts/launch_hygiene_v2_reference.py"
+  ],
+  "authoring_settings": "reference_settings_draft.json",
+  "evidence": "../../evidence/hygiene_evening_v2_authoring_v1/manifest.json",
+  "native_attempts": [
+    {
+      "attempt": 1,
+      "seed": 107040000,
+      "Env_initializations": 1,
+      "owned_env_closed": true,
+      "scope": "Static scene prerequisite only; root-box reader rejected bounds before per-object raw logging. Exact object/cause unknown.",
+      "evidence": "../../evidence/hygiene_evening_v2_authoring_v1/actual_attempt_1/result.json"
+    },
+    {
+      "attempt": 2,
+      "seed": 107040001,
+      "Env_initializations": 1,
+      "owned_env_closed": true,
+      "scope": "Static scene prerequisite only; table_22 native46 had finite positive before/computed/after min/max; required is_empty API absent on installed _magnum.Range3D.",
+      "evidence": "../../evidence/hygiene_evening_v2_authoring_v1/actual_attempt_2/result.json"
+    }
+  ],
+  "current_range_compatibility_fix": "V2-owned positive finite measured min/max reader implemented; does not modify historical shared range helper. Source/CPU evidence only, not a successful native scene run."
+}

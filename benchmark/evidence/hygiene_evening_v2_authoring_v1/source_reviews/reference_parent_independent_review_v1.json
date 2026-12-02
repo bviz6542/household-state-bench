@@ -1,0 +1,73 @@
+{
+  "kind": "INDEPENDENT_CPU_SOURCE_AST_REVIEW_NOT_EXECUTION_AUTHORIZATION",
+  "status": "PASS",
+  "reviewer": "/root/hygiene_v2_layout",
+  "source": {
+    "path": "scripts\\launch_hygiene_v2_reference.py",
+    "sha256": "a17350e554a99a3e339118877ca08321036434c55550ccd08855ea2e077938a4"
+  },
+  "baseline": {
+    "path": "build\\hygiene-v2\\launch_geometry_group_v1.py",
+    "sha256": "d587089d8f9528190c104da202af1b1241237bf3ffafc5fa3acaa34671b76971",
+    "unchanged_helpers": [
+      "read",
+      "sha",
+      "write"
+    ],
+    "scope": "Reviewed original lifetime-lock parent retained; only reference kind/scope/entry/result gates and exact copied filename changed"
+  },
+  "child_entry_read": {
+    "path": "scripts\\run_hygiene_v2_reference.py",
+    "sha256": "091fd7384520429c9e7b4d3a14f807c7c24f6f90e34483a279e50f30515df0b7",
+    "scope": "Connection and completion/close/video dependency read only, not independent full World/motion certification"
+  },
+  "new_narrow_result_countercases": [
+    {
+      "name": "false_current_terminal",
+      "rejected": true,
+      "scope": "Exact extracted parent result assertions only; no main/process/native call"
+    },
+    {
+      "name": "video_or_owned_cleanup_error",
+      "rejected": true,
+      "scope": "Exact extracted parent result assertions only; no main/process/native call"
+    }
+  ],
+  "positive_result_assertion_control": true,
+  "source_AST_properties": {
+    "Native39_syntax_pass": true,
+    "one_Popen_call": true,
+    "main_not_invoked": true,
+    "top_level_Env_or_model_constructor": false
+  },
+  "reviewed_gates": [
+    "Explicit execute and exact manifest SHA; nonoptimized parent and own exact source digest",
+    "Control parent source must be exact expected filename within manifest operator folder",
+    "Every manifest-declared file SHA checked; independent review files exactSHA and PASS checked",
+    "Parent-only trusted helper exactSHA; repo/control/native output resolved confinement and fresh folders",
+    "Lifetime shared kernel flock acquired before owner/admission/seed/native child; inheritedFD passed and lock kept through owned cleanup",
+    "Every recorded previous owner PID field checked via pinned owned helper; actual physicalGPU0 UUID/native4GiB admission",
+    "Exclusive global seed reservation creation; fresh plan/control/log/output; parent argv/start/FD/plan hash preserved for child parent_guard",
+    "Separate Native3.9 interpreter, CUDA0, no model overlay PYTHONPATH/PYTHONHOME/PYTHONUSERBASE/PYTHONOPTIMIZE; explicit nativeLD",
+    "Exactly one child; wall limit only owned child cleanup via stop_owned(child,identity), no retry/download/model",
+    "Child zero returncode plus exact full status/closed env/no cleanup errors/currentterminalTrue/fullreferenceTrue/model0/training0 required",
+    "Full_task_success additionally gated by parent error None and own cleanup empty; raw child completion retained separately",
+    "Owned-close errors include child video timeline/raw frames/decode mismatch via World.close; parent delegates actual video verification to exact pinned child/world source"
+  ],
+  "findings": [],
+  "explicit_limits": [
+    "This source-only parent review does not certify actual scene layout, garment size/bone fit, bed geometry, motion readiness, native ACKs or full terminal execution",
+    "Parent verifies all supplied manifest pins; completeness/semantic linkage of source/config/review coverage must be established by ROOT prospective manifest plus child validate_files, not inferred from an empty/arbitrary pin inventory",
+    "cfg/motion readiness and actualWorld are not proved by this parent",
+    "Parent does not independently decode/recalculate child video; child/world close receipt and raw evidence still require actual verification",
+    "A raw child full_reference_completed field may remain true in blocked parent summary; full_task_success and parent status carry complete owned-parent acceptance"
+  ],
+  "execution": {
+    "old_parent_tests_repeated": 0,
+    "new_assertion_countercases": 2,
+    "parent_main": 0,
+    "subprocess_Popen": 0,
+    "SDK_Env_GPU_model_SSH_calls": 0,
+    "target_source_edits": 0
+  }
+}

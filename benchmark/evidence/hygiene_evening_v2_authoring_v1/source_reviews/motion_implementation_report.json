@@ -1,0 +1,102 @@
+{
+  "status": "CPU_IMPLEMENTED_BED_REVIEW_FIX_COMPLETE_NATIVE_PENDING",
+  "author_review_not_independent": true,
+  "owned_files": [
+    "src\\household_state_bench\\hygiene_v2_motions.py",
+    "tests\\test_hygiene_v2_motions.py",
+    "benchmark\\scenarios\\after_work_hygiene_v2\\motion_bindings.json"
+  ],
+  "sha256": {
+    "src\\household_state_bench\\hygiene_v2_motions.py": "fae7ede032adbefb16b1a9b980483f2ab3a47359f1159f95494243d6a66f53d7",
+    "tests\\test_hygiene_v2_motions.py": "8c83f43e6134af8e0a35e7af13e74cef1faa1627e9952b7a64f3cb103e80374e",
+    "benchmark\\scenarios\\after_work_hygiene_v2\\motion_bindings.json": "917f6bb62cbc10e63dd45aedb9a259b92739c6e5e92c0082aa553e0a07fcd9d2"
+  },
+  "new_CPU_tests": 20,
+  "source_grammar": "Python3.9 AST feature grammar + Python3.12 compile/import, NOT actualNative3.9 runtime",
+  "imported_forbidden_modules": [],
+  "native_runs": 0,
+  "model_runs": 0,
+  "training_steps": 0,
+  "original_helpers_byte_unchanged": {
+    "src/household_state_bench/hygiene_gestures.py": "6ff51ffa06e6f40346e70a074c8b20cdf7abc7154c310093b6d139af163a9660",
+    "src/household_state_bench/hygiene_reference.py": "98e8c4c1c4ac3e5d99652ba56524164ba8b474403cf479a376af72adeb221cad",
+    "src/household_state_bench/hygiene_task_driver.py": "1bf5584361a47c73889d9ea0d63ae065af404da8e7e6bad11171d139e95fee8c",
+    "src/household_state_bench/hygiene_standing_care.py": "604a639cad9f70e8cdf2e0f589262ec1d9f7cb283669e0f580980ccc4e5871c0",
+    "src/household_state_bench/native_family_pose.py": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+    "src/household_state_bench/workspace_transitions.py": "728bb6e19ac680609c6639bc8a26d5c7c5d87ee2df35915571a5201277a9b861"
+  },
+  "work_names": [
+    "WashFace",
+    "ShampooHair",
+    "BrushTeeth",
+    "TowelDry",
+    "Moisturize",
+    "BlowDryHair",
+    "ChangeClothes",
+    "Sleep"
+  ],
+  "care_phase_count": 13,
+  "APIs": {
+    "CareContext": "(head_world: tuple, forward_world: tuple, basin_world: tuple, pump_tip_world: tuple = None, tool_axis_length_m: float = None) -> None",
+    "care_target": "(phase, fraction, context)",
+    "phase_samples": "(phase, context, count)",
+    "bend_targets": "(standing_head, upper_torso, forward, basin, *, head_drop_m=0.22, head_advance_m=0.12, torso_drop_m=0.06, torso_advance_m=0.05)",
+    "enter_basin_bend": "(driver, targets)",
+    "execute_care_phase": "(driver, phase, context=None, *, item=None, sample_count=None)",
+    "execute_change_clothes": "(driver, garment, *, sample_count, authorize_representation)",
+    "NativeGarmentRepresentation": "(world, bindings, visibility_probe=None)",
+    "bed_motion_contract": "(geometry, entry_floor_world, *, sit_inset_m=0.12, pelvis_above_mattress_m=0.1)",
+    "fit_native_bed_waypoints": "(driver, contract)",
+    "execute_bed_transition": "(driver, waypoints, contract, *, rest_samples, garment=None)",
+    "validate_clothing_evidence": "(evidence)",
+    "validate_bed_samples": "(rows, contract)"
+  },
+  "implementation": [
+    "Basin-to-face bilateral hands with actual head+spine bend entry and original fit/feet gates",
+    "Bilateral scalp rub and hair rinse",
+    "Held sameID shampoo cap-down axis + free-hand objective, no pump assumption",
+    "Standing face/hair towel, lotion, and three-marker oriented dryer sweep",
+    "Actual dressing path + sameIDrelease + seven-part rigid worn garment representation, with raw-human/camera/pose/actual-render witness gates",
+    "Measured mattress-only bed contract, one paused native sit/recline candidate, bounded visible transition and actual bed ray/marker rest evidence"
+  ],
+  "native_remaining": [
+    "All new native FK/foot/body clearances and visual quality",
+    "Actual garment bone_from_visual transforms and native render/ROI visibility witness",
+    "Actual bed mattress/rays and one declared sit/recline fit",
+    "Complete uncut8work reference and same-tick3view QA"
+  ],
+  "limits": [
+    "No anatomical gaze/skin/hair/liquid/contact/heat/electrical/cloth/biologicalsleep proof",
+    "Garment hidden-bundle substitution is explicit semantic representation AFTER observed dressing-use/release",
+    "No timer-only work success and no default fake pose/bed/visibility",
+    "No scene/GPU/model/SSH/download/install/alarm or oldexperiment actions"
+  ],
+  "prior_review_source": {
+    "source_sha256": "0b1966cd6d134d434dcba42863b642aa8f41d58ecb32303641fd284ad44d1f07",
+    "snapshot": "build\\hygiene-v2\\motion_pre_bed_fix_v1\\hygiene_v2_motions.py",
+    "independent_review": "build/hygiene-v2/motion_independent_source_review.json",
+    "status": "PRESERVED_CHANGES_REQUESTED"
+  },
+  "bed_review_fix": {
+    "findings": [
+      "A actual human link-object ray exclusion",
+      "B mattress body-marker Y lower bound",
+      "C strict bool/ID/clock and explicit ray-distance evidence"
+    ],
+    "changed_top_level_functions": [
+      "_validate_bed_geometry",
+      "bed_motion_contract",
+      "native_bed_sample",
+      "validate_bed_samples"
+    ],
+    "all_other_function_and_class_AST_unchanged": true,
+    "new_bed_boundaries": 7,
+    "existing_affected_bed_boundaries": 2,
+    "verified_affected_boundaries": 9,
+    "care13_not_repeated": true,
+    "test_execution_note": "First focused run:8PASS+1test-double Vector3 constructor ERROR. Fixed only fake Vector3 to accept native one-vector/three-scalar forms; re-ran failed boundary1PASS. No Env or native execution.",
+    "mattress_numeric_tolerance_m": 1e-05,
+    "support_ray_gap_upper_bound_unchanged": true,
+    "actual_source_independent_recheck": "PENDING"
+  }
+}

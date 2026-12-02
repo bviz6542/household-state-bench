@@ -1,0 +1,107 @@
+[
+  {
+    "logical_id": "table_22",
+    "native_id": 46,
+    "handle": "689340fdf94601c7e57aabc45c1f1752bc7791da_:0000",
+    "python_type": "habitat_sim._ext.habitat_sim_bindings.ManagedBulletRigidObject",
+    "status": "BOUNDS_READ_ERROR",
+    "nodes": [
+      {
+        "source": "obj.root_scene_node",
+        "link_id": null,
+        "status": "READ_STARTED",
+        "cached_range_before": {
+          "available": false,
+          "classification": "UNSUPPORTED",
+          "min": [
+            -0.2510000169277191,
+            -0.26665329933166504,
+            -0.2501427233219147
+          ],
+          "max": [
+            0.2510000169277191,
+            0.26665329933166504,
+            0.2501427233219147
+          ],
+          "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+        },
+        "compute_cumulative_bb_calls": 1,
+        "computed_range": {
+          "available": false,
+          "classification": "UNSUPPORTED",
+          "min": [
+            -0.2510000169277191,
+            -0.26665329933166504,
+            -0.2501427233219147
+          ],
+          "max": [
+            0.2510000169277191,
+            0.26665329933166504,
+            0.2501427233219147
+          ],
+          "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+        },
+        "cached_range_after": {
+          "available": false,
+          "classification": "UNSUPPORTED",
+          "min": [
+            -0.2510000169277191,
+            -0.26665329933166504,
+            -0.2501427233219147
+          ],
+          "max": [
+            0.2510000169277191,
+            0.26665329933166504,
+            0.2501427233219147
+          ],
+          "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+        },
+        "range": {
+          "available": false,
+          "classification": "UNSUPPORTED",
+          "min": [
+            -0.2510000169277191,
+            -0.26665329933166504,
+            -0.2501427233219147
+          ],
+          "max": [
+            0.2510000169277191,
+            0.26665329933166504,
+            0.2501427233219147
+          ],
+          "error": "AttributeError(\"'_magnum.Range3D' object has no attribute 'is_empty'\")"
+        },
+        "range_basis": "CURRENT_NATIVE_COMPUTE_CUMULATIVE_BB_RETURN_NOT_CACHED_GETTER",
+        "world_transform_rows": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -4.094079971313477
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.26670047640800476
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            5.679628849029541
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "bounds_basis": "CURRENT_OWNED_ROOT_AND_LINK_NODE_WORLD_UNION",
+    "error": "RuntimeError('Unsupported actual native node range: obj.root_scene_node')",
+    "catalog_or_zero_fallback": false
+  }
+]

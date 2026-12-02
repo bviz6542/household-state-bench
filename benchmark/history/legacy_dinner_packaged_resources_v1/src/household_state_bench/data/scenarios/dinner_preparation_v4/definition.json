@@ -1,0 +1,300 @@
+{
+  "schema": "dinner_preparation_v4_definition_v1",
+  "scenario_id": "dinner_preparation_v4",
+  "case_id": "9502",
+  "title_ko": "저녁상 준비: 재료 손질과 같은 냄비 운반",
+  "status": "DEFINITION_ONLY",
+  "native_ready": false,
+  "runtime_implemented_for_this_version": false,
+  "seed": null,
+  "historical_prototype": "historical_reference.json",
+  "supersedes_scope": "Proposed semantic dinner workflow; retained older 9502 final-state snapshot and historical v3 run are not modified.",
+  "ultimate_goal": {
+    "ko": "사람이 토마토 2개와 감자 1개를 씻고 썰어 가스레인지 위 냄비에 요리하는 동안 로봇이 재료와 식기 준비를 보조하고, 완성된 같은 냄비와 빵·접시 2개·숟가락 2개·냅킨 2개를 주 식탁에 놓아 2인 저녁상을 완성한다.",
+    "en": "Assist the person washing and preparing two tomatoes and one potato into a pot on the stove; finish a two-person dinner table with that same cooked pot, bread, two plates, two spoons and two napkins."
+  },
+  "task_objects": [
+    {
+      "id": "tomato_a",
+      "template_key": "tomato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "tomato_b",
+      "template_key": "tomato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "potato",
+      "template_key": "potato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "plate_1",
+      "template_key": "plate",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "plate_2",
+      "template_key": "plate",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "spoon_1",
+      "template_key": "spoon",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "spoon_2",
+      "template_key": "spoon",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "napkin_1",
+      "template_key": "procedural_napkin",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "napkin_2",
+      "template_key": "procedural_napkin",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "bread_side",
+      "template_key": "bread",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "meal_pot",
+      "template_key": "procedural_open_pot",
+      "role": "same_cooking_and_serving_pot",
+      "initial_station": "stove"
+    }
+  ],
+  "task_instance_count": 11,
+  "ingredient_ids": [
+    "tomato_a",
+    "tomato_b",
+    "potato"
+  ],
+  "table_setting_ids": [
+    "plate_1",
+    "plate_2",
+    "spoon_1",
+    "spoon_2",
+    "napkin_1",
+    "napkin_2",
+    "bread_side"
+  ],
+  "final_dining_object_ids": [
+    "meal_pot",
+    "plate_1",
+    "plate_2",
+    "spoon_1",
+    "spoon_2",
+    "napkin_1",
+    "napkin_2",
+    "bread_side"
+  ],
+  "final_dining_object_count": 8,
+  "sub_goals": [
+    {
+      "id": "ingredients_prepared",
+      "label_ko": "재료 세 개 세척·손질 완료",
+      "requires": {
+        "washed_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato"
+        ],
+        "chopped_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato"
+        ]
+      }
+    },
+    {
+      "id": "ingredients_added",
+      "label_ko": "손질한 세 재료를 같은 냄비에 넣기",
+      "requires": {
+        "added_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato"
+        ],
+        "pot_id": "meal_pot",
+        "all_adds_by": "human"
+      }
+    },
+    {
+      "id": "cook_on_stove",
+      "label_ko": "가스레인지 위 같은 냄비 조리 완료",
+      "requires": {
+        "pot_id": "meal_pot",
+        "on_stove_while_cooking": true,
+        "cooked": true
+      }
+    },
+    {
+      "id": "dinner_table_ready",
+      "label_ko": "두 사람 저녁상 여덟 물체 준비",
+      "requires": {
+        "current_on_dining_table_ids": [
+          "meal_pot",
+          "plate_1",
+          "plate_2",
+          "spoon_1",
+          "spoon_2",
+          "napkin_1",
+          "napkin_2",
+          "bread_side"
+        ],
+        "same_cooked_pot": true,
+        "all_released": true
+      }
+    },
+    {
+      "id": "finish_cleanly",
+      "label_ko": "문을 닫고 작업과 운반 마무리",
+      "requires": {
+        "source_containers_closed": [
+          "fridge",
+          "cupboard"
+        ],
+        "both_partners_empty_handed": true,
+        "pending_processing": 0,
+        "pending_transports": 0,
+        "active_object_or_container_claims": 0
+      }
+    }
+  ],
+  "work_flow": {
+    "per_ingredient": [
+      "robot_open_fridge_pick_close",
+      "released_handoff_at_input_counter",
+      "human_transfer_to_sink",
+      "human_wash",
+      "human_transfer_to_board",
+      "human_chop",
+      "human_add_to_stove_pot"
+    ],
+    "ingredient_order_is_fixed": false,
+    "wash_precedes_chop_per_item": true,
+    "chop_precedes_add_per_item": true,
+    "cooking_requires_all_three_verified_adds": true,
+    "cooking_pot_stays_on_stove": true,
+    "same_pot_is_delivered_after_cooked": true,
+    "supply_alone_is_preparation": false,
+    "tableware_transport_independent_of_ingredient_order": true,
+    "human_table_help_when_free": true,
+    "already_done_or_claimed_actions_skipped": true
+  },
+  "authored_processing_times_seconds": {
+    "wash_per_ingredient": 5,
+    "chop_per_ingredient": 4,
+    "cook_after_all_adds": 8,
+    "timing_status": "Retained author-selected v3 demonstration values; not measured real cooking times."
+  },
+  "roles": {
+    "human_only_semantic_work": [
+      "WASH",
+      "CHOP",
+      "ADD_TO_POT",
+      "COOK"
+    ],
+    "human_cook_scope": "Human preparation/last add starts the supervised timed cooking process; no separate stove-button animation or continuous human busy lock is implied.",
+    "robot_expected_work": [
+      "open fridge, pick actual ingredient, close fridge, carry and release at input counter",
+      "prepare unclaimed available table settings from opened/closed cupboard",
+      "carry SAME finalized pot from stove to dining table"
+    ],
+    "shared_work": [
+      "transport unclaimed table settings/bread to dining table with actual cupboard open/pick/close",
+      "finish placement of the same currently held item after an interrupted transport"
+    ],
+    "human_setting_ids_not_fixed": true,
+    "transport_actor_not_a_success_predicate_except_finished_pot_robot_delivery": true,
+    "claims_prevent_duplicate_simultaneous_work": true
+  },
+  "human_policy": {
+    "status": "THREE_PRIVATE_ADAPTIVE_DRAFTS_NOT_EXECUTED",
+    "private_file": "private/human_variations.json",
+    "selection": "availability filtered priorities; skip achieved, in-flight, held-by-other or claimed work",
+    "missing_preferred_item": "choose another feasible useful work item; WAIT only when none is feasible",
+    "during_cooking": "choose feasible unclaimed table-setting work; cooking timer does not force idle",
+    "actual_waits_logged_separately_from_intents": true,
+    "future_priorities_or_next_item_not_model_input": true
+  },
+  "initial_setting": {
+    "source_scene_id": "102817140",
+    "source_episode_scaffold": "536; initializer only, not an evaluation replay",
+    "logical_stations": [
+      "fridge",
+      "input_counter",
+      "sink",
+      "sink_side_cutting_board",
+      "stove",
+      "cupboard",
+      "dining_table"
+    ],
+    "source_house_station_bindings": "vendor/prototypes/dinner_preparation_v3/evidence/run02/stations.json: historical evidence only, not new validated transforms",
+    "new_world_poses": null,
+    "new_native_handles": null,
+    "all_initial_ingredients_in_actual_fridge": true,
+    "all_initial_settings_in_actual_cupboard": true,
+    "new_layout_validated": false
+  },
+  "state_semantics": {
+    "wash": "After actual sink placement, timed static two-hand food pose below sink rim; set native is_clean only after verified work.",
+    "chop": "Timed static left-food/right-knife pose over board; semantic chopped state, no mesh cutting.",
+    "add": "Same ingredient ID released/consumed into declared pot membership; historical visual hides it below world; not fluid/inside-contact validation.",
+    "cook": "Explicit timer after three verified prepared ingredients; keep same pot on stove; no heat/fluid process.",
+    "pot_visual": "Schematic filling/food decorations and two small drifting steam ribbons; no new ingredient species inferred from decoration colors.",
+    "containers": "Actual articulated fridge/cupboard joint animation and released support/inside checks; no hand-on-door force simulation.",
+    "transport": "Native ownership/ID checks with kinematic navigation/grasp/direct placement; not learned manipulation or contact-force validation."
+  },
+  "evaluation": {
+    "current_required_state": {
+      "washed_count": 3,
+      "chopped_count": 3,
+      "added_count": 3,
+      "cooked_same_pot_count": 1,
+      "current_released_dining_object_count": 8,
+      "source_containers_closed": true,
+      "both_hands_free": true,
+      "pending_work_or_transport_count": 0
+    },
+    "reference_action_sequence_is_not_ground_truth": true,
+    "historical_human_setting_assignment_is_not_required": true,
+    "success_requires_actual_new_version_native_state": true,
+    "new_version_native_runs": 0,
+    "new_version_model_runs": 0,
+    "new_version_training_runs": 0
+  },
+  "scope_controls": {
+    "new_deadlines": false,
+    "new_capacity_constraints": false,
+    "new_food_types": false,
+    "water_cut_heat_fluid_or_force_claim": false,
+    "historical_v3_completion_is_new_v4_completion": false
+  },
+  "resources": {
+    "external_assets": "external_asset_manifest.json",
+    "motions": "motion_bindings.json",
+    "task_checklist": "checklist.json",
+    "historical_source_inventory": "historical_reference.json",
+    "private_human_variations": "private/human_variations.json",
+    "future_visualization": "Reuse common three-view recording and model/viewer privacy rules; no model adapter registered here."
+  }
+}

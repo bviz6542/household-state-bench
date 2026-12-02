@@ -1,0 +1,636 @@
+{
+  "schema": "legacy_dinner_packaged_resources_preservation_v1",
+  "status": "UNVERIFIED_HISTORICAL_RESOURCE_COPY_NOT_ACTIVE_SCENARIO",
+  "created_utc": "2026-12-02T17:01:40.260646+00:00",
+  "source_worktree_context": {
+    "path_relative_to_HRI": ".worktrees/washing-reference",
+    "branch": "codex/washing-reference",
+    "head_sha": "f141bc87fa1de346ea91f6d766cd7b7160ead6c5",
+    "committed_changes_patch_equivalent_main": 15,
+    "important": "The seven source JSON files were untracked generated package resources, not bytes committed by this legacy branch head."
+  },
+  "comparison_main_commit": "0d787950c1f360ede3eeebe86ca5753266c1f348",
+  "publication_snapshot_commit": "7fa1e01f3bfd329f1317786acb6146922a5aefdf",
+  "active_scenario_registration_modified": false,
+  "source_or_model_execution": false,
+  "interpretation": "The four differing copies predate later Dinner v4 validation/evidence metadata. They retain DEFINITION_ONLY/DRAFT_NOT_EXECUTED and zero-native accounting, while main records the primary reference. The private policy list differences concern executed/evidence metadata, not new priority rules. These stale packaged copies are not a new task improvement or a new validation result. Preserve source text/encoding exactly.",
+  "preserved_copies": [
+    {
+      "source_relative_path": "src/household_state_bench/data/scenarios/dinner_preparation_v4/authoring_validation.json",
+      "source_sha256": "a44b000cc1bb2f45648746879c0bf72d4010d762108fff9dc53a78eac4016b5a",
+      "source_bytes": 645,
+      "source_is_untracked_in_legacy_worktree": true,
+      "main_commit": "0d787950c1f360ede3eeebe86ca5753266c1f348",
+      "main_git_blob": "062a26c3404cc475694f41ec0ddccf1355fc8b06",
+      "main_sha256": "9e24db5fe47606c54dc57ad8972c2d01376f8f7852b7a4a734dd3630ea549b10",
+      "main_bytes": 735,
+      "byte_equal_main": false,
+      "private_human_policy_data": false,
+      "decision": "BYTE_EXACT_HISTORICAL_COPY_NOT_ACTIVE",
+      "preserved_relative_path": "benchmark/history/legacy_dinner_packaged_resources_v1/src/household_state_bench/data/scenarios/dinner_preparation_v4/authoring_validation.json",
+      "copied_sha256": "a44b000cc1bb2f45648746879c0bf72d4010d762108fff9dc53a78eac4016b5a",
+      "json_key_differences_from_main": [
+        {
+          "path": "$.pure_contract_validation",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.scope",
+          "kind": "value_changed",
+          "legacy": "JSON/source/receipt and goal-identity checks only; no new native/model execution",
+          "main": "JSON/source/receipt checks plus separately linked twelve pure contract tests; no new native/model execution"
+        }
+      ]
+    },
+    {
+      "source_relative_path": "src/household_state_bench/data/scenarios/dinner_preparation_v4/checklist.json",
+      "source_sha256": "de0306bd9068aab9db1cdf69dab68293e9523dc60634c3b1c5b4dc528e8d1f3e",
+      "source_bytes": 12110,
+      "source_is_untracked_in_legacy_worktree": true,
+      "main_commit": "0d787950c1f360ede3eeebe86ca5753266c1f348",
+      "main_git_blob": "26b149fe16a26268c81c7d7da79714ecfda0ef00",
+      "main_sha256": "7df6c87842b806e415f83e296c0f3e81fb0f1437bf7a13c72b5d41fab0c3c264",
+      "main_bytes": 18560,
+      "byte_equal_main": false,
+      "private_human_policy_data": false,
+      "decision": "BYTE_EXACT_HISTORICAL_COPY_NOT_ACTIVE",
+      "preserved_relative_path": "benchmark/history/legacy_dinner_packaged_resources_v1/src/household_state_bench/data/scenarios/dinner_preparation_v4/checklist.json",
+      "copied_sha256": "de0306bd9068aab9db1cdf69dab68293e9523dc60634c3b1c5b4dc528e8d1f3e",
+      "json_key_differences_from_main": [
+        {
+          "path": "$.accounting_scope",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.checks[0].evidence[0].sha256",
+          "kind": "value_changed",
+          "legacy": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "main": "f0cb72f7ff0e0f9720cd49b5e1d68576f29c6d32352131b453eb6fffd1903696"
+        },
+        {
+          "path": "$.checks[1].evidence[0].sha256",
+          "kind": "value_changed",
+          "legacy": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "main": "f0cb72f7ff0e0f9720cd49b5e1d68576f29c6d32352131b453eb6fffd1903696"
+        },
+        {
+          "path": "$.checks[3].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[3].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "NO_NEW_V4_NATIVE_EVIDENCE",
+          "main": "PRIMARY_SUPPORT_PASS_FULL_LAYOUT_PENDING"
+        },
+        {
+          "path": "$.checks[3].implementation_status",
+          "kind": "value_changed",
+          "legacy": "NOT_VALIDATED_FOR_V4",
+          "main": "PRIMARY_SUPPORT_PASS_FULL_LAYOUT_PENDING"
+        },
+        {
+          "path": "$.checks[3].note",
+          "kind": "value_changed",
+          "legacy": "Check actual kitchen scale/orientation/COM, collision, released support and non-overlap. Historical v3 evidence and CPU bounds do not pass this gate.",
+          "main": "Actual native loading and all eight final dining supports passed in primary run01. Full scale/COM/collision and pairwise non-overlap audit is still pending; do not promote this composite gate."
+        },
+        {
+          "path": "$.checks[4].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[4].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "NO_NEW_V4_LAYOUT_OR_TRANSPORT_EVIDENCE",
+          "main": "PRIMARY_TRANSPORT_EXECUTED_FULL_LAYOUT_PENDING"
+        },
+        {
+          "path": "$.checks[4].implementation_status",
+          "kind": "value_changed",
+          "legacy": "NOT_AUTHORED_OR_VALIDATED_FOR_V4",
+          "main": "PRIMARY_TRANSPORT_EXECUTED_FULL_LAYOUT_PENDING"
+        },
+        {
+          "path": "$.checks[4].note",
+          "kind": "value_changed",
+          "legacy": "Bind current fridge/cupboard interiors, sink, board, stove and dining table; verify actual hand reach, navigation, same-object grasp/release and transport clearance.",
+          "main": "Primary run01 completed actual kinematic navmesh transports and same-ID grasp/releases; general clearance/collision/layout review remains pending. This is not dynamic manipulation or all-layout validation."
+        },
+        {
+          "path": "$.checks[5].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[5].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "DRAFT_PRIVATE_POLICY_JSON_SPEC_ONLY_NOT_EXECUTED",
+          "main": "PRIMARY_POLICY_NATIVE_ONLY_OTHER_TWO_CPU_ONLY"
+        },
+        {
+          "path": "$.checks[5].implementation_status",
+          "kind": "value_changed",
+          "legacy": "THREE_PRIORITY_DRAFTS_NOT_IMPLEMENTED_OR_EXECUTED",
+          "main": "PRIMARY_POLICY_NATIVE_ONLY_OTHER_TWO_CPU_ONLY"
+        },
+        {
+          "path": "$.checks[5].note",
+          "kind": "value_changed",
+          "legacy": "The three private priority drafts specify skip-achieved/claimed work, choose another available useful item, and actual WAIT only when blocked. JSON/spec review passes; no human scheduler execution, policy training or generalization is established.",
+          "main": "Three private priority schedulers pass CPU contracts. Only policy01 was executed natively; human actually transported plate_1, napkin_2 and bread_side while ingredient/cooking work progressed. Policy02/03 native comparison and generalization remain pending."
+        },
+        {
+          "path": "$.checks[6].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[6].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "SPEC_DEFINED_NO_NEW_EXECUTOR_EVIDENCE",
+          "main": "PRIMARY_EXECUTION_ACK_AND_TERMINAL_OWNERSHIP"
+        },
+        {
+          "path": "$.checks[6].implementation_status",
+          "kind": "value_changed",
+          "legacy": "V4_EXECUTOR_NOT_IMPLEMENTED",
+          "main": "PRIMARY_EXECUTION_ACK_AND_TERMINAL_OWNERSHIP"
+        },
+        {
+          "path": "$.checks[6].note",
+          "kind": "value_changed",
+          "legacy": "Implement and test actual actor/claim/grasp/release ACK gates, recoverable failures and exclusive source-container ownership. No timer or label can substitute for a real transfer.",
+          "main": "Primary run01 used actual native grasp/arrival/release ACKs and source-container open/pick/close events. Terminal hands, jobs and container claims are empty. Evidence covers this scripted execution; contact forces and broad failure recovery are not established."
+        },
+        {
+          "path": "$.checks[6].status",
+          "kind": "value_changed",
+          "legacy": "PENDING",
+          "main": "PASS"
+        },
+        {
+          "path": "$.checks[7].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[7].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "SEMANTIC_BOUNDARIES_DEFINED_NOT_EXECUTED",
+          "main": "PRIMARY_NATIVE_WORK_GATES_AND_SEMANTIC_MEMBERSHIP"
+        },
+        {
+          "path": "$.checks[7].implementation_status",
+          "kind": "value_changed",
+          "legacy": "V4_COMMIT_ADAPTER_NOT_IMPLEMENTED",
+          "main": "PRIMARY_NATIVE_WORK_GATES_AND_SEMANTIC_MEMBERSHIP"
+        },
+        {
+          "path": "$.checks[7].note",
+          "kind": "value_changed",
+          "legacy": "Require observed sink/board placement and verified timed work before wash/chop commits; preserve ingredient IDs and explicit same-pot consumption membership. Visibility changes or elapsed timers alone are insufficient.",
+          "main": "Primary run01 recorded three wash/chop commits with fresh held-pose gates, native clean state and release/support, then three same-ID semantic pot memberships. Cooking stove predicates passed at start/completion. Ingredient hiding is explicit semantic membership, not fluid/interior contact simulation."
+        },
+        {
+          "path": "$.checks[7].status",
+          "kind": "value_changed",
+          "legacy": "PENDING",
+          "main": "PASS"
+        },
+        {
+          "path": "$.checks[8].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[8].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "NO_NEW_V4_THREE_VIEW_CAPTURE",
+          "main": "ACTUAL_THREE_VIEW_CAPTURE_PASS_READABILITY_PENDING"
+        },
+        {
+          "path": "$.checks[8].implementation_status",
+          "kind": "value_changed",
+          "legacy": "CAMERA_BINDING_AND_NATIVE_READABILITY_PENDING",
+          "main": "ACTUAL_THREE_VIEW_CAPTURE_PASS_READABILITY_PENDING"
+        },
+        {
+          "path": "$.checks[8].note",
+          "kind": "value_changed",
+          "legacy": "Freeze bird/human/robot same-tick cameras and verify hands, food, containers, stove and current IDs are readable in actual output.",
+          "main": "Independent audit passed actual bird/human/robot metadata and continuous frame timestamps; raw samples exist. Independent object/hand readability review remains pending; camera count alone is not readability. Encoded chop frame243 crops the lower hands/food in the human view; keep camera readability pending until a separate corrected run."
+        },
+        {
+          "path": "$.checks[9].evidence[0].sha256",
+          "kind": "value_changed",
+          "legacy": "ff71dc01c48e2cece1748d2af5fd8f5c912ab0d16013b66fb79cf1e4345373f5",
+          "main": "0fa08c492599559901ab4d8cd3fe360243c9507603bcbe8276b8498d7c675112"
+        },
+        {
+          "path": "$.checks[10].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[10].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "NO_NEW_V4_INPUT_SAMPLES",
+          "main": "RAW_NATIVE_SAMPLES_CAPTURED_MODEL_BOUNDARY_PENDING"
+        },
+        {
+          "path": "$.checks[10].implementation_status",
+          "kind": "value_changed",
+          "legacy": "RAW_INPUT_CAPTURE_EXPORT_NOT_INTEGRATED",
+          "main": "RAW_NATIVE_SAMPLES_CAPTURED_MODEL_BOUNDARY_PENDING"
+        },
+        {
+          "path": "$.checks[10].note",
+          "kind": "value_changed",
+          "legacy": "Keep three raw current views and observable factual captions separate from viewer progress/diagnostics; retain actual source-image, prompt and caption provenance.",
+          "main": "Four phases have actual raw three-view PNG hashes, native timestamps and viewer_overlay=false/model_request_sent=false metadata. Dinner model prompt/caption protocol and a tested model-input exporter boundary remain pending."
+        },
+        {
+          "path": "$.checks[11].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[11].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "NO_NEW_V4_RUN_OR_SEED_FREEZE",
+          "main": "TWO_ACTUAL_ATTEMPTS_PRIMARY_EVENT_AND_SOURCE_FREEZE"
+        },
+        {
+          "path": "$.checks[11].implementation_status",
+          "kind": "value_changed",
+          "legacy": "ACTUAL_EVENT_LOGGING_NOT_EXECUTED",
+          "main": "TWO_ACTUAL_ATTEMPTS_PRIMARY_EVENT_AND_SOURCE_FREEZE"
+        },
+        {
+          "path": "$.checks[11].note",
+          "kind": "value_changed",
+          "legacy": "Freeze new-version sources/assets/layout/cameras/timings/private policy and a fresh explicit seed; log actual attempts, ACKs, waits and process exit independently of authored priorities.",
+          "main": "Actual primary transport/work/container events and pre-import seed/source freeze are preserved. Two attempts were made: setup seed104620001 and one complete primary reference seed104620002; no failed attempt. This does not assert measured human-wait improvements."
+        },
+        {
+          "path": "$.checks[11].status",
+          "kind": "value_changed",
+          "legacy": "PENDING",
+          "main": "PASS"
+        },
+        {
+          "path": "$.checks[12].evidence[0].path",
+          "kind": "value_changed",
+          "legacy": "benchmark/scenarios/dinner_preparation_v4/authoring_validation.json",
+          "main": "benchmark/scenarios/dinner_preparation_v4/cpu_contract_validation.json"
+        },
+        {
+          "path": "$.checks[12].evidence[0].scope",
+          "kind": "value_changed",
+          "legacy": "AUTHORING_COUNTS_AND_HISTORICAL_HASHES_ONLY",
+          "main": "PURE_CONTRACT_TESTS_ONLY_NOT_NATIVE"
+        },
+        {
+          "path": "$.checks[12].evidence[0].sha256",
+          "kind": "value_changed",
+          "legacy": "a44b000cc1bb2f45648746879c0bf72d4010d762108fff9dc53a78eac4016b5a",
+          "main": "76946f0c4c3c66a8567ee0e1768277a849935b9f3b9333786b04e9bb828c6420"
+        },
+        {
+          "path": "$.checks[12].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "AUTHORING_COUNT_HASH_CHECKS_ARE_NOT_EXECUTOR_CONTRACT_TESTS",
+          "main": "PURE_STATE_AND_EVIDENCE_CONTRACT_ONLY"
+        },
+        {
+          "path": "$.checks[12].implementation_status",
+          "kind": "value_changed",
+          "legacy": "V4_TRANSITION_TESTS_NOT_IMPLEMENTED",
+          "main": "TWELVE_CPU_TESTS_PASS"
+        },
+        {
+          "path": "$.checks[12].note",
+          "kind": "value_changed",
+          "legacy": "The existing authoring validation checks JSON identities/counts and historical hashes only. Add meaningful invalid transition and missing-evidence tests for the new pure workflow before passing this gate.",
+          "main": "Twelve CPU tests verify priorities, ownership, ACK rejection, fresh work/cooking evidence and current terminal audit. This immutable receipt remains CPU-only; new native evidence is linked separately."
+        },
+        {
+          "path": "$.checks[12].status",
+          "kind": "value_changed",
+          "legacy": "PENDING",
+          "main": "PASS"
+        },
+        {
+          "path": "$.checks[13].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[13].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "HISTORICAL_V3_SUCCESS_IS_NOT_V4_VALIDATION",
+          "main": "PRIMARY_POLICY_ONLY_COMPLETE_NATIVE_REFERENCE"
+        },
+        {
+          "path": "$.checks[13].implementation_status",
+          "kind": "value_changed",
+          "legacy": "NOT_RUN_FOR_V4",
+          "main": "PRIMARY_POLICY_ONLY_COMPLETE_NATIVE_REFERENCE"
+        },
+        {
+          "path": "$.checks[13].note",
+          "kind": "value_changed",
+          "legacy": "A fresh complete native reference must show wash/chop/add counts of three, the same cooked pot, eight current released dining objects, closed containers, empty hands and no pending work. Old v3 completion is historical only.",
+          "main": "One full primary reference completed at 79.8 simulation seconds. All ten independent checks passed and all 829 video frames decoded, including initial frame and thirty tagged final-hold frames. Current state has 3 wash/3 chop/3 adds, the same pot carried by Spot, eight released supported dining objects, closed containers, empty hands and no pending jobs. Model/other-policy/generalization claims are excluded."
+        },
+        {
+          "path": "$.checks[13].status",
+          "kind": "value_changed",
+          "legacy": "PENDING",
+          "main": "PASS"
+        },
+        {
+          "path": "$.checks[16].evidence",
+          "kind": "value_changed"
+        },
+        {
+          "path": "$.checks[16].evidence_scope",
+          "kind": "value_changed",
+          "legacy": "HISTORICAL_HELPERS_ONLY",
+          "main": "PRIMARY_NATIVE_STATIC_WORK_POSES_ONLY"
+        },
+        {
+          "path": "$.checks[16].implementation_status",
+          "kind": "value_changed",
+          "legacy": "V4_NATIVE_HAND_FOOD_BOARD_FIT_PENDING",
+          "main": "PRIMARY_NATIVE_STATIC_WORK_POSES_ONLY"
+        },
+        {
+          "path": "$.checks[16].note",
+          "kind": "value_changed",
+          "legacy": "Fit and validate current native two-hand food/sink and left-food/right-knife static work poses. No new water, cutting, heat/fluid or contact-force simulation is implied.",
+          "main": "Primary run01 result preserves three two-hand sink and three static food/knife pose records with actual native hand errors below the executor gate. Pose/ownership/work evidence passed for these objects only; no water, mesh cutting, heat/fluid, force or new mocap claim."
+        },
+        {
+          "path": "$.checks[16].status",
+          "kind": "value_changed",
+          "legacy": "PENDING",
+          "main": "PASS"
+        },
+        {
+          "path": "$.native_reference_evidence",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.new_version_failed_native_attempts",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.new_version_full_reference_runs",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.new_version_native_runs",
+          "kind": "value_changed",
+          "legacy": 0,
+          "main": 2
+        },
+        {
+          "path": "$.new_version_setup_runs",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.stage",
+          "kind": "value_changed",
+          "legacy": "DEFINITION_ONLY",
+          "main": "NATIVE_REFERENCE_VALIDATED"
+        },
+        {
+          "path": "$.validation_scope",
+          "kind": "main_only"
+        }
+      ]
+    },
+    {
+      "source_relative_path": "src/household_state_bench/data/scenarios/dinner_preparation_v4/definition.json",
+      "source_sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+      "source_bytes": 10485,
+      "source_is_untracked_in_legacy_worktree": true,
+      "main_commit": "0d787950c1f360ede3eeebe86ca5753266c1f348",
+      "main_git_blob": "78709bbb6c236c4b13d9c8b3dd55ea43ce37b093",
+      "main_sha256": "f0cb72f7ff0e0f9720cd49b5e1d68576f29c6d32352131b453eb6fffd1903696",
+      "main_bytes": 11737,
+      "byte_equal_main": false,
+      "private_human_policy_data": false,
+      "decision": "BYTE_EXACT_HISTORICAL_COPY_NOT_ACTIVE",
+      "preserved_relative_path": "benchmark/history/legacy_dinner_packaged_resources_v1/src/household_state_bench/data/scenarios/dinner_preparation_v4/definition.json",
+      "copied_sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+      "json_key_differences_from_main": [
+        {
+          "path": "$.evaluation.accounting_scope",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.evaluation.native_validation_scope",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.evaluation.new_version_failed_native_attempts",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.evaluation.new_version_full_reference_runs",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.evaluation.new_version_native_runs",
+          "kind": "value_changed",
+          "legacy": 0,
+          "main": 2
+        },
+        {
+          "path": "$.evaluation.new_version_setup_runs",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.human_policy.status",
+          "kind": "value_changed",
+          "legacy": "THREE_PRIVATE_ADAPTIVE_DRAFTS_NOT_EXECUTED",
+          "main": "PRIMARY_NATIVE_REFERENCE_VALIDATED_OTHER_TWO_CPU_ONLY"
+        },
+        {
+          "path": "$.implementation_evidence",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.initial_setting.layout_validation_scope",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.initial_setting.new_native_handles",
+          "kind": "value_changed",
+          "legacy": null,
+          "main": "docs/evidence/dinner_v4_reference_run01/run01/initial_interiors.json"
+        },
+        {
+          "path": "$.initial_setting.new_world_poses",
+          "kind": "value_changed",
+          "legacy": null,
+          "main": "docs/evidence/dinner_v4_reference_run01/run01/stations.json"
+        },
+        {
+          "path": "$.initial_setting.source_house_station_bindings",
+          "kind": "value_changed",
+          "legacy": "vendor/prototypes/dinner_preparation_v3/evidence/run02/stations.json: historical evidence only, not new validated transforms",
+          "main": "docs/evidence/dinner_v4_reference_run01/run01/stations.json; actual primary run only"
+        },
+        {
+          "path": "$.native_reference_evidence",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.runtime_implemented_for_this_version",
+          "kind": "value_changed",
+          "legacy": false,
+          "main": true
+        },
+        {
+          "path": "$.seed",
+          "kind": "value_changed",
+          "legacy": null,
+          "main": 104620002
+        },
+        {
+          "path": "$.status",
+          "kind": "value_changed",
+          "legacy": "DEFINITION_ONLY",
+          "main": "NATIVE_REFERENCE_VALIDATED"
+        },
+        {
+          "path": "$.validation_scope",
+          "kind": "main_only"
+        }
+      ]
+    },
+    {
+      "source_relative_path": "src/household_state_bench/data/scenarios/dinner_preparation_v4/private/human_variations.json",
+      "source_sha256": "ff71dc01c48e2cece1748d2af5fd8f5c912ab0d16013b66fb79cf1e4345373f5",
+      "source_bytes": 4790,
+      "source_is_untracked_in_legacy_worktree": true,
+      "main_commit": "0d787950c1f360ede3eeebe86ca5753266c1f348",
+      "main_git_blob": "8586790cd749e76daa88d4ce8f7147006c58296f",
+      "main_sha256": "0fa08c492599559901ab4d8cd3fe360243c9507603bcbe8276b8498d7c675112",
+      "main_bytes": 5599,
+      "byte_equal_main": false,
+      "private_human_policy_data": true,
+      "decision": "BYTE_EXACT_HISTORICAL_COPY_NOT_ACTIVE",
+      "preserved_relative_path": "benchmark/history/legacy_dinner_packaged_resources_v1/src/household_state_bench/data/scenarios/dinner_preparation_v4/private/human_variations.json",
+      "copied_sha256": "ff71dc01c48e2cece1748d2af5fd8f5c912ab0d16013b66fb79cf1e4345373f5",
+      "json_key_differences_from_main": [
+        {
+          "path": "$.cpu_tests",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.implementation",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.native_attempts",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.native_evidence",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.native_runs",
+          "kind": "value_changed",
+          "legacy": 0,
+          "main": 1
+        },
+        {
+          "path": "$.native_setup_runs",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.policies[0].executed",
+          "kind": "value_changed",
+          "legacy": false,
+          "main": true
+        },
+        {
+          "path": "$.policies[0].execution_scope",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.policies[0].native_reference_runs",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.policies[1].execution_scope",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.policies[1].native_reference_runs",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.policies[2].execution_scope",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.policies[2].native_reference_runs",
+          "kind": "main_only"
+        },
+        {
+          "path": "$.status",
+          "kind": "value_changed",
+          "legacy": "DRAFT_NOT_EXECUTED",
+          "main": "PRIMARY_POLICY_NATIVE_REFERENCE_VALIDATED_OTHER_POLICIES_CPU_ONLY"
+        },
+        {
+          "path": "$.validation_scope",
+          "kind": "main_only"
+        }
+      ]
+    }
+  ],
+  "equivalent_inventory_only": [
+    {
+      "source_relative_path": "src/household_state_bench/data/scenarios/dinner_preparation_v4/external_asset_manifest.json",
+      "source_sha256": "e710c2920e608a766f16f5ecdba9f0551b707c43ad31a93960d09119c29c303c",
+      "source_bytes": 26942,
+      "source_is_untracked_in_legacy_worktree": true,
+      "main_commit": "0d787950c1f360ede3eeebe86ca5753266c1f348",
+      "main_git_blob": "9c46362c94427b714bff635e43ec604f76db718c",
+      "main_sha256": "e710c2920e608a766f16f5ecdba9f0551b707c43ad31a93960d09119c29c303c",
+      "main_bytes": 26942,
+      "byte_equal_main": true,
+      "private_human_policy_data": false,
+      "decision": "INVENTORY_REFERENCE_ONLY_ALREADY_BYTE_IDENTICAL_IN_MAIN"
+    },
+    {
+      "source_relative_path": "src/household_state_bench/data/scenarios/dinner_preparation_v4/historical_reference.json",
+      "source_sha256": "f53472d3f2ce9638945dd88c1ac2813207596440549065e2752ac29e79027649",
+      "source_bytes": 2009,
+      "source_is_untracked_in_legacy_worktree": true,
+      "main_commit": "0d787950c1f360ede3eeebe86ca5753266c1f348",
+      "main_git_blob": "7375b1d420bd8071b9bb64834dde68e4cb95a77a",
+      "main_sha256": "f53472d3f2ce9638945dd88c1ac2813207596440549065e2752ac29e79027649",
+      "main_bytes": 2009,
+      "byte_equal_main": true,
+      "private_human_policy_data": false,
+      "decision": "INVENTORY_REFERENCE_ONLY_ALREADY_BYTE_IDENTICAL_IN_MAIN"
+    },
+    {
+      "source_relative_path": "src/household_state_bench/data/scenarios/dinner_preparation_v4/motion_bindings.json",
+      "source_sha256": "28abbe14db4525c4c65005bd2aac4419030c6397e2867aee8c16cf2b351d2a5f",
+      "source_bytes": 3800,
+      "source_is_untracked_in_legacy_worktree": true,
+      "main_commit": "0d787950c1f360ede3eeebe86ca5753266c1f348",
+      "main_git_blob": "6479cb953b9ebff838087ae1c12a4cd3d5d5d3e2",
+      "main_sha256": "28abbe14db4525c4c65005bd2aac4419030c6397e2867aee8c16cf2b351d2a5f",
+      "main_bytes": 3800,
+      "byte_equal_main": true,
+      "private_human_policy_data": false,
+      "decision": "INVENTORY_REFERENCE_ONLY_ALREADY_BYTE_IDENTICAL_IN_MAIN"
+    }
+  ],
+  "main_is_not_overwritten": true,
+  "no_loader_or_index_registration": true
+}

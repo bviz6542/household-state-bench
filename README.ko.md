@@ -14,15 +14,17 @@
 검증을 뜻하지 않는다. 전체 native 준비도에는 미검증 가지와 보존된 오류가 남아 있으며,
 이를 모델의 과제 실패와 혼동하지 않는다. 종합 벤치마크 점수나 leaderboard는 제시하지 않는다.
 
+**2026-12-03 정리:** [전체 영상·버전별 상태](docs/scenario_gallery_20261203_v1/README.md). 가족 R19는 새27B 미완료1회, 최신 저녁상은 첫질의 전 중단이다. 재택 V4 참조는 완료됐지만 같은 버전 모델 실행과 V5 개선은 별도 진행 중이다. 새 운동·씻기 V2의 미실행 범위를 구분한다.
+
 ## 현재 다섯 과제의 실행 근거
 
 | 과제 | 전체 scripted 참조 | 실제 고정 Qwen27B 실행 |
 | --- | --- | --- |
-| 가족 여행 준비 | [거실 v3·R19](docs/family_livingroom_v3.md): 12개 물건 포장·4가방 현관 도착. Spot이 대기 가방을 작업 자리로 옮기는 private05 한 분담 조건. | [이전 v2 파일럿](docs/family_qwen_pilot_v4_results.md) 3회는 선택 제한에서 미완료. 수정된 거실 R19의 Qwen 평가는 아직 없다. |
-| 저녁상 준비 | [개선된 사람 동작·full112](docs/dinner_human_motion_v9_full_reference.md): 5재료 준비·국그릇 2개 배식·상차림·도구 정리 완료. | [이전 native-crop v3 파일럿](docs/dinner_native_crop_v3_pilot_v1_results.md) 1회는 선택 제한에서 미완료. 최신 full112와 다른 버전이다. |
-| 운동 | [R28](docs/exercise_reference_r28.md): 기존 바벨 3회·블록 스트레칭·수건 사용과 실제 도구 회수 완료. | [v6 파일럿](docs/exercise_qwen_low_source_v6.md): 실행기 오류 없이 종료했지만 48회 선택 뒤 사용한 세 물건의 반납이 남았다. |
+| 가족 여행 준비 | [거실 v3·R19](docs/family_livingroom_v3.md): 12개 물건 포장·4가방 현관 도착. Spot이 대기 가방을 작업 자리로 옮기는 private05 한 분담 조건. | [이전 v2 파일럿](docs/family_qwen_pilot_v4_results.md) 3회는 선택 제한에서 미완료. [새 R19 실행](docs/family_livingroom_qwen_r19_actual_v1.md)은64응답 중54WAIT·2공급성공·8거부, 가방1/4 완료 후1200초 한도 미완료. 103.3초 뒤는 별도 passive tail이다. |
+| 저녁상 준비 | [개선된 사람 동작·full112](docs/dinner_human_motion_v9_full_reference.md): 5재료 준비·국그릇 2개 배식·상차림·도구 정리 완료. | [이전 native-crop v3 파일럿](docs/dinner_native_crop_v3_pilot_v1_results.md) 1회는 선택 제한에서 미완료. 최신 full112와 다른 버전이다. [새 full112 시도](docs/dinner_full112_qwen_attempt_v1.md)는 첫질의 전 입력 변환 오류로 중단돼 모델 성공·실패를 채점하지 않았다. V2 수정본은 소스/CPU 준비 단계다. |
+| 운동 | [R28](docs/exercise_reference_r28.md): 기존 바벨 3회·블록 스트레칭·수건 사용과 실제 도구 회수 완료. | [V9 정적 문법 실행](docs/exercise_static_grammar_v9.md):48유효출력·35WAIT·2공급성공·반납0으로 미완료. 새 운동 sessionV2의 성능 결과가 아니다. |
 | 귀가 후 씻기 | [H22](docs/personal_hygiene_completion.md): 양치·세안·물기 닦기·보습과 6도구 최종 정리 완료. | [V24 파일럿](docs/personal_hygiene_access_v24.md): 마지막 모델 선택 뒤 적응형 사람이 정리를 마쳐 현재 목표에 도달했다. 모델은 반복 공급했고 반납은 선택하지 않았다. |
-| 재택 작업 공간 이전 | [R13 참조·R15 분석](docs/workspace_reference_v15.md): 준비·운반·설치·사용 확인·남은 케이블 정리 완료. | [R15 파일럿](docs/workspace_reference_v15.md): 로봇의 마우스 운반 1회와 사람 작업 4/5. 남은 시간의 예약 규칙에서 타이핑 진입이 거절되어 미완료였다. |
+| 재택 작업 공간 이전 | [V4i 착석 참조](docs/workspace_seated_v4.md): 실제 저장·운반·도크 연결·케이블 정리·착석 작업 완료. 진행 중 V5 수정은 활성 브랜치에 보존한다. | [R15 파일럿](docs/workspace_reference_v15.md): 로봇의 마우스 운반 1회와 사람 작업 4/5. 남은 시간의 예약 규칙에서 타이핑 진입이 거절되어 미완료였다. |
 
 이는 소수 개발 사례이며 같은 버전·시드를 맞춘 속도 비교가 아니다. 참조는 가능한 한 가지 시연으로,
 유일한 최적 GT가 아니다. 씻기의 최종 성공은 모델이 종료·정리 판단을 잘했다는 뜻이 아니고,

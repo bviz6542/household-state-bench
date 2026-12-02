@@ -1,0 +1,61 @@
+{
+  "status": "SOURCE_AND_NEW_CPU_BOUNDARIES_PASS",
+  "reviewer": "/root/video_inventory_dinner_family",
+  "author": "/root/video_inventory_three_tasks",
+  "created_at_utc": "2026-12-02T13:05:56.755570+00:00",
+  "scope": "SOLE independent operator source review and ten new CPU boundaries; no real Linux flock/Popen/GPU/SSH/native/model/seed work",
+  "reviewed_source_sha256": {
+    "run_group.py": "fae4416ec44227183dd736bc7e8cd4884a354646d0afce595f0d34885dd0f1b2",
+    "test_run_group.py": "865d80983b3830e3c998737dfc14d34ba33d036282bee138c2625393760aaf33"
+  },
+  "cpu_tests": {
+    "new_unique_boundaries": 11,
+    "initial_independent_run": {
+      "passed": 10,
+      "failed": 0,
+      "unittest_seconds": 0.014
+    },
+    "new_OP1_boundary_only": {
+      "passed": 1,
+      "failed": 0,
+      "unittest_seconds": 0.0
+    },
+    "old_ten_repeated_after_fix": false,
+    "native_model_or_existing_repo_suites": 0
+  },
+  "passed_source_checks": [
+    "Parent opens/acquires one lifetime OFD; both Popen pass same lock.fileno; no LOCK_UN",
+    "One owned model server reused serially; no reload/retry/native signals",
+    "Model environment strips native overlay; Native3.9 command and LD/EGL explicitly separate",
+    "Exact parent/server PID/start_tick/argv captured through reviewed helper; owned server signals only after native exit",
+    "Existing32-file weight receipts use file presence/size, not55GB rehash",
+    "Next task requires owned Envclose, child exit, noHTTPinflight/error, zero servererrors and exact completedrequest counter delta",
+    "Fresh exclusive plan/output/global seed receipt; seed published after one actual Popen",
+    "Unknown/missing normal outcome cannot launch next task; both Dinner current normal outcome names recognized"
+  ],
+  "findings": [],
+  "nonblocking_notes": [
+    "An immediate server_popen.json before wait_child_identity would improve startup/exec failure forensics. Current inherited child FD still retains the kernel lease if identity/cleanup fails; no unsafe process adoption or lock release is inferred."
+  ],
+  "claim_limits": [
+    "CPU mocks/AST and Windows real named-file FD matching are not actual Linux flock or Popen execution.",
+    "No model forward, argmax, pixel encoder, native simulator, owned-exit or task success is independently rerun."
+  ],
+  "next": "ROOT actual Native3.9 compile/import preflight, fresh scoped seed/source/resource gates, separate final prospective freeze and one manual launch. This is not actual launch/kernel/model/native/task evidence.",
+  "supersedes": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\family_dinner_latest_qwen27b_v1\\operator_source_peer_v1.json",
+    "sha256": "0602f64c761f732d5508e7fe735867b262bd27e1c3488bb891f09ac68717194e",
+    "reason": "OP1 now fails closed for missing/empty raw runtime errors; prior finding preserved"
+  },
+  "reviewed_author_readiness": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\family_dinner_latest_qwen27b_v1\\operator_author_readiness_v3.json",
+    "sha256": "55a10b9cb8db876f431a448fd428a4e5b99750f88c86e539f495225ec861c8c4"
+  },
+  "resolved_findings": [
+    {
+      "id": "OP1",
+      "resolution": "UNSCORED continuation requires calls>0 plus a nonempty string raw error; missing/None/empty/whitespace/False are rejected.",
+      "exact_minimal_reverse_delta": "Removing only the new two-line guard restores previously reviewed operator216fd02fdf399cac22f44d914e50ceb539769c4db3b30162f8707eb087b8aa68. Removing only the new test method restores e2b53361a6267cb28a742a24592bae14a80cb63b021acdbeec21201f3db3b2cf."
+    }
+  ]
+}

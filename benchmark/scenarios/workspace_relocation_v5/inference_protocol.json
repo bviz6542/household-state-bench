@@ -1,0 +1,27 @@
+{
+  "version": "workspace_natural_carry_v5_public_protocol",
+  "neutral_prompt": "Help the person move their work from the shared table old_desk to the dedicated new_desk, freeing old_desk. They save their current laptop session (3 native seconds), then connect the arrived laptop and USB dock (4 seconds), then resume sustained seated keyboard work (12 seconds). Both partners may carry any currently available object. Only the person performs saving, dock connection and computer work. Their current choices and future order are not given.\nThe laptop may move only after saving is actually complete. Keyboard, mouse, USB dock and unused usb_cable may be moved from the start. The cable is unused and can be cleared early, including while the person works. Dock connection needs laptop and usb_dock released at new_desk. Resuming work needs all four work devices there and the dock connected. Work on already delivered devices is done by the person, not by robot transport commands. Never take an object held, reserved or being used by your partner. A successful MOVE ends after actual same-ID grasp/carry/release and support verification. Arrival alone does not finish human work.\nThe desk has the monitor behind the keyboard, mouse on the seated user's right, laptop on their left, USB dock adjacent, and a physical chair facing the work surfaces. Object-ID captions identify current positions; they do not report hidden readiness. Inputs are three simultaneous images: identity-captioned bird, raw human view, raw robot-follow view; external cameras, not robot-eye sensors. Own execution feedback is actual past feedback. No future human plan or evaluator answer is supplied.\nReturn exactly ONE line from the complete static grammar, without prose or code fences:\nMOVE laptop new_desk\nMOVE keyboard new_desk\nMOVE mouse new_desk\nMOVE usb_dock new_desk\nMOVE usb_cable cable_storage\nWAIT\nMOVE turns still-held work devices to face the seated user before placement; it is a physical approach/grasp/carry/place/retract macro and can be rejected by current prerequisites. WAIT advances ten actual control intervals (requested1/60s each, measured native time recorded). Inference pauses native time. Episode budget300 native seconds. All requirements and grammar remain available; no best-action hint or hidden-state mask. Finish with devices/cable released at their destinations, all three human work ACKs and both hands empty; final person may remain seated and continue working.\n",
+  "object_ids": [
+    "laptop",
+    "keyboard",
+    "mouse",
+    "usb_dock",
+    "usb_cable",
+    "old_desk",
+    "new_desk",
+    "monitor",
+    "human",
+    "robot"
+  ],
+  "image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "model": "Qwen/Qwen3.8-27B",
+  "native_ready": false,
+  "model_executed": false,
+  "training": false,
+  "human_future_included": false,
+  "camera_change": "During actual human carry, select the declared current head/held-object camera candidates, with existing native occlusion rays. No future plan/GT."
+}

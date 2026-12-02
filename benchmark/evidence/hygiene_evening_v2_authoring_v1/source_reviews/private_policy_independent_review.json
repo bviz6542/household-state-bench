@@ -1,0 +1,57 @@
+{
+  "kind": "INDEPENDENT_CPU_SOURCE_REVIEW_NOT_NATIVE_RESULT",
+  "status": "PASS",
+  "reviewer": "/root/hygiene_v2_layout",
+  "source": {
+    "path": "src/household_state_bench/hygiene_v2_private_policy.py",
+    "sha256": "383c350739bbf5370ea2d23c0e72cca15741e0c5ce3af66c34c1f0aba11a55ee"
+  },
+  "author_tests_read_not_repeated": {
+    "path": "tests/test_hygiene_v2_private_policy.py",
+    "sha256": "9da52fb6f583d33e8ef376a3e9f84fc843aea459c53178dd71b75e9ace8b3cb6",
+    "declared_count": 3,
+    "rerun_count": 0
+  },
+  "dependencies_read": {
+    "src/household_state_bench/hygiene_v2_workflow.py": "2b485a05f8b194a94581ca08280cfac03b53336e9976dc0a13febc8af59b154a",
+    "src/household_state_bench/hygiene_v2_protocol.py": "9a2015c1cba00e6177584e2d9e3328951f716185b9f8878410668012ebc33e13"
+  },
+  "source_checks": [
+    "Same eight WORKS and shared public PRIOR/NEEDS capabilities; private order preferences only",
+    "When preferred work blocked, loop chooses another currently ready work",
+    "Self-fetch supply requires all public work prerequisites completed; no premature next-stage intended order exposure",
+    "Released used tools self-cleared when only Sleep ready; robot-claimed/held tools remain unavailable",
+    "Human active work/held hand/transport returns no new intention; no preemption",
+    "Policy is not imported into public protocol; no future/private preference/GT passed into prompt",
+    "Multiple robot helpful transport alternatives remain evaluator/controller-only, not model hardmask",
+    "No event/state/ACK mutation in choose_human; no native/model/Env construction"
+  ],
+  "new_countercases": [
+    {
+      "name": "all_basin_works_currently_claimed_no_future_stage_supply",
+      "passed": true,
+      "actual": [
+        "WAIT",
+        null
+      ],
+      "basis": "SyntheticCPU current claims; no native state"
+    },
+    {
+      "name": "blocked_preferred_dryer_chooses_ready_lotion_before_clothing_fetch",
+      "passed": true,
+      "actual": [
+        "HUMAN_WORK",
+        "Moisturize"
+      ],
+      "basis": "SyntheticCPU current completed prerequisites/claims; no native state"
+    }
+  ],
+  "new_countercase_count": 2,
+  "findings": [],
+  "forbidden_modules_loaded": [],
+  "Env": 0,
+  "native_steps": 0,
+  "model_calls": 0,
+  "frozen_static_component_source_modified": false,
+  "limitation": "Source/controller evidence only. Actual station navigation, duration, work motion, cleanup and full terminal video remain native pending."
+}

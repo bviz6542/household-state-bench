@@ -1,0 +1,145 @@
+{
+  "kind": "HYGIENE_V2_GARMENT_SCHEMA_NOT_EXECUTABLE",
+  "actual_fit_verified": false,
+  "prepared_native_parts": 0,
+  "source_inventory": {
+    "path": "assets/after_work_hygiene_v2.json",
+    "sha256": "d311364ef4033ff6f56c9837bf6eb042976a167429c874d14ebf18fe5dffceb1"
+  },
+  "proposed_named_bones": {
+    "torso": {
+      "asset_id": "night_clothes_torso_overlay",
+      "bone": "spine1",
+      "proximal_anchor": {
+        "bones": [
+          "left_hip",
+          "right_hip"
+        ]
+      },
+      "distal_anchor": {
+        "bones": [
+          "neck"
+        ]
+      }
+    },
+    "left_upper_arm": {
+      "asset_id": "night_clothes_left_upper_arm",
+      "bone": "left_shoulder",
+      "proximal_anchor": {
+        "bones": [
+          "left_shoulder"
+        ]
+      },
+      "distal_anchor": {
+        "bones": [
+          "left_elbow"
+        ]
+      }
+    },
+    "right_upper_arm": {
+      "asset_id": "night_clothes_right_upper_arm",
+      "bone": "right_shoulder",
+      "proximal_anchor": {
+        "bones": [
+          "right_shoulder"
+        ]
+      },
+      "distal_anchor": {
+        "bones": [
+          "right_elbow"
+        ]
+      }
+    },
+    "left_thigh": {
+      "asset_id": "night_clothes_left_thigh",
+      "bone": "left_hip",
+      "proximal_anchor": {
+        "bones": [
+          "left_hip"
+        ]
+      },
+      "distal_anchor": {
+        "bones": [
+          "left_knee"
+        ]
+      }
+    },
+    "right_thigh": {
+      "asset_id": "night_clothes_right_thigh",
+      "bone": "right_hip",
+      "proximal_anchor": {
+        "bones": [
+          "right_hip"
+        ]
+      },
+      "distal_anchor": {
+        "bones": [
+          "right_knee"
+        ]
+      }
+    },
+    "left_shin": {
+      "asset_id": "night_clothes_left_shin",
+      "bone": "left_knee",
+      "proximal_anchor": {
+        "bones": [
+          "left_knee"
+        ]
+      },
+      "distal_anchor": {
+        "bones": [
+          "left_ankle"
+        ]
+      }
+    },
+    "right_shin": {
+      "asset_id": "night_clothes_right_shin",
+      "bone": "right_knee",
+      "proximal_anchor": {
+        "bones": [
+          "right_knee"
+        ]
+      },
+      "distal_anchor": {
+        "bones": [
+          "right_ankle"
+        ]
+      }
+    }
+  },
+  "required_configuration": {
+    "kind": "HYGIENE_V2_NATIVE_GARMENT_BINDING_V1",
+    "actor_uid": 1,
+    "asset_inventory": "Exact path+SHA of current inventory",
+    "upright_reference": {
+      "top_anchor": {
+        "bones": [
+          "head"
+        ]
+      },
+      "bottom_anchor": {
+        "bones": [
+          "left_ankle",
+          "right_ankle"
+        ]
+      },
+      "head_to_ankle_span_bounds_m": "Explicit finite positive[min,max] fixed before native; no measured-threshold tuning",
+      "maximum_lean_ratio": "Explicit bound for actual head-to-ankle horizontal offset/vertical span"
+    },
+    "front_reference": {
+      "tail_anchor": {
+        "bones": [
+          "head"
+        ]
+      },
+      "tip_anchor": {
+        "bones": [
+          "left_eye_smplhf",
+          "right_eye_smplhf"
+        ]
+      }
+    },
+    "parts": "Exact seven keyed records: asset_id,bone,proximal_anchor,distal_anchor,coverage_fraction_range,maximum_overrun_m,front_standoff_m,offscene_visual_bottom_center_world_m,initial_source_rotation_xyzw"
+  },
+  "semantics": "Seven noncolliding rigid pajama visual parts after measured same-ID dressing/release; no cloth physics. Actual renderer visibility and current bone transforms are separately required."
+}

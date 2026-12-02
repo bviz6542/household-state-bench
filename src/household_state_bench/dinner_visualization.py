@@ -447,10 +447,15 @@ class DinnerRecorder:
             operator_only=True,model_input=False)
         if packet is not None and(packet['tick'],packet['native_time_seconds'],packet['frame_id'])!=(tick,before,self.frame_id):
             raise RuntimeError('Fourth native source must bind the same current handoff instant')
-        return dict(frames={key:capture['frames'][key].copy()for key in RAW_VIEW_ORDER},
+        result=dict(frames={key:capture['frames'][key].copy()for key in RAW_VIEW_ORDER},
             cameras={key:deepcopy(capture['cameras'][key])for key in RAW_VIEW_ORDER},
             identity_positions=[dict(key=row['key'],world_point=list(row['world_point']))for row in labels],
             operator_stove_closeup=packet,tick=tick,native_time_seconds=before,frame_id=self.frame_id)
+        if capture.get('v7_visual_observation')is not None:
+            kitchen=capture['v7_visual_observation']
+            result['fixed_kitchen_observation']=dict(image=kitchen['raw_kitchen'].copy(),tick=tick,
+                native_time_seconds=before,camera=deepcopy(kitchen['metadata']['source_cameras']['kitchen']))
+        return result
 
     def capture(self, *, tick, final_hold=False, record=True):
         from PIL import ImageDraw
@@ -535,7 +540,11 @@ class DinnerRecorder:
         frames=dict(bird=observation['image'],human=capture['frames']['human'],robot=capture['frames']['robot'])
         current=dict(tick=int(tick),native_time_seconds=before,frame_id=self.frame_id,
             final_hold=bool(final_hold),robot_action='',human_action='',captions=[mission])
-        image=compose_frame(frames,current,title=('Dinner preparation v8'if soups else'Dinner preparation v7')+' | SCRIPTED REFERENCE')
+        qwen=self.robot_controller=='frozen_qwen27b'
+        if qwen:
+            current.update(robot_action=self.action(0),human_action=self.action(1))
+        image=compose_frame(frames,current,title=('Dinner preparation v8'if soups else'Dinner preparation v7')+
+            (' | QWEN27B MODEL EVALUATION'if qwen else' | SCRIPTED REFERENCE'))
         draw=ImageDraw.Draw(image);x,y,w,h=frame_layout()['status']
         draw.rectangle((x+1,y+1,x+w-1,y+h-1),fill='#192e37')
         draw.text((x+14,y+12),'MISSION',font=_font(22),fill='#61d7db')
@@ -561,6 +570,9 @@ class DinnerRecorder:
                 selected_image_order=['bird','human','robot'],native_policy_source_views=4,
                 dynamic_text=[],task_status_text_provided=False,contains_demo_overlay=False,
                 model_queries=0,observation=packet['observation'])
+            if qwen:
+                metadata.pop('model_queries')
+                metadata.update(model_queries_not_recorded_here=True,model_call_authority='model_decisions.json')
             with(destination/'metadata.json').open('x',encoding='utf-8')as stream:
                 json.dump(metadata,stream,indent=2,allow_nan=False)
         if record and not final_hold:
@@ -578,7 +590,11 @@ class DinnerRecorder:
             self._last_v7_sample=packet
         metadata=dict(current,cameras=capture['cameras'],contains_demo_overlay=True,
             task_status_text_provided=False,model_input=False,model_queries=0,
-            mode='scripted_visual_only_reference',observation=observation['metadata'])
+            mode='frozen_qwen27b_visual_only_evaluation'if qwen else'scripted_visual_only_reference',
+            robot_controller=self.robot_controller,observation=observation['metadata'])
+        if qwen:
+            metadata.pop('model_queries')
+            metadata.update(model_queries_not_recorded_here=True,model_call_authority='model_decisions.json')
         if record:
             self.metadata.write(json.dumps(metadata)+'\n');self.metadata.flush()
             self.records.append({k:current[k]for k in('tick','native_time_seconds','frame_id','final_hold')})

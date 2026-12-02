@@ -1,0 +1,394 @@
+{
+  "status": "AUTHOR_ASSET_PACKET_WITH_SINGLE_NEW_BENCH_READY_FOR_INDEPENDENT_REVIEW_NATIVE_PENDING",
+  "supersedes_active_packet": "assets/sources/home_exercise_v2/files_manifest_v2.json",
+  "files": [
+    {
+      "path": "assets/home_exercise_v2.json",
+      "sha256": "e2b6da01c267a1fc0e42b04974d799fc76dd3990247d359590f48bdecad8d102",
+      "bytes": 23402
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v2/layout_candidate.json",
+      "sha256": "aa028636328ff68ea7938c7018d1fb3e1b0c6a3064841728fb05ba1c8b02131d",
+      "bytes": 17458
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v2/layout_candidate_v2.json",
+      "sha256": "aefe7c733730a1a81b9112c1582db9291ef97ce3035cdda798f3b83280f24545",
+      "bytes": 19048
+    },
+    {
+      "path": "docs/exercise_session_assets_v2.md",
+      "sha256": "8ef63f767a2fe8606232ac463edb27091750de04faf0444be20436f204332e3a",
+      "bytes": 10495
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/asset_manifest_at_geometry_check.json",
+      "sha256": "1f3defe212cfab889ea5dcde0a01e5054a90d0eaaf187c81125eca44c99b095a",
+      "bytes": 19701
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/asset_manifest_before_kettle_bake.json",
+      "sha256": "a5b9c8a35502c3815479b9dc5365ea1d9be5e5a7391b9164f04dc18c40d6fdd1",
+      "bytes": 20118
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/bake_kettlebell_nodes.py",
+      "sha256": "6562420abbd2ae71a773909fe516b0ccfde2b99bcfda0161d262b4b802aa3f6f",
+      "bytes": 10971
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/barbell_rack_receipt.json",
+      "sha256": "acb570453618e952ce4f880381253a8527c9ee87bdb3035a62999d5f943c6beb",
+      "bytes": 1605
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/build_assets.py",
+      "sha256": "8832fce5ee501f2d007a980ec62247828c0a82d10334816613727f1379aeb794",
+      "bytes": 16722
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/build_ready_bench_v2.py",
+      "sha256": "01d23dad263023b4e2b874379a34d94b7b7a58d39452664faf9f2b64eb910c82",
+      "bytes": 6511
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/build_receipt.json",
+      "sha256": "c536b84edaabd1364590c180f925a7cfb59db44b86a71c2b8f54031120e3f2f4",
+      "bytes": 2443
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/check_ready_bench_v2.py",
+      "sha256": "be6f192a34008536043d5e461b52c6c177a1f14e21c7f2c6e926938b31574d09",
+      "bytes": 10890
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_final_metadata_consistency.json",
+      "sha256": "962a0d2f4242354227c845e3cd1f049c4cecf8afac5840c17c2f4ef9f8553923",
+      "bytes": 712
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_geometry_layout_checks.json",
+      "sha256": "0a46100cabbfd92a0498cd9346a785ebd1b2c961ea150bf690caa63d73d35b4a",
+      "bytes": 12399
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_kettle_final_metadata.json",
+      "sha256": "b636939c8bc6db9c7a6f680449c6bbdeca4ca2de32f5c270969e95339f0bd01c",
+      "bytes": 994
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_kettle_mapper_compatibility.json",
+      "sha256": "b7fde2010c5a29642802d91dea1b022c84939d7a0a8863e5cc79914662a29420",
+      "bytes": 554
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_ready_bench_v2_checks.json",
+      "sha256": "cdf61a3af549b5d5aacb8cdd738e252972e70a5bc2f55f8485dd1910804cd948",
+      "bytes": 139050
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/dumbbell_source_record.json",
+      "sha256": "a9a8ca7713c5345b6d2577b1d0fc578d16d0fa0f755497b1888ec19ba8a284fc",
+      "bytes": 2293
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/equipment_rack_receipt.json",
+      "sha256": "9892d2df5125096b7436eb64236464faf60f74b41c50cfd5f4b2454ad59c16cb",
+      "bytes": 1583
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/kettlebell_baked_receipt.json",
+      "sha256": "822924272c02cfd91d3ff3fb77c10882dcf7c9ec798e972407e2ee6f52eb1c0c",
+      "bytes": 5173
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/kettlebell_source_record.json",
+      "sha256": "06e333886018ab6e2e1e61355d041781a8fcd9d8c76a4a78b4e140a2cd82f0b5",
+      "bytes": 2203
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/layout_before_kettle_bake.json",
+      "sha256": "e03a0a777a0f324587b29e6305246a8967eff96faf41fdcbf2d459bd0ced6fbf",
+      "bytes": 17254
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/LICENSE.txt",
+      "sha256": "6c19e5c42b0bad2a7753907ab7b434e476a10e2a1e869dc6ef0ec3c5930eedc0",
+      "bytes": 241
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/original_records/closed_bottle_original_LICENSE.md",
+      "sha256": "33cddcace3d46b3dec14275eff753c5879d5c55462a1bdce7981db4a5adb9a6b",
+      "bytes": 774
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/original_records/closed_bottle_original_receipt.json",
+      "sha256": "063faca5cd903f407dd8519bfd1b759f7218b3393eb5058a798b12f2d515742e",
+      "bytes": 1365
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/original_records/dumbbell_download_receipt.json",
+      "sha256": "b0babdd52e5f0f0f45d0bdfe5ed31edb8706ec1cdd5fc4b233b69e3bef56eda1",
+      "bytes": 3091
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/original_records/dumbbell_LICENSE_CC_BY_4.txt",
+      "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+      "bytes": 14527
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/original_records/dumbbell_preparation_receipt.json",
+      "sha256": "ccada03b156ee2abb103d13a3f7bb85970ee4ec3152e3b8f83cd929b084cdb08",
+      "bytes": 2823
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/original_records/kettlebell_official_metadata.json",
+      "sha256": "90dd948e18cb92de8fdba37465c512846ee389cd2a7b576b2728e494bdedf847",
+      "bytes": 2347
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/original_records/kettlebell_preserved_receipt.json",
+      "sha256": "8fb4a707f4167d9f92a43d34a258a3164e24b875625d393de52fd730f3551306",
+      "bytes": 5062
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/ready_bench_v2_design_receipt.json",
+      "sha256": "c5384591e31b9a03443c3814645780188a32ad70e3c9ba5c09f036955f3fee1a",
+      "bytes": 6475
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/ready_equipment_bench_v2_receipt.json",
+      "sha256": "8d4e39df3bc46b2a4fc93c70173ab006177fc036c9643aeac1a178a1a8ea9bed",
+      "bytes": 1657
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/ready_equipment_pad_receipt.json",
+      "sha256": "07defb0207527b3c7deee8bc6d583c4cd79d130a50e784560d17bed782e8ea1f",
+      "bytes": 1599
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/refreshment_table_receipt.json",
+      "sha256": "a6af87e98ad53c2ae2de9cf6beecd80e2fb631060b59c20a53cc8633e142f7c0",
+      "bytes": 1574
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/test_world_numeric_boundary.py",
+      "sha256": "7b956fe4a5ee49476c38a89316f50bc91e58c24356d96dd45641d5e62da04b41",
+      "bytes": 5015
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/used_towel_basket_receipt.json",
+      "sha256": "f07078b215602191cb15b674d39ceda5cf42ee6e4fbfac723db804daa21df293",
+      "bytes": 1758
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/validate_cpu_assets.py",
+      "sha256": "882d257b21818e9bf76dfa995d743e55be64adda110f1d7c46519a4c38b4a34e",
+      "bytes": 7523
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/water_bottle_open_receipt.json",
+      "sha256": "1c484b85d1700eaf357fd2e8d0af82223e068d3555f8d7324478213b6c96e2fa",
+      "bytes": 1691
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/barbell_rack/barbell_rack.object_config.json",
+      "sha256": "0ae3957b7450472dc32d3ebebf346a2049aff984cb5b3a55abdb7cd409d59018",
+      "bytes": 307
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/barbell_rack/collision.obj",
+      "sha256": "418a8f2b539468d046c96b818014968239bd8afcef1ed87b59b84fc9e75900e7",
+      "bytes": 1631
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/barbell_rack/mesh.glb",
+      "sha256": "6d821addded01e6840c818ff6308928f52fc3a7a48987e5b8fe4bf57ba2c0159",
+      "bytes": 3104
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/dumbbell/collision.obj",
+      "sha256": "efd24d7116ef6ce07d13d420c40ff97af341f955d44ccd98252394a99886b403",
+      "bytes": 40214
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/dumbbell/dumbbell.object_config.json",
+      "sha256": "4cbb83febd8d19fcf8c2b3ed4693d2f1fcd8d601d8310456b50974e4d0017280",
+      "bytes": 252
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/dumbbell/mesh.glb",
+      "sha256": "82c48865e959e7a9aa0f553df529458d5a50e1c9c9d58e7572298b6f6f094017",
+      "bytes": 260096
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/equipment_rack/collision.obj",
+      "sha256": "869613888a375cbbf9fa592b963e04db467c18a01d7bd3989fd8cd12a3687088",
+      "bytes": 4968
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/equipment_rack/equipment_rack.object_config.json",
+      "sha256": "435d0ad7b6f99b0e15025f5400e2c5c0a6116b419f2800554e8e39a3099e75ff",
+      "bytes": 307
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/equipment_rack/mesh.glb",
+      "sha256": "0802f1fcfa7d0bf50a3d7a6095a97f8fb4d8180e22d4e6a8d5205a26885a5607",
+      "bytes": 8668
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/kettlebell/kettlebell.object_config.json",
+      "sha256": "ccfe3bc5eeebc99edafcb27e5c24e8b33d0c9f2987f9465988fb015a4f0b0525",
+      "bytes": 241
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/kettlebell/mesh.glb",
+      "sha256": "9cb8624d633f12bb2dec2d54e1b546299e989cf535a2048bbdeb3815f377cfdd",
+      "bytes": 72172
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/kettlebell_baked/kettlebell_baked.object_config.json",
+      "sha256": "ccfe3bc5eeebc99edafcb27e5c24e8b33d0c9f2987f9465988fb015a4f0b0525",
+      "bytes": 241
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/kettlebell_baked/mesh.glb",
+      "sha256": "82a696c8d9522d1da3691b29c05f8ac5e12c3ef5bb6d31045f392e6e6407729d",
+      "bytes": 72136
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/ready_equipment_bench_v2/collision.obj",
+      "sha256": "14f6a86e110b80f79f4cb0aca05c599640b7fb1e7169f975c9828b602d29096f",
+      "bytes": 4336
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/ready_equipment_bench_v2/mesh.glb",
+      "sha256": "4de2dac6fe7ff19f4f880487636ec70841c3c1941050e44630427d39dff6be20",
+      "bytes": 7520
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/ready_equipment_bench_v2/ready_equipment_bench_v2.object_config.json",
+      "sha256": "a9627b1009534bfc0eb1eb3d6a15d2e5d8aa11f04221237ac4f8d8c7bb030e01",
+      "bytes": 307
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/collision.obj",
+      "sha256": "dd382531b5c775ffc7e80dd515ce4cdaf5be37a3241b564a2dbc4186983b6a80",
+      "bytes": 809
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/mesh.glb",
+      "sha256": "56960bb6cffaf55c22f05385e74b52134b4000d065d003a400ed705f4e42a5d2",
+      "bytes": 1672
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/ready_equipment_pad.object_config.json",
+      "sha256": "a2528e0a7ebc208799bccbc170956f50718e3e6b86e47fc711cdba0f000ecff1",
+      "bytes": 307
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/refreshment_table/collision.obj",
+      "sha256": "39a3bc6859ccc9bfaf8245de026e909fb0c279b63c417963c04e7191c543b4d9",
+      "bytes": 4247
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/refreshment_table/mesh.glb",
+      "sha256": "8f1dc7767d141e627e8260020a6865648b7dbba3d97ec4c7b468a3744b5d6ed4",
+      "bytes": 7276
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/refreshment_table/refreshment_table.object_config.json",
+      "sha256": "a2528e0a7ebc208799bccbc170956f50718e3e6b86e47fc711cdba0f000ecff1",
+      "bytes": 307
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/used_towel_basket/collision.obj",
+      "sha256": "834d1a856714afde5ef996930c7069d1072edd3044260d77b98dea9886463872",
+      "bytes": 4448
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/used_towel_basket/mesh.glb",
+      "sha256": "ff69eae9ff341445f7e6ced6523bfa82100b38e0d9dbd0db80701a1bc8e43d02",
+      "bytes": 7284
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/used_towel_basket/used_towel_basket.object_config.json",
+      "sha256": "e761c5089881c85f0bd9865e8a2e6de92d2b5267c5b61bf5e0d09921f200d2d6",
+      "bytes": 306
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/water_bottle_open/collision.obj",
+      "sha256": "17672f927fc8fc995908313c50d317da7f33e8227e0cedecef2543c079633aa6",
+      "bytes": 233157
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/water_bottle_open/mesh.glb",
+      "sha256": "92a5677d6a4e7f5b4c94a68458263082acdafd2bb42cfdffbd9bae08e6e089cf",
+      "bytes": 139668
+    },
+    {
+      "path": "assets/payloads/home_exercise_v2/objects/water_bottle_open/water_bottle_open.object_config.json",
+      "sha256": "410bdf286da43afb9641ae5e8635e42b5a77269097c641f4fbcf337653c8a41d",
+      "bytes": 309
+    }
+  ],
+  "file_count": 66,
+  "total_bytes": 1275391,
+  "new_layout": "benchmark/scenarios/home_exercise_v2/layout_candidate_v2.json",
+  "old_layout_not_changed": true,
+  "prior_cpu_geometry_evidence_not_relabelled": true,
+  "prior_archive": [
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/assets/home_exercise_v2.json",
+      "sha256": "8092c918c8acad9e1fb70a1d565fb07b65eebfe0301443435a7570b2a8aaaae3",
+      "bytes": 20768
+    },
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/assets/sources/home_exercise_v2/CPU_final_metadata_consistency.json",
+      "sha256": "962a0d2f4242354227c845e3cd1f049c4cecf8afac5840c17c2f4ef9f8553923",
+      "bytes": 712
+    },
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/assets/sources/home_exercise_v2/CPU_geometry_layout_checks.json",
+      "sha256": "0a46100cabbfd92a0498cd9346a785ebd1b2c961ea150bf690caa63d73d35b4a",
+      "bytes": 12399
+    },
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/assets/sources/home_exercise_v2/CPU_kettle_final_metadata.json",
+      "sha256": "b636939c8bc6db9c7a6f680449c6bbdeca4ca2de32f5c270969e95339f0bd01c",
+      "bytes": 994
+    },
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/assets/sources/home_exercise_v2/CPU_kettle_mapper_compatibility.json",
+      "sha256": "b7fde2010c5a29642802d91dea1b022c84939d7a0a8863e5cc79914662a29420",
+      "bytes": 554
+    },
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/assets/sources/home_exercise_v2/files_manifest_v2.json",
+      "sha256": "26b9d8c38b757d7d4dbbf13092f62ceecbd9df0b170f748f57396be663f3970b",
+      "bytes": 12480
+    },
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/assets/sources/home_exercise_v2/ready_equipment_pad_receipt.json",
+      "sha256": "07defb0207527b3c7deee8bc6d583c4cd79d130a50e784560d17bed782e8ea1f",
+      "bytes": 1599
+    },
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/benchmark/scenarios/home_exercise_v2/layout_candidate.json",
+      "sha256": "aa028636328ff68ea7938c7018d1fb3e1b0c6a3064841728fb05ba1c8b02131d",
+      "bytes": 17458
+    },
+    {
+      "path": "build/exercise-session-v2/archive/before_ready_bench_v2/docs/exercise_session_assets_v2.md",
+      "sha256": "be45ed88e8937b42380518cfced2507272559e2c90e259555415d520aeb5efeb",
+      "bytes": 8348
+    }
+  ],
+  "execution": {
+    "native": 0,
+    "model": 0,
+    "GPU": 0
+  },
+  "scope": "CPU authored assets/layout only. Native house geometry, measured floor, body fit, full session, camera, transport and contact remain pending."
+}

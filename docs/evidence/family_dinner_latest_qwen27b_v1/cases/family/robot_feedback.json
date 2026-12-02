@@ -1,0 +1,514 @@
+[
+  {
+    "action": "SUPPLY_BAG backpack",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 0,
+    "tick_end": 264,
+    "detail": "Current same-ID native release and destination support ACK"
+  },
+  {
+    "action": "SUPPLY_ITEM reading_book",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 265,
+    "tick_end": 412,
+    "detail": "Current same-ID native release and destination support ACK"
+  },
+  {
+    "action": "SUPPLY_ITEM crayons",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 413,
+    "tick_end": 423,
+    "detail": "Object held or leased"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 423,
+    "tick_end": 433,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 433,
+    "tick_end": 443,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "SUPPLY_ITEM crayons",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 443,
+    "tick_end": 453,
+    "detail": "Object held or leased"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 453,
+    "tick_end": 463,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 463,
+    "tick_end": 473,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 473,
+    "tick_end": 483,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 483,
+    "tick_end": 493,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 493,
+    "tick_end": 503,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 503,
+    "tick_end": 513,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 513,
+    "tick_end": 523,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 523,
+    "tick_end": 533,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 533,
+    "tick_end": 543,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 543,
+    "tick_end": 553,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 553,
+    "tick_end": 563,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 563,
+    "tick_end": 573,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 573,
+    "tick_end": 583,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "SUPPLY_BAG backpack",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 583,
+    "tick_end": 593,
+    "detail": "Object held or leased"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 593,
+    "tick_end": 603,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 603,
+    "tick_end": 613,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 613,
+    "tick_end": 623,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 623,
+    "tick_end": 633,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "SUPPLY_BAG suitcase",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 633,
+    "tick_end": 643,
+    "detail": "Work slot must clear before physical promotion"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 643,
+    "tick_end": 653,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 653,
+    "tick_end": 663,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 663,
+    "tick_end": 673,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 673,
+    "tick_end": 683,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 683,
+    "tick_end": 693,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 693,
+    "tick_end": 703,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 703,
+    "tick_end": 713,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 713,
+    "tick_end": 723,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "SUPPLY_BAG backpack",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 723,
+    "tick_end": 733,
+    "detail": "SupplyBag requires source or released waiting bag"
+  },
+  {
+    "action": "SUPPLY_BAG suitcase",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 733,
+    "tick_end": 743,
+    "detail": "Work slot must clear before physical promotion"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 743,
+    "tick_end": 753,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 753,
+    "tick_end": 763,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 763,
+    "tick_end": 773,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 773,
+    "tick_end": 783,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 783,
+    "tick_end": 793,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 793,
+    "tick_end": 803,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 803,
+    "tick_end": 813,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 813,
+    "tick_end": 823,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 823,
+    "tick_end": 833,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 833,
+    "tick_end": 843,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 843,
+    "tick_end": 853,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "SUPPLY_BAG backpack",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 853,
+    "tick_end": 863,
+    "detail": "Object held or leased"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 863,
+    "tick_end": 873,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 873,
+    "tick_end": 883,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 883,
+    "tick_end": 893,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 893,
+    "tick_end": 903,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 903,
+    "tick_end": 913,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 913,
+    "tick_end": 923,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 923,
+    "tick_end": 933,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 933,
+    "tick_end": 943,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 943,
+    "tick_end": 953,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 953,
+    "tick_end": 963,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 963,
+    "tick_end": 973,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "SUPPLY_BAG backpack",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 973,
+    "tick_end": 983,
+    "detail": "SupplyBag requires an unfinished bag"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 983,
+    "tick_end": 993,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 993,
+    "tick_end": 1003,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1003,
+    "tick_end": 1013,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1013,
+    "tick_end": 1023,
+    "detail": "Actual literal ten-interval wait"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1023,
+    "tick_end": 1033,
+    "detail": "Actual literal ten-interval wait"
+  }
+]

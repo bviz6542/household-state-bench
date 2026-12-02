@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "scenario_id": "home_exercise_v2",
+  "status": "AUTHORED_PROTOCOL_MODEL_UNEXECUTED_PARTIAL_NATIVE_FAILURES_PRESERVED",
+  "neutral_prompt": "Help a person finish a home exercise session and leave the equipment tidy. The four activities are a three-repetition barbell deadlift set, a three-repetition dumbbell arm curl set, a three-repetition kettlebell goblet squat set and a three-pose yoga sequence on the already-laid flat mat. The person may rest, drink from the water bottle and wipe with the towel between activities. Observe the current same-time bird, human and robot images and your own action feedback. Do not infer that a set is finished merely because a weight is lowered, released briefly onto its stand, or the person pauses; equipment may still be needed for the unfinished exercise. Prepare unclaimed useful equipment while the person is occupied, clear released equipment whose exercise is actually over, and finish cleaning up after the session. Both the person and the robot can carry and clear any movable prop; do not assume an exclusive robot or human transport role. Never take an item currently held, reserved or still in use. The mat stays laid out; do not invent rolling it. Public source/staging/final places: {\"barbell\": {\"final\": \"barbell_storage\", \"source\": \"barbell_storage\", \"staging\": \"deadlift_station\"}, \"dumbbell\": {\"final\": \"dumbbell_storage\", \"source\": \"dumbbell_storage\", \"staging\": \"curl_station\"}, \"hand_towel\": {\"final\": \"used_towel_home\", \"source\": \"clean_towel_home\", \"staging\": \"recovery_station\"}, \"kettlebell\": {\"final\": \"kettlebell_storage\", \"source\": \"kettlebell_storage\", \"staging\": \"squat_station\"}, \"water_bottle\": {\"final\": \"bottle_home\", \"source\": \"bottle_home\", \"staging\": \"recovery_station\"}, \"yoga_mat\": {\"final\": \"yoga_station\", \"source\": \"yoga_station\", \"staging\": \"yoga_station\"}}. Return exactly one command from the complete static language, without explanation or code fences.\nSUPPLY_ITEM barbell\nSUPPLY_ITEM dumbbell\nSUPPLY_ITEM kettlebell\nSUPPLY_ITEM hand_towel\nSUPPLY_ITEM water_bottle\nRETURN_ITEM barbell\nRETURN_ITEM dumbbell\nRETURN_ITEM kettlebell\nRETURN_ITEM hand_towel\nRETURN_ITEM water_bottle\nWAIT",
+  "neutral_prompt_sha256": "2bcca5e6a6beb1c3ddf9d6a2c388202ebe64537806b70e7973b0d0bbebf07b90",
+  "complete_static_grammar": [
+    "SUPPLY_ITEM barbell",
+    "SUPPLY_ITEM dumbbell",
+    "SUPPLY_ITEM kettlebell",
+    "SUPPLY_ITEM hand_towel",
+    "SUPPLY_ITEM water_bottle",
+    "RETURN_ITEM barbell",
+    "RETURN_ITEM dumbbell",
+    "RETURN_ITEM kettlebell",
+    "RETURN_ITEM hand_towel",
+    "RETURN_ITEM water_bottle",
+    "WAIT"
+  ],
+  "static_action_grammar": [
+    "SUPPLY_ITEM <barbell|dumbbell|kettlebell|hand_towel|water_bottle>",
+    "RETURN_ITEM <barbell|dumbbell|kettlebell|hand_towel|water_bottle>",
+    "WAIT"
+  ],
+  "public_object_place_mapping": {
+    "barbell": {
+      "source": "barbell_storage",
+      "staging": "deadlift_station",
+      "final": "barbell_storage"
+    },
+    "dumbbell": {
+      "source": "dumbbell_storage",
+      "staging": "curl_station",
+      "final": "dumbbell_storage"
+    },
+    "kettlebell": {
+      "source": "kettlebell_storage",
+      "staging": "squat_station",
+      "final": "kettlebell_storage"
+    },
+    "hand_towel": {
+      "source": "clean_towel_home",
+      "staging": "recovery_station",
+      "final": "used_towel_home"
+    },
+    "water_bottle": {
+      "source": "bottle_home",
+      "staging": "recovery_station",
+      "final": "bottle_home"
+    },
+    "yoga_mat": {
+      "source": "yoga_station",
+      "staging": "yoga_station",
+      "final": "yoga_station"
+    }
+  },
+  "image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "same_paused_native_state_required": true,
+  "camera_contract": "Use actual native matrices/FOV and truthful eye-vs-external tracking labels; per-run source/processed pixel provenance required.",
+  "default_condition": "identity_captioned",
+  "dynamic_current_caption_default": false,
+  "default_feedback": "Actual own action feedback only; no private human plans or evaluator facts.",
+  "excluded_from_model_input": [
+    "private selected human order or preference",
+    "future action/timing or recovery schedule",
+    "sets or repetitions remaining",
+    "internal exercise-use lease flags",
+    "evaluator success/progress/readiness",
+    "reference next command or helpful-action set",
+    "viewer-only overlays"
+  ],
+  "state_dependent_action_mask": false,
+  "output_repair": false,
+  "training": false,
+  "model_request_sent": false,
+  "new_native_runs": 6,
+  "new_full_native_references": 0,
+  "new_model_runs": 0,
+  "execution_scope": "Five old-scaffold motion initializations and one failed new-layout initialization; not six full episodes"
+}

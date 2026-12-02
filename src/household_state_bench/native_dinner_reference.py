@@ -33,7 +33,12 @@ def _execute(args):
     robot_controller=getattr(args,'robot_controller','scripted_reference')
     if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
         raise ValueError('Explicit supported Dinner robot controller required')
-    if expanded and robot_controller!='scripted_reference':
+    latest_v9=(robot_controller=='frozen_qwen27b'and getattr(args,'protocol_version',None)=='dinner_full112_qwen27b_v1')
+    if latest_v9:
+        from .dinner_v9_qwen import validate_full112_args
+        validate_full112_args(args)
+        if getattr(args,'coordinate_binding_version',1)not in(1,2):raise ValueError('Known Dinner input numeric binding required')
+    if expanded and robot_controller!='scripted_reference'and not latest_v9:
         raise ValueError('Expanded Dinner model input/action protocol is not yet validated; use a scripted native reference')
     qwen_mode=robot_controller=='frozen_qwen27b'
     head_mode=robot_controller=='frozen_mlp_head'
@@ -707,7 +712,10 @@ def _execute(args):
     initial_native_ids={k:int(o.object_id) for k,o in objects.items()}
     dispatcher=None
     if decision_mode:
-        from .dinner_qwen_actions import DinnerActionDispatcher
+        if latest_v9:
+            from .dinner_v9_qwen import DinnerV9Dispatcher as DinnerActionDispatcher
+        else:
+            from .dinner_qwen_actions import DinnerActionDispatcher
         dispatcher=DinnerActionDispatcher(workflow,dt_seconds=dt,
             on_feedback=lambda row:events.append(dict(type='robot_action_feedback',tick=row['tick_end'],**row)))
 
@@ -735,6 +743,8 @@ def _execute(args):
         if grounded and source=='serving_counter'and name=='meal_pot':
             return native_support(name,'serving_counter')
         if soups and source in('serving_counter','chopping_board'):
+            if latest_v9 and name=='cutting_board'and source=='chopping_board':
+                return bool(SimBasedPredicates.is_on_top(sim,[obj.handle],[board_f['handle']]).is_satisfied)
             return native_support(name,source)
         return False
 
@@ -1826,11 +1836,20 @@ def _execute(args):
             write('result.json',dict(status='setup_only',stations={k:v.tolist() for k,v in stations.items()},food=pot_food.audit()))
             return
         if neural_mode:
-            from .dinner_native_model import DinnerNativeModelLoop
-            decision_loop=DinnerNativeModelLoop(out,port=args.port,model_root=args.model_root,
-                region_anchors=public_stations,native_clock=sim.get_world_time,
-                max_decisions=args.max_decisions,protocol_version=getattr(args,'protocol_version','v2'),
-                policy_kind=robot_controller,head_dir=getattr(args,'head_dir',None))
+            if latest_v9:
+                if getattr(args,'coordinate_binding_version',1)==2:
+                    from .dinner_v9_qwen_v2 import DinnerV9ModelLoop
+                else:
+                    from .dinner_v9_qwen import DinnerV9ModelLoop
+                decision_loop=DinnerV9ModelLoop(out,port=args.port,model_root=args.model_root,
+                    region_anchors=dict(public_stations,serving_counter=list(stations['serving_counter'])),
+                    native_clock=sim.get_world_time,max_decisions=args.max_decisions)
+            else:
+                from .dinner_native_model import DinnerNativeModelLoop
+                decision_loop=DinnerNativeModelLoop(out,port=args.port,model_root=args.model_root,
+                    region_anchors=public_stations,native_clock=sim.get_world_time,
+                    max_decisions=args.max_decisions,protocol_version=getattr(args,'protocol_version','v2'),
+                    policy_kind=robot_controller,head_dir=getattr(args,'head_dir',None))
         elif teacher_mode:
             from .dinner_native_teacher import DinnerNativeTeacherLoop
             decision_loop=DinnerNativeTeacherLoop(out,workflow=workflow,region_anchors=public_stations,
@@ -1840,7 +1859,8 @@ def _execute(args):
         video_name='dinner_qwen.mp4' if qwen_mode else 'dinner_frozen_head.mp4'if head_mode else'dinner_teacher.mp4' if teacher_mode else 'dinner_reference.mp4'
         writer=imageio.get_writer(str(out/video_name),fps=10,codec='libx264',quality=7,macro_block_size=1)
         writer.append_data(np.asarray(last_frame));frame_count+=1
-        while (float(sim.get_world_time()) if decision_mode else tick*dt)<args.seconds and not workflow.semantic_complete:
+        while ((float(sim.get_world_time()) if decision_mode else tick*dt)<args.seconds
+                and(not workflow.semantic_complete or(latest_v9 and dispatcher.pending is not None))):
             workflow.tick(0)
             if decision_mode and dispatcher.pending is not None and dispatcher.pending['kind']=='wait':
                 wait=dispatcher.pending
@@ -1849,14 +1869,24 @@ def _execute(args):
             if 0 not in jobs and not any(e['actor']=='robot' for e in pending_requests):
                 if decision_mode:
                     if dispatcher.pending is None:
-                        if decision_loop.exhausted:
-                            decision_limit_reached=True
-                            break
-                        decision_loop.choose(tick=tick,recorder=recorder,dispatcher=dispatcher,
-                            event_prefix_length=len(events),dispatch_kwargs=dict(actual_locations=dict(actual),
-                                native_held_object=native_holder,native_at_source=native_at_source,
-                                robot_busy=False,moving_object_ids=[job['event']['object_id'] for job in jobs.values()]+[
-                                    event['object_id'] for event in pending_requests]))
+                        if latest_v9 and workflow.semantic_complete:pass
+                        elif decision_loop.exhausted:
+                            if latest_v9:
+                                if not decision_limit_reached:
+                                    events.append(dict(type='passive_tail_started',tick=tick,
+                                        native_time_seconds=float(sim.get_world_time()),model_choices=len(decision_loop.decisions),
+                                        no_new_robot_choices=True,not_a_model_WAIT=True,deadline_native_seconds=args.seconds))
+                                decision_limit_reached=True
+                            else:
+                                decision_limit_reached=True
+                                break
+                        else:
+                            decision_loop.choose(tick=tick,recorder=recorder,dispatcher=dispatcher,
+                                event_prefix_length=len(events),dispatch_kwargs=dict(actual_locations=dict(actual),
+                                    native_held_object=native_holder,native_at_source=native_at_source,
+                                    robot_busy=False,moving_object_ids=[job['event']['object_id'] for job in jobs.values()]+[
+                                        event['object_id'] for event in pending_requests],
+                                    **({'native_bowl_filled':native_bowl_filled}if latest_v9 else{})))
                 else:
                     options=workflow.robot_tasks()
                     if options:
@@ -1974,6 +2004,7 @@ def _execute(args):
         write('ingredient_membership.json',hidden_membership)
         supported=all(supports.values()) and pot_carried_by_spot and len(stove_checks)==2 and all(x['on_stove'] for x in stove_checks) and all(closed.values()) and both_empty and not container_owners
         if soups:supported=all(supports.values())and terminal_evidence['pot_on_stove_verified']and not pot_carried_by_spot and len(stove_checks)==2 and all(x['on_stove']for x in stove_checks)and all(closed.values())and both_empty and not container_owners
+        if latest_v9:supported=supported and dispatcher.pending is None
         last_frame.save(out/'final.png')
         for _ in range(30):writer.append_data(np.asarray(frame(final_hold=True,record=True)));frame_count+=1
         status='complete' if workflow.success and supported else 'placement_check_failed' if workflow.semantic_complete else 'deadline'
@@ -1985,6 +2016,11 @@ def _execute(args):
                 max_decisions=args.max_decisions,max_native_seconds=args.seconds,
                 inflight_robot_choice_at_terminal=dispatcher.pending,video_file=video_name,
                 invalid_or_rejected_choice_native_step_seconds=dt)
+            if latest_v9:
+                model_fields.update(model_budget_exhausted=decision_loop.exhausted,
+                    passive_tail_started=decision_limit_reached,passive_tail_not_model_samples=True,
+                    current_terminal=bool(workflow.success and supported),http_inflight=False)
+                if not workflow.success and float(sim.get_world_time())>=args.seconds:status='TASK_TIMEOUT'
             if teacher_mode:model_fields.update(teacher_steps=len(decision_loop.decisions),private_policy=args.private_policy,
                 teacher_label_source='CURRENT_WORKFLOW_ROBOT_TASKS_NOT_FUTURE_HUMAN_PLAN',model_requests=0,
                 teacher_perturbation=teacher_perturbation,teacher_perturbation_attempts=decision_loop.perturbation_attempts)
@@ -2020,7 +2056,8 @@ def _execute(args):
         if soups:
             write('portion_motion_audit.json',dict(scenario_id='dinner_preparation_v8',records=portion_records,
                 bowl_native_ids={key:int(objects[key].object_id)for key in soup_bowls},
-                model_requests=0,semantic_liquid_not_fluid_physics=True))
+                semantic_liquid_not_fluid_physics=True,
+                **(dict(model_requests_not_recorded_here=True,model_request_authority='model_inputs/decision_*/inference_request.json')if latest_v9 else dict(model_requests=0))))
             write('bowl_visual_audit.json',{key:bowl_visual.audit(key)for key in soup_bowls})
         if stir_pose is not None:
             gm=sim.agents_mgr[1].grasp_mgr
@@ -2029,10 +2066,12 @@ def _execute(args):
             if not natural_motion and ladle is not None and ladle_rest is not None:ladle.transformation=ladle_rest
         if expanded:
             write('stirring_audit.json',dict(scenario_id='dinner_preparation_'+scenario_version,records=stir_records,
-                ladle_native_id=None if ladle is None else int(ladle.object_id),model_requests=0))
+                ladle_native_id=None if ladle is None else int(ladle.object_id),
+                **(dict(model_requests_not_recorded_here=True,model_request_authority='model_inputs/decision_*/inference_request.json')if latest_v9 else dict(model_requests=0))))
         if interleaved:
             write('chop_motion_audit.json',dict(scenario_id='dinner_preparation_'+scenario_version,records=chop_motion_records,
-                knife_native_id=int(knife.object_id),model_requests=0))
+                knife_native_id=int(knife.object_id),
+                **(dict(model_requests_not_recorded_here=True,model_request_authority='model_inputs/decision_*/inference_request.json')if latest_v9 else dict(model_requests=0))))
             write('human_activity.json',dict(scenario_id='dinner_preparation_'+scenario_version,
                 records=human_activity_records,final_native_seconds=float(sim.get_world_time())))
             if tool_grasp.is_grasped and tool_grasp.snap_idx==knife.object_id:
@@ -2058,6 +2097,14 @@ def _execute(args):
 def run(args):
     try:
         _execute(args)
+    except BaseException:
+        if getattr(args,'coordinate_binding_version',1)==2:
+            try:
+                import traceback
+                with(Path(args.out)/'runtime_inner_traceback_v2.txt').open('x',encoding='utf-8')as stream:
+                    stream.write(traceback.format_exc())
+            except BaseException:pass  # Never replace the primary error/owned-close path.
+        raise
     finally:
         env=getattr(args,'_owned_environment',None)
         if env is not None:

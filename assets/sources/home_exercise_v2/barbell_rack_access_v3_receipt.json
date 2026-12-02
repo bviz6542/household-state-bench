@@ -1,0 +1,60 @@
+{
+  "id": "barbell_rack_access_v3",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/barbell_rack_access_v3/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/barbell_rack_access_v3/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/barbell_rack_access_v3/barbell_rack_access_v3.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "30544ec66e41d97c37d59ddcb6c4e9e71d47562742addf07d2ecbe0c60ffb6fb",
+  "config_sha256": "e201873e485229060eade647317746ab2f0060dfcb5988c60810c699861d5d3e",
+  "collision_sha256": "b761219007e331ba379f4b0a61b8a4e69a34255ff8f09c61c5598fb9382e3271",
+  "mesh_bytes": 8920,
+  "bounds_xyz_m": [
+    [
+      -0.31,
+      0.0,
+      -1.2
+    ],
+    [
+      0.31,
+      0.45,
+      1.2
+    ]
+  ],
+  "extents_xyz_m": [
+    0.62,
+    0.45,
+    2.4
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Single .35m-height horizontal bar support, preserving2.2m source geometry; both actors may transport.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 28,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 6,
+  "triangle_count": 72,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "barbell_plinth",
+      "top_local_y_m": 0.35,
+      "min_xz": [
+        -0.25,
+        -1.17
+      ],
+      "max_xz": [
+        0.25,
+        1.17
+      ]
+    }
+  ]
+}

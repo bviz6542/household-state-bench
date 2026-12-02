@@ -1,0 +1,62 @@
+{
+  "id": "used_towel_basket",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/used_towel_basket/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/used_towel_basket/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/used_towel_basket/used_towel_basket.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "ff69eae9ff341445f7e6ced6523bfa82100b38e0d9dbd0db80701a1bc8e43d02",
+  "config_sha256": "e761c5089881c85f0bd9865e8a2e6de92d2b5267c5b61bf5e0d09921f200d2d6",
+  "collision_sha256": "834d1a856714afde5ef996930c7069d1072edd3044260d77b98dea9886463872",
+  "mesh_bytes": 7284,
+  "bounds_xyz_m": [
+    [
+      -0.23,
+      0.0,
+      -0.23
+    ],
+    [
+      0.23,
+      0.4,
+      0.23
+    ]
+  ],
+  "extents_xyz_m": [
+    0.46,
+    0.4,
+    0.46
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Open-top used-towel basket. Actual bottom support and released containment require native checks; no cloth deformation.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 2,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 5,
+  "triangle_count": 60,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "basket_inside_bottom",
+      "top_local_y_m": 0.035,
+      "min_xz": [
+        -0.195,
+        -0.195
+      ],
+      "max_xz": [
+        0.195,
+        0.195
+      ],
+      "rim_top_local_y_m": 0.4,
+      "required_native_collision": "STATIC concave triangle mesh; verify no convex hull closes opening"
+    }
+  ]
+}

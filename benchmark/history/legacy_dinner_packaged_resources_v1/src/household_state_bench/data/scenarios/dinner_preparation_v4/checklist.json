@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "template_id": "household_task_authoring_checklist_v1",
+  "task_id": "dinner_preparation_v4",
+  "task_version": "4",
+  "stage": "DEFINITION_ONLY",
+  "allowed_stages": [
+    "DEFINITION_ONLY",
+    "CPU_CONTRACT_TESTED",
+    "NATIVE_LAYOUT_VALIDATED",
+    "NATIVE_REFERENCE_VALIDATED",
+    "MODEL_EVALUATED"
+  ],
+  "native_ready": false,
+  "allowed_check_statuses": [
+    "PENDING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
+  "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/definition.json",
+          "sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "scope": "GOAL_SPEC_REVIEW_ONLY"
+        }
+      ],
+      "note": "Root reviewed the exact goal: two tomatoes and one potato, same cooked pot, eight released dining objects, closed source containers, empty hands and no pending work. This passes definition review only.",
+      "evidence_scope": "PASS_SPEC_ONLY",
+      "implementation_status": "SPEC_REVIEWED_NOT_EXECUTED"
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/definition.json",
+          "sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "scope": "SPEC_ONLY"
+        },
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/external_asset_manifest.json",
+          "sha256": "e710c2920e608a766f16f5ecdba9f0551b707c43ad31a93960d09119c29c303c",
+          "scope": "IDENTITY_HASH_RECEIPTS_ONLY"
+        }
+      ],
+      "note": "Eleven task instances, five used acquired templates, seventeen dependency receipts and twenty-two procedural visual-file receipts are counted separately. This does not prove complete current installation.",
+      "evidence_scope": "LOGICAL_AND_RECEIPT_COUNTS_ONLY",
+      "implementation_status": "DECLARED_INVENTORY_NOT_NATIVE_INSTALL"
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "PENDING",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/external_asset_manifest.json",
+          "sha256": "e710c2920e608a766f16f5ecdba9f0551b707c43ad31a93960d09119c29c303c",
+          "scope": "SOURCE_IDENTIFIERS_AND_HASH_RECEIPTS_ONLY"
+        }
+      ],
+      "note": "Seventeen file hashes identify source bytes; they are not a redistribution-license proof or a complete native dependency closure. Record the applicable per-asset source terms and resolve the actual external scene/motion/runtime installation before reuse.",
+      "evidence_scope": "HASH_RECEIPTS_DO_NOT_ESTABLISH_RIGHTS_OR_COMPLETE_CLOSURE",
+      "implementation_status": "SOURCE_TERMS_AND_EXTERNAL_INSTALL_CLOSURE_PENDING"
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Check actual kitchen scale/orientation/COM, collision, released support and non-overlap. Historical v3 evidence and CPU bounds do not pass this gate.",
+      "evidence_scope": "NO_NEW_V4_NATIVE_EVIDENCE",
+      "implementation_status": "NOT_VALIDATED_FOR_V4"
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Bind current fridge/cupboard interiors, sink, board, stove and dining table; verify actual hand reach, navigation, same-object grasp/release and transport clearance.",
+      "evidence_scope": "NO_NEW_V4_LAYOUT_OR_TRANSPORT_EVIDENCE",
+      "implementation_status": "NOT_AUTHORED_OR_VALIDATED_FOR_V4"
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PASS",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/private/human_variations.json",
+          "sha256": "ff71dc01c48e2cece1748d2af5fd8f5c912ab0d16013b66fb79cf1e4345373f5",
+          "scope": "DRAFT_PRIVATE_POLICY_SPEC_ONLY"
+        },
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/definition.json",
+          "sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "scope": "FINITE_WORK_AND_TIMING_SPEC_ONLY"
+        }
+      ],
+      "note": "The three private priority drafts specify skip-achieved/claimed work, choose another available useful item, and actual WAIT only when blocked. JSON/spec review passes; no human scheduler execution, policy training or generalization is established.",
+      "evidence_scope": "DRAFT_PRIVATE_POLICY_JSON_SPEC_ONLY_NOT_EXECUTED",
+      "implementation_status": "THREE_PRIORITY_DRAFTS_NOT_IMPLEMENTED_OR_EXECUTED"
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Implement and test actual actor/claim/grasp/release ACK gates, recoverable failures and exclusive source-container ownership. No timer or label can substitute for a real transfer.",
+      "evidence_scope": "SPEC_DEFINED_NO_NEW_EXECUTOR_EVIDENCE",
+      "implementation_status": "V4_EXECUTOR_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PENDING",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/definition.json",
+          "sha256": "2f3e0148bd72438d1d3c8b60d1addadf2fdb2cb63af723d15df7cc7f0d014336",
+          "scope": "WORK_COMMIT_SPEC_ONLY"
+        }
+      ],
+      "note": "Require observed sink/board placement and verified timed work before wash/chop commits; preserve ingredient IDs and explicit same-pot consumption membership. Visibility changes or elapsed timers alone are insufficient.",
+      "evidence_scope": "SEMANTIC_BOUNDARIES_DEFINED_NOT_EXECUTED",
+      "implementation_status": "V4_COMMIT_ADAPTER_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Freeze bird/human/robot same-tick cameras and verify hands, food, containers, stove and current IDs are readable in actual output.",
+      "evidence_scope": "NO_NEW_V4_THREE_VIEW_CAPTURE",
+      "implementation_status": "CAMERA_BINDING_AND_NATIVE_READABILITY_PENDING"
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PENDING",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/private/human_variations.json",
+          "sha256": "ff71dc01c48e2cece1748d2af5fd8f5c912ab0d16013b66fb79cf1e4345373f5",
+          "scope": "PRIVATE_EXCLUSION_DECLARATIONS_ONLY"
+        }
+      ],
+      "note": "Implement the static public mission/action grammar and exclude selected private policy, future priorities/next item, oracle readiness/progress and evaluator answers from prompts/captions.",
+      "evidence_scope": "OBSERVATION_BOUNDARY_DECLARED_ADAPTER_NOT_TESTED",
+      "implementation_status": "V4_MODEL_ADAPTER_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Keep three raw current views and observable factual captions separate from viewer progress/diagnostics; retain actual source-image, prompt and caption provenance.",
+      "evidence_scope": "NO_NEW_V4_INPUT_SAMPLES",
+      "implementation_status": "RAW_INPUT_CAPTURE_EXPORT_NOT_INTEGRATED"
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Freeze new-version sources/assets/layout/cameras/timings/private policy and a fresh explicit seed; log actual attempts, ACKs, waits and process exit independently of authored priorities.",
+      "evidence_scope": "NO_NEW_V4_RUN_OR_SEED_FREEZE",
+      "implementation_status": "ACTUAL_EVENT_LOGGING_NOT_EXECUTED"
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PENDING",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/authoring_validation.json",
+          "sha256": "a44b000cc1bb2f45648746879c0bf72d4010d762108fff9dc53a78eac4016b5a",
+          "scope": "AUTHORING_COUNTS_AND_HISTORICAL_HASHES_ONLY"
+        }
+      ],
+      "note": "The existing authoring validation checks JSON identities/counts and historical hashes only. Add meaningful invalid transition and missing-evidence tests for the new pure workflow before passing this gate.",
+      "evidence_scope": "AUTHORING_COUNT_HASH_CHECKS_ARE_NOT_EXECUTOR_CONTRACT_TESTS",
+      "implementation_status": "V4_TRANSITION_TESTS_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "PENDING",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/historical_reference.json",
+          "sha256": "f53472d3f2ce9638945dd88c1ac2813207596440549065e2752ac29e79027649",
+          "scope": "HISTORICAL_V3_ONLY_NOT_A_NEW_REFERENCE"
+        }
+      ],
+      "note": "A fresh complete native reference must show wash/chop/add counts of three, the same cooked pot, eight current released dining objects, closed containers, empty hands and no pending work. Old v3 completion is historical only.",
+      "evidence_scope": "HISTORICAL_V3_SUCCESS_IS_NOT_V4_VALIDATION",
+      "implementation_status": "NOT_RUN_FOR_V4"
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Define a new-version model protocol only after the reference environment is verified. No Qwen result, training, reward gain or held-out human generalization is claimed.",
+      "evidence_scope": "NO_V4_MODEL_REQUEST_OR_RESULT",
+      "implementation_status": "NOT_RUN"
+    },
+    {
+      "id": "historical_v3_exact_source_and_metadata_preservation",
+      "status": "PASS",
+      "evidence_scope": "HISTORICAL_V3_BYTE_IDENTITY_ONLY",
+      "implementation_status": "SEVEN_SOURCES_TEN_METADATA_FILES_ARCHIVED_AND_HASH_CHECKED",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/historical_reference.json",
+          "sha256": "f53472d3f2ce9638945dd88c1ac2813207596440549065e2752ac29e79027649",
+          "scope": "PINNED_HISTORICAL_ARCHIVE_LINK"
+        },
+        {
+          "path": "vendor/prototypes/dinner_preparation_v3/SOURCE_MANIFEST.json",
+          "sha256": "84757ccc44873944ffc1d490895055ae05001ba91af1e27068678cb42084d6dc",
+          "scope": "EXACT_HISTORICAL_BYTES_ONLY"
+        }
+      ],
+      "note": "Seven v3 source files and ten run02 metadata files match their recorded SHA256. The preserved completed v3 run is not current-version native or model validation."
+    },
+    {
+      "id": "task_specific_two_hand_sink_and_static_chop_motion",
+      "status": "PENDING",
+      "evidence_scope": "HISTORICAL_HELPERS_ONLY",
+      "implementation_status": "V4_NATIVE_HAND_FOOD_BOARD_FIT_PENDING",
+      "evidence": [
+        {
+          "path": "benchmark/scenarios/dinner_preparation_v4/motion_bindings.json",
+          "sha256": "28abbe14db4525c4c65005bd2aac4419030c6397e2867aee8c16cf2b351d2a5f",
+          "scope": "HISTORICAL_MOTION_HELPER_BINDINGS_ONLY"
+        }
+      ],
+      "note": "Fit and validate current native two-hand food/sink and left-food/right-knife static work poses. No new water, cutting, heat/fluid or contact-force simulation is implied."
+    }
+  ],
+  "evidence_paths_relative_to": "repository root",
+  "new_version_native_runs": 0,
+  "new_version_Qwen_runs": 0,
+  "new_version_training_runs": 0
+}

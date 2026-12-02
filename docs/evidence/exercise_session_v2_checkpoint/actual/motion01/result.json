@@ -1,0 +1,16 @@
+{
+  "status": "MOTION_PROFILE_IMPLEMENTATION_OR_NATIVE_ERROR",
+  "seed": 107300000,
+  "pid": 1781818,
+  "plan_sha256": "563cbcdf0559b366ffeb5f47aa6c370cba5248c0f04255bdc6d664e2e272d31d",
+  "model_calls": 0,
+  "training": false,
+  "Env": 1,
+  "full_task": false,
+  "actual_new_scenario_layout": false,
+  "error": "RuntimeError('Actual exercise clock skipped a required source sample')",
+  "stop_reason": "MOTION_OR_IMPLEMENTATION_ERROR",
+  "native_tick": 2,
+  "native_seconds": 0.2,
+  "environment_closed": true
+}

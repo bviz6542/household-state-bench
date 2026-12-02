@@ -1,0 +1,21 @@
+{
+  "status": "AUTHOR_V5_EXPLICIT_DEPENDENCY_DELTA_CPU_PASS_INDEPENDENT_DELTA_REVIEW_NATIVE_PENDING",
+  "source_sha256": "1abfac3c8c435377ff117d36c8fd410152cb98ed8bad162726706cdff17867db",
+  "test_sha256": "51c12ab1722c467468eefdf734001e5cdd8816be671b184abd3e191487780bef",
+  "new_motion_dependency_sha256": "b132ef80b5d60cd9486508d1eb09f9544869a0a17340344469e410974448179b",
+  "previous_source_sha256": "b1ed9972197687f181ab8add50f787af4a64ce6dc4bc9ebf28b1102e519bd64b",
+  "dependency_imports_and_profile_message_only": true,
+  "normalized_exact_bytes_equal_previous": true,
+  "old_author_receipt_preserved": "docs/evidence/exercise_session_human_work_v2/author_readiness.json",
+  "previous_independent_10CPU_review_preserved": "build/exercise-session-v2/archive/human_work_before_V5/independent_review.json",
+  "current_7CPU_tests_pass": true,
+  "current_test_log_sha256": "5e53c557ec6a7c3a511310d92f502de7e9532b00c0cf9cded3cf9406a2ce346a",
+  "numeric_controls_acceptance_and_task_geometry_unchanged": true,
+  "body_range_depends_on_new_V5_targets_and_exact_layout": true,
+  "native_pose_quality_or_complete_workflow_verified": false,
+  "execution": {
+    "native": 0,
+    "model": 0,
+    "GPU": 0
+  }
+}

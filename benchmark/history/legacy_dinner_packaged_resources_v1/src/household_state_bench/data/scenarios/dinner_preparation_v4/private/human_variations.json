@@ -1,0 +1,119 @@
+{
+  "schema": "dinner_preparation_v4_private_adaptive_priorities_v1",
+  "scenario_id": "dinner_preparation_v4",
+  "status": "DRAFT_NOT_EXECUTED",
+  "policy_count": 3,
+  "native_runs": 0,
+  "model_runs": 0,
+  "train_test_partition": null,
+  "shared_feasibility_rules": [
+    "If holding an item, complete its valid release/placement before claiming another.",
+    "Human cannot simultaneously wash/chop or duplicate another actor claim.",
+    "WASH_AVAILABLE may select an accessible unwashed ingredient at input/sink; first complete actual human transfer/release at the sink as needed, and only then begin timed two-hand washing in a validated pose.",
+    "CHOP_WASHED may select a washed accessible ingredient; complete the actual board transfer/placement before timed chopping begins.",
+    "ADD_PREPARED requires washed+chopped ingredient and the same accessible stove pot.",
+    "Table-setting work remains available when ingredient work is temporarily unavailable or all ingredients have been added, provided the object is not placed/held/claimed.",
+    "Skip currently achieved work; do not reserve an unavailable preferred item indefinitely.",
+    "WAIT only if no eligible useful work exists; record actual waiting and cause separately."
+  ],
+  "excluded_from_robot_inputs": [
+    "selected variant ID",
+    "priority list",
+    "future tie-break/next item",
+    "prospective human timing",
+    "reference/complementary GT"
+  ],
+  "declared_intents_are_not_observed_execution": true,
+  "policies": [
+    {
+      "variant_id": "private_dinner_priority_01",
+      "label_ko": "손질 중인 재료를 가능하면 마무리하기",
+      "priority_rules": [
+        "ADD_PREPARED",
+        "CHOP_WASHED",
+        "WASH_AVAILABLE",
+        "TRANSPORT_UNCLAIMED_SETTING"
+      ],
+      "ingredient_tie_break": [
+        "tomato_a",
+        "tomato_b",
+        "potato"
+      ],
+      "table_setting_tie_break": [
+        "plate_1",
+        "plate_2",
+        "spoon_1",
+        "spoon_2",
+        "napkin_1",
+        "napkin_2",
+        "bread_side"
+      ],
+      "preferred_item_is_mandatory_next": false,
+      "skip_achieved_or_unavailable": true,
+      "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
+      "balance_rule": "Within current feasible actions, use priority rules and current work continuity.",
+      "during_cooking": "Choose any feasible unclaimed setting; skip those already placed or owned.",
+      "executed": false
+    },
+    {
+      "variant_id": "private_dinner_priority_02",
+      "label_ko": "도착한 재료 세척을 먼저 모으기",
+      "priority_rules": [
+        "ADD_PREPARED",
+        "WASH_AVAILABLE",
+        "CHOP_WASHED",
+        "TRANSPORT_UNCLAIMED_SETTING"
+      ],
+      "ingredient_tie_break": [
+        "potato",
+        "tomato_b",
+        "tomato_a"
+      ],
+      "table_setting_tie_break": [
+        "plate_1",
+        "plate_2",
+        "spoon_1",
+        "spoon_2",
+        "napkin_1",
+        "napkin_2",
+        "bread_side"
+      ],
+      "preferred_item_is_mandatory_next": false,
+      "skip_achieved_or_unavailable": true,
+      "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
+      "balance_rule": "Within current feasible actions, use priority rules and current work continuity.",
+      "during_cooking": "Choose any feasible unclaimed setting; skip those already placed or owned.",
+      "executed": false
+    },
+    {
+      "variant_id": "private_dinner_priority_03",
+      "label_ko": "준비 가능한 재료와 상차림 사이 균형",
+      "priority_rules": [
+        "ADD_PREPARED",
+        "ALTERNATE_FEASIBLE_PROCESSING_AND_SETTING",
+        "CHOP_WASHED",
+        "WASH_AVAILABLE"
+      ],
+      "ingredient_tie_break": [
+        "tomato_b",
+        "potato",
+        "tomato_a"
+      ],
+      "table_setting_tie_break": [
+        "spoon_1",
+        "plate_2",
+        "bread_side",
+        "napkin_1",
+        "plate_1",
+        "spoon_2",
+        "napkin_2"
+      ],
+      "preferred_item_is_mandatory_next": false,
+      "skip_achieved_or_unavailable": true,
+      "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
+      "balance_rule": "For the balanced variant, at most one available setting between feasible processing choices; last eligible work is not repeated or starved.",
+      "during_cooking": "Choose any feasible unclaimed setting; skip those already placed or owned.",
+      "executed": false
+    }
+  ]
+}

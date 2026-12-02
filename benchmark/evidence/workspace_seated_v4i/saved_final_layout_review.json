@@ -1,0 +1,119 @@
+{
+  "status": "SAVED_FINAL_LAYOUT_SEATED_INPUT_SCOPE_PASS",
+  "independent_peer_review": false,
+  "final_visual_AABB_overlaps": [],
+  "boxes": {
+    "laptop": {
+      "min_world": [
+        -2.6288055252788984,
+        0.7634841203689575,
+        -2.1540234436864316
+      ],
+      "max_world": [
+        -2.268782019239688,
+        1.009642779827118,
+        -1.8274881491785586
+      ]
+    },
+    "keyboard": {
+      "min_world": [
+        -3.14812518068382,
+        0.7619335055351257,
+        -2.281490824591313
+      ],
+      "max_world": [
+        -2.859025469340594,
+        0.7737571001052856,
+        -2.1619848986752888
+      ]
+    },
+    "mouse": {
+      "min_world": [
+        -3.3344152052619536,
+        0.7656983733177185,
+        -2.2868113562520285
+      ],
+      "max_world": [
+        -3.275130025603525,
+        0.8017981052398682,
+        -2.1823115304056864
+      ]
+    },
+    "usb_cable": {
+      "min_world": [
+        -2.389497637128045,
+        0.7608522176742554,
+        -2.3808032582832652
+      ],
+      "max_world": [
+        -2.265261769915412,
+        0.769172191619873,
+        -2.2081941057609242
+      ]
+    },
+    "usb_dock": {
+      "min_world": [
+        -2.7779727039495263,
+        0.7627308964729309,
+        -2.300277486264426
+      ],
+      "max_world": [
+        -2.5829729976495948,
+        0.7927308678627014,
+        -2.224277243197244
+      ]
+    },
+    "monitor": {
+      "min_world": [
+        -3.3068532943725586,
+        0.7633000016212463,
+        -1.9572100639343262
+      ],
+      "max_world": [
+        -2.695126533508301,
+        1.2455211877822876,
+        -1.7272099256515503
+      ]
+    }
+  },
+  "geometry_scope": "Saved native initial visual boxes transformed by actual final native transforms; monitor is static. Not force/contact/fullskin collision proof.",
+  "final_seated": {
+    "tick": 3926,
+    "hand_errors_m": [
+      0.009487945396581002,
+      0.0032460866336134126
+    ],
+    "pelvis_above_seat_m": 0.09999999403953552,
+    "feet_nonpenetrating": true,
+    "device_front_cosine": 0.9999827742576599
+  },
+  "five_prompt_and_triplet_packets": [
+    {
+      "sample": "final",
+      "tick": 3926,
+      "native_seconds": 65.43199999999597
+    },
+    {
+      "sample": "initial",
+      "tick": 0,
+      "native_seconds": 0.0
+    },
+    {
+      "sample": "work_connect_dock",
+      "tick": 1497,
+      "native_seconds": 24.94399999999915
+    },
+    {
+      "sample": "work_resume_work",
+      "tick": 3205,
+      "native_seconds": 53.41599999999652
+    },
+    {
+      "sample": "work_save_session",
+      "tick": 60,
+      "native_seconds": 1.0000000000000007
+    }
+  ],
+  "new_native": 0,
+  "new_model": 0
+}

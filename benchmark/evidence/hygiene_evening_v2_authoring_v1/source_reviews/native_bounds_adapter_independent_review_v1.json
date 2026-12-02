@@ -1,0 +1,20 @@
+{
+  "status": "PASS_CPU_SOURCE_REVIEW_PENDING_ACTUAL_NATIVE",
+  "reviewer": "root_independent_from_layout_author",
+  "source_sha256": "dd3513d34899cabcf34bbe18b89a0a668ab197ec89a4fe535cb4eb5daac21c09",
+  "original_source_sha256": "5a3db869c23314873240e7f07f34dd99927e9d4e1a5f5e42a7610f20e46cc50a",
+  "actual_API_receipt_sha256": "21434e184ff08308a3bf35231b512b5d3a0370c0c2b7755a11c6cc869973c760",
+  "findings": [],
+  "review_scope": [
+    "Geometry union uses documented actual root/base(-1)/declaredownedlink nodes, each with own absoluteworldmatrix",
+    "OnlyexplicitSTRUCTURAL_EMPTY skipped; missing/malformed/nonfinite/degenerate actualranges fail withrawflush",
+    "No catalog bounds/pose/height/threshold replacement; no chosen failedseed rerun",
+    "Perobject ID/type/handle/rawnodeattempt flush before propagatedfailure",
+    "Currentbedgeometryalso rejectstied or nearerforeign/nonupward hits"
+  ],
+  "author_new_CPU_cases_read": 5,
+  "author_cases_repeated": 0,
+  "root_new_native_runs": 0,
+  "actual_failed_attempt_sameness_claim": false,
+  "readiness": "Source/API contract only. Next unique seed/component requires separate freeze and lifetime GPU window."
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS_SOURCE_REVIEW_PENDING_NATIVE_RENDER_BINDING",
+  "reviewer": "root_independent_from_author",
+  "source": "src/household_state_bench/hygiene_v2_garment_evidence.py",
+  "source_sha256": "f2361b3335f1b4294832b9ef128812f9d1528e85db368d34a91156e4341ba3c1",
+  "test_sha256": "889c4093c370d7115263e09f2436ea54034c0276ef6d3f9566d6a8cfde7929db",
+  "findings": [],
+  "review_scope": [
+    "All7exactpartIDs/actualrigidbonebindings andsamehuman required",
+    "Actual saved uint8RGB+integernativeID arrays; samepose/camera/pausedclock activation before-after",
+    "Eachpart visible changedpixels>=frozenthreshold; no ray/hash-only visibility",
+    "Freshcurrentrender+initialactivationbinding link; changed/staletick/transforms rejected",
+    "Semanticobject-IDrendererorigin is adapter attestation, not proven bythissaved-filehelper"
+  ],
+  "existing_author_tests_repeated": 0,
+  "native_or_model_runs": 0,
+  "unresolved_native_limits": [
+    "No actual semantic/object-ID sensor binding",
+    "No actual7partbonefit/readability",
+    "No actualgarmentactivation/nativebedrest proof"
+  ],
+  "timestamp": "2026-12-02T13:13:58.196639+00:00"
+}

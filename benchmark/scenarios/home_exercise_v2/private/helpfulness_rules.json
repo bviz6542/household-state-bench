@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "scenario_id": "home_exercise_v2",
+  "private_evaluator_only": true,
+  "set_valued": true,
+  "not_a_policy_mask": true,
+  "rules": [
+    "Preparation of any still-needed unclaimed prop can be useful while another exercise is ongoing; do not force one future object as the unique answer.",
+    "Do not clear an object whose whole exercise is unfinished, including lowered/floor-supported phases and exercise-internal rest.",
+    "After exercise/recovery commit and actual same-ID release, either partner may clear the object, subject to its current physical reach/route/clearance.",
+    "An unused staged item can legally be returned to its home, but this is not automatically helpful.",
+    "A used towel returns to the used-towel basket support; a water bottle returns to bottle_home.",
+    "WAIT is assessed against qualified current feasible options, not an assumed private future plan or a generic event reason string."
+  ],
+  "report_separately": [
+    "model premature-clear attempts",
+    "semantic/native rejection of premature attempts",
+    "actual native premature grasp/displacement violations",
+    "qualified no-held-but-still-leased decision opportunities",
+    "actual concurrent supply release ACKs",
+    "actual concurrent used-item return release ACKs",
+    "final current membership/support/hands/jobs",
+    "duplicate/unnecessary action rejections",
+    "WAIT duration and physical feasibility limits"
+  ],
+  "actual_violation_requires_native_measurement": true,
+  "backend_prevention_is_not_voluntary_robot_restraint": true,
+  "efficiency_causal_claim": false
+}

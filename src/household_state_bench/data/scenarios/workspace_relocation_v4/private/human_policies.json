@@ -1,0 +1,20 @@
+{
+  "schema": "workspace_seated_private_choices_v4",
+  "model_input": false,
+  "native_validated_policies": [
+    "prepare_first"
+  ],
+  "policies": [
+    {
+      "id": "prepare_first",
+      "description": "Save at the old station, perform enabled seated work, otherwise carry the first currently available missing device; continue seated work after resume."
+    },
+    {
+      "id": "available_peripheral",
+      "description": "Save and perform enabled seated work, otherwise prioritize available dock/keyboard/mouse before laptop/cable; same capabilities and ultimate goal."
+    }
+  ],
+  "historical_alias_not_distinct_variation": "transport_when_free is retained for source compatibility; it is not counted as an independently different human variation.",
+  "valid_help_judgement": "Several available deliveries and brief WAIT may be valid. Current ACK/ownership/support determine execution success; no private future schedule defines a unique correct next action.",
+  "native_scope": "One closed prepare_first reference65.432native seconds verified; other actor/item branches and policy/allocation coverage remain pending."
+}

@@ -1,0 +1,68 @@
+{
+  "status": "CPU_GEOMETRY_AND_PREVIEW_READY_NATIVE_NOT_TESTED",
+  "created_at": "2026-11-29T11:16:11.829478+00:00",
+  "geometry": {
+    "bounds_xyz_m": [
+      [
+        -0.12841680645942688,
+        0.0,
+        -0.0629897490143776
+      ],
+      [
+        0.1282777637243271,
+        0.11388803273439407,
+        0.06297523528337479
+      ]
+    ],
+    "extents_xyz_m": [
+      0.25669457018375397,
+      0.11388803273439407,
+      0.12596498429775238
+    ],
+    "meshes": 1,
+    "vertices": 3459,
+    "triangles": 6656,
+    "source_scale_preserved": true,
+    "arbitrary_resize": false
+  },
+  "mesh_sha256": "82c48865e959e7a9aa0f553df529458d5a50e1c9c9d58e7572298b6f6f094017",
+  "collision_sha256": "efd24d7116ef6ce07d13d420c40ff97af341f955d44ccd98252394a99886b403",
+  "config_sha256": "4cbb83febd8d19fcf8c2b3ed4693d2f1fcd8d601d8310456b50974e4d0017280",
+  "preview_sha256": "b624b3623d108573f5c1557ee1249110149256b7e58213e6d8439801e4ec724a",
+  "original_files_preserved": true,
+  "model_conversion": "none; byte-identical GLB copied",
+  "config_changes": [
+    "relative portable asset paths",
+    "explicit Y-up/front axes",
+    "drop legacy rotation/join_collision_meshes keys"
+  ],
+  "source_mass_kg": 9,
+  "source_license": {
+    "name": "CC BY 4.0",
+    "source_dataset": "Amazon Berkeley Objects",
+    "attribution": "Amazon.com; ABO dataset authors",
+    "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/LICENSE-CC-BY-4.0.txt",
+    "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+    "evidence_page": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html"
+  },
+  "original_thumbnail": "not supplied in selected official OVMM files",
+  "preview_kind": "derived textured CPU orthographic software rasterization; not native Habitat",
+  "native_runs": 0,
+  "GPU_runs": 0,
+  "trimesh_version": "4.9.0",
+  "limits": [
+    "No native load/grasp/collision or task validation",
+    "Declared original config mass is not an independent physical measurement"
+  ],
+  "visual_review": {
+    "image": "dumbbell/preview.png",
+    "sha256": "b624b3623d108573f5c1557ee1249110149256b7e58213e6d8439801e4ec724a",
+    "findings": [
+      "Single green dumbbell with two end weights and an exposed central grip",
+      "Not a product box or packaging",
+      "Original OVMM object config mass=9kg is confirmed. Surface weight text is not conclusively transcribed and is not used as mass evidence; no established discrepancy."
+    ],
+    "source_thumbnail": "not supplied by selected OVMM files; preview is derived CPU rasterization",
+    "review_correction": "Previous CPU preview surface-text guess withdrawn after reviewing the native preview; original geometry, texture and config bytes were not changed."
+  }
+}

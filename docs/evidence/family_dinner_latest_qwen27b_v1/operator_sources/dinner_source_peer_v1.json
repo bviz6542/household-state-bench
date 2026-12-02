@@ -1,0 +1,89 @@
+{
+  "schema": "dinner_full112_qwen_source_independent_peer_v1",
+  "status": "SOURCE_AND_NEW_CPU_BOUNDARIES_PASS",
+  "reviewer": "/root/video_inventory_three_tasks",
+  "author": "/root/video_inventory_workspace",
+  "reviewed_commit": "44984a2",
+  "sources": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\dinner-v9-qwen27b-v1\\src\\household_state_bench\\dinner_v9_qwen.py",
+      "repo_path": "src/household_state_bench/dinner_v9_qwen.py",
+      "sha256": "6e459f953ef9083525e74cdb09a44bef5dae6bb74ab5595e0afe2be9ef0368c6"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\dinner-v9-qwen27b-v1\\src\\household_state_bench\\native_dinner_reference.py",
+      "repo_path": "src/household_state_bench/native_dinner_reference.py",
+      "sha256": "05b846167652550018d8bac7eebead982208bdd05809f07a2d8f94add48d4215"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\dinner-v9-qwen27b-v1\\src\\household_state_bench\\dinner_visualization.py",
+      "repo_path": "src/household_state_bench/dinner_visualization.py",
+      "sha256": "be919e606d3153fa36ffabbc578c5806320c9c67cab5dbc6cf7617c73463fe77"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\dinner-v9-qwen27b-v1\\scripts\\run_dinner_v9_qwen_worker_v1.py",
+      "repo_path": "scripts/run_dinner_v9_qwen_worker_v1.py",
+      "sha256": "533cd1892c3bea9796bd2a3e13031ddfaecc5413b4a6483bd6919f005460c867"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\dinner-v9-qwen27b-v1\\tests\\test_dinner_v9_qwen.py",
+      "repo_path": "tests/test_dinner_v9_qwen.py",
+      "sha256": "6c2e76763128d3703cc4a33ba488fad176b488891f4860869fcd1a73bc1db15e"
+    }
+  ],
+  "findings": [],
+  "resolved_findings": [
+    {
+      "id": "end_terminal_owned_close",
+      "prior": "Common current_terminal used raw goal without incorporating actual close/error boundary; classification already unscored, but field could conflict.",
+      "fix": "New closed_current_terminal requires original rawsuccess/currentterminal plus errorNone and owned_environment_closedTrue; old raw result left untouched.",
+      "review": "Exact6linehelper/call delta and new pure boundary inspected; author1newtestPASS. Peer did not repeat old10tests."
+    }
+  ],
+  "CPU": {
+    "peer_new_tests": 10,
+    "status": "PASS once",
+    "seconds": 0.282,
+    "scope": "Only test_dinner_v9_qwen.py, including newly added parent/native output alias equality; no old full suite",
+    "later_delta": "Source-only recheck of44984a2; author targeted new11th terminal-boundary test PASS",
+    "native_calls": 0,
+    "model_calls": 0,
+    "SSH_calls": 0
+  },
+  "baseline_compatibility": {
+    "reference_source": "320293e full112",
+    "old_function_names": 56,
+    "unchanged_original_functions": 54,
+    "changed_original_functions": [
+      "_execute",
+      "native_at_source"
+    ],
+    "new_native_functions": 0,
+    "comparison": "Independent AST dump equality of actual git320293e source against new source; no old experiment replay/audit",
+    "changed_scope": "_execute guarded protocol/dispatcher/current-input/pending-WAIT/passive-tail/result-metadata hooks only; native_at_source cutting_board guard checks board on fixed counter instead of self-on-self support.",
+    "shared_used_functions_AST_equal": [
+      "workspace_transport.blend_matrix",
+      "workspace_pose.controller"
+    ],
+    "default_scope": "Old callers retain old expanded-task guard and scripted pipeline. Optional recorder packet adds current fixed-kitchen source; Qwen viewer/metadata labels guarded; physics/body/grasp/place/transport/stir/portion/clock gates not changed."
+  },
+  "contracts": [
+    "Exact full112 V8 fiveingredients/sevensettings/twofilledbowls/twocleanuptools, natural_v9 human motion plus legacy portion, private03,5/4/25s and900native limit; exact preserved12s-per-bowl calibrations pinned",
+    "Always all17 public actions, no SERVE_POT; source/ownership/currentnativefilledbowl/postcookworkflow prerequisites are runtime acceptance guards, not model masks",
+    "Static public mission explains sharedhuman/robottransport, humanonlyprocessing/stir/portion, concurrenttable setting, WAIT elapsed-only and64+900 explicit tail; no private order/current evaluator or recommended action",
+    "Exactly3modelPNG/currentownACKlast8; bird combines currentoverview/fixed600x600kitchencamera, labels identities/fixedregions only, rawhuman/robot retained; request bytes/suffixIDs/rawresponses preserved",
+    "HTTPtimeout/clockdrift cannot dispatch/fabricateACK; request/response/errorfile boundaries conservative; missing response meansinflightTrue and model parent must stopgroup",
+    "After64 acknowledged choices no further model query; ongoinghuman/native continue to currentterminal/deadline, passive tailnotgeneratedWAIT; fixed final30video holdframes remain distinctfromnativeelapsedtime",
+    "Current terminal uses exact releasedsupports/IDs/filledbowls/cleanup/hands/nojobs and no dispatcher pending; success not inferred from cleanup desnap or elapsedtime",
+    "Native run wrapper writes owned_cleanup only after actual env.env.close returns. Worker common endcurrent terminal requires rawgoal+actualclose+errorNone; HTTP/closureunknown staysunscored",
+    "ROOTexactparent/serverPID-starttick-argv binding and serverppid checked; inheritedlockFD/inode/name and distinctopenkernelblocked check; noLOCK_UN/serverstartup/reload/nativeotherprocesssignal inworker",
+    "Parent-visible output/nativeout alias identical and outputs freshunder dedicatedrepo; source/config/runtime/calibrations/assets pinned; worker secondaryDinnerseed receipt exclusive only afteractualgroupgates"
+  ],
+  "limitations": [
+    "PeerCPU mocked clocks/PNG/workflow tests and AST/source review do not prove actual Native3.9 import, physical contacts, visualrecognition or successful new27B rollout",
+    "Current native guards for untested legal human/robot branches may produce UNSCORED_RUNTIME_INTERRUPTION; no automaticfallback/retry/mask",
+    "Scripted full112 is feasible reference, not uniquely optimalGT or matchedfreshseed27B efficiency comparison",
+    "If terminal reached during passive human tail after64calls, report separately; no model STOP/completiondecision is inferred",
+    "Parent canonicalglobalflock/source/seedscopedinventory/runtimeGPU admission and ROOTmanualonce remain separate requiredgates; this review is not launch authorization beyond existinguserscope"
+  ]
+}

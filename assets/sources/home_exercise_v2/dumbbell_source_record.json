@@ -1,0 +1,51 @@
+{
+  "source_asset_record": {
+    "key": "dumbbell",
+    "label_ko": "손잡이형 덤벨",
+    "extents_xyz_m": [
+      0.25669457018375397,
+      0.11388803273439407,
+      0.12596498429775238
+    ],
+    "source_url": "https://huggingface.co/datasets/ai-habitat/OVMM_objects/blob/e69d754e7256f6f906a5d553f79ad38edc37e462/train_val/amazon_berkeley/assets/objects/B00R3MZITG.glb",
+    "license": {
+      "name": "CC BY 4.0",
+      "source_dataset": "Amazon Berkeley Objects",
+      "attribution": "Amazon.com; ABO dataset authors",
+      "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/LICENSE-CC-BY-4.0.txt",
+      "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+      "evidence_page": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html"
+    },
+    "source_mass_kg": 9,
+    "visible_weight_label": "appears 3KG in source texture; original template mass=9kg",
+    "mass_consistency": "UNVERIFIED_SOURCE_METADATA_TEXTURE_DISCREPANCY",
+    "mesh": "objects/dumbbell/mesh.glb",
+    "object_config": "objects/dumbbell/dumbbell.object_config.json",
+    "native_import_verified": true,
+    "source_preview": "previews/source_dumbbell.png",
+    "source_summary": "source_records/objects_sources/summary.json",
+    "native_preview": "native_previews02/dumbbell.png"
+  },
+  "source_bundle_manifest_sha256": "711081a43f962dbce84fba740f3648b96b569f9821d80b1b301f4a066d672179",
+  "source_bundle_path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\home_workout_assets_v2\\bundle\\home_workout_resources_v2",
+  "copied_files": [
+    {
+      "path": "collision.obj",
+      "sha256": "efd24d7116ef6ce07d13d420c40ff97af341f955d44ccd98252394a99886b403",
+      "bytes": 40214
+    },
+    {
+      "path": "dumbbell.object_config.json",
+      "sha256": "4cbb83febd8d19fcf8c2b3ed4693d2f1fcd8d601d8310456b50974e4d0017280",
+      "bytes": 252
+    },
+    {
+      "path": "mesh.glb",
+      "sha256": "82c48865e959e7a9aa0f553df529458d5a50e1c9c9d58e7572298b6f6f094017",
+      "bytes": 260096
+    }
+  ],
+  "source_payload_unmodified": true,
+  "native_task_fit_validated": false,
+  "source_weight_texture_claim": "Not transcribed or used as mass evidence; original template mass is a simulation parameter"
+}

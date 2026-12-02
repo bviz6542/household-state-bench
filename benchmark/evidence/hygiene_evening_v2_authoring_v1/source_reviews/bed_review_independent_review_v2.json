@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "supersedes": "build/hygiene-v2/bed_review_independent_review_v1.json",
+  "reviewed_sha256": {
+    "src/household_state_bench/hygiene_v2_bed_review.py": "e68e64efdc1e7492b5f1fe44d5214c913e4d746df892abd10da8bdd2a3899be4",
+    "tests/test_hygiene_v2_bed_review.py": "0bb64f14e7548ab69cfd6904e55b3040fb09918b251662fcc37c43881860cd69",
+    "src/household_state_bench/hygiene_v2_native_scene.py": "dd3513d34899cabcf34bbe18b89a0a668ab197ec89a4fe535cb4eb5daac21c09"
+  },
+  "resolved_findings": [
+    "B1",
+    "B2"
+  ],
+  "checks": [
+    {
+      "id": "B1",
+      "status": "PASS_NON_PNG_REJECTED",
+      "exception": "Saved bed image PNG decode failed: cannot identify image file <_io.BytesIO object at 0x0000025041FC5710>"
+    },
+    {
+      "id": "B2",
+      "status": "PASS_CURRENT_FOREIGN_FIRST_REJECTED",
+      "exception": "Current bed support must be the first unoccluded named upward hit"
+    }
+  ],
+  "valid_control": "Two2x2 RGB PNG fixtures decoded and same-source proof built in memory only",
+  "execution_scope": {
+    "original_independent_boundaries_rechecked": 2,
+    "author_tests_repeated": 0,
+    "actual_bed_proof_files_created": 0,
+    "SDK_imports": 0,
+    "Env_GPU_model_SSH": 0
+  },
+  "limitations": [
+    "All input fixtures are CPU_SYNTHETIC; no actual raw/image/reviewer proof exists.",
+    "Source review covers the bed helper and current bed recheck, not whole native World/BBox behavior.",
+    "Image decoding and byte links do not prove renderer origin or correctness of a reviewer head/usable-plane choice.",
+    "Actual floor/nav/garment/body fit, native support and full reference remain pending."
+  ]
+}

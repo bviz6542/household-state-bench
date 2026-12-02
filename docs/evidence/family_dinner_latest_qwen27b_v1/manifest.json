@@ -1,0 +1,70 @@
+{
+  "scope": "Two closed actual attempts, not two model evaluations: Family64 responses; Dinner Envinit then0responses.",
+  "source_rows": [
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/group/group_result.json",
+      "sha256": "d37a543c3ec7eb799683778a050970e63dc6d3f3f5097df301c87b884d100b19",
+      "bytes": 4122
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/group/family_closed.json",
+      "sha256": "ca72d4e7fe62e759b420f7beee236be24d0463bc82fef44c42577d77a4129296",
+      "bytes": 1321
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/group/dinner_closed.json",
+      "sha256": "fea1e371b92d0503ac7e48a5c5efab13b68cf5763701c6e0656f95611710fe39",
+      "bytes": 1337
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/control/group_plan_v1.json",
+      "sha256": "d46e31735d39392e3a412fed3065e5f24b9342e69cd82b679953b8903f9a7132",
+      "bytes": 59963
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/control/family_plan_v1.json",
+      "sha256": "29613ab9dba818baa28dcebb22c977ba125e2f0f7608858dd7c7778889d82f3b",
+      "bytes": 21150
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/control/dinner_plan_v1.json",
+      "sha256": "57f4a7e853ee3ed218e8818b63fd8d78bc15fe5bb1140be9759c16ac2f2edd20",
+      "bytes": 25663
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/cases/family/end_result.json",
+      "sha256": "9978579bc8453bc573a79744284d02166021d6c233e2c8c18969a7f05411bc02",
+      "bytes": 505
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/cases/family/evaluation_result.json",
+      "sha256": "fbb7ee7f903492b4c92d36db567de9246babdf0c384eea1dc3266b535876288d",
+      "bytes": 1719
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/cases/family/model_decisions.json",
+      "sha256": "330c48c5facacc7afb1c9460e9e5089fd8d66d631b2be063d8ac1b135a40d795",
+      "bytes": 42322
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/cases/family/robot_feedback.json",
+      "sha256": "650524022d12725cf492c8db4104b7f427da8a6215e0025190f6c4cfb348f59d",
+      "bytes": 11662
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/cases/dinner/end_result.json",
+      "sha256": "4222acde390f327347196449af1851bf07de24925178e1ba3cb14fcd90c5941d",
+      "bytes": 547
+    },
+    {
+      "path": "docs/evidence/family_dinner_latest_qwen27b_v1/cases/dinner/runtime_failure.json",
+      "sha256": "33998d2af5da81e17c2fbbfe3d0034683547091f7805ba232c85f6348aa04ba3",
+      "bytes": 177
+    }
+  ],
+  "archive_sha256": "21d1b77d0f334827f825a94b0941b01eeebf5be2bb829dfb14f0ceb4602bff4a",
+  "new_model_or_native_reruns": 0,
+  "training": 0,
+  "release_tag": "benchmark-classroom-20261203-v1",
+  "important": "Historical frozen plans preserve consumed seeds/old outputs and are not commands to replay those runs. New executions require fresh plans, outputs and owner/lease gates."
+}

@@ -1,0 +1,1061 @@
+{
+  "schema_version": 1,
+  "scenario_id": "after_work_hygiene_v2",
+  "candidate_id": "hygiene_evening_same_house_candidate_v1",
+  "stage": "DEFINITION_ONLY",
+  "native_validated": false,
+  "source_scene_id": "102817140",
+  "source_scaffold_episode": "9502",
+  "new_custom_task": true,
+  "public_task_authority": "Latest user-confirmed basin→vanity→change→sleep flow; not prior task definition",
+  "placement_rule": "One declared candidate per region; current native support, same-ID release and access validation required before freeze. No pose/height/seed search or post-release correction.",
+  "source_references": {
+    "native_scene_survey": {
+      "path": "benchmark/evidence/pro6000_9502_scene_survey_v1/outputs/pro6000_9502_scene_survey_v1/native_geometry.json",
+      "sha256": "19ae188cdc9b42cce0e9fb8c1a53f626e484cf205b0eaa293529ab3e90508dba",
+      "scope": "Previously executed scene geometry/receptacle observations; no V2 support/reach proof"
+    },
+    "actual_same_scene_furniture": {
+      "path": "docs/evidence/dinner_v8_reference_run01/actual/furniture.json",
+      "sha256": "da6202ee11f739ebb7b3822a4032c64e4828ec1e8fb693e649b2c6da2f721d9d",
+      "scope": "Existing original furniture handles and rounded native translations in prior same-house execution. Not a V2 geometry run."
+    },
+    "h22_layout": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyg22\\episode\\layout.json",
+      "sha256": "6afb35513e1138bbcbcd759179eb84318f4a87cea8bae3da665924d2ad8f5fd8",
+      "scope": "Preserved previous task authoring layout"
+    },
+    "h22_initial_audit": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyg22\\episode\\initial_layout_audit.json",
+      "sha256": "0728f46caa95f8bc195321cc2ab6e975631a2175528ff7e20d6514df716bf76e",
+      "scope": "Prior exact six-tool/five-fixture initial supports; applies only to those saved poses"
+    },
+    "h22_release_events": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyg22\\episode\\events.json",
+      "sha256": "6a39fc282d12570e11990b11d2dca9252bc7b847775693ea1bcb40d3030131a6",
+      "scope": "Prior same-ID released support anchors, not new V2 work evidence"
+    }
+  },
+  "existing_context": {
+    "table_37": {
+      "scene_object_id": "table_37",
+      "role": "basin counter",
+      "room": "bathroom_1",
+      "original_handle": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000",
+      "asset_template_id": "9579bcb2634795d7cd256d9c9a7819513f7727e6",
+      "observed_native_translation_world_m": [
+        -10.515589714050293,
+        0.4064006805419922,
+        -8.745079040527344
+      ],
+      "translation_precision": "Saved native numeric fields",
+      "evidence": "native_scene_survey",
+      "native_surface_support_for_v2": false,
+      "observed_native_id_in_prior_survey": 132,
+      "saved_receptacles": [
+        {
+          "unique_name": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000|receptacle_mesh_9579bcb2634795d7cd256d9c9a7819513f7727e6.0000",
+          "parent_object_handle": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000",
+          "parent_link": null,
+          "support_object_ids": [
+            132
+          ],
+          "global_transform": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              -10.515589714050293,
+              5.066394805908203e-07,
+              -8.745079040527344,
+              1.0
+            ]
+          ],
+          "local_bounds": {
+            "bounds": {
+              "min": [
+                -0.6845000386238098,
+                0.8127936720848083,
+                -0.21460001170635223
+              ],
+              "max": [
+                0.6845000386238098,
+                0.8128003478050232,
+                0.21459999680519104
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "table_22": {
+      "scene_object_id": "table_22",
+      "role": "bedroom vanity",
+      "room": "bedroom_1",
+      "original_handle": "689340fdf94601c7e57aabc45c1f1752bc7791da_:0000",
+      "asset_template_id": "689340fdf94601c7e57aabc45c1f1752bc7791da",
+      "observed_native_translation_world_m": [
+        -4.094079971313477,
+        0.26670047640800476,
+        5.679628849029541
+      ],
+      "translation_precision": "Saved native numeric fields",
+      "evidence": "native_scene_survey",
+      "native_surface_support_for_v2": false,
+      "observed_native_id_in_prior_survey": 46,
+      "saved_receptacles": [
+        {
+          "unique_name": "689340fdf94601c7e57aabc45c1f1752bc7791da_:0000|receptacle_mesh_689340fdf94601c7e57aabc45c1f1752bc7791da.0000",
+          "parent_object_handle": "689340fdf94601c7e57aabc45c1f1752bc7791da_:0000",
+          "parent_link": null,
+          "support_object_ids": [
+            46
+          ],
+          "global_transform": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              -4.094079971313477,
+              -3.2782554626464844e-07,
+              5.679628849029541,
+              1.0
+            ]
+          ],
+          "local_bounds": {
+            "bounds": {
+              "min": [
+                -0.24989624321460724,
+                0.5333541035652161,
+                -0.24904270470142365
+              ],
+              "max": [
+                0.24989624321460724,
+                0.5333541035652161,
+                0.24904273450374603
+              ]
+            }
+          }
+        },
+        {
+          "unique_name": "689340fdf94601c7e57aabc45c1f1752bc7791da_:0000|receptacle_mesh_689340fdf94601c7e57aabc45c1f1752bc7791da.0001",
+          "parent_object_handle": "689340fdf94601c7e57aabc45c1f1752bc7791da_:0000",
+          "parent_link": null,
+          "support_object_ids": [
+            46
+          ],
+          "global_transform": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              -4.094079971313477,
+              -3.2782554626464844e-07,
+              5.679628849029541,
+              1.0
+            ]
+          ],
+          "local_bounds": {
+            "bounds": {
+              "min": [
+                -0.17290212213993073,
+                0.23024609684944153,
+                -0.17231155931949615
+              ],
+              "max": [
+                0.17290212213993073,
+                0.23024609684944153,
+                0.17231157422065735
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "bed_45": {
+      "scene_object_id": "bed_45",
+      "role": "same-bedroom existing bed",
+      "room": "bedroom_1",
+      "original_handle": "cd95f463e8f80aed4f5671bac25e2679cc21600f_:0000",
+      "asset_template_id": "cd95f463e8f80aed4f5671bac25e2679cc21600f",
+      "observed_native_translation_world_m": [
+        -2.7406,
+        0.76255,
+        5.01479
+      ],
+      "translation_precision": "Rounded runtime string; not a calibrated support point",
+      "evidence": "actual_same_scene_furniture",
+      "native_surface_support_for_v2": false,
+      "missing_required_native_geometry": [
+        "current native object ID and full world transform",
+        "render/collision world bounds",
+        "actual mattress support surface and height",
+        "headboard/long-axis orientation",
+        "entry/exit approach and human bed-pose clearance"
+      ],
+      "body_translation_is_mattress_top": false
+    },
+    "chest_of_drawers_52": {
+      "scene_object_id": "chest_of_drawers_52",
+      "role": "existing storage context; no assumed drawer opening",
+      "room": "bedroom_1",
+      "original_handle": "2d93837fd0fb80b2f2e9b0d3d55eb6506b22d4c1_:0000",
+      "asset_template_id": "2d93837fd0fb80b2f2e9b0d3d55eb6506b22d4c1",
+      "observed_native_translation_world_m": [
+        -6.68555,
+        -3.57628e-07,
+        5.90713
+      ],
+      "translation_precision": "Rounded runtime string; not a calibrated support point",
+      "evidence": "actual_same_scene_furniture",
+      "native_surface_support_for_v2": false,
+      "drawer_open_state": "UNKNOWN_NOT_ASSUMED",
+      "new_item_support_on_drawer_or_top_allowed_without_native_check": false
+    },
+    "bench_49": {
+      "scene_object_id": "bench_49",
+      "role": "existing bedroom changing bench",
+      "room": "bedroom_1",
+      "original_handle": "d97263f23707276962a32f4bebc880c741b15f42_:0001",
+      "asset_template_id": "d97263f23707276962a32f4bebc880c741b15f42",
+      "observed_native_translation_world_m": [
+        -1.58895,
+        0.209999,
+        3.03463
+      ],
+      "translation_precision": "Rounded runtime string; not a calibrated support point",
+      "evidence": "actual_same_scene_furniture",
+      "native_surface_support_for_v2": false
+    }
+  },
+  "stations": {
+    "basin": {
+      "room": "bathroom_1",
+      "parent_id": "table_37",
+      "resident_work": [
+        "WashFace",
+        "ShampooHair",
+        "BrushTeeth",
+        "TowelDry"
+      ],
+      "resident_objects": [
+        "toothbrush",
+        "toothpaste",
+        "rinse_cup",
+        "face_cleanser",
+        "shampoo"
+      ],
+      "no_nearby_stage_transport_required": true,
+      "human_basin_approach_native_validated_for_new_bent_work": false
+    },
+    "vanity": {
+      "room": "bedroom_1",
+      "parent_id": "dry_vanity_table",
+      "resident_work": [
+        "Moisturize",
+        "BlowDryHair"
+      ],
+      "resident_objects": [
+        "moisturizer",
+        "hairdryer"
+      ],
+      "same_room_as_change_and_bed": true,
+      "new_standing_work_pose_validated": false,
+      "preserved_original_context": "table_22 remains unchanged; catalog label is not proof of natural standing vanity geometry"
+    },
+    "bedroom_change": {
+      "room": "bedroom_1",
+      "parent_id": "bench_49",
+      "resident_work": [
+        "ChangeClothes"
+      ],
+      "night_clothes_preparation_is_optional_shared_transport": true,
+      "new_pose_support_validated": false
+    },
+    "bedroom_bed": {
+      "room": "bedroom_1",
+      "parent_id": "bed_45",
+      "resident_work": [
+        "Sleep"
+      ],
+      "same_existing_bed_not_new_room": true,
+      "new_pose_support_validated": false
+    }
+  },
+  "added_context_candidates": {
+    "open_linen_shelf": {
+      "asset_id": "open_linen_shelf",
+      "room": "bedroom_1",
+      "authored_source_bottom_center_world_m": [
+        -6.0,
+        0.179588552236557,
+        4.95
+      ],
+      "source_rotation_xyzw": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_front": "+Z becomes world -Z, facing bedroom open area",
+      "outer_dimensions_xyz_m": [
+        0.6,
+        0.9,
+        0.35
+      ],
+      "declared_shelf_support_source_y_m": [
+        0.5,
+        0.8
+      ],
+      "reason": "Small open linen/night-clothes storage beside existing chest52, separate from working vanity; no drawer mechanics or new room.",
+      "source_geometry_from": "hygiene_v2_assets agent; final mesh/config SHA pending",
+      "current_floor_support_ray": "PENDING",
+      "current_nonoverlap_clearance": "PENDING",
+      "current_actor_route_and_reach": "PENDING"
+    },
+    "open_laundry_hamper": {
+      "asset_id": "open_laundry_hamper",
+      "room": "laundryroom_1",
+      "authored_source_bottom_center_world_m": [
+        -3.09,
+        0.179588552236557,
+        -7.45
+      ],
+      "source_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "outer_dimensions_xyz_m": [
+        0.4,
+        0.6,
+        0.35
+      ],
+      "inner_bottom_source_y_m": 0.055,
+      "wall_thickness_m": 0.015,
+      "reason": "Used textile goes to a genuine open hamper by existing washer/dryers, not the old bathroom floor tray renamed as a hamper.",
+      "source_geometry_from": "hygiene_v2_assets agent; final mesh/config SHA pending",
+      "source_reference_actual_laundry_floor_center": [
+        -3.7061190605163574,
+        0.177588552236557,
+        -7.527932167053223
+      ],
+      "current_floor_support_ray": "PENDING",
+      "current_opening_and_inner_bottom_support": "PENDING",
+      "current_actor_route_and_reach": "PENDING"
+    },
+    "dry_vanity_table": {
+      "asset_id": "dry_vanity_table",
+      "room": "bedroom_1",
+      "authored_source_bottom_center_world_m": [
+        -5.05,
+        0.179588552236557,
+        4.15
+      ],
+      "source_rotation_xyzw": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_front": "+Z becomes world -Z",
+      "outer_dimensions_xyz_m": [
+        0.9,
+        0.78,
+        0.45
+      ],
+      "tabletop_source_y_m": 0.78,
+      "reason": "Existing table22 top is only.533m on.50×.50 footprint; preserve it and add an explicit standing-height dry vanity candidate instead.",
+      "source_geometry_from": "hygiene_v2_assets agent latest context build; finalSHA pending",
+      "current_floor_support_ray": "PENDING",
+      "current_nonoverlap_clearance": "PENDING",
+      "current_actor_route_and_reach": "PENDING"
+    }
+  },
+  "retained_fixture_candidates": {
+    "basin_fixture": {
+      "source_layout": "h22_layout",
+      "source_fixture_id": "basin_fixture",
+      "unchanged_geometry": true,
+      "placement_reused_as_initial_authoring_only": true,
+      "new_work_and_tool_clearance": "PENDING"
+    },
+    "faucet_fixture": {
+      "source_layout": "h22_layout",
+      "source_fixture_id": "faucet_fixture",
+      "unchanged_geometry": true,
+      "placement_reused_as_initial_authoring_only": true,
+      "new_work_and_tool_clearance": "PENDING"
+    },
+    "mirror_fixture": {
+      "source_layout": "h22_layout",
+      "source_fixture_id": "mirror_fixture",
+      "unchanged_geometry": true,
+      "placement_reused_as_initial_authoring_only": true,
+      "new_work_and_tool_clearance": "PENDING"
+    },
+    "brush_rest": {
+      "source_layout": "h22_layout",
+      "source_fixture_id": "brush_rest",
+      "unchanged_geometry": true,
+      "placement_reused_as_initial_authoring_only": true,
+      "new_work_and_tool_clearance": "PENDING"
+    }
+  },
+  "regions": {
+    "brush_rest_home": {
+      "parent_id": "brush_rest",
+      "offset_world_m": [
+        0,
+        0,
+        0
+      ],
+      "height_mode": "fixture_surface",
+      "role": "Resident toothbrush home/use/final, no supply micro-transfer",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY",
+      "historical_saved_anchor_world_m": [
+        -11.095589714050293,
+        0.8344947357177734,
+        -8.745079040527344
+      ],
+      "historical_anchor_region_id": "brush_rest_home",
+      "historical_anchor_is_v2_validation": false
+    },
+    "oral_prep_stage": {
+      "parent_id": "table_37",
+      "offset_world_m": [
+        -0.46,
+        0,
+        0.09
+      ],
+      "height_mode": "furniture_surface",
+      "role": "Resident toothpaste home/use/final",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY",
+      "historical_saved_anchor_world_m": [
+        -10.975589714050294,
+        0.8176771659851074,
+        -8.655079040527344
+      ],
+      "historical_anchor_region_id": "oral_prep_stage",
+      "historical_anchor_is_v2_validation": false
+    },
+    "basin_cup_home": {
+      "parent_id": "table_37",
+      "offset_world_m": [
+        -0.3,
+        0,
+        -0.1
+      ],
+      "height_mode": "furniture_surface",
+      "role": "Resident cup home/use/final; no compulsory cup-stage move",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY",
+      "historical_saved_anchor_world_m": [
+        -10.815589714050294,
+        0.8169299621582031,
+        -8.845079040527343
+      ],
+      "historical_anchor_region_id": "basin_cup_home",
+      "historical_anchor_is_v2_validation": false
+    },
+    "cleanser_stage": {
+      "parent_id": "table_37",
+      "offset_world_m": [
+        0.3,
+        0,
+        0.08
+      ],
+      "height_mode": "furniture_surface",
+      "role": "Resident cleanser dispenser home/use/final",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY",
+      "historical_saved_anchor_world_m": [
+        -10.215589714050292,
+        0.8161326904296875,
+        -8.665079040527344
+      ],
+      "historical_anchor_region_id": "cleanser_stage",
+      "historical_anchor_is_v2_validation": false
+    },
+    "shampoo_home": {
+      "parent_id": "table_37",
+      "offset_world_m": [
+        0.3,
+        0,
+        -0.1
+      ],
+      "height_mode": "furniture_surface",
+      "role": "Resident shampoo home/use/final; one new current support-ray required",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY"
+    },
+    "basin_towel_stage": {
+      "parent_id": "table_37",
+      "offset_world_m": [
+        0.55,
+        0,
+        0.02
+      ],
+      "height_mode": "furniture_surface",
+      "role": "Cross-room clean-towel delivery and same-location used release after both face/hair drying",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY",
+      "historical_saved_anchor_world_m": [
+        -9.965589714050292,
+        0.8157907981872559,
+        -8.725079040527344
+      ],
+      "historical_anchor_region_id": "clean_towel_stage",
+      "historical_anchor_is_v2_validation": false
+    },
+    "vanity_lotion_home": {
+      "parent_id": "dry_vanity_table",
+      "offset_world_m": [
+        -0.2,
+        0,
+        -0.05
+      ],
+      "height_mode": "furniture_surface",
+      "role": "Resident lotion home/use/final, never shuttled to bathroom",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY"
+    },
+    "vanity_dryer_home": {
+      "parent_id": "dry_vanity_table",
+      "offset_world_m": [
+        0.2,
+        0,
+        -0.02
+      ],
+      "height_mode": "furniture_surface",
+      "role": "Resident horizontal dryer home/use/final at dry vanity",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY",
+      "initial_source_rotation_xyzw": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "rest_orientation_reason": "Rworld=Ry90*Rz90. Actual source.092×.196×.266 maps to horizontal.266×.196 with height.092. Native supports and post-release posture still pending."
+    },
+    "linen_storage": {
+      "parent_id": "open_linen_shelf",
+      "offset_world_m": [
+        -0.15,
+        0.8,
+        0
+      ],
+      "height_mode": "authored_open_shelf_surface",
+      "role": "Clean towel on upper open shelf; not on the vanity",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY"
+    },
+    "night_clothes_storage": {
+      "parent_id": "open_linen_shelf",
+      "offset_world_m": [
+        0,
+        0.5,
+        0
+      ],
+      "height_mode": "authored_open_shelf_surface",
+      "role": "Folded night-clothes on lower open shelf; no unopened drawer assumption",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY"
+    },
+    "bedroom_change_stage": {
+      "parent_id": "bench_49",
+      "offset_world_m": [
+        0,
+        0,
+        0
+      ],
+      "height_mode": "furniture_surface",
+      "role": "Released night-clothes preparation at existing changing bench; actual bench top/support unmeasured",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY"
+    },
+    "used_towel_receiver": {
+      "parent_id": "open_laundry_hamper",
+      "offset_world_m": [
+        0,
+        0.055,
+        0
+      ],
+      "height_mode": "authored_container_inner_bottom",
+      "role": "Used towel supported at measured inner bottom and inside open hamper, not perched on rim",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY",
+      "required_containment": {
+        "asset_inner_floor_source_y_m": 0.055,
+        "asset_outer_dimensions_xyz_m": [
+          0.4,
+          0.6,
+          0.35
+        ],
+        "wall_thickness_m": 0.015,
+        "source_inner_xz_bounds_m": [
+          [
+            -0.185,
+            -0.16
+          ],
+          [
+            0.185,
+            0.16
+          ]
+        ],
+        "full_object_bounds_inside_walls": true,
+        "full_object_bounds_below_rim": true,
+        "exact_inner_bottom_support_ray": true,
+        "native_same_ID_released": true,
+        "both_grasp_slots_empty_after_release": true,
+        "rim_release_is_not_inside_success": true,
+        "physics_drop_or_force_contact_claimed": false,
+        "all_current_native_measurements": "PENDING"
+      }
+    },
+    "bedroom_bed_surface": {
+      "parent_id": "bed_45",
+      "offset_world_m": [
+        0,
+        0,
+        0
+      ],
+      "height_mode": "mattress_surface_UNRESOLVED",
+      "role": "Actual mattress pose/support, not bed object translation",
+      "source_pose_applied": false,
+      "new_native_support_verified": false,
+      "placement_authority": "AUTHORING_CANDIDATE_ONLY",
+      "actual_mattress_top_y_world_m": null,
+      "actual_bed_head_direction_world": null,
+      "must_not_use_body_COM_or_aabb_top_as_mattress_support": true
+    }
+  },
+  "observations": {
+    "exact_same_tick_views": [
+      "bird",
+      "human",
+      "robot"
+    ],
+    "station_identity_labels_public": true,
+    "private_future_or_GT_labels_allowed": false,
+    "current_visibility_all_stations": "PENDING",
+    "do_not_inherit_h22_camera_visibility_pass": true
+  },
+  "unresolved_native_requirements": [
+    "New resident shampoo and dryer support/non-overlap/orientation",
+    "Upper/lower linen shelf source import, support, actual grasp and route",
+    "True open-hamper bottom support/whole-object containment/release/reach",
+    "Bench49 garment-stage exact surface/support/approach",
+    "Bed45 actual mattress top/orientation/bounds/entry and lying-pose evidence",
+    "Vanity actual standing work reach and hand/head framing",
+    "Basin bent torso/head clearance and new shampoo/towel scalp motion",
+    "Full named-actor same-ID transport and current terminal video",
+    "New dry vanity table+unchanged-mirror separate instance import/support/non-overlap and standing work reach"
+  ],
+  "new_native_or_model_runs": 0,
+  "new_native_pose_assignments": 0,
+  "placement_searches": 0,
+  "fixture_declarations": {
+    "basin_fixture": {
+      "kind": "surface_on_existing",
+      "parent_id": "table_37",
+      "visual_bottom_center_offset_world_m": [
+        0,
+        0.002,
+        0
+      ],
+      "source_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "asset_id": "basin_fixture"
+    },
+    "faucet_fixture": {
+      "kind": "surface_on_existing",
+      "parent_id": "table_37",
+      "visual_bottom_center_offset_world_m": [
+        0.2225,
+        0.002,
+        0.0
+      ],
+      "source_rotation_xyzw": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "asset_id": "faucet_fixture",
+      "support_query_offset_world_m": [
+        0.27,
+        0.002,
+        0.0
+      ]
+    },
+    "mirror_fixture": {
+      "kind": "surface_on_existing",
+      "parent_id": "table_37",
+      "visual_bottom_center_offset_world_m": [
+        0.0,
+        0.002,
+        -0.19
+      ],
+      "source_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "asset_id": "mirror_fixture"
+    },
+    "brush_rest": {
+      "kind": "surface_on_existing",
+      "parent_id": "table_37",
+      "visual_bottom_center_offset_world_m": [
+        -0.58,
+        0.002,
+        0
+      ],
+      "source_rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "asset_id": "brush_rest"
+    },
+    "open_linen_shelf": {
+      "kind": "floor",
+      "asset_id": "open_linen_shelf",
+      "authored_source_bottom_center_world_m": [
+        -6.0,
+        0.179588552236557,
+        4.95
+      ],
+      "source_rotation_xyzw": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "floor_clearance_m": 0.002
+    },
+    "open_laundry_hamper": {
+      "kind": "floor",
+      "asset_id": "open_laundry_hamper",
+      "authored_source_bottom_center_world_m": [
+        -3.09,
+        0.179588552236557,
+        -7.45
+      ],
+      "source_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "floor_clearance_m": 0.002
+    },
+    "dry_vanity_table": {
+      "kind": "floor",
+      "asset_id": "dry_vanity_table",
+      "authored_source_bottom_center_world_m": [
+        -5.05,
+        0.179588552236557,
+        4.15
+      ],
+      "source_rotation_xyzw": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "floor_clearance_m": 0.002
+    },
+    "dry_vanity_mirror": {
+      "kind": "surface_on_new_fixture",
+      "parent_id": "dry_vanity_table",
+      "asset_id": "mirror_fixture",
+      "visual_bottom_center_offset_world_m": [
+        0,
+        0.782,
+        0.185
+      ],
+      "source_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "authoring_height_basis": "Declared unchanged table source top.780 plus.002; actual native support is a separate post-spawn check"
+    }
+  },
+  "station_approach_offsets_world_m": {
+    "basin": {
+      "1": [
+        0,
+        0,
+        0.55
+      ],
+      "0": [
+        1.25,
+        0,
+        0.65
+      ]
+    },
+    "vanity": {
+      "1": [
+        0,
+        0,
+        -0.6
+      ],
+      "0": [
+        0.65,
+        0,
+        -0.65
+      ]
+    },
+    "bedroom_change": {
+      "1": [
+        0,
+        0,
+        -0.6
+      ],
+      "0": [
+        0.6,
+        0,
+        -0.55
+      ]
+    },
+    "bedroom_bed": {
+      "1": null,
+      "0": null
+    }
+  },
+  "station_approach_semantics": "Declared floor requests, not navmesh/Pose success; later walking uses actual paths and no actor teleport. Bed entry must come from measured mattress/clearance record; no guessed zero offset.",
+  "bed_pose_required_runtime_fields": [
+    "mattress_support_world_m",
+    "mattress_usable_world_bounds",
+    "head_direction_world",
+    "human_entry_floor_xz_m"
+  ],
+  "declared_plane_disambiguation_m": 0.02,
+  "declared_plane_disambiguation_scope": "Select the intended lower/upper source plane, not a replacement for native support/release/grasp/contact tolerances. Callback uses one fixed declared-plane+.05m ray, not highest-parent ray or height search.",
+  "asset_inventory": {
+    "path": "assets/after_work_hygiene_v2.json",
+    "sha256": "d311364ef4033ff6f56c9837bf6eb042976a167429c874d14ebf18fe5dffceb1",
+    "native_asset_compatibility_proved": false
+  },
+  "region_approach_offsets_world_m": {
+    "brush_rest_home": {
+      "0": [
+        0,
+        0,
+        -0.6
+      ],
+      "1": [
+        0,
+        0,
+        0.5
+      ]
+    },
+    "oral_prep_stage": {
+      "0": [
+        0,
+        0,
+        -0.6
+      ],
+      "1": [
+        0,
+        0,
+        0.5
+      ]
+    },
+    "basin_cup_home": {
+      "0": [
+        0,
+        0,
+        -0.6
+      ],
+      "1": [
+        0,
+        0,
+        0.5
+      ]
+    },
+    "cleanser_stage": {
+      "0": [
+        0,
+        0,
+        -0.6
+      ],
+      "1": [
+        0,
+        0,
+        0.5
+      ]
+    },
+    "shampoo_home": {
+      "0": [
+        0,
+        0,
+        -0.6
+      ],
+      "1": [
+        0,
+        0,
+        0.5
+      ]
+    },
+    "basin_towel_stage": {
+      "0": [
+        0,
+        0,
+        0.6
+      ],
+      "1": [
+        0,
+        0,
+        0.55
+      ]
+    },
+    "vanity_lotion_home": {
+      "0": [
+        0.55,
+        0,
+        -0.6
+      ],
+      "1": [
+        0,
+        0,
+        -0.6
+      ]
+    },
+    "vanity_dryer_home": {
+      "0": [
+        0.55,
+        0,
+        -0.6
+      ],
+      "1": [
+        0,
+        0,
+        -0.6
+      ]
+    },
+    "linen_storage": {
+      "0": [
+        0.35,
+        0,
+        -0.55
+      ],
+      "1": [
+        -0.35,
+        0,
+        -0.55
+      ]
+    },
+    "night_clothes_storage": {
+      "0": [
+        0.35,
+        0,
+        -0.55
+      ],
+      "1": [
+        -0.35,
+        0,
+        -0.55
+      ]
+    },
+    "bedroom_change_stage": {
+      "0": [
+        0.6,
+        0,
+        -0.55
+      ],
+      "1": [
+        0,
+        0,
+        -0.6
+      ]
+    },
+    "used_towel_receiver": {
+      "0": [
+        0.25,
+        0,
+        0.6
+      ],
+      "1": [
+        -0.25,
+        0,
+        0.5
+      ]
+    },
+    "bedroom_bed_surface": {
+      "0": null,
+      "1": null
+    }
+  }
+}

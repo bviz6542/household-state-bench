@@ -1,0 +1,142 @@
+{
+  "status": "CPU_RIGID_SCENE_BAKE_EQUIVALENCE_PASS",
+  "independent": false,
+  "original_prepared_asset": {
+    "id": "kettlebell",
+    "key": "kettlebell",
+    "label_ko": "케틀벨",
+    "kind": "movable_equipment",
+    "mesh": "assets/payloads/home_exercise_v2/objects/kettlebell/mesh.glb",
+    "object_config": "assets/payloads/home_exercise_v2/objects/kettlebell/kettlebell.object_config.json",
+    "collision_asset": "assets/payloads/home_exercise_v2/objects/kettlebell/mesh.glb",
+    "mesh_sha256": "9cb8624d633f12bb2dec2d54e1b546299e989cf535a2048bbdeb3815f377cfdd",
+    "config_sha256": "ccfe3bc5eeebc99edafcb27e5c24e8b33d0c9f2987f9465988fb015a4f0b0525",
+    "mesh_bytes": 72172,
+    "extents_xyz_m": [
+      0.18493661284446716,
+      0.2619999945163727,
+      0.18493661284446716
+    ],
+    "source_url": "https://tevy.dev/models/kettlebell-12-kg",
+    "license": {
+      "name": "CC0 1.0",
+      "spdx": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "declaration_source_url": "https://tevy.dev/models/kettlebell-12-kg",
+      "declaration_source_sha256": "20fd42d1cb8f8f829cdfc4b03a3fdde763d6d52d6da6ec0de049a47cfdef5f32",
+      "attribution": "tevy",
+      "changes": "Source GLB preserved. Prepared mesh is decoded, reoriented 180deg about X and grounded at Y=0 without resizing; compressed textures replaced by explicitly documented matte charcoal material."
+    },
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "source_scale_preserved": true,
+    "source_mesh_bytes_preserved": true,
+    "prior_native_import_scope": "Individual object import/render in blank scene only",
+    "native_validated_for_this_scenario": false,
+    "source_record": "assets/sources/home_exercise_v2/kettlebell_source_record.json",
+    "initial_station": "kettlebell_storage",
+    "final_station": "kettlebell_storage"
+  },
+  "original_prepared_mesh_retained": true,
+  "source_mesh_sha256": "9cb8624d633f12bb2dec2d54e1b546299e989cf535a2048bbdeb3815f377cfdd",
+  "baked_mesh_sha256": "82a696c8d9522d1da3691b29c05f8ac5e12c3ef5bb6d31045f392e6e6407729d",
+  "baked_config_sha256": "ccfe3bc5eeebc99edafcb27e5c24e8b33d0c9f2987f9465988fb015a4f0b0525",
+  "config_bytes_unchanged": true,
+  "builder": "assets/sources/home_exercise_v2/bake_kettlebell_nodes.py",
+  "builder_sha256": "8e31ee1828ca436e3d083f2f2aed437ed3487a801c9686a76e162685463b2ea7",
+  "applied_source_scene_transform_rows": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.2619999945163727
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "identity_nodes_after_bake": true,
+  "vertex_count": 1304,
+  "max_world_vertex_error_m": 1.210719347000122e-08,
+  "max_normal_component_error": 0.0,
+  "source_world_bounds_xyz_m": [
+    [
+      -0.09246830642223358,
+      0.0,
+      -0.09246830642223358
+    ],
+    [
+      0.09246830642223358,
+      0.2619999945163727,
+      0.09246830642223358
+    ]
+  ],
+  "baked_bounds_xyz_m": [
+    [
+      -0.09246830642223358,
+      0.0,
+      -0.09246830642223358
+    ],
+    [
+      0.09246830642223358,
+      0.2619999945163727,
+      0.09246830642223358
+    ]
+  ],
+  "max_bounds_error_m": 0.0,
+  "materials_textures_indices_preserved": true,
+  "raw_accessor_grip_hint": [
+    0,
+    0.231,
+    0
+  ],
+  "baked_scene_grip_hint": [
+    0.0,
+    0.03099999451637267,
+    0.0
+  ],
+  "commanded_upright_source_rotation_xyzw": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "upright_grip_height_over_mesh_bottom_m": 0.231,
+  "grip_semantic_validation": "PENDING actual native rendered handle, palm/finger placement and FK, not established by CPU point transform",
+  "source_license": {
+    "name": "CC0 1.0",
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "declaration_source_url": "https://tevy.dev/models/kettlebell-12-kg",
+    "declaration_source_sha256": "20fd42d1cb8f8f829cdfc4b03a3fdde763d6d52d6da6ec0de049a47cfdef5f32",
+    "attribution": "tevy",
+    "changes": "Source GLB preserved. Prepared mesh is decoded, reoriented 180deg about X and grounded at Y=0 without resizing; compressed textures replaced by explicitly documented matte charcoal material."
+  },
+  "source_url": "https://tevy.dev/models/kettlebell-12-kg",
+  "previous_asset_manifest_sha256": "a5b9c8a35502c3815479b9dc5365ea1d9be5e5a7391b9164f04dc18c40d6fdd1",
+  "final_asset_manifest_sha256": "8092c918c8acad9e1fb70a1d565fb07b65eebfe0301443435a7570b2a8aaaae3",
+  "previous_layout_sha256": "e03a0a777a0f324587b29e6305246a8967eff96faf41fdcbf2d459bd0ced6fbf",
+  "final_layout_sha256": "aa028636328ff68ea7938c7018d1fb3e1b0c6a3064841728fb05ba1c8b02131d",
+  "native_or_model_execution": 0,
+  "source_scale_or_geometry_shape_edited": false,
+  "final_manifest_metadata_note": "Explicit prior native-import scope names only old non-baked payload; new derivative remains native0.",
+  "final_builder_source_sha256": "6562420abbd2ae71a773909fe516b0ccfde2b99bcfda0161d262b4b802aa3f6f"
+}

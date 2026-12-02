@@ -1,0 +1,61 @@
+{
+  "status": "CPU_ASSET_STAGING_AND_GEOMETRY_PASS",
+  "builder_sha256": "b3139842965d0a1ad6baa5301fa413b986ccbbe3b4222bce3784c1ecad88c79d",
+  "imported_exact_payloads": [
+    {
+      "key": "dumbbell",
+      "source": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\home_workout_assets_v2\\bundle\\home_workout_resources_v2",
+      "mesh_sha256": "82c48865e959e7a9aa0f553df529458d5a50e1c9c9d58e7572298b6f6f094017"
+    },
+    {
+      "key": "kettlebell",
+      "source": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\home_workout_equipment_v1\\bundle\\home_workout_equipment_v1",
+      "mesh_sha256": "9cb8624d633f12bb2dec2d54e1b546299e989cf535a2048bbdeb3815f377cfdd"
+    }
+  ],
+  "generated": [
+    {
+      "id": "barbell_rack",
+      "mesh_sha256": "6d821addded01e6840c818ff6308928f52fc3a7a48987e5b8fe4bf57ba2c0159",
+      "triangle_count": 24
+    },
+    {
+      "id": "equipment_rack",
+      "mesh_sha256": "0802f1fcfa7d0bf50a3d7a6095a97f8fb4d8180e22d4e6a8d5205a26885a5607",
+      "triangle_count": 72
+    },
+    {
+      "id": "refreshment_table",
+      "mesh_sha256": "8f1dc7767d141e627e8260020a6865648b7dbba3d97ec4c7b468a3744b5d6ed4",
+      "triangle_count": 60
+    },
+    {
+      "id": "used_towel_basket",
+      "mesh_sha256": "ff69eae9ff341445f7e6ced6523bfa82100b38e0d9dbd0db80701a1bc8e43d02",
+      "triangle_count": 60
+    },
+    {
+      "id": "ready_equipment_pad",
+      "mesh_sha256": "56960bb6cffaf55c22f05385e74b52134b4000d065d003a400ed705f4e42a5d2",
+      "triangle_count": 12
+    },
+    {
+      "id": "water_bottle",
+      "mesh_sha256": "92a5677d6a4e7f5b4c94a68458263082acdafd2bb42cfdffbd9bae08e6e089cf",
+      "triangle_count": 1920
+    }
+  ],
+  "source_geometry_modified": false,
+  "existing_repository_assets_modified": false,
+  "Env": 0,
+  "model": 0,
+  "GPU": 0,
+  "metadata_post_build_correction": {
+    "kind": "CPU-only support-region edge inset; geometry bytes unchanged",
+    "reason": "Exclude rear stop and basket-wall edge from declared flat interior patch",
+    "builder_sha256_after_metadata_change": "2f52934ff0ec6504e2e55ef6a9122e6948847e31c9eaa832a708547ad482a201",
+    "native_or_model_execution": 0,
+    "final_builder_source_sha256": "8832fce5ee501f2d007a980ec62247828c0a82d10334816613727f1379aeb794",
+    "zone_label_update": "Reused v1 payload rows now name the v2 source/home aliases; geometry and configs unchanged."
+  }
+}

@@ -72,7 +72,7 @@ def main():
         write(out/'model_health.json',health)
         nativeenv=env.copy();nativeenv['LD_LIBRARY_PATH']=p['native_lib']
         nativeenv['__EGL_VENDOR_LIBRARY_FILENAMES']=p['egl_vendor']
-        command=[p['native_python'],str(root/'scripts/run_exercise_qwen_native_v1.py'),
+        command=[p['native_python'],str(root/p.get('native_script','scripts/run_exercise_qwen_native_v1.py')),
             '--plan',v.plan,'--plan-sha',v.plan_sha,'--parent-lock-fd',str(lease.fileno()),'--parent-pid',str(os.getpid())]
         native=subprocess.Popen(command,env=nativeenv,cwd=root,stdout=(out/'native.log').open('x'),
                                 stderr=subprocess.STDOUT,pass_fds=(lease.fileno(),))

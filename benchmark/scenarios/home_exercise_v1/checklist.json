@@ -11,7 +11,7 @@
     "NATIVE_REFERENCE_VALIDATED",
     "MODEL_EVALUATED"
   ],
-  "native_ready": true,
+  "native_ready": false,
   "allowed_check_statuses": [
     "PENDING",
     "PASS",
@@ -152,6 +152,14 @@
         "docs/evidence/exercise_qwen_pilot_v2/analysis_summary.json"
       ],
       "note": "Actual27B17responses/one towel supply observed, then human source reach runtime interruption. No task score; see repair-v3 CPU-only proposal."
+    },
+    {
+      "id": "legal_human_self_supply_source_pickup",
+      "status": "FAIL",
+      "evidence": [
+        "docs/evidence/exercise_source_face_v3/ROOT_closed_probe_analysis.json"
+      ],
+      "note": "Separate one-shot face-source probe stops before grasp with EE0 .1000636m > unchanged .065m; feet/sole PASS. R28 primary reference stays passed; no generic/native model readiness."
     }
   ],
   "historical_native_prerequisite_attempt": {
@@ -168,5 +176,6 @@
     "model_calls": 0,
     "reference_video_complete": true,
     "evidence": "docs/evidence/exercise_reference_native_r28/scope.json"
-  }
+  },
+  "primary_scripted_reference_ready": true
 }

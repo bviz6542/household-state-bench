@@ -4,7 +4,7 @@
   "task_version": "1.1-draft-native-anatomy",
   "case_id": null,
   "stage": "NATIVE_REFERENCE_VALIDATED",
-  "native_ready": true,
+  "native_ready": false,
   "title_ko": "집에서 바벨 운동을 하는 동안 다음 기구 준비와 사용 기구 정리 돕기",
   "authority": {
     "user_request": "Continue the existing large-barbell deadlift assets/motion; prepare the next equipment while the person exercises and clear released used equipment.",
@@ -228,8 +228,11 @@
     "historical_results_not_relabeled": true
   },
   "native_reference_evidence": "docs/evidence/exercise_reference_native_r28/scope.json",
-  "native_ready_scope": "Single scripted block_first reference and fixed layout only; model execution readiness is a separate gate.",
+  "native_ready_scope": "Primary R28 reference passed; global readiness false because legal human self-supply source reach is unsupported. No action/role is masked.",
   "model_execution_ready": false,
   "model_pilot_evidence": "docs/evidence/exercise_qwen_pilot_v2/analysis_summary.json",
-  "model_execution_gate": "Camera parity connected, but legal human self-supply source reach failed before grasp. Repair candidate is CPU-only/unexecuted; no full task score."
+  "model_execution_gate": "Face-source v3 actual probe still rejects EE0 .1000636m > original .065 while feet/sole PASS. v4 low-body profile is CPU-only candidate, not deployed or executed.",
+  "primary_scripted_reference_ready": true,
+  "source_pickup_probe_evidence": "docs/evidence/exercise_source_face_v3/ROOT_closed_probe_analysis.json",
+  "next_repair_candidate": "docs/evidence/exercise_low_source_candidate_v4/proposal.json"
 }

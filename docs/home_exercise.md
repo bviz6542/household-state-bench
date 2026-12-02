@@ -44,6 +44,9 @@ copy21XYZ markers into native quaternion slots or resize anatomy/equipment.
 [완료 증거와 원본 영상 위치](exercise_reference_r28.md)를 참조한다.
 [Qwen27B 파일럿](exercise_qwen_pilot_v2.md)은 실제 17응답 뒤 사람의 source reach
 런타임 오류로 중단됐다. 모델 과제 성공·실패 점수와 나머지 인간 변형은 미검증이다.
+별도 source-facing 진단에서도 손 도달이 실패했으므로 현재 global `native_ready`와
+모델 실행 준비 상태는 false다. R28 참조 완주는 유지하며, 합법적 인간 직접 운반을
+숨기거나 금지하지 않는다. [수치와 CPU 수리 후보](exercise_source_pickup_repairs.md)를 참조한다.
 
 The current root-operated entry point and measured ground/frame corrections are
 documented in [exercise_reference_v2.md](exercise_reference_v2.md). Older launch

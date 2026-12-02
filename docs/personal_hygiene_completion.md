@@ -57,8 +57,12 @@ Media remain external; hashes and attempt records are in
 This reference supplies tools first and lets the person return the used towel
 to its low receiver. It is one feasible division, not a unique optimal answer.
 The robot floor towel-return primitive remains unverified after preserved FK
-failures. The thirteen-command public grammar is unchanged; model evaluation
-and global native readiness remain false until primitive coverage is resolved.
+failures. The thirteen-command public grammar is unchanged; global model
+evaluation readiness and native readiness remain false until primitive coverage
+is resolved. A subsequent user-requested Qwen27B development pilot made one
+valid toothpaste-supply choice, then stopped on a different unvalidated robot
+pickup FK path. It is an unscored runtime interruption, not a VLM task failure;
+see [the pilot analysis](personal_hygiene_qwen_pilot_v1.md).
 
 ## Motor and visual scope
 

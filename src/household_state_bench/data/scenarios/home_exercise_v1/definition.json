@@ -197,9 +197,13 @@
   "motion_bindings": "motion_bindings.json",
   "evidence_stage": {
     "successful_complete_native_references": 1,
-    "actual_new_model_runs": 0,
+    "actual_new_model_runs": 1,
     "new_training_runs": 0,
-    "history": "All failed native attempts retain their own immutable artifacts; this successful run does not relabel them."
+    "history": "All failed native attempts retain their own immutable artifacts; this successful run does not relabel them.",
+    "closed_loop_model_pilots": 1,
+    "actual_responses": 17,
+    "pre_env_model_group_errors": 1,
+    "model_initializations": 2
   },
   "semantic_limits": [
     "Original body/bar data are authored positional references and must be retargeted to the real humanoid; do not claim exact original Cartesian motion on a different rig.",
@@ -225,5 +229,7 @@
   },
   "native_reference_evidence": "docs/evidence/exercise_reference_native_r28/scope.json",
   "native_ready_scope": "Single scripted block_first reference and fixed layout only; model execution readiness is a separate gate.",
-  "model_execution_ready": false
+  "model_execution_ready": false,
+  "model_pilot_evidence": "docs/evidence/exercise_qwen_pilot_v2/analysis_summary.json",
+  "model_execution_gate": "Camera parity connected, but legal human self-supply source reach failed before grasp. Repair candidate is CPU-only/unexecuted; no full task score."
 }

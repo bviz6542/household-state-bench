@@ -147,9 +147,11 @@
     },
     {
       "id": "model_evaluation_protocol_and_results",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Qwen27B has not executed this exercise task. Camera-path parity must be reconciled before a separate frozen model plan."
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/evidence/exercise_qwen_pilot_v2/analysis_summary.json"
+      ],
+      "note": "Actual27B17responses/one towel supply observed, then human source reach runtime interruption. No task score; see repair-v3 CPU-only proposal."
     }
   ],
   "historical_native_prerequisite_attempt": {

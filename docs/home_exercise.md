@@ -42,7 +42,8 @@ copy21XYZ markers into native quaternion slots or resize anatomy/equipment.
 현재 정리 위치·받침·빈손·남은 작업 없음까지 통과했다. 원본은 56.4초,
 564프레임이며 전체 디코딩·원시 정합성과 주요 화면을 ROOT가 확인했다.
 [완료 증거와 원본 영상 위치](exercise_reference_r28.md)를 참조한다.
-Qwen27B 실행과 나머지 인간 변형은 아직 검증하지 않았다.
+[Qwen27B 파일럿](exercise_qwen_pilot_v2.md)은 실제 17응답 뒤 사람의 source reach
+런타임 오류로 중단됐다. 모델 과제 성공·실패 점수와 나머지 인간 변형은 미검증이다.
 
 The current root-operated entry point and measured ground/frame corrections are
 documented in [exercise_reference_v2.md](exercise_reference_v2.md). Older launch

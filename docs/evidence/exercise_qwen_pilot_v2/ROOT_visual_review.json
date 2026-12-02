@@ -1,0 +1,27 @@
+{
+  "status": "SELECTED_ACTUAL_VIDEO_AND_FIRST_MODEL_BIRD_REVIEWED",
+  "reviewer": "ROOT_AUTHOR_NOT_INDEPENDENT_PEER",
+  "video_sha256": "d3ac51ef37285f42448ca09c7257c553c8df7d8294036883f25582c079326abf",
+  "full_CPU_decoded_frames": 241,
+  "video_sample_ticks": [
+    0,
+    70,
+    151,
+    201,
+    236,
+    240
+  ],
+  "observed": [
+    "MODEL EVALUATION label",
+    "Human bar set",
+    "Robot towel supply",
+    "Human source reach before stop"
+  ],
+  "first_model_bird_sha256": "64972f08a1e64114f02b399267eba735cc253f95bc4c4965e84079507688b41a",
+  "limitations": [
+    "Identity labels do not mark named source/goal regions",
+    "Some lower-view objects are small/occluded",
+    "Selected visual review, not per-frame manual inspection",
+    "No hidden reasoning trace is claimed"
+  ]
+}

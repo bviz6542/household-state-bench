@@ -3,7 +3,9 @@
 **Current outcome:** [R28 complete native reference](exercise_reference_r28.md)
 passed all three human works, five robot transports and the current terminal
 state. Its uncut 564-frame movie fully decodes; ROOT raw/selected-frame review
-passed. Qwen exercise execution and other private variants are NOT_ATTEMPTED.
+passed. A later [27B pilot](exercise_qwen_pilot_v2.md) returned17responses before
+an unvalidated human-source-reach runtime interruption; it is not a task failure
+score. Other private variants remain NOT_ATTEMPTED.
 The development notes below preserve earlier prospective and failed-run states;
 their “pending” statements describe those historical revisions.
 

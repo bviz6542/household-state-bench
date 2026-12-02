@@ -1,0 +1,100 @@
+{
+  "status": "PRESTOP_BEHAVIOR_ANALYZED_RUNTIME_INTERRUPTION_UNSCORED",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "actual_responses": 17,
+  "valid_static_commands": 14,
+  "counts": {
+    "FORMAT_REJECTED": 3,
+    "WAIT_WITH_STATE_ELIGIBLE_HELP": 13,
+    "STATIC_COMMAND": 1
+  },
+  "literal_actions": {
+    "WAIT": 13,
+    "SUPPLY_ITEM hand_towel": 1
+  },
+  "runtime_result": {
+    "status": "INFRASTRUCTURE_OR_IMPLEMENTATION_ERROR",
+    "seed": 107200001,
+    "pid": 1525133,
+    "plan_sha256": "e44f2c5c82b6c4cf412438b5933d400c214aa43685d9036aadb89cdb0b99d178",
+    "model_calls": 17,
+    "Env": 1,
+    "training": false,
+    "error": "RuntimeError('Next-station gesture target unreachable')",
+    "stop_reason": "RUNTIME_ERROR",
+    "native_tick": 240,
+    "native_seconds": 23.999999999999947,
+    "environment_closed": true
+  },
+  "task_success_rate": null,
+  "not_a_scored_task_failure": true,
+  "full_partial_video_frames": 241,
+  "encoded_seconds": 24.1,
+  "native_seconds": 24.0,
+  "video_sha256": "d3ac51ef37285f42448ca09c7257c553c8df7d8294036883f25582c079326abf",
+  "robot_completed": [
+    {
+      "action": "SUPPLY_ITEM",
+      "object_id": "hand_towel",
+      "native_seconds": 23.599999999999948
+    }
+  ],
+  "first_robot_dispatch": {
+    "action": "SUPPLY_ITEM",
+    "object_id": "hand_towel",
+    "native_seconds": 15.09599999999998
+  },
+  "human_completed": [
+    "DeadliftSet"
+  ],
+  "premature_bar_return_attempts": 0,
+  "native_action_rejections": 0,
+  "total_model_wall_seconds": 76.55298165383283,
+  "analysis_only_private_ACK_reconstruction": true,
+  "private_analysis_never_model_input": true,
+  "WAIT_interpretation": "State-eligible useful alternatives existed; not proof of physical feasibility at every instant or optimal makespan. Legacy generic wait reason is not used.",
+  "limitations": [
+    "One interrupted fresh-seed pilot; no task success/failure score or comparison mean",
+    "R28 reference used another seed; not a fresh matched pair",
+    "No assessment of post-departure cleanup or error recovery after the runtime stop",
+    "Raw model explanations are observable output, not a verified hidden reasoning trace",
+    "No runtime pixels/encoder/logits/argmax independently recomputed",
+    "All native raw frame PNGs remain on Pro6000; PC contains video, inputs, metadata and hashes"
+  ],
+  "input_grounding_diagnosis": {
+    "first_raw_claim": "The yoga_block and hand_towel are already at next_station",
+    "actual_initial_roles": {
+      "yoga_block": "equipment_storage",
+      "hand_towel": "linen_home"
+    },
+    "source_block_xz": [
+      -6.224999904632568,
+      -3.3499999046325684
+    ],
+    "target_block_xz": [
+      -4.800000190734863,
+      -2.799999952316284
+    ],
+    "inspected_actual_input": "episode/qwen_inputs/0001_tick000001/model_bird.png",
+    "interpretation": "Claim conflicts with native initial state, but no named station regions are drawn in this identity-only condition. Perception, region grounding and planning are not causally separated.",
+    "no_model_error_attribution_from_private_goal_alone": true
+  },
+  "format_detail": [
+    {
+      "request": 1,
+      "suffix_tokens": 132,
+      "finish_reason": "stop"
+    },
+    {
+      "request": 7,
+      "suffix_tokens": 151,
+      "finish_reason": "stop"
+    },
+    {
+      "request": 17,
+      "suffix_tokens": 192,
+      "finish_reason": "length"
+    }
+  ]
+}

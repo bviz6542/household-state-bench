@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "validation_scope": "V6_SCRIPTED_REFERENCE_JSON_ONLY",
+  "model_requests": 0,
+  "training_steps": 0,
+  "checks": {
+    "required_files_readable": true,
+    "scripted_zero_model_scope": true,
+    "five_foods_and_eight_native_supports": true,
+    "five_add_then_stir_sequences": true,
+    "native_stir_samples_and_separate_cook": true,
+    "actual_right_knife_grasp_and_board_food": true,
+    "human_supply_setting_and_spot_pot": true,
+    "owned_cleanup_and_full_frame_metadata": true
+  },
+  "errors": {},
+  "metrics": {
+    "completed_add_stir_pairs": 5,
+    "native_to_workflow_ready_clock_difference_seconds": 0.003999999992942094,
+    "native_stir_groups": 6,
+    "per_add_seconds": 4.0,
+    "final_cook_seconds": 25.0,
+    "sparse_native_records": 34,
+    "metadata_frames": 1718,
+    "native_seconds": 168.6960000000036,
+    "encoded_frames": "NOT_DECODED",
+    "minimum_native_frame_dt": 0.09599999999999653,
+    "maximum_native_frame_dt": 0.10400000000001342,
+    "native_to_nominal_final_tick_difference_seconds": 0.003999999996381121
+  },
+  "unverified": {
+    "encoded_video_decode": "NOT_RUN_SEPARATE_REQUIRED",
+    "every_native_frame_motion": "NOT_AVAILABLE_SPARSE_WORKING_SAMPLES",
+    "camera_readability": "REQUIRES_VISUAL_REVIEW",
+    "contact_and_fluid_physics": "NOT_SIMULATED"
+  },
+  "clock_contract": {
+    "native_to_workflow_boundary_tolerance_seconds": 0.008,
+    "consecutive_native_frame_dt_bounds_seconds": [
+      0.09,
+      0.11
+    ],
+    "native_phase_duration_tolerance_seconds": 1e-06,
+    "basis": "Native physics uses fixed 0.008 s substeps; logical control ticks are 0.1 s. Native frame increments can be 0.096/0.104 s. Stored clocks are never rounded or changed."
+  },
+  "seed": 104690002,
+  "check_count": 8
+}

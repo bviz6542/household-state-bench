@@ -1,0 +1,21 @@
+{
+  "schema": "dinner_probe_vs_native_input_identity_v1",
+  "status": "POSTHOC_SOURCE_COMPARISON",
+  "cases": [
+    {
+      "decision": 50,
+      "crop_probe_case": "case03",
+      "all_three_wire_png_sha_equal": false,
+      "native_action": "WAIT",
+      "physical_surface_label": "PIECES_VISIBLE"
+    },
+    {
+      "decision": 51,
+      "crop_probe_case": "case04",
+      "all_three_wire_png_sha_equal": false,
+      "native_action": "WAIT",
+      "physical_surface_label": "SMOOTH_SURFACE"
+    }
+  ],
+  "scope": "Same saved-image identities only; different question and decoding/context; no inferred model belief or generic accuracy."
+}

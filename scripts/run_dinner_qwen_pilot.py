@@ -17,6 +17,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = 'private_dinner_priority_01'
+PRIVATE_POLICIES = frozenset(('private_dinner_priority_01','private_dinner_priority_02','private_dinner_priority_03'))
 PORT = 8851
 REFERENCE_SEED = 104620011
 NATIVE_PYTHON = '/home/users/junwoojung/hri-proactive-poc-20261126/.habitat/bin/python'
@@ -45,6 +46,27 @@ def write_new(path, value):
         json.dump(value,stream,ensure_ascii=False,indent=2,allow_nan=False);stream.write('\n')
 
 
+def selected_private_policy(config):
+    policy=config.get('private_policy',POLICY)
+    require(isinstance(policy,str) and policy in PRIVATE_POLICIES,'Unknown private Dinner human policy')
+    return policy
+
+
+def selected_robot_controller(config):
+    kind=config.get('robot_controller','frozen_qwen27b')
+    require(kind in('frozen_qwen27b','frozen_mlp_head'),'Explicit Qwen generation or frozen MLP-head controller required')
+    if kind=='frozen_mlp_head':require(config.get('protocol_version')=='v3','Frozen head requires unchanged native V3')
+    return kind
+
+
+def head_binding(config):
+    if selected_robot_controller(config)!='frozen_mlp_head':return{}
+    folder=Path(config['head_dir']).resolve()
+    pin(folder/'head_state.pt',config['head_checkpoint_sha256']);pin(folder/'head_config.json',config['head_config_sha256'])
+    return dict(robot_controller='frozen_mlp_head',head_dir=str(folder),
+        head_checkpoint_sha256=config['head_checkpoint_sha256'],head_config_sha256=config['head_config_sha256'])
+
+
 def load_helper():
     spec=importlib.util.spec_from_file_location('dinner_owned_family_controller_helpers',Path(__file__).with_name('run_family_qwen_pilot.py'))
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
@@ -57,6 +79,8 @@ def pin(path, expected):
 
 
 def reference_and_camera_gate(config):
+    version=config.get('protocol_version','v2')
+    require(version in ('v2','v3'),'Explicit native Dinner v2/v3 input contract required')
     audit=read(pin(config['reference_audit'],config['reference_audit_sha256']))
     require(audit.get('status')=='PASS' and audit.get('scenario')=='dinner_preparation_v4'
             and audit.get('seed')==REFERENCE_SEED and audit.get('native_reference_only') is True
@@ -64,11 +88,20 @@ def reference_and_camera_gate(config):
             and audit.get('check_count')==10 and set(audit.get('checks',{}))==AUDIT_CHECKS
             and all(v is True for v in audit['checks'].values()),'Complete decoded Dinner run08 native reference PASS required')
     camera=read(pin(config['camera_gate'],config['camera_gate_sha256']))
-    require(camera.get('schema')=='dinner_composite_camera_gate_v1' and camera.get('status')=='PASS'
-            and camera.get('scenario_id')=='dinner_preparation_v4' and camera.get('protocol_version')=='v2'
+    schema='dinner_composite_camera_gate_v1' if version=='v2' else 'dinner_native_crop_camera_gate_v3'
+    require(camera.get('schema')==schema and camera.get('status')=='PASS'
+            and camera.get('scenario_id')=='dinner_preparation_v4' and camera.get('protocol_version')==version
             and camera.get('model_requests')==0 and camera.get('source_view_count')==4 and camera.get('model_image_count')==3
             and camera.get('raw_reference_audit_sha256')==config['reference_audit_sha256']
             and isinstance(camera.get('evidence'),dict) and bool(camera['evidence']), 'Pinned four-source/three-image composite camera review PASS required')
+    if version=='v3':
+        require(camera.get('validation_scope')=='PRELAUNCH_INPUT_PACKAGING_QA'
+                and camera.get('fixed_crop_box')==[200,200,400,400] and camera.get('scale')==3
+                and camera.get('resampling')=='LANCZOS'
+                and camera.get('native_camera_geometry_changed') is False
+                and camera.get('protocol_sha256')==config['source_pins'][
+                    'src/household_state_bench/data/scenarios/dinner_preparation_v4/inference_protocol_v3.json'],
+                'V3 needs its own fixed-crop prelaunch input-packaging review; not a fresh native-task validation')
     return audit,camera
 
 
@@ -84,7 +117,8 @@ def required_sources(repo):
                            ('vendor/prototypes/dinner_preparation_v3','**/*.py')):
         names.update(p.relative_to(repo).as_posix() for p in (repo/folder).glob(pattern) if p.is_file())
     for base in ('benchmark','src/household_state_bench/data'):
-        names.add(base+'/scenarios/dinner_preparation_v4/inference_protocol_v2.json')
+        for version in ('v2','v3'):
+            names.add(base+'/scenarios/dinner_preparation_v4/inference_protocol_'+version+'.json')
     return names
 
 
@@ -108,9 +142,14 @@ def validate_config(config, helper, repo=ROOT):
     require(config.get('runtime_mode')=='existing_cpu_verified' and config.get('model_python')==helper.EXISTING_PYTHON
             and config.get('native_python')==NATIVE_PYTHON,'Use the existing verified model/native interpreters without resolving venv symlinks')
     require(Path(config['model_python']).is_file() and Path(config['native_python']).is_file(),'Existing interpreters missing')
-    require(config.get('port')==PORT and config.get('protocol_version')=='v2'
-            and config.get('private_policy',POLICY)==POLICY and config.get('max_decisions')==64 and config.get('max_seconds')==500,
-            'One fixed v2 Dinner policy / port8851 / 64 choices / 500 native seconds required')
+    kind=selected_robot_controller(config)
+    if kind=='frozen_mlp_head':
+        require({'scripts/serve_dinner_frozen_head.py','scripts/dinner_frozen_head.py'}<=set(config['source_pins']), 'Explicit head server and feature implementation must be source-pinned')
+        require(Path(config['head_dir']).resolve().is_relative_to(helper.BASE/'outputs'),'Trained head must be under authorized repository outputs')
+        head_binding(config)
+    require(config.get('port')==PORT and config.get('protocol_version') in ('v2','v3')
+            and selected_private_policy(config) in PRIVATE_POLICIES and config.get('max_decisions')==64 and config.get('max_seconds')==500,
+            'One allowlisted v2/v3 Dinner policy / port8851 / 64 choices / 500 native seconds required')
     require(type(config.get('seed')) is int and config['seed']>=0,'A confirmed-unused integer seed is required')
     require(isinstance(config.get('tag'),str) and 0<len(config['tag'])<=100,'Bounded group tag required')
     for key,maximum in (('readiness_timeout_seconds',7200),('server_startup_timeout_seconds',1200),('episode_wall_timeout_seconds',7200)):
@@ -123,13 +162,16 @@ def validate_config(config, helper, repo=ROOT):
 
 
 def worker_command(config, binding_path, binding_sha, freeze_path, parent, lock_fd):
-    return [config['native_python'],str(Path(config['repo'])/'scripts/run_dinner_qwen_worker.py'),
+    command=[config['native_python'],str(Path(config['repo'])/'scripts/run_dinner_qwen_worker.py'),
         '--repo',config['repo'],'--runtime',config['runtime'],'--assets',config['assets'],
         '--out',str(Path(config['output'])/'episode'),'--seed',str(config['seed']),'--port',str(PORT),
-        '--model-root',config['model_root'],'--private-policy',POLICY,'--protocol-version','v2',
+        '--model-root',config['model_root'],'--private-policy',selected_private_policy(config),'--protocol-version',config.get('protocol_version','v2'),
         '--max-decisions','64','--max-seconds','500','--parent-pid',str(parent['pid']),
         '--parent-start-tick',str(parent['start_tick']),'--parent-lock-fd',str(lock_fd),
         '--parent-binding',str(binding_path),'--parent-binding-sha256',binding_sha,'--source-freeze',str(freeze_path)]
+    if selected_robot_controller(config)=='frozen_mlp_head':
+        for key,value in head_binding(config).items():command+=['--'+key.replace('_','-'),value]
+    return command
 
 
 def prove_lock_held(lock_path):
@@ -169,7 +211,11 @@ def verify_worker_binding(args):
     prove_lock_held(canonical)
     expected=dict(out=str(Path(args.out).resolve()),seed=args.seed,port=args.port,protocol_version=args.protocol_version,
                   private_policy=args.private_policy,max_decisions=args.max_decisions,max_seconds=args.max_seconds)
-    require(episode==expected and episode['protocol_version']=='v2' and episode['private_policy']==POLICY
+    mode=dict(robot_controller=getattr(args,'robot_controller','frozen_qwen27b'),protocol_version=args.protocol_version)
+    if mode['robot_controller']=='frozen_mlp_head':
+        mode.update(head_dir=args.head_dir,head_checkpoint_sha256=args.head_checkpoint_sha256,head_config_sha256=args.head_config_sha256)
+    head=head_binding(mode);expected.update(head)
+    require(episode==expected and episode['protocol_version'] in ('v2','v3') and episode['private_policy'] in PRIVATE_POLICIES
             and episode['port']==PORT and episode['max_decisions']==64 and episode['max_seconds']==500,
             'Worker episode/output/seed/protocol/budget differs from parent')
     require(binding['model_root']==str(Path(args.model_root).resolve()),'Worker/model-root mismatch')
@@ -178,7 +224,9 @@ def verify_worker_binding(args):
             'Worker freeze/binding path mismatch')
     freeze=read(freeze_path);source_gate(repo,freeze['source_sha256'])
     for path,expected_sha in freeze['input_sha256'].items():pin(path,expected_sha)
-    require(freeze.get('parent')==parent and freeze.get('seed')==args.seed and freeze.get('protocol_version')=='v2', 'Frozen parent/seed/protocol mismatch')
+    require(freeze.get('parent')==parent and freeze.get('seed')==args.seed and freeze.get('protocol_version')==args.protocol_version
+            and freeze.get('private_policy')==args.private_policy, 'Frozen parent/seed/protocol/private-policy mismatch')
+    require(all(freeze.get(key)==value for key,value in head.items()),'Frozen explicit head controller/checkpoint differs')
     health=read(pin(binding_path.parent/'server_health_ready.json',binding['server_health_sha256']))
     require(health.get('pid')==server['pid'] and health.get('model')==helper.MODEL and health.get('revision')==helper.REVISION
             and health.get('physical_gpu')==0 and health.get('gpu_uuid')==helper.UUID,'Bound server health differs')
@@ -202,6 +250,28 @@ def classify_result(returncode,result,cleanup):
 
 
 def health_gate(health,child,config,helper):
+    if selected_robot_controller(config)=='frozen_mlp_head':
+        head=head_binding(config);head_config=read(Path(head['head_dir'])/'head_config.json')
+        require(health.get('status')=='FROZEN_HEAD_READY'and health.get('policy_kind')=='frozen_mlp_head'
+            and health.get('generation_mode')=='NONE_CLASSIFIER_ARGMAX'and health.get('generated_tokens')==0
+            and health.get('pid')==child.pid and health.get('model')==helper.MODEL and health.get('revision')==helper.REVISION
+            and health.get('physical_gpu')==0 and health.get('gpu_uuid')==helper.UUID and health.get('host')=='127.0.0.1'and health.get('port')==PORT
+            and health.get('training')is False and health.get('optimizer_steps')==0
+            and health.get('backbone_trainable_parameters')==health.get('head_trainable_parameters')==0
+            and health.get('torch_version')=='2.7.1+cu128'and health.get('transformers_version')=='5.5.4'
+            and health.get('max_image_pixels')==1048576 and health.get('min_pixels')==65536
+            and Path(health.get('model_root','')).resolve()==Path(config['model_root']).resolve()
+            and Path(health.get('head_dir','')).resolve()==Path(head['head_dir'])
+            and health.get('config_sha256')==sha(Path(config['model_root'])/'config.json')
+            and health.get('source_sha256')==config['source_pins']['scripts/serve_dinner_frozen_head.py']
+            and health.get('feature_source_sha256')==config['source_pins']['scripts/dinner_frozen_head.py']
+            and health.get('head_checkpoint_sha256')==head['head_checkpoint_sha256']and health.get('head_config_sha256')==head['head_config_sha256']
+            and health.get('protocol_version')=='v3'and health.get('protocol_sha256')==config['source_pins']['src/household_state_bench/data/scenarios/dinner_preparation_v4/inference_protocol_v3.json']
+            and health.get('training_feature_manifest_sha256')==head_config.get('feature_manifest_sha256')
+            and health.get('action_catalog')==head_config.get('action_catalog')
+            and health.get('head_structure')=={key:head_config[key]for key in('hidden_dim','width','classes')},
+            'Owned explicit frozen-head server/checkpoint/runtime health mismatch')
+        return
     require(health.get('status')=='MODEL_READY' and health.get('pid')==child.pid and health.get('model')==helper.MODEL
             and health.get('revision')==helper.REVISION and health.get('gpu_uuid')==helper.UUID and health.get('physical_gpu')==0
             and health.get('training') is False and health.get('optimizer_steps')==0 and health.get('trainable_parameters')==0
@@ -240,6 +310,8 @@ def wait_for_owned_exits(worker, server, *, prior_error=None, cleanup_errors=(),
 
 def run_locked(config,out,helper):
     import fcntl
+    policy=selected_private_policy(config)
+    kind=selected_robot_controller(config);head=head_binding(config)
     records=helper.BASE/'outputs/operator_records';records.mkdir(parents=True,exist_ok=True)
     lock_path=records/'pro6000_gpu0.lock';lock=lock_path.open('a+');owner=records/'gpu0_current_owner.json'
     deadline=time.monotonic()+config['readiness_timeout_seconds']
@@ -273,15 +345,18 @@ def run_locked(config,out,helper):
         inputs={str(Path(config[k]).resolve()):sha(config[k])for k in ('runtime','download_verification','runtime_verification','reference_audit','camera_gate')}
         inputs[str((Path(config['assets'])/'manifest.json').resolve())]=sha(Path(config['assets'])/'manifest.json')
         inputs[str(out/'controller_config.json')]=sha(out/'controller_config.json')
+        if head:
+            for name in('head_state.pt','head_config.json'):
+                path=Path(head['head_dir'])/name;inputs[str(path)]=sha(path)
         snapshot=out/'source_snapshot';snapshot.mkdir()
         for relative,expected in pins.items():
             raw=(helper.BASE/relative).read_bytes();require(hashlib.sha256(raw).hexdigest()==expected,'Source changed before freeze')
             target=snapshot/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
         freeze_path=out/'launch_freeze.json'
         write_new(freeze_path,dict(schema='dinner_qwen_group_freeze_v1',source_sha256=pins,input_sha256=inputs,parent=parent,
-            seed=config['seed'],private_policy=POLICY,protocol_version='v2',physical_gpu=0,gpu_uuid=helper.UUID,
+            seed=config['seed'],private_policy=policy,protocol_version=config['protocol_version'],physical_gpu=0,gpu_uuid=helper.UUID,
             port=PORT,max_decisions=64,max_native_seconds=500,model=helper.MODEL,revision=helper.REVISION,
-            model_python=config['model_python'],native_python=config['native_python'],training=False,optimizer_steps=0))
+            model_python=config['model_python'],native_python=config['native_python'],training=False,optimizer_steps=0,**head))
         def stable():
             source_gate(helper.BASE,pins)
             for path,value in inputs.items():pin(path,value)
@@ -291,8 +366,9 @@ def run_locked(config,out,helper):
         env=os.environ.copy()
         for key in ('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE','LD_LIBRARY_PATH'):env.pop(key,None)
         env.update(CUDA_VISIBLE_DEVICES='0',PYTHONNOUSERSITE='1',HRI_FAMILY_PILOT_TAG=config['tag'])
-        command=[config['model_python'],str(helper.BASE/'scripts/serve_family_qwen.py'),'--repo',str(helper.BASE),
-                 '--model-root',config['model_root'],'--port',str(PORT),'--startup-record',str(out/'server_startup.json'),'--max-image-pixels','1048576']
+        command=[config['model_python'],str(helper.BASE/('scripts/serve_dinner_frozen_head.py'if head else'scripts/serve_family_qwen.py')),'--repo',str(helper.BASE),
+                 '--model-root',config['model_root'],'--port',str(PORT),'--startup-record',str(out/'server_startup.json')]
+        command+=['--head-dir',head['head_dir']]if head else['--max-image-pixels','1048576']
         with (out/'server.log').open('xb')as log:
             server=subprocess.Popen(command,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         server_id=helper.wait_child_identity(server,command);write_new(out/'server_process.json',server_id);publish('MODEL_LOADING')
@@ -302,7 +378,7 @@ def run_locked(config,out,helper):
             try:
                 with urllib.request.urlopen('http://127.0.0.1:%d/health'%PORT,timeout=3)as response:health=json.load(response)
             except OSError:health={}
-            if health.get('status')=='MODEL_READY':break
+            if health.get('status')==('FROZEN_HEAD_READY'if head else'MODEL_READY'):break
             require(time.monotonic()<deadline,'Owned server startup deadline exceeded');time.sleep(2)
         health_gate(health,server,config,helper);write_new(out/'server_health_ready.json',health);stable()
         stat=os.fstat(lock.fileno());binding_path=out/'gpu_group_binding.json'
@@ -310,7 +386,7 @@ def run_locked(config,out,helper):
             lock=dict(path=str(lock_path),fd=lock.fileno(),device=stat.st_dev,inode=stat.st_ino),
             server_health_sha256=sha(out/'server_health_ready.json'),source_freeze=dict(path=str(freeze_path),sha256=sha(freeze_path)),
             seed_claim=dict(path=str(claim_path),sha256=sha(claim_path)),model_root=str(Path(config['model_root']).resolve()),
-            episode=dict(out=str(out/'episode'),seed=config['seed'],port=PORT,protocol_version='v2',private_policy=POLICY,max_decisions=64,max_seconds=500),
+            episode=dict(out=str(out/'episode'),seed=config['seed'],port=PORT,protocol_version=config['protocol_version'],private_policy=policy,max_decisions=64,max_seconds=500,**head),
             physical_gpu=0,gpu_uuid=helper.UUID)
         write_new(binding_path,binding)
         command=worker_command(config,binding_path,sha(binding_path),freeze_path,parent,lock.fileno())
@@ -321,10 +397,24 @@ def run_locked(config,out,helper):
         worker_id=helper.wait_child_identity(worker,command);write_new(out/'worker_process.json',worker_id);publish('RUNNING_ONE_DINNER_EPISODE')
         worker.wait(timeout=config['episode_wall_timeout_seconds']);stable()
         result=helper.read(out/'episode/result.json');cleanup=helper.read(out/'episode/owned_cleanup.json')
+        model_audit=helper.read(out/'episode/model_episode_audit.json')
+        require(model_audit.get('status')=='PASS' and model_audit.get('private_policy')==policy
+                and model_audit.get('checks',{}).get('private_policy_launch_bound') is True,
+                'Worker audit does not bind the selected private human policy')
         classification=classify_result(worker.returncode,result,cleanup)
+        if head:
+            require(server.poll()is None and helper.process(server.pid)==server_id,'Owned head server exited before final counters')
+            with urllib.request.urlopen('http://127.0.0.1:%d/health'%PORT,timeout=3)as response:after=json.load(response)
+            health_gate(after,server,config,helper);write_new(out/'head_server_health_after.json',after)
+            require(after.get('counts')==dict(requests=result['model_calls'],errors=0,backbone_forward_calls=result['model_calls'],
+                head_forward_calls=result['model_calls'],head_predictions=result['model_calls'],generated_tokens=0),'Actual head server inference counters differ from native decisions')
         task=dict(classification=classification,returncode=worker.returncode,status=result.get('status'),
                   evaluation_status=result.get('evaluation_status'),success=result.get('success'),model_calls=result['model_calls'],
-                  max_decisions=64,max_native_seconds=500,private_policy=POLICY,seed=config['seed'],output=str(out/'episode'))
+                  max_decisions=64,max_native_seconds=500,private_policy=policy,seed=config['seed'],output=str(out/'episode'),
+                  policy_specific_full_reference_validated=policy==POLICY,
+                  reference_scope='Primary-policy reference and shared camera geometry; other policies are exploratory closed-loop pilots.')
+        if head:task.update(head,policy_kind=kind,generation_mode='NONE_CLASSIFIER_ARGMAX',generated_tokens=0,llm_generation_calls=0,
+            backbone_forward_calls=result['backbone_forward_calls'],head_forward_calls=result['head_forward_calls'],head_predictions=result['head_predictions'])
         write_new(out/'episode_summary.json',task)
     except BaseException as failure:error=repr(failure)
     finally:
@@ -350,9 +440,9 @@ def run_locked(config,out,helper):
             except BaseException as failure:error=(error or '')+'; final cleanup receipt='+repr(failure)
             finally:fcntl.flock(lock.fileno(),fcntl.LOCK_UN);lock.close()
         status='COMPLETED_ONE_DINNER_EPISODE'if error is None else'INFRASTRUCTURE_ERROR'
-        write_new(out/'summary.json',dict(status=status,error=error,episode=task,training=False,optimizer_steps=0,
+        write_new(out/'summary.json',dict(status=status,error=error,episode=task,robot_controller=kind,training=False,optimizer_steps=0,
             task_complete=task is not None and task['classification']=='TASK_COMPLETE',model_server_load_wall_seconds=health.get('load_wall_seconds'),
-            scope='One bounded zero-shot Dinner example; not RL, a benchmark estimate or human-policy generalization.'))
+            scope='One bounded supervised-head closed-loop pilot with a frozen backbone; not RL or a generalization estimate.'if head else'One bounded zero-shot Dinner example; not RL, a benchmark estimate or human-policy generalization.'))
         helper.publish(out/'controller_state.json',dict(status=status,error=error,pid=os.getpid(),gpu_lock_held=False,
             owned_worker_closed=worker is None or worker.poll()is not None,owned_server_closed=server is None or server.poll()is not None))
     if error:raise RuntimeError(error)

@@ -1,0 +1,74 @@
+[
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 0,
+    "tick_end": 42,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_b",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 43,
+    "tick_end": 86,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT potato",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 87,
+    "tick_end": 130,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "PLACE_SETTING plate_2",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 131,
+    "tick_end": 217,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "PLACE_SETTING spoon_1",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 218,
+    "tick_end": 367,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "PLACE_SETTING spoon_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 368,
+    "tick_end": 368,
+    "detail": "Object is not currently at the declared native macro source"
+  },
+  {
+    "action": "PLACE_SETTING spoon_2",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 369,
+    "tick_end": 514,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "PLACE_SETTING napkin_1",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 515,
+    "tick_end": 668,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SERVE_POT",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 669,
+    "tick_end": 798,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  }
+]

@@ -1,0 +1,870 @@
+{
+  "scenario_id": "dinner_preparation_v8",
+  "records": [
+    {
+      "tick": 1,
+      "native_time_seconds": 0.096,
+      "activity": [
+        "approach",
+        "tomato_b",
+        "input_counter"
+      ]
+    },
+    {
+      "tick": 36,
+      "native_time_seconds": 3.600000000000002,
+      "activity": [
+        "waiting_for_container",
+        "tomato_b",
+        "input_counter"
+      ]
+    },
+    {
+      "tick": 37,
+      "native_time_seconds": 3.696000000000002,
+      "activity": [
+        "opening",
+        "tomato_b",
+        "input_counter"
+      ]
+    },
+    {
+      "tick": 44,
+      "native_time_seconds": 4.400000000000002,
+      "activity": [
+        "open_hold",
+        "tomato_b",
+        "input_counter"
+      ]
+    },
+    {
+      "tick": 48,
+      "native_time_seconds": 4.8000000000000025,
+      "activity": [
+        "pick_hold",
+        "tomato_b",
+        "input_counter"
+      ]
+    },
+    {
+      "tick": 51,
+      "native_time_seconds": 5.096000000000003,
+      "activity": [
+        "closing",
+        "tomato_b",
+        "input_counter"
+      ]
+    },
+    {
+      "tick": 58,
+      "native_time_seconds": 5.800000000000003,
+      "activity": [
+        "carry",
+        "tomato_b",
+        "input_counter"
+      ]
+    },
+    {
+      "tick": 86,
+      "native_time_seconds": 8.600000000000003,
+      "activity": [
+        "idle_no_available_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 87,
+      "native_time_seconds": 8.696000000000003,
+      "activity": [
+        "approach",
+        "spoon_1",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 97,
+      "native_time_seconds": 9.696,
+      "activity": [
+        "waiting_for_container",
+        "spoon_1",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 98,
+      "native_time_seconds": 9.799999999999999,
+      "activity": [
+        "opening",
+        "spoon_1",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 105,
+      "native_time_seconds": 10.495999999999997,
+      "activity": [
+        "open_hold",
+        "spoon_1",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 109,
+      "native_time_seconds": 10.895999999999995,
+      "activity": [
+        "pick_hold",
+        "spoon_1",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 112,
+      "native_time_seconds": 11.199999999999994,
+      "activity": [
+        "closing",
+        "spoon_1",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 119,
+      "native_time_seconds": 11.895999999999992,
+      "activity": [
+        "carry",
+        "spoon_1",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 234,
+      "native_time_seconds": 23.39999999999995,
+      "activity": [
+        "idle_no_available_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 235,
+      "native_time_seconds": 23.49599999999995,
+      "activity": [
+        "approach",
+        "tomato_b",
+        "sink"
+      ]
+    },
+    {
+      "tick": 365,
+      "native_time_seconds": 36.495999999999825,
+      "activity": [
+        "carry",
+        "tomato_b",
+        "sink"
+      ]
+    },
+    {
+      "tick": 393,
+      "native_time_seconds": 39.295999999999765,
+      "activity": [
+        "wash",
+        "tomato_b",
+        "sink"
+      ]
+    },
+    {
+      "tick": 443,
+      "native_time_seconds": 44.29599999999966,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 444,
+      "native_time_seconds": 44.39999999999966,
+      "activity": [
+        "approach",
+        "plate_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 477,
+      "native_time_seconds": 47.695999999999586,
+      "activity": [
+        "waiting_for_container",
+        "plate_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 478,
+      "native_time_seconds": 47.799999999999585,
+      "activity": [
+        "opening",
+        "plate_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 485,
+      "native_time_seconds": 48.49599999999957,
+      "activity": [
+        "open_hold",
+        "plate_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 489,
+      "native_time_seconds": 48.89599999999956,
+      "activity": [
+        "pick_hold",
+        "plate_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 492,
+      "native_time_seconds": 49.199999999999555,
+      "activity": [
+        "closing",
+        "plate_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 499,
+      "native_time_seconds": 49.89599999999954,
+      "activity": [
+        "carry",
+        "plate_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 617,
+      "native_time_seconds": 61.69599999999929,
+      "activity": [
+        "idle_no_available_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 618,
+      "native_time_seconds": 61.79999999999929,
+      "activity": [
+        "approach",
+        "tomato_b",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 750,
+      "native_time_seconds": 74.99999999999939,
+      "activity": [
+        "carry",
+        "tomato_b",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 755,
+      "native_time_seconds": 75.4959999999994,
+      "activity": [
+        "chop",
+        "tomato_b",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 795,
+      "native_time_seconds": 79.49599999999946,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 796,
+      "native_time_seconds": 79.59999999999945,
+      "activity": [
+        "carry",
+        "tomato_b",
+        "pot"
+      ]
+    },
+    {
+      "tick": 818,
+      "native_time_seconds": 81.79999999999949,
+      "activity": [
+        "stir",
+        "tomato_b",
+        "per_add"
+      ]
+    },
+    {
+      "tick": 858,
+      "native_time_seconds": 85.79999999999954,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 859,
+      "native_time_seconds": 85.89599999999955,
+      "activity": [
+        "approach",
+        "bread_side",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 876,
+      "native_time_seconds": 87.59999999999957,
+      "activity": [
+        "waiting_for_container",
+        "bread_side",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 889,
+      "native_time_seconds": 88.89599999999959,
+      "activity": [
+        "opening",
+        "bread_side",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 896,
+      "native_time_seconds": 89.5999999999996,
+      "activity": [
+        "open_hold",
+        "bread_side",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 900,
+      "native_time_seconds": 89.9999999999996,
+      "activity": [
+        "pick_hold",
+        "bread_side",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 903,
+      "native_time_seconds": 90.29599999999961,
+      "activity": [
+        "closing",
+        "bread_side",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 910,
+      "native_time_seconds": 90.99999999999962,
+      "activity": [
+        "carry",
+        "bread_side",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 1036,
+      "native_time_seconds": 103.5999999999998,
+      "activity": [
+        "idle_no_available_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1037,
+      "native_time_seconds": 103.6959999999998,
+      "activity": [
+        "approach",
+        "potato",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1170,
+      "native_time_seconds": 116.99999999999999,
+      "activity": [
+        "carry",
+        "potato",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1198,
+      "native_time_seconds": 119.80000000000003,
+      "activity": [
+        "wash",
+        "potato",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1248,
+      "native_time_seconds": 124.8000000000001,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1249,
+      "native_time_seconds": 124.8960000000001,
+      "activity": [
+        "approach",
+        "potato",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1268,
+      "native_time_seconds": 126.80000000000013,
+      "activity": [
+        "carry",
+        "potato",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1287,
+      "native_time_seconds": 128.6960000000002,
+      "activity": [
+        "chop",
+        "potato",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1327,
+      "native_time_seconds": 132.69600000000054,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1328,
+      "native_time_seconds": 132.80000000000055,
+      "activity": [
+        "carry",
+        "potato",
+        "pot"
+      ]
+    },
+    {
+      "tick": 1343,
+      "native_time_seconds": 134.29600000000067,
+      "activity": [
+        "stir",
+        "potato",
+        "per_add"
+      ]
+    },
+    {
+      "tick": 1383,
+      "native_time_seconds": 138.29600000000102,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1384,
+      "native_time_seconds": 138.40000000000103,
+      "activity": [
+        "approach",
+        "tomato_a",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1402,
+      "native_time_seconds": 140.20000000000118,
+      "activity": [
+        "carry",
+        "tomato_a",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1435,
+      "native_time_seconds": 143.49600000000146,
+      "activity": [
+        "wash",
+        "tomato_a",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1485,
+      "native_time_seconds": 148.49600000000189,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1486,
+      "native_time_seconds": 148.6000000000019,
+      "activity": [
+        "approach",
+        "tomato_a",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1502,
+      "native_time_seconds": 150.20000000000203,
+      "activity": [
+        "carry",
+        "tomato_a",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1516,
+      "native_time_seconds": 151.60000000000215,
+      "activity": [
+        "chop",
+        "tomato_a",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1556,
+      "native_time_seconds": 155.6000000000025,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1557,
+      "native_time_seconds": 155.6960000000025,
+      "activity": [
+        "carry",
+        "tomato_a",
+        "pot"
+      ]
+    },
+    {
+      "tick": 1576,
+      "native_time_seconds": 157.60000000000267,
+      "activity": [
+        "stir",
+        "tomato_a",
+        "per_add"
+      ]
+    },
+    {
+      "tick": 1616,
+      "native_time_seconds": 161.600000000003,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1617,
+      "native_time_seconds": 161.696000000003,
+      "activity": [
+        "approach",
+        "carrot",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1633,
+      "native_time_seconds": 163.29600000000315,
+      "activity": [
+        "carry",
+        "carrot",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1668,
+      "native_time_seconds": 166.80000000000345,
+      "activity": [
+        "wash",
+        "carrot",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1718,
+      "native_time_seconds": 171.80000000000388,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1719,
+      "native_time_seconds": 171.89600000000388,
+      "activity": [
+        "approach",
+        "carrot",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1731,
+      "native_time_seconds": 173.09600000000398,
+      "activity": [
+        "carry",
+        "carrot",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1742,
+      "native_time_seconds": 174.20000000000408,
+      "activity": [
+        "chop",
+        "carrot",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1782,
+      "native_time_seconds": 178.20000000000442,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1783,
+      "native_time_seconds": 178.29600000000443,
+      "activity": [
+        "carry",
+        "carrot",
+        "pot"
+      ]
+    },
+    {
+      "tick": 1801,
+      "native_time_seconds": 180.09600000000458,
+      "activity": [
+        "stir",
+        "carrot",
+        "per_add"
+      ]
+    },
+    {
+      "tick": 1841,
+      "native_time_seconds": 184.09600000000492,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1842,
+      "native_time_seconds": 184.20000000000493,
+      "activity": [
+        "approach",
+        "onion",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1859,
+      "native_time_seconds": 185.89600000000507,
+      "activity": [
+        "carry",
+        "onion",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1892,
+      "native_time_seconds": 189.20000000000536,
+      "activity": [
+        "wash",
+        "onion",
+        "sink"
+      ]
+    },
+    {
+      "tick": 1942,
+      "native_time_seconds": 194.2000000000058,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 1943,
+      "native_time_seconds": 194.2960000000058,
+      "activity": [
+        "approach",
+        "onion",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1960,
+      "native_time_seconds": 196.00000000000594,
+      "activity": [
+        "carry",
+        "onion",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 1981,
+      "native_time_seconds": 198.09600000000611,
+      "activity": [
+        "chop",
+        "onion",
+        "chopping_board"
+      ]
+    },
+    {
+      "tick": 2021,
+      "native_time_seconds": 202.09600000000646,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 2022,
+      "native_time_seconds": 202.20000000000647,
+      "activity": [
+        "carry",
+        "onion",
+        "pot"
+      ]
+    },
+    {
+      "tick": 2038,
+      "native_time_seconds": 203.8000000000066,
+      "activity": [
+        "stir",
+        "onion",
+        "per_add"
+      ]
+    },
+    {
+      "tick": 2078,
+      "native_time_seconds": 207.80000000000695,
+      "activity": [
+        "idle_no_available_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 2079,
+      "native_time_seconds": 207.89600000000695,
+      "activity": [
+        "stir",
+        null,
+        "final_cook"
+      ]
+    },
+    {
+      "tick": 2329,
+      "native_time_seconds": 232.89600000000908,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 2330,
+      "native_time_seconds": 233.0000000000091,
+      "activity": [
+        "portion",
+        "soup_bowl_1",
+        "serving_counter"
+      ]
+    },
+    {
+      "tick": 2470,
+      "native_time_seconds": 247.0000000000103,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 2471,
+      "native_time_seconds": 247.0960000000103,
+      "activity": [
+        "portion",
+        "soup_bowl_2",
+        "serving_counter"
+      ]
+    },
+    {
+      "tick": 2591,
+      "native_time_seconds": 259.09600000001086,
+      "activity": [
+        "idle_with_feasible_work",
+        null,
+        null
+      ]
+    },
+    {
+      "tick": 2592,
+      "native_time_seconds": 259.20000000001085,
+      "activity": [
+        "approach",
+        "soup_bowl_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 2593,
+      "native_time_seconds": 259.29600000001085,
+      "activity": [
+        "carry",
+        "soup_bowl_2",
+        "dining_table"
+      ]
+    },
+    {
+      "tick": 2726,
+      "native_time_seconds": 272.6000000000101,
+      "activity": [
+        "idle_no_available_work",
+        null,
+        null
+      ]
+    }
+  ],
+  "final_native_seconds": 272.6000000000101
+}

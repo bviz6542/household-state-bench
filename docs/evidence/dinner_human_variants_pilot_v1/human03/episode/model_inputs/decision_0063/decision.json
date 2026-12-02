@@ -1,0 +1,72 @@
+{
+  "status": "RESPONSE_RECEIVED",
+  "model_request_sent": true,
+  "model": "Qwen/Qwen3.8-27B",
+  "served_model": "qwen3.8-27b",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "server": "http://127.0.0.1:8851",
+  "model_source": {
+    "path": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/download_provenance.json",
+    "sha256": "88379c91fb372e07f5e76649b01edba5011d3c7e68b104e5d60246956fd76227",
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "model_root": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
+  },
+  "wall_seconds": 1.4084976490121335,
+  "raw_text": "WAIT",
+  "action": {
+    "text": "WAIT",
+    "verb": "WAIT",
+    "object_id": null
+  },
+  "parse_error": null,
+  "output_repaired": false,
+  "request_sha256": "b00b4e4f694c8dd581d9fed791632b8b3021564f568bb68e25984c4cee52a3c1",
+  "input_metadata": {
+    "model_images": [
+      {
+        "view": "bird",
+        "path": "model_bird.png",
+        "sha256": "51b4867da6e732c52aecc3747facee801ace961eacd1418e94dc8abad311fa94",
+        "tick": 722
+      },
+      {
+        "view": "human",
+        "path": "human.png",
+        "sha256": "51e6d3f5e9170573fc637023a706acad3f2d19d82605c3c4bbf41f4cffebd604",
+        "tick": 722
+      },
+      {
+        "view": "robot",
+        "path": "robot.png",
+        "sha256": "0cd3ac9c8f6d221a3c9ba24255782777f8f38ea9ee05b837f33bf8187d902a1c",
+        "tick": 722
+      }
+    ],
+    "public_text_sha256": "9e77231aed56236da52cf3dcd4830aa415bdd68948b91566e427c14118f422d7",
+    "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+    "protocol_version": "v3",
+    "static_action_count": 12,
+    "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+    "privileged_current_state": false,
+    "tick": 722,
+    "frame_id": 723,
+    "ack_id": 163,
+    "own_ack_boundary": {
+      "schema": "dinner_own_ack_boundary_v1",
+      "path": "own_ack_prefix.json",
+      "sha256": "4362a6a1a9b182e093479187b0480bf033439e1b07dd57dd073512cb82b079e3",
+      "prefix_count": 63,
+      "selected_count": 8,
+      "event_prefix_ack_id": 163,
+      "capture_tick": 722,
+      "capture_frame_id": 723,
+      "prefix_frozen_before_capture": true,
+      "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+    }
+  },
+  "image_groups": 3,
+  "prompt_token_count": 3061,
+  "finish_reason": "stop"
+}

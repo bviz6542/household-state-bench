@@ -1,5 +1,11 @@
 # Household State Bench
 
+**Current objective:** benchmark unmodified pretrained VLMs, diagnose their
+collaboration failures, and improve observation/memory/planning at inference
+time without SFT/RL or weight training. See [research scope](docs/research_scope.md)
+and the [original-Qwen27B presentation summary](docs/class_presentation_summary.ko.md).
+Earlier learned-head experiments remain historical exploratory records.
+
 A visual human–robot collaboration benchmark under development. Task goals,
 resources and human-policy variations are being aligned for Qwen evaluation.
 The current family-trip definition is a four-bag packing workflow with human
@@ -95,6 +101,31 @@ human scheduler, Qwen interface, external data, and native environment requireme
 pending goal/resource review. Reusing case IDs does not inherit old native
 instance handles, poses, seeds, or results.
 
+The latest [dinner v8 reference](docs/dinner_v8_reference.md) portions soup into two
+bowls while the pot stays on the stove. Either partner may deliver bowls or clear
+tools; the actual reference has one delivery by each partner. One scripted run
+completed272.6native seconds and2,757uncut frames. All six JSON checks and full
+decode pass, with no model evaluation. Visible human/Spot path overlap remains
+unresolved, so this is not a collision-free or general-ready release.
+
+The historical [dinner v7 reference](docs/dinner_v7_reference.md) corrects actual rendered
+ladle immersion, uses the human's physical pot handoff as a visual completion cue,
+adds post-cooking tool cleanup, and synchronizes human/Spot walking joints with
+travel. One scripted reference completed 260 native seconds and 2,631 uncut frames.
+V7 model evaluation remains pending; its video contains no dynamic readiness text.
+
+The historical [dinner v6 reference](docs/dinner_v6_reference.md) uses actual right-wrist
+knife/ladle grips and authored finger curl, five per-ingredient4-second stirs,
+separate25-second cooking and shared human material/setting transport. Its
+complete scripted reference finished in168.696native seconds/1,718frames,
+with model evaluation0 and operator hand-detail sources explicitly separated.
+
+The previous [dinner v5 motion reference](docs/dinner_v5_motion_reference.md) raises
+the knife hand by 8 cm, adds carrot/onion to five ingredients and requires
+25 seconds of native grasped-ladle stirring. One primary-policy scripted run
+completed in 119 native seconds with a complete 1,221-frame video. V5 model
+evaluation remains zero; the original Qwen evaluation below retains v4 conditions.
+
 The separate [dinner v4 workflow](docs/dinner_preparation.md) now has a complete
 primary-policy scripted reference: three ingredients washed, chopped and added,
 the same pot delivered and eight dining objects supported, 79.8 native seconds,
@@ -111,8 +142,10 @@ returned SMOOTH_SURFACE on all four images, including two coloured-piece
 references, so the task failure is not established as a pure planning deficit.
 With a [predeclared fixed-center crop](docs/dinner_surface_crop_probe_v1_results.md),
 the same four questions instead returned PIECES/SMOOTH/PIECES/SMOOTH, matching
-the nonblind assistant references. This selected-frame result changes no task
-score; a native action-policy comparison remains to be run.
+the nonblind assistant references. A subsequent [native v3 episode](docs/dinner_native_crop_v3_pilot_v1_results.md)
+still completed 0/1 tasks, with the same 64 action texts and 60 WAITs. Its full
+763-frame video and actual first/final input audit passed. The two Dinner
+episodes total 128 task decisions; physical questions and zero training remain separate.
 
 ## Preserved final-state contract (`--legacy`)
 

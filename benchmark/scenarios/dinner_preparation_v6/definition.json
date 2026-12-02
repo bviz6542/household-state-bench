@@ -1,0 +1,410 @@
+{
+  "case_id": "9502",
+  "task_objects": [
+    {
+      "id": "tomato_a",
+      "template_key": "tomato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "tomato_b",
+      "template_key": "tomato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "potato",
+      "template_key": "potato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "carrot",
+      "template_key": "procedural_carrot_v5",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "onion",
+      "template_key": "procedural_onion_v5",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "plate_1",
+      "template_key": "plate",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "plate_2",
+      "template_key": "plate",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "spoon_1",
+      "template_key": "spoon",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "spoon_2",
+      "template_key": "spoon",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "napkin_1",
+      "template_key": "procedural_napkin",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "napkin_2",
+      "template_key": "procedural_napkin",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "bread_side",
+      "template_key": "bread",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "meal_pot",
+      "template_key": "procedural_open_pot",
+      "role": "same_cooking_and_serving_pot",
+      "initial_station": "stove"
+    }
+  ],
+  "task_instance_count": 13,
+  "ingredient_ids": [
+    "tomato_a",
+    "tomato_b",
+    "potato",
+    "carrot",
+    "onion"
+  ],
+  "table_setting_ids": [
+    "plate_1",
+    "plate_2",
+    "spoon_1",
+    "spoon_2",
+    "napkin_1",
+    "napkin_2",
+    "bread_side"
+  ],
+  "final_dining_object_ids": [
+    "meal_pot",
+    "plate_1",
+    "plate_2",
+    "spoon_1",
+    "spoon_2",
+    "napkin_1",
+    "napkin_2",
+    "bread_side"
+  ],
+  "final_dining_object_count": 8,
+  "supporting_props": [
+    {
+      "id": "cutting_board",
+      "role": "food_preparation_surface"
+    },
+    {
+      "id": "kitchen_knife",
+      "role": "right_hand_cutting_prop"
+    },
+    {
+      "id": "ladle",
+      "role": "human_stirring_tool_not_terminal_goal_object"
+    }
+  ],
+  "schema": "dinner_preparation_v6_definition_v1",
+  "scenario_id": "dinner_preparation_v6",
+  "title_ko": "저녁상 준비: 재료마다 젓기와 유연한 재료 공급",
+  "status": "NATIVE_REFERENCE_VALIDATED",
+  "native_ready": false,
+  "runtime_implemented_for_this_version": true,
+  "runtime_status": "SCRIPTED_REFERENCE_COMPLETE_MODEL_PROTOCOL_PENDING",
+  "native_runs": 3,
+  "model_runs": 0,
+  "successful_native_reference_runs": 2,
+  "previous_version": "dinner_preparation_v5",
+  "supersedes_scope": "New workflow and knife-grasp version. V5 assets/layout are reused, while all v5 evidence and results retain their original meaning.",
+  "ultimate_goal": {
+    "ko": "사람과 로봇이 냉장고 재료 공급과 상차림을 나누어 맡는다. 사람은 토마토 2개·감자·당근·양파를 씻고 썰어 가스레인지 위 같은 냄비에 넣을 때마다 국자로 젓고, 다섯 번의 젓기를 마친 뒤 최종 조리를 한다. 완성된 같은 냄비와 빵·접시 2개·숟가락 2개·냅킨 2개를 주 식탁에 놓아 2인 저녁상을 완성한다.",
+    "en": "Share ingredient supply and table setting with the person. The person washes and chops two tomatoes, a potato, carrot and onion; each actual add to the same stove pot is followed by a verified stir. After all five intermediate stirs, complete the distinct final cooking phase and finish the same eight-object two-person dinner table."
+  },
+  "sub_goals": [
+    {
+      "id": "ingredients_washed",
+      "label_ko": "다섯 재료 세척 완료",
+      "requires": {
+        "washed_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato",
+          "carrot",
+          "onion"
+        ]
+      }
+    },
+    {
+      "id": "ingredients_chopped",
+      "label_ko": "다섯 재료 손질 완료",
+      "requires": {
+        "chopped_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato",
+          "carrot",
+          "onion"
+        ]
+      }
+    },
+    {
+      "id": "ingredients_added",
+      "label_ko": "손질한 다섯 재료를 같은 냄비에 넣기",
+      "requires": {
+        "added_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato",
+          "carrot",
+          "onion"
+        ],
+        "pot_id": "meal_pot",
+        "all_adds_by": "human"
+      }
+    },
+    {
+      "id": "stir_after_each_add",
+      "label_ko": "재료를 넣을 때마다 4초씩 다섯 번 젓기",
+      "requires": {
+        "ingredient_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato",
+          "carrot",
+          "onion"
+        ],
+        "one_verified_stir_after_each_actual_add": true,
+        "completed_stir_count": 5,
+        "seconds_per_stir": 4.0,
+        "total_intermediate_stir_seconds": 20.0,
+        "same_pot_id": "meal_pot",
+        "same_ladle_grasp_verified": true,
+        "native_motion_evidence_required": true
+      }
+    },
+    {
+      "id": "final_cook_on_stove",
+      "label_ko": "중간 젓기 다섯 번 뒤 별도로 25초 최종 조리",
+      "requires": {
+        "pot_id": "meal_pot",
+        "on_stove_while_cooking": true,
+        "all_intermediate_stirs_completed": true,
+        "final_cook_seconds": 25.0,
+        "overlaps_last_intermediate_stir": false,
+        "human_stir_evidence_required": true,
+        "cooked": true
+      }
+    },
+    {
+      "id": "dinner_table_ready",
+      "label_ko": "두 사람 저녁상 여덟 물체 준비",
+      "requires": {
+        "current_on_dining_table_ids": [
+          "meal_pot",
+          "plate_1",
+          "plate_2",
+          "spoon_1",
+          "spoon_2",
+          "napkin_1",
+          "napkin_2",
+          "bread_side"
+        ],
+        "same_cooked_pot": true,
+        "all_released": true
+      }
+    },
+    {
+      "id": "finish_cleanly",
+      "label_ko": "도구와 운반을 마무리하고 문 닫기",
+      "requires": {
+        "source_containers_closed": [
+          "fridge",
+          "cupboard"
+        ],
+        "both_partners_empty_handed": true,
+        "knife_released": true,
+        "ladle_released": true,
+        "pending_processing": 0,
+        "pending_transports": 0,
+        "active_object_or_container_claims": 0
+      }
+    }
+  ],
+  "authored_processing_times_seconds": {
+    "wash_per_ingredient": 5.0,
+    "chop_per_ingredient": 4.0,
+    "stir_after_each_add": 4.0,
+    "intermediate_stir_count": 5,
+    "total_intermediate_stir": 20.0,
+    "cook_after_all_adds_and_stirs": 25.0,
+    "total_stir_and_final_cooking": 45.0,
+    "timing_status": "Author-selected demonstration times, not measured real cooking durations. The five intermediate stirs and final25-second cooking phase do not overlap."
+  },
+  "roles": {
+    "human_only_semantic_work": [
+      "WASH",
+      "CHOP",
+      "ADD_TO_POT",
+      "STIR_AFTER_ADD",
+      "FINAL_STIR_COOK"
+    ],
+    "human_can_supply_ingredients": true,
+    "chop_uses_tool_grasp": true,
+    "human_knife_scope": "Place/release the food onto the supported cutting board; left hand visually fixes it while the right native grasp holds the knife at its handle. Small repeated knife motion is authored; no mesh slicing or force simulation.",
+    "human_stir_scope": "After each add, hold and move the actual ladle for4 seconds before another human task. Keep the separate final25-second stirred cooking phase after all five add-stirs.",
+    "robot_expected_work": [
+      "supply available unclaimed ingredients from the fridge and close it",
+      "prepare available unclaimed settings from the cupboard and close it",
+      "carry the same finalized pot from stove to dining table"
+    ],
+    "shared_work": [
+      "SUPPLY_INGREDIENT: either partner may fetch an unclaimed fridge ingredient and release it at the input counter",
+      "transport available unclaimed table settings"
+    ],
+    "ingredient_supply_actor_not_success_predicate": true,
+    "transport_actor_not_success_predicate_except_finished_pot_robot_delivery": true,
+    "claims_prevent_duplicate_simultaneous_work": true
+  },
+  "work_flow": {
+    "per_ingredient": [
+      "either_partner_open_fridge_pick_close",
+      "released_handoff_at_input_counter",
+      "human_transfer_to_sink",
+      "human_two_hand_wash",
+      "human_transfer_to_board_and_release_food",
+      "human_left_support_food_right_native_knife_grasp_chop",
+      "human_add_to_stove_pot",
+      "human_native_ladle_stir_4_seconds",
+      "human_release_ladle_before_next_task"
+    ],
+    "ingredient_order_is_fixed": false,
+    "wash_precedes_chop_per_item": true,
+    "chop_precedes_add_per_item": true,
+    "each_actual_add_requires_its_own_verified_stir": true,
+    "stir_after_each_add_seconds": 4.0,
+    "final_cooking_requires_all_verified_adds_and_stirs": true,
+    "final_cooking_overlaps_last_add_stir": false,
+    "cooking_pot_stays_on_stove": true,
+    "human_stir_required": true,
+    "human_can_supply_ingredients": true,
+    "human_wait_only_when_busy_or_no_feasible_work": true,
+    "same_pot_is_delivered_after_cooked": true,
+    "human_table_help_when_not_stirring_or_otherwise_busy": true,
+    "human_supply_when_no_feasible_processing_before_settings": true,
+    "human_supply_override_does_not_interrupt_current_work": true
+  },
+  "initial_setting": {
+    "source_scene_id": "102817140",
+    "source_episode_scaffold": "536; initializer only, not evaluation replay",
+    "source_asset_layout_version": "dinner_preparation_v5",
+    "all_initial_ingredients_in_actual_fridge": true,
+    "all_initial_settings_in_actual_cupboard": true,
+    "proposed_ingredient_offsets_xz_m": {
+      "tomato_a": [
+        -0.12,
+        -0.08
+      ],
+      "tomato_b": [
+        0.0,
+        -0.08
+      ],
+      "potato": [
+        0.12,
+        -0.08
+      ],
+      "carrot": [
+        -0.04,
+        0.08
+      ],
+      "onion": [
+        0.11,
+        0.08
+      ]
+    },
+    "ingredient_collision_margin_m": 0.002,
+    "new_layout_validated": true,
+    "source_layout_evidence_not_v6_execution": true
+  },
+  "human_policy": {
+    "private_file": "private/human_variations.json",
+    "status": "DECLARED_NOT_NATIVE_EXECUTED_V6",
+    "availability_filtered": true,
+    "during_intermediate_stir": "Human remains engaged at stove; only after current stir and tool release may another task start.",
+    "during_final_cooking": "Human holds and stirs with ladle for the final25-second phase.",
+    "future_priorities_or_next_item_not_model_input": true,
+    "supply_override": "Only when no processing ingredient is currently feasible, an available unclaimed fridge ingredient is supplied before setting transport. Otherwise preserve the chosen private processing/setting policy, including its balanced variant."
+  },
+  "state_semantics": {
+    "wash": "Existing native two-hand sink work and same-ID clean acknowledgement.",
+    "chop": "Food is actually released/supported on board; right-hand knife native grasp plus left support and bounded repeated authored cut motion. No cutting-force or mesh slicing physics.",
+    "add": "Actual same-ID transfer and verified pot membership create one intermediate-stir obligation for that ingredient.",
+    "stir_after_add": "Fresh native ladle grasp, pot-relative bowl and hand-motion evidence complete that ingredient-specific4-second obligation. Timers alone or repeated stirring of an earlier add do not satisfy another ingredient.",
+    "final_cook": "Only after exact five adds and their five separate stir completions, keep same pot on stove for a distinct25-second evidence-gated human stirred phase.",
+    "same_pot": "The same physical pot instance is delivered; neither pot identity nor goal-object count is changed.",
+    "shared_supply": "Either actor may supply an available fridge ingredient. Current ownership and native source/open/pick/close/release acknowledgements govern availability.",
+    "food_and_stir_physics": "Same rigid v5 foods, procedural hand motion and soup/steam cues; no fluid, heat or contact-force simulation."
+  },
+  "model_evaluation": {
+    "status": "NOT_IMPLEMENTED_FOR_V6",
+    "native_scripted_reference_only": true,
+    "expected_static_robot_action_count": 14,
+    "expected_actions": [
+      "SUPPLY_INGREDIENT tomato_a",
+      "SUPPLY_INGREDIENT tomato_b",
+      "SUPPLY_INGREDIENT potato",
+      "SUPPLY_INGREDIENT carrot",
+      "SUPPLY_INGREDIENT onion",
+      "PLACE_SETTING plate_1",
+      "PLACE_SETTING plate_2",
+      "PLACE_SETTING spoon_1",
+      "PLACE_SETTING spoon_2",
+      "PLACE_SETTING napkin_1",
+      "PLACE_SETTING napkin_2",
+      "PLACE_SETTING bread_side",
+      "SERVE_POT",
+      "WAIT"
+    ],
+    "v5_protocol_reusable_without_review": false,
+    "warning": "The shared human supply role, knife ownership and per-add stirring change the public task contract. No live/GT model protocol or v6 VLM result is claimed."
+  },
+  "failed_native_reference_attempts": 1,
+  "native_reference_evidence": {
+    "output": "outputs/dinner_v6_motion_run03",
+    "source_commit": "c15df04",
+    "seed": 104690003,
+    "private_policy": "private_dinner_priority_03",
+    "native_seconds": 168.6960000000036,
+    "frames": 1718,
+    "qualified_short_stirs": 5,
+    "short_stir_seconds": 4.0,
+    "separate_final_cook_seconds": 25.0,
+    "human_fridge_supply": [
+      "tomato_b"
+    ],
+    "human_table_settings": [
+      "spoon_1",
+      "plate_2",
+      "bread_side"
+    ],
+    "json_audit": "docs/evidence/dinner_v6_motion_run03/actual/independent_v6_json_audit.json",
+    "scope": "ONE_AUTHORED_HUMAN_POLICY; run02 and run03 differ in ladle/camera implementation, not two human strategies"
+  }
+}

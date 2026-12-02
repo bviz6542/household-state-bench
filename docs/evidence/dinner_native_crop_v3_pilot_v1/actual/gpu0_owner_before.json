@@ -1,0 +1,20 @@
+{
+  "status": "RELEASED",
+  "tag": "dinner_surface_crop_probe_v1",
+  "pid": null,
+  "parent": null,
+  "server": null,
+  "native": null,
+  "last_parent": {
+    "pid": 3923042,
+    "start_tick": 56453978,
+    "argv": [
+      "/home/users/junwoojung/hri-proactive-poc-20261126/.venv/bin/python",
+      "/home/users/junwoojung/household-state-bench/scripts/run_dinner_surface_crop_probe.py",
+      "--config",
+      "/home/users/junwoojung/household-state-bench/outputs/operator_records/dinner_surface_crop_probe_v1_config.json"
+    ]
+  },
+  "output": "/home/users/junwoojung/household-state-bench/outputs/dinner_surface_crop_probe_v1",
+  "cleanup_errors": []
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "dinner_v4_historical_cpu_source_snapshot_v1",
+  "scope": "HISTORICAL_CPU_RECEIPT_NOT_CURRENT_EXECUTOR",
+  "original_receipt_sha256": "76946f0c4c3c66a8567ee0e1768277a849935b9f3b9333786b04e9bb828c6420",
+  "source_snapshot_root": "docs/evidence/dinner_cpu_contract_v1/source_snapshot",
+  "source_paths": [
+    "src/household_state_bench/dinner_workflow.py",
+    "tests/test_dinner_workflow.py"
+  ],
+  "retrieved_from_preserved_git_commit": "6914fe7",
+  "historical_workflow_tests": 12,
+  "current_executor_validation": "Normal repository CPU test suite; this historical receipt does not validate later opt-in v5 code."
+}

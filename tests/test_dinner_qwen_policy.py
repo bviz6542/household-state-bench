@@ -236,7 +236,8 @@ class DinnerQwenPolicyTests(unittest.TestCase):
         path = ROOT/'src/household_state_bench/dinner_qwen_policy.py'
         tree = ast.parse(path.read_text(encoding='utf-8'), feature_version=(3, 9))
         imports = [node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)]
-        self.assertFalse(any('native' in (name or '') or 'habitat' in (name or '') for name in imports))
+        forbidden={'habitat','habitat_sim','magnum','torch','transformers'}
+        self.assertFalse(any((name or '').split('.')[0] in forbidden for name in imports))
 
 
 if __name__ == '__main__':

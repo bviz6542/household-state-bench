@@ -1,0 +1,77 @@
+{
+  "tick": 350,
+  "workflow": {
+    "runner_only": true,
+    "time_seconds": 35.00000000000023,
+    "locations": {
+      "tomato_a": "input_counter",
+      "tomato_b": "input_counter",
+      "potato": "fridge",
+      "carrot": "fridge",
+      "onion": "fridge",
+      "plate_1": "dining_table",
+      "plate_2": "storage",
+      "spoon_1": "storage",
+      "spoon_2": "storage",
+      "napkin_1": "storage",
+      "napkin_2": "storage",
+      "bread_side": "storage",
+      "meal_pot": "pot",
+      "kitchen_knife": "chopping_board",
+      "cutting_board": "chopping_board",
+      "soup_bowl_1": "serving_counter",
+      "soup_bowl_2": "serving_counter"
+    },
+    "washed": [],
+    "chopped": [],
+    "added": [],
+    "washing_object": null,
+    "wash_elapsed_seconds": 0.0,
+    "chopping_object": null,
+    "chop_elapsed_seconds": 0.0,
+    "cooking": false,
+    "cook_elapsed_seconds": 0.0,
+    "meal_ready": false,
+    "meal_served": false,
+    "pending_transports": [
+      {
+        "transport_id": "transport_3",
+        "actor": "human",
+        "object_id": "spoon_1",
+        "source": "storage",
+        "destination": "dining_table"
+      },
+      {
+        "transport_id": "transport_5",
+        "actor": "robot",
+        "object_id": "potato",
+        "source": "fridge",
+        "destination": "input_counter"
+      }
+    ],
+    "robot_tasks": [],
+    "work_ready": null,
+    "semantic_complete": false,
+    "success": false,
+    "stirring_object": null,
+    "stir_elapsed_seconds": 0.0,
+    "stirred_after_add": [],
+    "chopping_tool_native_id": 392,
+    "chopping_tool_held": false,
+    "cleanup_done": [],
+    "cleanup_native_object_ids": {
+      "kitchen_knife": 392,
+      "cutting_board": 395
+    },
+    "cleanup_destination": "sink",
+    "bowl_native_object_ids": {
+      "soup_bowl_1": 394,
+      "soup_bowl_2": 398
+    },
+    "filled_bowls": [],
+    "portioning_bowl": null,
+    "portion_elapsed_seconds": 0.0,
+    "portion_ready": null
+  },
+  "frames": 351
+}

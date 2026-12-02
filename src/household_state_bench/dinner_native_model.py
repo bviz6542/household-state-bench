@@ -18,19 +18,37 @@ def narrow_camera(record):
 
 class DinnerNativeModelLoop:
     def __init__(self, output, *, port, model_root, region_anchors, native_clock,
-                 max_decisions=64, model=None, protocol=None, exporter=None):
+                 max_decisions=64, model=None, protocol=None, exporter=None, protocol_version='v2',
+                 policy_kind='frozen_qwen27b',head_dir=None):
         if type(max_decisions) is not int or not 1 <= max_decisions <= 64:
             raise ValueError('Public Dinner decision budget must be in 1..64')
         from .dinner_qwen_policy import LocalDinnerQwen, load_inference_protocol
+        if protocol_version not in ('v2', 'v3'):
+            raise ValueError('Explicit native Dinner v2/v3 protocol required')
+        if policy_kind not in ('frozen_qwen27b','frozen_mlp_head')or(policy_kind=='frozen_mlp_head'and protocol_version!='v3'):
+            raise ValueError('Explicit frozen-head mode requires native V3')
+        selected_protocol = protocol if protocol is not None else load_inference_protocol(protocol_version)
+        if selected_protocol.get('public_protocol_version') != protocol_version:
+            raise ValueError('Injected native protocol differs from the bound version')
         if exporter is None:
-            from .dinner_composite_input import export_dinner_composite_input
-            exporter = export_dinner_composite_input
+            if protocol_version == 'v3':
+                from .dinner_native_crop_input import export_dinner_native_crop_input
+                exporter = export_dinner_native_crop_input
+            else:
+                from .dinner_composite_input import export_dinner_composite_input
+                exporter = export_dinner_composite_input
+        if protocol_version == 'v3' and getattr(exporter, 'public_protocol_version', None) != 'v3':
+            raise ValueError('Native v3 requires an explicitly versioned native-v3 exporter')
         self.output = Path(output)
         self.samples = self.output/'model_inputs'
         self.samples.mkdir(exist_ok=False)
         self.clock, self.max_decisions = native_clock, max_decisions
         self.regions = {key: [float(v) for v in point] for key, point in region_anchors.items()}
-        self.protocol = protocol if protocol is not None else load_inference_protocol('v2')
+        self.protocol = selected_protocol
+        self.policy_kind=policy_kind
+        if model is None and policy_kind=='frozen_mlp_head':
+            from .dinner_frozen_head_policy import LocalDinnerFrozenHead
+            model=LocalDinnerFrozenHead(port,model_root=model_root,head_dir=head_dir)
         self.model = model if model is not None else LocalDinnerQwen(port, model_root=model_root)
         self.exporter, self.decisions = exporter, []
 
@@ -75,16 +93,27 @@ class DinnerNativeModelLoop:
         if (record.get('status') != 'RESPONSE_RECEIVED' or record.get('model_request_sent') is not True
                 or record.get('image_groups') != 3):
             raise RuntimeError('Unverified model response cannot drive a native action')
+        if self.policy_kind=='frozen_mlp_head'and(record.get('policy_kind')!='frozen_mlp_head'
+                or record.get('generation_mode')!='NONE_CLASSIFIER_ARGMAX'or record.get('generated_tokens')!=0
+                or record.get('backbone_forward_calls')!=1 or record.get('head_predictions')!=1
+                or record.get('head_forward_calls')!=1
+                or record.get('head_checkpoint_sha256')!=self.model.head_sha
+                or record.get('head_config_sha256')!=self.model.config_sha):
+            raise RuntimeError('Explicit frozen-head prediction/counters/checkpoint required; not a generated Qwen answer')
         result = dispatcher.dispatch(record['raw_text'],tick=tick,native_time_seconds=before,**dispatch_kwargs)
         decision = dict(index=index, sample=str(sample.relative_to(self.output)),tick=tick,
             native_time_seconds=before,raw_text=record['raw_text'],parse_error=record.get('parse_error'),
             image_groups=3,model_request_sent=True,inference_advanced_native_time=False,
             dispatch=deepcopy(result),wall_seconds=record.get('wall_seconds'))
+        if self.policy_kind=='frozen_mlp_head':decision.update(policy_kind=self.policy_kind,
+            generation_mode='NONE_CLASSIFIER_ARGMAX',generated_tokens=0,backbone_forward_calls=1,head_forward_calls=1,head_predictions=1,
+            head_checkpoint_sha256=record['head_checkpoint_sha256'],head_config_sha256=record['head_config_sha256'])
         self.decisions.append(decision)
         self.save(dispatcher)
         return result
 
     def save(self, dispatcher):
-        for filename,value in [('model_decisions.json',self.decisions),('robot_feedback.json',dispatcher.feedback)]:
+        name='head_decisions.json'if self.policy_kind=='frozen_mlp_head'else'model_decisions.json'
+        for filename,value in [(name,self.decisions),('robot_feedback.json',dispatcher.feedback)]:
             (self.output/filename).write_text(json.dumps(value,indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8')
 

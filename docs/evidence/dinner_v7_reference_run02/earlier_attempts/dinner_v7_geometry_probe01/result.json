@@ -1,0 +1,138 @@
+{
+  "status": "setup_only",
+  "stations": {
+    "fridge": [
+      -11.537019729614258,
+      0.8609605431556702,
+      -3.3754642009735107
+    ],
+    "input_counter": [
+      -9.63014030456543,
+      0.8994274139404297,
+      -1.788719654083252
+    ],
+    "sink": [
+      -12.35,
+      0.8999693989753723,
+      -1.3
+    ],
+    "pot": [
+      -11.40459156036377,
+      0.8925918936729431,
+      -0.35466063022613525
+    ],
+    "serving_counter": [
+      -12.448399543762207,
+      0.8980397582054138,
+      -2.264479637145996
+    ],
+    "dining_table": [
+      -6.810239791870117,
+      0.7620004415512085,
+      -7.670949459075928
+    ],
+    "storage": [
+      -9.79294490814209,
+      0.17556633055210114,
+      -1.788224220275879
+    ],
+    "chopping_board": [
+      -12.319999694824219,
+      0.9170398116111755,
+      -0.47999998927116394
+    ],
+    "plating_counter": [
+      -12.32,
+      0.8980398178100586,
+      -0.8200000000000001
+    ]
+  },
+  "food": {
+    "pot_handle": "dinner_open_pot_:0000",
+    "pot_object_id": 385,
+    "filled_visual": true,
+    "hot_visual": false,
+    "visual_only": true,
+    "fluid_physics": false,
+    "local_radius_m": 0.125,
+    "local_surface_y_m": 0.095,
+    "attachment": "full_pot_transform_updated_each_native_step",
+    "prop_ids": [
+      386,
+      387,
+      388,
+      389
+    ],
+    "steam_prop_ids": [
+      390,
+      391
+    ],
+    "steam": {
+      "version": "v3_sparse_tapered_wisps",
+      "visual_only": true,
+      "spherical_particles": false,
+      "rings_or_cones": false,
+      "max_wisps": 2,
+      "nominal_max_width_m": 0.0045,
+      "maximum_height_above_liquid_m": 0.11,
+      "motion": "slow_irregular_world_up_drift_with_width_fade",
+      "opacity_requested": 0.08,
+      "native_alpha_blending_verified": false,
+      "opacity_fallback": "very_thin_low_sparse_geometry",
+      "tick_hz": 10.0,
+      "state": [
+        {
+          "index": 0,
+          "visible": false,
+          "phase": 0.06
+        },
+        {
+          "index": 1,
+          "visible": false,
+          "phase": 0.57
+        }
+      ]
+    },
+    "meal_stage_cue": {
+      "version": "same_props_submerged_chunks_v1",
+      "stage": "filled",
+      "pot_native_id": 385,
+      "prop_native_ids": [
+        386,
+        387,
+        388,
+        389
+      ],
+      "local_offsets": [
+        [
+          0.0,
+          0.095,
+          0.0
+        ],
+        [
+          -0.04375,
+          0.10200000000000001,
+          -0.02875
+        ],
+        [
+          0.0425,
+          0.10200000000000001,
+          -0.03375
+        ],
+        [
+          0.01,
+          0.10200000000000001,
+          0.04375
+        ]
+      ],
+      "steam_implementation": "unchanged_archived_v3",
+      "visual_only": true,
+      "readiness_source": "explicit_adapter_stage_boundary_not_internal_timer",
+      "workflow_updated_here": false,
+      "fluid_or_heat_physics": false,
+      "model_input": false,
+      "scope": "RUNNER_DIAGNOSTIC_ONLY",
+      "native_readability_status": "UNVALIDATED_REQUIRES_NATIVE_RAW_THREE_VIEW_AND_ENCODED_REVIEW"
+    }
+  }
+}

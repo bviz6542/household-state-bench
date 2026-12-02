@@ -1,0 +1,35 @@
+{
+  "records": [
+    {
+      "tick": 2349,
+      "native_time_seconds": 234.89600000000925,
+      "actor_uid": 1,
+      "proof": {
+        "object_id": "meal_pot",
+        "actor": "human",
+        "native_object_id": 386,
+        "observed": true,
+        "destination": "serving_counter",
+        "same_id_verified": true,
+        "arrived": true,
+        "human_holds": false,
+        "work_location_verified": false,
+        "released": true,
+        "supported": true,
+        "pot_id": "meal_pot",
+        "pot_native_object_id": 386,
+        "added_to_pot_verified": false,
+        "source_container_closed": true,
+        "source_container_currently_closed": true,
+        "source_closed_departure_tick": null
+      },
+      "position": [
+        -12.448399543762207,
+        1.026039719581604,
+        -2.264479637145996
+      ]
+    }
+  ],
+  "model_input": false,
+  "no_completion_text_sent": true
+}

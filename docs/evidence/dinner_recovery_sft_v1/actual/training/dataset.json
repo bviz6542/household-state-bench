@@ -1,0 +1,242 @@
+{
+  "schema": "dinner_frozen_head_dataset_v1",
+  "protocol_version": "v3",
+  "teacher_only": true,
+  "model_calls": 0,
+  "status": "COMPLETE",
+  "native_reference_success": true,
+  "episodes": [
+    {
+      "episode_id": "teacher01",
+      "private_policy": "private_dinner_priority_01",
+      "split": "train",
+      "usage": "TRAINING",
+      "status": "COMPLETE",
+      "native_goal_status": "COMPLETE",
+      "teacher_perturbation": "duplicate_first_supply_once",
+      "perturbation_attempts": 1,
+      "training_eligible": true,
+      "native_reference_success": true,
+      "owned_environment_closed": true,
+      "teacher_steps": 9,
+      "model_calls": 0,
+      "source_dir": "outputs/dinner_recovery_sft_v1/teacher01",
+      "source_files": {
+        "execution_freeze.json": "039c8ed891a6962a46720c3190d0de7fddf3f56212d2e49eb133e0993d898a0b",
+        "result.json": "d8daabb5f8cb360c30a0641b6b5ffa50a379c8d5bc6d3f9bceef0652a99423a3",
+        "teacher_decisions.json": "11ad43296dac47c976dfb1b1afac7364826e5272f4e97cd865042671cad46d99",
+        "robot_feedback.json": "02baa23d5c516e491fb89a98f66cf49473edaa70d8a236ca1d0a1d3a79476245",
+        "owned_cleanup.json": "cc359113f0da4a96e68c1d81114413e314b40fc71da58a1924b640e4488d80bb"
+      },
+      "samples": [
+        {
+          "sample_id": "teacher01/decision_0000",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0000",
+          "teacher_decision_index": 0,
+          "metadata_sha256": "81acb53814b2109fb67878c64b713c4c3d60b1b5baf4517ac29dcc135ad908d9",
+          "own_ack_prefix_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "target_action": "SUPPLY_INGREDIENT tomato_a",
+          "native_outcome": "SUCCESS",
+          "ack_index": 0
+        },
+        {
+          "sample_id": "teacher01/decision_0002",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0002",
+          "teacher_decision_index": 2,
+          "metadata_sha256": "3225854f283f21f587a9f93ac041f1b3c779a7c53ca5e036bdcda1f7431be3ac",
+          "own_ack_prefix_sha256": "b26bdfaac26ffa17acb2c4cb1419f649051fe5167e7253d566850484346e7557",
+          "target_action": "SUPPLY_INGREDIENT tomato_b",
+          "native_outcome": "SUCCESS",
+          "ack_index": 2
+        },
+        {
+          "sample_id": "teacher01/decision_0003",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0003",
+          "teacher_decision_index": 3,
+          "metadata_sha256": "16ee593b8b1a74008869dad32706f53f5a512dee1f2a942786697b30a623d792",
+          "own_ack_prefix_sha256": "7c3154c5c1362c71f95263f645cdad653c378af51bfd1be6eb12523c3fa80603",
+          "target_action": "SUPPLY_INGREDIENT potato",
+          "native_outcome": "SUCCESS",
+          "ack_index": 3
+        },
+        {
+          "sample_id": "teacher01/decision_0004",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0004",
+          "teacher_decision_index": 4,
+          "metadata_sha256": "91fc376701e54c055043d6101dd0b09c202461f1e9eac655a8cddf006c879d8f",
+          "own_ack_prefix_sha256": "b47975d44f4b0b17bbf9b2ebf8ee8da73fa4ab0176e7d2b9b45cccdffcbfa2d3",
+          "target_action": "PLACE_SETTING plate_2",
+          "native_outcome": "SUCCESS",
+          "ack_index": 4
+        },
+        {
+          "sample_id": "teacher01/decision_0005",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0005",
+          "teacher_decision_index": 5,
+          "metadata_sha256": "f2a8f4b231a337e18c3fd4464d3f28d671e2968a74635edf38939ecf23ba01b5",
+          "own_ack_prefix_sha256": "7dfc4673d4d5db23701d0ab42d55852e4d5d51e1f118e79863c3fc6d8e7f0387",
+          "target_action": "PLACE_SETTING spoon_1",
+          "native_outcome": "SUCCESS",
+          "ack_index": 5
+        },
+        {
+          "sample_id": "teacher01/decision_0006",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0006",
+          "teacher_decision_index": 6,
+          "metadata_sha256": "001951e4e7d54474c0e4a8c51a83c8396ac718dea6074f7550ae4fee41507dd6",
+          "own_ack_prefix_sha256": "dc25b5b3d150c4920ec61ff3e1b847984b43176edf335240ebb4476b3e9cc81d",
+          "target_action": "PLACE_SETTING spoon_2",
+          "native_outcome": "SUCCESS",
+          "ack_index": 6
+        },
+        {
+          "sample_id": "teacher01/decision_0007",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0007",
+          "teacher_decision_index": 7,
+          "metadata_sha256": "640004db78972dcbb5d6ba4a82c9cacf0d752fce26fcfe431bc6930ec8ed71bf",
+          "own_ack_prefix_sha256": "9e6938c8b6c65b26ffb9d835118a2e5beac8502ed654867ac89e8491420e9e9e",
+          "target_action": "PLACE_SETTING napkin_1",
+          "native_outcome": "SUCCESS",
+          "ack_index": 7
+        },
+        {
+          "sample_id": "teacher01/decision_0008",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0008",
+          "teacher_decision_index": 8,
+          "metadata_sha256": "79befaf35d05cbe0ea50a85ad646c98c78c69bcf8d596c2cfd1cd75b1261759d",
+          "own_ack_prefix_sha256": "c5eceb97ab715ad408a439f4d7b85ea8459a7d0773f42de87d6e5706124eaa14",
+          "target_action": "SERVE_POT",
+          "native_outcome": "SUCCESS",
+          "ack_index": 8
+        }
+      ],
+      "excluded_samples": [
+        {
+          "sample_id": "teacher01/decision_0001",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher01/teacher_inputs/decision_0001",
+          "teacher_decision_index": 1,
+          "reason": "INJECTED_DUPLICATE_PERTURBATION",
+          "native_outcome": "REJECTED_PRECONDITION"
+        }
+      ]
+    },
+    {
+      "episode_id": "teacher02",
+      "private_policy": "private_dinner_priority_02",
+      "split": "train",
+      "usage": "TRAINING",
+      "status": "COMPLETE",
+      "native_goal_status": "COMPLETE",
+      "teacher_perturbation": "duplicate_first_supply_once",
+      "perturbation_attempts": 1,
+      "training_eligible": true,
+      "native_reference_success": true,
+      "owned_environment_closed": true,
+      "teacher_steps": 9,
+      "model_calls": 0,
+      "source_dir": "outputs/dinner_recovery_sft_v1/teacher02",
+      "source_files": {
+        "execution_freeze.json": "10e84421360418c0217ac4aeb9e9469d47b03583db01c29c67ba26aa9efb7b1f",
+        "result.json": "74a3362ff52689cf046fa31334a673d3fa23049873061446b4add0429872e13b",
+        "teacher_decisions.json": "3cac17e43b0b56c23fe2b810950ab6e225cb0bbfa5886da3ddf7a040d18afcfb",
+        "robot_feedback.json": "02baa23d5c516e491fb89a98f66cf49473edaa70d8a236ca1d0a1d3a79476245",
+        "owned_cleanup.json": "63acaade316a26a9856d5d70c5bc7f9c643446622baf923e18ffbbade4c79a53"
+      },
+      "samples": [
+        {
+          "sample_id": "teacher02/decision_0000",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0000",
+          "teacher_decision_index": 0,
+          "metadata_sha256": "af334da40adda2c97d9739c31ea2a0ffe17d3b8403618aa8c99fd689bab97268",
+          "own_ack_prefix_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "target_action": "SUPPLY_INGREDIENT tomato_a",
+          "native_outcome": "SUCCESS",
+          "ack_index": 0
+        },
+        {
+          "sample_id": "teacher02/decision_0002",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0002",
+          "teacher_decision_index": 2,
+          "metadata_sha256": "7dbe15e7e19dcb1f7eebcabd5993e2efbd7ff959352f9154ba8a34ec566451c8",
+          "own_ack_prefix_sha256": "b26bdfaac26ffa17acb2c4cb1419f649051fe5167e7253d566850484346e7557",
+          "target_action": "SUPPLY_INGREDIENT tomato_b",
+          "native_outcome": "SUCCESS",
+          "ack_index": 2
+        },
+        {
+          "sample_id": "teacher02/decision_0003",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0003",
+          "teacher_decision_index": 3,
+          "metadata_sha256": "a5c5da245f0c3210ea2f5bad3704f9db352b0fb9c3eda43e51b32ee617b5d964",
+          "own_ack_prefix_sha256": "7c3154c5c1362c71f95263f645cdad653c378af51bfd1be6eb12523c3fa80603",
+          "target_action": "SUPPLY_INGREDIENT potato",
+          "native_outcome": "SUCCESS",
+          "ack_index": 3
+        },
+        {
+          "sample_id": "teacher02/decision_0004",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0004",
+          "teacher_decision_index": 4,
+          "metadata_sha256": "136514967eda5d62f16e80650e0ef47e52c08f1eec547ffb0f7534e5e71e59e0",
+          "own_ack_prefix_sha256": "b47975d44f4b0b17bbf9b2ebf8ee8da73fa4ab0176e7d2b9b45cccdffcbfa2d3",
+          "target_action": "PLACE_SETTING plate_2",
+          "native_outcome": "SUCCESS",
+          "ack_index": 4
+        },
+        {
+          "sample_id": "teacher02/decision_0005",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0005",
+          "teacher_decision_index": 5,
+          "metadata_sha256": "df3b665c1bf1dc7ef262d1bd0c1859752e5006f69391fa88ba41a46ceb870fb3",
+          "own_ack_prefix_sha256": "7dfc4673d4d5db23701d0ab42d55852e4d5d51e1f118e79863c3fc6d8e7f0387",
+          "target_action": "PLACE_SETTING spoon_1",
+          "native_outcome": "SUCCESS",
+          "ack_index": 5
+        },
+        {
+          "sample_id": "teacher02/decision_0006",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0006",
+          "teacher_decision_index": 6,
+          "metadata_sha256": "b00efe114f022b71c498f773bc6b82f9a0f725d8a740525b035ac519aee1f0c0",
+          "own_ack_prefix_sha256": "dc25b5b3d150c4920ec61ff3e1b847984b43176edf335240ebb4476b3e9cc81d",
+          "target_action": "PLACE_SETTING spoon_2",
+          "native_outcome": "SUCCESS",
+          "ack_index": 6
+        },
+        {
+          "sample_id": "teacher02/decision_0007",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0007",
+          "teacher_decision_index": 7,
+          "metadata_sha256": "52b1c88f95d998bce49c5d3288701ff8a3ea45b5f15aac7ed085782cf9169efb",
+          "own_ack_prefix_sha256": "9e6938c8b6c65b26ffb9d835118a2e5beac8502ed654867ac89e8491420e9e9e",
+          "target_action": "PLACE_SETTING napkin_1",
+          "native_outcome": "SUCCESS",
+          "ack_index": 7
+        },
+        {
+          "sample_id": "teacher02/decision_0008",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0008",
+          "teacher_decision_index": 8,
+          "metadata_sha256": "80ead341ae9f5f51fd8c280d4017d797d8264df13f61c6933632e62d19586944",
+          "own_ack_prefix_sha256": "c5eceb97ab715ad408a439f4d7b85ea8459a7d0773f42de87d6e5706124eaa14",
+          "target_action": "SERVE_POT",
+          "native_outcome": "SUCCESS",
+          "ack_index": 8
+        }
+      ],
+      "excluded_samples": [
+        {
+          "sample_id": "teacher02/decision_0001",
+          "sample_dir": "outputs/dinner_recovery_sft_v1/teacher02/teacher_inputs/decision_0001",
+          "teacher_decision_index": 1,
+          "reason": "INJECTED_DUPLICATE_PERTURBATION",
+          "native_outcome": "REJECTED_PRECONDITION"
+        }
+      ]
+    }
+  ],
+  "replacement_not_addition": true,
+  "positive_samples": 16,
+  "negative_ack_context_samples": 14,
+  "reference_policy03_excluded": true
+}

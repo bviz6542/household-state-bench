@@ -1,0 +1,107 @@
+{
+  "schema": "dinner_qwen_pilot_descriptive_analysis_v1",
+  "status": "BOUNDED_TASK_FAILED",
+  "actual_group_status": "COMPLETED_ONE_DINNER_EPISODE",
+  "completed_task_trials": 1,
+  "task_successes": 0,
+  "termination": "DECISION_LIMIT",
+  "artifacts": {
+    "saved_requests": 64,
+    "saved_responses": 64,
+    "verified_responses": 64,
+    "inference_errors": 0
+  },
+  "actual_dispatched_responses": 64,
+  "evidence_reconciled": true,
+  "action_choices": {
+    "SUPPLY_INGREDIENT tomato_a": 2,
+    "SUPPLY_INGREDIENT tomato_b": 1,
+    "SUPPLY_INGREDIENT potato": 1,
+    "WAIT": 60
+  },
+  "own_ack_outcomes": {
+    "SUCCESS": 3,
+    "WAIT_COMPLETED": 60,
+    "REJECTED_PRECONDITION": 1
+  },
+  "successful_native_macros": {
+    "SUPPLY_INGREDIENT tomato_a": 1,
+    "SUPPLY_INGREDIENT tomato_b": 1,
+    "SUPPLY_INGREDIENT potato": 1
+  },
+  "precondition_rejection_details": {
+    "Object is not currently at the declared native macro source": 1
+  },
+  "format_error_choices": 0,
+  "wait_choices": 60,
+  "completed_wait_intervals": 60,
+  "longest_consecutive_wait_choices": 54,
+  "inflight_at_terminal": null,
+  "post_cooking_ready": {
+    "event_index": null,
+    "event": null,
+    "decision_count": 0,
+    "action_choices": {},
+    "decisions": [],
+    "scope": "Private retrospective event-prefix alignment; not a model input, visual accuracy score or unique optimal-action GT."
+  },
+  "actual_native_progress": {
+    "robot_supplied": [
+      "tomato_a",
+      "tomato_b",
+      "potato"
+    ],
+    "human_washed": [
+      "tomato_b",
+      "potato"
+    ],
+    "human_chopped": [
+      "tomato_b"
+    ],
+    "ingredients_added": [
+      "tomato_b"
+    ],
+    "robot_settings_delivered": [],
+    "human_settings_delivered": [
+      "spoon_1",
+      "plate_2",
+      "bread_side"
+    ],
+    "same_pot_carried_by_robot": false,
+    "current_dining_support": {
+      "plate_1": false,
+      "plate_2": true,
+      "spoon_1": true,
+      "spoon_2": false,
+      "napkin_1": false,
+      "napkin_2": false,
+      "bread_side": true,
+      "meal_pot": false
+    }
+  },
+  "completion_native_seconds": null,
+  "censored_elapsed_native_seconds": 73.19999999999936,
+  "optimizer_steps": 0,
+  "training_steps": 0,
+  "source_result_sha256": {
+    "summary.json": "a16a92eee542a5978499b5e64ddf5d7cec74896f83a40eb2b1e084153adaebbb",
+    "episode/result.json": "8e38db8a8718284dfdfe77c65d9ad91f7a0ec4ba8f67530cd32f750e924ed4b9",
+    "episode/model_episode_audit.json": "69c9604416bb494315be0b5ca28907960b30824b6d1140a31dfdff88c754dd85",
+    "episode/owned_cleanup.json": "7bdf1ea5959a4e22b5e9255e261c40fddfd3e4223870204186af981493b93329",
+    "owned_group_cleanup.json": "a35389a23f1e33b29f6b704f882cdcad15380abec8753a381d593f3a7fc3d691",
+    "owned_group_cleanup_final.json": "38578d3764d93ad800bdf9ee57c8029778b06d4ebce8e4a343582ab95393a18f",
+    "launch_freeze.json": "28d70ee6775cbc91cf31ae1a06a6f9f03faf83ac2d08a898637c1c747666852b",
+    "episode/execution_freeze.json": "f1e1cbf7fae55c2cd1b44eccd61488cda214b3fb0fb88210aab58c5481c27967",
+    "episode/model_decisions.json": "51e00d253b924aadd1b5e1a91b153ae4b0669b96f83986339a83b2f799b5c98b",
+    "episode/robot_feedback.json": "efce84cf1ba7b1366609cdfc92181ae9eac2a91603d4c2a4271ac19f1b4fa173"
+  },
+  "interpretation_limits": [
+    "One authored human policy example; not a general benchmark estimate.",
+    "WAIT/rejection patterns describe outputs and execution, not inferred model beliefs.",
+    "Three model images include a composite from four native cameras and projected native IDs; not pure RGB.",
+    "QA readability is non-blind assistant inspection, not model recognition accuracy.",
+    "A failed bounded episode has no successful completion-time measurement.",
+    "A task failure with a passed provenance/video audit is distinct from infrastructure or missing evidence.",
+    "No output repair, action fallback, SFT, RL, optimizer update or causal/generalization claim."
+  ]
+}

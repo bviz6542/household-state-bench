@@ -1,0 +1,5121 @@
+[
+  {
+    "type": "transport_requested",
+    "time_seconds": 0.0,
+    "transport_id": "transport_1",
+    "actor": "human",
+    "object_id": "plate_1",
+    "source": "storage",
+    "destination": "dining_table"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 0.0,
+    "transport_id": "transport_2",
+    "actor": "robot",
+    "object_id": "tomato_a",
+    "source": "fridge",
+    "destination": "input_counter"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 9,
+    "actor_uid": 0,
+    "container": "fridge",
+    "object_id": "tomato_a"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 13,
+    "actor_uid": 1,
+    "container": "storage",
+    "object_id": "plate_1"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 16,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 20,
+    "actor_uid": 1,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 2.0000000000000004,
+    "actor": "robot",
+    "object_id": "tomato_a",
+    "native_object_id": 373
+  },
+  {
+    "type": "native_grasp",
+    "tick": 20,
+    "actor_uid": 0,
+    "object_id": "tomato_a",
+    "native_id": 373
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 20,
+    "actor_uid": 0,
+    "object_id": "tomato_a",
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 23,
+    "actor_uid": 0,
+    "container": "fridge"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 2.400000000000001,
+    "actor": "human",
+    "object_id": "plate_1",
+    "native_object_id": 378
+  },
+  {
+    "type": "native_grasp",
+    "tick": 24,
+    "actor_uid": 1,
+    "object_id": "plate_1",
+    "native_id": 378
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 24,
+    "actor_uid": 1,
+    "object_id": "plate_1",
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 27,
+    "actor_uid": 1,
+    "container": "storage"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 30,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 34,
+    "actor_uid": 1,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "tomato_a",
+    "native_id": 373,
+    "destination": "input_counter",
+    "position": [
+      -9.750140304565429,
+      0.9453547624349594,
+      -1.868719654083252
+    ],
+    "tick": 42
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 4.200000000000001,
+    "transport_id": "transport_2",
+    "actor": "robot",
+    "object_id": "tomato_a",
+    "source": "fridge",
+    "destination": "input_counter",
+    "succeeded": true,
+    "actual_location": "input_counter"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 4.300000000000001,
+    "transport_id": "transport_3",
+    "actor": "robot",
+    "object_id": "tomato_b",
+    "source": "fridge",
+    "destination": "input_counter"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 55,
+    "actor_uid": 0,
+    "container": "fridge",
+    "object_id": "tomato_b"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 62,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 6.5999999999999925,
+    "actor": "robot",
+    "object_id": "tomato_b",
+    "native_object_id": 374
+  },
+  {
+    "type": "native_grasp",
+    "tick": 66,
+    "actor_uid": 0,
+    "object_id": "tomato_b",
+    "native_id": 374
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 66,
+    "actor_uid": 0,
+    "object_id": "tomato_b",
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 69,
+    "actor_uid": 0,
+    "container": "fridge"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 76,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "tomato_b",
+    "native_id": 374,
+    "destination": "input_counter",
+    "position": [
+      -9.63014030456543,
+      0.9453547624349594,
+      -1.868719654083252
+    ],
+    "tick": 88
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 8.799999999999985,
+    "transport_id": "transport_3",
+    "actor": "robot",
+    "object_id": "tomato_b",
+    "source": "fridge",
+    "destination": "input_counter",
+    "succeeded": true,
+    "actual_location": "input_counter"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 8.899999999999984,
+    "transport_id": "transport_4",
+    "actor": "robot",
+    "object_id": "potato",
+    "source": "fridge",
+    "destination": "input_counter"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 100,
+    "actor_uid": 0,
+    "container": "fridge",
+    "object_id": "potato"
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 1,
+    "object_id": "plate_1",
+    "native_id": 378,
+    "destination": "dining_table",
+    "position": [
+      -7.040239791870118,
+      0.7864791573435068,
+      -7.8509494590759275
+    ],
+    "tick": 102
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 10.19999999999998,
+    "transport_id": "transport_1",
+    "actor": "human",
+    "object_id": "plate_1",
+    "source": "storage",
+    "destination": "dining_table",
+    "succeeded": true,
+    "actual_location": "dining_table"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 10.19999999999998,
+    "transport_id": "transport_5",
+    "actor": "human",
+    "object_id": "tomato_a",
+    "source": "input_counter",
+    "destination": "sink"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 107,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 11.099999999999977,
+    "actor": "robot",
+    "object_id": "potato",
+    "native_object_id": 375
+  },
+  {
+    "type": "native_grasp",
+    "tick": 111,
+    "actor_uid": 0,
+    "object_id": "potato",
+    "native_id": 375
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 111,
+    "actor_uid": 0,
+    "object_id": "potato",
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 114,
+    "actor_uid": 0,
+    "container": "fridge"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 121,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "potato",
+    "native_id": 375,
+    "destination": "input_counter",
+    "position": [
+      -9.51014030456543,
+      0.9393677217364311,
+      -1.868719654083252
+    ],
+    "tick": 132
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 13.199999999999969,
+    "transport_id": "transport_4",
+    "actor": "robot",
+    "object_id": "potato",
+    "source": "fridge",
+    "destination": "input_counter",
+    "succeeded": true,
+    "actual_location": "input_counter"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 13.299999999999969,
+    "transport_id": "transport_6",
+    "actor": "robot",
+    "object_id": "carrot",
+    "source": "fridge",
+    "destination": "input_counter"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 145,
+    "actor_uid": 0,
+    "container": "fridge",
+    "object_id": "carrot"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 152,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 15.59999999999996,
+    "actor": "robot",
+    "object_id": "carrot",
+    "native_object_id": 376
+  },
+  {
+    "type": "native_grasp",
+    "tick": 156,
+    "actor_uid": 0,
+    "object_id": "carrot",
+    "native_id": 376
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 156,
+    "actor_uid": 0,
+    "object_id": "carrot",
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 159,
+    "actor_uid": 0,
+    "container": "fridge"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 166,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 16.699999999999967,
+    "actor": "human",
+    "object_id": "tomato_a",
+    "native_object_id": 373
+  },
+  {
+    "type": "native_grasp",
+    "tick": 167,
+    "actor_uid": 1,
+    "object_id": "tomato_a",
+    "native_id": 373
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "carrot",
+    "native_id": 376,
+    "destination": "input_counter",
+    "position": [
+      -9.670140304565429,
+      0.9300695629268885,
+      -1.7087196540832519
+    ],
+    "tick": 178
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 17.799999999999983,
+    "transport_id": "transport_6",
+    "actor": "robot",
+    "object_id": "carrot",
+    "source": "fridge",
+    "destination": "input_counter",
+    "succeeded": true,
+    "actual_location": "input_counter"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 17.899999999999984,
+    "transport_id": "transport_7",
+    "actor": "robot",
+    "object_id": "onion",
+    "source": "fridge",
+    "destination": "input_counter"
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 179,
+    "actor_uid": 1,
+    "object_id": "tomato_a",
+    "destination": "sink",
+    "held_id": 373,
+    "position": [
+      -12.15,
+      0.945896747469902,
+      -1.42
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 17.899999999999984,
+    "transport_id": "transport_5",
+    "actor": "human",
+    "object_id": "tomato_a",
+    "source": "input_counter",
+    "destination": "sink",
+    "succeeded": true,
+    "actual_location": "sink"
+  },
+  {
+    "type": "wash_started",
+    "time_seconds": 17.899999999999984,
+    "actor": "human",
+    "object_id": "tomato_a",
+    "duration_seconds": 5.0,
+    "visual": "two_hand_sink_work_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 17.999999999999986,
+    "kind": "wash",
+    "object_id": "tomato_a",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 190,
+    "actor_uid": 0,
+    "container": "fridge",
+    "object_id": "onion"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 197,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 20.100000000000016,
+    "actor": "robot",
+    "object_id": "onion",
+    "native_object_id": 377
+  },
+  {
+    "type": "native_grasp",
+    "tick": 201,
+    "actor_uid": 0,
+    "object_id": "onion",
+    "native_id": 377
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 201,
+    "actor_uid": 0,
+    "object_id": "onion",
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 204,
+    "actor_uid": 0,
+    "container": "fridge"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 211,
+    "actor_uid": 0,
+    "container": "fridge",
+    "audit": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "onion",
+    "native_id": 377,
+    "destination": "input_counter",
+    "position": [
+      -9.52014030456543,
+      0.9418504675328732,
+      -1.7087196540832519
+    ],
+    "tick": 222
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 22.200000000000045,
+    "transport_id": "transport_7",
+    "actor": "robot",
+    "object_id": "onion",
+    "source": "fridge",
+    "destination": "input_counter",
+    "succeeded": true,
+    "actual_location": "input_counter"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 22.300000000000047,
+    "transport_id": "transport_8",
+    "actor": "robot",
+    "object_id": "plate_2",
+    "source": "storage",
+    "destination": "dining_table"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 227,
+    "actor_uid": 0,
+    "container": "storage",
+    "object_id": "plate_2"
+  },
+  {
+    "type": "wash_ready",
+    "time_seconds": 23.000000000000057,
+    "actor": "human",
+    "object_id": "tomato_a"
+  },
+  {
+    "type": "wash_finished",
+    "time_seconds": 23.000000000000057,
+    "actor": "human",
+    "object_id": "tomato_a"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 23.000000000000057,
+    "transport_id": "transport_9",
+    "actor": "human",
+    "object_id": "tomato_a",
+    "source": "sink",
+    "destination": "chopping_board"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 23.10000000000006,
+    "actor": "human",
+    "object_id": "tomato_a",
+    "native_object_id": 373
+  },
+  {
+    "type": "native_grasp",
+    "tick": 231,
+    "actor_uid": 1,
+    "object_id": "tomato_a",
+    "native_id": 373
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 233,
+    "actor_uid": 1,
+    "object_id": "tomato_a",
+    "destination": "chopping_board",
+    "held_id": 373,
+    "position": [
+      -12.319999694824219,
+      0.9629671601057053,
+      -0.47999998927116394
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 23.30000000000006,
+    "transport_id": "transport_9",
+    "actor": "human",
+    "object_id": "tomato_a",
+    "source": "sink",
+    "destination": "chopping_board",
+    "succeeded": true,
+    "actual_location": "chopping_board"
+  },
+  {
+    "type": "chop_started",
+    "time_seconds": 23.30000000000006,
+    "actor": "human",
+    "object_id": "tomato_a",
+    "duration_seconds": 4.0,
+    "visual": "left_food_right_knife_static_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 23.400000000000063,
+    "kind": "chop",
+    "object_id": "tomato_a",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 234,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 23.800000000000068,
+    "actor": "robot",
+    "object_id": "plate_2",
+    "native_object_id": 379
+  },
+  {
+    "type": "native_grasp",
+    "tick": 238,
+    "actor_uid": 0,
+    "object_id": "plate_2",
+    "native_id": 379
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 238,
+    "actor_uid": 0,
+    "object_id": "plate_2",
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 241,
+    "actor_uid": 0,
+    "container": "storage"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 248,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "chop_ready",
+    "time_seconds": 27.40000000000012,
+    "actor": "human",
+    "object_id": "tomato_a"
+  },
+  {
+    "type": "chop_finished",
+    "time_seconds": 27.40000000000012,
+    "actor": "human",
+    "object_id": "tomato_a"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 27.40000000000012,
+    "transport_id": "transport_10",
+    "actor": "human",
+    "object_id": "tomato_a",
+    "source": "chopping_board",
+    "destination": "pot"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 27.40000000000012,
+    "actor": "human",
+    "object_id": "tomato_a",
+    "native_object_id": 373
+  },
+  {
+    "type": "native_grasp",
+    "tick": 274,
+    "actor_uid": 1,
+    "object_id": "tomato_a",
+    "native_id": 373
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 1,
+    "object_id": "tomato_a",
+    "native_id": 373,
+    "destination": "pot",
+    "position": [
+      -11.40459156036377,
+      0.9385192421674728,
+      -0.35466063022613525
+    ],
+    "tick": 278
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 27.800000000000125,
+    "transport_id": "transport_10",
+    "actor": "human",
+    "object_id": "tomato_a",
+    "source": "chopping_board",
+    "destination": "pot",
+    "succeeded": true,
+    "actual_location": "pot"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 27.800000000000125,
+    "transport_id": "transport_11",
+    "actor": "human",
+    "object_id": "tomato_b",
+    "source": "input_counter",
+    "destination": "sink"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 28.80000000000014,
+    "actor": "human",
+    "object_id": "tomato_b",
+    "native_object_id": 374
+  },
+  {
+    "type": "native_grasp",
+    "tick": 288,
+    "actor_uid": 1,
+    "object_id": "tomato_b",
+    "native_id": 374
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 300,
+    "actor_uid": 1,
+    "object_id": "tomato_b",
+    "destination": "sink",
+    "held_id": 374,
+    "position": [
+      -12.15,
+      0.945896747469902,
+      -1.3
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 30.000000000000156,
+    "transport_id": "transport_11",
+    "actor": "human",
+    "object_id": "tomato_b",
+    "source": "input_counter",
+    "destination": "sink",
+    "succeeded": true,
+    "actual_location": "sink"
+  },
+  {
+    "type": "wash_started",
+    "time_seconds": 30.000000000000156,
+    "actor": "human",
+    "object_id": "tomato_b",
+    "duration_seconds": 5.0,
+    "visual": "two_hand_sink_work_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 30.100000000000158,
+    "kind": "wash",
+    "object_id": "tomato_b",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "plate_2",
+    "native_id": 379,
+    "destination": "dining_table",
+    "position": [
+      -6.580239791870117,
+      0.7864791573435068,
+      -7.8509494590759275
+    ],
+    "tick": 309
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 30.90000000000017,
+    "transport_id": "transport_8",
+    "actor": "robot",
+    "object_id": "plate_2",
+    "source": "storage",
+    "destination": "dining_table",
+    "succeeded": true,
+    "actual_location": "dining_table"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 31.00000000000017,
+    "transport_id": "transport_12",
+    "actor": "robot",
+    "object_id": "spoon_1",
+    "source": "storage",
+    "destination": "dining_table"
+  },
+  {
+    "type": "wash_ready",
+    "time_seconds": 35.10000000000023,
+    "actor": "human",
+    "object_id": "tomato_b"
+  },
+  {
+    "type": "wash_finished",
+    "time_seconds": 35.10000000000023,
+    "actor": "human",
+    "object_id": "tomato_b"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 35.10000000000023,
+    "transport_id": "transport_13",
+    "actor": "human",
+    "object_id": "tomato_b",
+    "source": "sink",
+    "destination": "chopping_board"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 35.20000000000023,
+    "actor": "human",
+    "object_id": "tomato_b",
+    "native_object_id": 374
+  },
+  {
+    "type": "native_grasp",
+    "tick": 352,
+    "actor_uid": 1,
+    "object_id": "tomato_b",
+    "native_id": 374
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 354,
+    "actor_uid": 1,
+    "object_id": "tomato_b",
+    "destination": "chopping_board",
+    "held_id": 374,
+    "position": [
+      -12.319999694824219,
+      0.9629671601057053,
+      -0.47999998927116394
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 35.40000000000023,
+    "transport_id": "transport_13",
+    "actor": "human",
+    "object_id": "tomato_b",
+    "source": "sink",
+    "destination": "chopping_board",
+    "succeeded": true,
+    "actual_location": "chopping_board"
+  },
+  {
+    "type": "chop_started",
+    "time_seconds": 35.40000000000023,
+    "actor": "human",
+    "object_id": "tomato_b",
+    "duration_seconds": 4.0,
+    "visual": "left_food_right_knife_static_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 35.500000000000234,
+    "kind": "chop",
+    "object_id": "tomato_b",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 374,
+    "actor_uid": 0,
+    "container": "storage",
+    "object_id": "spoon_1"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 381,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 38.50000000000028,
+    "actor": "robot",
+    "object_id": "spoon_1",
+    "native_object_id": 380
+  },
+  {
+    "type": "native_grasp",
+    "tick": 385,
+    "actor_uid": 0,
+    "object_id": "spoon_1",
+    "native_id": 380
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 385,
+    "actor_uid": 0,
+    "object_id": "spoon_1",
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 388,
+    "actor_uid": 0,
+    "container": "storage"
+  },
+  {
+    "type": "chop_ready",
+    "time_seconds": 39.50000000000029,
+    "actor": "human",
+    "object_id": "tomato_b"
+  },
+  {
+    "type": "chop_finished",
+    "time_seconds": 39.50000000000029,
+    "actor": "human",
+    "object_id": "tomato_b"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 39.50000000000029,
+    "transport_id": "transport_14",
+    "actor": "human",
+    "object_id": "tomato_b",
+    "source": "chopping_board",
+    "destination": "pot"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 395,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 39.50000000000029,
+    "actor": "human",
+    "object_id": "tomato_b",
+    "native_object_id": 374
+  },
+  {
+    "type": "native_grasp",
+    "tick": 395,
+    "actor_uid": 1,
+    "object_id": "tomato_b",
+    "native_id": 374
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 1,
+    "object_id": "tomato_b",
+    "native_id": 374,
+    "destination": "pot",
+    "position": [
+      -11.40459156036377,
+      0.9385192421674728,
+      -0.35466063022613525
+    ],
+    "tick": 399
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 39.9000000000003,
+    "transport_id": "transport_14",
+    "actor": "human",
+    "object_id": "tomato_b",
+    "source": "chopping_board",
+    "destination": "pot",
+    "succeeded": true,
+    "actual_location": "pot"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 39.9000000000003,
+    "transport_id": "transport_15",
+    "actor": "human",
+    "object_id": "potato",
+    "source": "input_counter",
+    "destination": "sink"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 40.90000000000031,
+    "actor": "human",
+    "object_id": "potato",
+    "native_object_id": 375
+  },
+  {
+    "type": "native_grasp",
+    "tick": 409,
+    "actor_uid": 1,
+    "object_id": "potato",
+    "native_id": 375
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 421,
+    "actor_uid": 1,
+    "object_id": "potato",
+    "destination": "sink",
+    "held_id": 375,
+    "position": [
+      -12.15,
+      0.9399097067713738,
+      -1.1800000000000002
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 42.10000000000033,
+    "transport_id": "transport_15",
+    "actor": "human",
+    "object_id": "potato",
+    "source": "input_counter",
+    "destination": "sink",
+    "succeeded": true,
+    "actual_location": "sink"
+  },
+  {
+    "type": "wash_started",
+    "time_seconds": 42.10000000000033,
+    "actor": "human",
+    "object_id": "potato",
+    "duration_seconds": 5.0,
+    "visual": "two_hand_sink_work_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 42.20000000000033,
+    "kind": "wash",
+    "object_id": "potato",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "spoon_1",
+    "native_id": 380,
+    "destination": "dining_table",
+    "position": [
+      -7.040239791870118,
+      0.8170185414552689,
+      -7.590949459075928
+    ],
+    "tick": 459
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 45.90000000000038,
+    "transport_id": "transport_12",
+    "actor": "robot",
+    "object_id": "spoon_1",
+    "source": "storage",
+    "destination": "dining_table",
+    "succeeded": true,
+    "actual_location": "dining_table"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 46.000000000000384,
+    "transport_id": "transport_16",
+    "actor": "robot",
+    "object_id": "spoon_2",
+    "source": "storage",
+    "destination": "dining_table"
+  },
+  {
+    "type": "wash_ready",
+    "time_seconds": 47.2000000000004,
+    "actor": "human",
+    "object_id": "potato"
+  },
+  {
+    "type": "wash_finished",
+    "time_seconds": 47.2000000000004,
+    "actor": "human",
+    "object_id": "potato"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 47.2000000000004,
+    "transport_id": "transport_17",
+    "actor": "human",
+    "object_id": "potato",
+    "source": "sink",
+    "destination": "chopping_board"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 47.3000000000004,
+    "actor": "human",
+    "object_id": "potato",
+    "native_object_id": 375
+  },
+  {
+    "type": "native_grasp",
+    "tick": 473,
+    "actor_uid": 1,
+    "object_id": "potato",
+    "native_id": 375
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 477,
+    "actor_uid": 1,
+    "object_id": "potato",
+    "destination": "chopping_board",
+    "held_id": 375,
+    "position": [
+      -12.319999694824219,
+      0.956980119407177,
+      -0.47999998927116394
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 47.70000000000041,
+    "transport_id": "transport_17",
+    "actor": "human",
+    "object_id": "potato",
+    "source": "sink",
+    "destination": "chopping_board",
+    "succeeded": true,
+    "actual_location": "chopping_board"
+  },
+  {
+    "type": "chop_started",
+    "time_seconds": 47.70000000000041,
+    "actor": "human",
+    "object_id": "potato",
+    "duration_seconds": 4.0,
+    "visual": "left_food_right_knife_static_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 47.80000000000041,
+    "kind": "chop",
+    "object_id": "potato",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "chop_ready",
+    "time_seconds": 51.800000000000466,
+    "actor": "human",
+    "object_id": "potato"
+  },
+  {
+    "type": "chop_finished",
+    "time_seconds": 51.800000000000466,
+    "actor": "human",
+    "object_id": "potato"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 51.800000000000466,
+    "transport_id": "transport_18",
+    "actor": "human",
+    "object_id": "potato",
+    "source": "chopping_board",
+    "destination": "pot"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 51.800000000000466,
+    "actor": "human",
+    "object_id": "potato",
+    "native_object_id": 375
+  },
+  {
+    "type": "native_grasp",
+    "tick": 518,
+    "actor_uid": 1,
+    "object_id": "potato",
+    "native_id": 375
+  },
+  {
+    "type": "container_open_started",
+    "tick": 522,
+    "actor_uid": 0,
+    "container": "storage",
+    "object_id": "spoon_2"
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 1,
+    "object_id": "potato",
+    "native_id": 375,
+    "destination": "pot",
+    "position": [
+      -11.40459156036377,
+      0.9325322014689446,
+      -0.35466063022613525
+    ],
+    "tick": 522
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 52.20000000000047,
+    "transport_id": "transport_18",
+    "actor": "human",
+    "object_id": "potato",
+    "source": "chopping_board",
+    "destination": "pot",
+    "succeeded": true,
+    "actual_location": "pot"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 52.20000000000047,
+    "transport_id": "transport_19",
+    "actor": "human",
+    "object_id": "carrot",
+    "source": "input_counter",
+    "destination": "sink"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 529,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 53.200000000000486,
+    "actor": "human",
+    "object_id": "carrot",
+    "native_object_id": 376
+  },
+  {
+    "type": "native_grasp",
+    "tick": 532,
+    "actor_uid": 1,
+    "object_id": "carrot",
+    "native_id": 376
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 53.30000000000049,
+    "actor": "robot",
+    "object_id": "spoon_2",
+    "native_object_id": 381
+  },
+  {
+    "type": "native_grasp",
+    "tick": 533,
+    "actor_uid": 0,
+    "object_id": "spoon_2",
+    "native_id": 381
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 533,
+    "actor_uid": 0,
+    "object_id": "spoon_2",
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 536,
+    "actor_uid": 0,
+    "container": "storage"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 543,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 543,
+    "actor_uid": 1,
+    "object_id": "carrot",
+    "destination": "sink",
+    "held_id": 376,
+    "position": [
+      -12.15,
+      0.9306115479618311,
+      -1.34
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 54.3000000000005,
+    "transport_id": "transport_19",
+    "actor": "human",
+    "object_id": "carrot",
+    "source": "input_counter",
+    "destination": "sink",
+    "succeeded": true,
+    "actual_location": "sink"
+  },
+  {
+    "type": "wash_started",
+    "time_seconds": 54.3000000000005,
+    "actor": "human",
+    "object_id": "carrot",
+    "duration_seconds": 5.0,
+    "visual": "two_hand_sink_work_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 54.4000000000005,
+    "kind": "wash",
+    "object_id": "carrot",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "wash_ready",
+    "time_seconds": 59.400000000000574,
+    "actor": "human",
+    "object_id": "carrot"
+  },
+  {
+    "type": "wash_finished",
+    "time_seconds": 59.400000000000574,
+    "actor": "human",
+    "object_id": "carrot"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 59.400000000000574,
+    "transport_id": "transport_20",
+    "actor": "human",
+    "object_id": "carrot",
+    "source": "sink",
+    "destination": "chopping_board"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 59.500000000000576,
+    "actor": "human",
+    "object_id": "carrot",
+    "native_object_id": 376
+  },
+  {
+    "type": "native_grasp",
+    "tick": 595,
+    "actor_uid": 1,
+    "object_id": "carrot",
+    "native_id": 376
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 597,
+    "actor_uid": 1,
+    "object_id": "carrot",
+    "destination": "chopping_board",
+    "held_id": 376,
+    "position": [
+      -12.319999694824219,
+      0.9476819605976343,
+      -0.47999998927116394
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 59.70000000000058,
+    "transport_id": "transport_20",
+    "actor": "human",
+    "object_id": "carrot",
+    "source": "sink",
+    "destination": "chopping_board",
+    "succeeded": true,
+    "actual_location": "chopping_board"
+  },
+  {
+    "type": "chop_started",
+    "time_seconds": 59.70000000000058,
+    "actor": "human",
+    "object_id": "carrot",
+    "duration_seconds": 4.0,
+    "visual": "left_food_right_knife_static_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 59.80000000000058,
+    "kind": "chop",
+    "object_id": "carrot",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "spoon_2",
+    "native_id": 381,
+    "destination": "dining_table",
+    "position": [
+      -6.580239791870117,
+      0.8170185414552689,
+      -7.590949459075928
+    ],
+    "tick": 605
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 60.50000000000059,
+    "transport_id": "transport_16",
+    "actor": "robot",
+    "object_id": "spoon_2",
+    "source": "storage",
+    "destination": "dining_table",
+    "succeeded": true,
+    "actual_location": "dining_table"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 60.60000000000059,
+    "transport_id": "transport_21",
+    "actor": "robot",
+    "object_id": "napkin_1",
+    "source": "storage",
+    "destination": "dining_table"
+  },
+  {
+    "type": "chop_ready",
+    "time_seconds": 63.80000000000064,
+    "actor": "human",
+    "object_id": "carrot"
+  },
+  {
+    "type": "chop_finished",
+    "time_seconds": 63.80000000000064,
+    "actor": "human",
+    "object_id": "carrot"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 63.80000000000064,
+    "transport_id": "transport_22",
+    "actor": "human",
+    "object_id": "carrot",
+    "source": "chopping_board",
+    "destination": "pot"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 63.80000000000064,
+    "actor": "human",
+    "object_id": "carrot",
+    "native_object_id": 376
+  },
+  {
+    "type": "native_grasp",
+    "tick": 638,
+    "actor_uid": 1,
+    "object_id": "carrot",
+    "native_id": 376
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 1,
+    "object_id": "carrot",
+    "native_id": 376,
+    "destination": "pot",
+    "position": [
+      -11.40459156036377,
+      0.9232340426594019,
+      -0.35466063022613525
+    ],
+    "tick": 642
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 64.20000000000063,
+    "transport_id": "transport_22",
+    "actor": "human",
+    "object_id": "carrot",
+    "source": "chopping_board",
+    "destination": "pot",
+    "succeeded": true,
+    "actual_location": "pot"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 64.20000000000063,
+    "transport_id": "transport_23",
+    "actor": "human",
+    "object_id": "onion",
+    "source": "input_counter",
+    "destination": "sink"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 65.20000000000057,
+    "actor": "human",
+    "object_id": "onion",
+    "native_object_id": 377
+  },
+  {
+    "type": "native_grasp",
+    "tick": 652,
+    "actor_uid": 1,
+    "object_id": "onion",
+    "native_id": 377
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 663,
+    "actor_uid": 1,
+    "object_id": "onion",
+    "destination": "sink",
+    "held_id": 377,
+    "position": [
+      -12.15,
+      0.9423924525678158,
+      -1.19
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 66.30000000000051,
+    "transport_id": "transport_23",
+    "actor": "human",
+    "object_id": "onion",
+    "source": "input_counter",
+    "destination": "sink",
+    "succeeded": true,
+    "actual_location": "sink"
+  },
+  {
+    "type": "wash_started",
+    "time_seconds": 66.30000000000051,
+    "actor": "human",
+    "object_id": "onion",
+    "duration_seconds": 5.0,
+    "visual": "two_hand_sink_work_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 66.4000000000005,
+    "kind": "wash",
+    "object_id": "onion",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 672,
+    "actor_uid": 0,
+    "container": "storage",
+    "object_id": "napkin_1"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 679,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 68.3000000000004,
+    "actor": "robot",
+    "object_id": "napkin_1",
+    "native_object_id": 383
+  },
+  {
+    "type": "native_grasp",
+    "tick": 683,
+    "actor_uid": 0,
+    "object_id": "napkin_1",
+    "native_id": 383
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 683,
+    "actor_uid": 0,
+    "object_id": "napkin_1",
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 686,
+    "actor_uid": 0,
+    "container": "storage"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 693,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "wash_ready",
+    "time_seconds": 71.40000000000022,
+    "actor": "human",
+    "object_id": "onion"
+  },
+  {
+    "type": "wash_finished",
+    "time_seconds": 71.40000000000022,
+    "actor": "human",
+    "object_id": "onion"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 71.40000000000022,
+    "transport_id": "transport_24",
+    "actor": "human",
+    "object_id": "onion",
+    "source": "sink",
+    "destination": "chopping_board"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 71.50000000000021,
+    "actor": "human",
+    "object_id": "onion",
+    "native_object_id": 377
+  },
+  {
+    "type": "native_grasp",
+    "tick": 715,
+    "actor_uid": 1,
+    "object_id": "onion",
+    "native_id": 377
+  },
+  {
+    "type": "native_work_arrival",
+    "tick": 719,
+    "actor_uid": 1,
+    "object_id": "onion",
+    "destination": "chopping_board",
+    "held_id": 377,
+    "position": [
+      -12.319999694824219,
+      0.959462865203619,
+      -0.47999998927116394
+    ]
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 71.90000000000019,
+    "transport_id": "transport_24",
+    "actor": "human",
+    "object_id": "onion",
+    "source": "sink",
+    "destination": "chopping_board",
+    "succeeded": true,
+    "actual_location": "chopping_board"
+  },
+  {
+    "type": "chop_started",
+    "time_seconds": 71.90000000000019,
+    "actor": "human",
+    "object_id": "onion",
+    "duration_seconds": 4.0,
+    "visual": "left_food_right_knife_static_pose"
+  },
+  {
+    "type": "work_blocked",
+    "time_seconds": 72.00000000000018,
+    "kind": "chop",
+    "object_id": "onion",
+    "reason": "fresh_native_work_pose_or_ownership_evidence_missing_or_invalid"
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "napkin_1",
+    "native_id": 383,
+    "destination": "dining_table",
+    "position": [
+      -7.040239791870118,
+      0.811000439286232,
+      -7.410949459075928
+    ],
+    "tick": 759
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 75.89999999999996,
+    "transport_id": "transport_21",
+    "actor": "robot",
+    "object_id": "napkin_1",
+    "source": "storage",
+    "destination": "dining_table",
+    "succeeded": true,
+    "actual_location": "dining_table"
+  },
+  {
+    "type": "chop_ready",
+    "time_seconds": 75.99999999999996,
+    "actor": "human",
+    "object_id": "onion"
+  },
+  {
+    "type": "chop_finished",
+    "time_seconds": 75.99999999999996,
+    "actor": "human",
+    "object_id": "onion"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 75.99999999999996,
+    "transport_id": "transport_25",
+    "actor": "human",
+    "object_id": "onion",
+    "source": "chopping_board",
+    "destination": "pot"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 75.99999999999996,
+    "transport_id": "transport_26",
+    "actor": "robot",
+    "object_id": "napkin_2",
+    "source": "storage",
+    "destination": "dining_table"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 75.99999999999996,
+    "actor": "human",
+    "object_id": "onion",
+    "native_object_id": 377
+  },
+  {
+    "type": "native_grasp",
+    "tick": 760,
+    "actor_uid": 1,
+    "object_id": "onion",
+    "native_id": 377
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 1,
+    "object_id": "onion",
+    "native_id": 377,
+    "destination": "pot",
+    "position": [
+      -11.40459156036377,
+      0.9350149472653866,
+      -0.35466063022613525
+    ],
+    "tick": 764
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 76.39999999999993,
+    "transport_id": "transport_25",
+    "actor": "human",
+    "object_id": "onion",
+    "source": "chopping_board",
+    "destination": "pot",
+    "succeeded": true,
+    "actual_location": "pot"
+  },
+  {
+    "type": "cooking_started",
+    "time_seconds": 76.39999999999993,
+    "duration_seconds": 25.0,
+    "actor": "human",
+    "visual": "right_hand_ladle_stir_pose"
+  },
+  {
+    "type": "cooking_blocked",
+    "time_seconds": 76.49999999999993,
+    "reason": "fresh_native_pot_stove_contents_or_human_stir_evidence_missing_or_invalid"
+  },
+  {
+    "type": "cooking_blocked",
+    "time_seconds": 76.59999999999992,
+    "reason": "fresh_native_pot_stove_contents_or_human_stir_evidence_missing_or_invalid"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 823,
+    "actor_uid": 0,
+    "container": "storage",
+    "object_id": "napkin_2"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 830,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 83.39999999999954,
+    "actor": "robot",
+    "object_id": "napkin_2",
+    "native_object_id": 384
+  },
+  {
+    "type": "native_grasp",
+    "tick": 834,
+    "actor_uid": 0,
+    "object_id": "napkin_2",
+    "native_id": 384
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 834,
+    "actor_uid": 0,
+    "object_id": "napkin_2",
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 837,
+    "actor_uid": 0,
+    "container": "storage"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 844,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "napkin_2",
+    "native_id": 384,
+    "destination": "dining_table",
+    "position": [
+      -6.580239791870117,
+      0.811000439286232,
+      -7.410949459075928
+    ],
+    "tick": 907
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 90.69999999999912,
+    "transport_id": "transport_26",
+    "actor": "robot",
+    "object_id": "napkin_2",
+    "source": "storage",
+    "destination": "dining_table",
+    "succeeded": true,
+    "actual_location": "dining_table"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 90.79999999999912,
+    "transport_id": "transport_27",
+    "actor": "robot",
+    "object_id": "bread_side",
+    "source": "storage",
+    "destination": "dining_table"
+  },
+  {
+    "type": "container_open_started",
+    "tick": 973,
+    "actor_uid": 0,
+    "container": "storage",
+    "object_id": "bread_side"
+  },
+  {
+    "type": "container_open_finished",
+    "tick": 980,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 98.39999999999868,
+    "actor": "robot",
+    "object_id": "bread_side",
+    "native_object_id": 382
+  },
+  {
+    "type": "native_grasp",
+    "tick": 984,
+    "actor_uid": 0,
+    "object_id": "bread_side",
+    "native_id": 382
+  },
+  {
+    "type": "source_container_open_at_pick",
+    "tick": 984,
+    "actor_uid": 0,
+    "object_id": "bread_side",
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        1.5,
+        1.5,
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": false,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "container_close_started",
+    "tick": 987,
+    "actor_uid": 0,
+    "container": "storage"
+  },
+  {
+    "type": "container_close_finished",
+    "tick": 994,
+    "actor_uid": 0,
+    "container": "storage",
+    "audit": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  {
+    "type": "meal_ready",
+    "time_seconds": 101.5999999999985,
+    "object_id": "meal_pot",
+    "ingredients": [
+      "tomato_a",
+      "tomato_b",
+      "potato",
+      "carrot",
+      "onion"
+    ]
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "bread_side",
+    "native_id": 382,
+    "destination": "dining_table",
+    "position": [
+      -6.810239791870117,
+      0.8868332160115242,
+      -7.380949459075928
+    ],
+    "tick": 1059
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 105.89999999999826,
+    "transport_id": "transport_27",
+    "actor": "robot",
+    "object_id": "bread_side",
+    "source": "storage",
+    "destination": "dining_table",
+    "succeeded": true,
+    "actual_location": "dining_table"
+  },
+  {
+    "type": "transport_requested",
+    "time_seconds": 105.99999999999825,
+    "transport_id": "transport_28",
+    "actor": "robot",
+    "object_id": "meal_pot",
+    "source": "pot",
+    "destination": "dining_table"
+  },
+  {
+    "type": "grasp_acknowledged",
+    "time_seconds": 112.39999999999789,
+    "actor": "robot",
+    "object_id": "meal_pot",
+    "native_object_id": 385
+  },
+  {
+    "type": "native_grasp",
+    "tick": 1124,
+    "actor_uid": 0,
+    "object_id": "meal_pot",
+    "native_id": 385
+  },
+  {
+    "type": "native_release",
+    "actor_uid": 0,
+    "object_id": "meal_pot",
+    "native_id": 385,
+    "destination": "dining_table",
+    "position": [
+      -6.810239791870117,
+      0.9280004379749298,
+      -7.670949459075928
+    ],
+    "tick": 1189
+  },
+  {
+    "type": "transport_finished",
+    "time_seconds": 118.89999999999752,
+    "transport_id": "transport_28",
+    "actor": "robot",
+    "object_id": "meal_pot",
+    "source": "pot",
+    "destination": "dining_table",
+    "succeeded": true,
+    "actual_location": "dining_table"
+  }
+]

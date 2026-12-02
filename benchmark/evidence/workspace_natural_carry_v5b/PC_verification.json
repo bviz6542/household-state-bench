@@ -1,0 +1,73 @@
+{
+  "status": "NEW_REFERENCE_TERMINAL_CARRY_INPUT_MEDIA_PASS",
+  "independent_peer_review": false,
+  "archive_sha256": "149ee8358a8f34a6966a0306ea6ff48bf4a557c55408dc8effa59abd407cc20b",
+  "archive_bytes": 83696231,
+  "payload_files": 847,
+  "CRC": true,
+  "all_manifest_SHA": true,
+  "native_seconds": 66.77599999999637,
+  "native_ticks": 4007,
+  "video_frames": 4028,
+  "full_CPU_decoded_frames": 4028,
+  "video": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\wscv5\\runs\\b\\workspace_reference.mp4",
+  "video_sha256": "73b7528f4239de4ffb333acdcfd08ae4f9e3c318dc52b1cbceb33773a0e22725",
+  "hand_height_above_base_range_m": [
+    0.9700900316238403,
+    1.067479133605957
+  ],
+  "minimum_hand_below_head_m": 0.4261457920074463,
+  "human_carried_items": [
+    "laptop",
+    "mouse"
+  ],
+  "carry_samples": 1043,
+  "releases": [
+    {
+      "actor": "robot",
+      "item": "usb_dock",
+      "native_seconds": 14.279999999999983
+    },
+    {
+      "actor": "human",
+      "item": "laptop",
+      "native_seconds": 21.679999999999453
+    },
+    {
+      "actor": "robot",
+      "item": "keyboard",
+      "native_seconds": 29.695999999998712
+    },
+    {
+      "actor": "robot",
+      "item": "usb_cable",
+      "native_seconds": 44.44799999999735
+    },
+    {
+      "actor": "human",
+      "item": "mouse",
+      "native_seconds": 48.215999999997
+    }
+  ],
+  "work": [
+    {
+      "kind": "save_session",
+      "qualified_seconds": 3.000000000000002,
+      "native_seconds": 4.000000000000003
+    },
+    {
+      "kind": "connect_dock",
+      "qualified_seconds": 3.9999999999996305,
+      "native_seconds": 28.41599999999883
+    },
+    {
+      "kind": "resume_work",
+      "qualified_seconds": 11.999999999999972,
+      "native_seconds": 66.75999999999637
+    }
+  ],
+  "model_calls": 0,
+  "training_steps": 0,
+  "global_native_ready": false,
+  "scope": "One primary reference; whole CPU decode and saved evidence. Not fullskin/contact-force/OS verification or model performance."
+}

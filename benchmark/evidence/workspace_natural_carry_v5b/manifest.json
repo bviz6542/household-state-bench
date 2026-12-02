@@ -1,0 +1,130 @@
+{
+  "schema": "workspace_natural_carry_primary_v5b",
+  "stage": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
+  "native_ready": false,
+  "primary_reference_ready": true,
+  "independent_peer_review": false,
+  "plan_sha256": "21780e0be7ad20b2f175889365983efb5fc3f937496eefae921c1eb6bd6eef3d",
+  "seed": 108410001,
+  "reference": {
+    "status": "NEW_REFERENCE_TERMINAL_CARRY_INPUT_MEDIA_PASS",
+    "independent_peer_review": false,
+    "archive_sha256": "149ee8358a8f34a6966a0306ea6ff48bf4a557c55408dc8effa59abd407cc20b",
+    "archive_bytes": 83696231,
+    "payload_files": 847,
+    "CRC": true,
+    "all_manifest_SHA": true,
+    "native_seconds": 66.77599999999637,
+    "native_ticks": 4007,
+    "video_frames": 4028,
+    "full_CPU_decoded_frames": 4028,
+    "video": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\wscv5\\runs\\b\\workspace_reference.mp4",
+    "video_sha256": "73b7528f4239de4ffb333acdcfd08ae4f9e3c318dc52b1cbceb33773a0e22725",
+    "hand_height_above_base_range_m": [
+      0.9700900316238403,
+      1.067479133605957
+    ],
+    "minimum_hand_below_head_m": 0.4261457920074463,
+    "human_carried_items": [
+      "laptop",
+      "mouse"
+    ],
+    "carry_samples": 1043,
+    "releases": [
+      {
+        "actor": "robot",
+        "item": "usb_dock",
+        "native_seconds": 14.279999999999983
+      },
+      {
+        "actor": "human",
+        "item": "laptop",
+        "native_seconds": 21.679999999999453
+      },
+      {
+        "actor": "robot",
+        "item": "keyboard",
+        "native_seconds": 29.695999999998712
+      },
+      {
+        "actor": "robot",
+        "item": "usb_cable",
+        "native_seconds": 44.44799999999735
+      },
+      {
+        "actor": "human",
+        "item": "mouse",
+        "native_seconds": 48.215999999997
+      }
+    ],
+    "work": [
+      {
+        "kind": "save_session",
+        "qualified_seconds": 3.000000000000002,
+        "native_seconds": 4.000000000000003
+      },
+      {
+        "kind": "connect_dock",
+        "qualified_seconds": 3.9999999999996305,
+        "native_seconds": 28.41599999999883
+      },
+      {
+        "kind": "resume_work",
+        "qualified_seconds": 11.999999999999972,
+        "native_seconds": 66.75999999999637
+      }
+    ],
+    "model_calls": 0,
+    "training_steps": 0,
+    "global_native_ready": false,
+    "scope": "One primary reference; whole CPU decode and saved evidence. Not fullskin/contact-force/OS verification or model performance."
+  },
+  "evidence_sha256": "fe9a435cbaf3391e2938ab8c83ebffd440b4243c30ef2485c8fae50aff0c78f8",
+  "selected_encoded_frames_reviewed": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_natural_carry_v5_review\\frame_02.png",
+      "sha256": "fad89cdff6c602e01210a6930a96297a6ed64bfa3d49822408ae89757d39be9c",
+      "view": "ROOT actual encoded frame review"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_natural_carry_v5_review\\frame_04.png",
+      "sha256": "b664ca9a99a802a2f9f4a5bb9075e886ac616fac61461720bbe6db7c5e1bf947",
+      "view": "ROOT actual encoded frame review"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_natural_carry_v5_review\\frame_05.png",
+      "sha256": "9f7d45638bab1e5dc27321f1ec82d2e746dd5239a7dcf76dd93a75c5865c29c1",
+      "view": "ROOT actual encoded frame review"
+    }
+  ],
+  "selected_raw_human_reviewed": [
+    "selected_raw_human/000800.png",
+    "selected_raw_human/001550.png",
+    "selected_raw_human/002430.png"
+  ],
+  "owned_exit": "records/b/owned_exit.json",
+  "owned_environment_exit": "records/b/worker_exit.json",
+  "actual_closed_processes": "records/b/actual_closed_processes.json",
+  "frozen_profile": "source/benchmark/scenarios/workspace_relocation_v5/definition.json",
+  "preserved_preEnv_error": "records/a and runs/a: missing external asset closure; no Env or motor action",
+  "raw_frames_retained_on_Pro": true,
+  "scope": "One primary native reference, 1043 executed carry samples; saved geometry/ACK/continuity/input verification and selected actual visual review, not fullskin contact/OS or model-performance proof.",
+  "new_model": 0,
+  "new_training": 0,
+  "human_crop_receipt": {
+    "path": "human_crop_receipt.json",
+    "sha256": "24ae4bfeb29d2c41aaa1572475f6501d5114def2e07c5b8cac42e25931b936f6"
+  },
+  "pinned_Python_before_main_integration_exact": 164,
+  "pinned_Python_after_main_integration_exact": 162,
+  "after_integration_different_preserved_Dinner_files": [
+    "src/household_state_bench/dinner_visualization.py",
+    "src/household_state_bench/native_dinner_reference.py"
+  ],
+  "integration_scope": "All task-owned workspace Python and its unchanged pose/gait/transport basis match the archived run. Two separately updated Dinner files differ after integrating main; do not call the whole current main byte-identical to the native run. Full frozen source remains in the archive.",
+  "CPU_after_main_integration": {
+    "tests": 1362,
+    "expected_skips": 10,
+    "status": "PASS"
+  }
+}

@@ -46,6 +46,14 @@ def packet():
 
 
 class DinnerV9Bridge(unittest.TestCase):
+    def test_child_output_aliases_cannot_diverge(self):
+        import runpy
+        worker=runpy.run_path(str(Path(__file__).resolve().parents[1]/'scripts/run_dinner_v9_qwen_worker_v1.py'))
+        validate=worker['output_from_plan']
+        self.assertEqual(validate(dict(output='outputs/a',out='outputs/a')),Path('outputs/a').resolve())
+        for p in(dict(out='outputs/a'),dict(output='outputs/a',out='outputs/b')):
+            with self.assertRaises(ValueError):validate(p)
+
     def test_full_static_catalog_has_all17_actions_without_old_serve_pot(self):
         self.assertEqual(len(CATALOG),17)
         self.assertIn('SUPPLY_INGREDIENT onion',CATALOG)

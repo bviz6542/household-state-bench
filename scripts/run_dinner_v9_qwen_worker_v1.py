@@ -29,6 +29,12 @@ def write_new(p,value):
     with Path(p).open('x',encoding='utf-8')as f:json.dump(value,f,ensure_ascii=False,indent=2,allow_nan=False);f.write('\n')
 
 
+def output_from_plan(plan):
+    if plan.get('output')!=plan.get('out')or not isinstance(plan.get('output'),str)or not plan['output']:
+        raise ValueError('Parent-visible output and native out must be identical')
+    return Path(plan['output']).resolve()
+
+
 def source_paths(repo):
     """Small code/config pins only; no model weight rehash or environment import."""
     repo=Path(repo)
@@ -71,7 +77,7 @@ def freeze(args):
     if digest(manifest)!=ASSET_MANIFEST:raise ValueError('Retain exact full112 base asset manifest')
     external['asset_manifest']=dict(path=str(manifest),sha256=digest(manifest))
     external['reference_freeze']=dict(path=str(reference),sha256=digest(reference))
-    plan=dict(schema='dinner_full112_qwen27b_plan_v1',status='CPU_FROZEN_NOT_EXECUTED',repo=str(repo),out=str(out),
+    plan=dict(schema='dinner_full112_qwen27b_plan_v1',status='CPU_FROZEN_NOT_EXECUTED',repo=str(repo),out=str(out),output=str(out),
         seed=args.seed,model_root=str(Path(args.model_root).resolve()),model=MODEL,revision=REVISION,
         native_python=read(args.runtime)['native_python'],assets=str(assets),external=external,
         source_sha256={p.relative_to(repo).as_posix():digest(p)for p in source_paths(repo)},
@@ -130,7 +136,7 @@ def execute(args):
     if os.name!='posix'or os.environ.get('CUDA_VISIBLE_DEVICES')!='0':raise RuntimeError('Authorized Pro6000 physical GPU0 only')
     if any(os.environ.get(k)for k in('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE')):raise RuntimeError('Native3.9 must not inherit the model/SYSTEM overlay')
     if digest(args.plan)!=args.plan_sha:raise ValueError('Changed prospective plan')
-    p=read(args.plan);repo=Path(p['repo']).resolve();out=Path(p['out']).resolve()
+    p=read(args.plan);repo=Path(p['repo']).resolve();out=output_from_plan(p)
     if p['schema']!='dinner_full112_qwen27b_plan_v1'or p['model']!=MODEL or p['revision']!=REVISION:
         raise ValueError('Wrong frozen task/model plan')
     if Path(sys.executable).resolve()!=Path(p['native_python']).resolve():raise RuntimeError('Use the pinned Native3.9 interpreter')

@@ -71,7 +71,7 @@ Full-video presentation identifies `QWEN27B MODEL EVALUATION`; viewer-only actio
 labels never enter the raw model images. Global native readiness stays false:
 one successful reference did not cover every legal alternative motor branch.
 
-Author checks:9new CPU bridge/privacy/clock/timeout/ACK tests; Python3.9AST syntax
+Author checks:10new CPU bridge/privacy/clock/timeout/ACK/output-binding tests; Python3.9AST syntax
 and CLI help. The54nested native motion/geometry/placement functions are AST-equal
 to320293e; controller/lifecycle hooks and a current cutting-board support guard
 are new. Shared `blend_matrix` and humanoid `controller` functions used here are

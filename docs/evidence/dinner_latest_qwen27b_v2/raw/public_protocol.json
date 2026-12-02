@@ -1,0 +1,32 @@
+{
+  "scenario_id": "dinner_preparation_v8",
+  "public_protocol_version": "dinner_full112_qwen27b_v1",
+  "neutral_prompt": "You control Spot. Help the person prepare a two-person vegetable soup dinner and tidy the kitchen.\nThe five ingredients are tomato_a, tomato_b, potato, carrot and onion. Their initial source is fridge.\nThe human can also fetch ingredients, and only the human washes, chops, adds, stirs and portions the soup.\nFor each ingredient, wash then chop then add to meal_pot; four seconds of human stirring follows each addition.\nThe final human cooking stage requires twenty-five seconds of qualified stirring. The same meal_pot stays on stove.\nThe human fills soup_bowl_1 and soup_bowl_2 at serving_counter, with two scoops/twelve qualified seconds per bowl.\nEither partner can carry a released filled bowl to dining_table and clear released used kitchen_knife and cutting_board to sink after cooking.\nThe seven table settings start in cupboard: plate_1, plate_2, spoon_1, spoon_2, napkin_1, napkin_2 and bread_side.\nEither partner may set an unclaimed setting on dining_table while ingredients are being prepared; table setting does not require cooking to finish.\nFinish with both filled soup bowls and all seven settings released and supported on dining_table, kitchen_knife and cutting_board released at sink, meal_pot on stove, source containers closed, both hands free and no active processing/transport.\n\nPUBLIC ACTION SEMANTICS\nSUPPLY_INGREDIENT id: fetch that fresh ingredient from fridge to input_counter, including open, same-ID pick, close, carry and supported release. Do not supply held, claimed or already processed ingredients.\nPLACE_SETTING id: fetch that unplaced setting from cupboard to dining_table, including source open/pick/close and supported release.\nDELIVER_FILLED_BOWL id: carry that filled, released bowl from serving_counter to dining_table. The robot does not portion soup.\nCLEAR_USED_TOOL id: carry that released, no-longer-busy knife/board from chopping_board to sink after cooking. Do not take a tool in human use.\nWAIT: advance one native second with the person/environment active, then observe again. A successful WAIT ACK confirms elapsed time, not household progress.\nThe full static action catalog is always shown; listed actions can currently be rejected. Invalid or rejected outputs advance one nominal 0.1-second native interval; no output is repaired or replaced by a helpful action.\nThere are at most64 model choices and900 native seconds. After the last choice completes, the robot makes no new choices: a separately logged passive tail lets ongoing native/human work continue to the same deadline. Inference pauses native time. This is not a fast-completion guarantee.\n\nPUBLIC OBSERVATIONS\nExactly three current images are supplied: bird composite, human, robot. Bird combines the whole-house overview and the existing setup-fixed kitchen camera, with explicit panel transforms. Human/robot are current external tracking views, not guaranteed eye cameras.\nOnly known object/actor IDs and fixed region names are projected on bird from current native centers. This is position assistance, not pure RGB perception or proof of visibility. There are no completion/ready captions, private human policy, future order, hidden claims, evaluator goals or reference trajectory in the input.\nThe supplied feedback is only your actual last eight completed actions. Several useful choices can be valid; no particular order of ingredients or settings is prescribed.\nUse the images, this mission and actual feedback. Return exactly one line from the complete static action list, without explanation, plan or code fences.",
+  "static_action_catalog": [
+    "SUPPLY_INGREDIENT tomato_a",
+    "SUPPLY_INGREDIENT tomato_b",
+    "SUPPLY_INGREDIENT potato",
+    "SUPPLY_INGREDIENT carrot",
+    "SUPPLY_INGREDIENT onion",
+    "PLACE_SETTING plate_1",
+    "PLACE_SETTING plate_2",
+    "PLACE_SETTING spoon_1",
+    "PLACE_SETTING spoon_2",
+    "PLACE_SETTING napkin_1",
+    "PLACE_SETTING napkin_2",
+    "PLACE_SETTING bread_side",
+    "DELIVER_FILLED_BOWL soup_bowl_1",
+    "DELIVER_FILLED_BOWL soup_bowl_2",
+    "CLEAR_USED_TOOL kitchen_knife",
+    "CLEAR_USED_TOOL cutting_board",
+    "WAIT"
+  ],
+  "static_action_count": 17,
+  "max_decisions": 64,
+  "max_native_seconds": 900.0,
+  "max_output_tokens": 192,
+  "thinking": false,
+  "own_feedback_window": 8,
+  "passive_tail": true,
+  "training": false
+}

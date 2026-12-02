@@ -1,0 +1,91 @@
+{
+  "binding_version": 2,
+  "input_scalar_types": {
+    "fridge": [
+      "numpy.float64",
+      "numpy.float64",
+      "numpy.float64"
+    ],
+    "input_counter": [
+      "numpy.float64",
+      "numpy.float64",
+      "numpy.float64"
+    ],
+    "sink": [
+      "numpy.float64",
+      "numpy.float64",
+      "numpy.float64"
+    ],
+    "chopping_board": [
+      "numpy.float64",
+      "numpy.float64",
+      "numpy.float64"
+    ],
+    "stove": [
+      "numpy.float64",
+      "numpy.float64",
+      "numpy.float64"
+    ],
+    "cupboard": [
+      "numpy.float64",
+      "numpy.float64",
+      "numpy.float64"
+    ],
+    "dining_table": [
+      "numpy.float64",
+      "numpy.float64",
+      "numpy.float64"
+    ],
+    "serving_counter": [
+      "numpy.float64",
+      "numpy.float64",
+      "numpy.float64"
+    ]
+  },
+  "public_anchors": {
+    "fridge": [
+      -11.537019729614258,
+      0.8609605431556702,
+      -3.3754642009735107
+    ],
+    "input_counter": [
+      -9.63014030456543,
+      0.8994274139404297,
+      -1.788719654083252
+    ],
+    "sink": [
+      -12.35,
+      0.8999693989753723,
+      -1.3
+    ],
+    "chopping_board": [
+      -12.319999694824219,
+      0.9170398116111755,
+      -0.47999998927116394
+    ],
+    "stove": [
+      -11.40459156036377,
+      0.8925918936729431,
+      -0.35466063022613525
+    ],
+    "cupboard": [
+      -9.79294490814209,
+      0.17556633055210114,
+      -1.788224220275879
+    ],
+    "dining_table": [
+      -6.810239791870117,
+      0.7620004415512085,
+      -7.670949459075928
+    ],
+    "serving_counter": [
+      -12.04459156036377,
+      0.8980398178100586,
+      -0.35466063022613525
+    ]
+  },
+  "builtin_float_conversion_only": true,
+  "shared_strict_point_validator_changed": false,
+  "simulator_geometry_modified": false,
+  "model_request_sent_by_binding": false
+}

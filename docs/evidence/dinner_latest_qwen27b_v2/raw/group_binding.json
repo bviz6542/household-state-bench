@@ -1,0 +1,46 @@
+{
+  "schema": "family_dinner_qwen27b_group_binding_v1",
+  "group_id": "dinner_latest_qwen27b_v2_one_corrected_binding",
+  "group_plan_sha256": "e0b7c4214e5b1ca83aae12a2ab9c506ae93c71261d7b3ddb3ef76f469128e448",
+  "endpoint": "http://127.0.0.1:19132",
+  "parent_identity": {
+    "pid": 2217794,
+    "start_tick": 70808529,
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/users/junwoojung/household-state-bench/outputs/operator_records/dinner_latest_qwen27b_v2_control/run_dinner_group_v2.py",
+      "--plan",
+      "/home/users/junwoojung/household-state-bench/outputs/operator_records/dinner_latest_qwen27b_v2_control/group_plan_v2.json",
+      "--plan-sha",
+      "e0b7c4214e5b1ca83aae12a2ab9c506ae93c71261d7b3ddb3ef76f469128e448",
+      "--execute"
+    ]
+  },
+  "server_identity": {
+    "pid": 2217797,
+    "start_tick": 70808538,
+    "argv": [
+      "/home/users/junwoojung/household-state-bench/external/runtime_envs/qwen27b_pro6000_v1/bin/python",
+      "-B",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/dinner-qwen27b-v2/scripts/serve_family_qwen.py",
+      "--repo",
+      "/home/users/junwoojung/household-state-bench/task_worktrees/dinner-qwen27b-v2",
+      "--model-root",
+      "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+      "--port",
+      "19132",
+      "--startup-record",
+      "/home/users/junwoojung/household-state-bench/outputs/operator_records/dinner_latest_qwen27b_v2_group/server_startup.json"
+    ]
+  },
+  "gpu_uuid": "GPU-87736b57-143b-db07-62c0-3ab60b4165d8",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "lock": {
+    "path": "/home/users/junwoojung/household-state-bench/outputs/operator_records/pro6000_gpu0.lock",
+    "fd": 3,
+    "st_dev": 1792,
+    "st_ino": 2405718101
+  }
+}

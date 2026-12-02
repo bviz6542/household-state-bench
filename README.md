@@ -8,8 +8,8 @@ Earlier learned-head experiments remain historical exploratory records.
 
 A visual human–robot collaboration benchmark under development. The current
 five tasks are family travel packing, dinner preparation, home exercise,
-after-work personal care and workspace relocation. Each has a complete scripted
-Habitat reference for one authored condition. Frozen Qwen27B executions and
+after-work personal care and workspace relocation. The listed reference versions each have a complete scripted
+Habitat trace for one authored condition; later V2 drafts require separate evidence. Frozen Qwen27B executions and
 their limitations are recorded separately below.
 
 **Status: `0.1.0.dev0` · research preview.** A completed reference establishes
@@ -28,17 +28,17 @@ this survey is not a task/reference rollout or model result.
 [Protocol](docs/protocol.md) · [Assets](docs/assets.md) ·
 [Native runtime](docs/runtime.md) · [Readiness](docs/readiness.md)
 
-**2026-12-03 snapshot:** [Video gallery and version limits](docs/scenario_gallery_20261203_v1/README.md). Latest Family R19 has one incomplete27B episode; latest Dinner stopped before its first query. Workspace V4 reference is complete; its matching model run and current V5 improvements are pending. New Exercise/Personal-care V2 work remains separately labeled development.
+**2026-12-03 snapshot:** [Latest video gallery and exact version limits](docs/scenario_gallery_20261203_v2/README.md). Latest Family R19 has one incomplete27B episode. Latest full112 Dinner has64 actual responses but its later human placement branch interrupted, so the task score is unassigned. Workspace V5b reference is complete; matching V5 model execution is still pending. New Exercise/Personal-care V2 code and assets are published as development checkpoints, not completed full runs.
 
 ## Current five-task evidence
 
 | Task | Complete scripted reference | Actual frozen Qwen27B evidence |
 | --- | --- | --- |
 | Family travel packing / 가족 여행 준비 | [Living-room v3, R19](docs/family_livingroom_v3.md): twelve items packed and four bags at the entrance; one private05 division, with Spot promoting waiting bags. | [Earlier v2 pilot](docs/family_qwen_pilot_v4_results.md): three decision-limit failures. [R19 actual27B](docs/family_livingroom_qwen_r19_actual_v1.md):64 choices,54 WAIT, one/four bags delivered; incomplete at1200native seconds, with a long separately logged passive tail. |
-| Dinner preparation / 저녁상 준비 | [Revised human motions, full112](docs/dinner_human_motion_v9_full_reference.md): five ingredients prepared, two soup bowls served, table set and tools cleared. | [Earlier native-crop v3 pilot](docs/dinner_native_crop_v3_pilot_v1_results.md): one decision-limit failure. This precedes full112. The[new full112 attempt](docs/dinner_full112_qwen_attempt_v1.md) stopped at the input boundary before any model call; V2 correction is source/CPU prepared. |
+| Dinner preparation / 저녁상 준비 | [Revised full112 reference](docs/dinner_human_motion_v9_full_reference.md): five ingredients, two bowls, table setting and cleanup. | [Latest full112 V2 actual27B](docs/dinner_full112_qwen_actual_v2.md):64 valid outputs,35 WAIT, six positive macros,23 rejections; later human bowl-placement runtime interruption is unscored. The earlier zero-query input error is preserved. |
 | Home exercise / 운동 | [R28](docs/exercise_reference_r28.md): original barbell three-repetition motion, block stretching, towel use and actual tool cleanup. | [V9 static-grammar pilot](docs/exercise_static_grammar_v9.md):48 valid outputs,35 WAIT, two positive supplies, no returns; current task incomplete. New session V2 is development, not this result. |
 | After-work personal care / 씻기 | [H22](docs/personal_hygiene_completion.md): brushing, face washing, drying, moisturizing and six-tool final cleanup. | [V24 pilot](docs/personal_hygiene_access_v24.md): the current task goal was reached after the final model choice; the adaptive human finished cleanup. The model repeatedly supplied tools and chose no returns. |
-| Workspace relocation / 재택 작업 공간 이전 | [V4i seated reference](docs/workspace_seated_v4.md): actual save/move/dock/clear/seated-work completion. Active V5 follow-up is preserved on its own branch. | [R15 pilot](docs/workspace_reference_v15.md): one robot mouse delivery and four of five human work ACKs; typing admission was refused by the remaining-time reservation rule, leaving the task incomplete. |
+| Workspace relocation / 재택 작업 공간 이전 | [V5b natural-carry reference](docs/workspace_natural_carry_v5.md): low carry posture, distinct Save/Dock actions and seated-work completion. | [Earlier R15 pilot](docs/workspace_reference_v15.md): incomplete at the remaining-time admission rule. This is not a V5 result; V5 model execution is pending. |
 
 These are scoped development examples, not matched-version/seed speed trials.
 References are feasible scripted demonstrations, not unique optimal GT. Hygiene's

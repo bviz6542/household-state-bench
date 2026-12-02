@@ -35,3 +35,21 @@ V5의 새 native/영상/종료 검증 상태는 별도 evidence manifest를 따�
 ## 현재 코드 검증
 
 새 carry 목표의 heading 회전/입력 불변성/잘못된 자세 거부, 기존 V4 기본값 및 목표·배치·시간의 보존, 공개 자료 패키지 동기화와 viewer 단계 구분을 확인했다. 작업공간 관련123개 CPU 테스트와 전체1115개 테스트(Windows의 예상 skip10개)는 통과했다. 이는 simulator 완료나 모델 성능의 증거가 아니다. 새 동작의 native 결과는 후속 기록을 연결한다.
+
+## 실제 V5b 참조 실행
+
+Pro6000 GPU0에서 새 seed108410001로 실제 전체 reference를 한 번 실행해 **66.776 native초/4007ticks에 COMPLETE**로 종료했다. 사람은 노트북·마우스를, 로봇은 도크·키보드·케이블을 운반했다. 세 사람 작업과 다섯 현재 배치·해제·지지 상태를 만족하고 앉은 업무 자세로 종료했다. V4와 다른 운반 분담은 현재 가용 물체를 고르는 사람 정책의 실제 결과다. 이를 고정 배우 역할이나 새로운 최적 분담으로 해석하지 않는다.
+
+부모2201212/native2201215의 실제 종료·Envclosed·return0/cleanup0를 확인하고 GPU 창을 반환했다. 전체 영상은4028frames/60fps로 첫 tick부터 마지막 tick까지와 명시한 final hold20frames를 포함한다. 새 Qwen 실행과 학습은0회다. 작업 목표·배치·사람 작업 시간은 V4와 같지만 운동학·경로 시간과 실제 분담이 바뀌었으므로 시간 차이를 정책 성능 향상으로 비교하지 않는다.
+
+첫 V5a는 새 실행 폴더의 에셋 파일 누락으로 Env 생성 전에 중단됐다. 원시/종료/seed108410000 예약 기록을 보존했고, B는 기존24개 에셋 파일을 정확한 해시로 연결한 뒤 별도 source/plan/output/seed로 실행했다. 설치나 물체·장면·가중치 다운로드는 하지 않았다.
+
+### 보존과 실제 확인 범위
+
+PC archive847payload/83,696,231B의 전체SHA/CRC와 새 current terminal/ACK·ID·해제/지지·공개 입력·모든4028프레임 CPU 디코딩을 확인했다. 실제 운반1043개 sample의 손 높이는 base 기준0.970–1.067m, 머리 아래 최소0.426m였다. 이는 원래 과도하게 올라간 팔을 목표로 한 실행 시점 검사이며 모든 skinned mesh의 충돌이나 접촉력 증명이 아니다. 실제 인코딩된 운반2장·최종1장과 원본 사람카메라3장을 작성자가 검토했다. 카메라의 벽 가림·top-down fallback·bird ID 밀집은 보존한다.
+
+실행한 Python164파일은 현재 공개 소스와 SHA가 정확히 같다. 실행용 definition/profile은 동결 당시 CPU_AUTHORING 표기를 유지하고, 이후 실제 확인된 준비도는 checklist/evidence에 기록한다. Checklist와 private policy의 검증 metadata만 실행 이후에 갱신했으며 원본은 archive에 보존했다. 독립 peer 감사가 아닌 작성자 검토다.
+
+[원시 증거·해시](../benchmark/evidence/workspace_natural_carry_v5b/manifest.json) · [체크리스트](../benchmark/scenarios/workspace_relocation_v5/checklist.json) · [동결 공개 입력](../benchmark/scenarios/workspace_relocation_v5/inference_protocol.json)
+
+전체 원본 영상: `C:/Users/mraz9/Documents/ChatGPT/HRI/artifacts/wscv5/runs/b/workspace_reference.mp4`. 사람뷰만 추린 동일 길이 crop은 `C:/Users/mraz9/Documents/ChatGPT/HRI/artifacts/workspace_natural_carry_v5_review/human_view_full.mp4`이며 원본을 대체하지 않는다.

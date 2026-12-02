@@ -1,7 +1,9 @@
 {
   "schema": "workspace_natural_carry_private_choices_v5",
   "model_input": false,
-  "native_validated_policies": [],
+  "native_validated_policies": [
+    "prepare_first"
+  ],
   "policies": [
     {
       "id": "prepare_first",
@@ -14,5 +16,5 @@
   ],
   "historical_alias_not_distinct_variation": "transport_when_free is retained for source compatibility; it is not counted as an independently different human variation.",
   "valid_help_judgement": "Several available deliveries and brief WAIT may be valid. Current ACK/ownership/support determine execution success; no private future schedule defines a unique correct next action.",
-  "native_scope": "V5 execution pending; V4 results remain historical and are not copied as V5 performance."
+  "native_scope": "One closed V5b primary 66.776 native seconds, human laptop/mouse and robot dock/keyboard/cable. Other native human policies/allocations pending."
 }

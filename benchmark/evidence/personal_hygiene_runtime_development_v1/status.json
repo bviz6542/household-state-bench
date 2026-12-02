@@ -254,5 +254,40 @@
     },
     "independent_native_or_model_replay": false,
     "repair_candidate_native_verified": false
+  },
+  "executor_repair_v23": {
+    "status": "REPAIRED_SOURCE_PICKUP_VERIFIED_DELIVERY_PREFIX_UNSUPPORTED",
+    "source_commit": "d030a20",
+    "literal_not_model_output": "SUPPLY_ITEM toothpaste",
+    "Env": 1,
+    "model_calls": 0,
+    "seed": 107030003,
+    "native_ticks": 157,
+    "native_seconds": 15.695999999999978,
+    "frames": 158,
+    "source_pickup_ACK": true,
+    "robot_release_ACK": false,
+    "delivery_prefix_pass": false,
+    "conditional_model_status": "NOT_ATTEMPTED_PREFIX_NOT_VERIFIED",
+    "conditional_seed_reserved": false,
+    "grip_error_m": 0.00033618994923864426,
+    "tolerance_m": 0.025,
+    "projected_floor_endpoint_distance_m": 0.0,
+    "global_native_ready": false,
+    "model_evaluation_ready": false,
+    "training": false,
+    "archive_sha256": "32b6e2665aa09a48c53c7ec69ab9fa804c5b346f034ad701cb5622110c2f6ccc",
+    "raw_video_sha256": "8742d50962b38de3c80f45f96fd06d95e6cf739ff411b7fa9ee252514919a181",
+    "evidence_sha256": {
+      "analysis.json": "476160ad048ea50f936f1e257749410e6dd6f407ce882042b7c88fb3625c547c",
+      "raw_result.json": "a046bdc8b56583834b52f9f6baf8a3d2999917233efa6edd585507984a992bca",
+      "raw_pickup_FK.json": "e6bb6c5f99781e4bfbaf3464f87f2d0e8d2a7efa7aab6cf71cc27807954fe9a2",
+      "group_summary.json": "68cc7e19bcd8ce62f3ab4dcef788eecbeb8edf6562c50672a3aaeb3bf3dc67e4",
+      "actual_owned_exit.json": "18592cb298f28bfb104581e1adb8d3383b022ead48e8cb30a56bb7b5c5588c5b",
+      "transport_receipt.json": "60d50ed61ff67d015c5c637ebe479444c2d4e8fe963175decd5a43febc24edd0",
+      "pre_env_v1_exit_note.json": "473d01221c3db5708d587e21da2b6f9075cb63384ec546f551496d771cbaa94f",
+      "pre_env_v1_transport_receipt.json": "378a60d5861f6f2bbc347bb345313aca2679872031ab4ac790b68ea55ae47b32",
+      "native39_input_gate.json": "b8fc6ea87468c0dac0d7753de3e860eb6b3e71213f24231ca641a735f253b11c"
+    }
   }
 }

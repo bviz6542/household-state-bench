@@ -88,6 +88,6 @@ further refinement. Completion of this semantic reference does not certify
 those visual or physical properties. Failed attempts and consumed seeds remain
 preserved; they are runtime failures and are not counted as Qwen failures.
 
-The current CPU suite ran570tests with2expected skips; the care subset ran101.
+The H22 source CPU suite ran570tests with2expected skips; the care subset ran101.
 Execution used only Pro6000 physical GPU0 under the shared lifetime kernel lock.
 No reference rerun or new model run is needed to view the saved full movie.

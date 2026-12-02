@@ -1,0 +1,19 @@
+{
+  "status": "CLOSED_REPAIR_CRC_ALL_SHA_FULL158_CPU_DECODE_PASS",
+  "sha256": "32b6e2665aa09a48c53c7ec69ab9fa804c5b346f034ad701cb5622110c2f6ccc",
+  "files": 121,
+  "bytes": 9856627,
+  "videos": [
+    {
+      "case_id": "hygiene_toothpaste_repair_probe_v2",
+      "file": "hygiene_task_reference.mp4",
+      "sha256": "8742d50962b38de3c80f45f96fd06d95e6cf739ff411b7fa9ee252514919a181",
+      "frames": 158,
+      "actual_native_seconds": 15.695999999999978,
+      "current_full_task_success": false
+    }
+  ],
+  "scope": "One model0 repaired literal prefix; delivery failed, conditional Qwen not attempted",
+  "full_decoded_frames": 158,
+  "reference_or_Qwen_baseline_rerun": false
+}

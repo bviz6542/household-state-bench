@@ -1,0 +1,36 @@
+{
+  "status": "TRIALS_ACCOUNTED",
+  "error": null,
+  "cases": [
+    {
+      "task": "hygiene",
+      "mode": "reference",
+      "case_id": "hygiene_toothpaste_repair_probe_v2",
+      "seed": 107030003,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v23-repair/outputs/hygiene_toothpaste_repair_probe_v2",
+      "returncode": 1,
+      "pid": 1569033,
+      "pid_absent": true,
+      "status": "ERROR",
+      "success": null,
+      "success_criterion": "probe_success",
+      "result_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v23-repair/outputs/hygiene_toothpaste_repair_probe_v2/result.json",
+      "independent_video_audit": "PENDING",
+      "model_calls": 0,
+      "wall_seconds": 43.04367487691343
+    },
+    {
+      "task": "hygiene",
+      "case_id": "hygiene_repair_qwen_v2",
+      "mode": "qwen",
+      "seed": 107030004,
+      "status": "NOT_ATTEMPTED_PREFIX_NOT_VERIFIED",
+      "success": null,
+      "model_calls": 0,
+      "seed_consumed": false
+    }
+  ],
+  "cleanup_errors": [],
+  "training": false,
+  "optimizer_steps": 0
+}

@@ -63,8 +63,47 @@ seed for toothpaste source pickup, retaining four starts,70updates per start,
 joint limits, target, tolerance, paused fitting, failure restoration and eight
 executed reach intervals. Other default starts remain unchanged when no hint
 is supplied. Four new CPU boundary checks passed. No object, goal, role, public
-action or model output is changed. The candidate is not deployed or native
-verified. Its proposed next check is one fresh-seed literal toothpaste-supply
-prefix with the ordinary adaptive human scheduler, actual same-ID grasp,
-transport and supported release, after the shared GPU owner approves the next
-window. No further model/native execution was automatically started.
+action or model output is changed. The subsequent authorized check is described
+below; it did not complete the delivery and no second model pilot was started.
+
+## Authorized repaired delivery-prefix check
+
+The isolated executor is version23/source d030a20. A first launch stopped in file
+validation before Environment creation because the isolated directory lacked
+its runtime-path file. It made no FK, motor or model calls; the attempted group
+and reserved seed107030001 are preserved. A separate path-corrected plan binds
+the exact existing H22 dependency files and copies the existing asset payloads.
+Both case templates passed the actual Native3.9 file/eleven-asset validation
+without loading Habitat, Torch or an Environment. No tool geometry, grip,
+approach coordinate, tolerance or numerical seed changed during this recovery.
+
+One actual model-free literal prefix then ran with fresh seed107030003:
+
+| Native time | Actual evidence |
+| --- | --- |
+|1.800s|Human grasped original toothbrush377.|
+|2.400s|Declared seed0 passed the original toothpaste grip target with0.00033619m point error, below0.025m.|
+|3.200s|Robot grasped original toothpaste378 with its actual same-ID ACK.|
+|About4s onward|Both actors waited for occupied actor access. Two detour calls per actor produced no usable route.|
+|15.696s|The unchanged120stationary-tick guard stopped execution. Both tools remained held; no robot release ACK occurred.|
+
+The human brush-rest and robot toothpaste-preparation destinations projected to
+the same native floor approach point. The saved route attempts and occupied
+footprints establish blocking in this trace. They do not prove unavoidable
+geometry or fully explain the coupled humanoid pose/footprint behavior.
+
+The pickup repair therefore has one positive native grasp result, while the
+delivery prefix remains unsupported. This is a model-free executor diagnostic,
+not a Qwen success/failure or a full reference. It made no output or role mask.
+The conditional Qwen case107030004 was explicitly NOT_ATTEMPTED and its seed
+was not reserved. No extra retry or numerical/layout search followed.
+
+The owned parent/native processes exited and the Environment closed. All158
+consecutive video frames,15.8presentation seconds, were preserved and CPU
+decoded. Archive32b6e2665aa09a48c53c7ec69ab9fa804c5b346f034ad701cb5622110c2f6ccc
+contains121files/9,856,627bytes with PC CRC/all-manifest-SHA PASS. The raw video
+is8742d50962b38de3c80f45f96fd06d95e6cf739ff411b7fa9ee252514919a181.
+Small original receipts and analysis are in
+`benchmark/evidence/personal_hygiene_executor_repair_v23/`. Global native/model
+readiness remains false. Further shared-access recovery would be a new executor
+change requiring its own declared check, not a VLM performance improvement.

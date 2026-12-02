@@ -37,6 +37,7 @@ def _execute(args):
     if latest_v9:
         from .dinner_v9_qwen import validate_full112_args
         validate_full112_args(args)
+        if getattr(args,'coordinate_binding_version',1)not in(1,2):raise ValueError('Known Dinner input numeric binding required')
     if expanded and robot_controller!='scripted_reference'and not latest_v9:
         raise ValueError('Expanded Dinner model input/action protocol is not yet validated; use a scripted native reference')
     qwen_mode=robot_controller=='frozen_qwen27b'
@@ -1836,7 +1837,10 @@ def _execute(args):
             return
         if neural_mode:
             if latest_v9:
-                from .dinner_v9_qwen import DinnerV9ModelLoop
+                if getattr(args,'coordinate_binding_version',1)==2:
+                    from .dinner_v9_qwen_v2 import DinnerV9ModelLoop
+                else:
+                    from .dinner_v9_qwen import DinnerV9ModelLoop
                 decision_loop=DinnerV9ModelLoop(out,port=args.port,model_root=args.model_root,
                     region_anchors=dict(public_stations,serving_counter=list(stations['serving_counter'])),
                     native_clock=sim.get_world_time,max_decisions=args.max_decisions)
@@ -2093,6 +2097,14 @@ def _execute(args):
 def run(args):
     try:
         _execute(args)
+    except BaseException:
+        if getattr(args,'coordinate_binding_version',1)==2:
+            try:
+                import traceback
+                with(Path(args.out)/'runtime_inner_traceback_v2.txt').open('x',encoding='utf-8')as stream:
+                    stream.write(traceback.format_exc())
+            except BaseException:pass  # Never replace the primary error/owned-close path.
+        raise
     finally:
         env=getattr(args,'_owned_environment',None)
         if env is not None:

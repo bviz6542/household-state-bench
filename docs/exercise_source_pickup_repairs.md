@@ -79,4 +79,3 @@ handoff를 별도로 검증해야 한다. 현재 이 단계는 모두 CPU 제안
 ## 후속 실제 v4–v6 기록
 
 v4/v5의 원래-init 좌표 연결 중단과 v6의 실제 집기–회복–운반–해제 PASS는 [후속 기록](exercise_human_supply_repairs_v4_v6.md)에 보존했다. 위 CPU 제안은 당시의 역사적 상태이며 후속 실행을 대신하지 않는다.
-

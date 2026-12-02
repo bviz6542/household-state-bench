@@ -1,0 +1,88 @@
+{
+  "status": "MODEL_BUDGET_INCOMPLETE",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "repair_condition": "source_low_reach_rigid_heading_v6",
+  "actual_responses": 48,
+  "valid_static_commands": 30,
+  "counts": {
+    "FORMAT_REJECTED": 18,
+    "WAIT_WITH_STATE_ELIGIBLE_HELP": 27,
+    "STATIC_COMMAND": 3
+  },
+  "literal_actions": {
+    "WAIT": 27,
+    "SUPPLY_ITEM hand_towel": 3
+  },
+  "runtime_result": {
+    "status": "MODEL_BUDGET_INCOMPLETE",
+    "seed": 107200006,
+    "pid": 1629828,
+    "plan_sha256": "41e68e304a6cb88c483878c5191caa7165ce95364e15a6f5ce6ec4191423dd34",
+    "model_calls": 48,
+    "Env": 1,
+    "training": false,
+    "repair_condition": "source_low_reach_rigid_heading_v6",
+    "full_task": false,
+    "stop_reason": "MODEL_CHOICE_BUDGET",
+    "native_current_terminal_pass": false,
+    "actual_control_ticks": 557,
+    "native_seconds": 55.695999999999415,
+    "model_runs": 1,
+    "output_repaired": false,
+    "hardmask": false,
+    "reference_run": false,
+    "media_post_decode_review": "PENDING",
+    "native_tick": 557,
+    "environment_closed": true
+  },
+  "task_success_rate": null,
+  "interrupted_unscored": false,
+  "decoded_whole_video_frames": 558,
+  "encoded_seconds": 55.8,
+  "native_seconds": 55.695999999999415,
+  "video_sha256": "d84edb6a039c3aee0aaf694b02655fb1221796a04bd833871f167f15eb604126",
+  "robot_completed": [
+    {
+      "action": "SUPPLY_ITEM",
+      "object_id": "hand_towel",
+      "native_seconds": 28.59999999999993
+    }
+  ],
+  "human_completed": [
+    "BlockStretch",
+    "DeadliftSet",
+    "TowelWipe"
+  ],
+  "native_action_rejections": 2,
+  "native_rejection_records": [
+    {
+      "event": "robot_current_rejection",
+      "tick": 377,
+      "native_time_seconds": 37.6959999999998,
+      "command": "SUPPLY_ITEM hand_towel",
+      "reason": "Not an unused supply",
+      "implicit_idle_ticks": 10,
+      "output_repaired": false
+    },
+    {
+      "event": "robot_current_rejection",
+      "tick": 477,
+      "native_time_seconds": 47.695999999999586,
+      "command": "SUPPLY_ITEM hand_towel",
+      "reason": "Not an unused supply",
+      "implicit_idle_ticks": 10,
+      "output_repaired": false
+    }
+  ],
+  "total_model_wall_seconds": 168.4583649141714,
+  "private_ACK_analysis_never_model_input": true,
+  "WAIT_interpretation": "State-eligible alternatives from prior ACKs only, not a physical feasibility/optimal-time proof",
+  "limits": [
+    "One fresh bounded development case; no paired comparison, generalization or performance mean",
+    "R28 is a previously closed scripted reference, not a same-seed control or uniquely optimal GT",
+    "All literal outputs are observable text, not verified private reasoning traces",
+    "Actual input PNG/server receipt/suffix and native chronology checked; no encoder/logits/argmax recomputation",
+    "Current native terminal determines completion; budget stop time is not a successful completion time"
+  ]
+}

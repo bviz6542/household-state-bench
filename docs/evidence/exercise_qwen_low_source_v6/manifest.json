@@ -1,0 +1,78 @@
+{
+  "status": "EXACT_NEW_CLOSED_PILOT_EVIDENCE_COPIES",
+  "ROOT_author_not_independent": true,
+  "files": [
+    {
+      "path": "analysis_summary.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/analysis_summary.json",
+      "bytes": 3064,
+      "sha256": "599a1078261cab26053dca9b7a2e6db38da5b37ab11f747db8c6865ace2ed8f7"
+    },
+    {
+      "path": "posthoc_observed_failure_modes.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/posthoc_observed_failure_modes.json",
+      "bytes": 3432,
+      "sha256": "36d7c13cef506029fced6e4bd408050de79825d42907ee55129192a75cf23253"
+    },
+    {
+      "path": "PC_transport_verification.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/PC_transport_verification.json",
+      "bytes": 176,
+      "sha256": "bd951d01734c03461bb2117b832776dc4ab46f5dd813ee8a17a3ab6a1aca5547"
+    },
+    {
+      "path": "ROOT_selected_frame_visual_review.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/ROOT_selected_frame_visual_review.json",
+      "bytes": 700,
+      "sha256": "a3cab3057691a102640872072959ee3a6f4fd058eed27362e40fefc4311c4eb8"
+    },
+    {
+      "path": "operator__closed_exit.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/operator/closed_exit.json",
+      "bytes": 259,
+      "sha256": "7bcb52646f8c69f4903c7369dcd636618b09132179b29e302572f900960bb942"
+    },
+    {
+      "path": "operator__group__parent_result.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/operator/group/parent_result.json",
+      "bytes": 962,
+      "sha256": "7abffe924efcd8fd4ddefc4014e0665cbeca2b711b3d4c67ba4a7afeb11eecc0"
+    },
+    {
+      "path": "operator__component_gate.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/operator/component_gate.json",
+      "bytes": 1295,
+      "sha256": "e177bf52f8db71089480529408206a661f449d68a33ba84098dac797c44bb95a"
+    },
+    {
+      "path": "operator__plan_qwen.FROZEN.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/operator/plan_qwen.FROZEN.json",
+      "bytes": 26059,
+      "sha256": "41e68e304a6cb88c483878c5191caa7165ce95364e15a6f5ce6ec4191423dd34"
+    },
+    {
+      "path": "episode__result.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/episode/result.json",
+      "bytes": 640,
+      "sha256": "52c2db78fe1056800ab786aec87baa2cf4388a5a12ac510609740aae90923d5c"
+    },
+    {
+      "path": "episode__terminal_current_state.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/episode/terminal_current_state.json",
+      "bytes": 10694,
+      "sha256": "570e27272d7272896b72d136f152a0fd8f1a93b72ec54d063cb9d97364f35bde"
+    },
+    {
+      "path": "episode__private_workflow_audit.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/episode/private_workflow_audit.json",
+      "bytes": 148716,
+      "sha256": "fbc461114ccad45a326a0175e770484c093fdd19fa7be88aae65d76599b2d683"
+    },
+    {
+      "path": "episode__recording_manifest.json",
+      "source": "artifacts/exercise_qwen_low_source_v6/episode/recording_manifest.json",
+      "bytes": 403,
+      "sha256": "466dc1dec1eb6510c84a210361ef5eb275e3752508d6216295d3923bf7854028"
+    }
+  ]
+}

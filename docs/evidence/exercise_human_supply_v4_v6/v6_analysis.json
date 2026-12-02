@@ -1,0 +1,146 @@
+{
+  "status": "ROOT_CLOSED_PROBE_RAW_AND_MEDIA_CONSISTENCY_PASS",
+  "independent_review": false,
+  "runtime_result": {
+    "status": "HUMAN_LOW_SOURCE_SUPPLY_PREREQUISITE_PASS",
+    "seed": 107200005,
+    "pid": 1622720,
+    "plan_sha256": "70d875ddf029faa6ba3adee267bba18761f79512f4fdcca22054f8b6951ed842",
+    "model_calls": 0,
+    "Env": 1,
+    "training": false,
+    "repair_condition": "source_low_reach_rigid_heading_v6",
+    "full_task": false,
+    "same_ID_grasp_and_release": true,
+    "actual_object": {
+      "native_id": 373,
+      "position": [
+        -4.8003997802734375,
+        0.0714736133813858,
+        -2.7998039722442627
+      ],
+      "rotation_xyzw": [
+        -1.0005564377024712e-08,
+        0.9308046698570251,
+        -1.300723440067486e-08,
+        0.36551693081855774
+      ],
+      "min_world": [
+        -4.935704708099365,
+        0.03397360444068909,
+        -2.9330153465270996
+      ],
+      "max_world": [
+        -4.66509485244751,
+        0.10897362232208252,
+        -2.666592597961426
+      ],
+      "held_by": null
+    },
+    "support": {
+      "verified": true,
+      "rays": [
+        {
+          "x": -4.930704708099365,
+          "z": -2.9280153465270997,
+          "id": 374,
+          "gap": 0.0017900317907333374,
+          "accepted": true
+        },
+        {
+          "x": -4.930704708099365,
+          "z": -2.7998039722442627,
+          "id": 374,
+          "gap": 0.0017903074622154236,
+          "accepted": true
+        },
+        {
+          "x": -4.930704708099365,
+          "z": -2.6715925979614257,
+          "id": 374,
+          "gap": 0.0017929896712303162,
+          "accepted": true
+        },
+        {
+          "x": -4.8003997802734375,
+          "z": -2.9280153465270997,
+          "id": 374,
+          "gap": 0.0017929896712303162,
+          "accepted": true
+        },
+        {
+          "x": -4.8003997802734375,
+          "z": -2.7998039722442627,
+          "id": 374,
+          "gap": 0.001791641116142273,
+          "accepted": true
+        },
+        {
+          "x": -4.8003997802734375,
+          "z": -2.6715925979614257,
+          "id": 374,
+          "gap": 0.0017906054854393005,
+          "accepted": true
+        },
+        {
+          "x": -4.67009485244751,
+          "z": -2.9280153465270997,
+          "id": 374,
+          "gap": 0.0017929896712303162,
+          "accepted": true
+        },
+        {
+          "x": -4.67009485244751,
+          "z": -2.7998039722442627,
+          "id": 374,
+          "gap": 0.0017910674214363098,
+          "accepted": true
+        },
+        {
+          "x": -4.67009485244751,
+          "z": -2.6715925979614257,
+          "id": 374,
+          "gap": 0.0017913579940795898,
+          "accepted": true
+        }
+      ],
+      "zone": "next_station",
+      "official_upstream_predicate_modified": false,
+      "scope": "declared new exercise released-support contract"
+    },
+    "current_membership_error_m": 0.001847401404434375,
+    "both_hands_empty": true,
+    "native_tick": 415,
+    "native_seconds": 41.49599999999972,
+    "original_evaluation_init": true,
+    "diagnostic_actor_pose_override": false,
+    "environment_closed": true
+  },
+  "full_task": false,
+  "model_calls": 0,
+  "decoded_frames": 416,
+  "contiguous_initial_to_stop": true,
+  "video_sha256": "b2951a208267d82153c6b4a094b68bca6572d96dd3c35e661f26446b27779971",
+  "actual_fitted_rows": 32,
+  "all_fitted_rows_original_gate_pass": true,
+  "failed_fit_rows": [],
+  "held_continuity_rows": 48,
+  "held_phases": [
+    "carry",
+    "face_release",
+    "recover_source",
+    "release"
+  ],
+  "maximum_grip_error_m": 1.9669532775878906e-06,
+  "maximum_observed_object_step_m": 0.1766664558983166,
+  "maximum_observed_object_speed_m_s": 1.709629774018292,
+  "original_evaluation_init": true,
+  "diagnostic_actor_pose_override": false,
+  "conditional_model_gate": true,
+  "limits": [
+    "One original-init scripted coverage condition, not a complete reference or VLM result",
+    "Measured hand/feet/attachment continuity is not force-contact or inter-agent collision proof",
+    "Whole video CPU decoded; selected frames require separate visual review",
+    "Raw every-tick three-view PNGs preserved on Pro6000; archive retains metadata SHA and all saved input samples"
+  ]
+}

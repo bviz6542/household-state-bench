@@ -1,0 +1,233 @@
+{
+  "schema": "family_livingroom_native_source_independent_review_v5",
+  "status": "PASS_LIMITED_SOURCE_DATA_DELTA",
+  "created_utc": "2026-12-01T14:40:03.338391+00:00",
+  "reviewer": "benchmark_core",
+  "baseline_commit": "798f845",
+  "successor_commit": "884ea8f5c270a1e7b821a26885ec5ee521e57743",
+  "source_sha256": {
+    "src/household_state_bench/native_family_livingroom.py": "39cdd30625efdabaae46f865b08603a1bcc0663fb78e504aa271083338bd3e1c",
+    "tests/test_family_livingroom_native.py": "b14e543ea6b5bdd19e84c9fb05cf2349e9b7db02ab15b23443b25d76791afa3b"
+  },
+  "source_files": [
+    {
+      "path": "scripts/run_family_livingroom_reference.py",
+      "sha256": "e5de8be3c48db507b4a78dc3ea31aaca8fd8d940462b944b18b6e8b73a41e7ff",
+      "size_bytes": 8449
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "size_bytes": 109
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom.py",
+      "sha256": "39cdd30625efdabaae46f865b08603a1bcc0663fb78e504aa271083338bd3e1c",
+      "size_bytes": 54777
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_workflow.py",
+      "sha256": "92ce0da38dae65020e5a8a33c4d0bd8b9c2404736bfa0f7f2a4b006c8e6c9fdf",
+      "size_bytes": 24879
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_inputs.py",
+      "sha256": "38dc3e6da24409d346a0b37ff73c5c31847f894c9aa65e36fc44f1329654bf6c",
+      "size_bytes": 7393
+    },
+    {
+      "path": "src/household_state_bench/native_family_world.py",
+      "sha256": "004e000639bcbfda879d853da4dd480b75d365bc931afba48d03de0fe81cdf9b",
+      "size_bytes": 20702
+    },
+    {
+      "path": "src/household_state_bench/native_family_reference.py",
+      "sha256": "737b320a3e0af189723fe743b67cfaaaf99913e7ebd9240e9bc1d0c16ab09026",
+      "size_bytes": 35865
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "size_bytes": 26048
+    },
+    {
+      "path": "src/household_state_bench/family_workflow.py",
+      "sha256": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7",
+      "size_bytes": 18389
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "size_bytes": 13374
+    },
+    {
+      "path": "src/household_state_bench/family_navigation.py",
+      "sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+      "size_bytes": 4868
+    },
+    {
+      "path": "src/household_state_bench/family_visualization.py",
+      "sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+      "size_bytes": 39383
+    },
+    {
+      "path": "src/household_state_bench/family_qwen_policy.py",
+      "sha256": "ac918081440952b121f78a65f317042a3c208a30e0dfe2a0bbd3d86cf6d064b6",
+      "size_bytes": 9867
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "size_bytes": 19659
+    },
+    {
+      "path": "assets/family_travel_packing_v2.json",
+      "sha256": "1b905e07858b8bb54ff1018d64b382d7a27ddba50ab2e1d1ab1e3a930d2ce67b",
+      "size_bytes": 26844
+    },
+    {
+      "path": "assets/family_reference_context_v1.json",
+      "sha256": "05586f3544d13488820439b5d23ec9ff02b284d47415254ad1d16e36ff4a3a6b",
+      "size_bytes": 4126
+    },
+    {
+      "path": "benchmark/definitions/private_tasks.json",
+      "sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "size_bytes": 260730
+    },
+    {
+      "path": "benchmark/visualization/chair_visual_seat_anchor.json",
+      "sha256": "82630a3ddae021e0d6bf12e169baa3aec25a05ec03d64cdfe5bb76d7367ec42c",
+      "size_bytes": 14195
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "80527e9e9144266ba8733ce2d2fcfb8101fb35ff82a1a72b6d7d1987bd3579b5",
+      "size_bytes": 12233
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "60fb48dd6c667e975cb353c5f20e71071fff906d8b61420ba528cb972279225d",
+      "size_bytes": 15414
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "sha256": "3ab4ba499a663f8fa8ca0b8dd403a57a220578549d743c09fad9c5a73b52984f",
+      "size_bytes": 3492
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "bbd5d8e08eaac7ebd3b2ec4c9fa7c925eaad37b76eaca4e3c999f1e2ad645630",
+      "size_bytes": 5359
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "bbd5d8e08eaac7ebd3b2ec4c9fa7c925eaad37b76eaca4e3c999f1e2ad645630",
+      "size_bytes": 5359
+    },
+    {
+      "path": "tests/test_family_livingroom_native.py",
+      "sha256": "b14e543ea6b5bdd19e84c9fb05cf2349e9b7db02ab15b23443b25d76791afa3b",
+      "size_bytes": 20361
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "80527e9e9144266ba8733ce2d2fcfb8101fb35ff82a1a72b6d7d1987bd3579b5",
+      "size_bytes": 12233
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "60fb48dd6c667e975cb353c5f20e71071fff906d8b61420ba528cb972279225d",
+      "size_bytes": 15414
+    }
+  ],
+  "source_snapshot_row_count": 23,
+  "author_map_mismatches": [],
+  "author_readiness": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\family_livingroom_native_source_v5\\author_readiness.json",
+    "sha256": "defe2094dfe0e7b6011893131bdec58d79ab398d15b03b2e31a8aeeeeb548ee5"
+  },
+  "prior_review": {
+    "path": "build\\family_livingroom_v3\\source_review_native_v4.json",
+    "sha256": "7e03fad5277fd4ffd585cfd7607ef7e78b567f8044c9d9f271272f3e363a2ff7"
+  },
+  "changed_existing_methods": [
+    "FamilyLivingroomWorld.__init__",
+    "LivingroomReference.__init__",
+    "LivingroomReference.start_pack_job",
+    "LivingroomReference.advance_human_work",
+    "LivingroomReference.after_native_interval",
+    "LivingroomReference.schedule",
+    "LivingroomReference.capture",
+    "LivingroomReference.write_result"
+  ],
+  "added_methods": [
+    "LivingroomReference.pack_source_evidence",
+    "LivingroomReference.seated_pack_grasp",
+    "LivingroomReference.leave_seat_for_transport"
+  ],
+  "findings": [],
+  "reviewed_contracts": {
+    "semantic_primitive": "Explicit KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH is an authored packing-start abstraction, not successful standing pickup or physical contact. Source positions and actual seated EE/object displacement are recorded; no tolerance enlargement or root nudge is added.",
+    "claim_and_source": "Preclaim and immediately-before-attach measurements require current same item/bag IDs, both released and supported on table10, no native holder, empty human hand, and support IDs matching pure-FSM recorded release. Existing claim_pack installs correct-item/bag leases before navigation or attachment.",
+    "seated_start": "First work routes human to the existing seat, applies one existing final seated FK fit, then uses the existing native same-ID snap/ACK to attach that exact item. Actual seated static reference/hold evidence must pass before start_pack and hold_started actual world clock. Work path makes no standing-reach call.",
+    "no_premature_commit": "Native attachment leaves item input-slot reservation and bag lease intact; pure-FSM commit still requires measured30s plus actual release/empty hand. Semantic member/hide are never set by claim, attachment or elapsed wall time. Wrong-ID attachment aborts before flow ACK/start/slot release/commit/hide and records actual failure ID.",
+    "raw_failure": "Seated pack source/pre-native-call/actual ACK/failure rows use append flush/fsync. Run keeps original error, current paused three-view failure snapshot and existing result/owned-cleanup separation. A native grasp can remain held after a failed attachment, but semantic completion stays false and owned driver/Env cleanup remains responsible.",
+    "idle_seated": "First successful seated pose retains its first pre-seat original native joints/offset/base handle and writes that raw reference once. Later Pack/Finish work skips an extra route if already seated; completion no longer restores standing. WAIT leaves pose unchanged.",
+    "transport_exit": "Only an actual human SupplyBag/SupplyItem/ReturnItem/DeliverBag choice invokes leave_seat_for_transport: restore original handle once, clear it, record before/after native readbacks, then existing standing_reset and normal route. No new reference/model-specific policy mask.",
+    "unchanged": "Existing ordinary/bag transport standing reach .12m, seated fit .08m, actual static1e-5, R3 packing goal, R4 local grips, measured30s/2s, release/semanticcommit/hide sequence before end-work tail, all source/seat/slot/entrance geometry and source assets unchanged.",
+    "public_scope": "New abstraction text appears in viewer-only captions, run/result metadata and authored task contract. Public raw3-image/staticprompt exporter unchanged; no private future/next-step information introduced.",
+    "data": {
+      "layout.json": {
+        "package_bytes": "EXACT",
+        "only_changes": "stationary_pack_start_contract; definition per_bag claim-seat-attach order only",
+        "all_geometry_and_other_data": "UNCHANGED_TO_798f845",
+        "contract": {
+          "profile": "livingroom_v3_r5_semantic_seated_pack_start",
+          "preconditions": "Correct active bag and exact input item are currently released and supported on table10; actor ownership and conservative claims/leases are rechecked immediately before attachment.",
+          "transition": "Navigate the person to the existing chair, attain one final seated pose, then explicitly kinematically attach that exact native item from the table to the human hand. Record actual before/after native positions and displacement. No standing table-pick reach or physical contact success is claimed.",
+          "duration": "Only after actual same-ID grasp ACK and current seated/hand fit: hold for30 measured native seconds; release, exact semantic membership commit, then hide. No claim/timer alone frees the input reservation or hides an item.",
+          "idle": "Remain seated between PackItem/FinishBag or waiting. Restore the first pre-seat standing pose once only when the human actually begins transport. Static sit/stand changes are authored; no transition animation is claimed.",
+          "unchanged": "Normal human transport retains native standing reach gates; seated.08m/static1e-5/pack30s/finish2s and all object/seat/layout positions unchanged.",
+          "native_validation": "PENDING_FOR_R5"
+        }
+      },
+      "definition.json": {
+        "package_bytes": "EXACT",
+        "only_changes": "stationary_pack_start_contract; definition per_bag claim-seat-attach order only",
+        "all_geometry_and_other_data": "UNCHANGED_TO_798f845",
+        "contract": {
+          "profile": "livingroom_v3_r5_semantic_seated_pack_start",
+          "preconditions": "Correct active bag and exact input item are currently released and supported on table10; actor ownership and conservative claims/leases are rechecked immediately before attachment.",
+          "transition": "Navigate the person to the existing chair, attain one final seated pose, then explicitly kinematically attach that exact native item from the table to the human hand. Record actual before/after native positions and displacement. No standing table-pick reach or physical contact success is claimed.",
+          "duration": "Only after actual same-ID grasp ACK and current seated/hand fit: hold for30 measured native seconds; release, exact semantic membership commit, then hide. No claim/timer alone frees the input reservation or hides an item.",
+          "idle": "Remain seated between PackItem/FinishBag or waiting. Restore the first pre-seat standing pose once only when the human actually begins transport. Static sit/stand changes are authored; no transition animation is claimed.",
+          "unchanged": "Normal human transport retains native standing reach gates; seated.08m/static1e-5/pack30s/finish2s and all object/seat/layout positions unchanged.",
+          "native_validation": "PENDING_FOR_R5"
+        }
+      }
+    }
+  },
+  "limits": [
+    "R5 changes action semantics prospectively; it is not proof of R1-R4 failed standing-pick cause, physical reach, collision-free table-to-hand transfer, contact/force grasp or bag interior.",
+    "Native standing reach for human transport remains unchanged and unvalidated for every possible low-table ReturnItem/DeliverBag. Reference success must not certify every enabled human transport geometry.",
+    "Sit/stand are static authored transitions. Before/after restoration is logged, but this is not a dynamic foot/contact or whole-body stability proof.",
+    "All previous sources/raw/videos/seeds remain historical. Fresh ROOT prospective source/resource/seed checks and actual reference are required; no prior partial success transfers."
+  ],
+  "author_validation_not_repeated": {
+    "new_boundaries_reported_pass": 3,
+    "root_combined_tests_reported_pass": 32,
+    "reviewer_test_executions": 0
+  },
+  "actual_actions_by_reviewer": {
+    "sdk_import": 0,
+    "environment_init": 0,
+    "native_steps": 0,
+    "model_calls": 0,
+    "ssh": 0,
+    "source_modification": 0,
+    "seed_reservation": 0
+  },
+  "native_ready": false,
+  "model_evaluated": false
+}

@@ -1,0 +1,95 @@
+{
+  "status": "SOURCE_PEER_PASS",
+  "scope": "R19_FIVE_FULL_ONLY_OPERATOR_SOURCE_DELTA",
+  "findings": [],
+  "operator_source_files": [
+    {
+      "path": "build/family_livingroom_r19/prepare_packet_v19.py",
+      "sha256": "f4227774e8eca86e7093984133fb33d0e9730412da98a1da201caaba2679e97f",
+      "bytes": 6734
+    },
+    {
+      "path": "build/family_livingroom_r19/stage_and_freeze_v19.py",
+      "sha256": "7c9df75d4ea59a5f55e644b9298b5b92de66fb68e9291f35470253b520253c7b",
+      "bytes": 15405
+    },
+    {
+      "path": "build/family_livingroom_r19/freeze_full_v19.py",
+      "sha256": "5f3348bdbc079842acfee5b56d52a9449d6a48ffaa47cd8947fcbd20073fcd06",
+      "bytes": 170
+    },
+    {
+      "path": "build/family_livingroom_r19/manual_launch_reference_v19.py",
+      "sha256": "81439e9905898430e51f65d32cc3bf5e34cc02bdc9361df77abecf00516bd11a",
+      "bytes": 5166
+    },
+    {
+      "path": "build/family_livingroom_r19/export_closed_case_v19.py",
+      "sha256": "75402e9f06afa0f39539209e0ec7d8250122f7a65025c5cea260589510f86637",
+      "bytes": 8327
+    }
+  ],
+  "source_sha256": {
+    "build/family_livingroom_r19/prepare_packet_v19.py": "f4227774e8eca86e7093984133fb33d0e9730412da98a1da201caaba2679e97f",
+    "build/family_livingroom_r19/stage_and_freeze_v19.py": "7c9df75d4ea59a5f55e644b9298b5b92de66fb68e9291f35470253b520253c7b",
+    "build/family_livingroom_r19/freeze_full_v19.py": "5f3348bdbc079842acfee5b56d52a9449d6a48ffaa47cd8947fcbd20073fcd06",
+    "build/family_livingroom_r19/manual_launch_reference_v19.py": "81439e9905898430e51f65d32cc3bf5e34cc02bdc9361df77abecf00516bd11a",
+    "build/family_livingroom_r19/export_closed_case_v19.py": "75402e9f06afa0f39539209e0ec7d8250122f7a65025c5cea260589510f86637"
+  },
+  "author_readiness": {
+    "path": "build/family_livingroom_r19/operator_author_readiness_v19_v2.json",
+    "sha256": "422f888c993860639d69b3ea42ca8e71dd8cfd6e23a5541531bbd193d14bc69c",
+    "supersedes_preserved_v1": true
+  },
+  "previous_operator_peer": {
+    "path": "build/family_livingroom_r18/operator_source_peer_v18.json",
+    "sha256": "0d3c0d1f5492231a71a413fe69a52d4da757a5af2a4c68166f080f373f25d49d",
+    "scope": "Unchanged lifecycle/resource/export guards; everynewnamespace/condition/sourcebinding delta read directly."
+  },
+  "behavior_authority": {
+    "author_sha256": "0f4430f83f7de66c2b2932c139d3db1cad41c958120189cf4426ccefa2d81931",
+    "source_peer_sha256": "daca295a59ced6b742061e40685c2aaab5ce2670180304f662c2fd05036805c4",
+    "ROOT_scope_review_sha256": "0187325db563efd06f875093f2b4c5cd3a2f6f225c058518223396129db7b4c3",
+    "source_map_sha256": "72cea4d976fee9f45a6f7efe4459d5b5e3f9c124c6be7aec04a5fb2e4b4ee46b"
+  },
+  "namespace": {
+    "source": "source_v19",
+    "output": "reference19",
+    "mode": "scripted_reference",
+    "private_policy": "private_priority_05",
+    "candidate_seed": 106040013,
+    "schema": "family_livingroom_reference_prospective_v9",
+    "new_short_executions": 0,
+    "new_math_executions": 0
+  },
+  "reviewed": [
+    "Current32source+exactworkflow/private2 delta vsimmutableR18. Currentauthor/solepeer/ROOT authority bind behavior3/body4. Oldsource18/current18reviews become immutablehistory18.",
+    "Existingreused_r17 consistency note is retained exactlyonce from18, not re-appended. Finalassert requires onehistoricalrow andSHA equal localexistingA055. No proofregeneration/oldarchiveaudit.",
+    "Freshsource19 staging/exclusiveoutputs/asset+runtime+SDKpins/Native39stdlibcompile unchanged. No Env/model/taskseed initialization or repeated short/math.",
+    "Freeze validates oldfull18/source18/private04/seed012, assets/runtime/timing/SDK/body4 andthree source deltas. Newfull19/source19/private05/seed013 only; privatefixture/probe selection absent/globalnativeReadyFalse.",
+    "R17singlelowpose sevenhash/PC/RGB/exit reused only atunchangedfunctionscope. R11geometry/packing andR12math remainseparatelyscoped; actualfull19 route/pose/currentterminal/video stillrequired.",
+    "Manual exactplanSHA/CPUproofcommand/newfull05/seed013/singlePopen/freshrecord-log-output. GPU0UUID/free4096/currentowner/SDK/URDF gates andcleanNative39env retained. Knownpreflightlockclose->childEXNB-reacquiregap staysfailclosed; no continuousparentOFD orchild.waitclaim.",
+    "Closedreference19 export requires actualPIDabsent/ownedcleanup/noothersignals andfrozen32/assets/runtime/SDK/proofs, exclusiveexit/archive/receipt. ERROR/initializationraw ispreserved; old04/source18/seed012 remainsuntouched."
+  ],
+  "limitations": [
+    "Source-only review is not finalLinuxplan/resource/unusedseed verification. ROOTmustvalidateactualfilledpins,currentowner andseedledger beforemanualrun.",
+    "KnownhumanwaitingPick andsource-to-activebodycap failures remain. New05 is apostfailureauthoredqueue preference, notphysicsrepair/efficiency/causalcomparison/humanaloneclaim. Actualnewfullcompletion/RGB required.",
+    "Anothergroup maywin theunchangedhandoffgap, causing child tofailbeforeEnv/seed. No newwatcher/retry/kill/healthyjobinterruption.",
+    "HistoricalFULL18/FULL16 diagnosticlabels inunchangedcomponentmetadata do notsupplynewtaskproof; newfull19plan/currentgates aretheauthority."
+  ],
+  "execution": {
+    "operator_calls": 0,
+    "fcntl_calls": 0,
+    "tests": 0,
+    "SDK": 0,
+    "Env": 0,
+    "native": 0,
+    "SSH": 0,
+    "model": 0,
+    "source_edits": 0,
+    "seed_reservation": 0,
+    "stage": 0,
+    "freeze": 0
+  },
+  "native39_static_AST_files": 5
+}

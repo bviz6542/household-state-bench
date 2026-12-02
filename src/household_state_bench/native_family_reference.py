@@ -57,7 +57,7 @@ class FamilyReference:
     def grip_world(self, key):
         return self.w.np.asarray(self.w.items[key].transformation.transform_point(self.w.mn.Vector3(self.local_grip(key))), dtype=float)
 
-    def route(self, uid, target):
+    def route(self, uid, target, candidate_guard=None):
         import heapq
         from .family_navigation import path_clear, obstacle_waypoints
         w, np = self.w, self.w.np
@@ -94,6 +94,8 @@ class FamilyReference:
                     continue
                 distance = float(np.linalg.norm(p[[0, 2]] - target[[0, 2]]))
                 if distance > 1.4:
+                    continue
+                if candidate_guard is not None and not candidate_guard(p):
                     continue
                 candidates.append((distance,p))
                 direct=native_path(start,p)

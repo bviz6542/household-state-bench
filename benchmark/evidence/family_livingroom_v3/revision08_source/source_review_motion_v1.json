@@ -1,0 +1,18 @@
+{
+  "status": "INDEPENDENT_SOURCE_AND_ANALYTIC_FIXTURE_PASS",
+  "scope": "Puremotionhelper only; not nativeownership/contact/clock authority",
+  "source_sha256": "6058c24a5edabe923c118b1445b1388baea7a57440249d0de1332fce7a7b1f49",
+  "test_sha256": "0e0bb765295eff2bcaf0a2ba052e7ef5629d53003b204c689a0ca0291bd8ca35",
+  "independent_fixture": "Rodrigues axis[1,2,3],120deg\u2192halfway60deg, nontrivial translation; distinctanalyticoracle",
+  "max_rotation_error": 2.220446049250313e-16,
+  "review_findings": [],
+  "reviewed": [
+    "unit quaternion shortestarc/sign handling; exact endpoints",
+    "proper rigid matrix constraints; finite positive duration; clamp elapsed no extrapolation",
+    "row-major last-column translation; no native/clock/task side effects"
+  ],
+  "native3_9_math_preflight": "Node outputs/operator_records/family_livingroom_v3/r7_magnum_math_only_preflight_v1.json actual Vector4column roundtripmax5.96e-9; noEnv/Simulator/Habitat/Torch",
+  "new_native_Env": 0,
+  "model_calls": 0,
+  "author8tests_not_repeated": true
+}

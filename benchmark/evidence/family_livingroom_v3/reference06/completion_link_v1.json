@@ -1,0 +1,37 @@
+{
+  "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY_ONE_CASE",
+  "scenario": "family_travel_livingroom_v3",
+  "source_profile": "R6",
+  "case": "reference06",
+  "seed": 106010005,
+  "private_policy": "private_priority_01",
+  "validated_reference_count": 1,
+  "native_attempt_count": 6,
+  "native_seconds": 560.0960000000074,
+  "control_ticks": 5601,
+  "video_frames": 5602,
+  "video_fps": 10,
+  "evidence": [
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_PC_verification_v1.json",
+      "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference06/independent_actual_reference06_consistency_v1.json",
+      "sha256": "886dc4cf14afbe8a43385107d47b029fd2c0f60a13d73e7fc3c14e8677ae52a5"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference06/actual_reference06_role_summary_v1.json",
+      "sha256": "bfe1fa0b1322bb8893496a88ac025a09e85c2f22c445288019e7f2e2b007da8f"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference06/limited_root_visual_review_v1.json",
+      "sha256": "d51f7743aadd01a59fb12c1735150208cb46090d67267cdbd4d0d39430be2f32"
+    }
+  ],
+  "model_calls": 0,
+  "other_private_policies": "NOT_ATTEMPTED",
+  "human_bag_supply_and_delivery": "ENABLED_NOT_OBSERVED_IN_THIS_CASE",
+  "legacy_native_ready_self_tag": "Frozen runtime writes false rather than self-certifying; external current-terminal/cleanup/video/independent evidence authorizes scoped authoring readiness.",
+  "physical_contact_forces_and_bag_interior": "NOT_VALIDATED"
+}

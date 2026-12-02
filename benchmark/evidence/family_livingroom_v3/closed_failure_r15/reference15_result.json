@@ -1,0 +1,81 @@
+{
+  "version": "family_livingroom_table10_r15_reach_bounded_table_access",
+  "status": "ERROR",
+  "error": "RuntimeError('No native navmesh route for actor 1')",
+  "controller": "scripted_reference",
+  "model_calls": 0,
+  "tick": 122,
+  "native_time_seconds": 12.19999999999999,
+  "frame_count": 123,
+  "private_progress": {
+    "version": "family_livingroom_staged_bags_v3",
+    "active_bag": null,
+    "committed_counts": {
+      "backpack": 0,
+      "suitcase": 0,
+      "lunch_cooler": 0,
+      "toiletry_bag": 0
+    },
+    "finished_bags": [],
+    "delivered_bags": [],
+    "both_hands_empty": false,
+    "slots": {
+      "active_bag_slot": "backpack",
+      "bag_waiting_slot": "suitcase",
+      "input_slot_0": null,
+      "input_slot_1": null
+    },
+    "complete": false
+  },
+  "pending_jobs": {
+    "0": {
+      "kind": "SupplyBag",
+      "key": "backpack",
+      "phase": "approach",
+      "held": false,
+      "destination": "active_bag_slot",
+      "origin_slot": null,
+      "origin_cleared": true,
+      "start_tick": 0,
+      "public_action": "SupplyBag backpack"
+    },
+    "1": {
+      "kind": "SupplyBag",
+      "key": "suitcase",
+      "phase": "approach",
+      "held": true,
+      "destination": "bag_waiting_slot",
+      "origin_slot": null,
+      "origin_cleared": true,
+      "start_tick": 0
+    }
+  },
+  "native_ready": false,
+  "physical_bag_interior_or_force": false,
+  "arm_interpolation": "PACK_LEFT_ARM_AND_HELD_HUMAN_TABLE_FULL_BODY",
+  "semantic_pack_seconds": 5.0,
+  "finish_in_place_seconds": 2.0,
+  "pack_start_profile": "KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH",
+  "pack_start_standing_pick_reach": false,
+  "stay_seated_between_work": true,
+  "same_bag_pose_reuse": "KNOWN_AIR_AND_LOWER_ENDPOINTS",
+  "timing": {
+    "profile": "family_livingroom_v3_r9_staged_bags",
+    "pack_seconds": 5.0,
+    "pack_visible_hold_seconds": 4.2,
+    "pack_lower_seconds": 0.8,
+    "finish_seconds": 2.0,
+    "transport_putdown_seconds": 0.6,
+    "human_table_face_seconds": 0.4,
+    "human_table_retract_seconds": 0.4
+  },
+  "human_table_putdown_profile": "R14_SINGLE_SPATIAL_RIGID_FK_TABLE_PUTDOWN",
+  "human_walk_profile": "R12_ABSOLUTE_AUTHORED_HUMAN_WALK_CONTROLS_NOT_MEASUREMENT_NORMALIZATION",
+  "human_table_access_profile": "R15_NECESSARY_CHAIN_GUARDED_REAL_WALK_TABLE_ACCESS",
+  "bag_capacity": {
+    "work": 1,
+    "waiting": 1,
+    "input": 2
+  },
+  "visual_pose_probe": null
+}

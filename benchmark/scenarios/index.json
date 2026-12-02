@@ -4,9 +4,15 @@
   "cases": [
     {
       "case_id": "9501",
-      "authoritative_definition": "family_travel_packing_v2/definition.json",
-      "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
-      "superseded_definition": "benchmark/definitions/designs.json#9501"
+      "authoritative_definition": "family_travel_livingroom_v3/definition.json",
+      "status": "CPU_CONTRACT_TESTED",
+      "superseded_definition": "benchmark/definitions/designs.json#9501",
+      "preserved_previous_definition": "family_travel_packing_v2/definition.json",
+      "native_ready": false,
+      "compatibility_note": "Version-specific family_tasks/hsb inspect9501 still expose preserved v2; v3 has a dedicated guarded launcher and explicit versioned declaration.",
+      "evidence_scope": "Current R9 staging/held-place/curl profile is native pending. Historical R8 primary reference and R6 remain preserved; Qwen/other variations unexecuted.",
+      "historical_readiness_evidence": "benchmark/evidence/family_livingroom_v3/reference06/completion_link_v1.json",
+      "historical_reference08_readiness_evidence": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json"
     },
     {
       "case_id": "9502",

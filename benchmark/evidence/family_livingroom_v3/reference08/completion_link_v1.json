@@ -1,0 +1,96 @@
+{
+  "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY_ONE_CASE",
+  "scenario": "family_travel_livingroom_v3",
+  "source_profile": "R8",
+  "case": "reference08",
+  "seed": 106020002,
+  "private_policy": "private_priority_01",
+  "native_seconds": 318.0000000000075,
+  "control_ticks": 3180,
+  "video_frames": 3181,
+  "video_fps": 10,
+  "pack_seconds": 5.0,
+  "visible_hold_seconds": 4.2,
+  "held_lower_seconds": 0.8,
+  "transport_putdown_seconds": 0.6,
+  "finish_seconds": 2.0,
+  "native_attempt_count": 9,
+  "current_profile_native_attempt_count": 3,
+  "current_profile_validated_reference_count": 1,
+  "historical_validated_reference_count": 1,
+  "source_sha256": "dc4743370c51277aaecfa7df68419fdf2f2a109a3c99c312131f43e801b419fd",
+  "helper_sha256": "a9f6f56ab6e0db036f7562f8325f80ec32117f976b5e83f3f924dfc9ba069f94",
+  "evidence": [
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference08/independent_consistency_v1.json",
+      "sha256": "f6bd1843647eda33c9e1a69f73dbd5a5f827df9e26c4ca9a4e84c1951a879315"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference08/PC_verification_v1.json",
+      "sha256": "a692fe0904600e2375f266b44359555f5f8c82dbf48a9c6a62145ef33473db3d"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference08/recorded_metrics_v1.json",
+      "sha256": "9c69d0e6d31a91ebbe2ab2fc6e176235cb5ac9731688ab4b664dd9b478825b95"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference08/root_visual_review_v1.json",
+      "sha256": "e0877cfec074b97557a5261dba20ab5d932fe88c656fa129e78d02fc75455474"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference08/terminal_native_audit.json",
+      "sha256": "7994b0908311b9b735f9cd5ab568fcb0b6bd1dc84afe91ba3c60e7e72433f53e"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference08/prospective_reference_v8.json",
+      "sha256": "813e66458d08b27931a35e12d9102b9b3967eb973b1dd0cdf3453b229cc46e51"
+    },
+    {
+      "path": "benchmark/evidence/family_livingroom_v3/reference08/owned_cleanup.json",
+      "sha256": "cf146e27ec5d66e5f914eb83b183246b8b51b94e6a538ae5b5247c69f8f1ec61"
+    }
+  ],
+  "scope": {
+    "validation": "ONE_SCRIPTED_REFERENCE_CASE_CURRENT_R8_ONLY",
+    "case_id": "reference08",
+    "source_profile": "R8",
+    "private_policy": "private_priority_01",
+    "seed": 106020002,
+    "native_seconds": 318.0000000000075,
+    "control_ticks": 3180,
+    "video_frames": 3181,
+    "pack_commits": 12,
+    "finish_commits": 4,
+    "delivered_bags": [
+      "backpack",
+      "suitcase",
+      "lunch_cooler",
+      "toiletry_bag"
+    ],
+    "model_calls": 0,
+    "training": false,
+    "other_private_policies": "NOT_ATTEMPTED",
+    "Qwen27B": "NOT_ATTEMPTED",
+    "human_bag_supply_or_delivery": "NOT_OBSERVED",
+    "public_samples": 18,
+    "role_counts": {
+      "human": {
+        "SupplyBag": 0,
+        "SupplyItem": 13,
+        "ReturnItem": 4,
+        "DeliverBag": 0
+      },
+      "robot": {
+        "SupplyBag": 4,
+        "SupplyItem": 4,
+        "ReturnItem": 1,
+        "DeliverBag": 4
+      }
+    }
+  },
+  "limitations": [
+    "Authored facial-forward and rim gestures, not optical eye/contact force proof",
+    "Semantic contents in rigid closed bags, not physical interiors",
+    "One private policy and seed; no model result or generalization claim"
+  ]
+}

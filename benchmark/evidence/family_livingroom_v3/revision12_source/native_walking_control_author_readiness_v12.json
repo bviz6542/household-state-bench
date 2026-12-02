@@ -1,0 +1,75 @@
+{
+  "status": "AUTHOR_CPU_READY",
+  "native_validated": false,
+  "commit": "0725cecea208665412afdb177d439d42e171901e",
+  "source_sha256": {
+    "src/household_state_bench/native_family_livingroom.py": "1ab0f7bfc8c3cfb6a1f9f1f3825c956ac2543cf15b660e0077f3415575724f27",
+    "src/household_state_bench/native_family_livingroom_putdown.py": "597f7fbcd5796d82f10d2576b830491daf51f176549a1cba802bfaaf370b095d"
+  },
+  "tests_sha256": {
+    "tests/test_family_livingroom_putdown.py": "3642f5cee7bf17bb4a3475aae675bbd80c4b5530426908387c08977b2c2c7245"
+  },
+  "sdk_source_only_sha256": {
+    "build/workspace_setup_operator_v1/heading_API_sources_v1/kinematic_humanoid.py": "14403bb58ea3661db12046c438fa58f1e164ca9c555358e950f344ea3c8e8f5e",
+    "build/workspace_setup_operator_v1/heading_API_sources_v1/humanoid_rearrange_controller.py": "ea9b9982278ee5343e380579ae9b9d59ec266dd381210eb04fcb67ce90491955",
+    "build/humanoid_base_controller_source_v1/humanoid_base_controller.py": "62dbdd3c3dca7ea0c20155e6ea3c256a303a6cb78f3ca5377b06982e15b6da1e"
+  },
+  "diagnosis": {
+    "path": "build\\family_livingroom_r12\\actual_reference11_walking_frame_diagnosis_v1.json",
+    "sha256": "55c26ee0b468fe412a352289aaecbea6d5bb8c5e766b8d1f2db1ed72b77bfdc8"
+  },
+  "runtime_source_delta": "Only task-local native controller +existing putdown helper; shared legacy move/route/pose, core/config/layout/hand/visual unchanged",
+  "pure_API": {
+    "signature": "authored_walk_controls(np,joints,offset,yaw,ground)",
+    "returns": [
+      "unit new-control joints",
+      "proper new-control O, original translation",
+      "absolute authored B",
+      "audit"
+    ],
+    "companion": "proper_transform_metrics(np,matrix) measures/rejects without repairing",
+    "SDK_constants": {
+      "offset_rot": -1.5707963267948966,
+      "base_offset": [
+        0.0,
+        -0.9,
+        0.0
+      ],
+      "C": "Rz(-pi/2)@Ry(-pi/2) = [[0,1,0],[0,0,1],[1,0,0]]"
+    },
+    "formula": "B.rotation=Ry(yaw-offset_rot)@C.rotation; B.translation=requested_ground-base_offset; nativeF=B@inverse(C)@newO; no measuredB cycling"
+  },
+  "behavior": [
+    "Robot move delegates unchanged to shared legacy",
+    "Human routepoints/1.1*requested-dt budget/travelled length/mocap frame selection unchanged",
+    "New raw mocap q/O must already be proper/unit within1e-5, then only these new controls are canonicalized; translation retained",
+    "Zero-travel does not reapply or normalize a measured pose",
+    "Actual requested/control/readback J/O/B/F and proper metrics logged on every moved human interval; failures stop, no retry",
+    "Additional actual arrival J/O/B/F proper-frame log/gate before paused planning; original restoration tolerance unchanged"
+  ],
+  "tests": {
+    "new_methods": 3,
+    "result": "PASS",
+    "scope": [
+      "Exact SDK formula/ground and control-only normalization with actual malformed matrix rejection",
+      "Gross/nonfinite/zero/reflection source controls rejected before application",
+      "Route budget/gait invocation and robot delegation preserved; deliberately bad actual native readback rejects without a second gait/apply"
+    ],
+    "old_tests_repeated": false,
+    "native39_AST": "PASS source2+test static grammar only"
+  },
+  "unchanged_components": [
+    "R11 single SDK allowedjointseed +held3marker FK80 and .008m/2deg/5deg/facing/feet thresholds",
+    "Pack5/Finish2 +finger/gaze/AIR/LOWER semantics",
+    "Staged work/wait/input layout and actual clearance/prefetch workflow"
+  ],
+  "component_evidence_policy": "Prior R11 geometry/hand/held placement may be cited only as UNCHANGED_COMPONENT with explicit delta review; R12 new walking is unvalidated until fresh actual full readback. No current probe PASS transfer.",
+  "execution": {
+    "SSH": 0,
+    "SDK": 0,
+    "Env": 0,
+    "model": 0,
+    "seed_reservation": 0
+  },
+  "pending": "ROOT exact delta source review; actual Native3.9 math-only control construction/readback proof; separate source12/full106040004 prospective and group lease. No automatic launch."
+}

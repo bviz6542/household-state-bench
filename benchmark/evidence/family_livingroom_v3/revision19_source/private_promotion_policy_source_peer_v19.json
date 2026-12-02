@@ -1,0 +1,239 @@
+{
+  "status": "SOURCE_PEER_PASS",
+  "scope": "R19_PRIVATE05_QUEUED_BAG_FIRST_SOURCE_ONLY",
+  "findings": [],
+  "author_readiness": {
+    "path": "build/family_livingroom_r19/private_promotion_policy_author_readiness_v19.json",
+    "sha256": "0f4430f83f7de66c2b2932c139d3db1cad41c958120189cf4426ccefa2d81931"
+  },
+  "source_map": {
+    "path": "build/family_livingroom_r19/private_policy_source_map_v19.json",
+    "sha256": "72cea4d976fee9f45a6f7efe4459d5b5e3f9c124c6be7aec04a5fb2e4b4ee46b"
+  },
+  "source_sha256": {
+    "src/household_state_bench/family_livingroom_workflow.py": "abb79854acf8acb67a1b5811f37bf14a9b28c8852d92ce4a5a71b7ebe8049109",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a",
+    "scripts/run_family_livingroom_reference.py": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+    "src/household_state_bench/native_family_livingroom.py": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+    "src/household_state_bench/native_family_livingroom_putdown.py": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+    "src/household_state_bench/native_family_reference.py": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0",
+    "src/household_state_bench/family_livingroom_inputs.py": "38dc3e6da24409d346a0b37ff73c5c31847f894c9aa65e36fc44f1329654bf6c",
+    "scripts/prepare_family_livingroom_protocol.py": "69eef46a2210cf6a51cb1d537e9fad67db8684e9f930a7d13c82bc5f321a37c4",
+    "benchmark/scenarios/family_travel_livingroom_v3/inference_protocol.json": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/inference_protocol.json": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935",
+    "src/household_state_bench/family_workflow.py": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7"
+  },
+  "test_source_sha256": {
+    "tests/test_family_livingroom_workflow.py": "316b8321e622de8ddefca2004346267f58658def59a02e8ea6f22054ed065c1f"
+  },
+  "runtime_source_files": [
+    {
+      "path": "benchmark/definitions/private_tasks.json",
+      "sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "bytes": 260730
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "01d14056e26bc84360bf38cde3abd02e276c7f3e1ea1f1f3ee59b6fbe081a6bb",
+      "bytes": 27076
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "84351f75e701686806c4690528f755523ffe906e76de30ae01f9a35cd45c2ec9",
+      "bytes": 29727
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935",
+      "bytes": 6893
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "8d9679fe909530893e645345bf5bc206416d3c717ae7c7721742ea03c53c99f0",
+      "bytes": 25673
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "sha256": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a",
+      "bytes": 5968
+    },
+    {
+      "path": "benchmark/visualization/chair_visual_seat_anchor.json",
+      "sha256": "82630a3ddae021e0d6bf12e169baa3aec25a05ec03d64cdfe5bb76d7367ec42c",
+      "bytes": 14195
+    },
+    {
+      "path": "scripts/prepare_family_livingroom_protocol.py",
+      "sha256": "69eef46a2210cf6a51cb1d537e9fad67db8684e9f930a7d13c82bc5f321a37c4",
+      "bytes": 6217
+    },
+    {
+      "path": "scripts/run_family_livingroom_reference.py",
+      "sha256": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+      "bytes": 15867
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "bytes": 109
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "01d14056e26bc84360bf38cde3abd02e276c7f3e1ea1f1f3ee59b6fbe081a6bb",
+      "bytes": 27076
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "84351f75e701686806c4690528f755523ffe906e76de30ae01f9a35cd45c2ec9",
+      "bytes": 29727
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "343f50bbaa114bd1bc6a02da5f3f8d7469d06ad164cd34fb0828dbd606fb2935",
+      "bytes": 6893
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "8d9679fe909530893e645345bf5bc206416d3c717ae7c7721742ea03c53c99f0",
+      "bytes": 25673
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "sha256": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a",
+      "bytes": 5968
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_config.py",
+      "sha256": "f4d3a5f4165d380052861c482848ba7142d525a0e8187a1fe2ba6b50db765c40",
+      "bytes": 1593
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_hand.py",
+      "sha256": "61cce2c64ba942ee58aa90d74281e9417654f726d17deec687c71033f712418a",
+      "bytes": 6690
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_inputs.py",
+      "sha256": "38dc3e6da24409d346a0b37ff73c5c31847f894c9aa65e36fc44f1329654bf6c",
+      "bytes": 7393
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_motion.py",
+      "sha256": "6058c24a5edabe923c118b1445b1388baea7a57440249d0de1332fce7a7b1f49",
+      "bytes": 5801
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_workflow.py",
+      "sha256": "abb79854acf8acb67a1b5811f37bf14a9b28c8852d92ce4a5a71b7ebe8049109",
+      "bytes": 37941
+    },
+    {
+      "path": "src/household_state_bench/family_navigation.py",
+      "sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+      "bytes": 4868
+    },
+    {
+      "path": "src/household_state_bench/family_qwen_policy.py",
+      "sha256": "ac918081440952b121f78a65f317042a3c208a30e0dfe2a0bbd3d86cf6d064b6",
+      "bytes": 9867
+    },
+    {
+      "path": "src/household_state_bench/family_visualization.py",
+      "sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+      "bytes": 39383
+    },
+    {
+      "path": "src/household_state_bench/family_workflow.py",
+      "sha256": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7",
+      "bytes": 18389
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom.py",
+      "sha256": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+      "bytes": 115754
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom_putdown.py",
+      "sha256": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+      "bytes": 47498
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom_visual.py",
+      "sha256": "c1714607569357ce2dcbeb071ee47c06f75ed18a78bbfb79336eb13941d74ee7",
+      "bytes": 21364
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "bytes": 26048
+    },
+    {
+      "path": "src/household_state_bench/native_family_reference.py",
+      "sha256": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0",
+      "bytes": 35991
+    },
+    {
+      "path": "src/household_state_bench/native_family_world.py",
+      "sha256": "004e000639bcbfda879d853da4dd480b75d365bc931afba48d03de0fe81cdf9b",
+      "bytes": 20702
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "bytes": 13374
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "bytes": 19659
+    }
+  ],
+  "independent_checks": {
+    "runtime_rows": 32,
+    "actual_source_delta_vs_R18": [
+      "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "src/household_state_bench/family_livingroom_workflow.py"
+    ],
+    "changed_methods": [
+      "private_next_step"
+    ],
+    "other_method_AST_exact": true,
+    "original01_02_03_04_behavior_AST_exact_after_removing05_only": true,
+    "ALL4waiting_promotion_deferred": true,
+    "ALL4source_to_active_when_currentwaiting_reserved_or_occupied_deferred": true,
+    "waiting_reservation_not_mislabeled_physical_occupancy": true,
+    "source_to_waiting_and_noqueue_source_to_work_not_filtered": true,
+    "enabled_human_choices_and_direct_claims_unchanged": true,
+    "native_preconditions_ACKs_and_robotreference_unchanged": true,
+    "robot_private_priority_reads": 0,
+    "public_static_grammar_count": 33,
+    "public_input_feedback_camera_bytes_unchanged": true,
+    "legacy_global_catalog_bytes_unchanged": true,
+    "original4_private_catalog_rows_and_otherkeys_exact": true,
+    "packaged_private_bytes_equal": true,
+    "BODY4_and_lowlevel11_byte_exact": true
+  },
+  "feasibility": "A coherent NEW private queue-respecting role preference: all waiting promotions remain deferred to robot as in04; only05 also avoids selecting a fresh source bag for work while a current waiting reservation/occupant exists. Other current help is selected before WAIT. No capability, directclaim or native precondition is changed.",
+  "component_reuse": "BODY4 and lowlevel11 match R17/R18 byteexact, so ROOT may scope-link the existing R17 actual low-putdown proof/PC/RGB/exit. It proves only unchanged component behavior, not a new05 episode or all human transport branches.",
+  "limitations": [
+    "05 is a NEW condition selected after preserved04 full18 failure, not physics/IK repair, efficiency gain, causal comparison, optimal GT or human-alone completion promise.",
+    "Known human waiting pickup and a source-to-active body-cap rejection remain unresolved under the same gates; global native_ready remains false. Keep old04/source18/seed012/error raw unchanged.",
+    "Waiting queue includes current reservation and released occupancy. This is private scheduling state, not an added claim that a reserved bag is physically on the table.",
+    "If a future model causes a different unsupported human/native branch, preserve RuntimeERROR distinctly; a reference05 success cannot validate every33-action/actor combination or silently become model-policy failure.",
+    "Actual new05 full4bag currentterminal, bothactor carries, ownership/support/handsfree/close anduncutRGB remain required. Author two new tests were read only; no contract simulation or oldaudit was repeated."
+  ],
+  "execution": {
+    "author_tests_repeated": 0,
+    "new_behavior_simulations": 0,
+    "SDK": 0,
+    "Env": 0,
+    "native": 0,
+    "SSH": 0,
+    "model": 0,
+    "source_edits": 0,
+    "seed_reservation": 0,
+    "freeze": 0
+  }
+}

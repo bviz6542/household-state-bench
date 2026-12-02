@@ -1,0 +1,195 @@
+{
+  "schema": "family_livingroom_r7_core_author_readiness_v2",
+  "status": "CPU_AUTHOR_READY_V2_PENDING_ROOT_INDEPENDENT_REVIEW",
+  "created_utc": "2026-12-01T16:05:07.195109+00:00",
+  "owner": "benchmark_core",
+  "base_commit": "8ad59d7",
+  "source_files": [
+    {
+      "path": "src/household_state_bench/family_livingroom_config.py",
+      "sha256": "9a61399a248c189bb609e7ae1a50f83d554ff90fc63dbef652e451e9f1bae659",
+      "size_bytes": 1409
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_workflow.py",
+      "sha256": "c251167f347dce9290d2a787343c690cfebd41664f38c8f84a55b63a2b4652e2",
+      "size_bytes": 28512
+    },
+    {
+      "path": "tests/test_family_livingroom_workflow.py",
+      "sha256": "b0ad30f4ca837d347959d507bee5f3781ccfb21cfe1271fa10746346e946caae",
+      "size_bytes": 19556
+    },
+    {
+      "path": "scripts/run_family_livingroom_reference.py",
+      "sha256": "a637864e79b9e402204bdfab8bff04aca42b07c1c7248fa27df9b66ddcd7776c",
+      "size_bytes": 9971
+    },
+    {
+      "path": "tests/test_family_livingroom_launcher.py",
+      "sha256": "d78a2082a2e216138efb382bc796c2410d9f0b50c20eda1af7f0f2e090db3931",
+      "size_bytes": 5168
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "29312d5b12bfce4d07ba997108c845abfc3d787bd2809b45fc67d7bf895e1d07",
+      "size_bytes": 22720
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "b690efd21033f6368a25846a17326d3d392b3bca022dca691a2085d5bc6286c0",
+      "size_bytes": 18744
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "c760df17ad3af407694f2e73387817ae8d391d8564718fdde77d2c3e5596065f",
+      "size_bytes": 12115
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "29312d5b12bfce4d07ba997108c845abfc3d787bd2809b45fc67d7bf895e1d07",
+      "size_bytes": 22720
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "b690efd21033f6368a25846a17326d3d392b3bca022dca691a2085d5bc6286c0",
+      "size_bytes": 18744
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "c760df17ad3af407694f2e73387817ae8d391d8564718fdde77d2c3e5596065f",
+      "size_bytes": 12115
+    }
+  ],
+  "timing_profile": {
+    "profile": "family_livingroom_v3_r7_visible_5s",
+    "pack_seconds": 5.0,
+    "pack_visible_hold_seconds": 4.2,
+    "pack_lower_seconds": 0.8,
+    "finish_seconds": 2.0,
+    "transport_putdown_seconds": 0.6
+  },
+  "cpu_results": {
+    "baseline18_tests": {
+      "current_target_tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "logs": [
+        {
+          "path": "build\\family_livingroom_v3\\r7_core_workflow_tests.log",
+          "sha256": "ceeb14a6682dfd1481743efdebbc83ee3f729046ebc0d95646eece4471cd5509",
+          "tests": 13,
+          "status": "PASS"
+        },
+        {
+          "path": "build\\family_livingroom_v3\\r7_core_launcher_tests.log",
+          "sha256": "70222fd7b0eeed271f435b90cbf812ac4ac5446218832a3392664203dfe3e45e",
+          "tests": 5,
+          "status": "PASS"
+        }
+      ],
+      "native_or_SDK_calls": 0
+    },
+    "successor_targeted_tests": 1,
+    "successor_targeted_status": "PASS",
+    "successor_log": {
+      "path": "build\\family_livingroom_v3\\r7_core_clock_successor_tests.log",
+      "sha256": "13fb9e0ac41bd95d9dbd373038029ebc751986e3f7fb2ff71f8fa3ba4f33ff40"
+    },
+    "baseline_tests_not_repeated_after_narrow_guard": true
+  },
+  "implemented": [
+    "One authoritative pure timing module: nominalpack5=4.2visible+.8lower, finish2, commontransportputdown.6",
+    "Pure Pack requires actualsameID/gaze/supporthand, ordered independently measured visible andlower phases; lower is notstatic, no skippedvisible or lower-to-visible replay, final lowered endpoint/release before semanticcommit/hide",
+    "Actual native sampling overrun is recorded: new.096clock regression credits4.224visible+.864lower=5.088 total; nominal5 is not5+.8",
+    "Transport ACK requires actualputdownstart after actualgrasp, measuredelapsednow-start>=.6, current support/handempty, claim/slot retained untilfinalACK",
+    "Launcher schemaR7, exactpinnedpuretimingmodule/profile, fullreference or separatelyfrozenexplicitvisual_pose_probe+CLIflag+scope; no modelstartup, native0 inCPUvalidation",
+    "Current definition/layout/checklist and packagedcopies resetnative_readyFalse forchangedmechanics; R6 30s success andfrozenpins preserved onlyashistory"
+  ],
+  "launcher_plan_contract": {
+    "schema": "family_livingroom_reference_prospective_v7",
+    "mode_reference": "scripted_reference",
+    "mode_probe": "visual_pose_probe",
+    "probe_cli_flag": "--visual-pose-probe-only",
+    "probe_execution_scope": "POSE_MOTION_PREREQUISITE_ONLY",
+    "probe_max_native_seconds": "0<max_seconds<=180",
+    "full_reference_max_native_seconds": "68<max_seconds<=1500",
+    "mandatory_config_source": "src/household_state_bench/family_livingroom_config.py",
+    "timing_profile": "exact timing_config() dict",
+    "probe_driver_method": "run_visual_pose_probe",
+    "freeze_and_actual_execution": "ROOT only after independent source/native-probe gates"
+  },
+  "preserved": {
+    "layout_geometry_keys": [
+      "scene_id",
+      "house_scaffold_episode",
+      "offset_convention",
+      "surfaces",
+      "source_placements",
+      "slots",
+      "seat",
+      "entrance_centers_xz_m",
+      "overhead"
+    ],
+    "definition_goal_policy_grammar_keys": [
+      "ultimate_goal",
+      "bags",
+      "inventory",
+      "sub_goals",
+      "roles",
+      "initial_setting",
+      "action_language",
+      "observation_contract",
+      "human_policy_file",
+      "terminal_current_state"
+    ],
+    "all_selected_JSON_fields_deep_equal_to_base": true,
+    "package_pairs_byte_exact": true,
+    "R6_frozen_original_source": "UNMODIFIED",
+    "native_actor_or_asset_source_changes_by_author": 0
+  },
+  "shared_ownership": {
+    "ROOT": [
+      "public neutral prompt/inference protocol/builder/inputtests",
+      "independent review of these core files",
+      "fresh prospectiveplan/seed/resource/deployment/native model execution"
+    ],
+    "runtime_agent": [
+      "native runtime/helper/motiontests/sourceclosure additions",
+      "12fixtureallbagvisualprobe",
+      "phase and.6putdown evidence adapters"
+    ]
+  },
+  "remaining": [
+    "ROOT independent core/duration/launcher review; author does not self-approve",
+    "Native R7 pose/motion source mustmatchnewphase evidence andconfig; noR6native success transfers",
+    "ROOT mustfinishR7publicprotocol andpackagedprotocol update; inputmodels stillunrun",
+    "Actualall12geometry/motionprobe+visualQA and fullreference validation pending; no modelrun/force/contact/cloth claim"
+  ],
+  "actual_actions": {
+    "native": 0,
+    "SDK": 0,
+    "SSH": 0,
+    "model_calls": 0,
+    "seed_reservation": 0,
+    "Git_commit": 0,
+    "Git_push": 0
+  },
+  "native_ready": false,
+  "model_evaluated": false,
+  "supersedes_author_readiness": {
+    "path": "build\\family_livingroom_v3\\r7_core_author_readiness.json",
+    "sha256": "8bde22f00155160d805f4f323dfb183acf00d456495d6d034ecbb072a53dd734",
+    "original_preserved": true
+  },
+  "resolved_findings": [
+    {
+      "id": "R7_PHASE_ORDER_NONUNIFORM_CLOCK",
+      "resolution": "Visible phase credits actual whole intervals until threshold crossed; lowering uses independent measured interval, never endclock guess."
+    },
+    {
+      "id": "R7_EXTRA_VISIBLE_AFTER_MINIMUM",
+      "resolution": "If verifiedvisible already>=4.2, nextinterval mustLOWER. Firstthresholdcrossingovershoot allowed. New.096regression rejects additionalVISIBLEat4.224 with unchangedstate then accepts actualLOWERING. No5s hold plus.8lower misconfiguration."
+    }
+  ]
+}

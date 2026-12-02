@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "status": "EVIDENCE_CONSISTENT_CURRENT_TERMINAL_CLOSED",
+  "scope": "NEW full R8 scripted reference only, one private policy/seed. No repeated CRC/decode/prior raw audits/tests/SDK/SSH/native/model.",
+  "receipt_reused": {
+    "path": "artifacts/family_livingroom_reference08/PC_verification_v1.json",
+    "sha256": "a692fe0904600e2375f266b44359555f5f8c82dbf48a9c6a62145ef33473db3d",
+    "archive_sha256": "af7be8e7fb4f963e55d69cbd5de75d70203a3c6602abaaddd9130ca659653fcc",
+    "archive_bytes": 129251934,
+    "files": 229,
+    "full_CPU_decode_frames": 3181
+  },
+  "selected_raw_sha256": {
+    "control/prospective_reference_v8.json": "813e66458d08b27931a35e12d9102b9b3967eb973b1dd0cdf3453b229cc46e51",
+    "episode/result.json": "eb9f95b567c4e8fe3fc99170028da7464a528c3828ca040213294fef9a2a76aa",
+    "episode/terminal_native_audit.json": "7994b0908311b9b735f9cd5ab568fcb0b6bd1dc84afe91ba3c60e7e72433f53e",
+    "episode/events.json": "983146cca7bce26d5ec30a003f8e86d891d5fadece8da1d53de3129bbc7b0e42",
+    "episode/private_actual_sequence.json": "3143f03ebac1b6c798bafdccffc4495ecbaea553910a2d95968f01cadf6ba631",
+    "episode/static_hold_measurements.jsonl": "2bdf72ec4ef57a4576fe7c971f4ac7ee3c8a403fd58ddbbe19787630467b9be0",
+    "episode/seated_pack_start_measurements.jsonl": "effc846a0e83f6aef66969b426f623f28ef6e476a934e9f1c1c6fa4fe1a5e666",
+    "episode/transport_putdown_measurements.jsonl": "e829f199d2b03908808c574ce483d5b5365e48b4dcded5b6af1693a4f3c8075c",
+    "episode/owned_cleanup.json": "cf146e27ec5d66e5f914eb83b183246b8b51b94e6a538ae5b5247c69f8f1ec61",
+    "control/owned_exit_reference08_v1.json": "c2e3f22ac688ac6f38e4c904fed98cf906e9b8f6f175c75700f2967ca1c0a490"
+  },
+  "source_and_prior_probe": {
+    "plan_sha256": "813e66458d08b27931a35e12d9102b9b3967eb973b1dd0cdf3453b229cc46e51",
+    "frozen_plan_files": 30,
+    "loaded_runtime_snapshot_rows": 26,
+    "mismatches": [],
+    "runtime_sha256": "dc4743370c51277aaecfa7df68419fdf2f2a109a3c99c312131f43e801b419fd",
+    "helper_sha256": "a9f6f56ab6e0db036f7562f8325f80ec32117f976b5e83f3f924dfc9ba069f94",
+    "exact_same_source_map_as_probe08": true,
+    "prior_audited_probe_note_path": ".worktrees/family-living-room-flow/build/family_livingroom_r7/actual_probe08_consistency_v1.json",
+    "prior_note_sha256": "fb8ed7b7ea031f68796c00f9f0f9ee6ce244caca652045eefeea5245769369ee",
+    "prior_status": "EVIDENCE_CONSISTENT_VISUAL_PREREQUISITE_PASS",
+    "prior_actual_records_not_reaudited": true
+  },
+  "actual": {
+    "pid": 611887,
+    "seed_consumed": 106020002,
+    "private_policy": "private_priority_01",
+    "Env_initializations": 1,
+    "tick": 3180,
+    "native_elapsed_s": 318.0000000000075,
+    "frames": 3181,
+    "controller": "scripted_reference",
+    "model_calls": 0,
+    "result_status_preserved": "CURRENT_TERMINAL_PENDING_OWNED_CLOSE"
+  },
+  "work_verified": {
+    "seated_same_ID_attachment_ACKs": 12,
+    "correct_membership_commit_then_hide": 12,
+    "accepted_hold_measurements": 696,
+    "phase_samples": {
+      "VISIBLE_HOLD": 516,
+      "LOWERING": 96,
+      "FINISH_STATIC": 84
+    },
+    "pack_intervals": 12,
+    "pack_elapsed_range_s": [
+      4.999999999999716,
+      5.000000000000426
+    ],
+    "pack_phase_requirements_s": [
+      4.2,
+      0.8
+    ],
+    "finish_intervals": 4,
+    "finish_elapsed_range_s": [
+      1.9999999999998863,
+      2.0000000000001705
+    ],
+    "time_comparison_epsilon_s": 1e-09,
+    "current_gaze_brace_body_ownership_bag_gates": true,
+    "lowering_labeled_nonstatic": true,
+    "released_kinematic_putdowns": 30,
+    "putdown_measurements": 180,
+    "putdown_elapsed_range_s": [
+      0.5999999999999659,
+      0.6000000000000512
+    ],
+    "putdown_current_native_endpoint_release_support_ACK": true
+  },
+  "current_terminal": {
+    "complete": true,
+    "exact_semantic_membership": {
+      "backpack": true,
+      "suitcase": true,
+      "lunch_cooler": true,
+      "toiletry_bag": true
+    },
+    "entrance_released_supported_bags": 4,
+    "bag_pair_overlaps": [],
+    "native_hands_empty": true,
+    "source_native_IDs_preserved": true,
+    "live_native_object_ids": {
+      "backpack": 373,
+      "reading_book": 374,
+      "crayons": 375,
+      "handheld_game": 376,
+      "suitcase": 377,
+      "hat": 378,
+      "hand_towel": 379,
+      "sneaker": 380,
+      "lunch_cooler": 381,
+      "snack_cup": 382,
+      "chocolate_bar": 383,
+      "raisin_chocolate": 384,
+      "toiletry_bag": 385,
+      "conditioner_tube": 386,
+      "boxed_cleanser": 387,
+      "boxed_moisturizer": 388
+    },
+    "empty_slots": true,
+    "pending_jobs": 0
+  },
+  "public_inputs": {
+    "sets": 18,
+    "breakdown": "initial1 + PackItem12 + FinishBag4 + final1",
+    "same_tick_raw_views_each": 3,
+    "selected_model_views_each": 3,
+    "one_static_public_prompt_sha256": "74e1146d6f776dc68ecd456353d5f44002fd946995cb088e8d16c0b87133e261",
+    "static_actions": 33,
+    "selected_private_policy_exposed": false,
+    "future_or_viewer_GT_flags": false,
+    "model_requests": 0,
+    "verification_scope": "Metadata time/paths/hash links and exact static prompt bytes. Previously verified image SHA receipt reused; not an independent full-video occlusion/optical-gaze inspection."
+  },
+  "observed_completed_transports": {
+    "human": {
+      "SupplyBag": 0,
+      "SupplyItem": 13,
+      "ReturnItem": 4,
+      "DeliverBag": 0
+    },
+    "robot": {
+      "SupplyBag": 4,
+      "SupplyItem": 4,
+      "ReturnItem": 1,
+      "DeliverBag": 4
+    }
+  },
+  "owned_close": {
+    "owned_pid_absent": true,
+    "Env_closed": true,
+    "environment_close_error": null,
+    "signals_to_other_processes": 0
+  },
+  "limits": [
+    "Complete current terminal plus later owned-close evidence verified; original result status CURRENT_TERMINAL_PENDING_OWNED_CLOSE/native_ready=false is preserved, not rewritten.",
+    "This is a scripted native reference, not Qwen27B inference, learned improvement, generalization or efficiency comparison. Timing/visual semantics changed from earlier versions.",
+    "PackStart source-to-hand attachment, closed-bag membership, face-forward/brace proxies, released putdown and sit/stand remain authored kinematic/semantic abstractions, not force/cloth/interior/optical-gaze/continuous physical transfer proof.",
+    "Prior all12 probe/RGB evidence is linked, not repeated or substituted for this new full-task evidence. All historical failed seeds/raw remain preserved."
+  ],
+  "findings": []
+}

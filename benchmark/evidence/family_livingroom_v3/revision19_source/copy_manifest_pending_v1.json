@@ -1,0 +1,131 @@
+{
+  "status": "AUTHOR_PENDING_ACTUAL_R19_CLOSURE_NO_OUTCOME_ASSERTED",
+  "source_commit": "579931c49f015c86b6d8852745e2f62a9ee2ead9",
+  "scenario": "family_travel_livingroom_v3",
+  "private_policy": "private_priority_05",
+  "condition_selected_after_preserved_private01_and04_failures": true,
+  "global_native_ready": false,
+  "new_full_reference_success_claimed": false,
+  "model_result_claimed": false,
+  "learning": false,
+  "ROOT_launch_context": {
+    "pid": 946156,
+    "seed": 106040013,
+    "start_unix": 1796166387.8141553,
+    "plan_sha256": "180bde64c444fb3914cdcf690a20080d351bc785c308f99f550655c0dca4fa19",
+    "scope": "ROOT actualstart notification; no currentPID/outcome requery bydocauthor."
+  },
+  "R19_outcome": "PENDING_UNTIL_ROOT_CLOSED_RAW_AND_INDEPENDENT_EVIDENCE",
+  "division_scope": "05 retains04 allwaitingpromotionsdeferRobot, and uniformlyprefersnottohumanSupplyBag intoactivework whilecurrentwaiting reservation/occupant exists. Enabled/directclaims andsource-to-waiting remain.",
+  "known_limit": "Knownhumanwaitingpickup andsource-to-work body-cap failures preserved. Notphysicsrepair/all33native-ready/optimalGT/causalorefficiencyclaim.",
+  "closed_R18": {
+    "status": "ERROR",
+    "tick": 2128,
+    "native_seconds": 212.80000000000737,
+    "frames": 2129,
+    "committed_packs": 6,
+    "completed_delivered_bags": [
+      "backpack",
+      "toiletry_bag"
+    ],
+    "last_failure": "HumanLunch source\u2192activework plannedrootXZ.562142258m >unchanged.45mcap before7Dfit.",
+    "model_calls": 0
+  },
+  "unchanged_scope": "R17body4/lowlevel11/public33/geometry/poses/timings/limits exactunchanged; R17onepose reusedfunctionscopeonly, no newshort/fullsuccess transfer.",
+  "copies": [
+    {
+      "path": "private_promotion_policy_author_readiness_v19.json",
+      "sha256": "0f4430f83f7de66c2b2932c139d3db1cad41c958120189cf4426ccefa2d81931",
+      "bytes": 4338,
+      "original_reference": "build/family_livingroom_r19/private_promotion_policy_author_readiness_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "private_promotion_policy_source_peer_v19.json",
+      "sha256": "daca295a59ced6b742061e40685c2aaab5ce2670180304f662c2fd05036805c4",
+      "bytes": 11909,
+      "original_reference": "build/family_livingroom_r19/private_promotion_policy_source_peer_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "private_promotion_policy_root_review_v19.json",
+      "sha256": "0187325db563efd06f875093f2b4c5cd3a2f6f225c058518223396129db7b4c3",
+      "bytes": 5634,
+      "original_reference": "build/family_livingroom_r19/private_promotion_policy_root_review_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "private_policy_source_map_v19.json",
+      "sha256": "72cea4d976fee9f45a6f7efe4459d5b5e3f9c124c6be7aec04a5fb2e4b4ee46b",
+      "bytes": 8697,
+      "original_reference": "build/family_livingroom_r19/private_policy_source_map_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "operator_author_readiness_v19_v2.json",
+      "sha256": "422f888c993860639d69b3ea42ca8e71dd8cfd6e23a5541531bbd193d14bc69c",
+      "bytes": 3951,
+      "original_reference": "build/family_livingroom_r19/operator_author_readiness_v19_v2.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "operator_source_peer_v19.json",
+      "sha256": "2e12d273b214fd2a73ea4f9961acf1dabfe9709bfa9968d47419be9905b5ff7f",
+      "bytes": 5550,
+      "original_reference": "build/family_livingroom_r19/operator_source_peer_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "root_operator_review_v19.json",
+      "sha256": "391849320b6c30001ddf6e81ee8a0c1bc5187b067341bd0ab486febb3234377e",
+      "bytes": 1930,
+      "original_reference": "build/family_livingroom_r19/root_operator_review_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/actual_reference18_consistency_v1.json",
+      "sha256": "c4cb0c98864f56efacbfdf0252baa1bb5c5968989cc565d981a60dc9485d6a21",
+      "bytes": 7917,
+      "original_reference": "build/r18/actual_reference18_consistency_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/reference18_PC_verification_v1.json",
+      "sha256": "03f327aac99912aab375c6d434dbd4bb87858a6ab7d48b0a55b3fadf345b299e",
+      "bytes": 460,
+      "original_reference": "HRI/artifacts/family_livingroom_reference18/PC_verification_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/actual_reference18_receipt_v1.json",
+      "sha256": "c02eeacdf71f96bb9f3fce3e828f1321caa920dc674b19d3633a42eeec815ad1",
+      "bytes": 323,
+      "original_reference": "HRI/artifacts/family_livingroom_reference18/actual_reference18_receipt_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/reference18_result.json",
+      "sha256": "1e389839edb2c81374c518b1c8fb8022118cf16a5938194c41312ce83d875e57",
+      "bytes": 2594,
+      "original_reference": "HRI/artifacts/flr18f/episode/result.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/owned_exit_reference18_v1.json",
+      "sha256": "943f0a4a4ac916d13adb2789779a5bb21678b20d06b149377fc442fa52c5a857",
+      "bytes": 513,
+      "original_reference": "HRI/artifacts/flr18f/control/owned_exit_reference18_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    }
+  ],
+  "source32_unchanged_by_this_update": true,
+  "execution": {
+    "tests": 0,
+    "native": 0,
+    "SDK": 0,
+    "SSH": 0,
+    "model": 0,
+    "extractor_or_audit_repeated": 0
+  },
+  "pending": "Finalize docs/currentoutcome only afterROOT closes actualR19 andprovidesraw/PC/independent note. No runtime/checklist/package edits."
+}

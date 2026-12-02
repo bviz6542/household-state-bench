@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "template_id": "household_task_authoring_checklist_v1",
+  "task_id": "workspace_relocation_v4",
+  "task_version": "4",
+  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "allowed_stages": [
+    "DEFINITION_ONLY",
+    "CPU_CONTRACT_TESTED",
+    "NATIVE_LAYOUT_VALIDATED",
+    "NATIVE_REFERENCE_VALIDATED",
+    "MODEL_EVALUATED"
+  ],
+  "native_ready": false,
+  "allowed_check_statuses": [
+    "PENDING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
+  "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Primary reference / declared kinematic and semantic scope only. Other native allocations and real contact-force/OS validation are not claimed."
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [
+        "benchmark/evidence/workspace_seated_v4i/manifest.json"
+      ],
+      "note": "Public protocol authored; V4 Qwen execution0."
+    }
+  ],
+  "evidence_scope": "One primary allocation fully completed; other native allocations/policies pending. No model evaluation.",
+  "primary_reference_ready": true
+}

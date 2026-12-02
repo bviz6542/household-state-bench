@@ -77,6 +77,17 @@
       "current_saved_input_diagnostic_evidence": "benchmark/evidence/workspace_feedback_diagnostic_v17/manifest.json",
       "current_reference_and_model_report": "docs/workspace_reference_v15.md",
       "current_saved_input_diagnostic_report": "docs/workspace_feedback_diagnostic_v17.md"
+    },
+    {
+      "scenario_id": "workspace_relocation_v4",
+      "authoritative_definition": "workspace_relocation_v4/definition.json",
+      "case_id": null,
+      "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
+      "native_ready": false,
+      "preserved_previous_scenario": "workspace_relocation_v2",
+      "evidence_scope": "User-corrected seated save/dock/resume task. One65.432native-second scripted reference with5actual transports and3workACKs complete; model0, other native allocations pending. Not a speedgain comparison with V2.",
+      "current_reference_evidence": "benchmark/evidence/workspace_seated_v4i/manifest.json",
+      "current_reference_report": "docs/workspace_seated_v4.md"
     }
   ],
   "additional_scenario_scope": "These explicit versioned workflows preserve their own goals. Historical9503/9504/9505 are not silently reassigned; see task-specific scripts/docs. No completed model benchmark is claimed."

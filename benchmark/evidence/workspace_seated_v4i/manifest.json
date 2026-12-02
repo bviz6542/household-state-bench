@@ -1,0 +1,189 @@
+{
+  "schema": "workspace_seated_v4_primary_evidence",
+  "stage": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
+  "native_ready": false,
+  "primary_reference_success": true,
+  "native_seconds": 65.43199999999597,
+  "native_tick": 3926,
+  "video_frames": 3947,
+  "model_calls": 0,
+  "training_steps": 0,
+  "independent_peer_review": false,
+  "PC_verification": {
+    "path": "PC_verification.json",
+    "sha256": "0a25d5a03e1264f7964edf56616f90a374184bcc28e8143cbc8df5c6a1a34886"
+  },
+  "archive_sha256": "cfb2f7449d58c76efd807a1badc2c5590790fc4bb577536d841145254038984d",
+  "archive_bytes": 142857161,
+  "payload_files": 1303,
+  "video": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\wsv4i\\runs\\i\\episode\\workspace_reference.mp4",
+  "video_sha256": "b98e41dc99d704613320701565cdcc8161129dffad1869b0336051f049b47293",
+  "executed_source": [
+    {
+      "path": "src/household_state_bench/workspace_seated_v4.py",
+      "published_sha256": "f4c512f12aaa1081f7e1dfb33c19f980b227dc33f3fc0c149dd2857fb5821da4",
+      "executed_sha256": "cc0d0d03a765ca8f4fc4d5d50abf12399113505c63bc7d4bcba66fc357ade4c4",
+      "AST_equal": true
+    },
+    {
+      "path": "src/household_state_bench/workspace_seated_flow_v4.py",
+      "published_sha256": "9ab7a57a2c219c6b94171b717067a6144cd1a191af9598841ab368df627783cd",
+      "executed_sha256": "9ab7a57a2c219c6b94171b717067a6144cd1a191af9598841ab368df627783cd",
+      "AST_equal": true
+    },
+    {
+      "path": "src/household_state_bench/workspace_seated_state_v4.py",
+      "published_sha256": "7089c4b6497e899b0214af324b21065fb2387d45c19b540ed30d545229ffdc07",
+      "executed_sha256": "7089c4b6497e899b0214af324b21065fb2387d45c19b540ed30d545229ffdc07",
+      "AST_equal": true
+    },
+    {
+      "path": "src/household_state_bench/workspace_seated_transport_v4.py",
+      "published_sha256": "e8375f84256ec274ae5284902ffc0bfb80072bdd162fadc0a0ff93960ea721d6",
+      "executed_sha256": "e8375f84256ec274ae5284902ffc0bfb80072bdd162fadc0a0ff93960ea721d6",
+      "AST_equal": true
+    },
+    {
+      "path": "scripts/run_workspace_seated_v4.py",
+      "published_sha256": "33e7f6132c8ae10dbbbc381a4f864417fb8c8a2e43b804998c98a5bdf39ce625",
+      "executed_sha256": "33e7f6132c8ae10dbbbc381a4f864417fb8c8a2e43b804998c98a5bdf39ce625",
+      "AST_equal": true
+    },
+    {
+      "path": "scripts/launch_workspace_seated_v4.py",
+      "published_sha256": "13aedccdb0fd4c9daaf6477b990d048fca350ea7f6b78e4e5d44253faac9e5d9",
+      "executed_sha256": "13aedccdb0fd4c9daaf6477b990d048fca350ea7f6b78e4e5d44253faac9e5d9",
+      "AST_equal": true
+    }
+  ],
+  "executed_profile_SHA": "5a4f0dfe245993deb629a242378fb5b28592e15792a73fe3aa11a387abb196a8",
+  "plan_SHA": "912f0d5f2e26e670e9ea21cd456c0100915e85e402cdbf58c94a9b18625fc3cd",
+  "selected_frames": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_seated_v4_review\\frame_01.png",
+      "sha256": "44b135b0c1732f5344a62fd15a7f3daed668a659ddafd18173cb82127d9fc4ca"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_seated_v4_review\\frame_02.png",
+      "sha256": "e5222ebc60b1275fc12ad5aa6c5ec7cc11b6855385a8ca07fd227c51cc9975a8"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_seated_v4_review\\frame_03.png",
+      "sha256": "35d19f4095a14d45aca77908ef6202995b08076ea02c9da0d02967f209ec013d"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_seated_v4_review\\frame_04.png",
+      "sha256": "56a416d647d66c35e7975c6f9ad56ba2209fcb251f506a326ec434c466a5ade5"
+    }
+  ],
+  "actual_native_timeline": {
+    "work": [
+      {
+        "kind": "save_session",
+        "native_seconds": 4.000000000000003,
+        "qualified_seconds": 3.000000000000002
+      },
+      {
+        "kind": "connect_dock",
+        "native_seconds": 28.94399999999878,
+        "qualified_seconds": 3.9999999999996305
+      },
+      {
+        "kind": "resume_work",
+        "native_seconds": 65.41599999999596,
+        "qualified_seconds": 11.999999999999439
+      }
+    ],
+    "releases": [
+      {
+        "actor": "robot",
+        "item": "usb_dock",
+        "native_seconds": 14.279999999999983
+      },
+      {
+        "actor": "human",
+        "item": "laptop",
+        "native_seconds": 22.175999999999405
+      },
+      {
+        "actor": "robot",
+        "item": "keyboard",
+        "native_seconds": 29.695999999998712
+      },
+      {
+        "actor": "robot",
+        "item": "mouse",
+        "native_seconds": 43.23199999999746
+      },
+      {
+        "actor": "human",
+        "item": "usb_cable",
+        "native_seconds": 50.77599999999676
+      }
+    ]
+  },
+  "raw_frame_retention": "All original rawframes remain on Pro; per-frame SHA/tick/camera metadata preserved in PC snapshot.",
+  "preserved_attempts": [
+    {
+      "tag": "a",
+      "kind": "pose",
+      "seed": 108400000,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4a/outputs/seated_pose_probe_v4a"
+    },
+    {
+      "tag": "b",
+      "kind": "pose",
+      "seed": 108400002,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4b/outputs/seated_pose_probe_v4b"
+    },
+    {
+      "tag": "c",
+      "kind": "pose",
+      "seed": 108400004,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4c/outputs/seated_pose_probe_v4c"
+    },
+    {
+      "tag": "d",
+      "kind": "pose",
+      "seed": 108400006,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4d/outputs/seated_pose_probe_v4d"
+    },
+    {
+      "tag": "e",
+      "kind": "pose",
+      "seed": 108400008,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4e/outputs/seated_pose_probe_v4e"
+    },
+    {
+      "tag": "f",
+      "kind": "reference",
+      "seed": 108400009,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4f/outputs/seated_reference_v4f"
+    },
+    {
+      "tag": "g",
+      "kind": "route",
+      "seed": 108400010,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4g/outputs/seated_route_probe_v4g"
+    },
+    {
+      "tag": "h",
+      "kind": "reference",
+      "seed": 108400011,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4h/outputs/seated_reference_v4h"
+    },
+    {
+      "tag": "i",
+      "kind": "reference",
+      "seed": 108400013,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/workspace-seated-v4i/outputs/seated_reference_v4i"
+    }
+  ],
+  "limits": [
+    "One primary reference, not all native actor/item allocations or human policies",
+    "No V4 Qwen outcome yet",
+    "Authored kinematic/semantic computer work, no OS/electrical/contact-force validation",
+    "Dense bird labels and scene occlusions remain",
+    "ROOT author review, not independent peer audit"
+  ]
+}

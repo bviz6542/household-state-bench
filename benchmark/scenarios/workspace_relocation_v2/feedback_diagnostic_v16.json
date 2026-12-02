@@ -1,0 +1,54 @@
+{
+  "condition": "already_at_requested_destination_feedback_v1",
+  "factor_count": 1,
+  "hypothesis": "Opaque generic transport rejection contributes to repeated requests for objects already delivered.",
+  "intervention": "Only replace existing Transport precondition not met with an authoritative current requested-object already released/stable at requested destination reason; no suggested action.",
+  "baseline": "Preserved closed R15; 53 responses; no baseline rerun.",
+  "new_case": "workspace_qwen_feedback_v16_106060000",
+  "new_seed": 106060000,
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "unchanged": [
+    "same frozen R15 motion/work/layout/assets/guards",
+    "same3images/staticprompt/grammar",
+    "same feedback last8/schema/timing",
+    "greedy192/nooutputrepair/nohardmask",
+    "300native/64choices/WAIT50",
+    "original .2s upper-bound admission reserve"
+  ],
+  "assistance_label": "Tool feedback supplies authoritative native requested-object current-state reason; separate from vision-only baseline.",
+  "not_supplied": [
+    "human future/order/policy",
+    "GT progress/count",
+    "alternative or recommended action"
+  ],
+  "first_generation_gate": "Actual first request must exactly equal preservedR15 first payload; mismatch stops0actualgenerations/no retry.",
+  "pre_intervention_check": "After run compare saved request/native/decision prefix up to first enriched feedback; if earlier divergence, no causal paired-outcome attribution or resample.",
+  "primary_metrics": [
+    "First next action after first enriched feedback repeats same object: yes/no",
+    "Repeated same-object commands among next3 actual choices, number available reported"
+  ],
+  "secondary_metrics": [
+    "Post-release repeated laptop/keyboard requests",
+    "Actual successful own transports and humanworkACK/currentgoals",
+    "Outcome under unchanged budget/admission; no failure completion-time mean"
+  ],
+  "not_claimed": [
+    "generalization",
+    "allVLM performance",
+    "SFT/RL benefit",
+    "visionencoder attribution",
+    "actual300s exhaustion for reserve stop"
+  ],
+  "execution": {
+    "host": "Pro6000",
+    "physical_gpu": 0,
+    "full_lifetime_kernel_flock": true,
+    "max_new_native_episodes": 1,
+    "max_new_model_servers": 1,
+    "teacher": 0,
+    "training": 0,
+    "automatic_retry": false
+  },
+  "review": "ROOT author/source checks and4targetedCPU tests, not independentpeerreview"
+}

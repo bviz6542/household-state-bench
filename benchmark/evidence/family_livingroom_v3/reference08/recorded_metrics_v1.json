@@ -1,0 +1,140 @@
+{
+  "status": "ROOT_RECORDED_NEW_REFERENCE_METRICS",
+  "seed": 106020002,
+  "native_seconds": 318.0,
+  "control_ticks": 3180,
+  "video_frames": 3181,
+  "pack_work_seconds": [
+    4.999999999999893,
+    4.999999999999893,
+    4.999999999999893,
+    5.000000000000313,
+    5.000000000000426,
+    5.000000000000426,
+    5.000000000000426,
+    5.000000000000426,
+    5.000000000000426,
+    4.999999999999716,
+    4.999999999999716,
+    4.999999999999716
+  ],
+  "finish_work_seconds": [
+    1.9999999999999574,
+    2.0000000000001705,
+    2.0000000000001705,
+    1.9999999999998863
+  ],
+  "pack_commits": 12,
+  "finish_commits": 4,
+  "held_work_measurements": 696,
+  "all_hold_measurements_accepted": true,
+  "role_counts": {
+    "human": {
+      "SupplyBag": 0,
+      "SupplyItem": 13,
+      "ReturnItem": 4,
+      "DeliverBag": 0
+    },
+    "robot": {
+      "SupplyBag": 4,
+      "SupplyItem": 4,
+      "ReturnItem": 1,
+      "DeliverBag": 4
+    }
+  },
+  "public_samples": [
+    {
+      "name": "final",
+      "tick": 3180,
+      "native_time_seconds": 318.0000000000075
+    },
+    {
+      "name": "hold_FinishBag_backpack",
+      "tick": 593,
+      "native_time_seconds": 59.29599999999934
+    },
+    {
+      "name": "hold_FinishBag_lunch_cooler",
+      "tick": 1570,
+      "native_time_seconds": 157.00000000000261
+    },
+    {
+      "name": "hold_FinishBag_suitcase",
+      "tick": 2424,
+      "native_time_seconds": 242.4000000000099
+    },
+    {
+      "name": "hold_FinishBag_toiletry_bag",
+      "tick": 3096,
+      "native_time_seconds": 309.600000000008
+    },
+    {
+      "name": "hold_PackItem_boxed_cleanser",
+      "tick": 2996,
+      "native_time_seconds": 299.60000000000855
+    },
+    {
+      "name": "hold_PackItem_boxed_moisturizer",
+      "tick": 2825,
+      "native_time_seconds": 282.49600000000953
+    },
+    {
+      "name": "hold_PackItem_chocolate_bar",
+      "tick": 1470,
+      "native_time_seconds": 147.00000000000176
+    },
+    {
+      "name": "hold_PackItem_conditioner_tube",
+      "tick": 3046,
+      "native_time_seconds": 304.60000000000827
+    },
+    {
+      "name": "hold_PackItem_crayons",
+      "tick": 493,
+      "native_time_seconds": 49.29599999999955
+    },
+    {
+      "name": "hold_PackItem_handheld_game",
+      "tick": 332,
+      "native_time_seconds": 33.199999999999896
+    },
+    {
+      "name": "hold_PackItem_hand_towel",
+      "tick": 2012,
+      "native_time_seconds": 201.20000000000638
+    },
+    {
+      "name": "hold_PackItem_hat",
+      "tick": 2062,
+      "native_time_seconds": 206.2000000000068
+    },
+    {
+      "name": "hold_PackItem_raisin_chocolate",
+      "tick": 1266,
+      "native_time_seconds": 126.60000000000012
+    },
+    {
+      "name": "hold_PackItem_reading_book",
+      "tick": 543,
+      "native_time_seconds": 54.295999999999445
+    },
+    {
+      "name": "hold_PackItem_snack_cup",
+      "tick": 1520,
+      "native_time_seconds": 152.0000000000022
+    },
+    {
+      "name": "hold_PackItem_sneaker",
+      "tick": 2374,
+      "native_time_seconds": 237.40000000000947
+    },
+    {
+      "name": "initial",
+      "tick": 0,
+      "native_time_seconds": 0.0
+    }
+  ],
+  "first_pack_video_time_seconds": 33.2,
+  "model_calls": 0,
+  "training": false
+}

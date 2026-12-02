@@ -1,0 +1,50 @@
+{
+  "schema": "dinner_head_descriptive_analysis_v1",
+  "private_policy": "private_dinner_priority_03",
+  "success": false,
+  "termination": "DECISION_LIMIT",
+  "actual_neural_queries": 64,
+  "action_counts": {
+    "SUPPLY_INGREDIENT tomato_a": 1,
+    "SUPPLY_INGREDIENT tomato_b": 1,
+    "SUPPLY_INGREDIENT potato": 1,
+    "PLACE_SETTING plate_2": 60,
+    "PLACE_SETTING spoon_1": 1
+  },
+  "outcomes": {
+    "SUCCESS": 4,
+    "REJECTED_PRECONDITION": 60
+  },
+  "rejection_details": {
+    "Object is not currently at the declared native macro source": 60
+  },
+  "longest_consecutive_rejections": 60,
+  "human_settings": [
+    "spoon_1"
+  ],
+  "human_washed": [
+    "tomato_b"
+  ],
+  "human_chopped": [],
+  "ingredients_added": [],
+  "meal_ready": false,
+  "meal_served": false,
+  "dining_support": {
+    "plate_1": false,
+    "plate_2": true,
+    "spoon_1": true,
+    "spoon_2": false,
+    "napkin_1": false,
+    "napkin_2": false,
+    "bread_side": false,
+    "meal_pot": false
+  },
+  "native_seconds": 27.799999999999933,
+  "time_is_censored": true,
+  "native_frames": 309,
+  "execution_audit": "PASS",
+  "audit_checks": 10,
+  "generated_tokens": 0,
+  "evaluation_optimizer_steps": 0,
+  "scope": "One authored case, descriptive actual native outcomes; not unique teacher GT, RL or a generalization estimate."
+}

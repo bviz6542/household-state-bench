@@ -1,0 +1,214 @@
+{
+  "schema": "family_livingroom_native_source_independent_review_v4",
+  "status": "PASS_LIMITED_SOURCE_DATA_DELTA",
+  "created_utc": "2026-12-01T14:15:07.313289+00:00",
+  "reviewer": "benchmark_core",
+  "baseline_commit": "527e68c",
+  "successor_commit": "42d7d0fce9c96dbe1cb62eca4018696e2c5885c9",
+  "source_sha256": {
+    "src/household_state_bench/native_family_livingroom.py": "f7d251b5d27560e3b52678f802ddf3b93742b080128012ec765e30adb8d2dccb",
+    "tests/test_family_livingroom_native.py": "a4b61359604cd690507ea60aa7e34c8fdcbc0590afa95a657a9e8a4cca130ba2"
+  },
+  "source_snapshot_row_count": 23,
+  "source_files": [
+    {
+      "path": "scripts/run_family_livingroom_reference.py",
+      "sha256": "e5de8be3c48db507b4a78dc3ea31aaca8fd8d940462b944b18b6e8b73a41e7ff",
+      "size_bytes": 8449
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "size_bytes": 109
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom.py",
+      "sha256": "f7d251b5d27560e3b52678f802ddf3b93742b080128012ec765e30adb8d2dccb",
+      "size_bytes": 49552
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_workflow.py",
+      "sha256": "92ce0da38dae65020e5a8a33c4d0bd8b9c2404736bfa0f7f2a4b006c8e6c9fdf",
+      "size_bytes": 24879
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_inputs.py",
+      "sha256": "38dc3e6da24409d346a0b37ff73c5c31847f894c9aa65e36fc44f1329654bf6c",
+      "size_bytes": 7393
+    },
+    {
+      "path": "src/household_state_bench/native_family_world.py",
+      "sha256": "004e000639bcbfda879d853da4dd480b75d365bc931afba48d03de0fe81cdf9b",
+      "size_bytes": 20702
+    },
+    {
+      "path": "src/household_state_bench/native_family_reference.py",
+      "sha256": "737b320a3e0af189723fe743b67cfaaaf99913e7ebd9240e9bc1d0c16ab09026",
+      "size_bytes": 35865
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "size_bytes": 26048
+    },
+    {
+      "path": "src/household_state_bench/family_workflow.py",
+      "sha256": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7",
+      "size_bytes": 18389
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "size_bytes": 13374
+    },
+    {
+      "path": "src/household_state_bench/family_navigation.py",
+      "sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+      "size_bytes": 4868
+    },
+    {
+      "path": "src/household_state_bench/family_visualization.py",
+      "sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+      "size_bytes": 39383
+    },
+    {
+      "path": "src/household_state_bench/family_qwen_policy.py",
+      "sha256": "ac918081440952b121f78a65f317042a3c208a30e0dfe2a0bbd3d86cf6d064b6",
+      "size_bytes": 9867
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "size_bytes": 19659
+    },
+    {
+      "path": "assets/family_travel_packing_v2.json",
+      "sha256": "1b905e07858b8bb54ff1018d64b382d7a27ddba50ab2e1d1ab1e3a930d2ce67b",
+      "size_bytes": 26844
+    },
+    {
+      "path": "assets/family_reference_context_v1.json",
+      "sha256": "05586f3544d13488820439b5d23ec9ff02b284d47415254ad1d16e36ff4a3a6b",
+      "size_bytes": 4126
+    },
+    {
+      "path": "benchmark/definitions/private_tasks.json",
+      "sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "size_bytes": 260730
+    },
+    {
+      "path": "benchmark/visualization/chair_visual_seat_anchor.json",
+      "sha256": "82630a3ddae021e0d6bf12e169baa3aec25a05ec03d64cdfe5bb76d7367ec42c",
+      "size_bytes": 14195
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "728eb5f364924136a5782e6040f315ec87e2b7277576f494b1b818ecf52f239b",
+      "size_bytes": 10918
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "71f4344d1070754384ad218cb8867a7402b9945dc6f9c3ff7b9dcf89763a9782",
+      "size_bytes": 14011
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "sha256": "3ab4ba499a663f8fa8ca0b8dd403a57a220578549d743c09fad9c5a73b52984f",
+      "size_bytes": 3492
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "bbd5d8e08eaac7ebd3b2ec4c9fa7c925eaad37b76eaca4e3c999f1e2ad645630",
+      "size_bytes": 5359
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "bbd5d8e08eaac7ebd3b2ec4c9fa7c925eaad37b76eaca4e3c999f1e2ad645630",
+      "size_bytes": 5359
+    },
+    {
+      "path": "tests/test_family_livingroom_native.py",
+      "sha256": "a4b61359604cd690507ea60aa7e34c8fdcbc0590afa95a657a9e8a4cca130ba2",
+      "size_bytes": 13835
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "728eb5f364924136a5782e6040f315ec87e2b7277576f494b1b818ecf52f239b",
+      "size_bytes": 10918
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "71f4344d1070754384ad218cb8867a7402b9945dc6f9c3ff7b9dcf89763a9782",
+      "size_bytes": 14011
+    }
+  ],
+  "author_map_mismatches": [],
+  "author_readiness": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\household-state-bench\\build\\family_livingroom_native_source_v4\\author_readiness.json",
+    "sha256": "f20a254d7b5fda785528d5e6e6445e4518326e86a1f6ea82513fadda4029b563"
+  },
+  "prior_review": {
+    "path": "build\\family_livingroom_v3\\source_review_native_v3.json",
+    "sha256": "c6649ad6f71234bfc6963c9bcb7cb98478820b1277780a7e231ab4d988dc1be7"
+  },
+  "findings": [],
+  "checks": {
+    "new_behavior": "Only task-local LivingroomReference.local_grip added: all12 declared ordinary props centerXZ/localYmax, all4 declared bags retain original minY+.70height/XZcenter. Unknown object cannot receive an alternate authored anchor. No extra height/angle/clearance/fallback or success-based choice.",
+    "inherited_anchor_consistency": "Inherited grip_world transforms self.local_grip; inherited update_held uses the same self.local_grip for both actor indices and carried yaw. Native approach/reach and actual kinematic attachment therefore use the same local anchor. No independent approach-only offset.",
+    "existing_methods": "World constructor and grasp changes are profile/anchor metadata only; AST identical after stripping the three added metadata keywords. Every other existing method is AST identical to 527e68c; no reach override or shared-file monkeypatch.",
+    "unchanged_gates": "Standing .12m and seated .08m, fixed static1e-5, original arm+spine iterations, original roots/seat/source/work/entrance poses and packing R3 top+.02 goal, 30s pack/2s finish, claim/ACK/terminal/failure-capture gates unchanged.",
+    "profile_scope": "One frozen profile shared by human and robot, scripted reference and later frozen27B; no per-policy action mask or model-specific rule.",
+    "metadata": "run_config and actual native grasp event record GRASP_PROFILE and local anchor. Native force-grasp/direct held placement remain explicitly kinematic proxies, not contact/force-closure or real physical grasp affordance proof.",
+    "data": {
+      "layout.json": {
+        "author_packaged_bytes": "EXACT_MATCH",
+        "only_semantic_addition": "grasp_anchor_contract",
+        "all_previous_data": "IDENTICAL_TO_527e68c",
+        "contract": {
+          "profile": "livingroom_v3_r4_surface_grasp_proxy",
+          "ordinary_items": "Current local visual-AABB top center (local X/Z midpoint, local Y maximum) for all twelve ordinary items; same point for approach, measured human EE and held-object anchor. No extra height offset or retry/fallback.",
+          "bags": "Retain inherited local visual-AABB Y70% / XZ-center anchor for all four bags.",
+          "scope": "Shared by human and robot, scripted reference and future frozen27B. Kinematic visual interaction proxy, not verified contact, force closure or real-world grasp affordance.",
+          "unchanged": "Asset scales/rotations, source/work/entrance placements, chair/seat, .12m standing and .08m seated gates, 30s pack/2s finish; packing visual-top target is unchanged.",
+          "status": "PROSPECTIVE_CPU_SOURCE_ONLY_NATIVE_PENDING"
+        }
+      },
+      "definition.json": {
+        "author_packaged_bytes": "EXACT_MATCH",
+        "only_semantic_addition": "grasp_anchor_contract",
+        "all_previous_data": "IDENTICAL_TO_527e68c",
+        "contract": {
+          "profile": "livingroom_v3_r4_surface_grasp_proxy",
+          "ordinary_items": "Current local visual-AABB top center (local X/Z midpoint, local Y maximum) for all twelve ordinary items; same point for approach, measured human EE and held-object anchor. No extra height offset or retry/fallback.",
+          "bags": "Retain inherited local visual-AABB Y70% / XZ-center anchor for all four bags.",
+          "scope": "Shared by human and robot, scripted reference and future frozen27B. Kinematic visual interaction proxy, not verified contact, force closure or real-world grasp affordance.",
+          "unchanged": "Asset scales/rotations, source/work/entrance placements, chair/seat, .12m standing and .08m seated gates, 30s pack/2s finish; packing visual-top target is unchanged.",
+          "status": "PROSPECTIVE_CPU_SOURCE_ONLY_NATIVE_PENDING"
+        }
+      }
+    },
+    "new_test_source": "Single numerical fake boundary covers all16 with negative localBBox minima, unchanged BAG70%, PROPtop, both actor indices and yaw through inherited update_held/grip_world. Not independently rerun."
+  },
+  "limits": [
+    "The target changes by about0.3*objectheight; this source review does not guarantee low-table human reach or explain/prove the old .127009m failure cause.",
+    "Previous partial reference progress and old source successes do not transfer; new actual reference under new frozen source/profile is required.",
+    "Top AABB center is an authored visual/kinematic objective and can be over an opening or empty region; real mesh contact, force closure and human accessibility are not certified.",
+    "ROOT owns final transitive source/data/asset freeze, fresh seed/resource checks and single native run; no freeze or execution is authorized by this report alone."
+  ],
+  "author_validation_not_repeated": {
+    "new_boundary_reported_pass": 1,
+    "root_combined_cpu_tests_reported_pass": 29,
+    "reviewer_test_executions": 0
+  },
+  "actual_actions_by_reviewer": {
+    "sdk_import": 0,
+    "environment_init": 0,
+    "native_steps": 0,
+    "model_calls": 0,
+    "ssh": 0,
+    "source_modification": 0,
+    "seed_reservation": 0
+  },
+  "native_ready": false,
+  "model_evaluated": false
+}

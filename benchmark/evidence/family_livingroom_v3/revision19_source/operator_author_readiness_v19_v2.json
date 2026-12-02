@@ -1,0 +1,75 @@
+{
+  "status": "CPU_SOURCE_PREPARED_OPERATOR_PEER_PENDING",
+  "source_files": [
+    {
+      "path": "build/family_livingroom_r19/prepare_packet_v19.py",
+      "sha256": "f4227774e8eca86e7093984133fb33d0e9730412da98a1da201caaba2679e97f",
+      "bytes": 6734
+    },
+    {
+      "path": "build/family_livingroom_r19/stage_and_freeze_v19.py",
+      "sha256": "7c9df75d4ea59a5f55e644b9298b5b92de66fb68e9291f35470253b520253c7b",
+      "bytes": 15405
+    },
+    {
+      "path": "build/family_livingroom_r19/freeze_full_v19.py",
+      "sha256": "5f3348bdbc079842acfee5b56d52a9449d6a48ffaa47cd8947fcbd20073fcd06",
+      "bytes": 170
+    },
+    {
+      "path": "build/family_livingroom_r19/manual_launch_reference_v19.py",
+      "sha256": "81439e9905898430e51f65d32cc3bf5e34cc02bdc9361df77abecf00516bd11a",
+      "bytes": 5166
+    },
+    {
+      "path": "build/family_livingroom_r19/export_closed_case_v19.py",
+      "sha256": "75402e9f06afa0f39539209e0ec7d8250122f7a65025c5cea260589510f86637",
+      "bytes": 8327
+    }
+  ],
+  "native39_AST_only": 5,
+  "behavior_author_readiness_sha256": "0f4430f83f7de66c2b2932c139d3db1cad41c958120189cf4426ccefa2d81931",
+  "behavior_source_map_sha256": "72cea4d976fee9f45a6f7efe4459d5b5e3f9c124c6be7aec04a5fb2e4b4ee46b",
+  "required_source_reports": [
+    "private_promotion_policy_author_readiness_v19.json AUTHOR_CPU_READY",
+    "private_promotion_policy_source_peer_v19.json SOURCE_PEER_PASS",
+    "private_promotion_policy_root_review_v19.json ROOT_BEHAVIOR_SOURCE_AND_POSE_SCOPE_REUSE_PASS"
+  ],
+  "namespace": {
+    "source": "source_v19",
+    "full": "reference19",
+    "short": null
+  },
+  "candidate_seed": 106040013,
+  "private_policy": "private_priority_05",
+  "runtime_schema": "family_livingroom_reference_prospective_v9",
+  "runtime_VERSION": "UNCHANGED_R17_NATIVE_BODY_PROFILE",
+  "production_source_rows": 32,
+  "behavior_delta_only": [
+    "src/household_state_bench/family_livingroom_workflow.py",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json"
+  ],
+  "body4": "Exactunchanged180c/5967/73a9/c55 separatefrombehavior3. Public33/legacy globals/53assets/SDK3/runtime pins unchanged.",
+  "operator_delta_vs_R18": "Namespace19/new013/private05 andfrozenfull18inputonly; oldcurrent18reviewsbecomehistory18. Existingreused_r17 consistency retainedonce (notduplicate). Same5sourcefunctions/guards.",
+  "freeze": "Load frozenfull18/private04/012, validate old32delta3/body4/runtime/assets/timing; replaceONLYcurrent32/repo/out/seed013/private05/prerequisite. No newshort/math/fixture/selection, no whole-task success transfer.",
+  "reused_pose": "ROOTsameactualR17onepose unchangedfunctionscope/7proofSHA. OriginalGindependentA055/PC0a957/RGB5b099 reused; no CRC/decode/native rerun.",
+  "manual": "OriginalsingleblockingCPUparent thenowner/GPU0/URDF/SDKadmission. lockclose\u2192childEXNB-reacquiregap retainedfailclosed; nocontinuousparentOFD orwaitclaim. Freshrecord/log/out/singlePopen/no retry/signal.",
+  "closed_export": "Only reference19; PIDabsent+ownedcleanup andallfrozenpins, preserveERRORraw. Oldsmallproof/mathcontrols preserved.",
+  "execution": {
+    "tests": 0,
+    "operators_executed": 0,
+    "packet": 0,
+    "stage": 0,
+    "freeze": 0,
+    "SDK": 0,
+    "Env": 0,
+    "SSH": 0,
+    "Popen": 0,
+    "model": 0,
+    "seed_reserved": false
+  },
+  "pending": "SOLEruntimeoperatorpeer+ROOTsourceauthority beforeROOTpacket/stage/freeze/manual. No actualR19wholemovie orsuccess claimed.",
+  "supersedes_author_readiness_sha256": "fb3510ff65f94293014a689584e354d7ff9fc9c1148d8204033145632ae9b50b",
+  "limited_successor": "Only explicitoldreused_r17 historyrowcount1 and SHA==localactualconsistency. Prefixalreadyallowed/newcurrentMAPonly; proofnotduplicated/no evidencecountinflation."
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PC_INTEGRITY_AND_COMPLETE_DECODE_PASS",
+  "archive": {
+    "sha256": "75679dbd8ba0c0ee405dd5e1b25d46147260566d7f5e740b4725298df64d1183",
+    "bytes": 243350864,
+    "files": 652,
+    "video_frames": 2786,
+    "video_sha256": "aff075198fc493acbb144f29e16c21c06d9800933167f577d0ab1b4ede8ad16c",
+    "native_ticks": 2785,
+    "success": false,
+    "error": "TimeoutError('Native deadline reserve unavailable; no ACK or snap-to-finish')",
+    "model_calls": 53
+  },
+  "all_manifest_files_SHA": true,
+  "CRC": true,
+  "decoded_frames": 2786,
+  "video_original_sha256": "aff075198fc493acbb144f29e16c21c06d9800933167f577d0ab1b4ede8ad16c",
+  "snapshot": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\ws15q",
+  "scope": "CLOSED_SINGLE_QWEN27B_R15_KEEP_ALL_OUTCOMES_REFERENCE_REUSED",
+  "all_raw_frames_PC": false,
+  "all_raw_frames_server": true
+}

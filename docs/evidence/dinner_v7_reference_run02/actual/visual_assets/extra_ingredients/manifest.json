@@ -1,0 +1,92 @@
+{
+  "schema": "dinner_v5_original_procedural_food_assets_v1",
+  "scenario_id": "dinner_preparation_v5",
+  "source_module": "src/household_state_bench/dinner_recipe_v5.py",
+  "original_project_geometry": true,
+  "external_meshes_used": false,
+  "terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
+  "units": "metres",
+  "objects": {
+    "carrot": {
+      "config": "carrot.object_config.json",
+      "render": "carrot.obj",
+      "collision": "carrot_collision.obj",
+      "mass_kg": 0.08,
+      "collision_margin_m": 0.002,
+      "render_dimensions_m": [
+        0.17369374092217926,
+        0.04528429673263144,
+        0.04649948258724412
+      ],
+      "collision_dimensions_m": [
+        0.13,
+        0.042,
+        0.042
+      ]
+    },
+    "onion": {
+      "config": "onion.object_config.json",
+      "render": "onion.obj",
+      "collision": "onion_collision.obj",
+      "mass_kg": 0.14,
+      "collision_margin_m": 0.002,
+      "render_dimensions_m": [
+        0.072,
+        0.08715392368238838,
+        0.07
+      ],
+      "collision_dimensions_m": [
+        0.072,
+        0.069,
+        0.07
+      ]
+    }
+  },
+  "files": {
+    "carrot.mtl": {
+      "bytes": 352,
+      "sha256": "23083e5b19eb79576c787fc8b2a12bd4b4c2b85c3dd0cd61cc55cb03c3bdd2ff"
+    },
+    "carrot.obj": {
+      "bytes": 10169,
+      "sha256": "a6497554f75096951e0e0afb20587232e94ba38642f8c0d2151bc88bb978bf05"
+    },
+    "carrot.object_config.json": {
+      "bytes": 243,
+      "sha256": "d6f5f42377d3bc3f2199582923c3a1b61a140da112a8cb1bdc78b80924cda657"
+    },
+    "carrot_collision.mtl": {
+      "bytes": 352,
+      "sha256": "23083e5b19eb79576c787fc8b2a12bd4b4c2b85c3dd0cd61cc55cb03c3bdd2ff"
+    },
+    "carrot_collision.obj": {
+      "bytes": 7197,
+      "sha256": "7b3a337a7b1dbe7cedcc460b77885712712401e5330907571e6ed659b5c8a542"
+    },
+    "onion.mtl": {
+      "bytes": 350,
+      "sha256": "1d18b2ffa360664e8450c524a11e76ac3a245dd74cde76ff6efbf2e926eb8e2d"
+    },
+    "onion.obj": {
+      "bytes": 12590,
+      "sha256": "8960ba25f4396fefad340414ab27a77ea321487ff87c508c1eb1d6e943842f89"
+    },
+    "onion.object_config.json": {
+      "bytes": 241,
+      "sha256": "d07568b7ac636920c7de29c5bef96f719ba1c2f0ca7ee31a38fbebcd04355869"
+    },
+    "onion_collision.mtl": {
+      "bytes": 350,
+      "sha256": "1d18b2ffa360664e8450c524a11e76ac3a245dd74cde76ff6efbf2e926eb8e2d"
+    },
+    "onion_collision.obj": {
+      "bytes": 9654,
+      "sha256": "371727ee3988572d10b83d4dc70d5010ab73fbca48016b4974a0db5d09ab6cb3"
+    }
+  },
+  "collision_margin_m": 0.002,
+  "collision_scope": "Closed body mesh with explicit 2 mm native margin; tiny leaf/root render decorations omitted from collision.",
+  "native_layout_validated": false,
+  "native_grasp_validated": false,
+  "food_cutting_physics": false
+}

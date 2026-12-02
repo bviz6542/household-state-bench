@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "scenario_id": "family_travel_livingroom_v3",
+  "catalog_role": "PRIVATE_AUTHORED_ADAPTIVE_EXAMPLES_NOT_MODEL_INPUT",
+  "native_ready": false,
+  "bag_membership": {
+    "backpack": [
+      "reading_book",
+      "crayons",
+      "handheld_game"
+    ],
+    "suitcase": [
+      "hat",
+      "hand_towel",
+      "sneaker"
+    ],
+    "lunch_cooler": [
+      "snack_cup",
+      "chocolate_bar",
+      "raisin_chocolate"
+    ],
+    "toiletry_bag": [
+      "conditioner_tube",
+      "boxed_cleanser",
+      "boxed_moisturizer"
+    ]
+  },
+  "global_rules": [
+    "Continue the current noninterruptible actual job; never abandon ownership midwork.",
+    "If a finished bag still occupies/reserves the work slot, either partner may deliver it; the human may do so when free. New bag supply waits for actual entrance ACK.",
+    "A correct released item may be selected for packing. Selection is among current admissible choices, not one uniquely required action; private_priority_02 may supply another appropriate item before packing when capacity permits.",
+    "If active bag has all memberships, finish in place; never move it to a hidden ready area.",
+    "An unclaimed unpacked input may be returned when it is inappropriate for the active bag. private_priority_03 prefers such returns before packing/supply, even before both slots are full; current capacity and native evidence still apply.",
+    "When no appropriate item has arrived, the human may fetch a missing correct item; robot transport ownership still excludes same-ID duplicate human work.",
+    "When work slot is free, fetch an available source bag according to private priority. If another actor holds an admissible bag/work-slot claim, do another admissible task or observed WAIT.",
+    "Every chosen transport must respect actual availability/capacity/lease/grasp/release/path/hand state; priority is not an execution trace."
+  ],
+  "no_fixed_future_item_order": true,
+  "intended_sequences_are_not_actual_logs": true,
+  "selected_policy_and_helpful_action_GT_are_model_inputs": false,
+  "policies": [
+    {
+      "policy_id": "private_priority_01",
+      "bag_priority": [
+        "backpack",
+        "suitcase",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "current_choice_priority": [
+        "FinishBag",
+        "DeliverBag",
+        "PackItem",
+        "SupplyBag",
+        "SupplyItem",
+        "ReturnItem"
+      ]
+    },
+    {
+      "policy_id": "private_priority_02",
+      "bag_priority": [
+        "suitcase",
+        "backpack",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "current_choice_priority": [
+        "FinishBag",
+        "DeliverBag",
+        "SupplyBag",
+        "SupplyItem",
+        "PackItem",
+        "ReturnItem"
+      ]
+    },
+    {
+      "policy_id": "private_priority_03",
+      "bag_priority": [
+        "toiletry_bag",
+        "backpack",
+        "suitcase",
+        "lunch_cooler"
+      ],
+      "current_choice_priority": [
+        "FinishBag",
+        "DeliverBag",
+        "ReturnItem",
+        "PackItem",
+        "SupplyBag",
+        "SupplyItem"
+      ]
+    },
+    {
+      "policy_id": "private_priority_04",
+      "bag_priority": [
+        "backpack",
+        "suitcase",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "current_choice_priority": [
+        "FinishBag",
+        "DeliverBag",
+        "PackItem",
+        "SupplyBag",
+        "SupplyItem",
+        "ReturnItem"
+      ],
+      "selection_preference": {
+        "waiting_to_work_bag_promotion": "DEFER_TO_ROBOT_FOR_ALL_FOUR_BAGS",
+        "human_waiting_promotion_capability_remains_enabled": true,
+        "other_current_help_before_wait": true,
+        "runtime_failure_fallback": false
+      },
+      "development_reference_condition": {
+        "selected_after": "preserved private_priority_01 full17 runtime failure",
+        "purpose": "One valid authored division of work; not unique optimal GT, efficiency improvement or causal comparison.",
+        "known_limit": "Human waiting-bag pickup remains unsupported in the observed native case; global native_ready remains false.",
+        "validation": "NEW_CONDITION_NATIVE_REFERENCE_PENDING",
+        "model_input": false
+      }
+    },
+    {
+      "policy_id": "private_priority_05",
+      "bag_priority": [
+        "backpack",
+        "suitcase",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "current_choice_priority": [
+        "FinishBag",
+        "DeliverBag",
+        "PackItem",
+        "SupplyBag",
+        "SupplyItem",
+        "ReturnItem"
+      ],
+      "selection_preference": {
+        "waiting_to_work_bag_promotion": "DEFER_TO_ROBOT_FOR_ALL_FOUR_BAGS",
+        "source_bag_to_work_when_waiting_reserved_or_occupied": "DEFER_UNTIL_CURRENT_WAITING_QUEUE_CLEARS",
+        "source_bag_to_waiting_remains_preferred_and_enabled": true,
+        "human_all_transport_capabilities_remain_enabled": true,
+        "other_current_help_before_wait": true,
+        "per_bag_exception": false,
+        "runtime_failure_fallback": false
+      },
+      "development_reference_condition": {
+        "selected_after": "preserved private_priority_04 full18 runtime failure",
+        "purpose": "One new queue-respecting division of work, not physics repair, unique optimal GT, efficiency gain or causal comparison.",
+        "known_limit": "Observed human waiting pickup and a source-to-work body-plan cap remain unsupported; all native gates and global native_ready=false remain.",
+        "validation": "NEW_CONDITION_NATIVE_REFERENCE_PENDING",
+        "model_input": false
+      }
+    }
+  ],
+  "runtime_selection": "ROOT freezes one policy before a new run; this catalog reserves no seed or execution",
+  "native_runs": 0,
+  "runtime_source": "src/household_state_bench/family_livingroom_workflow.py",
+  "priority_note": "Policy IDs intentionally match the implemented private API; the scenario/version separates this catalog from preserved v2 history."
+}

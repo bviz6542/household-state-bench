@@ -1,0 +1,306 @@
+{
+  "status": "SCOPED_PRIVATE05_CURRENT_TERMINAL_AND_OWNED_CLOSE_VALIDATED",
+  "scenario": "family_travel_livingroom_v3",
+  "source_commit": "579931c49f015c86b6d8852745e2f62a9ee2ead9",
+  "supersedes_pending_manifest_sha256": "bd05bd615a4a6f1b93c2995731ca1ba024edf21b59b00fb7dab27182e87d1162",
+  "private_policy": "private_priority_05",
+  "condition_selected_after_preserved_private01_and04_failures": true,
+  "global_native_ready": false,
+  "current_reference_case_validated": true,
+  "all33_native_actions_validated": false,
+  "unique_or_optimal_GT_claimed": false,
+  "model_result_claimed": false,
+  "learning": false,
+  "case": {
+    "pid": 946156,
+    "seed": 106040013,
+    "Env_initializations": 1,
+    "tick": 3184,
+    "native_seconds": 318.4000000000075,
+    "frames": 3185,
+    "model_calls": 0,
+    "raw_status_unchanged": "CURRENT_TERMINAL_PENDING_OWNED_CLOSE",
+    "raw_error": null
+  },
+  "independent_evidence_sha256": "24f4ccf4c3ee0273b897bf7c73e3a1d23eb44fffd08471bfb2634b938b9409db",
+  "closure_authority": {
+    "environment_close_called": true,
+    "environment_close_error": null,
+    "actual_process_absent": true,
+    "same_plan_launch_export_exit": true,
+    "pending_close_raw_record_not_rewritten": true,
+    "signals_to_other_processes": 0
+  },
+  "current_terminal": {
+    "exact_memberships": 12,
+    "bags_at_entrance": 4,
+    "all16_native_ids_preserved": true,
+    "both_native_hands_empty": true,
+    "all_slots_empty": true,
+    "pending_jobs": 0,
+    "source": "Exact independentnote + untouched finalresult/nativeaudit/close receipts."
+  },
+  "raw_status_handling": "CURRENT_TERMINAL_PENDING_OWNED_CLOSE result/exit and older progress3180 are copied unchanged. Complete case is established by finaltick3184/nativeaudit plus actualownedclose/PIDabsence; rawlogs were not relabeled.",
+  "observed_roles": {
+    "actual_packs": 12,
+    "Pack_native_seconds_each": 5,
+    "Finish_events": 4,
+    "Finish_native_seconds_each": 2,
+    "entrance_delivery_ACKs": 4,
+    "accepted_current_pose15finger_rows": 612,
+    "rows_include_initial_measurements_not612_intervals": true,
+    "completed_human_held_table_putdowns": 7,
+    "robot_waiting_to_work_sameID_origin_clearances": [
+      {
+        "bag": "suitcase",
+        "native_id": 377,
+        "native_s": 110.6959999999999
+      },
+      {
+        "bag": "toiletry_bag",
+        "native_id": 385,
+        "native_s": 191.0000000000055
+      },
+      {
+        "bag": "lunch_cooler",
+        "native_id": 381,
+        "native_s": 274.60000000000997
+      }
+    ],
+    "successful_transport_release_counts": [
+      {
+        "actor": "human",
+        "kind": "DeliverBag",
+        "count": 3
+      },
+      {
+        "actor": "human",
+        "kind": "SupplyBag",
+        "count": 3
+      },
+      {
+        "actor": "human",
+        "kind": "SupplyItem",
+        "count": 4
+      },
+      {
+        "actor": "robot",
+        "kind": "DeliverBag",
+        "count": 1
+      },
+      {
+        "actor": "robot",
+        "kind": "ReturnItem",
+        "count": 1
+      },
+      {
+        "actor": "robot",
+        "kind": "SupplyBag",
+        "count": 4
+      },
+      {
+        "actor": "robot",
+        "kind": "SupplyItem",
+        "count": 9
+      }
+    ],
+    "role_counts_are_actions_not_unique_objects": true
+  },
+  "metrics_preserved": {
+    "strict_dispatch_previous_active_before_oldFinish": 0,
+    "strict_robot_count": 0,
+    "separate_release_time_named_current_active_before_laterFinish": 3,
+    "strict_otherbag_item_release_during_actualPack": 0,
+    "interpretation": "Dispatch-bound previous_active=None comparisons remain null/strict0. Separate release-time currentactive names yield observedlaterFinish3. No substitution or efficiency/causal interpretation."
+  },
+  "video": {
+    "file": "family_livingroom_reference.mp4",
+    "external_original": "HRI/artifacts/flr19f/episode/family_livingroom_reference.mp4",
+    "sha256": "af3768bd491c4a6df1efaf24b1f0190244fa9fdeb70d26281d40a13a64e8b06a",
+    "frames": 3185,
+    "fps": 10,
+    "uncut": true,
+    "not_redistributed_in_git": true,
+    "ROOT_RGB_review_sha256": "aeb97be351aa8b7051493b6bea5a11baee3307deef54915c163be3832ebc915f",
+    "native_and_video_clock_distinct": true
+  },
+  "closed_archive": {
+    "sha256": "690c84b930f3802e3f095312b15f5f5360442be3d60220062094a5389278fe9c",
+    "bytes": 145605558,
+    "files": 323,
+    "verification": "Reuse existing PC receipt; CRC/allSHA/full3185decode not repeated."
+  },
+  "known_limits": "One authored private05/seedfeasibledivision; knownhumanwaitingpickup/sourcebody failures remain. No comparativeefficiency/causality/generalization/model/all33claim; semanticpacking/kinematicbody proxies notphysicalbaginterior/force/contact/balance/opticalgaze.",
+  "copies": [
+    {
+      "path": "private_promotion_policy_author_readiness_v19.json",
+      "sha256": "0f4430f83f7de66c2b2932c139d3db1cad41c958120189cf4426ccefa2d81931",
+      "bytes": 4338,
+      "original_reference": "build/family_livingroom_r19/private_promotion_policy_author_readiness_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "private_promotion_policy_source_peer_v19.json",
+      "sha256": "daca295a59ced6b742061e40685c2aaab5ce2670180304f662c2fd05036805c4",
+      "bytes": 11909,
+      "original_reference": "build/family_livingroom_r19/private_promotion_policy_source_peer_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "private_promotion_policy_root_review_v19.json",
+      "sha256": "0187325db563efd06f875093f2b4c5cd3a2f6f225c058518223396129db7b4c3",
+      "bytes": 5634,
+      "original_reference": "build/family_livingroom_r19/private_promotion_policy_root_review_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "private_policy_source_map_v19.json",
+      "sha256": "72cea4d976fee9f45a6f7efe4459d5b5e3f9c124c6be7aec04a5fb2e4b4ee46b",
+      "bytes": 8697,
+      "original_reference": "build/family_livingroom_r19/private_policy_source_map_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "operator_author_readiness_v19_v2.json",
+      "sha256": "422f888c993860639d69b3ea42ca8e71dd8cfd6e23a5541531bbd193d14bc69c",
+      "bytes": 3951,
+      "original_reference": "build/family_livingroom_r19/operator_author_readiness_v19_v2.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "operator_source_peer_v19.json",
+      "sha256": "2e12d273b214fd2a73ea4f9961acf1dabfe9709bfa9968d47419be9905b5ff7f",
+      "bytes": 5550,
+      "original_reference": "build/family_livingroom_r19/operator_source_peer_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "root_operator_review_v19.json",
+      "sha256": "391849320b6c30001ddf6e81ee8a0c1bc5187b067341bd0ab486febb3234377e",
+      "bytes": 1930,
+      "original_reference": "build/family_livingroom_r19/root_operator_review_v19.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/actual_reference18_consistency_v1.json",
+      "sha256": "c4cb0c98864f56efacbfdf0252baa1bb5c5968989cc565d981a60dc9485d6a21",
+      "bytes": 7917,
+      "original_reference": "build/r18/actual_reference18_consistency_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/reference18_PC_verification_v1.json",
+      "sha256": "03f327aac99912aab375c6d434dbd4bb87858a6ab7d48b0a55b3fadf345b299e",
+      "bytes": 460,
+      "original_reference": "HRI/artifacts/family_livingroom_reference18/PC_verification_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/actual_reference18_receipt_v1.json",
+      "sha256": "c02eeacdf71f96bb9f3fce3e828f1321caa920dc674b19d3633a42eeec815ad1",
+      "bytes": 323,
+      "original_reference": "HRI/artifacts/family_livingroom_reference18/actual_reference18_receipt_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/reference18_result.json",
+      "sha256": "1e389839edb2c81374c518b1c8fb8022118cf16a5938194c41312ce83d875e57",
+      "bytes": 2594,
+      "original_reference": "HRI/artifacts/flr18f/episode/result.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "closed_reference18/owned_exit_reference18_v1.json",
+      "sha256": "943f0a4a4ac916d13adb2789779a5bb21678b20d06b149377fc442fa52c5a857",
+      "bytes": 513,
+      "original_reference": "HRI/artifacts/flr18f/control/owned_exit_reference18_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/reference19_PC_verification_v1.json",
+      "sha256": "1142dc135826a4790a0af3d7b2d408fc38109766cc209f5174c16a9b88a3174f",
+      "bytes": 460,
+      "original_reference": "HRI/artifacts/family_livingroom_reference19/PC_verification_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/actual_reference19_receipt_v1.json",
+      "sha256": "8cc1ea9fa4a3415753f9669dffa094d9bd76973e8420c7d7791d4bc410875c79",
+      "bytes": 354,
+      "original_reference": "HRI/artifacts/family_livingroom_reference19/actual_reference19_receipt_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/reference19_result.json",
+      "sha256": "61367e8fd9e69fdb43a182bcb4e27b752b31ac250700497391dfbae3424517df",
+      "bytes": 2334,
+      "original_reference": "HRI/artifacts/flr19f/episode/result.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/terminal_native_audit.json",
+      "sha256": "4366e0613bf3f2ec2a4be72ee82959e06d7aadcdb843243e436af97e6df136a3",
+      "bytes": 3420,
+      "original_reference": "HRI/artifacts/flr19f/episode/terminal_native_audit.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/owned_cleanup.json",
+      "sha256": "bc6aee8f80d96ad7daba028aa5044c3b3bcc1ae05308ed0abcf8ad612c15c18f",
+      "bytes": 164,
+      "original_reference": "HRI/artifacts/flr19f/episode/owned_cleanup.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/owned_exit_reference19_v1.json",
+      "sha256": "229e6eb729c8de004e2e8b60dde69530eebd8fb8ce5bbb90fbcef77318cd6709",
+      "bytes": 467,
+      "original_reference": "HRI/artifacts/flr19f/control/owned_exit_reference19_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/recording_manifest.json",
+      "sha256": "bc27262dc87f28b3116e26ef1c66f70b76085f377ed076bdf708bbaf6fa4f2fd",
+      "bytes": 230,
+      "original_reference": "HRI/artifacts/flr19f/episode/recording_manifest.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/ROOT_RGB_review_v1.json",
+      "sha256": "aeb97be351aa8b7051493b6bea5a11baee3307deef54915c163be3832ebc915f",
+      "bytes": 1289,
+      "original_reference": "HRI/artifacts/family_livingroom_reference19/ROOT_changed_motion_frames_v1/RGB_review_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/ROOT_selected_frames.json",
+      "sha256": "2efcf7f2e87d46e58a299013970a4a74a0cc774962200283c3a95fa64eb12ffe",
+      "bytes": 380,
+      "original_reference": "HRI/artifacts/family_livingroom_reference19/ROOT_changed_motion_frames_v1/selected_frames.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/independent_actual_reference19_consistency_v1.json",
+      "sha256": "24f4ccf4c3ee0273b897bf7c73e3a1d23eb44fffd08471bfb2634b938b9409db",
+      "bytes": 9819,
+      "original_reference": "build/r19/actual_reference19_consistency_v1.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    },
+    {
+      "path": "reference19_closed/stale_progress_raw_tick3180.json",
+      "sha256": "dbc83b222fade7cc6149e541a2457bcc9ad0c8bcc814b6e561e31717cc8c788b",
+      "bytes": 681,
+      "original_reference": "HRI/artifacts/flr19f/episode/progress.json",
+      "copy": "EXACT_ORIGINAL_BYTES_NO_REANALYSIS"
+    }
+  ],
+  "source32_unchanged_by_this_update": true,
+  "execution": {
+    "tests": 0,
+    "native": 0,
+    "SDK": 0,
+    "SSH": 0,
+    "model": 0,
+    "extractor_or_audit_or_decode_repeated": 0
+  }
+}

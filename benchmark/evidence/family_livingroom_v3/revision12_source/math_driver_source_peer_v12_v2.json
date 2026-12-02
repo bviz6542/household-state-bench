@@ -1,0 +1,35 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "scope": "Independent limited ROOT math-driver successor review; runtime helper/controller approval excluded, separate ROOTpeer unchanged",
+  "source_sha256": {
+    "probe_human_walk_control_native39_v12_v2.py": "85b2040876d021e026b9d7ed5d075c9800468497c803f269bbe2ba020e0033cc",
+    "run_human_walk_control_native39_v12_v2.py": "babb3e221a505ad03211f627048a10e6e9e957360bcdd1f62f0cf4c6e15b1427"
+  },
+  "previous_peer": {
+    "path": "math_driver_source_peer_v12.json",
+    "sha256": "5a35d862c99f6287783be2a61104025d153ce313862f388e5ef5018d10615cf5"
+  },
+  "findings": [],
+  "resolved": {
+    "id": "MAGNUM_MATRIX4_COMPOSITION_OPERATOR",
+    "previous_limitation": "Prior source-only peer missed unsupported Matrix4*Matrix4; actual ROOT CPU3.9v1 failed before cases without Env/taskseed/model and produced no normalizedPASS. Existing v1 sources/log remain preserved.",
+    "change": "Three matrix-composition expressions (five binary operators) now use @ exactly as pinned KinematicHumanoid SDK; Matrix3*Vector3 remains unchanged and matches SDK inverse-offset source.",
+    "runtime_sources_unchanged": true
+  },
+  "verified": [
+    "Exactworker delta only C/F/recovered Matrix4 composition operators; actual3.9 assert/preimport exactsource2pins/loadedhelperpath unchanged",
+    "Parent delta only newworker filename and freshstderrlog; canonicalnormalizedproof/rawworker paths still fresh exclusive and unchanged",
+    "300 fixed yaw/ground controls, noRNG/seed/SDK/Env/Simulator/model, recorded bad state immutable, same numeric acceptance gates",
+    "Parent CPU-onlyCUDAempty/nooverlay and normalizedPASS only actualreturn0/matchingchildPID/actualprocabsence unchanged",
+    "Explicit pure helper callgraph and independent ROOT runtime approval carried from priorpeer; no self-approval"
+  ],
+  "execution": {
+    "static_native39_AST": "PASS two drivers",
+    "tests": 0,
+    "driver": 0,
+    "SDK": 0,
+    "Env": 0,
+    "SSH": 0
+  },
+  "limit": "This approves source delta only. Actual Native3.9 matrix computation and one newv2 child completion remain pending; no task/native gait claim."
+}

@@ -1,0 +1,173 @@
+{
+  "reach_facing_target_world": [
+    -11.464539091813482,
+    1.2199982834980914,
+    -0.40587491218114924
+  ],
+  "target_world": [
+    -11.464539091813482,
+    1.2199982834980914,
+    -0.40587491218114924
+  ],
+  "reach_center_world": [
+    -11.464539091813482,
+    1.2199982834980914,
+    -0.40587491218114924
+  ],
+  "center_world": [
+    -11.708591938018799,
+    1.0271810591220856,
+    -0.4396606385707855
+  ],
+  "actor_right_world": [
+    -0.9985812085653997,
+    0.0,
+    -0.05325006948414032
+  ],
+  "dip_world": [
+    -11.372591972351074,
+    1.0703222751617432,
+    -0.35466063022613525
+  ],
+  "opening_world": [
+    -12.044591903686523,
+    0.984039843082428,
+    -0.5246606469154358
+  ],
+  "left_target_world": [
+    -11.528847320477027,
+    1.0821810591220855,
+    -0.43007562606364025
+  ],
+  "initial_right_wrist_target_world": [
+    -11.400230863149934,
+    1.3578155078740972,
+    -0.38167419829865823
+  ],
+  "receipt": {
+    "scope": "paused_original_SDK_facing_plan_not_timed_work_or_IK_trajectory",
+    "native_time_seconds": 0.0,
+    "native_clock_delta_seconds": 0.0,
+    "root_restoration_max_matrix_error": 1.4901161193847656e-08,
+    "offset_restoration_error": 0.0,
+    "joint_restoration_error": 0.0,
+    "object_restoration_error": 0.0,
+    "original_root_columns": [
+      [
+        -0.0813293606042862,
+        4.371138828673793e-08,
+        0.9966872334480286,
+        0.0
+      ],
+      [
+        0.9966872334480286,
+        -4.371138473402425e-08,
+        0.0813293606042862,
+        0.0
+      ],
+      [
+        4.712160617259542e-08,
+        1.0,
+        -4.001156383992566e-08,
+        0.0
+      ],
+      [
+        -11.678415298461914,
+        1.0775885581970215,
+        -1.0055564641952515,
+        1.0
+      ]
+    ],
+    "temporary_pose_restored": true,
+    "grasp_state_unchanged": true,
+    "caller_must_bounded_face_target": true,
+    "legacy37_keyframe_IK_called": false,
+    "physics_steps": 0,
+    "native_ids": [
+      386,
+      394,
+      385
+    ],
+    "soup_binding": {
+      "native_object_id": 385,
+      "visual_node_count": 4,
+      "model_to_body_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "model_frame_source": "native_visual_scene_nodes_absolute_transform"
+    },
+    "bowl_binding": {
+      "native_object_id": 394,
+      "visual_node_count": 6,
+      "model_to_body_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "model_frame_source": "native_visual_scene_nodes_absolute_transform"
+    },
+    "opening_binding": {
+      "source": "native_visual_cumulative_bounds_top_opening_proxy_for_simple_handle_free_bowl",
+      "actual_world_bounds": [
+        [
+          -12.146592140197754,
+          0.906039834022522,
+          -0.6266606450080872
+        ],
+        [
+          -11.942591667175293,
+          0.984039843082428,
+          -0.4226606488227844
+        ]
+      ],
+      "outer_radius_m": 0.10199999809265137,
+      "authored_inner_opening_radius_m": 0.092,
+      "authored_model_opening_y_m": 0.078,
+      "native_body_COM_used_as_opening": false
+    }
+  }
+}

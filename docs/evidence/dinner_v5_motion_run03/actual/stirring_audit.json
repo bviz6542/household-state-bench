@@ -1,0 +1,999 @@
+{
+  "scenario_id": "dinner_preparation_v5",
+  "records": [
+    {
+      "boundary": "started",
+      "native_time_seconds": 76.59999999999941,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 76.59999999999941,
+        "motion_phase": 0.0,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253412246704102,
+            1.1463837623596191,
+            -0.360981285572052
+          ],
+          [
+            -11.463776588439941,
+            1.3619258403778076,
+            -0.36141812801361084
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.462590193390454,
+            1.361102611927977,
+            -0.3552265010124829
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008278820542088138,
+          0.006357789176683569
+        ],
+        "right_hand_grip_distance_m": 0.30118388818406405,
+        "right_hand_delta_m": 0.0,
+        "motion_sample_dt_seconds": 0.0,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": false,
+        "bowl_world": [
+          -11.410840034484863,
+          0.9251977205276489,
+          -0.43090367317199707
+        ],
+        "bowl_target_world": [
+          -11.372591972351074,
+          1.0955917835235596,
+          -0.35466063022613525
+        ],
+        "bowl_radial_extent_m": 0.11271966317513385,
+        "bowl_local_height_range_m": [
+          -0.11746752262115479,
+          -0.06608176231384277
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": false,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 780,
+      "native_time_seconds": 77.99999999999943,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 77.99999999999943,
+        "motion_phase": 0.4375000000000062,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253411293029785,
+            1.1463840007781982,
+            -0.3609844744205475
+          ],
+          [
+            -11.520291328430176,
+            1.3630644083023071,
+            -0.35489290952682495
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.524153685211743,
+            1.361102611927977,
+            -0.3429806373364117
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008281863920395958,
+          0.01267551472962535
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.005667501727178974,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.434439659118652,
+          1.0964734554290771,
+          -0.3424558937549591
+        ],
+        "bowl_target_world": [
+          -11.434155464172363,
+          1.0955917835235596,
+          -0.3424147665500641
+        ],
+        "bowl_radial_extent_m": 0.0676692101089075,
+        "bowl_local_height_range_m": [
+          0.056681036949157715,
+          0.0951988697052002
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 800,
+      "native_time_seconds": 79.99999999999946,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 79.99999999999946,
+        "motion_phase": 0.0625000000000151,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253411293029785,
+            1.146383285522461,
+            -0.3609820008277893
+          ],
+          [
+            -11.472396850585938,
+            1.3618143796920776,
+            -0.3538033962249756
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.465025877594556,
+            1.361102611927977,
+            -0.3429806373364117
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008279365971198141,
+          0.013113731968805742
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.0059567285304126276,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.376176834106445,
+          1.0987343788146973,
+          -0.342549204826355
+        ],
+        "bowl_target_world": [
+          -11.375027656555176,
+          1.0955917835235596,
+          -0.3424147665500641
+        ],
+        "bowl_radial_extent_m": 0.06695311173937195,
+        "bowl_local_height_range_m": [
+          0.05872321128845215,
+          0.09882783889770508
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 820,
+      "native_time_seconds": 81.99999999999949,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 81.99999999999949,
+        "motion_phase": 0.687500000000024,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253413200378418,
+            1.1463847160339355,
+            -0.360984742641449
+          ],
+          [
+            -11.503068923950195,
+            1.3611595630645752,
+            -0.38039904832839966
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.506835913300122,
+            1.361102611927977,
+            -0.3847906432396557
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.00828215452512389,
+          0.0057861522671801245
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.0058809998804678874,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.416496276855469,
+          1.0945392847061157,
+          -0.38423994183540344
+        ],
+        "bowl_target_world": [
+          -11.416837692260742,
+          1.0955917835235596,
+          -0.3842247724533081
+        ],
+        "bowl_radial_extent_m": 0.06877391667548367,
+        "bowl_local_height_range_m": [
+          0.054704904556274414,
+          0.09354984760284424
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 840,
+      "native_time_seconds": 83.99999999999952,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 83.99999999999952,
+        "motion_phase": 0.31250000000003286,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253411293029785,
+            1.1463826894760132,
+            -0.360984206199646
+          ],
+          [
+            -11.504709243774414,
+            1.363249659538269,
+            -0.3389737606048584
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.506835913300122,
+            1.361102611927977,
+            -0.32566235878531
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008281028205763014,
+          0.013650126560362467
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.005991277078775271,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.41736888885498,
+          1.0972094535827637,
+          -0.3251803517341614
+        ],
+        "bowl_target_world": [
+          -11.416837692260742,
+          1.0955917835235596,
+          -0.3250964879989624
+        ],
+        "bowl_radial_extent_m": 0.06875905768676017,
+        "bowl_local_height_range_m": [
+          0.05738377571105957,
+          0.09612977504730225
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 860,
+      "native_time_seconds": 85.99999999999955,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 85.99999999999955,
+        "motion_phase": 0.9375000000000417,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253412246704102,
+            1.1463838815689087,
+            -0.36098232865333557
+          ],
+          [
+            -11.472219467163086,
+            1.362123966217041,
+            -0.3657453656196594
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.465025877594556,
+            1.361102611927977,
+            -0.36747236468855404
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008279790344407961,
+          0.007468160499628808
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.005176601016976002,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.376175880432129,
+          1.0987414121627808,
+          -0.3668927848339081
+        ],
+        "bowl_target_world": [
+          -11.375027656555176,
+          1.0955917835235596,
+          -0.3669064939022064
+        ],
+        "bowl_radial_extent_m": 0.06676847277202086,
+        "bowl_local_height_range_m": [
+          0.058750271797180176,
+          0.09885358810424805
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 880,
+      "native_time_seconds": 87.99999999999957,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 87.99999999999957,
+        "motion_phase": 0.5625000000000506,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253413200378418,
+            1.1463847160339355,
+            -0.360984742641449
+          ],
+          [
+            -11.519283294677734,
+            1.3614556789398193,
+            -0.36708980798721313
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.524153685211743,
+            1.361102611927977,
+            -0.36747236468855404
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.00828215452512389,
+          0.004898133307532288
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.004768190350012832,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.433793067932129,
+          1.094458818435669,
+          -0.36690571904182434
+        ],
+        "bowl_target_world": [
+          -11.434155464172363,
+          1.0955917835235596,
+          -0.3669064939022064
+        ],
+        "bowl_radial_extent_m": 0.06741238777557551,
+        "bowl_local_height_range_m": [
+          0.05468153953552246,
+          0.09319126605987549
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 900,
+      "native_time_seconds": 89.9999999999996,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 89.9999999999996,
+        "motion_phase": 0.1875000000000595,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253412246704102,
+            1.1463825702667236,
+            -0.3609834313392639
+          ],
+          [
+            -11.488628387451172,
+            1.3621253967285156,
+            -0.33868929743766785
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.482343649506177,
+            1.361102611927977,
+            -0.32566235878531
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008280157466895307,
+          0.01449983277275173
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.005636087661842536,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.393487930297852,
+          1.098755121231079,
+          -0.325257807970047
+        ],
+        "bowl_target_world": [
+          -11.392345428466797,
+          1.0955917835235596,
+          -0.3250964879989624
+        ],
+        "bowl_radial_extent_m": 0.06819400216871144,
+        "bowl_local_height_range_m": [
+          0.058765292167663574,
+          0.09870374202728271
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 920,
+      "native_time_seconds": 91.99999999999963,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 91.99999999999963,
+        "motion_phase": 0.8125000000000684,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253411293029785,
+            1.146384596824646,
+            -0.3609837293624878
+          ],
+          [
+            -11.487886428833008,
+            1.3619447946548462,
+            -0.37984150648117065
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.482343649506177,
+            1.361102611927977,
+            -0.3847906432396557
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008281483133966847,
+          0.007478344005564847
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.00612418030280905,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.393241882324219,
+          1.0980898141860962,
+          -0.3841836750507355
+        ],
+        "bowl_target_world": [
+          -11.392345428466797,
+          1.0955917835235596,
+          -0.3842247724533081
+        ],
+        "bowl_radial_extent_m": 0.0681788988618373,
+        "bowl_local_height_range_m": [
+          0.05809652805328369,
+          0.09813785552978516
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 940,
+      "native_time_seconds": 93.99999999999966,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 93.99999999999966,
+        "motion_phase": 0.43750000000007727,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253411293029785,
+            1.1463840007781982,
+            -0.3609844744205475
+          ],
+          [
+            -11.520291328430176,
+            1.3630644083023071,
+            -0.35489290952682495
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.524153685211743,
+            1.361102611927977,
+            -0.3429806373364117
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008281863920395958,
+          0.01267551472962535
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.005667501727178974,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.434439659118652,
+          1.0964734554290771,
+          -0.3424558937549591
+        ],
+        "bowl_target_world": [
+          -11.434155464172363,
+          1.0955917835235596,
+          -0.3424147665500641
+        ],
+        "bowl_radial_extent_m": 0.0676692101089075,
+        "bowl_local_height_range_m": [
+          0.056681036949157715,
+          0.0951988697052002
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 960,
+      "native_time_seconds": 95.99999999999969,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 95.99999999999969,
+        "motion_phase": 0.06250000000008615,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253411293029785,
+            1.146383285522461,
+            -0.3609820008277893
+          ],
+          [
+            -11.472396850585938,
+            1.3618143796920776,
+            -0.3538033962249756
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.465025877594556,
+            1.361102611927977,
+            -0.3429806373364117
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008279365971198141,
+          0.013113731968805742
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.0059567285304126276,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.376176834106445,
+          1.0987343788146973,
+          -0.342549204826355
+        ],
+        "bowl_target_world": [
+          -11.375027656555176,
+          1.0955917835235596,
+          -0.3424147665500641
+        ],
+        "bowl_radial_extent_m": 0.06695311173937195,
+        "bowl_local_height_range_m": [
+          0.05872321128845215,
+          0.09882783889770508
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 980,
+      "native_time_seconds": 97.99999999999972,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 97.99999999999972,
+        "motion_phase": 0.687500000000095,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253413200378418,
+            1.1463847160339355,
+            -0.360984742641449
+          ],
+          [
+            -11.503068923950195,
+            1.3611595630645752,
+            -0.38039904832839966
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.506835913300122,
+            1.361102611927977,
+            -0.3847906432396557
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.00828215452512389,
+          0.0057861522671801245
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.0058809998804678874,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.416496276855469,
+          1.0945392847061157,
+          -0.38423994183540344
+        ],
+        "bowl_target_world": [
+          -11.416837692260742,
+          1.0955917835235596,
+          -0.3842247724533081
+        ],
+        "bowl_radial_extent_m": 0.06877391667548367,
+        "bowl_local_height_range_m": [
+          0.054704904556274414,
+          0.09354984760284424
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "working",
+      "tick": 1000,
+      "native_time_seconds": 99.99999999999974,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 99.99999999999974,
+        "motion_phase": 0.3125000000001039,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253411293029785,
+            1.1463826894760132,
+            -0.360984206199646
+          ],
+          [
+            -11.504709243774414,
+            1.363249659538269,
+            -0.3389737606048584
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.506835913300122,
+            1.361102611927977,
+            -0.32566235878531
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008281028205763014,
+          0.013650126560362467
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.005991277078775271,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.41736888885498,
+          1.0972094535827637,
+          -0.3251803517341614
+        ],
+        "bowl_target_world": [
+          -11.416837692260742,
+          1.0955917835235596,
+          -0.3250964879989624
+        ],
+        "bowl_radial_extent_m": 0.06875905768676017,
+        "bowl_local_height_range_m": [
+          0.05738377571105957,
+          0.09612977504730225
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    },
+    {
+      "boundary": "finished",
+      "native_time_seconds": 101.59999999999977,
+      "audit": {
+        "mode": "right_hand_ladle_stir_v5",
+        "human_uid": 1,
+        "visual_only": true,
+        "static_pose": false,
+        "physical_contact_simulated": false,
+        "fluid_simulated": false,
+        "native_time_seconds": 101.59999999999977,
+        "motion_phase": 0.812500000000111,
+        "period_seconds": 3.2,
+        "keyframe_count": 4,
+        "actual_hand_world": [
+          [
+            -11.253411293029785,
+            1.146384596824646,
+            -0.3609837293624878
+          ],
+          [
+            -11.487886428833008,
+            1.3619447946548462,
+            -0.37984150648117065
+          ]
+        ],
+        "target_hand_world": [
+          [
+            -11.254594525298137,
+            1.1425918388366698,
+            -0.35371751224888925
+          ],
+          [
+            -11.482343649506177,
+            1.361102611927977,
+            -0.3847906432396557
+          ]
+        ],
+        "hand_target_distances_m": [
+          0.008281483133966847,
+          0.007478344005564847
+        ],
+        "right_hand_grip_distance_m": 0.0,
+        "right_hand_delta_m": 0.00612418030280905,
+        "motion_sample_dt_seconds": 0.1039999999999992,
+        "ladle_handle": "dinner_v5_ladle_:0000",
+        "ladle_native_id": 394,
+        "ladle_grasped": true,
+        "bowl_inside_pot": true,
+        "bowl_world": [
+          -11.393241882324219,
+          1.0980898141860962,
+          -0.3841836750507355
+        ],
+        "bowl_target_world": [
+          -11.392345428466797,
+          1.0955917835235596,
+          -0.3842247724533081
+        ],
+        "bowl_radial_extent_m": 0.0681788988618373,
+        "bowl_local_height_range_m": [
+          0.05809652805328369,
+          0.09813785552978516
+        ],
+        "human_at_stove": true,
+        "stir_motion_valid": true,
+        "original_archive_modified": false,
+        "native_clock_matches_sample": true
+      }
+    }
+  ],
+  "ladle_native_id": 394,
+  "model_requests": 0
+}

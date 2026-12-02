@@ -5,12 +5,12 @@
   "work_targets": "Declared measured device positions at old/new desk, bimanual actual error<=.12m during valid work",
   "steps": [
     "Actual named actor approaches via native navmesh",
-    "Native two-hand pose fitted at fixed target; no source target search",
-    "Both hand errors measured each tick",
-    "Only maintained released support/ownership/reach/native elapsed plus explicit ACK commits",
-    "Restore prior pose on completion/failure"
+    "Fixed80interval bounded ENTRY, then declared native two-hand reach/FK and wrist/index motion",
+    "Actual facing/upright/hand errors and released support/ownership checked eachinterval",
+    "Measured nativeelapsed + rawjoint/linkrotation + explicit workACK commit",
+    "Actual80interval EXIT/resume releaseslease; failure pose/job retained untilownedEnvclose, no failedpose teleport"
   ],
-  "native_pose_verified_for_this_task": false,
+  "native_pose_verified_for_this_task": true,
   "physical_keyboard_or_OS_execution": false,
   "actual_nonstatic_commit_gate": {
     "samples": 3,
@@ -19,5 +19,7 @@
     "both_required": true,
     "timer_or_Boolean_ACK_alone": "REJECTED",
     "skeletal_link_not_skinned_vertex_proof": true
-  }
+  },
+  "native_pose_verified_scope": "Five actualhumanworkposes/durations/joints/linkmotionACKs in R13completeprimaryreference58b8b8c; nototherpolicies/contactforces.",
+  "evidence": "benchmark/evidence/workspace_reference_r13_v1/summary.json"
 }

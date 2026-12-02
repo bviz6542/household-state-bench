@@ -188,14 +188,15 @@ class PlanningClock:
             raise TimeoutError('Restoration grace exceeded' if restoration else 'Planning wall deadline exceeded')
 
 
-def require_remaining(now, start, *, intervals=0, work_seconds=0., reserve_exit=False):
-    values = (now, start, work_seconds)
+def require_remaining(now, start, *, intervals=0, work_seconds=0., reserve_exit=False, deadline=DEADLINE):
+    values = (now, start, work_seconds, deadline)
     if any(type(x) not in (int, float) or not math.isfinite(x) for x in values) or work_seconds < 0:
         raise ValueError('Measured finite native clock and work duration required')
+    if deadline <= 0: raise ValueError('Positive declared native deadline required')
     if type(intervals) is not int or not 0 <= intervals <= 80: raise ValueError('Bounded path interval count required')
     needed = INTERVAL_UPPER*(intervals + (80 if reserve_exit else 0)) + work_seconds
     if reserve_exit: needed += INTERVAL_UPPER
-    remaining = DEADLINE-(now-start)
+    remaining = deadline-(now-start)
     if now < start or remaining + 1e-9 < needed: raise TimeoutError('Native deadline reserve unavailable; no ACK or snap-to-finish')
     return dict(remaining_seconds=remaining, required_seconds=needed)
 

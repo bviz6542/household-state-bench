@@ -1,0 +1,14 @@
+{
+  "status": "FULL_25_FRAME_ALL_PTS_CPU_DECODE_PASS",
+  "source": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hygq1\\episode\\hygiene_task_qwen.mp4",
+  "source_sha256": "198ef06f39d335dea361b1873dd8adb75c4efcd5e2ae9491adfbe7e1c453a2c9",
+  "sharing": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hygq1\\qwen27b_full_label_corrected.mp4",
+  "sharing_sha256": "a5f7335a2d877dd097f94c57b6d195073a0b83f1295c3acfb3cbdd95095d9eed",
+  "frames": 25,
+  "first_pts": 0.0,
+  "last_pts": 2.4,
+  "scope": "Viewer header overlay and re-encode only; all original frames/order/PTS kept. Native camera scenes were not edited. Raw original preserved.",
+  "correction": "Shared compose_frame default appended SCRIPTED REFERENCE despite task-specific QWEN27B title; source is actual27B output, not scripted robot control",
+  "model_inputs_altered": false,
+  "model_or_native_rerun": false
+}

@@ -53,7 +53,24 @@ def main():
     contract=read(scenario/'cpu_contract_validation.json')
     require(contract['status']=='PASS' and contract['dinner_workflow_tests']==12
             and contract['native_runs']==contract['model_requests']==0,'Pure contract receipt cannot claim native/model execution')
-    require(all(digest(root/path)==value for path,value in contract['source_sha256'].items()),'Pure executor/test source changed after linked CPU receipt')
+    # This is an immutable historical 12-test receipt. Later opt-in v5 work
+    # must not rewrite it or pretend that it tested today's shared executor.
+    # Validate its exact source snapshot; the current executor is exercised
+    # independently by the repository's normal CPU test suite.
+    contract_snapshot=read(scenario/'cpu_contract_source_snapshot.json')
+    require(contract_snapshot['scope']=='HISTORICAL_CPU_RECEIPT_NOT_CURRENT_EXECUTOR'
+            and contract_snapshot['original_receipt_sha256']==digest(scenario/'cpu_contract_validation.json')
+            and set(contract_snapshot['source_paths'])==set(contract['source_sha256'])
+            =={'src/household_state_bench/dinner_workflow.py','tests/test_dinner_workflow.py'},
+            'Historical CPU source snapshot must bind the unchanged receipt and exact source set')
+    snapshot_root=(root/contract_snapshot['source_snapshot_root']).resolve()
+    require(snapshot_root==(root/'docs/evidence/dinner_cpu_contract_v1/source_snapshot').resolve()
+            and snapshot_root.is_relative_to(root/'docs/evidence') and snapshot_root.is_dir(),
+            'Historical CPU snapshot must be preserved under repository evidence')
+    for path,value in contract['source_sha256'].items():
+        original=(snapshot_root/path).resolve()
+        require(original.is_relative_to(snapshot_root) and original.is_file() and digest(original)==value,
+                'Original pure executor/test source differs from the historical CPU receipt: '+path)
     # Checklist links are current authoring references. A native execution freeze
     # preserves its historical pre-run hashes; amended authoring metadata must
     # not be rewritten to impersonate that older frozen source snapshot.
@@ -128,6 +145,7 @@ def main():
             'Packaged dinner resources differ from benchmark authoring resources')
     print(json.dumps({'status':'DINNER_LINKED_EVIDENCE_PASS','stage':task['status'],'task_objects':11,'final_dining_objects':8,
         'historical_sources_verified':source_count,'historical_metadata_verified':metadata_count,
+        'historical_v4_cpu_source_files_verified':2,'current_executor_validation':'Separate repository CPU test suite',
         'private_policies':3,'native_attempts_through_primary_run01':task['evaluation']['new_version_native_runs'],
         'copied_native_metadata_verified':native_files,'models_run':0,
         'external_asset_files_verified_here':False,'native_reexecuted_here':False,'video_redecoded_here':False}))

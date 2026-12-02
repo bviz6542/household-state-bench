@@ -1,0 +1,179 @@
+{
+  "status": "EVIDENCE_CONSISTENT_PARTIAL_REFERENCE_RUNTIME_ERROR",
+  "scope": "New full18/private04 closed scripted-reference only; partial2bag completion with later source-to-work Lunch body-plan failure. No oldcase audit or model-performance result.",
+  "case": {
+    "pid": 932857,
+    "seed": 106040012,
+    "Env_initializations": 1,
+    "tick": 2128,
+    "native_seconds": 212.80000000000737,
+    "frames": 2129,
+    "model_calls": 0,
+    "status": "ERROR"
+  },
+  "links": {
+    "plan_sha256": "f8035ab9c96bf584e9f9dfc25795f7cd4942f143a8ad730181572cd2977d1598",
+    "launch_exactplan_export_exit_agree": true,
+    "behavior3_sha256": {
+      "src/household_state_bench/family_livingroom_workflow.py": "5d2c2b8dc57c9d65d48b98628f0dfe00f64a8c9f920050636ebb0c33aff8776f",
+      "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json": "b7752af890ace7825b2b249b6073540440a1b8490b303655332e15169a8b7bf3",
+      "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json": "b7752af890ace7825b2b249b6073540440a1b8490b303655332e15169a8b7bf3"
+    },
+    "unchanged_body4_sha256": {
+      "scripts/run_family_livingroom_reference.py": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+      "src/household_state_bench/native_family_livingroom.py": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+      "src/household_state_bench/native_family_livingroom_putdown.py": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+      "src/household_state_bench/native_family_reference.py": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0"
+    },
+    "policy_author_readiness_sha256": "d2736e4251de44099a57a64d310466ead6f3929de3596c06b84aa607618fb800",
+    "plan_and_saved_actual_policy": "private_priority_04",
+    "actual_body_VERSION_remains_R17": true,
+    "existing_extractor_output_sha256": "760e26fd91bb55adc0146e4c91654561cca0334a1952d3230d420020069df204",
+    "extractor_rerun": false
+  },
+  "transport_reused": {
+    "receipt_sha256": "03f327aac99912aab375c6d434dbd4bb87858a6ab7d48b0a55b3fadf345b299e",
+    "archive_sha256": "080268f1f323f8d0e5833fafd6fc91e3ecfbbccd1d0d665bcfd61829db02cea9",
+    "archive_bytes": 108336866,
+    "files": 265,
+    "previous_CPU_decode_frames": 2129,
+    "CRC_SHA_decode_repeated": false
+  },
+  "observed_completed_work": {
+    "packs": [
+      {
+        "bag": "backpack",
+        "item": "crayons",
+        "native_id": 375,
+        "commit_native_s": 55.19999999999943,
+        "current_pose_15finger_rows": 51
+      },
+      {
+        "bag": "backpack",
+        "item": "handheld_game",
+        "native_id": 376,
+        "commit_native_s": 60.19999999999932,
+        "current_pose_15finger_rows": 51
+      },
+      {
+        "bag": "backpack",
+        "item": "reading_book",
+        "native_id": 374,
+        "commit_native_s": 88.49599999999958,
+        "current_pose_15finger_rows": 51
+      },
+      {
+        "bag": "toiletry_bag",
+        "item": "boxed_cleanser",
+        "native_id": 387,
+        "commit_native_s": 124.6000000000001,
+        "current_pose_15finger_rows": 51
+      },
+      {
+        "bag": "toiletry_bag",
+        "item": "boxed_moisturizer",
+        "native_id": 388,
+        "commit_native_s": 150.8960000000021,
+        "current_pose_15finger_rows": 51
+      },
+      {
+        "bag": "toiletry_bag",
+        "item": "conditioner_tube",
+        "native_id": 386,
+        "commit_native_s": 183.20000000000485,
+        "current_pose_15finger_rows": 51
+      }
+    ],
+    "native_Pack_seconds_each": 5,
+    "Finish_seconds_each": 2,
+    "completed_bag_timings": [
+      {
+        "bag": "backpack",
+        "finish_native_s": 90.49599999999961,
+        "deliver_native_s": 96.4959999999997
+      },
+      {
+        "bag": "toiletry_bag",
+        "finish_native_s": 185.20000000000502,
+        "deliver_native_s": 191.60000000000556
+      }
+    ],
+    "accepted_current_pose_15finger_readbacks": 306,
+    "rows_include_initial_measurements_not306_intervals": true,
+    "human_held_putdown_attempts": 7,
+    "completed_held_endpoint_release_retract_helpers": 6
+  },
+  "prefetch_predicates_unchanged": {
+    "strict_dispatch_previous_active_before_oldFinish": 0,
+    "strict_robot_count": 0,
+    "strict_otherbag_item_release_during_actualPack": 0,
+    "separate_current_at_RELEASE_before_later_namedFinish": 1,
+    "only_release": {
+      "object_id": "suitcase",
+      "release_native_s": 35.89599999999984,
+      "dispatch_previous_active": null,
+      "current_active_at_release": "backpack",
+      "strict_before_oldFinish": null
+    },
+    "interpretation": "Suitcase release has dispatchpreviousNone, so strictoldFinish remainsnull/0; currentat-releasebackpack laterFinish yields the separate observed relation1. No rebinding, favourable window selection or efficiency claim."
+  },
+  "last_failure": {
+    "error": "RuntimeError('One authored body plan exceeds declared root or wrist/EE bounds')",
+    "object_id": "lunch_cooler",
+    "native_id": 381,
+    "origin": "source (origin_slot=None), not waiting-bag promotion",
+    "destination": "active_bag_slot",
+    "held": true,
+    "phase": "human_table_putdown",
+    "stage": "ONE_ANALYTIC_FULL_BODY_LEAN_PLAN before rigid-fit/apply",
+    "planned_reach_sphere_verified": true,
+    "required_root_XZ_m": 0.5621422582714046,
+    "unchanged_root_XZ_cap_m": 0.45,
+    "root_Y_delta_m": -0.0961918830871582,
+    "root_tilt_degrees": 42.81119196294509,
+    "Y_and_tilt_inside_their_frozen_caps": true,
+    "rigid_solver_not_called_for_this_attempt": true,
+    "no_actual_lower_release_or_taskACK_for_Lunch": true,
+    "paused_original_human_controller_restore_verified": true,
+    "no_tolerance_or_source_change": true
+  },
+  "current_incomplete_and_closure": {
+    "completed_delivered_bags": [
+      "backpack",
+      "toiletry_bag"
+    ],
+    "pending_human_Lunch_held": true,
+    "complete": false,
+    "slots_are_claims_origins_and_reservations_not_goalproof": true,
+    "environment_close_error": null,
+    "actual_process_absent": true,
+    "signals_to_other_processes": 0,
+    "committed_packs_in_remaining_bags": {
+      "suitcase": 0,
+      "lunch_cooler": 0
+    }
+  },
+  "component_scope": {
+    "own_hand_source_not_self_approved": true,
+    "ROOT_hand_peer_sha256": "a8215907bfcc794dd9ae2429ecc0f34873ab10614d11ab77e13c02c92166e40d",
+    "six_helpers_and_six_packs_are_actual_current18_evidence_not_oldshort_transfer": true,
+    "ROOT_video_RGB_QA_separate": true
+  },
+  "limits": [
+    "Changed private policy and fresh seed are a new partialcondition, not evidence of improvement/worsening or learned-policy efficiency.",
+    "Necessary sphere success does not make an over-budget bodyplan valid, and does not prove a globally unreachable task.",
+    "Kinematic body/hand/skeletonfoot/facial proxies do not establish force/contact, physical footplant, balance or optical gaze.",
+    "No oldaudit/test/CRC/decode/SDK/native/SSH/source edit or extractor rerun."
+  ],
+  "selected_new_raw_sha256": {
+    "control/prospective_reference_v18.json": "f8035ab9c96bf584e9f9dfc25795f7cd4942f143a8ad730181572cd2977d1598",
+    "export_manifest.json": "7f3b0f38577fbcbc0bd520dcf1d0680693440dda8d834811455bc9995219803c",
+    "episode/result.json": "1e389839edb2c81374c518b1c8fb8022118cf16a5938194c41312ce83d875e57",
+    "episode/events.json": "9737fb682b674a9528a510ae1ee1e385437aa313081d4b6e8baedb5e966a5ab8",
+    "episode/human_table_putdown.jsonl": "b4c4401702948657ae096163bcfd479dfe7ab5af58e465a937346bc8387af31e",
+    "episode/static_hold_measurements.jsonl": "9e8dd891fa331a7106b5df4ca91dde18908f9634544aebb3f72121e60bb29074",
+    "episode/owned_cleanup.json": "49b90c220d6cb79ac3c6644fb489ffad62323c84cc9d2feac67c6ec01a6e1030",
+    "control/owned_exit_reference18_v1.json": "943f0a4a4ac916d13adb2789779a5bb21678b20d06b149377fc442fa52c5a857"
+  },
+  "findings": []
+}

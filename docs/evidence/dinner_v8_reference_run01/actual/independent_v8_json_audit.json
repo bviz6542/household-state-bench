@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "validation_scope": "V8_SCRIPTED_REFERENCE_JSON_ONLY",
+  "checks": {
+    "required_full_reference_files": true,
+    "scope_same_ids_pot_stove_dining9": true,
+    "five_foods_and_native_stirs": true,
+    "actual_two_cycle_portions_and_transports": true,
+    "cleanup_continuity": true,
+    "public_static_whitelist": true
+  },
+  "errors": {},
+  "metrics": {
+    "observed_transport_actors": {
+      "soup_bowl_1": "robot",
+      "soup_bowl_2": "human",
+      "kitchen_knife": "robot",
+      "cutting_board": "robot"
+    },
+    "qualified_portion_intervals": {
+      "soup_bowl_1": {
+        "uncredited_initial_rest_seconds": 0.0,
+        "initial_rest_credited_as_work_seconds": 0.0,
+        "qualified_native_seconds": 12.000000000001023,
+        "qualified_workflow_seconds": 11.999999999999318
+      },
+      "soup_bowl_2": {
+        "uncredited_initial_rest_seconds": 0.0,
+        "initial_rest_credited_as_work_seconds": 0.0,
+        "qualified_native_seconds": 12.000000000000568,
+        "qualified_workflow_seconds": 12.00000000000017
+      }
+    },
+    "metadata_frames": 2757,
+    "native_seconds": 272.6000000000101,
+    "encoded_frames": "NOT_DECODED",
+    "public_samples": 5,
+    "static_actions": 17,
+    "proposed_images": 3,
+    "native_policy_source_views": 4
+  },
+  "model_requests": 0,
+  "training_steps": 0,
+  "unverified": {
+    "video_decode": "SEPARATE_REQUIRED",
+    "pixel_readability": "OPERATOR_REVIEW_REQUIRED",
+    "pixel_text_OCR": "NOT_RUN_METADATA_WHITELIST_ONLY",
+    "every_frame_motion": "NOT_CLAIMED_SPARSE_AUDITS",
+    "shared_capabilities": "RUNTIME_SOURCE_AND_TESTS_NOT_CERTIFIED_BY_ONE_TRACE",
+    "physics": "KINEMATIC_NO_FLUID_CONTACT_OR_LEARNED_POLICY_CLAIM"
+  },
+  "clock_contract": {
+    "native_to_nominal_tolerance_seconds": 0.008,
+    "native_frame_dt_bounds_seconds": [
+      0.09,
+      0.11
+    ],
+    "phase_duration_tolerance_seconds": 1e-06,
+    "basis": "Fixed 8ms native physics quantum; stored clocks remain unchanged"
+  },
+  "seed": 104720002,
+  "check_count": 6
+}

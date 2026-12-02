@@ -6,14 +6,12 @@ the arrived equipment, checks work and clears the loose USB cable from the old
 table. This is an authored household reason, rather than a quotation of an
 earlier agreement. The historical9505 final-position placeholder is preserved.
 
-The implementation is **CPU_CONTRACT_TESTED**. Its new native layout, work
-cycle, complete reference and model evaluation have **not run**. Historical
-workspace evidence does not pass this version's checklist.
-The layout/hypothetical working-pose probe is source-reviewable. Bounded
-transport reach is now implemented in source, but its real native fits have not
-run. Full reference execution is blocked before Env creation until an exact
-independent full-source **and prospective-candidate** review passes. Historical
-force-snap/destination pose setters alone do not establish transport capability.
+The current implemented flow, complete R13 native reference, runtime-limited
+Qwen pilots and R15 correction are reported in
+[workspace reference v15](workspace_reference_v15.md). That report supersedes
+the historical CPU-only readiness and reproduction notes below. The original
+frozen sources/evidence remain unchanged; this page retains the original
+low-level authoring description.
 
 ## Goal and choices
 

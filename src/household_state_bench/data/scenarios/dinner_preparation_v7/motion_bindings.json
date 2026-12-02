@@ -1,0 +1,148 @@
+{
+  "schema": "dinner_preparation_v7_motion_bindings_v1",
+  "scenario_id": "dinner_preparation_v7",
+  "status": "ONE_POLICY03_NATIVE_REFERENCE_VALIDATED_JSON_9_OF_9",
+  "bindings": [
+    {
+      "work": "WASH",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "set_two_hand_wash_pose"
+      ],
+      "behavior": "Reuse actual two-hand held-food sink work."
+    },
+    {
+      "work": "CHOP",
+      "source": "src/household_state_bench/dinner_cooking_motion_v6.py",
+      "symbols": [
+        "set_gripped_chop_pose"
+      ],
+      "behavior": "Reuse actual right-hand knife grasp and released supported food with left support; not physical mesh cutting."
+    },
+    {
+      "work": "STIR_AFTER_ADD_AND_FINAL_COOK",
+      "source": "src/household_state_bench/dinner_stir_motion_v7.py",
+      "per_add_intervals": 5,
+      "per_add_seconds": 4.0,
+      "distinct_final_cook_seconds": 25.0,
+      "required_evidence": [
+        "actual native ladle grasp",
+        "actual rendered bowl mesh COM and bounds",
+        "actual transformed pot geometry and liquid surface",
+        "bowl in liquid and inside pot",
+        "actual hand motion and fresh native clock"
+      ],
+      "desired_target_only_is_not_evidence": true,
+      "fluid_dynamics": false,
+      "symbols": [
+        "set_immersed_ladle_stir_pose"
+      ],
+      "observed_actual_bowl_submerged_fraction": 1.0,
+      "observed_actual_bowl_depth_mm_range": [
+        44.15,
+        45.59
+      ]
+    },
+    {
+      "work": "HUMAN_AND_ROBOT_WALK",
+      "source": "src/household_state_bench/dinner_locomotion_v7.py",
+      "actors": [
+        "human",
+        "robot"
+      ],
+      "behavior": "Displayed walking joints follow actual native translation and turning; preserve held prop ownership, and stop when neither translation nor turning occurs.",
+      "dynamic_balance_or_contact": false,
+      "symbols": [
+        "NativeDinnerLocomotion"
+      ],
+      "observed_human_path_m": 76.74,
+      "observed_robot_path_m": 92.61,
+      "spot_authored_fk_fit_error_mm": 3.63
+    },
+    {
+      "work": "POT_HANDOFF_AND_TOOL_CLEANUP",
+      "source": "src/household_state_bench/native_dinner_reference.py",
+      "behavior": "Named human performs actual same-pot stove-to-serving-counter handoff and same-used-knife/board transport to separated sink-side supports. Robot carries only the released serving-counter pot to dining."
+    }
+  ],
+  "cleanup_required_tools": [
+    "kitchen_knife",
+    "cutting_board"
+  ],
+  "ladle_is_supporting_prop_not_terminal_goal": true,
+  "native_pose_or_execution_validated": true,
+  "three_view_readability_validated": false,
+  "new_version_motion_registered": true,
+  "native_runs": 2,
+  "model_runs": 0,
+  "evidence": [
+    "docs/evidence/dinner_v7_reference_run02/actual/stirring_audit.json",
+    "docs/evidence/dinner_v7_reference_run02/actual/chop_motion_audit.json",
+    "docs/evidence/dinner_v7_reference_run02/actual/locomotion_audit.json",
+    "docs/evidence/dinner_v7_reference_run02/actual/serving_handoff_audit.json",
+    "docs/evidence/dinner_v7_reference_run02/actual/terminal_native_evidence.json",
+    "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+    "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit.json",
+    "docs/evidence/dinner_v7_reference_run02/actual/video_decode_v1.json"
+  ],
+  "public_video_operator_detail_inset": false,
+  "operator_detail_raw_sources_separate": true,
+  "successful_native_reference_runs": 1,
+  "failed_native_reference_attempts": 1,
+  "native_execution_observed": true,
+  "native_validation_status": "PASS_9_OF_9_SCOPED_JSON_AUDIT",
+  "independent_json_audit": {
+    "status": "PASS",
+    "passed": 9,
+    "total": 9,
+    "scope": "V7_SCRIPTED_REFERENCE_JSON_ONLY_ONE_POLICY03",
+    "receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+    "local_verified_receipt": "build/dinner-reference/v7-motion/run02/independent_v7_json_audit_v2.json",
+    "check_names": [
+      "required_files_readable",
+      "scripted_scope_five_foods_eight_supports",
+      "five_add_short_stir_sequences",
+      "actual_rendered_liquid_contact_and_final_cook",
+      "native_right_palm_knife_grasp",
+      "actual_handoff_and_postcook_human_cleanup",
+      "actual_human_spot_locomotion",
+      "owned_cleanup_full_native_frame_metadata",
+      "public_input_declared_text_whitelist"
+    ],
+    "historical_checker_correction": {
+      "original_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit.json",
+      "original_status": "FAIL",
+      "original_passed": 8,
+      "original_total": 9,
+      "original_error": "native_right_palm_knife_grasp: Native chop motion invalid",
+      "original_receipt_preserved": true,
+      "new_receipt": "docs/evidence/dinner_v7_reference_run02/actual/independent_v7_json_audit_v2.json",
+      "new_status": "PASS",
+      "new_passed": 9,
+      "new_total": 9,
+      "correction": "Exclude only the exact zero-dt duplicate of the initial potato chop observation at native128.000s with the same native ID and audit. It receives zero work credit; later working/finish samples still require actual valid motion and four native/qualified seconds.",
+      "excluded_initial_duplicate_observations": 1,
+      "zero_dt_samples_credited_as_work": 0,
+      "potato_native_duration_seconds": 4.000000000000341,
+      "potato_qualified_workflow_seconds": 3.999999999999787,
+      "checker_boundary_tests_passed": 11,
+      "raw_run_modified": false,
+      "new_native_run_or_strategy_created": false
+    },
+    "evidence_directory": "docs/evidence/dinner_v7_reference_run02/actual",
+    "publication_status": "ROOT_CREATING_LINKED_EVIDENCE_AND_REPORT"
+  },
+  "scope": "Validated scripted kinematic motion/reference run02, one policy03. Original failed checker is preserved; revised checker excludes one exact initial zero-dt duplicate with zero work credit and still requires valid later motion and four native/qualified chop seconds. No per-frame motion/contact/dynamics, general readability or VLM inference claim.",
+  "physical_contact_validated": false,
+  "video_decode": {
+    "status": "PASS",
+    "receipt": "docs/evidence/dinner_v7_reference_run02/actual/video_decode_v1.json",
+    "decoded_frames": 2631,
+    "returncode": 0,
+    "stderr": "",
+    "whole_video": true,
+    "gpu_decode": false,
+    "visual_readability_or_pixel_OCR_validated": false
+  },
+  "per_frame_hand_motion_independently_validated": false
+}

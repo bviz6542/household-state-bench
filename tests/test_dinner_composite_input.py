@@ -135,7 +135,7 @@ class DinnerCompositeTests(unittest.TestCase):
         source = ROOT/'benchmark/scenarios/dinner_preparation_v4/inference_protocol_v2.json'
         self.assertEqual(source.read_bytes(), protocol_path('v2').read_bytes())
         with self.assertRaises(ValueError):
-            load_inference_protocol('v3')
+            load_inference_protocol('v4')
 
 
 if __name__ == '__main__':

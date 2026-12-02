@@ -1,0 +1,784 @@
+{
+  "schema": "dinner_preparation_v8_definition_v1",
+  "scenario_id": "dinner_preparation_v8",
+  "case_id": "9502",
+  "title_ko": "저녁상 준비: 수프 두 그릇과 함께 하는 운반·정리",
+  "previous_version": "dinner_preparation_v7",
+  "status": "NATIVE_REFERENCE_VALIDATED",
+  "native_ready": false,
+  "runtime_status": "ONE_POLICY03_NATIVE_REFERENCE_VERIFIED_MODEL_PROTOCOL_PENDING",
+  "runtime_implemented_for_this_version": true,
+  "native_runs": 6,
+  "model_runs": 0,
+  "successful_native_reference_runs": 1,
+  "training_steps": 0,
+  "supersedes_scope": "New two-bowl portioning and shared delivery/cleanup contract. V7 native results remain historical and are not V8 evidence.",
+  "task_objects": [
+    {
+      "id": "tomato_a",
+      "template_key": "tomato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "tomato_b",
+      "template_key": "tomato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "potato",
+      "template_key": "potato",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "carrot",
+      "template_key": "procedural_carrot_v5",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "onion",
+      "template_key": "procedural_onion_v5",
+      "role": "ingredient",
+      "initial_station": "fridge"
+    },
+    {
+      "id": "plate_1",
+      "template_key": "plate",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "plate_2",
+      "template_key": "plate",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "spoon_1",
+      "template_key": "spoon",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "spoon_2",
+      "template_key": "spoon",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "napkin_1",
+      "template_key": "procedural_napkin",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "napkin_2",
+      "template_key": "procedural_napkin",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "bread_side",
+      "template_key": "bread",
+      "role": "table_setting",
+      "initial_station": "cupboard"
+    },
+    {
+      "id": "kitchen_knife",
+      "template_key": "existing_native_knife",
+      "role": "cleanup_required_auxiliary_tool",
+      "initial_station": "chopping_board",
+      "terminal_station": "sink",
+      "allowed_actors": [
+        "human",
+        "robot"
+      ]
+    },
+    {
+      "id": "cutting_board",
+      "template_key": "existing_native_cutting_board",
+      "role": "cleanup_required_auxiliary_tool",
+      "initial_station": "chopping_board",
+      "terminal_station": "sink",
+      "allowed_actors": [
+        "human",
+        "robot"
+      ]
+    },
+    {
+      "id": "soup_bowl_1",
+      "template_key": "procedural_concave_soup_bowl_v8",
+      "role": "individual_soup_portion",
+      "initial_station": "serving_counter",
+      "initial_fill_fraction": 0.0,
+      "terminal_station": "dining_table",
+      "allowed_delivery_actors": [
+        "human",
+        "robot"
+      ]
+    },
+    {
+      "id": "soup_bowl_2",
+      "template_key": "procedural_concave_soup_bowl_v8",
+      "role": "individual_soup_portion",
+      "initial_station": "serving_counter",
+      "initial_fill_fraction": 0.0,
+      "terminal_station": "dining_table",
+      "allowed_delivery_actors": [
+        "human",
+        "robot"
+      ]
+    }
+  ],
+  "task_instance_count": 16,
+  "payload_object_ids": [
+    "tomato_a",
+    "tomato_b",
+    "potato",
+    "carrot",
+    "onion",
+    "plate_1",
+    "plate_2",
+    "spoon_1",
+    "spoon_2",
+    "napkin_1",
+    "napkin_2",
+    "bread_side",
+    "soup_bowl_1",
+    "soup_bowl_2"
+  ],
+  "payload_object_count": 14,
+  "ingredient_ids": [
+    "tomato_a",
+    "tomato_b",
+    "potato",
+    "carrot",
+    "onion"
+  ],
+  "table_setting_ids": [
+    "plate_1",
+    "plate_2",
+    "spoon_1",
+    "spoon_2",
+    "napkin_1",
+    "napkin_2",
+    "bread_side"
+  ],
+  "soup_bowl_ids": [
+    "soup_bowl_1",
+    "soup_bowl_2"
+  ],
+  "final_dining_object_ids": [
+    "plate_1",
+    "plate_2",
+    "spoon_1",
+    "spoon_2",
+    "napkin_1",
+    "napkin_2",
+    "bread_side",
+    "soup_bowl_1",
+    "soup_bowl_2"
+  ],
+  "final_dining_object_count": 9,
+  "cleanup_tool_ids": [
+    "kitchen_knife",
+    "cutting_board"
+  ],
+  "cleanup_tool_count": 2,
+  "working_prop_ids": [
+    "meal_pot",
+    "ladle"
+  ],
+  "working_prop_count": 2,
+  "all_interactable_object_ids": [
+    "tomato_a",
+    "tomato_b",
+    "potato",
+    "carrot",
+    "onion",
+    "plate_1",
+    "plate_2",
+    "spoon_1",
+    "spoon_2",
+    "napkin_1",
+    "napkin_2",
+    "bread_side",
+    "soup_bowl_1",
+    "soup_bowl_2",
+    "kitchen_knife",
+    "cutting_board",
+    "meal_pot",
+    "ladle"
+  ],
+  "all_interactable_object_count": 18,
+  "native_id_binding": {
+    "base_recipe_ids": [
+      "tomato_a",
+      "tomato_b",
+      "potato",
+      "carrot",
+      "onion",
+      "meal_pot",
+      "plate_1",
+      "plate_2",
+      "spoon_1",
+      "spoon_2",
+      "napkin_1",
+      "napkin_2",
+      "bread_side"
+    ],
+    "base_recipe_map_count": 13,
+    "base_recipe_map_includes_working_pot": true,
+    "additional_soup_bowl_ids": [
+      "soup_bowl_1",
+      "soup_bowl_2"
+    ],
+    "soup_bowls_bound_separately": true,
+    "cleanup_tool_ids": [
+      "kitchen_knife",
+      "cutting_board"
+    ],
+    "cleanup_tools_bound_separately": true,
+    "ladle_separate_working_prop": true,
+    "decorative_liquid_insert_instances": 4,
+    "decorative_insert_ids_not_logical_task_objects": true,
+    "all_bound_object_ids_must_be_distinct": true
+  },
+  "ultimate_goal": {
+    "ko": "사람과 로봇이 토마토 2개·감자·당근·양파로 수프를 만들고 두 사람이 먹을 저녁상을 차린다. 사람은 재료를 씻고 썰어 냄비에 넣을 때마다 4초씩 젓고, 마지막에 별도로 25초 조리한다. 냄비는 가스레인지에 그대로 둔다. 사람이 보조 조리대의 빈 수프 그릇 두 개에 각각 국자로 두 번씩 수프를 담는다. 사람과 로봇은 완성된 그릇 두 개와 식기 7개를 식탁으로 옮기고, 사용한 칼과 도마를 싱크대 옆 정리자리로 옮긴다. 수프 그릇과 조리도구를 누가 운반할지는 고정하지 않는다.",
+    "en": "Make two individual soup servings, finish the two-person dinner table and clear used tools together. The same cooking pot remains on the stove. The person performs two real ladle scoops per initially empty counter bowl. Either partner may deliver either full released bowl or clear either used knife/board, subject to current exclusive ownership."
+  },
+  "sub_goals": [
+    {
+      "id": "ingredients_washed",
+      "label_ko": "다섯 재료 세척 완료",
+      "requires": {
+        "washed_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato",
+          "carrot",
+          "onion"
+        ]
+      }
+    },
+    {
+      "id": "ingredients_chopped",
+      "label_ko": "다섯 재료 손질 완료",
+      "requires": {
+        "chopped_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato",
+          "carrot",
+          "onion"
+        ]
+      }
+    },
+    {
+      "id": "ingredients_added",
+      "label_ko": "손질한 다섯 재료를 같은 냄비에 넣기",
+      "requires": {
+        "added_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato",
+          "carrot",
+          "onion"
+        ],
+        "pot_id": "meal_pot",
+        "all_adds_by": "human"
+      }
+    },
+    {
+      "id": "stir_after_each_add",
+      "label_ko": "재료를 넣을 때마다 4초씩 다섯 번 젓기",
+      "requires": {
+        "ingredient_ids": [
+          "tomato_a",
+          "tomato_b",
+          "potato",
+          "carrot",
+          "onion"
+        ],
+        "one_verified_stir_after_each_actual_add": true,
+        "completed_stir_count": 5,
+        "seconds_per_stir": 4.0,
+        "total_intermediate_stir_seconds": 20.0,
+        "same_pot_id": "meal_pot",
+        "same_ladle_grasp_verified": true,
+        "native_motion_evidence_required": true,
+        "actual_ladle_render_bowl_com_below_liquid_surface": true,
+        "actual_rendered_bowl_inside_pot": true,
+        "desired_ik_target_alone_is_not_evidence": true
+      }
+    },
+    {
+      "id": "final_cook_on_stove",
+      "label_ko": "중간 젓기 다섯 번 뒤 별도로 25초 최종 조리",
+      "requires": {
+        "pot_id": "meal_pot",
+        "on_stove_while_cooking": true,
+        "all_intermediate_stirs_completed": true,
+        "final_cook_seconds": 25.0,
+        "overlaps_last_intermediate_stir": false,
+        "human_stir_evidence_required": true,
+        "cooked": true,
+        "actual_ladle_render_bowl_com_below_liquid_surface": true,
+        "actual_rendered_bowl_inside_pot": true,
+        "desired_ik_target_alone_is_not_evidence": true
+      }
+    },
+    {
+      "id": "two_soup_bowls_portioned",
+      "label_ko": "빈 수프 그릇 두 개에 각각 두 국자씩 담기",
+      "requires": {
+        "bowl_ids": [
+          "soup_bowl_1",
+          "soup_bowl_2"
+        ],
+        "actor": "human",
+        "source_pot_id": "meal_pot",
+        "pot_stays_on_stove": true,
+        "actual_scoops_per_bowl": 2,
+        "qualified_seconds_per_scoop": 6.0,
+        "native_grasp_dip_pour_evidence_required": true,
+        "fill_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "native_bowl_ids_unchanged": true,
+        "all_fractions_one": true
+      }
+    },
+    {
+      "id": "dinner_table_ready",
+      "label_ko": "수프 두 그릇과 식기 일곱 개를 식탁에 차리기",
+      "requires": {
+        "current_on_dining_table_ids": [
+          "plate_1",
+          "plate_2",
+          "spoon_1",
+          "spoon_2",
+          "napkin_1",
+          "napkin_2",
+          "bread_side",
+          "soup_bowl_1",
+          "soup_bowl_2"
+        ],
+        "both_soup_bowls_full": true,
+        "all_released_and_supported": true,
+        "allowed_delivery_actors": [
+          "human",
+          "robot"
+        ],
+        "fixed_owner_required": false
+      }
+    },
+    {
+      "id": "used_tools_cleared",
+      "label_ko": "사용한 칼과 도마를 함께 정리하기",
+      "requires": {
+        "tool_ids": [
+          "kitchen_knife",
+          "cutting_board"
+        ],
+        "destination": "sink",
+        "location_ko": "싱크대 옆 정리자리",
+        "same_native_used_tools": true,
+        "all_released_and_supported": true,
+        "distinct_supported_offsets": true,
+        "allowed_actors": [
+          "human",
+          "robot"
+        ],
+        "fixed_owner_required": false
+      }
+    },
+    {
+      "id": "finish_cleanly",
+      "label_ko": "냄비와 도구·문·운반 상태 마무리",
+      "requires": {
+        "current_same_pot_on_stove": true,
+        "pot_native_id_unchanged": true,
+        "source_containers_closed": [
+          "fridge",
+          "cupboard"
+        ],
+        "both_partners_empty_handed": true,
+        "ladle_released": true,
+        "pending_processing": 0,
+        "pending_transports": 0,
+        "active_object_or_container_claims": 0
+      }
+    }
+  ],
+  "roles": {
+    "human_only_semantic_work": [
+      "WASH",
+      "CHOP",
+      "ADD_TO_POT",
+      "STIR_AFTER_ADD",
+      "FINAL_STIR_COOK",
+      "PORTION_SOUP"
+    ],
+    "human_can_supply_ingredients": true,
+    "chop_uses_tool_grasp": true,
+    "both_partners_walk_motion_required": true,
+    "shared_work": [
+      "available unclaimed fridge ingredient supply",
+      "available unclaimed table setting delivery",
+      "either full released soup bowl delivery",
+      "either used knife/board cleanup"
+    ],
+    "bowl_delivery_actors": [
+      "human",
+      "robot"
+    ],
+    "tool_cleanup_actors": [
+      "human",
+      "robot"
+    ],
+    "bowl_or_cleanup_fixed_actor_is_success_predicate": false,
+    "claims_prevent_duplicate_simultaneous_work": true,
+    "work_tool_grasp_excludes_same_actor_transport": true,
+    "pot_transport_allowed": false
+  },
+  "work_flow": {
+    "per_ingredient": [
+      "either_partner_open_fridge_pick_close",
+      "released_handoff_at_input_counter",
+      "human_transfer_to_sink",
+      "human_two_hand_wash",
+      "human_transfer_to_board_and_release_food",
+      "human_left_support_food_right_native_knife_grasp_chop",
+      "human_add_to_stove_pot",
+      "human_native_ladle_stir_4_seconds",
+      "human_release_ladle_before_next_task"
+    ],
+    "ingredient_order_is_fixed": false,
+    "human_can_supply_ingredients": true,
+    "human_supply_when_no_feasible_processing_before_settings": true,
+    "human_supply_override_does_not_interrupt_current_work": true,
+    "each_actual_add_requires_its_own_verified_stir": true,
+    "stir_after_each_add_seconds": 4.0,
+    "final_cooking_requires_all_verified_adds_and_stirs": true,
+    "final_cooking_overlaps_last_add_stir": false,
+    "require_serving_handoff": false,
+    "require_soup_portioning": true,
+    "require_postcook_cleanup": true,
+    "pot_stays_on_stove": true,
+    "empty_bowl_fetch_required": false,
+    "filled_bowl_delivery_and_used_tool_cleanup_shared": true,
+    "after_final_cooking": [
+      "human_keep_same_pot_on_stove",
+      "human_dip_and_pour_first_scoop_into_an_available_counter_bowl",
+      "first_verified_scoop_changes_visual_fraction_0_to_half",
+      "human_dip_and_pour_second_scoop_into_same_bowl",
+      "second_verified_scoop_changes_visual_fraction_half_to_full",
+      "either_free_partner_can_claim_and_deliver_full_released_bowl",
+      "human_portions_other_bowl_when_available",
+      "either_free_partner_can_claim_and_clear_used_knife_or_board",
+      "finish_remaining_unclaimed_settings"
+    ],
+    "delivery_of_first_full_bowl_may_overlap_second_bowl_portioning": true,
+    "cleanup_after_final_cooking_may_overlap_other_actor_portioning_or_delivery": true,
+    "private_reference_actor_preferences_are_not_eligibility_masks": true
+  },
+  "authored_processing_times_seconds": {
+    "wash_per_ingredient": 5.0,
+    "chop_per_ingredient": 4.0,
+    "stir_after_each_add": 4.0,
+    "intermediate_stir_count": 5,
+    "total_intermediate_stir": 20.0,
+    "cook_after_all_adds_and_stirs": 25.0,
+    "total_stir_and_final_cooking": 45.0,
+    "timing_status": "Author-selected demonstration times, not measured real cooking durations. The five intermediate stirs and final25-second cooking phase do not overlap.",
+    "portion_scoops_per_bowl": 2,
+    "portion_seconds_per_scoop": 6.0,
+    "portion_seconds_per_bowl": 12.0,
+    "portion_bowl_count": 2,
+    "total_portion_seconds": 24.0
+  },
+  "initial_setting": {
+    "source_scene_id": "102817140",
+    "source_episode_scaffold": "536; initializer only, not evaluation replay",
+    "source_asset_layout_version": "dinner_preparation_v5",
+    "all_initial_ingredients_in_actual_fridge": true,
+    "all_initial_settings_in_actual_cupboard": true,
+    "proposed_ingredient_offsets_xz_m": {
+      "tomato_a": [
+        -0.12,
+        -0.08
+      ],
+      "tomato_b": [
+        0.0,
+        -0.08
+      ],
+      "potato": [
+        0.12,
+        -0.08
+      ],
+      "carrot": [
+        -0.04,
+        0.08
+      ],
+      "onion": [
+        0.11,
+        0.08
+      ]
+    },
+    "ingredient_collision_margin_m": 0.002,
+    "soup_bowls_initial_station": "serving_counter",
+    "soup_bowls_initially_empty": true,
+    "initial_bowls_released_and_supported": true,
+    "proposed_bowl_offsets_xz_m": {
+      "soup_bowl_1": [
+        0.0,
+        -0.17
+      ],
+      "soup_bowl_2": [
+        0.0,
+        0.17
+      ]
+    },
+    "serving_counter": "Fixed public support adjacent to stove within authored ladle reach; no storage retrieval requirement for initial V8.",
+    "cleanup_station": "sink",
+    "cleanup_layout": "Separate supported offsets on the sink-side countertop.",
+    "new_layout_validated": true,
+    "source_layout_evidence_not_v8_execution": true,
+    "layout_validation_scope": "Probe05 calibrated two actual existing counter-supported bowls under strict native cycles; full run01 walked to the calibrated navmesh stances. Initial empty bowls were not fetched from storage."
+  },
+  "working_props": [
+    {
+      "id": "meal_pot",
+      "role": "same_stove_pot_source_not_dining_payload",
+      "must_remain_on_stove": true
+    },
+    {
+      "id": "ladle",
+      "role": "human_stir_and_portion_tool_not_dining_payload"
+    }
+  ],
+  "human_policy": {
+    "private_file": "private/human_variations.json",
+    "status": "POLICY03_REFERENCE_EXECUTED_ONCE_OTHERS_PENDING",
+    "availability_filtered": true,
+    "all_declared_policies_executed": false,
+    "selected_policy_and_future_not_model_input": true,
+    "executed_policy_ids": [
+      "private_dinner_priority_03"
+    ],
+    "successful_native_references": 1
+  },
+  "state_semantics": {
+    "food": "Rigid ingredients with semantic washing/chopping/pot membership; no cutting/fluid/heat simulation.",
+    "portion": "Root adapter must verify actual current ladle grasp, soup dip, bowl-target pour and six qualified native seconds before each visual fraction advance. Timers or set_fill_fraction alone do not complete a scoop.",
+    "bowls": "Original project-authored open concave render shells with an explicit grasp collision hull. Each bowl native ID is stable; two precreated stable-ID half/full liquid inserts are visual stages, not fluid volume simulation.",
+    "shared_roles": "Current exclusive claims and actual same-ID native grasp/release/support govern either actor delivering either bowl or clearing either tool. No actor-to-object assignment is part of task success.",
+    "pot": "The same working pot remains on the actual stove throughout cooking, portioning and terminal state; no pot delivery or pot handoff exists.",
+    "walking": "Preserve V7 authored native gait during kinematic navigation; no balance/contact-force simulation."
+  },
+  "public_observation_contract": {
+    "status": "SCRIPTED_VISUAL_OBSERVATION_RECORDED_MODEL_PROTOCOL_PENDING",
+    "image_count": 3,
+    "views": [
+      "bird",
+      "human",
+      "robot"
+    ],
+    "same_native_tick": true,
+    "identity_labels_only": true,
+    "identity_caption_visibility_validation_pending": true,
+    "static_goal_ko": "사람과 함께 수프 두 그릇과 식기를 식탁에 차리고, 사용한 조리도구를 정리해 주세요.",
+    "goal_is_implicit_household_mission_not_next_action_instruction": true,
+    "static_action_grammar_will_be_public": true,
+    "dynamic_ready_progress_action_or_future_captions_allowed": false,
+    "forbidden_dynamic_text": [
+      "READY",
+      "meal_ready",
+      "Cooked",
+      "progress counts",
+      "next action hints",
+      "private human policy or future"
+    ],
+    "physical_completion_cue": "Actual ladling and current liquid level in the same counter bowls; full bowl delivery eligibility must not be announced by READY/progress/action text.",
+    "hidden_state_text_not_model_input": true,
+    "model_input_or_public_video_must_not_use_operator_QA_detail_sources": true,
+    "public_video_allowed_overlays": [
+      "static mission",
+      "native elapsed time",
+      "current object identity only"
+    ],
+    "public_video_disallowed_overlays": [
+      "GT progress panel",
+      "cooking/completion status text",
+      "recommended action",
+      "human action hint",
+      "selected private policy"
+    ],
+    "operator_QA_separate": true,
+    "model_readability_or_readiness_inference_validated": false,
+    "recorded_model_queries": 0,
+    "full_video_decode_status": "PASS"
+  },
+  "model_evaluation": {
+    "status": "NOT_IMPLEMENTED_FOR_V8",
+    "native_scripted_reference_only": true,
+    "model_runs": 0,
+    "training_steps": 0,
+    "action_catalog_status": "PUBLIC_17_ACTION_PROTOCOL_PENDING",
+    "previous_protocol_reusable_without_review": false,
+    "provisional_robot_capabilities": [
+      "ingredient supply",
+      "table-setting delivery",
+      "either full soup-bowl delivery",
+      "either used-tool cleanup",
+      "wait"
+    ],
+    "warning": "No V8 model input protocol, inference trial, training or visual-readiness result is claimed.",
+    "declared_public_action_candidate_count": 17
+  },
+  "native_setup_attempt_count": 5,
+  "successful_setup_attempt_count": 1,
+  "failed_setup_attempt_count": 4,
+  "native_reference_runs": 1,
+  "failed_native_reference_runs": 0,
+  "engineering_attempt_count": 6,
+  "native_reference_evidence": {
+    "pro_output": "outputs/dinner_v8_reference_run01",
+    "source_commit": "449e3bc",
+    "seed": 104720002,
+    "private_policy": "private_dinner_priority_03",
+    "status": "complete",
+    "task_success": true,
+    "native_seconds": 272.6,
+    "continuous_frames": 2757,
+    "washed_ingredient_count": 5,
+    "chopped_ingredient_count": 5,
+    "added_ingredient_count": 5,
+    "intermediate_stir_count": 5,
+    "seconds_per_intermediate_stir": 4.0,
+    "separate_final_cook_seconds": 25.0,
+    "qualified_seconds_per_bowl": 12.0,
+    "actual_dip_count_per_bowl": 2,
+    "actual_pour_count_per_bowl": 2,
+    "full_run_initial_rest_used": false,
+    "same_pot_native_id": 386,
+    "same_pot_stays_on_stove": true,
+    "current_dining_supported_unheld_count": 9,
+    "observed_shared_transports": {
+      "bowl_deliveries": [
+        {
+          "object_id": "soup_bowl_1",
+          "native_id": 394,
+          "actor": "robot",
+          "release_native_seconds": 263.1,
+          "destination": "dining_table"
+        },
+        {
+          "object_id": "soup_bowl_2",
+          "native_id": 398,
+          "actor": "human",
+          "release_native_seconds": 272.5,
+          "destination": "dining_table"
+        }
+      ],
+      "tool_cleanups": [
+        {
+          "object_id": "cutting_board",
+          "native_id": 395,
+          "actor": "robot",
+          "release_native_seconds": 245.9,
+          "destination": "sink"
+        },
+        {
+          "object_id": "kitchen_knife",
+          "native_id": 392,
+          "actor": "robot",
+          "release_native_seconds": 250.1,
+          "destination": "sink"
+        }
+      ],
+      "assignments_are_observations_not_fixed_permissions": true
+    },
+    "owned_pid": 569534,
+    "owned_pid_closed": true,
+    "owned_environment_closed": true,
+    "evidence_directory": "docs/evidence/dinner_v8_reference_run01/actual",
+    "report": "docs/dinner_v8_reference.md",
+    "scope": "One scripted native reference of authored policy03, not VLM inference, learned collaboration or general human-strategy evaluation."
+  },
+  "independent_json_audit": {
+    "status": "PASS",
+    "passed": 6,
+    "total": 6,
+    "scope": "ONE_POLICY03_V8_SCRIPTED_REFERENCE_JSON_ONLY",
+    "evidence_directory": "docs/evidence/dinner_v8_reference_run01/actual",
+    "publication_status": "ACTUAL_EVIDENCE_PRESERVED"
+  },
+  "video_decode": {
+    "status": "PASS",
+    "decoded_frames": 2757,
+    "exit_code": 0,
+    "stderr": "",
+    "scope": "Actual whole-video CPU decode; no frame skipped."
+  },
+  "engineering_setup_attempts": [
+    {
+      "probe": "probe01",
+      "seed": 104720001,
+      "status": "FAILED_SETUP",
+      "phase": "IK_HOME"
+    },
+    {
+      "probe": "probe02",
+      "seed": 104720003,
+      "status": "FAILED_SETUP",
+      "phase": "OFF_NAVMESH"
+    },
+    {
+      "probe": "probe03",
+      "seed": 104720004,
+      "status": "FAILED_SETUP",
+      "phase": "INTERPOLATION"
+    },
+    {
+      "probe": "probe04",
+      "seed": 104720005,
+      "status": "FAILED_SETUP",
+      "phase": "REST_BOUNDARY_CHECK"
+    },
+    {
+      "probe": "probe05",
+      "seed": 104720006,
+      "status": "PASS_SETUP",
+      "phase": "STRICT_ACTUAL_TWO_BOWL_CYCLE_CALIBRATION"
+    }
+  ],
+  "earlier_attempt_evidence": "docs/evidence/dinner_v8_reference_run01/earlier_attempts",
+  "engineering_count_is_not_strategy_or_task_failure_count": true,
+  "executed_human_policy_count": 1,
+  "all_declared_human_policies_executed": false,
+  "physical_contact_validated": false,
+  "readiness_blockers": [
+    "Full asset-rights review remains incomplete.",
+    "Physical contact, cavity collision and fluid dynamics are not validated.",
+    "Other declared human policies and V8 model protocol/inference are pending.",
+    "General raw-view visual readability and readiness-from-vision are unvalidated.",
+    "Actual sampled frames245/253/272 show apparent human/Spot body overlap; transport clearance is not passed."
+  ],
+  "transport_clearance_visual_review": {
+    "status": "KNOWN_VISIBLE_OVERLAP_NOT_PASS",
+    "seconds": [
+      245,
+      253,
+      272
+    ],
+    "scope": "Root and separate assistant inspected actual sampled frames; whole-body human/Spot separation remains unresolved."
+  }
+}

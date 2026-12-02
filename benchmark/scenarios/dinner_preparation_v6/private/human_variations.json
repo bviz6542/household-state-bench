@@ -1,0 +1,171 @@
+{
+  "schema": "dinner_preparation_v6_private_adaptive_priorities_v1",
+  "scenario_id": "dinner_preparation_v6",
+  "status": "POLICY03_REFERENCE_EXECUTED_OTHERS_PENDING",
+  "policy_count": 3,
+  "native_runs": 2,
+  "model_runs": 0,
+  "native_setup_runs": 0,
+  "native_attempts": 0,
+  "train_test_partition": null,
+  "shared_feasibility_rules": [
+    "Finish valid placement/release of the current held item before claiming another; knife/ladle work excludes concurrent transport.",
+    "Wash and chop require actual station support and ownership evidence. Chopping holds the knife while the food remains released on the board.",
+    "Every actual prepared ingredient add is followed by its own4-second native ladle stir; another ingredient add cannot stand in for that obligation.",
+    "The final25-second cooking phase begins only after all five add-stirs complete; it does not overlap the fifth4-second stir.",
+    "Human SUPPLY_INGREDIENT is an opt-in conditional override: if no current ingredient processing is feasible and a fridge ingredient can be supplied, supply before setting transport; otherwise preserve existing per-policy processing/setting priorities.",
+    "Either partner can supply a free fridge ingredient or carry a free setting, with exclusive claims and source open/pick/close/release proof.",
+    "Skip achieved or other-owned work. Wait only while genuinely busy or no eligible useful action exists; record actual waiting separately."
+  ],
+  "excluded_from_robot_inputs": [
+    "selected variant ID",
+    "priority rules and future tie-break",
+    "future item/remaining action sequence",
+    "prospective private human timing",
+    "reference/complementary GT"
+  ],
+  "declared_intents_are_not_observed_execution": true,
+  "policies": [
+    {
+      "variant_id": "private_dinner_priority_01",
+      "label_ko": "손질 중인 재료를 가능하면 마무리하기",
+      "priority_rules": [
+        "ADD_PREPARED",
+        "CHOP_WASHED",
+        "WASH_AVAILABLE",
+        "TRANSPORT_UNCLAIMED_SETTING"
+      ],
+      "ingredient_tie_break": [
+        "tomato_a",
+        "tomato_b",
+        "potato",
+        "carrot",
+        "onion"
+      ],
+      "table_setting_tie_break": [
+        "plate_1",
+        "plate_2",
+        "spoon_1",
+        "spoon_2",
+        "napkin_1",
+        "napkin_2",
+        "bread_side"
+      ],
+      "preferred_item_is_mandatory_next": false,
+      "skip_achieved_or_unavailable": true,
+      "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
+      "balance_rule": "Within current feasible actions, use priority rules and current work continuity.",
+      "during_intermediate_stir": "Complete the current ingredient-specific4-second stir and release the ladle before another task.",
+      "during_final_cooking": "Keep the distinct final25-second stirred cooking phase after all five add-stirs.",
+      "human_can_supply_ingredients": true,
+      "supply_rule": "Finish current busy work and release its tool. If no processing ingredient is feasible and an unclaimed fridge ingredient is available, perform SUPPLY_INGREDIENT before setting transport. Otherwise use the existing private processing/setting priorities.",
+      "executed": false,
+      "native_reference_runs": 0,
+      "execution_scope": "V6_DECLARED_NOT_NATIVE_EXECUTED",
+      "supply_override": {
+        "action_kind": "SUPPLY_INGREDIENT",
+        "only_when_no_feasible_processing_ingredient": true,
+        "before_setting_transport": true,
+        "requires_available_unclaimed_fridge_ingredient": true,
+        "does_not_interrupt_current_work_or_tool_ownership": true,
+        "otherwise_preserve_existing_processing_and_setting_priorities": true
+      }
+    },
+    {
+      "variant_id": "private_dinner_priority_02",
+      "label_ko": "도착한 재료 세척을 먼저 모으기",
+      "priority_rules": [
+        "ADD_PREPARED",
+        "WASH_AVAILABLE",
+        "CHOP_WASHED",
+        "TRANSPORT_UNCLAIMED_SETTING"
+      ],
+      "ingredient_tie_break": [
+        "potato",
+        "tomato_b",
+        "tomato_a",
+        "carrot",
+        "onion"
+      ],
+      "table_setting_tie_break": [
+        "plate_1",
+        "plate_2",
+        "spoon_1",
+        "spoon_2",
+        "napkin_1",
+        "napkin_2",
+        "bread_side"
+      ],
+      "preferred_item_is_mandatory_next": false,
+      "skip_achieved_or_unavailable": true,
+      "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
+      "balance_rule": "Within current feasible actions, use priority rules and current work continuity.",
+      "during_intermediate_stir": "Complete the current ingredient-specific4-second stir and release the ladle before another task.",
+      "during_final_cooking": "Keep the distinct final25-second stirred cooking phase after all five add-stirs.",
+      "human_can_supply_ingredients": true,
+      "supply_rule": "Finish current busy work and release its tool. If no processing ingredient is feasible and an unclaimed fridge ingredient is available, perform SUPPLY_INGREDIENT before setting transport. Otherwise use the existing private processing/setting priorities.",
+      "executed": false,
+      "native_reference_runs": 0,
+      "execution_scope": "V6_DECLARED_NOT_NATIVE_EXECUTED",
+      "supply_override": {
+        "action_kind": "SUPPLY_INGREDIENT",
+        "only_when_no_feasible_processing_ingredient": true,
+        "before_setting_transport": true,
+        "requires_available_unclaimed_fridge_ingredient": true,
+        "does_not_interrupt_current_work_or_tool_ownership": true,
+        "otherwise_preserve_existing_processing_and_setting_priorities": true
+      }
+    },
+    {
+      "variant_id": "private_dinner_priority_03",
+      "label_ko": "준비 가능한 재료와 상차림 사이 균형",
+      "priority_rules": [
+        "ADD_PREPARED",
+        "ALTERNATE_FEASIBLE_PROCESSING_AND_SETTING",
+        "CHOP_WASHED",
+        "WASH_AVAILABLE"
+      ],
+      "ingredient_tie_break": [
+        "tomato_b",
+        "potato",
+        "tomato_a",
+        "carrot",
+        "onion"
+      ],
+      "table_setting_tie_break": [
+        "spoon_1",
+        "plate_2",
+        "bread_side",
+        "napkin_1",
+        "plate_1",
+        "spoon_2",
+        "napkin_2"
+      ],
+      "preferred_item_is_mandatory_next": false,
+      "skip_achieved_or_unavailable": true,
+      "if_preferred_missing": "Take another feasible useful action; do not wait for a missing preferred ID while other eligible work is ready.",
+      "balance_rule": "For the balanced variant, at most one available setting between feasible processing choices; last eligible work is not repeated or starved.",
+      "during_intermediate_stir": "Complete the current ingredient-specific4-second stir and release the ladle before another task.",
+      "during_final_cooking": "Keep the distinct final25-second stirred cooking phase after all five add-stirs.",
+      "human_can_supply_ingredients": true,
+      "supply_rule": "Finish current busy work and release its tool. If no processing ingredient is feasible and an unclaimed fridge ingredient is available, perform SUPPLY_INGREDIENT before setting transport. Otherwise use the existing private processing/setting priorities.",
+      "executed": true,
+      "native_reference_runs": 2,
+      "execution_scope": "Scripted references run02 and run03, not model/generalization evidence",
+      "supply_override": {
+        "action_kind": "SUPPLY_INGREDIENT",
+        "only_when_no_feasible_processing_ingredient": true,
+        "before_setting_transport": true,
+        "requires_available_unclaimed_fridge_ingredient": true,
+        "does_not_interrupt_current_work_or_tool_ownership": true,
+        "otherwise_preserve_existing_processing_and_setting_priorities": true
+      }
+    }
+  ],
+  "implementation": "src/household_state_bench/dinner_workflow.py",
+  "native_evidence": [
+    "docs/evidence/dinner_v6_motion_run03/actual/result.json",
+    "docs/evidence/dinner_v6_motion_run03/actual/events.json"
+  ],
+  "validation_scope": "NONE_V6_NATIVE_PENDING"
+}

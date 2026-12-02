@@ -1,0 +1,27 @@
+{
+  "schema": "dinner_recovery_sft_plan_v1",
+  "status": "PROSPECTIVE_NOT_A_RESULT",
+  "question": "Does one rejected-action context in training transfer to recovery after another object or phase is rejected?",
+  "intervention": "Replace clean teacher01/02 demonstrations with current-GT demonstrations containing exactly one real duplicate-supply rejection after the first successful tomato_a supply.",
+  "training_policies": ["private_dinner_priority_01", "private_dinner_priority_02"],
+  "reference_only_policy": "private_dinner_priority_03",
+  "teacher_candidate_fresh_seeds": [104660001, 104660002],
+  "teacher_mode": "duplicate_first_supply_once",
+  "label_contract": {
+    "replacement_not_addition": true,
+    "positive_samples_per_policy": 8,
+    "total_positive_samples": 16,
+    "action_counts_match_original_per_policy": true,
+    "injected_rejected_packet_is_positive_label": false,
+    "actual_reject_ack_remains_in_following_inputs": true,
+    "stop_if_native_goal_or_contract_fails": true
+  },
+  "fixed_training": {"width": 256, "epochs": 100, "batch_size": 32, "learning_rate": 0.001, "seed": 17, "required_optimizer_updates": 100, "backbone_updates": 0},
+  "evaluation_cases": [
+    {"private_policy": "private_dinner_priority_01", "candidate_fresh_seed": 104670001, "role": "training-condition positive control"},
+    {"private_policy": "private_dinner_priority_03", "candidate_fresh_seed": 104670002, "role": "heldout authored example"}
+  ],
+  "unchanged": ["task and human FSM", "three nativeV3 images", "public mission", "last eight own ACKs", "twelve unmasked actions", "native skills", "64 choices", "500 native seconds", "one-second WAIT", "frozen Qwen checkpoint and feature extraction"],
+  "measurements": ["native task success", "first rejection to next completed native macro, or censored", "longest consecutive rejection run", "WAIT choices", "successful supplies/settings/pot", "censored failure time distinguished from completion time"],
+  "limits": "Training rejection is an early tomato supply duplicate; prior heldout failure is a later spoon/plate ownership-location rejection. Fresh native trajectories advance by an extra 0.1-second invalid-choice step and are not pixel matched. WAIT and three other classes remain unsupported. No RL, heldout training, hyperparameter selection or generalization estimate."
+}

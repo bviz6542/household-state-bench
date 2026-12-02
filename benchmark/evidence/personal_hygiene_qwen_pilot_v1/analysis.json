@@ -1,0 +1,204 @@
+{
+  "status": "ONE_PILOT_UNSCORED_RUNTIME_INTERRUPTION",
+  "scope": "Saved raw analysis and rigid-motion arithmetic, not a model/native/FK replay",
+  "plan_sha256": "b68129d6185564811f758dca0c31b5fd007ce459800913ec959fb0c6fb5e781a",
+  "consumed_seed": 107030000,
+  "actual_model_responses": 1,
+  "actions": [
+    {
+      "video_seconds": 0,
+      "native_tick": 0,
+      "native_seconds": 0,
+      "raw": "SUPPLY_ITEM toothpaste",
+      "valid_static_grammar": true,
+      "suffix_token_ids": [
+        73335,
+        24048,
+        15978,
+        24695,
+        54966,
+        248046
+      ],
+      "wall_seconds": 3.6369702230440453,
+      "output_repaired": false
+    }
+  ],
+  "terminal": {
+    "current_success": false,
+    "work_ACKs": 0,
+    "tick": 24,
+    "native_seconds": 2.400000000000001,
+    "frames": 25,
+    "presentation_seconds": 2.5
+  },
+  "robot_manipulation_ACKs": 0,
+  "human_grasp_ACKs": [
+    {
+      "kind": "native_grasp_ack",
+      "tick": 18,
+      "native_time_seconds": 1.8000000000000005,
+      "actor": "human",
+      "item": "toothbrush",
+      "operation": "SUPPLY_ITEM",
+      "native_id": 377,
+      "actual_grasp_id": 377,
+      "force_grasp": false,
+      "physical_contact_validated": false
+    }
+  ],
+  "cause_observed": "Before robot grasp: all four declared paused FK starts failed the same toothpaste grip target; restored starting arm",
+  "interpretation": "The initial unclaimed toothpaste supply was a valid helpful option. This trace does not establish a VLM task failure.",
+  "not_evaluated": [
+    "next-tool preparation",
+    "used-tool cleanup",
+    "towel recovery",
+    "stage transitions",
+    "stall/recovery",
+    "WAIT quality"
+  ],
+  "reference_paste_transport": [
+    {
+      "kind": "native_transport_ack",
+      "tick": 56,
+      "native_time_seconds": 5.600000000000003,
+      "actor": "human",
+      "item": "toothpaste",
+      "target": "oral_prep_stage",
+      "native_id": 378
+    },
+    {
+      "kind": "native_transport_ack",
+      "tick": 499,
+      "native_time_seconds": 49.89599999999954,
+      "actor": "human",
+      "item": "toothpaste",
+      "target": "care_storage_oral_shelf",
+      "native_id": 378
+    }
+  ],
+  "reference_robot_toothpaste_supply_executed": false,
+  "target": [
+    -11.665749549865723,
+    0.44165968894958496,
+    -8.151759147644043
+  ],
+  "source": "care_storage_oral_shelf",
+  "native_id": 378,
+  "approach": {
+    "kind": "native_named_approach_projection",
+    "tick": 0,
+    "native_time_seconds": 0.0,
+    "actor_uid": 0,
+    "region": "care_storage_oral_shelf",
+    "target_world": [
+      -11.665749549865723,
+      0.44165968894958496,
+      -8.151759147644043
+    ],
+    "nominal_world": [
+      -11.315749549865723,
+      0.177588552236557,
+      -7.601759147644043
+    ],
+    "canonical_sdk_endpoint_world": [
+      -11.315749168395996,
+      0.177588552236557,
+      -7.60175895690918
+    ],
+    "projection_delta_world": [
+      3.8146972691777137e-07,
+      0.0,
+      1.9073486345888568e-07
+    ],
+    "projection_distance_m": 4.2649612037320904e-07,
+    "projection_xz_distance_m": 4.264961203732091e-07,
+    "endpoint_semantics": "hygiene_supported_pump_torso_v22",
+    "projection_calls": 1,
+    "alternate_endpoint_search": false,
+    "reachability_or_grasp_success_implied": false
+  },
+  "fit_tolerance_m": 0.025,
+  "four_actual_trials": [
+    {
+      "index": 0,
+      "measurements": 3,
+      "best_error_m": 0.6121808069067912,
+      "last_error_m": 0.6121808069067912
+    },
+    {
+      "index": 1,
+      "measurements": 12,
+      "best_error_m": 0.40524114380246,
+      "last_error_m": 0.40524114380246
+    },
+    {
+      "index": 2,
+      "measurements": 13,
+      "best_error_m": 0.3576817403665291,
+      "last_error_m": 0.3576817403665291
+    },
+    {
+      "index": 3,
+      "measurements": 19,
+      "best_error_m": 0.4850972481953826,
+      "last_error_m": 0.4850972481953826
+    }
+  ],
+  "reference_nearby_brush_grasp": {
+    "target": [
+      -11.76574993133545,
+      0.428989052772522,
+      -8.147758483886719
+    ],
+    "actual": [
+      -11.76503849029541,
+      0.429876446723938,
+      -8.146712303161621
+    ],
+    "selected_start": 2,
+    "joints": [
+      -0.03467550848879186,
+      -0.416211422199302,
+      -0.015077266751898542,
+      2.0984937144132627,
+      0.29497122657924213,
+      0.26587681743147473,
+      -0.39035388028517665
+    ],
+    "error_m": 0.001545351250695922
+  },
+  "proposed_hint_prediction": {
+    "method": "Rigidly transfer saved actual H22 EE under recorded base translation/yaw change",
+    "old_base": [
+      -11.396288871765137,
+      0.177588552236557,
+      -7.5782976150512695
+    ],
+    "new_base": [
+      -11.315749168395996,
+      0.177588552236557,
+      -7.60175895690918
+    ],
+    "old_yaw": 2.1463211323311793,
+    "new_yaw": 2.1375258809091493,
+    "predicted_EE": [
+      -11.679485238799115,
+      0.429876446723938,
+      -8.173394863683331
+    ],
+    "predicted_error_m": 0.02820670410303027,
+    "native_validated": false,
+    "within_tolerance": false,
+    "limitation": "Not new native FK; actual same-pose descriptor/root/EE readback must verify the prediction"
+  },
+  "narrow_hypothesis": "A neighboring verified oral-source native joint seed may enter a better local convergence basin; geometric impossibility is not established",
+  "raw_sha256": {
+    "result.json": "d19ff6dd32ea2368781fdfcaa7b185dc70da9b390d9964371acee22ef983c6aa",
+    "events.json": "89bf24e537c5350bdac539b5354f5c81ddfd9b8bdd91928026368b6eb32a65c7",
+    "model_action_timeline.json": "81236a58847abf179c86dd4d62518a08a597fcf15634372cc41f92fbbced28f8",
+    "H22_robot_ik_fits.json": "7cf17c91542d7d001edf74c978ba451f58f575df3170a3a05fce4e39e579fc15",
+    "pilot_robot_ik_fits.json": "fc1f8fe72b0656c9cd08f657b7936531aac06fcaecf9d465d7d262144d6b42cb"
+  },
+  "model_forward_recomputed": false,
+  "native_reexecuted": false
+}

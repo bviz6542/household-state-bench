@@ -15,6 +15,14 @@ State explicitly which processes are semantic abstractions: rigid closed bags,
 for example, do not provide simulated cloth, zippers or verified interior fit.
 Do not require one unique robot answer when several actions can help.
 
+Declare **capability** separately from a private controller's **preference**.
+When either partner can carry a completed dish or clear a used tool, both must
+have that action subject to the same current ownership and physical guards.
+One reference's division of labour is not a permanent actor assignment or the
+only complementary-action GT. Test a swapped allocation without changing the
+ultimate goal. Use visible state changes, such as ladling soup into a released
+bowl, as completion cues when dynamic readiness text is intentionally withheld.
+
 List the native capabilities each transition needs, its prerequisites, the
 acknowledgement that commits it, how it blocks/fails and what is logged. A label,
 elapsed timer, hidden object or oracle state edit never independently completes
@@ -151,4 +159,33 @@ example, not a task-performance score or a template for revealing hidden GT.
 For changing appearances, preserve actual raw pre/post images as well as the
 full video; [dinner's current gate](dinner_meal_cue_run04.md) illustrates why a
 successful scripted rollout does not establish cue readability.
+
+## Animate the actual manipulation boundaries
+
+Reuse the native reach motions for approach, grasp, lift, lower, release and
+retract. Keep the same native object through these phases. An attachment API
+call alone is not a visible pickup, and a position setter is not a placement
+animation. Separate preparation/return time from qualified task work; a finished
+work timer still needs current release and support evidence before committing.
+
+Check shoulders, elbow direction, forearm rotation, wrists and fingers as well
+as endpoint error. Fit a tool's actual blade/bowl landmarks, not just its wrist
+target. Calibrate tool grip from the native palm instead of forcing a generic
+tool rotation through an unnatural arm. Inspect rendered hand closeups and a
+complete rollout; CPU pose tests do not establish visual quality. Version these
+changes as an explicit motion profile and retain earlier replay behavior. The
+[Dinner V9 profile](dinner_human_motion_v9.md) documents this authoring work and
+its remaining validation separately from model evaluation.
+
+Qualify work poses from the actual navigable stance and heading reached by the
+preceding skill. After changing SDK yaw, reapply the planned ground position
+and measure both its displacement and its distance to the navmesh. Follow a
+staged fixture with an actual walked connection. Test every declared material
+with its dimensions and grasp geometry, and preserve invalid samples for diagnosis.
+
+Keep a held work handoff separate from the supported surface used for release.
+Compute placement height with the payload's current rotation. Use meaningful
+spatial and angular error budgets, and bound each controller phase with native
+simulation time. A stalled turn or invalid work pose is an execution error;
+record it separately from a model's semantic task failure.
 

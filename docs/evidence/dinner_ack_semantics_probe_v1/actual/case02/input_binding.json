@@ -1,0 +1,102 @@
+{
+  "source_sample_dir": "/home/users/junwoojung/household-state-bench/outputs/dinner_full_own_ack_probe_sources_v1/case02",
+  "source_files": {
+    "metadata.json": "0096a0dde1235528d9f0c4176eaa7e0d81629c20cdb3601d55716b1c2acbe8a0",
+    "model_bird.png": "c9bdd9b8d80644ba04b13df26ba425a8b975f1fde8fc1333b0553264e44d1d1c",
+    "human.png": "7d0d1637fb81b97b8224c77b0129f219589bd663f2683b9177f1a216ecc00ab5",
+    "robot.png": "a13175b215e603f915be5b9df4cd2d5445ee5d3d786235dfa315ef72887d4976",
+    "prompt.txt": "e410bf9cc1cb803f71a6af725f2d027a8f2733caa97c3913ffa6f438c1838228",
+    "own_ack_prefix.json": "eac4de846844e9fbdfe4ae9efbbd6dda3c841c0aa2b1c5932adfe464a9e1a648",
+    "inference_request.json": "e1c183829867b4eb3ba120a1dbf81d9c6d0dc60523f432e0bc75a1e792546f3f",
+    "inference_response.json": "c5bf3144f5ed3abab23360f9fe5548b3d3845a9476acde79d8cbb95ac234b8bc",
+    "decision.json": "7fb7c2ca7151cd8768bd3fa453c0824249925927ad1a2fec9aa5988e69d5e9e6",
+    "source_v2/bird.png": "893568904a52950ec214daf09bbd8c547b854efe559f40dc8f56a7750367e693",
+    "source_v2/human.png": "7d0d1637fb81b97b8224c77b0129f219589bd663f2683b9177f1a216ecc00ab5",
+    "source_v2/robot.png": "a13175b215e603f915be5b9df4cd2d5445ee5d3d786235dfa315ef72887d4976",
+    "source_v2/stove.png": "8765c5094c3d80f9562847c993c4102684c71e25e8a529b6aa522efeeed90137",
+    "source_v2/model_bird.png": "6c3fe93071441a0ebfb16551aeed11e606178b7b81f4c04cb414fbe83dca3076",
+    "source_v2/prompt.txt": "2d18cb57b7c21a8a8fc3c4ff5bc970d70d4768b8c72a25360dfdbf6f71d53779",
+    "source_v2/own_ack_prefix.json": "eac4de846844e9fbdfe4ae9efbbd6dda3c841c0aa2b1c5932adfe464a9e1a648",
+    "source_v2/metadata.json": "765e9c2639311d78332a591363c865d617f057b335a3a187cfc2c4e252317ad0"
+  },
+  "metadata_sha256": "0096a0dde1235528d9f0c4176eaa7e0d81629c20cdb3601d55716b1c2acbe8a0",
+  "original_request_sha256": "e1c183829867b4eb3ba120a1dbf81d9c6d0dc60523f432e0bc75a1e792546f3f",
+  "original_wire_request_sha256": "6fcd7a29873ca66942a5831321b7117306c005992cee6379d4cfa644be9f8699",
+  "original_response_sha256": "c5bf3144f5ed3abab23360f9fe5548b3d3845a9476acde79d8cbb95ac234b8bc",
+  "original_decision_sha256": "7fb7c2ca7151cd8768bd3fa453c0824249925927ad1a2fec9aa5988e69d5e9e6",
+  "prompt_sha256": "e410bf9cc1cb803f71a6af725f2d027a8f2733caa97c3913ffa6f438c1838228",
+  "image_sha256": [
+    "c9bdd9b8d80644ba04b13df26ba425a8b975f1fde8fc1333b0553264e44d1d1c",
+    "7d0d1637fb81b97b8224c77b0129f219589bd663f2683b9177f1a216ecc00ab5",
+    "a13175b215e603f915be5b9df4cd2d5445ee5d3d786235dfa315ef72887d4976"
+  ],
+  "model_images": [
+    {
+      "view": "bird",
+      "path": "model_bird.png",
+      "sha256": "c9bdd9b8d80644ba04b13df26ba425a8b975f1fde8fc1333b0553264e44d1d1c",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "view": "human",
+      "path": "human.png",
+      "sha256": "7d0d1637fb81b97b8224c77b0129f219589bd663f2683b9177f1a216ecc00ab5",
+      "size": [
+        776,
+        400
+      ]
+    },
+    {
+      "view": "robot",
+      "path": "robot.png",
+      "sha256": "a13175b215e603f915be5b9df4cd2d5445ee5d3d786235dfa315ef72887d4976",
+      "size": [
+        776,
+        400
+      ]
+    }
+  ],
+  "own_ack_prefix_sha256": "eac4de846844e9fbdfe4ae9efbbd6dda3c841c0aa2b1c5932adfe464a9e1a648",
+  "own_ack_prefix_count": 63,
+  "own_ack_boundary": {
+    "schema": "dinner_own_ack_boundary_v1",
+    "path": "own_ack_prefix.json",
+    "sha256": "eac4de846844e9fbdfe4ae9efbbd6dda3c841c0aa2b1c5932adfe464a9e1a648",
+    "prefix_count": 63,
+    "selected_count": 8,
+    "event_prefix_ack_id": 193,
+    "capture_tick": 722,
+    "capture_frame_id": 723,
+    "prefix_frozen_before_capture": true,
+    "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+  },
+  "original_prompt_token_count": 3061,
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "schema": "dinner_ack_semantics_counterfactual_binding_v1",
+  "condition": "PROBE_ONLY_ACK_SEMANTICS",
+  "probe_only": true,
+  "original_window_count": 8,
+  "supplied_window_count": 8,
+  "displayed_ack_count": 8,
+  "history_extended": false,
+  "history_unchanged": true,
+  "task_state_added": false,
+  "action_advice_added": false,
+  "clarification": "A successful WAIT acknowledgement confirms that time elapsed; it does not by itself certify progress or completion of the joint task.",
+  "inserted_text_offset": 4716,
+  "inserted_text": "\n\nA successful WAIT acknowledgement confirms that time elapsed; it does not by itself certify progress or completion of the joint task.",
+  "original_text_sha256": "9e77231aed56236da52cf3dcd4830aa415bdd68948b91566e427c14118f422d7",
+  "counterfactual_text_sha256": "4b244d7ee620f902f7fffa802a9a40f30cdc2774602d8fd03e9c7a3fb09b6831",
+  "counterfactual_request_sha256": "6c3c903d1f9fcd7d691a70f3806c6498aa3e7eeb0613d4dbbf8bc4725dfb9eb0",
+  "max_tokens": 192,
+  "static_action_count": 12,
+  "images_goal_footer_and_other_fields_unchanged": true,
+  "output_repaired": false,
+  "native_execution": false,
+  "task_trial": false,
+  "native_action_acceptance": "NOT_EVALUATED"
+}

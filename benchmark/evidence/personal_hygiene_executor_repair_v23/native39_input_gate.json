@@ -1,0 +1,25 @@
+{
+  "status": "ACTUAL_NATIVE39_INPUT_FILE_GATE_PASS_NO_ENV",
+  "pid": 1566097,
+  "cases": [
+    {
+      "case_id": "hygiene_toothpaste_repair_probe_v2",
+      "seed": 107030003,
+      "input_file_validation": true,
+      "assets": 11
+    },
+    {
+      "case_id": "hygiene_repair_qwen_v2",
+      "seed": 107030004,
+      "input_file_validation": true,
+      "assets": 11
+    }
+  ],
+  "manifest_sha256": "e0f120a74b3aca5a25ca298f08a21c1c390a0c801771619ea6ceea1cce5169fc",
+  "no_verify_parent_or_execute_called": true,
+  "Env": 0,
+  "Simulator": 0,
+  "model": 0,
+  "actual_loaded_forbidden_modules": [],
+  "timestamp": 1796200549.3482382
+}

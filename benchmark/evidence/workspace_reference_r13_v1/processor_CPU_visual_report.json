@@ -1,0 +1,31 @@
+{
+  "status": "CPU_PROCESSED_INPUT_RGB_PREVIEW",
+  "scope": "Inversepatch+normalization of the separately CPU-reconstructedfirstinput; roundedRGB previews. SameCPUtensorhash as priorCPUcheck, NOT a storedruntimepixelbuffer/encoderreplay. No model/Env/generation.",
+  "CPU_pixel_values_sha256": "4efa614d48bf415b168b20aea6d2f2f8300ee5d697dd9affdef68c00f5a7b12a",
+  "rows": [
+    {
+      "view": "bird",
+      "size": [
+        1152,
+        864
+      ],
+      "preview_sha256": "97d23ae88fa616f313e9dbe1343cf3e564989485bdd2436fa33f0771b11dc47f"
+    },
+    {
+      "view": "human",
+      "size": [
+        768,
+        384
+      ],
+      "preview_sha256": "1477decfea068f18118f2bcc460a46c61f541806db99035ed4c05cdf8c91e1c8"
+    },
+    {
+      "view": "robot",
+      "size": [
+        768,
+        384
+      ],
+      "preview_sha256": "0895c4ebef29c7f37aeb4585859e068e6e3db967af20e0e3690d5d6fa7e101cf"
+    }
+  ]
+}

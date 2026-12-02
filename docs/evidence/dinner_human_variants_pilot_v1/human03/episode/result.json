@@ -1,0 +1,1512 @@
+{
+  "status": "DECISION_LIMIT",
+  "success": false,
+  "mode": "frozen_qwen27b_native_evaluation_no_training",
+  "gpu": "physical_0",
+  "workflow": {
+    "runner_only": true,
+    "time_seconds": 73.20000000000012,
+    "locations": {
+      "tomato_a": "input_counter",
+      "tomato_b": "pot",
+      "potato": "sink",
+      "plate_1": "storage",
+      "plate_2": "dining_table",
+      "spoon_1": "dining_table",
+      "spoon_2": "storage",
+      "napkin_1": "storage",
+      "napkin_2": "storage",
+      "bread_side": "dining_table",
+      "meal_pot": "pot"
+    },
+    "washed": [
+      "potato",
+      "tomato_b"
+    ],
+    "chopped": [
+      "tomato_b"
+    ],
+    "added": [
+      "tomato_b"
+    ],
+    "washing_object": null,
+    "wash_elapsed_seconds": 0.0,
+    "chopping_object": null,
+    "chop_elapsed_seconds": 0.0,
+    "cooking": false,
+    "cook_elapsed_seconds": 0.0,
+    "meal_ready": false,
+    "meal_served": false,
+    "pending_transports": [
+      {
+        "transport_id": "transport_11",
+        "actor": "human",
+        "object_id": "napkin_1",
+        "source": "storage",
+        "destination": "dining_table"
+      }
+    ],
+    "robot_tasks": [
+      {
+        "verb": "transport",
+        "actor": "robot",
+        "object_id": "plate_1",
+        "destination": "dining_table"
+      },
+      {
+        "verb": "transport",
+        "actor": "robot",
+        "object_id": "spoon_2",
+        "destination": "dining_table"
+      },
+      {
+        "verb": "transport",
+        "actor": "robot",
+        "object_id": "napkin_2",
+        "destination": "dining_table"
+      }
+    ],
+    "work_ready": null,
+    "semantic_complete": false,
+    "success": false
+  },
+  "world_time_seconds": 73.19999999999936,
+  "final_native_on_dining_table": {
+    "plate_1": false,
+    "plate_2": true,
+    "spoon_1": true,
+    "spoon_2": false,
+    "napkin_1": false,
+    "napkin_2": false,
+    "bread_side": true,
+    "meal_pot": false
+  },
+  "same_cooking_and_serving_pot_native_id": 383,
+  "cooking_stove_checks": [],
+  "pot_carried_by_spot": false,
+  "human_table_settings": [
+    "spoon_1",
+    "plate_2",
+    "bread_side"
+  ],
+  "both_actors_empty_handed": false,
+  "source_containers_closed": {
+    "fridge": true,
+    "storage": true
+  },
+  "container_audits": {
+    "fridge": {
+      "native_handle": "71fa3c2594d4399ed3f0d0942e3edcd2be8fdbc5_:0000",
+      "native_object_id": 268,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "Refrigerator0003_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "Refrigerator0003_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "Refrigerator0003_door03",
+          "joint_type": "revolute",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 4,
+          "link_name": "Refrigerator0003_door04",
+          "joint_type": "revolute",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 2.268928050994873,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 5,
+          "link_name": "Refrigerator0003_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 4,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 6,
+          "link_name": "Refrigerator0003_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 5,
+          "lower": -0.0,
+          "upper": 0.45510783791542053,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    },
+    "storage": {
+      "native_handle": "465c339f405bf0f55e0c316820958dee1126dabd_:0000",
+      "native_object_id": 251,
+      "initial_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "closed_positions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_positions": [
+        1.5,
+        1.5,
+        0.22,
+        0.22
+      ],
+      "controlled_joints": [
+        {
+          "link_id": 1,
+          "link_name": "kitchen_island_cabinet0007_door01",
+          "joint_type": "revolute",
+          "q_index": 0,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 2,
+          "link_name": "kitchen_island_cabinet0007_door02",
+          "joint_type": "revolute",
+          "q_index": 1,
+          "lower": -0.0,
+          "upper": 2.356194496154785,
+          "initial_closed": 0.0,
+          "opened": 1.5
+        },
+        {
+          "link_id": 3,
+          "link_name": "kitchen_island_cabinet0007_drawer01",
+          "joint_type": "prismatic",
+          "q_index": 2,
+          "lower": -0.0,
+          "upper": 0.41408824920654297,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        },
+        {
+          "link_id": 4,
+          "link_name": "kitchen_island_cabinet0007_drawer02",
+          "joint_type": "prismatic",
+          "q_index": 3,
+          "lower": -0.0,
+          "upper": 0.41408830881118774,
+          "initial_closed": 0.0,
+          "opened": 0.22
+        }
+      ],
+      "receptacle_link_id": 0,
+      "animation_seconds": 0.7,
+      "active": false,
+      "is_closed": true,
+      "food_content_relationships_created_here": false
+    }
+  },
+  "native_grasps_and_releases": [
+    {
+      "type": "native_grasp",
+      "tick": 20,
+      "actor_uid": 0,
+      "object_id": "tomato_a",
+      "native_id": 373
+    },
+    {
+      "type": "native_grasp",
+      "tick": 24,
+      "actor_uid": 1,
+      "object_id": "spoon_1",
+      "native_id": 378
+    },
+    {
+      "type": "native_release",
+      "actor_uid": 0,
+      "object_id": "tomato_a",
+      "native_id": 373,
+      "destination": "input_counter",
+      "position": [
+        -9.73014030456543,
+        0.9833547574877739,
+        -1.788719654083252
+      ],
+      "tick": 42
+    },
+    {
+      "type": "native_grasp",
+      "tick": 65,
+      "actor_uid": 0,
+      "object_id": "tomato_b",
+      "native_id": 374
+    },
+    {
+      "type": "native_release",
+      "actor_uid": 0,
+      "object_id": "tomato_b",
+      "native_id": 374,
+      "destination": "input_counter",
+      "position": [
+        -9.53014030456543,
+        0.9833547574877739,
+        -1.788719654083252
+      ],
+      "tick": 86
+    },
+    {
+      "type": "native_release",
+      "actor_uid": 1,
+      "object_id": "spoon_1",
+      "native_id": 378,
+      "destination": "dining_table",
+      "position": [
+        -7.040239791870118,
+        0.8170185414552689,
+        -7.590949459075928
+      ],
+      "tick": 101
+    },
+    {
+      "type": "native_grasp",
+      "tick": 109,
+      "actor_uid": 0,
+      "object_id": "potato",
+      "native_id": 375
+    },
+    {
+      "type": "native_release",
+      "actor_uid": 0,
+      "object_id": "potato",
+      "native_id": 375,
+      "destination": "input_counter",
+      "position": [
+        -9.63014030456543,
+        0.9773677242398262,
+        -1.6687196540832518
+      ],
+      "tick": 130
+    },
+    {
+      "type": "native_grasp",
+      "tick": 166,
+      "actor_uid": 1,
+      "object_id": "tomato_b",
+      "native_id": 374
+    },
+    {
+      "type": "native_work_arrival",
+      "tick": 178,
+      "actor_uid": 1,
+      "object_id": "tomato_b",
+      "destination": "sink",
+      "held_id": 374,
+      "position": [
+        -12.15,
+        0.9838967425227165,
+        -1.2
+      ]
+    },
+    {
+      "type": "native_grasp",
+      "tick": 251,
+      "actor_uid": 1,
+      "object_id": "plate_2",
+      "native_id": 377
+    },
+    {
+      "type": "native_release",
+      "actor_uid": 1,
+      "object_id": "plate_2",
+      "native_id": 377,
+      "destination": "dining_table",
+      "position": [
+        -6.580239791870117,
+        0.7864791573435068,
+        -7.8509494590759275
+      ],
+      "tick": 322
+    },
+    {
+      "type": "native_grasp",
+      "tick": 390,
+      "actor_uid": 1,
+      "object_id": "tomato_b",
+      "native_id": 374
+    },
+    {
+      "type": "native_work_arrival",
+      "tick": 394,
+      "actor_uid": 1,
+      "object_id": "tomato_b",
+      "destination": "chopping_board",
+      "held_id": 374,
+      "position": [
+        -12.319999694824219,
+        1.0009671551585198,
+        -0.47999998927116394
+      ]
+    },
+    {
+      "type": "native_grasp",
+      "tick": 435,
+      "actor_uid": 1,
+      "object_id": "tomato_b",
+      "native_id": 374
+    },
+    {
+      "type": "native_release",
+      "actor_uid": 1,
+      "object_id": "tomato_b",
+      "native_id": 374,
+      "destination": "pot",
+      "position": [
+        -11.40459156036377,
+        0.9765192372202873,
+        -0.35466063022613525
+      ],
+      "tick": 439
+    },
+    {
+      "type": "native_grasp",
+      "tick": 461,
+      "actor_uid": 1,
+      "object_id": "bread_side",
+      "native_id": 380
+    },
+    {
+      "type": "native_release",
+      "actor_uid": 1,
+      "object_id": "bread_side",
+      "native_id": 380,
+      "destination": "dining_table",
+      "position": [
+        -6.810239791870117,
+        0.8868332160115242,
+        -7.380949459075928
+      ],
+      "tick": 536
+    },
+    {
+      "type": "native_grasp",
+      "tick": 600,
+      "actor_uid": 1,
+      "object_id": "potato",
+      "native_id": 375
+    },
+    {
+      "type": "native_work_arrival",
+      "tick": 611,
+      "actor_uid": 1,
+      "object_id": "potato",
+      "destination": "sink",
+      "held_id": 375,
+      "position": [
+        -12.15,
+        0.9779097092747688,
+        -1.3
+      ]
+    },
+    {
+      "type": "native_grasp",
+      "tick": 685,
+      "actor_uid": 1,
+      "object_id": "napkin_1",
+      "native_id": 381
+    }
+  ],
+  "objects": {
+    "tomato_a": {
+      "handle": "Tomato_1_:0000",
+      "native_id": 373,
+      "position": [
+        -9.730140686035156,
+        0.9833547472953796,
+        -1.788719654083252
+      ],
+      "location": "input_counter"
+    },
+    "tomato_b": {
+      "handle": "Tomato_1_:0001",
+      "native_id": 374,
+      "position": [
+        -11.40459156036377,
+        -1000.0,
+        -0.35466063022613525
+      ],
+      "location": "pot"
+    },
+    "potato": {
+      "handle": "Potato_1_:0000",
+      "native_id": 375,
+      "position": [
+        -12.149999618530273,
+        0.9779096841812134,
+        -1.2999999523162842
+      ],
+      "location": "sink"
+    },
+    "plate_1": {
+      "handle": "Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring_:0000",
+      "native_id": 376,
+      "position": [
+        -9.79294490814209,
+        0.20004506409168243,
+        -2.2482242584228516
+      ],
+      "location": "storage"
+    },
+    "plate_2": {
+      "handle": "Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring_:0001",
+      "native_id": 377,
+      "position": [
+        -6.580239772796631,
+        0.7864791750907898,
+        -7.850949287414551
+      ],
+      "location": "dining_table"
+    },
+    "spoon_1": {
+      "handle": "Spoon_1_:0000",
+      "native_id": 378,
+      "position": [
+        -7.0402398109436035,
+        0.8170185685157776,
+        -7.590949535369873
+      ],
+      "location": "dining_table"
+    },
+    "spoon_2": {
+      "handle": "Spoon_1_:0001",
+      "native_id": 379,
+      "position": [
+        -9.912944793701172,
+        0.23058442771434784,
+        -1.6082243919372559
+      ],
+      "location": "storage"
+    },
+    "bread_side": {
+      "handle": "Bread_5_:0001",
+      "native_id": 380,
+      "position": [
+        -6.810239791870117,
+        0.8868331909179688,
+        -7.3809494972229
+      ],
+      "location": "dining_table"
+    },
+    "napkin_1": {
+      "handle": "dinner_napkin_1_:0000",
+      "native_id": 381,
+      "position": [
+        -8.15440845489502,
+        0.9089937210083008,
+        -2.8979151248931885
+      ],
+      "location": "held_1"
+    },
+    "napkin_2": {
+      "handle": "dinner_napkin_2_:0000",
+      "native_id": 382,
+      "position": [
+        -9.752944946289062,
+        0.22456632554531097,
+        -1.6082242727279663
+      ],
+      "location": "storage"
+    },
+    "meal_pot": {
+      "handle": "dinner_open_pot_:0000",
+      "native_id": 383,
+      "position": [
+        -11.40459156036377,
+        1.01259183883667,
+        -0.35466063022613525
+      ],
+      "location": "pot"
+    }
+  },
+  "human_poses": [
+    {
+      "mode": "two_hand_sink_work_pose",
+      "visual_only": true,
+      "static_pose": true,
+      "physical_contact_simulated": false,
+      "human_uid": 1,
+      "actual_hand_world": [
+        [
+          -12.349669456481934,
+          0.7808744311332703,
+          -1.2479242086410522
+        ],
+        [
+          -12.346295356750488,
+          0.7850149869918823,
+          -1.3544483184814453
+        ]
+      ],
+      "target_hand_world": [
+        [
+          -12.35000002171795,
+          0.7799693989753723,
+          -1.2479475911706732
+        ],
+        [
+          -12.34999997828205,
+          0.7799693989753723,
+          -1.3520524088293269
+        ]
+      ],
+      "hand_target_distances_m": [
+        0.0009637963087620241,
+        0.006702429573339132
+      ],
+      "actual_hand_separation_m": 0.10665793326848291,
+      "food_handle": "Tomato_1_:0001",
+      "food_world": [
+        -12.347982406616211,
+        0.7829446792602539,
+        -1.3011863231658936
+      ],
+      "food_to_hand_midpoint_m": 6.664001874625056e-08,
+      "pose_details": {
+        "chain_info": {
+          "method": "exclusive_native_EE_ancestor_chains",
+          "parent_source": "native_link_names_plus_actual_URDF_parentage",
+          "arm_links": [
+            [
+              "left_index1",
+              "left_wrist",
+              "left_elbow",
+              "left_shoulder",
+              "left_collar"
+            ],
+            [
+              "right_index1",
+              "right_wrist",
+              "right_elbow",
+              "right_shoulder",
+              "right_collar"
+            ]
+          ],
+          "position_indices": [
+            [
+              80,
+              81,
+              82,
+              83,
+              76,
+              77,
+              78,
+              79,
+              72,
+              73,
+              74,
+              75,
+              68,
+              69,
+              70,
+              71,
+              64,
+              65,
+              66,
+              67
+            ],
+            [
+              156,
+              157,
+              158,
+              159,
+              152,
+              153,
+              154,
+              155,
+              148,
+              149,
+              150,
+              151,
+              144,
+              145,
+              146,
+              147,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "joint_slices": [
+            [
+              {
+                "start": 80,
+                "count": 4,
+                "name": "left_index1"
+              },
+              {
+                "start": 76,
+                "count": 4,
+                "name": "left_wrist"
+              },
+              {
+                "start": 72,
+                "count": 4,
+                "name": "left_elbow"
+              },
+              {
+                "start": 68,
+                "count": 4,
+                "name": "left_shoulder"
+              },
+              {
+                "start": 64,
+                "count": 4,
+                "name": "left_collar"
+              }
+            ],
+            [
+              {
+                "start": 156,
+                "count": 4,
+                "name": "right_index1"
+              },
+              {
+                "start": 152,
+                "count": 4,
+                "name": "right_wrist"
+              },
+              {
+                "start": 148,
+                "count": 4,
+                "name": "right_elbow"
+              },
+              {
+                "start": 144,
+                "count": 4,
+                "name": "right_shoulder"
+              },
+              {
+                "start": 140,
+                "count": 4,
+                "name": "right_collar"
+              }
+            ]
+          ]
+        },
+        "correction_history": [
+          {
+            "iteration": 0,
+            "hand_distances_m": [
+              0.058397832294112634,
+              0.6012813576824679
+            ]
+          },
+          {
+            "iteration": 1,
+            "hand_distances_m": [
+              0.03465804746534793,
+              0.5971422037274886
+            ]
+          },
+          {
+            "iteration": 2,
+            "hand_distances_m": [
+              0.03715708330324881,
+              0.5681492754543221
+            ]
+          },
+          {
+            "iteration": 3,
+            "hand_distances_m": [
+              0.03316512888972152,
+              0.5583158291899799
+            ]
+          },
+          {
+            "iteration": 4,
+            "hand_distances_m": [
+              0.03132941211983274,
+              0.5556566595673007
+            ]
+          }
+        ],
+        "native_FK_IK": [
+          {
+            "hand": 0,
+            "method": "native_FK_finite_difference_damped_IK",
+            "errors_m": [
+              0.03132941211983274,
+              0.0009637963087620241
+            ],
+            "iterations": 2,
+            "adjusted_native_joints": [
+              "left_wrist",
+              "left_elbow",
+              "left_shoulder",
+              "left_collar"
+            ],
+            "final_error_m": 0.0009637963087620241
+          },
+          {
+            "hand": 1,
+            "method": "native_FK_finite_difference_damped_IK",
+            "errors_m": [
+              0.5556566595673007,
+              0.4685476677965669,
+              0.3216154056801061,
+              0.2227710036468884,
+              0.15849582349909602,
+              0.11712874645021633,
+              0.08904707000084784,
+              0.07066251452941878,
+              0.05772754216290478,
+              0.03655453722750814,
+              0.02910032585254624,
+              0.01905352929026701,
+              0.011771413813260327,
+              0.006702429573339132
+            ],
+            "iterations": 14,
+            "adjusted_native_joints": [
+              "right_wrist",
+              "right_elbow",
+              "right_shoulder",
+              "right_collar"
+            ],
+            "final_error_m": 0.006702429573339132
+          }
+        ],
+        "shared_root": "midpoint_reach_pose"
+      },
+      "basin_counter_surface_y": 0.8999693989753723,
+      "hands_below_counter_surface": [
+        true,
+        true
+      ],
+      "water_or_immersion_simulated": false
+    },
+    {
+      "mode": "left_food_right_knife_static_pose",
+      "visual_only": true,
+      "static_pose": true,
+      "physical_contact_simulated": false,
+      "human_uid": 1,
+      "actual_hand_world": [
+        [
+          -12.343001365661621,
+          0.9761140942573547,
+          -0.4812259078025818
+        ],
+        [
+          -12.412452697753906,
+          1.0443803071975708,
+          -0.5560247898101807
+        ]
+      ],
+      "target_hand_world": [
+        [
+          -12.344999694824219,
+          0.9744775076210499,
+          -0.47999998927116394
+        ],
+        [
+          -12.415682463600858,
+          1.0414775076210498,
+          -0.5507385657204275
+        ]
+      ],
+      "hand_target_distances_m": [
+        0.0028591277526362727,
+        0.006841183957084525
+      ],
+      "actual_hand_separation_m": 0.122795098062498,
+      "food_handle": "Tomato_1_:0001",
+      "food_world": [
+        -12.344999313354492,
+        0.9564775228500366,
+        -0.47999998927116394
+      ],
+      "food_to_hand_midpoint_m": 0.0738525572128551,
+      "pose_details": {
+        "chain_info": {
+          "method": "exclusive_native_EE_ancestor_chains",
+          "parent_source": "native_link_names_plus_actual_URDF_parentage",
+          "arm_links": [
+            [
+              "left_index1",
+              "left_wrist",
+              "left_elbow",
+              "left_shoulder",
+              "left_collar"
+            ],
+            [
+              "right_index1",
+              "right_wrist",
+              "right_elbow",
+              "right_shoulder",
+              "right_collar"
+            ]
+          ],
+          "position_indices": [
+            [
+              80,
+              81,
+              82,
+              83,
+              76,
+              77,
+              78,
+              79,
+              72,
+              73,
+              74,
+              75,
+              68,
+              69,
+              70,
+              71,
+              64,
+              65,
+              66,
+              67
+            ],
+            [
+              156,
+              157,
+              158,
+              159,
+              152,
+              153,
+              154,
+              155,
+              148,
+              149,
+              150,
+              151,
+              144,
+              145,
+              146,
+              147,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "joint_slices": [
+            [
+              {
+                "start": 80,
+                "count": 4,
+                "name": "left_index1"
+              },
+              {
+                "start": 76,
+                "count": 4,
+                "name": "left_wrist"
+              },
+              {
+                "start": 72,
+                "count": 4,
+                "name": "left_elbow"
+              },
+              {
+                "start": 68,
+                "count": 4,
+                "name": "left_shoulder"
+              },
+              {
+                "start": 64,
+                "count": 4,
+                "name": "left_collar"
+              }
+            ],
+            [
+              {
+                "start": 156,
+                "count": 4,
+                "name": "right_index1"
+              },
+              {
+                "start": 152,
+                "count": 4,
+                "name": "right_wrist"
+              },
+              {
+                "start": 148,
+                "count": 4,
+                "name": "right_elbow"
+              },
+              {
+                "start": 144,
+                "count": 4,
+                "name": "right_shoulder"
+              },
+              {
+                "start": 140,
+                "count": 4,
+                "name": "right_collar"
+              }
+            ]
+          ]
+        },
+        "correction_history": [
+          {
+            "iteration": 0,
+            "hand_distances_m": [
+              0.06674890598800541,
+              0.7476550854252181
+            ]
+          },
+          {
+            "iteration": 1,
+            "hand_distances_m": [
+              0.05711895276318917,
+              0.6903330805758491
+            ]
+          },
+          {
+            "iteration": 2,
+            "hand_distances_m": [
+              0.05590538738892029,
+              0.6882201795498951
+            ]
+          },
+          {
+            "iteration": 3,
+            "hand_distances_m": [
+              0.05352637718977215,
+              0.6874280159406075
+            ]
+          },
+          {
+            "iteration": 4,
+            "hand_distances_m": [
+              0.05018587415257884,
+              0.6871281054813378
+            ]
+          }
+        ],
+        "native_FK_IK": [
+          {
+            "hand": 0,
+            "method": "native_FK_finite_difference_damped_IK",
+            "errors_m": [
+              0.05018587415257884,
+              0.0028591277526362727
+            ],
+            "iterations": 2,
+            "adjusted_native_joints": [
+              "left_wrist",
+              "left_elbow",
+              "left_shoulder",
+              "left_collar"
+            ],
+            "final_error_m": 0.0028591277526362727
+          },
+          {
+            "hand": 1,
+            "method": "native_FK_finite_difference_damped_IK",
+            "errors_m": [
+              0.6871281054813378,
+              0.6245874786682818,
+              0.5291875633155926,
+              0.3951316595302679,
+              0.3083645548996938,
+              0.23672495329051185,
+              0.18228903433020355,
+              0.1443943786548177,
+              0.11777942209096329,
+              0.09999642637565519,
+              0.08770177663414348,
+              0.060268793973064234,
+              0.05189382669602845,
+              0.04323017672656861,
+              0.03531628093466259,
+              0.02659645193852515,
+              0.018928299171453226,
+              0.011677506035197524,
+              0.006841183957084525
+            ],
+            "iterations": 19,
+            "adjusted_native_joints": [
+              "right_wrist",
+              "right_elbow",
+              "right_shoulder",
+              "right_collar"
+            ],
+            "final_error_m": 0.006841183957084525
+          }
+        ],
+        "shared_root": "midpoint_reach_pose"
+      },
+      "knife_world": [
+        -12.412452697753906,
+        1.0443803071975708,
+        -0.5560247898101807
+      ],
+      "knife_grip_to_right_hand_m": 0.0
+    },
+    {
+      "mode": "two_hand_sink_work_pose",
+      "visual_only": true,
+      "static_pose": true,
+      "physical_contact_simulated": false,
+      "human_uid": 1,
+      "actual_hand_world": [
+        [
+          -12.349748611450195,
+          0.7806091904640198,
+          -1.2533870935440063
+        ],
+        [
+          -12.34631633758545,
+          0.784972608089447,
+          -1.3490028381347656
+        ]
+      ],
+      "target_hand_world": [
+        [
+          -12.350000209645353,
+          0.7799693989753723,
+          -1.2534135598694036
+        ],
+        [
+          -12.349999790354646,
+          0.7799693989753723,
+          -1.3465864401305965
+        ]
+      ],
+      "hand_target_distances_m": [
+        0.0006879936534100093,
+        0.0066662511996336575
+      ],
+      "actual_hand_separation_m": 0.09577677448578972,
+      "food_handle": "Potato_1_:0000",
+      "food_world": [
+        -12.348031997680664,
+        0.7827908992767334,
+        -1.3011949062347412
+      ],
+      "food_to_hand_midpoint_m": 4.805480091749757e-07,
+      "pose_details": {
+        "chain_info": {
+          "method": "exclusive_native_EE_ancestor_chains",
+          "parent_source": "native_link_names_plus_actual_URDF_parentage",
+          "arm_links": [
+            [
+              "left_index1",
+              "left_wrist",
+              "left_elbow",
+              "left_shoulder",
+              "left_collar"
+            ],
+            [
+              "right_index1",
+              "right_wrist",
+              "right_elbow",
+              "right_shoulder",
+              "right_collar"
+            ]
+          ],
+          "position_indices": [
+            [
+              80,
+              81,
+              82,
+              83,
+              76,
+              77,
+              78,
+              79,
+              72,
+              73,
+              74,
+              75,
+              68,
+              69,
+              70,
+              71,
+              64,
+              65,
+              66,
+              67
+            ],
+            [
+              156,
+              157,
+              158,
+              159,
+              152,
+              153,
+              154,
+              155,
+              148,
+              149,
+              150,
+              151,
+              144,
+              145,
+              146,
+              147,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "joint_slices": [
+            [
+              {
+                "start": 80,
+                "count": 4,
+                "name": "left_index1"
+              },
+              {
+                "start": 76,
+                "count": 4,
+                "name": "left_wrist"
+              },
+              {
+                "start": 72,
+                "count": 4,
+                "name": "left_elbow"
+              },
+              {
+                "start": 68,
+                "count": 4,
+                "name": "left_shoulder"
+              },
+              {
+                "start": 64,
+                "count": 4,
+                "name": "left_collar"
+              }
+            ],
+            [
+              {
+                "start": 156,
+                "count": 4,
+                "name": "right_index1"
+              },
+              {
+                "start": 152,
+                "count": 4,
+                "name": "right_wrist"
+              },
+              {
+                "start": 148,
+                "count": 4,
+                "name": "right_elbow"
+              },
+              {
+                "start": 144,
+                "count": 4,
+                "name": "right_shoulder"
+              },
+              {
+                "start": 140,
+                "count": 4,
+                "name": "right_collar"
+              }
+            ]
+          ]
+        },
+        "correction_history": [
+          {
+            "iteration": 0,
+            "hand_distances_m": [
+              0.054459469110758975,
+              0.6017657016612468
+            ]
+          },
+          {
+            "iteration": 1,
+            "hand_distances_m": [
+              0.0285879396740524,
+              0.6006693709225723
+            ]
+          },
+          {
+            "iteration": 2,
+            "hand_distances_m": [
+              0.033549808112715684,
+              0.5720330123437196
+            ]
+          },
+          {
+            "iteration": 3,
+            "hand_distances_m": [
+              0.028831364106772395,
+              0.5621796288327024
+            ]
+          },
+          {
+            "iteration": 4,
+            "hand_distances_m": [
+              0.025831058676422863,
+              0.5595129091940951
+            ]
+          }
+        ],
+        "native_FK_IK": [
+          {
+            "hand": 0,
+            "method": "native_FK_finite_difference_damped_IK",
+            "errors_m": [
+              0.025831058676422863,
+              0.0006879936534100093
+            ],
+            "iterations": 2,
+            "adjusted_native_joints": [
+              "left_wrist",
+              "left_elbow",
+              "left_shoulder",
+              "left_collar"
+            ],
+            "final_error_m": 0.0006879936534100093
+          },
+          {
+            "hand": 1,
+            "method": "native_FK_finite_difference_damped_IK",
+            "errors_m": [
+              0.5595129091940951,
+              0.47276083383988976,
+              0.3258021606899477,
+              0.22626267812213754,
+              0.1615705745563261,
+              0.11992726182313043,
+              0.09161128597285131,
+              0.07304044806706303,
+              0.06005173691374935,
+              0.03652197928051419,
+              0.02918000497714522,
+              0.018949475170243632,
+              0.011685734579084494,
+              0.0066662511996336575
+            ],
+            "iterations": 14,
+            "adjusted_native_joints": [
+              "right_wrist",
+              "right_elbow",
+              "right_shoulder",
+              "right_collar"
+            ],
+            "final_error_m": 0.0066662511996336575
+          }
+        ],
+        "shared_root": "midpoint_reach_pose"
+      },
+      "basin_counter_surface_y": 0.8999693989753723,
+      "hands_below_counter_surface": [
+        true,
+        true
+      ],
+      "water_or_immersion_simulated": false
+    }
+  ],
+  "pot_visual": {
+    "pot_handle": "dinner_open_pot_:0000",
+    "pot_object_id": 383,
+    "filled_visual": true,
+    "hot_visual": false,
+    "visual_only": true,
+    "fluid_physics": false,
+    "local_radius_m": 0.125,
+    "local_surface_y_m": 0.095,
+    "attachment": "full_pot_transform_updated_each_native_step",
+    "prop_ids": [
+      384,
+      385,
+      386,
+      387
+    ],
+    "steam_prop_ids": [
+      388,
+      389
+    ],
+    "steam": {
+      "version": "v3_sparse_tapered_wisps",
+      "visual_only": true,
+      "spherical_particles": false,
+      "rings_or_cones": false,
+      "max_wisps": 2,
+      "nominal_max_width_m": 0.0045,
+      "maximum_height_above_liquid_m": 0.11,
+      "motion": "slow_irregular_world_up_drift_with_width_fade",
+      "opacity_requested": 0.08,
+      "native_alpha_blending_verified": false,
+      "opacity_fallback": "very_thin_low_sparse_geometry",
+      "tick_hz": 10.0,
+      "state": [
+        {
+          "index": 0,
+          "visible": false,
+          "phase": 0.9513043478260883
+        },
+        {
+          "index": 1,
+          "visible": false,
+          "phase": 0.3945614035087708
+        }
+      ]
+    },
+    "meal_stage_cue": {
+      "version": "same_props_submerged_chunks_v1",
+      "stage": "filled",
+      "pot_native_id": 383,
+      "prop_native_ids": [
+        384,
+        385,
+        386,
+        387
+      ],
+      "local_offsets": [
+        [
+          0.0,
+          0.095,
+          0.0
+        ],
+        [
+          -0.04375,
+          0.10200000000000001,
+          -0.02875
+        ],
+        [
+          0.0425,
+          0.10200000000000001,
+          -0.03375
+        ],
+        [
+          0.01,
+          0.10200000000000001,
+          0.04375
+        ]
+      ],
+      "steam_implementation": "unchanged_archived_v3",
+      "visual_only": true,
+      "readiness_source": "explicit_adapter_stage_boundary_not_internal_timer",
+      "workflow_updated_here": false,
+      "fluid_or_heat_physics": false,
+      "model_input": false,
+      "scope": "RUNNER_DIAGNOSTIC_ONLY",
+      "native_readability_status": "UNVALIDATED_REQUIRES_NATIVE_RAW_THREE_VIEW_AND_ENCODED_REVIEW"
+    }
+  },
+  "cutting_station": {
+    "board_handle": "dinner_cutting_board_:0000",
+    "knife_handle": "dinner_kitchen_knife_:0000",
+    "board_center_world": [
+      -12.319999694824219,
+      0.9080398082733154,
+      -0.47999998927116394
+    ],
+    "board_top_world": [
+      -12.319999694824219,
+      0.9170398116111755,
+      -0.47999998927116394
+    ],
+    "size_width_depth_thickness_m": [
+      0.42,
+      0.28,
+      0.018
+    ],
+    "procedural_props": true,
+    "knife_visual_only": true
+  },
+  "frames": 763,
+  "video": {
+    "continuous": true,
+    "cuts": 0,
+    "speed_multiplier": 1,
+    "fps": 10,
+    "simulation_frames": 732,
+    "initial_frames": 1,
+    "final_hold_frames": 30
+  },
+  "abstractions": [
+    "procedural open pot and napkins",
+    "rigid vegetables consumed into pot",
+    "timer cooking and schematic soup/steam",
+    "kinematic navmesh transport, native grasp ownership"
+  ],
+  "model_calls": 64,
+  "optimizer_steps": 0,
+  "training_steps": 0,
+  "protocol_version": "v3",
+  "model_image_count": 3,
+  "native_source_view_count": 4,
+  "max_decisions": 64,
+  "max_native_seconds": 500.0,
+  "inflight_robot_choice_at_terminal": null,
+  "video_file": "dinner_qwen.mp4",
+  "invalid_or_rejected_choice_native_step_seconds": 0.1
+}

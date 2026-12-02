@@ -157,7 +157,7 @@ def _render(visualizer, camera, vector_factory):
 def capture_native_views(sim, *, robot, human, overhead, labels=(),
                          human_work_target=None, visualizers=None,
                          occlusion_test=None, visualizer_factory=None,
-                         vector_factory=None, resolutions=None):
+                         vector_factory=None, resolutions=None, camera_candidate_factory=None):
     """Capture three real native views and their exact current projections.
 
     Reuse returned ``visualizers`` on every tick, or pass an empty dict once.
@@ -174,11 +174,12 @@ def capture_native_views(sim, *, robot, human, overhead, labels=(),
         from magnum import Vector3
         vector_factory = Vector3
     resolutions = resolutions or {"bird": (900, 1200), "robot": (400, 776), "human": (400, 776)}
+    candidates = camera_candidate_factory or camera_candidates
     cameras = {
         "bird": {"eye": list(_point(overhead["eye"])), "target": list(_point(overhead["target"])),
                  "up": [0., 1., 0.], "mode": "current_world_overview", "visibility_tested": False},
-        "robot": select_camera(camera_candidates(robot, kind="robot"), actor="robot", occlusion_test=occlusion_test),
-        "human": select_camera(camera_candidates(human, kind="human", work_target=human_work_target),
+        "robot": select_camera(candidates(robot, kind="robot"), actor="robot", occlusion_test=occlusion_test),
+        "human": select_camera(candidates(human, kind="human", work_target=human_work_target),
                                actor="human", occlusion_test=occlusion_test),
     }
     # A precisely vertical look direction is singular for a Y-up look-at.

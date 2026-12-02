@@ -1,0 +1,40 @@
+"""V7 task constants; unchanged v5 geometry and v6 food-processing durations.
+
+The additional goals reuse the actual knife and board, now explicitly bound as
+cleanup tools outside the 13-payload native-ID map. No simulator is imported.
+"""
+from . import dinner_recipe_v6 as _v6
+
+SCENARIO_ID = 'dinner_preparation_v7'
+ASSET_SOURCE_SCENARIO_ID = _v6.ASSET_SOURCE_SCENARIO_ID
+INGREDIENT_IDS = _v6.INGREDIENT_IDS
+TABLE_SETTING_IDS = _v6.TABLE_SETTING_IDS
+FINAL_DINING_IDS = _v6.FINAL_DINING_IDS
+PAYLOAD_OBJECT_IDS = INGREDIENT_IDS + FINAL_DINING_IDS
+CLEANUP_TOOL_IDS = ('kitchen_knife', 'cutting_board')
+GOAL_OBJECT_IDS = PAYLOAD_OBJECT_IDS + CLEANUP_TOOL_IDS
+INTERACTABLE_OBJECT_IDS = GOAL_OBJECT_IDS + ('ladle',)
+PAYLOAD_OBJECT_COUNT = len(PAYLOAD_OBJECT_IDS)
+GOAL_OBJECT_COUNT = len(GOAL_OBJECT_IDS)
+INTERACTABLE_OBJECT_COUNT = len(INTERACTABLE_OBJECT_IDS)
+FINAL_HANDOFF_STATION = 'serving_counter'
+CLEANUP_DESTINATION = 'sink'
+LABELS = dict(_v6.LABELS, kitchen_knife='사용한 칼', cutting_board='사용한 도마', ladle='국자')
+TEMPLATE_KEYS = dict(_v6.TEMPLATE_KEYS)
+INGREDIENT_OFFSETS = dict(_v6.INGREDIENT_OFFSETS)
+COLLISION_MARGIN_M = _v6.COLLISION_MARGIN_M
+ASSET_TERMS = _v6.ASSET_TERMS
+WASH_SECONDS, CHOP_SECONDS = _v6.WASH_SECONDS, _v6.CHOP_SECONDS
+STIR_AFTER_EACH_ADD_SECONDS = _v6.STIR_AFTER_EACH_ADD_SECONDS
+EXPECTED_INTERMEDIATE_STIR_COUNT = _v6.EXPECTED_INTERMEDIATE_STIR_COUNT
+TOTAL_INTERMEDIATE_STIR_SECONDS = _v6.TOTAL_INTERMEDIATE_STIR_SECONDS
+FINAL_COOK_SECONDS = COOK_SECONDS = _v6.FINAL_COOK_SECONDS
+REQUIRE_HUMAN_STIR = HUMAN_CAN_SUPPLY_INGREDIENTS = CHOP_USES_TOOL_GRASP = True
+REQUIRE_SERVING_HANDOFF = REQUIRE_POSTCOOK_CLEANUP = True
+REQUIRE_ACTUAL_LADLE_RENDER_GEOMETRY = REQUIRE_BOTH_ACTOR_WALK_MOTION = True
+PUBLIC_READINESS_TEXT_ALLOWED = False
+PUBLIC_GOAL_KO = '사람과 함께 두 사람이 먹을 저녁상을 차리고, 사용한 조리도구를 정리해 주세요.'
+
+# Source receipts continue identifying the original v5 geometry family.
+create_v7_extra_ingredients = _v6.create_v6_extra_ingredients
+procedural_food_geometry = _v6.procedural_food_geometry

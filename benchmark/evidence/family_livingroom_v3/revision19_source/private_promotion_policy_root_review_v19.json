@@ -1,0 +1,74 @@
+{
+  "status": "ROOT_BEHAVIOR_SOURCE_AND_POSE_SCOPE_REUSE_PASS",
+  "behavior_source_sha256": {
+    "src/household_state_bench/family_livingroom_workflow.py": "abb79854acf8acb67a1b5811f37bf14a9b28c8852d92ce4a5a71b7ebe8049109",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json": "d9189f6099eec9722aa43b14da61b235c76857046e827549b74e6b3107ac502a"
+  },
+  "unchanged_body_source_sha256": {
+    "scripts/run_family_livingroom_reference.py": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+    "src/household_state_bench/native_family_livingroom.py": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+    "src/household_state_bench/native_family_livingroom_putdown.py": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+    "src/household_state_bench/native_family_reference.py": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0"
+  },
+  "author_readiness_sha256": "0f4430f83f7de66c2b2932c139d3db1cad41c958120189cf4426ccefa2d81931",
+  "source_peer_sha256": "daca295a59ced6b742061e40685c2aaab5ce2670180304f662c2fd05036805c4",
+  "source_map_sha256": "72cea4d976fee9f45a6f7efe4459d5b5e3f9c124c6be7aec04a5fb2e4b4ee46b",
+  "pose_component_reuse": {
+    "probe_plan_sha256": "2f7e84f80fd562cb302c8b436c05b4f50b7ec32825e22e69c5ba7ec89bcf8ba6",
+    "probe_result_sha256": "5448eae4b077dbf69a54f060701f20c1543bfd599d76a1c0aac109fbaafdf18f",
+    "PC_receipt_sha256": "0a9570e44ad0163fa6d53e4383263aed028f917b63476887522f6e92e2619804",
+    "visual_review_sha256": "5b099700a281ffa8d715d97ea3c1ddf6a0178cac9989828c74c6a5b5e0ea5948",
+    "independent_consistency_sha256": "a0556a840725a84898fc4fa23ab4f4899be5e365e5c707195ed8a86a4142da80",
+    "owned_exit_sha256": "7cfa3da2acc3dc7b3e891346a371e6265a8cc36e294db3bd7b891424b67e583b",
+    "closed_archive_sha256": "0f4b5923883f47fcb2c946fbc95bec0344d9e6f194a340690f7cef32b6b4d949",
+    "status": "UNCHANGED_R17_POSE_FUNCTION_SCOPE_REUSE_APPROVED",
+    "unchanged_function_scope": "R17 face/held6D+heading lower/support-release/empty-retract and original packing/finger helpers unchanged; scheduling04 does not enter the component probe.",
+    "new_short_executions": 0,
+    "task_success_transferred": false,
+    "proof_paths": {
+      "probe_plan_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr17p\\control\\prospective_held_probe_v17.json",
+      "probe_result_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr17p\\episode\\low_waiting_bag_probe.json",
+      "PC_receipt_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_livingroom_held_probe17\\held_probe17_PC_verification_v1.json",
+      "visual_review_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_livingroom_held_probe17\\held_probe17_visual_review_v1.json",
+      "independent_consistency_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-living-room-flow\\build\\family_livingroom_r17\\actual_held_probe17_consistency_v1.json",
+      "owned_exit_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr17p\\control\\owned_exit_held_probe17_v1.json",
+      "closed_archive_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_livingroom_held_probe17\\actual_held_probe17_v1.zip"
+    }
+  },
+  "root_review": [
+    "NEW private05 current-queue-first reference preference, selected after preserved01 and04 runtime errors. No physical motion, reach bound, asset, layout, timing, goal or public grammar change.",
+    "Uniform all-four rules: human defers current waiting-to-work promotions to Spot; when waiting queue is reserved/occupied, human also defers bringing another source bag directly to work. Source-to-waiting and other current help remain eligible.",
+    "Waiting reservation is a queue fact, not proof of physical released occupancy. Enabled human/direct claims remain legal, original01-04 behavior and current-state robot reference remain unchanged. Private policy/future plans do not enter model inputs.",
+    "One authored division, no human-alone05 fallback guarantee, optimal GT, efficiency, causal improvement or model performance claim. Unchanged actual17 pose evidence reused only for its function scope. New full19 needs its own current terminal and video."
+  ],
+  "known_limit": "Human waiting pickup and observed SOURCE-to-active-work low Lunch placement remain unsupported. This private preference does not repair these native capabilities; global native_ready=false.",
+  "new_execution": {
+    "mode": "scripted_reference",
+    "private_policy": "private_priority_05",
+    "candidate_seed": 106040013,
+    "seed_reserved": false,
+    "Env": 0,
+    "model": 0,
+    "training": 0
+  },
+  "preserved_failures": [
+    {
+      "seed": 106040011,
+      "status": "ERROR",
+      "completed_bags": 3,
+      "packed_items": 9,
+      "archive_sha256": "c16b67c77498c1d800150067898a7b3f98937a84eea373e98da37440ea56f819"
+    },
+    {
+      "seed": 106040012,
+      "status": "ERROR",
+      "tick": 2128,
+      "frames": 2129,
+      "packed_items": 6,
+      "completed_bags": 2,
+      "archive_sha256": "080268f1f323f8d0e5833fafd6fc91e3ecfbbccd1d0d665bcfd61829db02cea9",
+      "diagnosis": "Human Lunch381 SOURCE-to-active work paused body plan rootXZ .562142258m exceeds original .45m before rigid fit; restored/Envclosed, not model failure."
+    }
+  ]
+}

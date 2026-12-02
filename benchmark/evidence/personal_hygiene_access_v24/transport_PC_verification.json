@@ -1,0 +1,84 @@
+{
+  "status": "TRANSPORT_CRC_ALL_MANIFEST_SHA_UNCUT_FULL_CPU_DECODE_PASS",
+  "archive_sha256": "907b838da415414b144927e772b4d2039ced3e57723dbd76c2a5523b36235d82",
+  "archive_bytes": 567179997,
+  "files": 1646,
+  "videos": [
+    {
+      "case_id": "hygiene_access_prefix_v1",
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyga24\\hygiene_access_prefix_v1\\hygiene_task_reference.mp4",
+      "sha256": "264bbdefd9ab6b19551bdac0e5a246b270c9f3f50928542ee5741f53dbd69bc0",
+      "full_decoded_frames": 138,
+      "presentation_seconds": 13.8,
+      "native_seconds": 13.695999999999986,
+      "current_terminal_verified": false
+    },
+    {
+      "case_id": "hygiene_access_qwen_v1",
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyga24\\hygiene_access_qwen_v1\\hygiene_task_qwen.mp4",
+      "sha256": "0b2ec4b4ac8c3d47f83eea80f0350446e7791329ec4c2a2ea488e6a6efc63cc4",
+      "full_decoded_frames": 3679,
+      "presentation_seconds": 367.9,
+      "native_seconds": 367.8000000000047,
+      "current_terminal_verified": true
+    }
+  ],
+  "summary": {
+    "status": "TRIALS_ACCOUNTED",
+    "error": null,
+    "cases": [
+      {
+        "task": "hygiene",
+        "mode": "reference",
+        "case_id": "hygiene_access_prefix_v1",
+        "seed": 107030005,
+        "output": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/outputs/hygiene_access_prefix_v1",
+        "returncode": 0,
+        "pid": 1638843,
+        "pid_absent": true,
+        "status": "ACCESS_TRANSFER_HANDOFF_PREFIX_PASS",
+        "success": true,
+        "success_criterion": "probe_success",
+        "result_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/outputs/hygiene_access_prefix_v1/result.json",
+        "independent_video_audit": "PENDING",
+        "model_calls": 0,
+        "wall_seconds": 39.24202891602181
+      },
+      {
+        "task": "hygiene",
+        "mode": "qwen",
+        "case_id": "hygiene_access_qwen_v1",
+        "seed": 107030006,
+        "output": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/outputs/hygiene_access_qwen_v1",
+        "returncode": 0,
+        "pid": 1640716,
+        "pid_absent": true,
+        "status": "CURRENT_TERMINAL_VERIFIED",
+        "success": true,
+        "success_criterion": "current_terminal_verified",
+        "result_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/outputs/hygiene_access_qwen_v1/video_receipt.json",
+        "independent_video_audit": "PENDING",
+        "model_calls": 64,
+        "wall_seconds": 1908.3696071510203
+      }
+    ],
+    "cleanup_errors": [],
+    "training": false,
+    "optimizer_steps": 0
+  },
+  "owned_exit": {
+    "status": "ACTUAL_REPAIR_GROUP_OWNED_EXIT",
+    "identities": [
+      1638840,
+      1638843,
+      1640716,
+      1640412
+    ],
+    "all_proc_absent": true,
+    "summary_sha256": "736f6c6f32f9fc7632f07f182385b8f4877051d53fce03049a870e2c952f6248",
+    "manifest_sha256": "b3719017acf14f0c52eefa7b994a01614fc29ce095cc3b6796610a7ce69968fb",
+    "time": 1796207179.9496105
+  },
+  "scope": "Saved file consistency and complete CPU decode only; no model/native/encoder/argmax/physics rerun",
+  "visual_review": "PENDING"
+}

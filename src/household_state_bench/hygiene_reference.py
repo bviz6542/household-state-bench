@@ -382,7 +382,7 @@ class HygieneReference:
         desired=w.mn.Matrix4.from_(self.initial_rotations[item].to_matrix(),w.mn.Vector3(obj.translation))
         box=obj.aabb;low=np.asarray(box.min);high=np.asarray(box.max)
         rotation=desired.rotation()
-        corners=[np.asarray(rotation@w.mn.Vector3(x,y,z)) for x in (low[0],high[0]) for y in (low[1],high[1]) for z in (low[2],high[2])]
+        corners=[np.asarray(desired.transform_vector(w.mn.Vector3(x,y,z))) for x in (low[0],high[0]) for y in (low[1],high[1]) for z in (low[2],high[2])]
         lo,hi=np.min(corners,axis=0),np.max(corners,axis=0)
         dest=w.region_target(item,target)-np.asarray([(lo[0]+hi[0])/2,lo[1],(lo[2]+hi[2])/2])
         desired.translation=w.mn.Vector3(dest)
@@ -462,7 +462,7 @@ class HygieneReference:
         w,np=self.w,self.w.np;obj=w.items[item]
         desired=w.mn.Matrix4.from_(self.initial_rotations[item].to_matrix(),w.mn.Vector3(obj.translation))
         box=obj.aabb;rotation=desired.rotation()
-        points=[np.asarray(rotation@w.mn.Vector3(x,y,z)) for x in (box.min[0],box.max[0])
+        points=[np.asarray(desired.transform_vector(w.mn.Vector3(x,y,z))) for x in (box.min[0],box.max[0])
                 for y in (box.min[1],box.max[1]) for z in (box.min[2],box.max[2])]
         lo,hi=np.min(points,axis=0),np.max(points,axis=0)
         desired.translation=w.mn.Vector3(w.region_target(item,target)-np.asarray([(lo[0]+hi[0])/2,lo[1],(lo[2]+hi[2])/2]))

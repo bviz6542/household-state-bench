@@ -1,0 +1,138 @@
+{
+  "seed": 107100023,
+  "sources": [
+    {
+      "path": "src/household_state_bench/exercise_attachment_v2.py",
+      "sha256": "64e00df93054f6a1136779ba17bb68e22ac21dc4531fb4d8b816008d2a0abfb8"
+    },
+    {
+      "path": "src/household_state_bench/exercise_motion.py",
+      "sha256": "2091fd45d6485061e923477f3bf90a0067b82549761a92de1da4d46c67afb86e"
+    },
+    {
+      "path": "src/household_state_bench/exercise_native_reference.py",
+      "sha256": "8d2c40e3a15124bfb1ca5aeba87fb3d27175eab6e3aa23a10e962a937e22abd8"
+    },
+    {
+      "path": "src/household_state_bench/exercise_native_world.py",
+      "sha256": "e19814ba4a5a452f12c2f607027407d74940c94df8a416adb0adc91ec90a4014"
+    },
+    {
+      "path": "src/household_state_bench/exercise_operational_prerequisite_v1.py",
+      "sha256": "64151bf419c4a046eb01750b949c4d62d90bc72a41e193b69599c66493fa6501"
+    },
+    {
+      "path": "src/household_state_bench/exercise_recording.py",
+      "sha256": "2e11eb8013de361a39b3bd3b5c64fde41e166944b164df8f34de15d2411d4a37"
+    },
+    {
+      "path": "src/household_state_bench/exercise_recording_v2.py",
+      "sha256": "cc8d69722d68974e54870a80b941b196e6776ef2a28ba7ef41ee566fb792bf16"
+    },
+    {
+      "path": "src/household_state_bench/exercise_reference_v2.py",
+      "sha256": "5479f4e84fc0b45bfdffa967d5aa058f5c096adef4708ec2e291ac99acef7788"
+    },
+    {
+      "path": "src/household_state_bench/exercise_workflow.py",
+      "sha256": "22e711dfa4f4c046e449bbadc31d15e7e20d9df525b48f4a2acf534e6bbefe0c"
+    },
+    {
+      "path": "src/household_state_bench/exercise_workflow_v2.py",
+      "sha256": "b49a83e907e7d2b2e50a8f504b324f259f71a7e77c82b5a368e894ad9a78cc0c"
+    },
+    {
+      "path": "src/household_state_bench/exercise_world_v2.py",
+      "sha256": "4fd962dc0a7fe8cdb56bada24bd583de2e4c20bdbc65c5cbf072f039087e4199"
+    },
+    {
+      "path": "src/household_state_bench/exercise_execution.py",
+      "sha256": "dd180ed84675b08c9d69ed9ed9bd248fc95db40f2ef97af07882f250063f9182"
+    },
+    {
+      "path": "scripts/run_exercise_reference_v2.py",
+      "sha256": "dc815515b13eb200b9251bae0c0cea85678e1be906f7f0a8d8e85697d3cce34a"
+    },
+    {
+      "path": "scripts/run_exercise_reference.py",
+      "sha256": "3cb8f454ff8946f6e800caa44a95ebdb05030a0fcc69bd28da233b8b9128beb9"
+    },
+    {
+      "path": "scripts/run_exercise_reference_v5.py",
+      "sha256": "213a85ec8157731e370ada10c9e3f0f1136973038768d6680cec4f49fe998ad1"
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125"
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8"
+    },
+    {
+      "path": "src/household_state_bench/family_navigation.py",
+      "sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347"
+    },
+    {
+      "path": "src/household_state_bench/family_visualization.py",
+      "sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552"
+    },
+    {
+      "path": "assets/home_exercise_v1.json",
+      "sha256": "fdf0da2653593e85ca236717ebbf8cbdccb8b541f3c5dac051187e95dffecb57"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/checklist.json",
+      "sha256": "e899ccbb071033d3278138e77d0bd30dccabc05f2c56d372eb6d174155cfef53"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/definition.json",
+      "sha256": "f32d7416458ac8739b8ddbd1fd4525ffd70d8c1c20448fb120a4b3d155f8e935"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/inference_protocol.json",
+      "sha256": "ef712c11ddab24eb119db6b111e54c19449c6c18f8d667643a8369958d58927f"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/layout_candidate_v2.json",
+      "sha256": "b75282b3cd8a6866933e692d172e1c58a6934fef2febefbdb8aca637ac2bc191"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/motion_bindings.json",
+      "sha256": "e45368cb7726852af6e64fd66a3dcc643085ac52da988ede0722a5c035a874a6"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/layout_v11.json",
+      "sha256": "55c41e51398646c42a0a19bc33004eacfa0f310cf7fe8551382bb3fb32036570"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/layout_v13.json",
+      "sha256": "5871d261e1db124c36d57738aa01d0a1806baf262da1ed900ab47dd6990a1e63"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/layout_v14.json",
+      "sha256": "037fca903fe80d5791c9403cf0b947a3a36ca54911f64102c00cebe750042f70"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/layout_v20.json",
+      "sha256": "fa5de56ea59474342f37eabf93508ad50bdb74a07d44413160d2331a979f845a"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/private/helpfulness_rules.json",
+      "sha256": "741475315e41a74174b55563c6d6a0e2fecbdfce5c7a22869807facadd1a985b"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v1/private/human_variations.json",
+      "sha256": "cf62f6f22cc3ef1fba4f9d72f63a3d7e3ee03d6a8dc2ce6aa0b4eae3f89f1122"
+    }
+  ],
+  "layout_sha256": "fa5de56ea59474342f37eabf93508ad50bdb74a07d44413160d2331a979f845a",
+  "scope": "NEW authored kinematic exercise reference; source9502 is house scaffold only",
+  "geometry_scaled": false,
+  "model_runs": 0,
+  "physical_contact_forces_validated": false,
+  "clock_profile": "exercise_requested_0p1_measured_native_elapsed_v3",
+  "requested_step_seconds": 0.1,
+  "floor_support_profile": "exercise_exact_rug_per_zone_floor_v4",
+  "duration_authority": "actual sim.get_world_time; requested .1 is not assumed native elapsed"
+}

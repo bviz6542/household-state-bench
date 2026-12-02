@@ -1,0 +1,82 @@
+{
+  "schema": "dinner_preparation_v6_motion_bindings_v1",
+  "scenario_id": "dinner_preparation_v6",
+  "status": "ONE_FINAL_NATIVE_REFERENCE_AND_OPERATOR_REVIEW",
+  "bindings": [
+    {
+      "work": "WASH",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "set_two_hand_wash_pose"
+      ],
+      "behavior": "Existing two-hand held-food washing abstraction."
+    },
+    {
+      "work": "CHOP",
+      "source": "src/household_state_bench/dinner_cooking_motion_v6.py",
+      "behavior": "Food released onto supported board; left supporting hand, actual native right-hand knife grasp centered at handle, and small repeated chopping motion.",
+      "knife_is_goal_object": false,
+      "food_mesh_cutting": false,
+      "native_contact_force": false,
+      "symbols": [
+        "set_gripped_chop_pose"
+      ]
+    },
+    {
+      "work": "STIR_AFTER_ADD",
+      "source": "src/household_state_bench/dinner_stir_motion_v6.py",
+      "behavior": "Reuse ladle motion after each actual add; five distinct evidence-gated4-second intervals, then release before other human work.",
+      "required_intervals": 5,
+      "seconds_per_interval": 4.0,
+      "fluid_dynamics": false,
+      "symbols": [
+        "set_gripped_ladle_stir_pose"
+      ],
+      "grip": "Actual right wrist with fixed palm-to-handle transform and discovered finger quaternion channels"
+    },
+    {
+      "work": "FINAL_STIR_COOK",
+      "source": "src/household_state_bench/dinner_stir_motion_v6.py",
+      "behavior": "Keep separate final25-second stirred cooking after the fifth intermediate stir is complete.",
+      "seconds": 25.0,
+      "overlaps_last_intermediate_stir": false,
+      "fluid_dynamics": false,
+      "symbols": [
+        "set_gripped_ladle_stir_pose"
+      ],
+      "grip": "Actual right wrist with fixed palm-to-handle transform and discovered finger quaternion channels"
+    },
+    {
+      "work": "SHARED_FRIDGE_AND_SETTINGS",
+      "source": "src/household_state_bench/native_dinner_reference.py",
+      "behavior": "Either actor may perform availability/ownership-gated fridge supply and cupboard setting transport; source closes after pick."
+    }
+  ],
+  "supporting_work_tools": [
+    "kitchen_knife",
+    "ladle"
+  ],
+  "work_tools_counted_in_goal_objects": false,
+  "new_native_pose_or_execution_validated": true,
+  "three_view_readability_validated": false,
+  "new_version_motion_registered": true,
+  "native_runs": 3,
+  "model_runs": 0,
+  "evidence": [
+    "docs/evidence/dinner_v6_motion_run03/actual/chop_motion_audit.json",
+    "docs/evidence/dinner_v6_motion_run03/actual/stirring_audit.json",
+    "docs/evidence/dinner_v6_motion_run03/actual/human_tool_mapping.json"
+  ],
+  "scope": "Actual right-wrist/native tool ownership, authored finger curl and cyclic work. Operator knife and main stirring images reviewed; stir closeup remains partially arm-occluded. No physical cutting/contact/fluid or model readability claim.",
+  "ladle_asset_generator": {
+    "source": "src/household_state_bench/dinner_cooking_motion.py",
+    "symbol": "create_ladle"
+  },
+  "operator_hand_detail": {
+    "source": "src/household_state_bench/dinner_work_detail_camera_v6.py",
+    "fixed_at_setup": true,
+    "model_input": false,
+    "knife_visual_review": "Readable handle/fingers/blade separation",
+    "stir_closeup_visual_review": "Partially arm-occluded; visibility pass not claimed"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "LIMITED_ROOT_VISUAL_REVIEW",
+  "images": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr6\\episode\\snapshots\\initial.png",
+      "sha256": "f1693538766dea2254d24954fa564da5c3d3562a31c2ca2495cd1daf81397663"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr6\\episode\\snapshots\\final.png",
+      "sha256": "7696fc0777b9d7b33d60baa15b04a0db4e4470d5615671d34931eb6e6013d380"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr6\\episode\\model_input_samples\\hold_PackItem_boxed_cleanser\\human.png",
+      "sha256": "889ddd8c4b6c85cdf2b7fb2ca5928d0d872ed39e5b32046f094426034c53835a"
+    }
+  ],
+  "observed": "Actual whole-house initial scene with distributed bags, stationary seated toiletry work with item held near bag, final4bags atentrance/humanseated. Actual screenshot content, no image edits.",
+  "video": "Full5602frames CPUdecoded once intransport receipt; visualreview of3stills is not frame-by-frame inspection.",
+  "limitations": [
+    "Dense bird identitylabels atinitial scene; all-frame occlusion/readability not validated",
+    "Kinematic transport and semanticpacking are authoring abstractions; physicalforce/cloth/realbaginterior notvalidated"
+  ],
+  "model_calls": 0
+}

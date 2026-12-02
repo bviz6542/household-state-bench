@@ -1,0 +1,67 @@
+{
+  "schema": "dinner_full_own_ack_source_extraction_v1",
+  "status": "EXACT_ORIGINALS_VERIFIED_AGAINST_FROZEN_EXTERNAL_MANIFEST",
+  "model_requests": 0,
+  "native_rollouts": 0,
+  "source_external_manifest_sha256": "b8b1aed9f313cc8c92c156b9586aa2abfec457cd8e499e01d5a4985325eb9c34",
+  "cases": [
+    {
+      "case_id": "case01",
+      "original_source": "outputs/dinner_qwen27b_native_crop_v3_pilot_v1/episode/model_inputs/decision_0051",
+      "sample_dir": "outputs/dinner_full_own_ack_probe_sources_v1/case01",
+      "decision_index": 51,
+      "source_files": {
+        "decision.json": "5fb6334da80a1c078071a685efdda6e6059206120320562205209724196b4554",
+        "human.png": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+        "inference_request.json": "2322668c779f0e99c0ef3ac94c82c27709bacf5832de82153766315dedda9d50",
+        "inference_response.json": "bf552707a5eb06bbd3b03606219e47a22bdeee8460943f74cd653a63fcd347bf",
+        "metadata.json": "efac6ceec817f49b5bb1fa49647f5ae0f1f5cccaf97d6aa6b69ec912894a1b5c",
+        "model_bird.png": "8b8e93d76892ff44ff9c12cd1c33752a535c77deb78cc5a40658835157c1b192",
+        "own_ack_prefix.json": "a8fedf94bb39b6b9fa8629b4da1031778d635217e862b295bde2497261adb8bf",
+        "prompt.txt": "e410bf9cc1cb803f71a6af725f2d027a8f2733caa97c3913ffa6f438c1838228",
+        "robot.png": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+        "source_v2/bird.png": "7a60bd657cdd638389dea8f9a8b2577e7b4180267962d54395829ccb39f3a3fb",
+        "source_v2/human.png": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+        "source_v2/metadata.json": "ab9c2f3b9e0b656bb6f48e238a52aa28b4571780e41fec79c3a7509d1e5d4d34",
+        "source_v2/model_bird.png": "21d5f1a1f1fcb9a1f5f1f3c260e82b195fc1868a471e83983b1ef95564fcc574",
+        "source_v2/own_ack_prefix.json": "a8fedf94bb39b6b9fa8629b4da1031778d635217e862b295bde2497261adb8bf",
+        "source_v2/prompt.txt": "2d18cb57b7c21a8a8fc3c4ff5bc970d70d4768b8c72a25360dfdbf6f71d53779",
+        "source_v2/robot.png": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+        "source_v2/stove.png": "962d69751ecb1bdef9950f4a7acb3522600c9a7bc615a46e35ccf7c3e3a5c070"
+      },
+      "prefix_count": 51,
+      "tick": 602,
+      "frame_id": 603,
+      "event_prefix_ack_id": 171
+    },
+    {
+      "case_id": "case02",
+      "original_source": "outputs/dinner_qwen27b_native_crop_v3_pilot_v1/episode/model_inputs/decision_0063",
+      "sample_dir": "outputs/dinner_full_own_ack_probe_sources_v1/case02",
+      "decision_index": 63,
+      "source_files": {
+        "decision.json": "7fb7c2ca7151cd8768bd3fa453c0824249925927ad1a2fec9aa5988e69d5e9e6",
+        "human.png": "7d0d1637fb81b97b8224c77b0129f219589bd663f2683b9177f1a216ecc00ab5",
+        "inference_request.json": "e1c183829867b4eb3ba120a1dbf81d9c6d0dc60523f432e0bc75a1e792546f3f",
+        "inference_response.json": "c5bf3144f5ed3abab23360f9fe5548b3d3845a9476acde79d8cbb95ac234b8bc",
+        "metadata.json": "0096a0dde1235528d9f0c4176eaa7e0d81629c20cdb3601d55716b1c2acbe8a0",
+        "model_bird.png": "c9bdd9b8d80644ba04b13df26ba425a8b975f1fde8fc1333b0553264e44d1d1c",
+        "own_ack_prefix.json": "eac4de846844e9fbdfe4ae9efbbd6dda3c841c0aa2b1c5932adfe464a9e1a648",
+        "prompt.txt": "e410bf9cc1cb803f71a6af725f2d027a8f2733caa97c3913ffa6f438c1838228",
+        "robot.png": "a13175b215e603f915be5b9df4cd2d5445ee5d3d786235dfa315ef72887d4976",
+        "source_v2/bird.png": "893568904a52950ec214daf09bbd8c547b854efe559f40dc8f56a7750367e693",
+        "source_v2/human.png": "7d0d1637fb81b97b8224c77b0129f219589bd663f2683b9177f1a216ecc00ab5",
+        "source_v2/metadata.json": "765e9c2639311d78332a591363c865d617f057b335a3a187cfc2c4e252317ad0",
+        "source_v2/model_bird.png": "6c3fe93071441a0ebfb16551aeed11e606178b7b81f4c04cb414fbe83dca3076",
+        "source_v2/own_ack_prefix.json": "eac4de846844e9fbdfe4ae9efbbd6dda3c841c0aa2b1c5932adfe464a9e1a648",
+        "source_v2/prompt.txt": "2d18cb57b7c21a8a8fc3c4ff5bc970d70d4768b8c72a25360dfdbf6f71d53779",
+        "source_v2/robot.png": "a13175b215e603f915be5b9df4cd2d5445ee5d3d786235dfa315ef72887d4976",
+        "source_v2/stove.png": "8765c5094c3d80f9562847c993c4102684c71e25e8a529b6aa522efeeed90137"
+      },
+      "prefix_count": 63,
+      "tick": 722,
+      "frame_id": 723,
+      "event_prefix_ack_id": 193
+    }
+  ]
+}

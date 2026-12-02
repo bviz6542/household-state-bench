@@ -1,0 +1,132 @@
+{
+  "schema": "family_livingroom_inference_v4_staging",
+  "scenario_id": "family_travel_livingroom_v3",
+  "status": "CPU_PROTOCOL_ONLY_NOT_MODEL_EVALUATED",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "object_ids": [
+    "backpack",
+    "reading_book",
+    "crayons",
+    "handheld_game",
+    "suitcase",
+    "hat",
+    "hand_towel",
+    "sneaker",
+    "lunch_cooler",
+    "snack_cup",
+    "chocolate_bar",
+    "raisin_chocolate",
+    "toiletry_bag",
+    "conditioner_tube",
+    "boxed_cleanser",
+    "boxed_moisturizer"
+  ],
+  "bag_assignments": [
+    {
+      "id": "backpack",
+      "required_item_ids": [
+        "reading_book",
+        "crayons",
+        "handheld_game"
+      ]
+    },
+    {
+      "id": "suitcase",
+      "required_item_ids": [
+        "hat",
+        "hand_towel",
+        "sneaker"
+      ]
+    },
+    {
+      "id": "lunch_cooler",
+      "required_item_ids": [
+        "snack_cup",
+        "chocolate_bar",
+        "raisin_chocolate"
+      ]
+    },
+    {
+      "id": "toiletry_bag",
+      "required_item_ids": [
+        "conditioner_tube",
+        "boxed_cleanser",
+        "boxed_moisturizer"
+      ]
+    }
+  ],
+  "complete_static_grammar": [
+    "SUPPLY_BAG backpack",
+    "SUPPLY_BAG suitcase",
+    "SUPPLY_BAG lunch_cooler",
+    "SUPPLY_BAG toiletry_bag",
+    "SUPPLY_ITEM reading_book",
+    "SUPPLY_ITEM crayons",
+    "SUPPLY_ITEM handheld_game",
+    "SUPPLY_ITEM hat",
+    "SUPPLY_ITEM hand_towel",
+    "SUPPLY_ITEM sneaker",
+    "SUPPLY_ITEM snack_cup",
+    "SUPPLY_ITEM chocolate_bar",
+    "SUPPLY_ITEM raisin_chocolate",
+    "SUPPLY_ITEM conditioner_tube",
+    "SUPPLY_ITEM boxed_cleanser",
+    "SUPPLY_ITEM boxed_moisturizer",
+    "RETURN_ITEM reading_book",
+    "RETURN_ITEM crayons",
+    "RETURN_ITEM handheld_game",
+    "RETURN_ITEM hat",
+    "RETURN_ITEM hand_towel",
+    "RETURN_ITEM sneaker",
+    "RETURN_ITEM snack_cup",
+    "RETURN_ITEM chocolate_bar",
+    "RETURN_ITEM raisin_chocolate",
+    "RETURN_ITEM conditioner_tube",
+    "RETURN_ITEM boxed_cleanser",
+    "RETURN_ITEM boxed_moisturizer",
+    "DELIVER_READY_BAG backpack",
+    "DELIVER_READY_BAG suitcase",
+    "DELIVER_READY_BAG lunch_cooler",
+    "DELIVER_READY_BAG toiletry_bag",
+    "WAIT"
+  ],
+  "neutral_prompt": "You control Spot in a family-trip collaboration task. Observe three images from the same paused state, ordered bird, human, robot. Current identity labels ground object names; they do not indicate readiness or a recommended action.\n\nPUBLIC GOAL\nCollect the scattered bags and items at the living-room coffee table, NOT the dining table. Only the person can pack the twelve items into their four assigned bags. Finally put all four completed bags at the entrance, with both actors empty handed and no pending work.\n\nPUBLIC MECHANICS\nBoth Spot and the person may carry bags from their rooms to the coffee table, supply ordinary items, return unpacked items to their sources, and carry completed bags from this SAME coffee table to the entrance. The person does not have to stay seated or keep packing: they may stand up to supply or deliver instead. Their private priority and future choices are not supplied.\nThe coffee table has one bag work slot, one bag waiting slot and two shared item slots. While one bag is being packed, either partner may bring another bag or items assigned to another bag if there is free space. A bag must be in the work slot before the person can pack it. Moving a waiting bag into the free work slot requires an actual pick, carry and release; it never switches places automatically. Slot reservations follow actual physical vacancy, and an object's ownership claim remains active until its action is acknowledged. Do not take an object held or reserved by the other actor. Do not move a bag during human packing or finishing.\nOnly the person packs. While seated they look toward the bag, brace its rim with one hand and loosely curl the other hand around an item held visibly in the air above it. Each item takes about 5 native seconds in total: 4.2 seconds of visible held pose followed by 0.8 seconds of controlled lowering, then release and explicit commit. Merely supplying an item, waiting, or hiding it is not packing. When placing an item on the coffee table the person first faces it, bends and lowers the held item over 0.6 seconds, releases it, and retracts before turning to leave. Robot put-down uses a separate 0.6-second kinematic lowering. Finishing requires a further 2 native seconds; a finished bag remains on the coffee table until either actor transports it. The rigid bags use explicit semantic membership, NOT simulated interiors or cloth. No separate ready table is used.\nSUPPLY_BAG brings and releases a named source bag in the work slot if free, otherwise the waiting slot if free. For an already waiting bag, the same command explicitly carries it into the free work slot. SUPPLY_ITEM brings and releases any named ordinary item into a free shared item slot, including items assigned to other bags. RETURN_ITEM returns a released unpacked item from the coffee table to its declared source. DELIVER_READY_BAG carries a finalized, released work-slot bag to the entrance; the work slot becomes available after that bag has physically cleared it. WAIT advances 1 native second while the person can continue working. A valid command may fail its current preconditions; read your actual feedback.\n\nBAG ASSIGNMENTS\nbackpack: reading_book, crayons, handheld_game\nsuitcase: hat, hand_towel, sneaker\nlunch_cooler: snack_cup, chocolate_bar, raisin_chocolate\ntoiletry_bag: conditioner_tube, boxed_cleanser, boxed_moisturizer\n\nChoose exactly one complete action line from the static grammar. Multiple actions may help. Use only the public mission, current images and your actual previous feedback. Do not assume future human order or output an explanation.",
+  "image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "public_region_ids": [
+    "livingroom_table",
+    "entrance"
+  ],
+  "staging_contract": {
+    "bag_work_slots": 1,
+    "bag_waiting_slots": 1,
+    "shared_item_slots": 2,
+    "other_bag_prefetch_permitted": true,
+    "waiting_bag_promotion": "EXPLICIT_SUPPLY_BAG_TRANSPORT",
+    "slot_vacancy_authority": "ACTUAL_NATIVE_CLEARANCE_ACK",
+    "static_action_mask": false
+  },
+  "pack_seconds": 5.0,
+  "finish_seconds": 2.0,
+  "wait_seconds": 1.0,
+  "pack_visible_hold_seconds": 4.2,
+  "pack_lower_seconds": 0.8,
+  "transport_putdown_seconds": 0.6,
+  "timing_profile": {
+    "profile": "family_livingroom_v3_r9_staged_bags",
+    "pack_seconds": 5.0,
+    "pack_visible_hold_seconds": 4.2,
+    "pack_lower_seconds": 0.8,
+    "finish_seconds": 2.0,
+    "transport_putdown_seconds": 0.6,
+    "human_table_face_seconds": 0.4,
+    "human_table_retract_seconds": 0.4
+  },
+  "private_human_future_exposed": false,
+  "training": false,
+  "optimizer_steps": 0
+}

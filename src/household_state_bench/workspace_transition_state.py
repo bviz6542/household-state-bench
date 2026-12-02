@@ -40,6 +40,18 @@ def content(value):
         return dict(cache='Motion', num_poses=content(value.num_poses), poses=content(value.poses),
                     fps=content(value.fps), displacement=content(value.displacement))
     if type(value).__module__.split('.')[0] in ('magnum', '_magnum'):
+        if type(value).__name__ == 'Quaternion':
+            import magnum as mn
+            if type(value) is not mn.Quaternion:
+                raise ValueError('Actual exported Magnum Quaternion type required')
+            vector = np.asarray(value.vector, dtype=float)
+            scalar = float(value.scalar)
+            if vector.shape != (3,) or not np.isfinite(vector).all() or not math.isfinite(scalar):
+                raise ValueError('Finite native Quaternion vector3/scalar required')
+            # Preserve exact xyzw values/sign/type. No normalization, matrix
+            # conversion or fallback hides a changed snapshot/job rotation.
+            return dict(native_numeric_type='Quaternion', component_order='xyzw',
+                        values=content(vector.tolist()+[scalar]))
         numeric = np.asarray(value, dtype=float)
         if numeric.shape not in ((3,), (4,), (4, 4)): raise ValueError('Unclassified Magnum snapshot shape')
         return dict(native_numeric_type=type(value).__name__, values=content(numeric.tolist()))

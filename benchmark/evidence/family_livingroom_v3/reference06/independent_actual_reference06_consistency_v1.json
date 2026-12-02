@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "status": "EVIDENCE_CONSISTENT_CURRENT_TERMINAL_CLOSED",
+  "scope": "NEW R6 scripted-native reference evidence only, one scene/one private policy/one seed. No repeated CRC/archive/full video decode, older audits, native/SDK/SSH/model/training execution.",
+  "transport_and_video_receipt_reused": {
+    "path": "artifacts/family_livingroom_reference06/actual_PC_verification_v1.json",
+    "sha256": "330a32b5310010dd12b9bbf4a7402293c37e44585426c3039aa8f3501f04f14f",
+    "status": "CRC_ALL_SHA_FULL_CPU_DECODE_PASS",
+    "archive_sha256": "7d5b2ddd9234225af3a2e835649d4b07dd840c3aff63fa70f4447169a0001439",
+    "archive_bytes": 140313053,
+    "files_including_export_manifest": 233,
+    "payload_rows": 232,
+    "full_CPU_decode_frames": 5602,
+    "video_sha256": "dc35876dc64a729b0990ebb2baa186e3d3400f0385542a1cc2111053130d2442"
+  },
+  "selected_raw_sha256": {
+    "export_manifest.json": "73e47b5956bcd5161c53ace99aae1dcb6071bf472bf38a1bd87ae4a6909e862e",
+    "control/prospective_plan_v6.json": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
+    "control/manual_launch_v6.json": "5fd0bd788593cc1d19dcb9b5953bfde19ae2293c4b689d53f7094b5c25695753",
+    "episode/source_manifest.json": "dbb3556307abc96b7e54a95a940436202e1adf7dddfd1e27523cad9d6c80c8c5",
+    "episode/result.json": "6f8d5b97fd331d6a041b6ee51c0ea2808efafc5b5c24edf5dbffdbab3fdef71a",
+    "episode/terminal_native_audit.json": "ddc0e204f84d407300284b2eae049bbcff9c0b4fd8c35453814fbcb55e09b4ad",
+    "episode/events.json": "19ea488c316a330751cdeb1e0449dd4f9fe1befbfcf0e8fbaffcd570864ac695",
+    "episode/private_actual_sequence.json": "82708ea7c97638826c4c34cca3202dfb5d0d2d9618194b25f887de3e7937651e",
+    "episode/seated_pack_start_measurements.jsonl": "c830a66934c459a0454f0817743bcf4cd28430cf7b35fd33038f1ebd076d9e2b",
+    "episode/seated_pose_cache_measurements.jsonl": "30e1dfce7872b1782d2e4945f149586f9aeed708e233d5337d8057b473560945",
+    "episode/static_hold_measurements.jsonl": "039f0f1015612df1547eb9e457d087ddabe76a95051ef19aa375753db5a11133",
+    "episode/frame_metadata.jsonl": "8e01f1b3bcf30436292ed836411ea0d08cdb8870a2eb16517a6d375c0f994596",
+    "episode/recording_manifest.json": "732ef2f5f454c22bfc333fa15773ee6806c908b9e855e7cd4a10a0c2cd630b9a",
+    "episode/owned_cleanup.json": "476df732be5806ef6d700c960db1ea84776f05ebe78125845c2954e9bb9e582d"
+  },
+  "frozen_source_link": {
+    "plan_sha256": "2033297e16ed6ebfcd1d8b31c8a5a8b6a934cc4d82c8f1d39eb4a6e661e6fee0",
+    "source_file_count": 26,
+    "all26_present_and_exact": true,
+    "frozen_source_mismatches": [],
+    "runtime_snapshot_mismatches": [],
+    "native_family_livingroom_sha256": "200724fd4a8e88d4b7a271e3902e25d18f57b5c8e05438c15c8598ca5076938c",
+    "asset_path_normalization_exact_prefix": "/home/users/junwoojung/household-state-bench/"
+  },
+  "actual_attempt": {
+    "pid": 542095,
+    "seed_consumed": 106010005,
+    "private_policy": "private_priority_01",
+    "environment_initializations_recorded": 1,
+    "controller": "scripted_reference",
+    "result_status_preserved": "CURRENT_TERMINAL_PENDING_OWNED_CLOSE",
+    "final_closed_status_authority": "NATIVE_REFERENCE_CURRENT_TERMINAL_CLOSED",
+    "tick": 5601,
+    "native_elapsed_s": 560.0960000000074,
+    "frames": 5602,
+    "model_calls": 0,
+    "training": false
+  },
+  "packing_and_finishing": {
+    "same_ID_seated_attachment_ACKs": 12,
+    "unique_correct_item_commits": 12,
+    "same_item_commit_then_hide_ACKs": 12,
+    "finish_intervals": 4,
+    "accepted_current_hold_measurements": 3696,
+    "work_intervals": [
+      {
+        "kind": "PackItem",
+        "item_or_bag": "crayons",
+        "bag": "backpack",
+        "samples": 301,
+        "start_tick": 308,
+        "end_tick": 608,
+        "elapsed_native_s": 29.999999999999385,
+        "required_s": 30
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "handheld_game",
+        "bag": "backpack",
+        "samples": 301,
+        "start_tick": 608,
+        "end_tick": 908,
+        "elapsed_native_s": 30.000000000000306,
+        "required_s": 30
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "reading_book",
+        "bag": "backpack",
+        "samples": 301,
+        "start_tick": 908,
+        "end_tick": 1208,
+        "elapsed_native_s": 30.000000000000426,
+        "required_s": 30
+      },
+      {
+        "kind": "FinishBag",
+        "item_or_bag": "backpack",
+        "bag": "backpack",
+        "samples": 21,
+        "start_tick": 1208,
+        "end_tick": 1228,
+        "elapsed_native_s": 2.0000000000000284,
+        "required_s": 2
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "raisin_chocolate",
+        "bag": "lunch_cooler",
+        "samples": 301,
+        "start_tick": 1852,
+        "end_tick": 2152,
+        "elapsed_native_s": 30.000000000002558,
+        "required_s": 30
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "chocolate_bar",
+        "bag": "lunch_cooler",
+        "samples": 301,
+        "start_tick": 2152,
+        "end_tick": 2452,
+        "elapsed_native_s": 30.000000000002558,
+        "required_s": 30
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "snack_cup",
+        "bag": "lunch_cooler",
+        "samples": 301,
+        "start_tick": 2452,
+        "end_tick": 2752,
+        "elapsed_native_s": 29.9999999999998,
+        "required_s": 30
+      },
+      {
+        "kind": "FinishBag",
+        "item_or_bag": "lunch_cooler",
+        "bag": "lunch_cooler",
+        "samples": 21,
+        "start_tick": 2752,
+        "end_tick": 2772,
+        "elapsed_native_s": 1.9999999999998863,
+        "required_s": 2
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "hat",
+        "bag": "suitcase",
+        "samples": 301,
+        "start_tick": 3326,
+        "end_tick": 3626,
+        "elapsed_native_s": 29.999999999998295,
+        "required_s": 30
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "hand_towel",
+        "bag": "suitcase",
+        "samples": 301,
+        "start_tick": 3626,
+        "end_tick": 3926,
+        "elapsed_native_s": 29.999999999998295,
+        "required_s": 30
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "sneaker",
+        "bag": "suitcase",
+        "samples": 301,
+        "start_tick": 3926,
+        "end_tick": 4226,
+        "elapsed_native_s": 29.999999999998295,
+        "required_s": 30
+      },
+      {
+        "kind": "FinishBag",
+        "item_or_bag": "suitcase",
+        "bag": "suitcase",
+        "samples": 21,
+        "start_tick": 4226,
+        "end_tick": 4246,
+        "elapsed_native_s": 1.9999999999998863,
+        "required_s": 2
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "boxed_moisturizer",
+        "bag": "toiletry_bag",
+        "samples": 301,
+        "start_tick": 4607,
+        "end_tick": 4907,
+        "elapsed_native_s": 29.999999999998295,
+        "required_s": 30
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "boxed_cleanser",
+        "bag": "toiletry_bag",
+        "samples": 301,
+        "start_tick": 4907,
+        "end_tick": 5207,
+        "elapsed_native_s": 30.00000000000074,
+        "required_s": 30
+      },
+      {
+        "kind": "PackItem",
+        "item_or_bag": "conditioner_tube",
+        "bag": "toiletry_bag",
+        "samples": 301,
+        "start_tick": 5207,
+        "end_tick": 5507,
+        "elapsed_native_s": 30.00000000000682,
+        "required_s": 30
+      },
+      {
+        "kind": "FinishBag",
+        "item_or_bag": "toiletry_bag",
+        "bag": "toiletry_bag",
+        "samples": 21,
+        "start_tick": 5507,
+        "end_tick": 5527,
+        "elapsed_native_s": 2.0000000000004547,
+        "required_s": 2
+      }
+    ],
+    "source_time_comparison_epsilon_s": 1e-09,
+    "attachment_scope": "Explicit kinematic table-origin->seated-hand same-ID attachment, not standing Pick/reach, physical contact, collision-free path or cloth/interior validation. Actual30s same-ID held ownership/current support/static evidence follows it."
+  },
+  "pose_reuse": {
+    "first_bag_fits": 4,
+    "validated_current_reuses": 12,
+    "all_reuses_reference_original_native_readback": true,
+    "current_pose_target_and_bag_transform_checks": true,
+    "reuse_max_recorded_target_error_m": 0.0,
+    "reuse_max_recorded_bag_transform_error": 0.0,
+    "reuse_recorded_did_run_FK": false,
+    "reuse_recorded_did_apply_pose": false,
+    "drift_correction_applied": false,
+    "meaning": "No new iterative FK/IK fit or pose replay in reuse path; current native joints/root/EE pose audits are still read. Do not interpret flag as no native kinematic measurement."
+  },
+  "current_terminal": {
+    "complete": true,
+    "all12_exact_semantic_memberships": {
+      "backpack": true,
+      "suitcase": true,
+      "lunch_cooler": true,
+      "toiletry_bag": true
+    },
+    "all4_released_supported_entrance_bags": true,
+    "bag_pair_overlaps_reported": [],
+    "independent_raw_XZ_AABB_overlaps": [],
+    "source_native_object_ids_preserved": true,
+    "live_native_object_ids": {
+      "backpack": 373,
+      "reading_book": 374,
+      "crayons": 375,
+      "handheld_game": 376,
+      "suitcase": 377,
+      "hat": 378,
+      "hand_towel": 379,
+      "sneaker": 380,
+      "lunch_cooler": 381,
+      "snack_cup": 382,
+      "chocolate_bar": 383,
+      "raisin_chocolate": 384,
+      "toiletry_bag": 385,
+      "conditioner_tube": 386,
+      "boxed_cleanser": 387,
+      "boxed_moisturizer": 388
+    },
+    "native_hands_empty": true,
+    "active_bag": null,
+    "slots": {
+      "active_bag_slot": null,
+      "input_slot_0": null,
+      "input_slot_1": null
+    },
+    "pending_jobs": {},
+    "floor_evidence": [
+      {
+        "bag": "backpack",
+        "native_id": 373,
+        "floor_y": 0.0,
+        "bottom_y": 0.0020000000949949026,
+        "floor_supported": true,
+        "entrance_center_error_m": 2.037049225988085e-07
+      },
+      {
+        "bag": "suitcase",
+        "native_id": 377,
+        "floor_y": 0.03700554370880127,
+        "bottom_y": 0.039005547761917114,
+        "floor_supported": true,
+        "entrance_center_error_m": 7.633118919571796e-07
+      },
+      {
+        "bag": "lunch_cooler",
+        "native_id": 381,
+        "floor_y": 0.0,
+        "bottom_y": 0.0020000000949949026,
+        "floor_supported": true,
+        "entrance_center_error_m": 1.066240296960968e-07
+      },
+      {
+        "bag": "toiletry_bag",
+        "native_id": 385,
+        "floor_y": 0.03766214847564697,
+        "bottom_y": 0.03966214880347252,
+        "floor_supported": true,
+        "entrance_center_error_m": 1.348699150464498e-07
+      }
+    ]
+  },
+  "public_input_exports": {
+    "sets": 18,
+    "breakdown": {
+      "initial": 1,
+      "PackItem_holds": 12,
+      "FinishBag_holds": 4,
+      "final": 1
+    },
+    "raw_views_per_set": 3,
+    "selected_model_views_per_set": 3,
+    "one_identical_frozen_public_prompt_sha256": "0005d744a818ad7321b7a5aa322b234f1c7ad1d5703f7fab11aeadaa0f723f11",
+    "static_action_count": 33,
+    "static_protocol_canonical_object_sha256": "b33daf32b4ad762c1f387e7093f2749cf52684282df3aa54bf9d874df7a2abf8",
+    "prompt_matches_neutral_prompt_plus_full33grammar": true,
+    "selected_private_policy_exposed": false,
+    "viewer_progress_in_model_inputs": false,
+    "model_requests_sent": 0,
+    "samples": [
+      {
+        "sample": "final",
+        "tick": 5601,
+        "native_time_s": 560.0960000000074,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_FinishBag_backpack",
+        "tick": 1209,
+        "native_time_s": 120.89600000000004,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_FinishBag_lunch_cooler",
+        "tick": 2753,
+        "native_time_s": 275.29600000000994,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_FinishBag_suitcase",
+        "tick": 4227,
+        "native_time_s": 422.69600000000156,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_FinishBag_toiletry_bag",
+        "tick": 5508,
+        "native_time_s": 550.8000000000053,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_boxed_cleanser",
+        "tick": 4908,
+        "native_time_s": 490.7999999999977,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_boxed_moisturizer",
+        "tick": 4608,
+        "native_time_s": 460.7999999999994,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_chocolate_bar",
+        "tick": 2153,
+        "native_time_s": 215.29600000000758,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_conditioner_tube",
+        "tick": 5208,
+        "native_time_s": 520.7999999999985,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_crayons",
+        "tick": 309,
+        "native_time_s": 30.895999999999923,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_hand_towel",
+        "tick": 3627,
+        "native_time_s": 362.696000000005,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_handheld_game",
+        "tick": 609,
+        "native_time_s": 60.895999999999304,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_hat",
+        "tick": 3327,
+        "native_time_s": 332.6960000000067,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_raisin_chocolate",
+        "tick": 1853,
+        "native_time_s": 185.29600000000502,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_reading_book",
+        "tick": 909,
+        "native_time_s": 90.89599999999962,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_snack_cup",
+        "tick": 2453,
+        "native_time_s": 245.29600000001014,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "hold_PackItem_sneaker",
+        "tick": 3927,
+        "native_time_s": 392.69600000000327,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      },
+      {
+        "sample": "initial",
+        "tick": 0,
+        "native_time_s": 0.0,
+        "raw_views": 3,
+        "selected_model_views": 3,
+        "model_request_sent": false
+      }
+    ],
+    "verification_limit": "Image hashes linked to already verified export manifest, metadata tick/time matched frames, static prompt bytes compared. No repeated pixel hash sweep or independent camera-occlusion/full-scene visibility proof. Identity-caption projections do not prove occlusion visibility; exporter itself marks native_capture_truth_verified_by_exporter=false."
+  },
+  "role_summary": {
+    "path": ".worktrees/family-living-room-flow/build/family_livingroom_v3/actual_reference06_role_summary_v1.json",
+    "sha256": "bfe1fa0b1322bb8893496a88ac025a09e85c2f22c445288019e7f2e2b007da8f",
+    "completed_transport_counts": {
+      "human": {
+        "completed_transports": {
+          "SupplyBag": 0,
+          "SupplyItem": 11,
+          "ReturnItem": 5,
+          "DeliverBag": 0
+        },
+        "total_completed_transports": 16,
+        "unique_supply_item_ids": [
+          "boxed_cleanser",
+          "boxed_moisturizer",
+          "crayons",
+          "hand_towel",
+          "handheld_game",
+          "hat",
+          "raisin_chocolate"
+        ]
+      },
+      "robot": {
+        "completed_transports": {
+          "SupplyBag": 4,
+          "SupplyItem": 7,
+          "ReturnItem": 1,
+          "DeliverBag": 4
+        },
+        "total_completed_transports": 16,
+        "unique_supply_item_ids": [
+          "boxed_cleanser",
+          "chocolate_bar",
+          "conditioner_tube",
+          "hand_towel",
+          "reading_book",
+          "snack_cup",
+          "sneaker"
+        ]
+      }
+    },
+    "human_supplybag_or_delivery_observed": false
+  },
+  "owned_exit": {
+    "owned_pid": 542095,
+    "owned_pid_absent": true,
+    "Env_closed": true,
+    "environment_close_error": null,
+    "signals_to_other_processes": 0
+  },
+  "limits": [
+    "Current terminal plus later owned-close/export authority is verified; result.json intentionally retains CURRENT_TERMINAL_PENDING_OWNED_CLOSE and is not rewritten.",
+    "This is one scripted reference, not a Qwen27B run, generalization result, comparison or efficiency improvement.",
+    "Rigid-bag semantic membership, explicit kinematic attachment/endpoint placement and authored sit/stand are preserved limitations; no physical force/contact/interior/continuous sit-stand proof.",
+    "Optional human SupplyBag/DeliverBag paths were not observed in this policy trace and need separate evidence before claiming their actual validation.",
+    "Old failed cases/seeds remain preserved. No source/native-ready metadata was modified by this audit."
+  ],
+  "new_native_or_model_run": false,
+  "findings": []
+}

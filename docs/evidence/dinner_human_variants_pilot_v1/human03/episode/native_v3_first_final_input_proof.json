@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "protocol_version": "v3",
+  "expected_decision_indices": [
+    0,
+    63
+  ],
+  "all_saved_decisions_match_frozen_clock_version": true,
+  "samples": [
+    {
+      "decision_index": 0,
+      "metadata_sha256": "dd7fcfbd8ce19691cb7c9dc72db38bb5ba7ec1097ae178e80673bbbab861426f",
+      "source_v2_metadata_sha256": "249f29bd2baaa3b031d4cd98dd6920faa896648ac7dfc90d17f4f06a8ba074cf",
+      "model_image_sha256": [
+        "ff1f4f13cea70c8d2c4256c255f98c52e18244f613ce5196bc555e247eb67541",
+        "21ea48adf1bba70951e3370e7b0972543d207f09b36d97d1f9ac5fad676d9c0c",
+        "b6e470e303ecc6abfdaf521a77fc1c8a7c60642bc96cab8aa498d56806a8f3c6"
+      ],
+      "tick": 0,
+      "native_time_seconds": 0.0,
+      "frame_id_is_next_encoded_slot_not_video_alignment_proof": true
+    },
+    {
+      "decision_index": 63,
+      "metadata_sha256": "8f876ea88185387eec402cade2b91b1b725045bc9fcd43abf9a1db0dd2bb7ab3",
+      "source_v2_metadata_sha256": "421d39782f41d64ce267260e166a4653871da4049ceba8d21613d293b06f7040",
+      "model_image_sha256": [
+        "51b4867da6e732c52aecc3747facee801ace961eacd1418e94dc8abad311fa94",
+        "51e6d3f5e9170573fc637023a706acad3f2d19d82605c3c4bbf41f4cffebd604",
+        "0cd3ac9c8f6d221a3c9ba24255782777f8f38ea9ee05b837f33bf8187d902a1c"
+      ],
+      "tick": 722,
+      "native_time_seconds": 72.19999999999935,
+      "frame_id_is_next_encoded_slot_not_video_alignment_proof": true
+    }
+  ],
+  "scope": "Actual saved first/final native-v3 input packaging; not new camera geometry or per-pixel video alignment proof."
+}

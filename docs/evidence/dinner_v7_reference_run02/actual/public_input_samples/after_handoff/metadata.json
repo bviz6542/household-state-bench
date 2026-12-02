@@ -1,0 +1,300 @@
+{
+  "schema": "dinner_v7_visual_only_input_sample_v1",
+  "tick": 2350,
+  "native_time_seconds": 235.00000000000927,
+  "frame_id": 2350,
+  "public_goal": "Prepare dinner for two with the person and tidy the work area. Place the meal and tableware on the dining table.",
+  "action_candidates": [
+    "SUPPLY_INGREDIENT tomato_a",
+    "SUPPLY_INGREDIENT tomato_b",
+    "SUPPLY_INGREDIENT potato",
+    "SUPPLY_INGREDIENT carrot",
+    "SUPPLY_INGREDIENT onion",
+    "PLACE_SETTING plate_1",
+    "PLACE_SETTING plate_2",
+    "PLACE_SETTING spoon_1",
+    "PLACE_SETTING spoon_2",
+    "PLACE_SETTING napkin_1",
+    "PLACE_SETTING napkin_2",
+    "PLACE_SETTING bread_side",
+    "SERVE_POT",
+    "WAIT"
+  ],
+  "selected_image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "native_policy_source_views": 4,
+  "dynamic_text": [],
+  "task_status_text_provided": false,
+  "contains_demo_overlay": false,
+  "model_queries": 0,
+  "observation": {
+    "status": "CAPTURED_NOT_READABILITY_VALIDATED",
+    "sequence": 2350,
+    "tick": 2350,
+    "native_time_seconds": 235.00000000000927,
+    "source_cameras": {
+      "global_bird": {
+        "eye": [
+          -8.8,
+          13.3,
+          -4.6
+        ],
+        "target": [
+          -8.8,
+          0.3,
+          -4.59
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "current_world_overview",
+        "visibility_tested": false,
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.3333333730697632,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.9999998807907104,
+            0.0,
+            0.0,
+            -8.799999237060547
+          ],
+          [
+            0.0,
+            0.0007692574872635305,
+            0.9999996423721313,
+            4.5897674560546875
+          ],
+          [
+            0.0,
+            0.9999996423721313,
+            -0.0007691382779739797,
+            -13.303534507751465
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ]
+        ],
+        "width": 1200,
+        "height": 900,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_overhead",
+        "capture_tick": 2350,
+        "capture_native_time_seconds": 235.00000000000927
+      },
+      "kitchen": {
+        "candidate": 0,
+        "eye": [
+          -10.066552869650714,
+          2.398039758205414,
+          -1.6976593220706886
+        ],
+        "target": [
+          -11.926495552062988,
+          1.0580397582054137,
+          -1.3095701336860657
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "mode": "fixed_public_kitchen_observation_v7",
+        "projection": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0000200271606445,
+            -0.02000020071864128
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "view": [
+          [
+            -0.20425765216350555,
+            -4.470347292340193e-08,
+            -0.9789170026779175,
+            -3.7180380821228027
+          ],
+          [
+            -0.5641945004463196,
+            0.817206084728241,
+            0.11772297322750092,
+            -7.439332485198975
+          ],
+          [
+            0.7999770045280457,
+            0.5763455033302307,
+            -0.16692063212394714,
+            6.387537002563477
+          ],
+          [
+            -0.0,
+            0.0,
+            0.0,
+            0.9999998807907104
+          ]
+        ],
+        "width": 600,
+        "height": 600,
+        "matrix_layout": "row_major_rows_from_magnum_column_indexing",
+        "view_kind": "native_third_person"
+      }
+    },
+    "composite": {
+      "schema": "dinner_bird_composite_v7",
+      "image_size": [
+        1200,
+        800
+      ],
+      "panels": {
+        "global_bird": {
+          "source_size": [
+            1200,
+            900
+          ],
+          "panel_rect": [
+            0,
+            0,
+            600,
+            800
+          ],
+          "content_rect": [
+            0,
+            175,
+            600,
+            625
+          ],
+          "resized_size": [
+            600,
+            450
+          ],
+          "source_to_composite_affine": [
+            [
+              0.5,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.5,
+              175.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "letterbox_color": [
+            0,
+            0,
+            0
+          ]
+        },
+        "kitchen": {
+          "source_size": [
+            600,
+            600
+          ],
+          "panel_rect": [
+            600,
+            100,
+            1200,
+            700
+          ],
+          "content_rect": [
+            600,
+            100,
+            1200,
+            700
+          ],
+          "resized_size": [
+            600,
+            600
+          ],
+          "source_to_composite_affine": [
+            [
+              1.0,
+              0.0,
+              600.0
+            ],
+            [
+              0.0,
+              1.0,
+              100.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "letterbox_color": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "has_single_world_projection": false,
+      "source_view_count": 2,
+      "model_image_count": 1,
+      "dynamic_text": false,
+      "progress_or_readiness_drawn": false,
+      "originals_overwritten": false
+    },
+    "total_proposed_model_images": 3,
+    "total_policy_source_views": 4,
+    "model_queries": 0,
+    "dynamic_state_text": false
+  }
+}

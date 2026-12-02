@@ -1,0 +1,75 @@
+{
+  "status": "CPU_SOURCE_PREPARED_ROOT_OPERATOR_REVIEW_PENDING",
+  "source_files": [
+    {
+      "path": "build/family_livingroom_r15/prepare_packet_v15.py",
+      "sha256": "0ec89691ac385d068a0b073665f70dc3f01a12c46c82867ff2cc3f501a6866e2",
+      "bytes": 5009
+    },
+    {
+      "path": "build/family_livingroom_r15/stage_and_freeze_v15.py",
+      "sha256": "c600ce5d11bf978ae8bb789623bc46cbf7bcf33497cf392c021017ccc135c3af",
+      "bytes": 11656
+    },
+    {
+      "path": "build/family_livingroom_r15/manual_launch_reference_v15.py",
+      "sha256": "945a9e2144b48cb2275f2b1bca23d1101d3b519b7f04d5cd97bdf9426b5a308a",
+      "bytes": 4605
+    },
+    {
+      "path": "build/family_livingroom_r15/export_closed_case_v15.py",
+      "sha256": "96076ab4c1ff155ee3d33c2d6da37c62540e426b89cffe8609045128a7aad229",
+      "bytes": 6916
+    }
+  ],
+  "native39_AST_only": 4,
+  "required_runtime_delta_vs_frozen_R14": [
+    "src/household_state_bench/native_family_livingroom.py",
+    "src/household_state_bench/native_family_reference.py"
+  ],
+  "required_author_and_ROOT_source_map3": [
+    "src/household_state_bench/native_family_livingroom.py",
+    "src/household_state_bench/native_family_livingroom_putdown.py",
+    "src/household_state_bench/native_family_reference.py"
+  ],
+  "binding": "Bothnewreportsmustsource_sha256all3,currentexactbytes. No unchangedcontroller fallback; helpermuststayfrozenA736 byonly2-delta gate.",
+  "required_reports": [
+    "human_table_access_author_readiness_v15.json AUTHOR_CPU_READY",
+    "native_human_table_access_root_review_v15.json ROOT_RUNTIME_DELTA_PASS"
+  ],
+  "namespace": {
+    "source": "source_v15",
+    "full": "reference15",
+    "short": null,
+    "dynamic_math": null
+  },
+  "full_seed_candidate": 106040007,
+  "runtime_schema": "family_livingroom_reference_prospective_v9",
+  "runtime_VERSION_prefix": "family_livingroom_table10_r15_",
+  "timing_layout_hand_helper": "UnchangedR9mechanics/R14helper6D; actualsourcepacketcheckshelperunchanged.",
+  "math_component_reuse": "Currentmathmapcontroller/helper2only vsold12previous2; functionscopereuseexplicit, NOTentirecontrolleridentity. Route3rdsourceboundbyROOTmap3/full32productionpins.",
+  "component_reuse": {
+    "approved_component_categories": [
+      "GEOMETRY",
+      "PACKING_HAND_POSES"
+    ],
+    "held_lower_solver_reused": false,
+    "new_human_table_access_reused": false,
+    "required": "Full15actualcandidatepath/reach/heldendpoint/feet/support/release/currentterminal gates."
+  },
+  "manual": "ExistingoneCPUparentblockingkernelLOCK_EX; actualowner/resourcescheckedafteracquire; noEnv/model/seed/childwhilewaiting. ROOTqueuesonlyafterREADYandreviews; nosignals/watchers/retries.",
+  "histories": "Old9..14reviewbytes retained; priorcurrent_r14fourreports becomehistory_r14, newcurrent_r15author+ROOTonly.",
+  "execution": {
+    "packet_builder": 0,
+    "stage": 0,
+    "freeze": 0,
+    "tests": 0,
+    "native": 0,
+    "SDK": 0,
+    "SSH": 0,
+    "Popen": 0,
+    "model": 0,
+    "seed_reserved": false
+  },
+  "pending": "RuntimeAUTHOR+ROOTmap3andoperatorreviewbeforepacket/stage/freeze/manual. No source/data edits oractualruns byoperatorauthor."
+}

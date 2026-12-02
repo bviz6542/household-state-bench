@@ -1,0 +1,25 @@
+{
+  "status": "ACTUAL_NATIVE39_INPUT_FILE_GATE_PASS_NO_ENV",
+  "pid": 1617256,
+  "cases": [
+    {
+      "case_id": "hygiene_access_prefix_v1",
+      "seed": 107030005,
+      "input_file_validation": true,
+      "assets": 11
+    },
+    {
+      "case_id": "hygiene_access_qwen_v1",
+      "seed": 107030006,
+      "input_file_validation": true,
+      "assets": 11
+    }
+  ],
+  "manifest_sha256": "b3719017acf14f0c52eefa7b994a01614fc29ce095cc3b6796610a7ce69968fb",
+  "no_verify_parent_or_execute_called": true,
+  "Env": 0,
+  "Simulator": 0,
+  "model": 0,
+  "actual_loaded_forbidden_modules": [],
+  "timestamp": 1796203758.5690181
+}

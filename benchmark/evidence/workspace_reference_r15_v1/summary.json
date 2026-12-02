@@ -1,0 +1,110 @@
+{
+  "status": "PRIMARY_REFERENCE_AND_SINGLE27B_PROTOCOL_PILOT_COMPLETE",
+  "scope": "Knownhouse primaryprepare_first only; not generalization/realhuman/force/visionaccuracy. ROOTauthorreview, notindependent.",
+  "reference_evidence": "../workspace_reference_r13_v1/summary.json",
+  "reference_source_commit": "58b8b8c",
+  "reference_native_seconds": 200.00000000000628,
+  "reference_video_SHA": "8fdedf0d96599f8c348ffb0d9efbd025f27e4f1c305dbafc917d809fe84a1a6c",
+  "reference_not_rerun": true,
+  "current_runtime_source_commit": "cc6c143",
+  "human_reach_fix_R14b": {
+    "status": "SINGLE_HUMAN_REACH_PATH_PASS",
+    "external_PC": "artifacts/workspace_human_path_v14_closed/PC_verification.json",
+    "archive_SHA": "0062c0038e68703dc6375c2cb4275678e090cea0092b6504aafbe5189e7deaaf",
+    "old_curve_exactly_reproduced": false
+  },
+  "R14_interrupted_outcome": null,
+  "R15_registered_parent": 868185,
+  "R15_model_seed": 106030009,
+  "R15_manifest_SHA": "e3cf34cd258961cb1f453ef3bf970e314e5628fccb3237da5037d00d928d6f33",
+  "R15_task_outcome": "INCOMPLETE_NATIVE_BUDGET_ADMISSION_STOP",
+  "model_identity": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "training_steps": 0,
+  "other_two_human_variations": "NOT_NATIVE_VALIDATED",
+  "remaining": [
+    "Independentpeerreview notperformed",
+    "Other2privatehumanpolicies notfullnativevalidated",
+    "Conservative entry/exit timeadmission remains a protocol limitation; not actual300s deadline exhaustion or puretimeplanning failure"
+  ],
+  "reference_reuse_scope": "R13used0humantransportreaches; exactunheldv8 delegationandusedrobotbranch retained. No newR15reference or freshsame-seedpair claimed.",
+  "R15_success": false,
+  "R15_native_seconds": 278.49600000000976,
+  "R15_model_responses": 53,
+  "R15_model_requests_pending": 0,
+  "R15_execution_feedback_pending": 1,
+  "R15_completed_feedback": {
+    "REJECTED_PRECONDITION": 30,
+    "WAIT_COMPLETED": 20,
+    "INVALID_OUTPUT": 1,
+    "SUCCESS": 1
+  },
+  "R15_raw_response_counts": {
+    "MOVE laptop new_desk": 17,
+    "WAIT": 20,
+    "The robot is currently positioned at the old desk, with the laptop, keyboard, and mouse visible on the surface. The previous attempt to move the laptop was rejected due to a transport precondition, likely because the robot was not in the correct position or orientation to grasp it. The human is currently at the new desk, preparing the workspace. The robot needs to move the items from the old desk to the new desk. Since the robot is already at the old desk, it should attempt to move the items. I will start by moving the laptop.\n\nMOVE laptop new_desk": 1,
+    "MOVE keyboard new_desk": 14,
+    "MOVE mouse new_desk": 1
+  },
+  "R15_completed_human_work": [
+    "prepare_laptop",
+    "configure_laptop",
+    "install_keyboard",
+    "install_mouse"
+  ],
+  "R15_robot_completed_moves": [
+    "MOVE mouse new_desk"
+  ],
+  "R15_human_completed_moves": [
+    "laptop",
+    "keyboard"
+  ],
+  "R15_current_observation": {
+    "supports": {
+      "laptop": "new_desk",
+      "keyboard": "new_desk",
+      "mouse": "new_desk",
+      "usb_cable": "old_desk"
+    },
+    "held_by": {
+      "laptop": null,
+      "keyboard": null,
+      "mouse": null,
+      "usb_cable": null
+    },
+    "stable": {
+      "laptop": true,
+      "keyboard": true,
+      "mouse": true,
+      "usb_cable": true
+    },
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "human_hands_free": true,
+    "both_hands_free": true,
+    "human_reach_valid": false
+  },
+  "R15_budget_admission": {
+    "declared_deadline_native_seconds": 300,
+    "stopped_native_seconds": 278.49600000000976,
+    "unused_native_seconds": 21.503999999990242,
+    "required_worst_case_entry_work_exit_seconds": 35.20000161,
+    "source_INTERVAL_UPPER_seconds": 0.20000001,
+    "original_raw_status_preserved": true,
+    "hard_300_seconds_reached": false,
+    "interpretation": "Protocol budget-admission incomplete, not actual300s exhaustion or EE/HTTP/allocator error; conservative reservation itself limits the outcome and was not changed after seeing results."
+  },
+  "R15_archive_SHA": "75679dbd8ba0c0ee405dd5e1b25d46147260566d7f5e740b4725298df64d1183",
+  "R15_video_SHA": "aff075198fc493acbb144f29e16c21c06d9800933167f577d0ab1b4ede8ad16c",
+  "R15_frames": 2786,
+  "R15_owned_parent_server_native_absent": true,
+  "raw_result_status_preserved": "ERROR",
+  "scored_aggregate_rate_not_reported": true,
+  "sharing_video_SHA": "1893d6166a305be25b5de9b3a9f58d564f2f08a9b0ffb057e4b49126cd54775f",
+  "sharing_video": "External artifacts/workspace_r15_qwen/qwen27b_full_label_corrected.mp4",
+  "title_correction_scope": "Viewerheaderonly; originalpreserved/no native ormodel rerun. Latestsourcepatch adds mode=model_evaluation, CPUbindingchecked, notnewnativeevidence."
+}

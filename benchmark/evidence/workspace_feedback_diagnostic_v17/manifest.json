@@ -1,0 +1,107 @@
+{
+  "task_id": "workspace_relocation_v2",
+  "stage": "SAVED_CONTEXT_MODEL_DIAGNOSTIC",
+  "independent_peer_review": false,
+  "model": "Qwen/Qwen3.8-27B",
+  "training": false,
+  "new_native_R17": 0,
+  "new_responses_R17": 6,
+  "baseline_regenerated": 0,
+  "R16_generation": 0,
+  "R16_Env_init": 1,
+  "R16_seed_consumed": 106060000,
+  "R16_no_retry": true,
+  "R16_manifest_sha256": "4f7f0ea8383ee00c9870895c343a4105350c17c6d9e4bd373fc5d8758b58359f",
+  "R17_plan_sha256": "29bace0af778dab2f1e35b37a73af01ccd0d597641c31a3d9d41ee6ad8aa6eed",
+  "PC_transport": {
+    "wsfg16": {
+      "status": "TRANSPORT_PASS",
+      "archive": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\archive_downloads\\workspace_feedback_v16_closed\\closed.zip",
+      "sha256": "5c5e8a1408f5c861081c44f41fd2d60f087645cf49b3a1f0b1985e000c511ca6",
+      "bytes": 7258049,
+      "payload_files": 101,
+      "crc": true,
+      "all_manifest_SHA": true,
+      "snapshot": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\wsfg16",
+      "scope": "Closed exactinitialpayloadgatefailure; Envinit1/nativeclock0/0actualgenerations/no retry",
+      "independent_peer_review": false
+    },
+    "wsfb17": {
+      "status": "TRANSPORT_PASS",
+      "archive": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\archive_downloads\\workspace_saved_feedback_v17_closed\\closed.zip",
+      "sha256": "223bbf06b0434ff73991e1b50f705f5e0795e3f10be18dac3e2bf130514b2cf3",
+      "bytes": 14177315,
+      "payload_files": 42,
+      "crc": true,
+      "all_manifest_SHA": true,
+      "snapshot": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\wsfb17",
+      "scope": "New6counterfactualgeneration records with exact6savedbaseline input/output contexts copied for comparison; native0/baseline regeneration0",
+      "independent_peer_review": false
+    }
+  },
+  "result_file": "saved_feedback_analysis.json",
+  "result_sha256": "700631ab82a78c5063291176ec254112d176812707d2dcfbca96e9e87d370c15",
+  "source_files": [
+    {
+      "path": "scripts/probe_workspace_saved_feedback_v17.py",
+      "sha256": "1accea63d27460d08865ba6124d7626ad81d69cadf268902850c23a2220e3b5b"
+    },
+    {
+      "path": "src/household_state_bench/workspace_feedback_v16.py",
+      "sha256": "41c6edf8375d4404ad2eba8b173c1174c361d21f1c2de8cb6d60b629997eec12"
+    }
+  ],
+  "baseline_representative_input_report": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\baseline_representative_inputs.json",
+    "sha256": "173ff550cebe3d1e850b52a1afca8bc28ddedd20e4834507c33db074b61e56dc"
+  },
+  "whole_reference": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\ws13\\episode\\workspace_reference.mp4",
+    "sha256": "8fdedf0d96599f8c348ffb0d9efbd025f27e4f1c305dbafc917d809fe84a1a6c",
+    "previously_verified": true
+  },
+  "whole_qwen": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_r15_qwen\\qwen27b_full_label_corrected.mp4",
+  "whole_qwen_sha256": "1893d6166a305be25b5de9b3a9f58d564f2f08a9b0ffb057e4b49126cd54775f",
+  "presentation_excerpts": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\01_location_claim.mp4",
+      "source_encoded_start_seconds": 120,
+      "source_encoded_duration_seconds": 15,
+      "source_native_time_rule": "Use nativeclock in originaloverlay/frame_metadata; encodedFPS10 followscontrolticks; no newnative/modelrun.",
+      "sha256": "8e9f9356a4aecd0625d6c44eca427905b8a9c5c75f5a0b8bb75c371886587774"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\02_partner_claim_and_mouse.mp4",
+      "source_encoded_start_seconds": 155,
+      "source_encoded_duration_seconds": 35,
+      "source_native_time_rule": "Use nativeclock in originaloverlay/frame_metadata; encodedFPS10 followscontrolticks; no newnative/modelrun.",
+      "sha256": "f83616e1b666ecd8a205d8825e2ce1f903d9ebabd3d59cd3a4bfd297eca79f64"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\03_unfinished_cleanup.mp4",
+      "source_encoded_start_seconds": 269,
+      "source_encoded_duration_seconds": 9.6,
+      "source_native_time_rule": "Use nativeclock in originaloverlay/frame_metadata; encodedFPS10 followscontrolticks; no newnative/modelrun.",
+      "sha256": "cf9cfc6544f3736a7f5c997081da17a65d5bf4cc7b9846caa4cd0cba5008e323"
+    }
+  ],
+  "presentation_decode": {
+    "status": "PASS",
+    "clips": [
+      {
+        "file": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\01_location_claim.mp4",
+        "full_CPU_decode": true
+      },
+      {
+        "file": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\02_partner_claim_and_mouse.mp4",
+        "full_CPU_decode": true
+      },
+      {
+        "file": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\workspace_vlm_analysis_20261202\\03_unfinished_cleanup.mp4",
+        "full_CPU_decode": true
+      }
+    ],
+    "scope": "New excerpts decoded only; whole R15 video not re-audited"
+  },
+  "scope": "Exact recorded request comparison except own rejection detail;6new conditional responses, no new closed-loop outcome. All actual earlier baselines/failedinitialgates retained.ROOTauthorreview, not independent audit."
+}

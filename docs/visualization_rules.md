@@ -1,5 +1,46 @@
 # Native collaboration video and model-input rules
 
+## Current dinner V8 goal and V9 motion checks
+
+The V8 task leaves the same pot on the stove. The human portions soup into two
+separate bowls; either actor may carry a filled bowl or tidy the knife/board.
+The filled bowl is the intended visual handoff cue. Do not describe the earlier
+V7 pot transport below as the current V8 completion signal.
+
+The opt-in `natural_v9` preparation profile changes native motion execution,
+not the public goal or model reasoning. Render actual reach, grasp, lift, carry,
+lower, release and retract, including the return to upright after a low pickup.
+Review working frames and transitions for elbow direction, wrist/handle alignment,
+finger grip, left/right hand separation and counter clearance. A small endpoint
+error or a valid grasp attachment does not establish that a hand looks natural.
+Record the separately selected portion profile; mixed natural preparation and
+legacy serving must not be presented as a fully qualified natural serving motion.
+
+Keep the full uncut reference alongside any clearly labelled closeup preview.
+Viewer panel borders, mission text and clock are not the model's input canvas.
+Model exports have their own versioned image and caption contract; inspect those
+actual saved PNGs before attributing a model failure to overlapping viewer text.
+
+## Dinner v7 fixed kitchen observation
+
+Dinner v7 explicitly extends the bird image into a fixed 1200x800 composite:
+global overview in `[0,0,600,800]` and a 600x600 kitchen source in
+`[600,100,1200,700]`. Human and robot remain separate same-tick images. Three
+selected images therefore use four native camera sources. Keep both raw source
+PNGs, each actual camera matrix and the affine panel transforms. Never assign
+one projection to the composite. The kitchen camera is selected from public
+station geometry once, then frozen; readiness must not change its pose or crop.
+
+The human's actual stove-to-serving-counter pot transport is a persistent visual
+handoff cue. Public inputs contain a static mission and static action catalog,
+with no READY/progress/current-action/future text. The public reference viewer
+also avoids these dynamic hints and shows a static mission and clock only.
+Operator-only hand/stove QA sources stay separate. The reference remains labeled
+SCRIPTED REFERENCE and does not establish a model's ability to read the cue.
+See [V7 execution and limits](dinner_v7_reference.md).
+
+## Family reference layout
+
 Use `household_state_bench.family_visualization` for a single current native
 world: a large overhead view, two lower Spot/human tracking views, and a right
 current-facts panel. Keep short identity labels attached to their actual current

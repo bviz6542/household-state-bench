@@ -1,0 +1,74 @@
+{
+  "status": "PRE_LOW_REACH_COORDINATE_BINDING_ERROR_CONFIRMED_CAUSE_MAGNITUDE_UNSAVED",
+  "model": 0,
+  "low_reach_fit_rows": 0,
+  "block_grasp_ACKs": 0,
+  "stop": {
+    "error": "RuntimeError('Render-floor convention changed navmesh base')",
+    "phase": "face_source",
+    "actual_object": {
+      "native_id": 373,
+      "position": [
+        -6.224999904632568,
+        0.03770003467798233,
+        -3.3499999046325684
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "min_world": [
+        -6.339999675750732,
+        0.00020003318786621094,
+        -3.424999952316284
+      ],
+      "max_world": [
+        -6.110000133514404,
+        0.07520003616809845,
+        -3.2749998569488525
+      ],
+      "held_by": null
+    },
+    "both_hands_empty": true,
+    "full_task": false,
+    "model_calls": 0,
+    "old_wholeworld_replay": false
+  },
+  "completed": [
+    {
+      "event": "robot_action_completed",
+      "work": null,
+      "action": "SUPPLY_ITEM",
+      "object_id": "hand_towel",
+      "tick": 85,
+      "native_seconds": 8.496000000000004
+    },
+    {
+      "event": "deadlift_complete_after_actual_release",
+      "work": null,
+      "action": null,
+      "object_id": null,
+      "tick": 169,
+      "native_seconds": 16.895999999999972
+    },
+    {
+      "event": "human_work_completed",
+      "work": "TowelWipe",
+      "action": null,
+      "object_id": "hand_towel",
+      "tick": 296,
+      "native_seconds": 29.599999999999927
+    }
+  ],
+  "failed_code": "ExerciseLowSourceRuntimeV4._face_supply_target: w.stand -> ExerciseWorldV2.apply_human_motion",
+  "existing_base_matrix_tolerance": 1e-05,
+  "raw_rejected_base_residual_recorded": false,
+  "SDK_source_fact": "Humanoid inverse_offset_transform uses rotation transpose; prior apply constructs a conjugated full matrix. Algebraically the world translation can instead preserve the exact offset rotation entries.",
+  "causal_limit": "No exact raw rejected matrices were saved in v4; cancellation roundoff is a source-level hypothesis, not a measured reconstruction of the failed world.",
+  "next_condition": "V5 preserves original offset rotation, solves only equivalent local translation, records before/after root/base/feet/sole and passive old formula. No threshold/layout/goal/FK changes.",
+  "original_evaluation_init": true,
+  "diagnostic_actor_pose_override": false,
+  "original_raw_immutable": true
+}

@@ -96,7 +96,7 @@ class TransitionBoundaries(unittest.TestCase):
         w.interactions = InteractionLeases(); w.interactions.items['laptop'] = dict(native_id=40, phase='ENTER')
         w.transition = dict(index=8, direction='ENTRY', path=dict(N=8))
         w.sim = SimpleNamespace(get_world_time=lambda: 1.)
-        w.world_start = 0.; w.tick = 8; w.work_samples = []
+        w.world_start = 0.; w.max_seconds = 180.; w.tick = 8; w.work_samples = []
         w.observation = lambda: state
         w.validate_work_endpoint = lambda kind: None
         w.start_work_measurement = lambda kind: None
@@ -124,7 +124,7 @@ class TransitionBoundaries(unittest.TestCase):
 
     def test_final_diagnostic_io_failure_still_calls_owned_cleanup(self):
         w = WorkspaceTransitionWorld.__new__(WorkspaceTransitionWorld)
-        w.transition_enabled = True; w.runtime_terminal = lambda: False
+        w.transition_records = []; w.transition_enabled = True; w.runtime_terminal = lambda: False
         w.transition = None; w.jobs = {}; w.interactions = InteractionLeases()
         w.write = lambda *args: (_ for _ in ()).throw(OSError('Preserve diagnostic I/O failure'))
         closed = []

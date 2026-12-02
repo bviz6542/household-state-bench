@@ -1,0 +1,62 @@
+{
+  "status": "ROOT_BEHAVIOR_SOURCE_AND_POSE_SCOPE_REUSE_PASS",
+  "behavior_source_sha256": {
+    "src/household_state_bench/family_livingroom_workflow.py": "5d2c2b8dc57c9d65d48b98628f0dfe00f64a8c9f920050636ebb0c33aff8776f",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json": "b7752af890ace7825b2b249b6073540440a1b8490b303655332e15169a8b7bf3",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json": "b7752af890ace7825b2b249b6073540440a1b8490b303655332e15169a8b7bf3"
+  },
+  "unchanged_body_source_sha256": {
+    "scripts/run_family_livingroom_reference.py": "180c9c829a815953a8a85f1695c2006a43e7fe0695dc85095a385f41ae76c586",
+    "src/household_state_bench/native_family_livingroom.py": "5967ad5f9d3dd1b761bc0be3c311c7d33a21a8442580660fe8e55758412488d7",
+    "src/household_state_bench/native_family_livingroom_putdown.py": "73a93c77eaf3051d13d4ce61f5ed65350cfb3ed2fbbf3e62043202b10b543747",
+    "src/household_state_bench/native_family_reference.py": "c55e1e144b4b19e7b4a9f77199de12ce5c38aca4e6158ba6fe15e048c24a9cd0"
+  },
+  "author_readiness_sha256": "d2736e4251de44099a57a64d310466ead6f3929de3596c06b84aa607618fb800",
+  "source_peer_sha256": "bfd722aaf989bc7cbfee68b31e1e6341bfa5ca50e1e7aa0cb578469cb6f26f11",
+  "source_map_sha256": "9c5d6e7b0ac982abdbb8e4c6d605d0c647a6b04c81ebaf15f5d4feb53aa7ea09",
+  "pose_component_reuse": {
+    "probe_plan_sha256": "2f7e84f80fd562cb302c8b436c05b4f50b7ec32825e22e69c5ba7ec89bcf8ba6",
+    "probe_result_sha256": "5448eae4b077dbf69a54f060701f20c1543bfd599d76a1c0aac109fbaafdf18f",
+    "PC_receipt_sha256": "0a9570e44ad0163fa6d53e4383263aed028f917b63476887522f6e92e2619804",
+    "visual_review_sha256": "5b099700a281ffa8d715d97ea3c1ddf6a0178cac9989828c74c6a5b5e0ea5948",
+    "independent_consistency_sha256": "a0556a840725a84898fc4fa23ab4f4899be5e365e5c707195ed8a86a4142da80",
+    "owned_exit_sha256": "7cfa3da2acc3dc7b3e891346a371e6265a8cc36e294db3bd7b891424b67e583b",
+    "closed_archive_sha256": "0f4b5923883f47fcb2c946fbc95bec0344d9e6f194a340690f7cef32b6b4d949",
+    "status": "UNCHANGED_R17_POSE_FUNCTION_SCOPE_REUSE_APPROVED",
+    "unchanged_function_scope": "R17 face/held6D+heading lower/support-release/empty-retract and original packing/finger helpers unchanged; scheduling04 does not enter the component probe.",
+    "new_short_executions": 0,
+    "task_success_transferred": false,
+    "proof_paths": {
+      "probe_plan_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr17p\\control\\prospective_held_probe_v17.json",
+      "probe_result_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr17p\\episode\\low_waiting_bag_probe.json",
+      "PC_receipt_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_livingroom_held_probe17\\held_probe17_PC_verification_v1.json",
+      "visual_review_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_livingroom_held_probe17\\held_probe17_visual_review_v1.json",
+      "independent_consistency_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-living-room-flow\\build\\family_livingroom_r17\\actual_held_probe17_consistency_v1.json",
+      "owned_exit_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\flr17p\\control\\owned_exit_held_probe17_v1.json",
+      "closed_archive_sha256": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_livingroom_held_probe17\\actual_held_probe17_v1.zip"
+    }
+  },
+  "root_review": [
+    "Read production delta: local registry copy04 and uniform current-waiting SupplyBag private-selector deferral only. Original01-03 and public/capabilities/claims/ACKs remain unchanged.",
+    "One legitimate reference-role variation fixed before NEW full18, chosen after old full17 runtime failure. No per-bag exception/failure-time fallback/efficiency or optimality claim.",
+    "Human source supply, packing, item transport and delivery remain available. Current-state robot promotes waiting bags. Private preference not exposed to model input.",
+    "Source peer verified lowlevel11 exact; unchanged actual component evidence is reused only at function scope. NEW full18 terminal/video required."
+  ],
+  "known_limit": "Original human waiting-bag pickup remains unsupported; global native_ready=false. No human-alone04 completion promise.",
+  "new_execution": {
+    "mode": "scripted_reference",
+    "private_policy": "private_priority_04",
+    "candidate_seed": 106040012,
+    "seed_reserved": false,
+    "Env": 0,
+    "model": 0,
+    "training": 0
+  },
+  "actual_R17_full_failure_preserved": {
+    "seed": 106040011,
+    "status": "ERROR",
+    "completed_bags": 3,
+    "packed_items": 9,
+    "archive_sha256": "c16b67c77498c1d800150067898a7b3f98937a84eea373e98da37440ea56f819"
+  }
+}

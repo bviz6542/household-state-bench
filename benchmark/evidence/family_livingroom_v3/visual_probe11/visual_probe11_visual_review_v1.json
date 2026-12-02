@@ -1,0 +1,34 @@
+{
+  "status": "ROOT_NATIVE_RGB_VISUAL_PASS",
+  "fixtures_reviewed": 12,
+  "human_table_cases_reviewed": 2,
+  "individual_slot_checks_reviewed": 32,
+  "distinct_bag_pairs_reviewed": 12,
+  "release_before_retract_frames_reviewed": true,
+  "body_facing_bend_visual_review_pass": true,
+  "finger_gaze_airgap_review_pass": true,
+  "source_sha256": "a60ca551e03ceebe7d62bcd310d38d039b34039c92b0389fbccf4c43a0b55c3f",
+  "helper_sha256": "38c7c433633a7b8ddab18099528f3006c62c682290f05c67f4909927f5eed5fc",
+  "probe_plan_sha256": "2d2483f0324ceb97ec79ee473818c2b26a57d5a6f80dd3c10a06e31258267cad",
+  "probe_result_sha256": "eff6a3caf4cf82512b0ad5facc2bb5899af6e3abf03233109b9099fe95f6bf7c",
+  "video_sha256": "6dc6742dd7b253dd0ebb824431586307b647ac27f4343a935d7fe585831f8c50",
+  "archive_sha256": "6a56adecb6a4aa3da9513787eee24757a674a4071fd9dddbde34cf95706c544a",
+  "RGB_reviewed": [
+    "12 actual raw human fixture starts +12 raw human ends, mildleftcurl/visibleprops/rightbrace/headtowardbag",
+    "All31 decodedviewerframes600..630 forbothdeclaredtoward/away placementcases; face\u2192heldbend/lower\u2192native release/support\u2192emptyretract no premature departure",
+    "Rawhuman start/end separatelyviewed; perintervalcurrentactualphase/endpoint measurements linked"
+  ],
+  "QA_artifacts": {
+    "pack_12_contact.png": "acc682f80db7e18f8f0687a9d720f767cca3bb7adb6e5b3f0b9f732985290549",
+    "pack_12_end_contact.png": "93f6c10312bed65d080f2bfe6285c6cd499db206eb2481efe386a7533737742c",
+    "putdown_contact.png": "eb7e69cf1e10738b1e0b451285cd43febf94700936fb58405436e4fac8986aad",
+    "putdown_human_contact_corrected.png": "1772a59a3537ef1de52029082f18b622ca1c3e14039c5d9e826c0431948898d5"
+  },
+  "limits": [
+    "Authoredkinematic motion; opticalobservations do notprove force/contact/footplant orcloth/interiorphysics",
+    "Waitingbag canpartlyocclude workbag; deepbend camera cropsupper torso in someframes, whilehead/leftarm/releaseandreturn visible",
+    "Fixtureprobe doesnotshow actualearlyprefetch orcompletedtask; fullreference stillrequired"
+  ],
+  "task_success_evaluated": false,
+  "model_calls": 0
+}

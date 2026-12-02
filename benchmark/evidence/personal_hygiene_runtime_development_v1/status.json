@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "scope": "ONE_COMPLETE_REFERENCE_AND_ONE_UNSCORED_QWEN_DEVELOPMENT_PILOT",
+  "task": "after_work_hygiene_v1",
+  "model_calls": 1,
+  "training": false,
+  "full_reference_completed": true,
+  "source_branch": "codex/personal-hygiene-complete-v1",
+  "attempts": [
+    {
+      "case": "H6",
+      "seed": 107020000,
+      "Env": 0,
+      "outcome": "PRE_ENV_DEPENDENCY_ERROR"
+    },
+    {
+      "case": "H7",
+      "seed": 107020001,
+      "Env": 1,
+      "ticks": 43,
+      "outcome": "NATIVE_VECTOR_BINDING_ERROR",
+      "owned_closed": true
+    },
+    {
+      "case": "H8",
+      "seed": 107020002,
+      "Env": 1,
+      "ticks": 438,
+      "outcome": "OPERATOR_DEBUG_INTERRUPTED_ACCESS_WAIT",
+      "uncut_video_validated": false,
+      "owned_closed": true
+    },
+    {
+      "case": "H9",
+      "seed": 107020003,
+      "Env": 1,
+      "ticks": 50,
+      "outcome": "NATIVE_MATRIX_GATE_ERROR",
+      "owned_closed": true,
+      "full_PC_archive_sha256": "0956fc751661547a825e753e0b24d8d109d0a33a50aaf73c2d8b7cd307d8ef66"
+    },
+    {
+      "case": "H10",
+      "seed": 107020004,
+      "Env": 1,
+      "ticks": 70,
+      "outcome": "NATIVE_MATRIX_GATE_ERROR",
+      "owned_closed": true
+    },
+    {
+      "case": "H11",
+      "seed": 107020005,
+      "Env": 1,
+      "ticks": 98,
+      "outcome": "PREMATURE_BLOCKED_ROUTE_DIAGNOSTIC",
+      "owned_closed": true,
+      "actual_partial": "Human toothpaste and cup supplies/releases verified; no work commit"
+    },
+    {
+      "case": "H13",
+      "seed": 107020007,
+      "Env": 1,
+      "ticks": 26,
+      "outcome": "WAIT_API_QUERIED_NONEXISTENT_SPOT_SECOND_EFFECTOR",
+      "owned_closed": true
+    },
+    {
+      "case": "H14",
+      "seed": 107020008,
+      "Env": 1,
+      "ticks": 159,
+      "outcome": "UNRESTRICTED_NAVMESH_SNAP_SELECTED_DISCONNECTED_RAISED_ISLAND2",
+      "owned_closed": true,
+      "actual_partial": "Brush transport/release plus human toothpaste/cup supplies verified; no care work commit"
+    },
+    {
+      "case": "H15",
+      "seed": 107020009,
+      "Env": 1,
+      "ticks": 337,
+      "outcome": "FIXED_FIXTURE_CLEARANCE_ERROR",
+      "actual_partial": "Actual toothpaste dispensing and brushing phases",
+      "owned_closed": true
+    },
+    {
+      "case": "H16",
+      "seed": 107020010,
+      "Env": 1,
+      "ticks": 762,
+      "outcome": "SYMMETRIC_STATIC_ACTOR_ACCESS_WAIT",
+      "actual_partial": "BrushTeeth367/WashFace452/DryFace633",
+      "owned_closed": true
+    },
+    {
+      "case": "H17",
+      "seed": 107020011,
+      "Env": 1,
+      "ticks": 661,
+      "outcome": "LOW_RECEIVER_HUMAN_ARM_ONLY_PLACEMENT_IK_ERROR",
+      "actual_partial": "Three care works and actual radial path at591; final 13.9cm hand residual",
+      "owned_closed": true
+    },
+    {
+      "case": "H18",
+      "seed": 107020012,
+      "Env": 1,
+      "ticks": 1069,
+      "outcome": "IDLE_HUMAN_OCCUPIED_ROBOT_APPROACH",
+      "actual_partial": "3care; actual sameID381 towel receiver release669/5.1mm fit passed",
+      "owned_closed": true
+    },
+    {
+      "case": "H19",
+      "seed": 107020013,
+      "Env": 1,
+      "ticks": 695,
+      "outcome": "SINGLE_START_ROBOT_FK_EXHAUSTED_AT_TOWEL_RECEIVER",
+      "actual_partial": "3care; human post-return clearance passed; robot low towel release remained incomplete",
+      "owned_closed": true
+    },
+    {
+      "case": "H20",
+      "seed": 107020014,
+      "Env": 1,
+      "ticks": 694,
+      "outcome": "FOUR_START_ROBOT_FK_EXHAUSTED_AT_FLOOR_TOWEL_RECEIVER",
+      "owned_closed": true,
+      "actual_partial": "Three care works passed; floor robot return remained incomplete",
+      "minimum_last_trial_maximum_point_error_m": 0.3457656566033878
+    },
+    {
+      "case": "H21",
+      "seed": 107020015,
+      "Env": 1,
+      "ticks": 896,
+      "outcome": "SUPPORTED_MOISTURIZER_PUMP_ARM_ONLY_FK_ERROR",
+      "owned_closed": true,
+      "actual_partial": "Three care works complete; moisturizer pump0samples/7.87cm residual"
+    }
+  ],
+  "next_reference": null,
+  "retained_limits": [
+    "No measured native matrix normalization",
+    "Same hand/foot/current-support/identity/terminal gates",
+    "No object pose repairs after release",
+    "No fluids, medical cleanliness or contact-force claim"
+  ],
+  "cpu_native_binding_scope": {
+    "control300_roundtrips": "PASS",
+    "new_standing_floor_matrix_binding": "PASS",
+    "Env": 0,
+    "Simulator": 0,
+    "new_actual_FK": false
+  },
+  "raw_storage": "External PC/server operator records; failed raw/source/seeds remain preserved; media are not repository payloads",
+  "native_pathfinder_readonly": {
+    "status": "PASS",
+    "Env": 0,
+    "Simulator": 0,
+    "model": 0,
+    "old_failed_goal_island": 2,
+    "new_floor_island": 0,
+    "actual_saved_map_sha256": "6e70a0a6866d982f4fb595cb96ce45559802a689c943dedcc3c1e5ecd102c6b4",
+    "new_geodesic_distance_m": 15.132468223571777,
+    "object_pose_or_goal_changed": false
+  },
+  "CPU_suite": {
+    "run": 570,
+    "skipped": 2,
+    "care_subset": 101,
+    "status": "PASS"
+  },
+  "interim_movie": {
+    "sha256": "ea9c16646b21bf69fd517d6fc61bcc02c7cc0869b53daae58cdfd5b1b2b7f222",
+    "frames": 1070,
+    "seconds": 107.0,
+    "uncut": true,
+    "all_frames_cpu_decoded": true,
+    "full_task_success": false,
+    "scope": "Complete recording of failed H18 attempt, not a completed task"
+  },
+  "full_reference_count": 1,
+  "global_native_ready": false,
+  "model_evaluation_ready": false,
+  "completed_reference": {
+    "case": "H22",
+    "seed": 107020016,
+    "source_commit": "5d13daa",
+    "plan_sha256": "7e4ebe1e35703e4e45c2dba11c1141271602b4ff1d6b3b1d9e24b42bb2013c7d",
+    "native_ticks": 1334,
+    "native_seconds": 133.4,
+    "work_ACKs": 4,
+    "phases": 8,
+    "measured_motion_samples": 128,
+    "current_released_tool_supports": 6,
+    "hands_empty": true,
+    "pending_jobs": 0,
+    "claims": 0,
+    "owned_environment_closed": true,
+    "owned_PIDs_absent": true,
+    "model_calls": 0,
+    "reference_policy": "supply_first_human_floor_towel_cleanup_v1",
+    "movie_frames": 1335,
+    "movie_presentation_seconds": 133.5,
+    "movie_sha256": "0862fa89bd66ccd99583716ee10ef52944dd4cea7990e0d29452f58e797e76bf",
+    "media_archive_sha256": "2041cdfc990e3c3432bd1a21fb48e830a4d0a0b1710cf86d7f8f222fb6325dad",
+    "media_archive_files": 143,
+    "media_archive_bytes": 64051735,
+    "CRC_all_SHA_full_CPU_decode": "PASS",
+    "saved_coordinate_and_held_ID_arithmetic": "PASS",
+    "visual_review": "Eight native phase images and final3views reviewed",
+    "remaining_limits": [
+      "Robot floor towel-return primitive unverified; human handles it in this reference",
+      "Visible body overlaps in moisturizer work",
+      "Brush/mouth optical alignment and gaze unbound; no physical/medical-contact proof"
+    ]
+  },
+  "reference_model_calls": 0,
+  "qwen_development_pilot": {
+    "status": "UNSCORED_RUNTIME_INTERRUPTION",
+    "model": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "seed": 107030000,
+    "reference": "H22",
+    "native_source_commit": "5d13daa",
+    "operator_commit": "c517897",
+    "plan_sha256": "b68129d6185564811f758dca0c31b5fd007ce459800913ec959fb0c6fb5e781a",
+    "model_calls": 1,
+    "raw_action": "SUPPLY_ITEM toothpaste",
+    "native_ticks": 24,
+    "native_seconds": 2.4,
+    "frames": 25,
+    "work_ACKs": 0,
+    "robot_grasp_ACKs": 0,
+    "owned_exit": true,
+    "training": false,
+    "global_native_ready": false,
+    "model_evaluation_ready": false,
+    "archive_sha256": "0a959b629821cd56bce2845b441bb22a03a317079da1ef0d55306122888e6adc",
+    "archive_files": 123,
+    "archive_bytes": 11297090,
+    "raw_movie_sha256": "198ef06f39d335dea361b1873dd8adb75c4efcd5e2ae9491adfbe7e1c453a2c9",
+    "sharing_movie_sha256": "a5f7335a2d877dd097f94c57b6d195073a0b83f1295c3acfb3cbdd95095d9eed",
+    "evidence_sha256": {
+      "analysis.json": "c4c0ede53382e6d6691f1fe04d9c2a81c16c6d80498bbbb6844ea7e1cebbe90e",
+      "raw_result.json": "d19ff6dd32ea2368781fdfcaa7b185dc70da9b390d9964371acee22ef983c6aa",
+      "raw_model_decision.json": "508f5ab276c00264c8770fdf3c3fa309af7f4fcbf12b3e24718bff8603708e03",
+      "input_receipt.json": "604d80f2e45e24c51cabfaf4b434d6dfcb54bfe735dbd4d8a428c09f05385690",
+      "actual_owned_exit.json": "72766e89f46d5dcae3e622cc5fe7b1f7c779b8b55c60bc2f621bfe73b34d9dfc",
+      "transport_receipt.json": "6ef59d2acd486b7524a3997563604ba274c3891070d995db1b8506001ddfe1e5",
+      "sharing_video_receipt.json": "b3e4f54c9bc2036b49b10ccf655ead54283b6196812753379c88919b6e804879",
+      "CPU_seed_candidate_proposal.json": "b40c4f910294506db6c6fc1c85fa39fbc0fc8f72c10fc183478827baf6e864f9",
+      "CPU_seed_candidate_review.json": "b2741542254129fa3161a8fb2a385f71d3da03b8a9adca0cfef7c0e683c057d3"
+    },
+    "independent_native_or_model_replay": false,
+    "repair_candidate_native_verified": false
+  },
+  "executor_repair_v23": {
+    "status": "REPAIRED_SOURCE_PICKUP_VERIFIED_DELIVERY_PREFIX_UNSUPPORTED",
+    "source_commit": "d030a20",
+    "literal_not_model_output": "SUPPLY_ITEM toothpaste",
+    "Env": 1,
+    "model_calls": 0,
+    "seed": 107030003,
+    "native_ticks": 157,
+    "native_seconds": 15.695999999999978,
+    "frames": 158,
+    "source_pickup_ACK": true,
+    "robot_release_ACK": false,
+    "delivery_prefix_pass": false,
+    "conditional_model_status": "NOT_ATTEMPTED_PREFIX_NOT_VERIFIED",
+    "conditional_seed_reserved": false,
+    "grip_error_m": 0.00033618994923864426,
+    "tolerance_m": 0.025,
+    "projected_floor_endpoint_distance_m": 0.0,
+    "global_native_ready": false,
+    "model_evaluation_ready": false,
+    "training": false,
+    "archive_sha256": "32b6e2665aa09a48c53c7ec69ab9fa804c5b346f034ad701cb5622110c2f6ccc",
+    "raw_video_sha256": "8742d50962b38de3c80f45f96fd06d95e6cf739ff411b7fa9ee252514919a181",
+    "evidence_sha256": {
+      "analysis.json": "476160ad048ea50f936f1e257749410e6dd6f407ce882042b7c88fb3625c547c",
+      "raw_result.json": "a046bdc8b56583834b52f9f6baf8a3d2999917233efa6edd585507984a992bca",
+      "raw_pickup_FK.json": "e6bb6c5f99781e4bfbaf3464f87f2d0e8d2a7efa7aab6cf71cc27807954fe9a2",
+      "group_summary.json": "68cc7e19bcd8ce62f3ab4dcef788eecbeb8edf6562c50672a3aaeb3bf3dc67e4",
+      "actual_owned_exit.json": "18592cb298f28bfb104581e1adb8d3383b022ead48e8cb30a56bb7b5c5588c5b",
+      "transport_receipt.json": "60d50ed61ff67d015c5c637ebe479444c2d4e8fe963175decd5a43febc24edd0",
+      "pre_env_v1_exit_note.json": "473d01221c3db5708d587e21da2b6f9075cb63384ec546f551496d771cbaa94f",
+      "pre_env_v1_transport_receipt.json": "378a60d5861f6f2bbc347bb345313aca2679872031ab4ac790b68ea55ae47b32",
+      "native39_input_gate.json": "b8fc6ea87468c0dac0d7753de3e860eb6b3e71213f24231ca641a735f253b11c"
+    }
+  }
+}

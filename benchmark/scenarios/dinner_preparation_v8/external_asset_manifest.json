@@ -1,0 +1,78 @@
+{
+  "schema": "dinner_preparation_v8_asset_manifest_v1",
+  "scenario_id": "dinner_preparation_v8",
+  "status": "ONE_NATIVE_REFERENCE_ASSET_BINDING_AND_LAYOUT_VERIFIED",
+  "reused_food_asset_manifest": "../dinner_preparation_v5/external_asset_manifest.json",
+  "reused_payload_root": "assets/payloads/dinner_preparation_v5/files",
+  "food_source_module": "src/household_state_bench/dinner_recipe_v5.py",
+  "task_settings_module": "src/household_state_bench/dinner_recipe_v8.py",
+  "bowl_source_module": "src/household_state_bench/dinner_bowls_v8.py",
+  "bowl_geometry_original_project_authorship": true,
+  "external_bowl_meshes_used": false,
+  "bowl_terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
+  "ingredient_ids": [
+    "tomato_a",
+    "tomato_b",
+    "potato",
+    "carrot",
+    "onion"
+  ],
+  "soup_bowl_ids": [
+    "soup_bowl_1",
+    "soup_bowl_2"
+  ],
+  "ordinary_task_payload_instances": 14,
+  "base_recipe_native_binding_instances": 13,
+  "separately_bound_bowl_instances": 2,
+  "cleanup_required_auxiliary_tool_instances": 2,
+  "goal_logical_instances": 16,
+  "other_working_prop_instances": 2,
+  "all_interactable_instances": 18,
+  "decorative_liquid_native_instances": 4,
+  "decorative_liquid_props_not_logical_goal_objects": true,
+  "bowl_geometry": {
+    "outer_radius_m": 0.102,
+    "opening_y_m": 0.078,
+    "inner_opening_radius_m": 0.092,
+    "origin": "bottom center",
+    "open_concave_render": true,
+    "collision": "closed outer grasp hull; no physical cavity/contact/fluid simulation",
+    "compute_COM_from_shape": false,
+    "COM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "margin_m": 0.002,
+    "half_liquid_surface_y_m": 0.039,
+    "full_liquid_surface_y_m": 0.063
+  },
+  "native_bowl_and_insert_ids_stable": true,
+  "prior_native_evidence_transferred_to_v8": false,
+  "source_food_grid_and_dimensions_unchanged": true,
+  "native_layout_validated": true,
+  "native_grasp_motion_validated": true,
+  "rights_review_complete": false,
+  "physical_contact_validated": false,
+  "native_runs": 6,
+  "model_runs": 0,
+  "native_setup_attempt_count": 5,
+  "successful_setup_attempt_count": 1,
+  "failed_setup_attempt_count": 4,
+  "native_reference_runs": 1,
+  "successful_native_reference_runs": 1,
+  "failed_native_reference_runs": 0,
+  "engineering_attempt_count": 6,
+  "observed_bowl_native_ids": {
+    "soup_bowl_1": 394,
+    "soup_bowl_2": 398
+  },
+  "observed_stove_pot_native_id": 386,
+  "observed_cleanup_native_ids": {
+    "kitchen_knife": 392,
+    "cutting_board": 395
+  },
+  "evidence_directory": "docs/evidence/dinner_v8_reference_run01/actual",
+  "earlier_attempt_evidence": "docs/evidence/dinner_v8_reference_run01/earlier_attempts",
+  "validation_scope": "Actual run01 same-ID counter bowls, staged soup visuals, current dining supports and shared cleanup; original concave render with outer grasp hull and semantic fill, not physical cavity/fluid/contact or rights certification."
+}

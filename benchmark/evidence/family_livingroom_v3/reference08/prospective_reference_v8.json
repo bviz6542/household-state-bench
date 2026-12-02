@@ -1,0 +1,399 @@
+{
+  "schema": "family_livingroom_reference_prospective_v7",
+  "status": "FROZEN_PROSPECTIVE",
+  "mode": "scripted_reference",
+  "execution_scope": "FULL_SCRIPTED_REFERENCE",
+  "repo": "/home/users/junwoojung/household-state-bench/outputs/operator_records/family_livingroom_v3/source_v8",
+  "runtime": "/home/users/junwoojung/household-state-bench/outputs/pro6000_9502_initial_placement_v1/runtime_paths.json",
+  "runtime_sha256": "f17be7614a1e984bfdf961f27addf3678a6a811c2f5a0d15e3b5ca18c06bc81b",
+  "output": "/home/users/junwoojung/household-state-bench/outputs/family_livingroom_v3/reference08",
+  "seed": 106020002,
+  "physical_gpu": 0,
+  "pack_seconds": 5.0,
+  "finish_seconds": 2.0,
+  "max_seconds": 1200.0,
+  "private_policy": "private_priority_01",
+  "model_calls": 0,
+  "training": false,
+  "timing_profile": {
+    "profile": "family_livingroom_v3_r7_visible_5s",
+    "pack_seconds": 5.0,
+    "pack_visible_hold_seconds": 4.2,
+    "pack_lower_seconds": 0.8,
+    "finish_seconds": 2.0,
+    "transport_putdown_seconds": 0.6
+  },
+  "source_files": [
+    {
+      "path": "benchmark/definitions/private_tasks.json",
+      "sha256": "efcf26aa66feffa20e6f8b7032d318535281e1121c776502e3ea89c5bb97190a",
+      "bytes": 260730
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "c760df17ad3af407694f2e73387817ae8d391d8564718fdde77d2c3e5596065f",
+      "bytes": 12115
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "29312d5b12bfce4d07ba997108c845abfc3d787bd2809b45fc67d7bf895e1d07",
+      "bytes": 22720
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "d5b35bbf23a54994f65fdce378350fb37d79b0317b70e7182634bedaa000d62f",
+      "bytes": 5813
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "b690efd21033f6368a25846a17326d3d392b3bca022dca691a2085d5bc6286c0",
+      "bytes": 18744
+    },
+    {
+      "path": "benchmark/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "sha256": "3ab4ba499a663f8fa8ca0b8dd403a57a220578549d743c09fad9c5a73b52984f",
+      "bytes": 3492
+    },
+    {
+      "path": "benchmark/visualization/chair_visual_seat_anchor.json",
+      "sha256": "82630a3ddae021e0d6bf12e169baa3aec25a05ec03d64cdfe5bb76d7367ec42c",
+      "bytes": 14195
+    },
+    {
+      "path": "scripts/prepare_family_livingroom_protocol.py",
+      "sha256": "4e2b7e3f94f30413faa9a277449101f635e6cf55b4a2d72afa08418036c895ca",
+      "bytes": 5215
+    },
+    {
+      "path": "scripts/run_family_livingroom_reference.py",
+      "sha256": "a637864e79b9e402204bdfab8bff04aca42b07c1c7248fa27df9b66ddcd7776c",
+      "bytes": 9971
+    },
+    {
+      "path": "src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759",
+      "bytes": 109
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/checklist.json",
+      "sha256": "c760df17ad3af407694f2e73387817ae8d391d8564718fdde77d2c3e5596065f",
+      "bytes": 12115
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/definition.json",
+      "sha256": "29312d5b12bfce4d07ba997108c845abfc3d787bd2809b45fc67d7bf895e1d07",
+      "bytes": 22720
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/inference_protocol.json",
+      "sha256": "d5b35bbf23a54994f65fdce378350fb37d79b0317b70e7182634bedaa000d62f",
+      "bytes": 5813
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/layout.json",
+      "sha256": "b690efd21033f6368a25846a17326d3d392b3bca022dca691a2085d5bc6286c0",
+      "bytes": 18744
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_policies.json",
+      "sha256": "3ab4ba499a663f8fa8ca0b8dd403a57a220578549d743c09fad9c5a73b52984f",
+      "bytes": 3492
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_config.py",
+      "sha256": "9a61399a248c189bb609e7ae1a50f83d554ff90fc63dbef652e451e9f1bae659",
+      "bytes": 1409
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_inputs.py",
+      "sha256": "38dc3e6da24409d346a0b37ff73c5c31847f894c9aa65e36fc44f1329654bf6c",
+      "bytes": 7393
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_motion.py",
+      "sha256": "6058c24a5edabe923c118b1445b1388baea7a57440249d0de1332fce7a7b1f49",
+      "bytes": 5801
+    },
+    {
+      "path": "src/household_state_bench/family_livingroom_workflow.py",
+      "sha256": "c251167f347dce9290d2a787343c690cfebd41664f38c8f84a55b63a2b4652e2",
+      "bytes": 28512
+    },
+    {
+      "path": "src/household_state_bench/family_navigation.py",
+      "sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347",
+      "bytes": 4868
+    },
+    {
+      "path": "src/household_state_bench/family_qwen_policy.py",
+      "sha256": "ac918081440952b121f78a65f317042a3c208a30e0dfe2a0bbd3d86cf6d064b6",
+      "bytes": 9867
+    },
+    {
+      "path": "src/household_state_bench/family_visualization.py",
+      "sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552",
+      "bytes": 39383
+    },
+    {
+      "path": "src/household_state_bench/family_workflow.py",
+      "sha256": "dac45f60b8d7abbd86c5cbc4546f4af9ff4486f4eb810814077a634c859446d7",
+      "bytes": 18389
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom.py",
+      "sha256": "dc4743370c51277aaecfa7df68419fdf2f2a109a3c99c312131f43e801b419fd",
+      "bytes": 76289
+    },
+    {
+      "path": "src/household_state_bench/native_family_livingroom_visual.py",
+      "sha256": "a9f6f56ab6e0db036f7562f8325f80ec32117f976b5e83f3f924dfc9ba069f94",
+      "bytes": 18777
+    },
+    {
+      "path": "src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8",
+      "bytes": 26048
+    },
+    {
+      "path": "src/household_state_bench/native_family_reference.py",
+      "sha256": "737b320a3e0af189723fe743b67cfaaaf99913e7ebd9240e9bc1d0c16ab09026",
+      "bytes": 35865
+    },
+    {
+      "path": "src/household_state_bench/native_family_world.py",
+      "sha256": "004e000639bcbfda879d853da4dd480b75d365bc931afba48d03de0fe81cdf9b",
+      "bytes": 20702
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125",
+      "bytes": 13374
+    },
+    {
+      "path": "vendor/prototypes/family_travel_packing_v1/source/partnr_bridge/dinner_visuals.py",
+      "sha256": "c7b6ad225fd5e281b7295786ce7ba5cc072adfce483f1275c80d9e277982b586",
+      "bytes": 19659
+    }
+  ],
+  "asset_files": [
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/family_travel_packing_v2.json",
+      "sha256": "1b905e07858b8bb54ff1018d64b382d7a27ddba50ab2e1d1ab1e3a930d2ce67b"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/family_reference_context_v1.json",
+      "sha256": "05586f3544d13488820439b5d23ec9ff02b284d47415254ad1d16e36ff4a3a6b"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/backpack/mesh.glb",
+      "sha256": "78d3c82c8a2196c2b4a74f6f38e6548ee44d5b3012cc3085a8225a95035db2ac"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/backpack/backpack.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/backpack.json",
+      "sha256": "0de6c1956240219aa45826cc0ab86cd931e998597c01a20489f889021f8ec9e5"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/reading_book/mesh.glb",
+      "sha256": "a24ee98bfb47c2a47b2f6da0767aa18ad9e068caeb9f8cf2b4eaece2dc0306b6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/reading_book/reading_book.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/reading_book.json",
+      "sha256": "d9d4a363eb7361afe2431e023493ede2c8fcc249b64e472a55ae70e21be651f9"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/crayons/mesh.glb",
+      "sha256": "17c7a8d9fee1a1a91170fd25b362c7ddae99e3ed504e084ff7bd25d78e3674f4"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/crayons/crayons.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/crayons.json",
+      "sha256": "42d1806b370d26b05d7bc355a1f32c798446203dacdc28a7c76f93fdac8a6088"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/handheld_game/mesh.glb",
+      "sha256": "59546003ece5a3fbe12100549c86be5e7308a646bfe0d791ba506194cfa8aace"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/handheld_game/handheld_game.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/handheld_game.json",
+      "sha256": "94a56249a43a2b8e18978a5b16fede7f60ca16565e194d726e8a3033e5eda4f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/suitcase/mesh.glb",
+      "sha256": "547ffc392c6583bc4a01c8459e8fbaa0cdc8aa4fb4dfff10bb4b63c40a228735"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/suitcase/suitcase.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/suitcase.json",
+      "sha256": "3dac25643c827ce776152331e9935c9c659fecdbd40ba42d088731f79164a587"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/hat/mesh.glb",
+      "sha256": "8cbbf2931c88ffb3bc7c5784866a90ecda30801148b1202bae6b0f24736d5b0d"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/hat/hat.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/hat.json",
+      "sha256": "6666fca4dfe13ffe49940d8200dbd67e78864d56befa8ad1256d4f6090e5a43a"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/hand_towel/mesh.glb",
+      "sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/hand_towel/hand_towel.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/hand_towel.json",
+      "sha256": "94131cab13c9140c7fb5d94e976a878ea86c528cae261b86359de57938023b61"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/sneaker/mesh.glb",
+      "sha256": "9e42381213266fa158bebf47631c3b0f6937ce521af7be62190f795cccd40e39"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/sneaker/sneaker.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/sneaker.json",
+      "sha256": "e7f264aac328e0600834acf49520a7f613fb323ee741bda91b2b98fd89f0497d"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/lunch_cooler/mesh.glb",
+      "sha256": "ed6355d46704bf1e139ae3a856e5a85b9db65e92bf0478e645174f412b40cc6d"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/lunch_cooler/lunch_cooler.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/lunch_cooler.json",
+      "sha256": "caa7b98f8575b67c6b93647ecbc9be73a07c1f5e29d71b2e3b2d966ae20d8a78"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/snack_cup/mesh.glb",
+      "sha256": "ae4bf92c2cc683116357e05ae757b4a3d29f24c51bd1eae9df8616b2fdefdec6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/snack_cup/snack_cup.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/snack_cup.json",
+      "sha256": "b2fab1fd58c6eb8e8704c4041c61b99bab8601039aa51411c415769e13f8a254"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/chocolate_bar/mesh.glb",
+      "sha256": "0eede8cc4b61f234ba69633f394289b5da7adb0a3b50ff679480e6c13ec50fb2"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/chocolate_bar/chocolate_bar.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/chocolate_bar.json",
+      "sha256": "3f3a97bf9dbe823e8f4c71b025a728230305178e985b1c58c33f97fa93789781"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/raisin_chocolate/mesh.glb",
+      "sha256": "ef905aa0acb82f22d6b406554118f615d396aec1ed6f463467d6694a76ebf4ee"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_travel_packing_v2/objects/raisin_chocolate/raisin_chocolate.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/raisin_chocolate.json",
+      "sha256": "f1fc8ebf1bfd6f71a479d3860c04f2fe6c164fec8ae9215c1f50dab65448884c"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/toiletry_bag/mesh.glb",
+      "sha256": "7dbfb7ecd2d9eb62aee1a72ad549f54a608bdc0c61e2263d2cf2162b0e8c328a"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/toiletry_bag/toiletry_bag.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/toiletry_bag.json",
+      "sha256": "ecd7cc9c19670b64c75f30cb685f331a4d8a360073b10f8e71585eb41a77396e"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/conditioner_tube/mesh.glb",
+      "sha256": "768b453f77b9d58ba7ad19a57eda5a6e4a62d70b4b436dfa7c4c5d45cee9366d"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/conditioner_tube/conditioner_tube.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/conditioner_tube.json",
+      "sha256": "950668c01852b6ff29f2c8b22b12fa4ab7e9c7442ed967b566c03227eaabba1a"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/boxed_cleanser/mesh.glb",
+      "sha256": "fa756a0a85339b13d1b4b235c734bed2ad519a0dc41d0e51654a810ca9840811"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/boxed_cleanser/boxed_cleanser.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/boxed_cleanser.json",
+      "sha256": "32c3ec1cb707993430a8c7b9812f2002bd0ec9bc4144c5ad9000957c67d46ac8"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/boxed_moisturizer/mesh.glb",
+      "sha256": "df6a0c3cec7b3a9209d3b6186cb9ad09b990bd8d83fc1758c82e674de1208417"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/travel_packing_assets_v1/objects/boxed_moisturizer/boxed_moisturizer.object_config.json",
+      "sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_travel_packing_v2/boxed_moisturizer.json",
+      "sha256": "0dcdbd4e15e744ff9bc44c14539a3b2c392b1e5fed92ae8b71d8117eedcabd41"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_reference_context_v1/objects/packing_chair/mesh.glb",
+      "sha256": "f2b784dc49637022d0000bfb82c622cbccf3294ee96ed6f8d3eeab0240f64daf"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/payloads/family_reference_context_v1/objects/packing_chair/packing_chair.object_config.json",
+      "sha256": "6e8a75993914a007d9e35fafa34ebc6e68360df73f081410964a6d6e7750b447"
+    },
+    {
+      "path": "/home/users/junwoojung/household-state-bench/assets/sources/family_reference_context_v1/packing_chair.json",
+      "sha256": "32bba33b331e0c6f1705fdc5e686b551a090ded461de62c10b259186b561096b"
+    }
+  ],
+  "prerequisite": {
+    "probe_output": "/home/users/junwoojung/household-state-bench/outputs/family_livingroom_v3/visual_probe08",
+    "probe_result_sha256": "89e5610b163e93e41d42acada6c771a0edc67329aa267c4a86cee4759824b380",
+    "owned_cleanup_sha256": "6b65399d6c62de6e3b54819510f94fee310da684e4dd6730749bc60619b5affc",
+    "PC_receipt_sha256": "047e8ae959fbf5c254c0e063716fcf4874839b19dedd0b0adce506fd6c137eda",
+    "visual_review_sha256": "5db2746969004815e09c897a291c85fc8527ce1bf1df9cde6d7ad1e2849b6621"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "bags": {
+    "backpack": {
+      "object_id": "backpack",
+      "native_id": 373,
+      "native_floor_ray_hit": true,
+      "bottom_y": 0.0020000000949949026,
+      "floor_y": 0.0,
+      "floor_supported": true,
+      "position": [
+        -1.7999217510223389,
+        0.002140994882211089,
+        -8.312405586242676
+      ],
+      "min_world": [
+        -2.0158796310424805,
+        0.0020000000949949026,
+        -8.51128101348877
+      ],
+      "max_world": [
+        -1.5841201543807983,
+        0.44214800000190735,
+        -8.08871841430664
+      ],
+      "entrance_target_xz": [
+        -1.8,
+        -8.3
+      ],
+      "entrance_center_error_m": 7.644281176000421e-07
+    },
+    "suitcase": {
+      "object_id": "suitcase",
+      "native_id": 377,
+      "native_floor_ray_hit": true,
+      "bottom_y": 0.03900548815727234,
+      "floor_y": 0.03700554370880127,
+      "floor_supported": true,
+      "position": [
+        -1.4234626293182373,
+        0.25405386090278625,
+        -8.003302574157715
+      ],
+      "min_world": [
+        -1.5255635976791382,
+        0.03900548815727234,
+        -8.690787315368652
+      ],
+      "max_world": [
+        -0.7744364142417908,
+        0.507051944732666,
+        -7.909213542938232
+      ],
+      "entrance_target_xz": [
+        -1.15,
+        -8.3
+      ],
+      "entrance_center_error_m": 1.9221920295391794e-07
+    },
+    "lunch_cooler": {
+      "object_id": "lunch_cooler",
+      "native_id": 381,
+      "native_floor_ray_hit": true,
+      "bottom_y": 0.0020000000949949026,
+      "floor_y": 0.0,
+      "floor_supported": true,
+      "position": [
+        -1.7999688386917114,
+        0.0019819994922727346,
+        -7.650115013122559
+      ],
+      "min_world": [
+        -1.9574851989746094,
+        0.0020000000949949026,
+        -7.765320301055908
+      ],
+      "max_world": [
+        -1.6425148248672485,
+        0.1975560039281845,
+        -7.534680366516113
+      ],
+      "entrance_target_xz": [
+        -1.8,
+        -7.65
+      ],
+      "entrance_center_error_m": 5.741879735681912e-07
+    },
+    "toiletry_bag": {
+      "object_id": "toiletry_bag",
+      "native_id": 385,
+      "native_floor_ray_hit": true,
+      "bottom_y": 0.03966214880347252,
+      "floor_y": 0.03766214847564697,
+      "floor_supported": true,
+      "position": [
+        -1.1429039239883423,
+        0.03966214880347252,
+        -7.6781182289123535
+      ],
+      "min_world": [
+        -1.2453603744506836,
+        0.03966214880347252,
+        -7.808426856994629
+      ],
+      "max_world": [
+        -1.0546396970748901,
+        0.18666216731071472,
+        -7.491572380065918
+      ],
+      "entrance_target_xz": [
+        -1.15,
+        -7.65
+      ],
+      "entrance_center_error_m": 3.9320999426437395e-07
+    }
+  },
+  "bag_pair_overlaps": [],
+  "exact_semantic_membership": {
+    "backpack": true,
+    "suitcase": true,
+    "lunch_cooler": true,
+    "toiletry_bag": true
+  },
+  "native_hands_empty": true,
+  "live_native_object_ids": {
+    "backpack": 373,
+    "reading_book": 374,
+    "crayons": 375,
+    "handheld_game": 376,
+    "suitcase": 377,
+    "hat": 378,
+    "hand_towel": 379,
+    "sneaker": 380,
+    "lunch_cooler": 381,
+    "snack_cup": 382,
+    "chocolate_bar": 383,
+    "raisin_chocolate": 384,
+    "toiletry_bag": 385,
+    "conditioner_tube": 386,
+    "boxed_cleanser": 387,
+    "boxed_moisturizer": 388
+  },
+  "source_object_ids_preserved": true
+}

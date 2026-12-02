@@ -1,0 +1,115 @@
+{
+  "status": "ACTUAL_FROZEN_FEATURE_FORWARD_PASS",
+  "actual_backbone_forwards": 1,
+  "generative_action_queries": 0,
+  "native_rollouts": 0,
+  "task_trials": 0,
+  "teacher_samples": 0,
+  "optimizer_steps": 0,
+  "trainable_backbone_parameters": 0,
+  "labels_passed_to_backbone": false,
+  "source_sample": "/home/users/junwoojung/household-state-bench/outputs/dinner_qwen27b_native_crop_v3_pilot_v1/episode/model_inputs/decision_0051",
+  "physical_gpu": 0,
+  "pid": 4041589,
+  "public_input": {
+    "model_images": [
+      {
+        "view": "bird",
+        "path": "model_bird.png",
+        "sha256": "8b8e93d76892ff44ff9c12cd1c33752a535c77deb78cc5a40658835157c1b192",
+        "tick": 602
+      },
+      {
+        "view": "human",
+        "path": "human.png",
+        "sha256": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+        "tick": 602
+      },
+      {
+        "view": "robot",
+        "path": "robot.png",
+        "sha256": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+        "tick": 602
+      }
+    ],
+    "public_text_sha256": "3cedc3aafb209732e084273dd6943b03b0e26c21c9fbe8d19c85f140ea3bba90",
+    "protocol_sha256": "e1e195d489368117c22005558865b56ff9c4510c40c71f7a21cd249dfbc1dd98",
+    "protocol_version": "v3",
+    "static_action_count": 12,
+    "identity_position_assistance": "NATIVE_CURRENT_PROJECTION_NOT_PURE_RGB",
+    "privileged_current_state": false,
+    "tick": 602,
+    "frame_id": 603,
+    "ack_id": 171,
+    "own_ack_boundary": {
+      "schema": "dinner_own_ack_boundary_v1",
+      "path": "own_ack_prefix.json",
+      "sha256": "a8fedf94bb39b6b9fa8629b4da1031778d635217e862b295bde2497261adb8bf",
+      "prefix_count": 51,
+      "selected_count": 8,
+      "event_prefix_ack_id": 171,
+      "capture_tick": 602,
+      "capture_frame_id": 603,
+      "prefix_frozen_before_capture": true,
+      "selection": "LAST_EIGHT_FROM_FROZEN_PREFIX"
+    }
+  },
+  "images": [
+    {
+      "sha256": "8b8e93d76892ff44ff9c12cd1c33752a535c77deb78cc5a40658835157c1b192",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    {
+      "sha256": "69e1304a6a6abb9d91ea27734666eeee0f3ad153d32a7f517265445666f6cce7",
+      "size": [
+        776,
+        400
+      ]
+    },
+    {
+      "sha256": "d3289d0e2d713dd88c1350460acdb7b516971c23fc45bce6d560af3d5f056e5e",
+      "size": [
+        776,
+        400
+      ]
+    }
+  ],
+  "feature": {
+    "hidden_dim": 5120,
+    "prompt_tokens": 3061,
+    "selected_token_index": 3060,
+    "selected_token_id": 271,
+    "image_grid_thw": [
+      [
+        1,
+        50,
+        76
+      ],
+      [
+        1,
+        24,
+        48
+      ],
+      [
+        1,
+        24,
+        48
+      ]
+    ],
+    "forward_options": {
+      "output_hidden_states": true,
+      "use_cache": false,
+      "return_dict": true,
+      "logits_to_keep": 1
+    },
+    "gradient_enabled": false,
+    "feature_origin": "ACTUAL_FROZEN_QWEN_LAST_PROMPT_HIDDEN_STATE",
+    "pooling": "LAST_NONPAD_PROMPT_TOKEN_AFTER_GENERATION_PREFIX"
+  },
+  "torch_version": "2.7.1+cu128",
+  "transformers_version": "5.5.4",
+  "wall_seconds": 14.978198461933061
+}

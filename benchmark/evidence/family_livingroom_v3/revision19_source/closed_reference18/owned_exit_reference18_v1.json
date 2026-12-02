@@ -1,0 +1,17 @@
+{
+  "time": 1796165904.7889469,
+  "pid": 932857,
+  "actual_proc_absent": true,
+  "owned_cleanup": {
+    "pid": 932857,
+    "environment_close_error": null,
+    "environment_close_called": true,
+    "error": "RuntimeError('One authored body plan exceeds declared root or wrist/EE bounds')",
+    "physical_gpu": 0,
+    "signals_to_other_processes": 0
+  },
+  "plan_sha256": "f8035ab9c96bf584e9f9dfc25795f7cd4942f143a8ad730181572cd2977d1598",
+  "status": "ERROR",
+  "model_calls": 0,
+  "scope": "scripted_reference"
+}

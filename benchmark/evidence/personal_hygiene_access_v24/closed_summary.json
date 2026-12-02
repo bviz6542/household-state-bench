@@ -1,0 +1,43 @@
+{
+  "status": "TRIALS_ACCOUNTED",
+  "error": null,
+  "cases": [
+    {
+      "task": "hygiene",
+      "mode": "reference",
+      "case_id": "hygiene_access_prefix_v1",
+      "seed": 107030005,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/outputs/hygiene_access_prefix_v1",
+      "returncode": 0,
+      "pid": 1638843,
+      "pid_absent": true,
+      "status": "ACCESS_TRANSFER_HANDOFF_PREFIX_PASS",
+      "success": true,
+      "success_criterion": "probe_success",
+      "result_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/outputs/hygiene_access_prefix_v1/result.json",
+      "independent_video_audit": "PENDING",
+      "model_calls": 0,
+      "wall_seconds": 39.24202891602181
+    },
+    {
+      "task": "hygiene",
+      "mode": "qwen",
+      "case_id": "hygiene_access_qwen_v1",
+      "seed": 107030006,
+      "output": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/outputs/hygiene_access_qwen_v1",
+      "returncode": 0,
+      "pid": 1640716,
+      "pid_absent": true,
+      "status": "CURRENT_TERMINAL_VERIFIED",
+      "success": true,
+      "success_criterion": "current_terminal_verified",
+      "result_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/outputs/hygiene_access_qwen_v1/video_receipt.json",
+      "independent_video_audit": "PENDING",
+      "model_calls": 64,
+      "wall_seconds": 1908.3696071510203
+    }
+  ],
+  "cleanup_errors": [],
+  "training": false,
+  "optimizer_steps": 0
+}

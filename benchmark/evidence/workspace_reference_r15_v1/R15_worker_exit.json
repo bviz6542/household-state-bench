@@ -1,0 +1,16 @@
+{
+  "status": "ERROR",
+  "pid": 870431,
+  "parent_pid": 868185,
+  "mode": "qwen",
+  "seed": 106030009,
+  "plan_sha256": "34f9cca09a60146cccfb2ac63c7b230fd0566cacb2db958483b5d350e653a859",
+  "environment_constructor_calls": 1,
+  "model_calls": 53,
+  "success": false,
+  "native_ready": false,
+  "owned_environment_closed": true,
+  "error": "TimeoutError('Native deadline reserve unavailable; no ACK or snap-to-finish')",
+  "model_responses_received": 53,
+  "owned_environment_close_attempted": true
+}

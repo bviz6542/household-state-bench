@@ -1,0 +1,517 @@
+"""Pure adaptive dinner v4 workflow; native evidence is supplied by an adapter.
+
+No native imports, object movement, animation or model calls occur here. Evidence
+booleans are required adapter attestations, not independent geometry checks.
+Timings alone never complete a wash/chop, and logical locations never establish
+terminal physical success. Historical source under vendor/ remains unchanged.
+"""
+from copy import deepcopy
+from dataclasses import asdict, dataclass
+import math
+
+
+PRIVATE_POLICIES = {
+    "private_dinner_priority_01": (("ADD_PREPARED", "CHOP_WASHED", "WASH_AVAILABLE", "TRANSPORT_UNCLAIMED_SETTING"),
+                                  ("tomato_a", "tomato_b", "potato")),
+    "private_dinner_priority_02": (("ADD_PREPARED", "WASH_AVAILABLE", "CHOP_WASHED", "TRANSPORT_UNCLAIMED_SETTING"),
+                                  ("potato", "tomato_b", "tomato_a")),
+    "private_dinner_priority_03": (("ADD_PREPARED", "BALANCED", "CHOP_WASHED", "WASH_AVAILABLE"),
+                                  ("tomato_b", "potato", "tomato_a")),
+}
+SETTINGS = ("plate_1", "plate_2", "spoon_1", "spoon_2", "napkin_1", "napkin_2", "bread_side")
+
+
+class WorkflowError(ValueError):
+    pass
+
+
+def _need(condition, message):
+    if not condition:
+        raise WorkflowError(message)
+
+
+def _seconds(value, zero=False):
+    _need(isinstance(value, (int, float)) and not isinstance(value, bool)
+          and math.isfinite(value) and (value >= 0 if zero else value > 0), "Finite nonnegative/positive seconds required")
+    return float(value)
+
+
+def _proof(value, expected, true_fields=()):
+    _need(isinstance(value, dict), "Native evidence dictionary required")
+    _need(all(value.get(k) == v for k, v in expected.items()), "Native evidence identity/actor/station mismatch")
+    _need(all(value.get(k) is True for k in true_fields), "Required native evidence missing or false")
+
+
+@dataclass(frozen=True)
+class DinnerConfig:
+    ingredients: tuple = ("tomato_a", "tomato_b", "potato")
+    table_settings: tuple = SETTINGS
+    meal_container: str = "meal_pot"
+    wash_seconds: float = 5.0
+    chop_seconds: float = 4.0
+    cook_seconds: float = 8.0
+
+    def __post_init__(self):
+        keys = (*self.ingredients, *self.table_settings, self.meal_container)
+        _need(bool(self.ingredients) and all(isinstance(k, str) and k for k in keys), "Nonempty object IDs required")
+        _need(len(keys) == len(set(keys)), "Unique object IDs required")
+        for duration in (self.wash_seconds, self.chop_seconds, self.cook_seconds):
+            _seconds(duration)
+
+
+@dataclass(frozen=True)
+class Transport:
+    transport_id: str
+    actor: str
+    object_id: str
+    source: str
+    destination: str
+
+
+class DinnerWorkflow:
+    """Existing transport/event API plus explicit native work/terminal gates.
+
+    ``tick(0)`` schedules eligible human work without advancing time. Positive
+    ticks consume one fresh ``observe_work``/``observe_cooking`` packet. A work
+    reaching its duration remains active until ``finish_work`` confirms release
+    and support at the same station. All snapshot/choice data are runner-only.
+    """
+    def __init__(self, config=None, *, initial_locations=None, on_event=None,
+                 private_policy="private_dinner_priority_01", auto_human=True):
+        self.config = config or DinnerConfig()
+        _need(private_policy in PRIVATE_POLICIES, "Unknown private dinner policy")
+        self._policy, self._auto_human = private_policy, bool(auto_human)
+        self.locations = {k: "fridge" for k in self.config.ingredients}
+        self.locations.update({k: "storage" for k in self.config.table_settings})
+        self.locations[self.config.meal_container] = "pot"
+        if initial_locations:
+            self._check_locations(initial_locations)
+            self.locations.update(initial_locations)
+        self.time_seconds = 0.0
+        self.washed, self.chopped, self.added = set(), set(), set()
+        self.washing_object = self.chopping_object = None
+        self.wash_elapsed_seconds = self.chop_elapsed_seconds = 0.0
+        self.cook_elapsed_seconds, self.cooking = 0.0, False
+        self.meal_ready = self.meal_served = False
+        self.pending_transports = {}
+        self._claims = {k: None for k in self.locations}
+        self._held = {k: None for k in self.locations}
+        self._containers = {}
+        self._native_ids = None
+        self._next_transport, self._revision = 1, 0
+        self._events, self._on_event = [], on_event
+        self._work_observation = self._cook_observation = self._terminal = None
+        self._ready_emitted = False
+        self._last_human_kind = None
+        self._last_choice = None
+
+    def _change(self):
+        self._revision += 1
+        self._terminal = None
+
+    def _emit(self, event_type, **fields):
+        event = dict(type=event_type, time_seconds=self.time_seconds, **deepcopy(fields))
+        self._events.append(event)
+        if self._on_event:
+            self._on_event(dict(event))
+
+    def drain_events(self):
+        result, self._events = self._events, []
+        return result
+
+    def bind_native_ids(self, mapping):
+        _need(self._native_ids is None and not self.pending_transports, "Bind immutable native IDs once before execution")
+        _need(isinstance(mapping, dict) and set(mapping) == set(self.locations), "Exact task native-ID mapping required")
+        _need(all(type(v) is int and v >= 0 for v in mapping.values()) and len(set(mapping.values())) == len(mapping),
+              "Native instance IDs must be distinct nonnegative integers")
+        self._native_ids = dict(mapping)
+
+    def _native(self, key, evidence):
+        _need(self._native_ids is not None, "Bind actual native task instance IDs first")
+        _proof(evidence, {"object_id": key, "native_object_id": self._native_ids[key]}, ("same_id_verified",))
+
+    def _check_locations(self, values):
+        _need(all(k in self.locations and (v is None or isinstance(v, str) and v) for k, v in values.items()),
+              "Known object and nonempty station/None required")
+
+    def update_locations(self, values):
+        """Report actual native station observations; never acknowledge a move."""
+        self._check_locations(values)
+        for key, value in values.items():
+            if self.locations[key] != value:
+                self.locations[key] = value
+                if value != "pot":
+                    self.added.discard(key)
+                self._change()
+        self._validate_active_work()
+
+    def _busy_object(self, key):
+        return self._claims[key] is not None
+
+    def _busy_actor(self, actor):
+        return any(t.actor == actor for t in self.pending_transports.values()) or (
+            actor == "human" and (self.washing_object is not None or self.chopping_object is not None))
+
+    def start_transport(self, actor, object_id, destination):
+        _need(actor in ("robot", "human") and object_id in self.locations, "Known actor/object required")
+        _need(isinstance(destination, str) and destination, "Nonempty destination required")
+        _need(not self._busy_actor(actor) and not self._busy_object(object_id), "Actor/object already reserved or working")
+        _need(self._held[object_id] in (None, actor) and not any(v == actor and k != object_id for k, v in self._held.items()),
+              "Actor may only continue its own held object; the other actor's object is unavailable")
+        _need(self.locations[object_id] is not None, "Missing object cannot be transported")
+        _need(self.locations[object_id] != destination or self._held[object_id] == actor,
+              "Object is already at that destination")
+        if object_id in self.config.ingredients:
+            _need(object_id not in self.added, "Consumed ingredient is not a fresh transport candidate")
+            _need((actor == "robot" and destination == "input_counter") or
+                  (actor == "human" and destination in ("sink", "chopping_board", "pot")), "Ingredient transport role/destination differs")
+            if destination in ("chopping_board", "pot"):
+                _need(object_id in self.washed, "Wash before board/add")
+            if destination == "pot":
+                _need(object_id in self.chopped, "Chop before add")
+        elif object_id == self.config.meal_container:
+            _need(actor == "robot" and destination == "dining_table" and self.meal_ready, "Only robot delivers the same cooked pot")
+        else:
+            _need(destination == "dining_table" and self.locations[object_id] != "dining_table", "Setting already placed or wrong destination")
+        transfer = Transport("transport_" + str(self._next_transport), actor, object_id,
+                             self.locations[object_id], destination)
+        self._next_transport += 1
+        self.pending_transports[transfer.transport_id] = transfer
+        self._claims[object_id] = {"actor": actor, "kind": "transport", "transport_id": transfer.transport_id}
+        self._change()
+        self._emit("transport_requested", **asdict(transfer))
+        return transfer
+
+    def ack_grasp(self, object_id, actor, native_evidence):
+        _need(object_id in self._claims and self._claims[object_id] is not None
+              and self._claims[object_id]["actor"] == actor and self._held[object_id] is None, "Exclusive matching claim before grasp")
+        self._native(object_id, native_evidence)
+        _proof(native_evidence, {"actor": actor}, ("grasp_verified",))
+        claim = self._claims[object_id]
+        if claim["kind"] == "transport":
+            source = self.pending_transports[claim["transport_id"]].source
+            if source in ("fridge", "storage", "cupboard"):
+                _proof(native_evidence, {}, ("source_container_open_at_pick",))
+        self._held[object_id] = actor
+        self._change()
+        self._emit("grasp_acknowledged", actor=actor, object_id=object_id,
+                   native_object_id=self._native_ids[object_id])
+
+    def finish_transport(self, transport_id, succeeded=True, *, actual_location=None,
+                         native_evidence=None, evidence=None):
+        e = native_evidence if native_evidence is not None else evidence
+        transfer = self.pending_transports[transport_id]
+        key, actor = transfer.object_id, transfer.actor
+        self._native(key, e)
+        _proof(e, {"actor": actor}, ("observed",))
+        if not succeeded:
+            _need(actual_location is None or isinstance(actual_location, str) and actual_location, "Observed failed location required")
+            _need("held_by" in e and e["held_by"] in (None, actor), "Failure holder must be explicitly observed")
+            self._held[key] = e.get("held_by")
+            self.locations[key] = actual_location if actual_location is not None else ("held_" + actor if self._held[key] else None)
+        else:
+            _need(actual_location in (None, transfer.destination), "ACK destination disagrees with current location")
+            _need(self._held[key] == actor, "Native grasp ACK required before successful transport")
+            _proof(e, {"destination": transfer.destination}, ("arrived",))
+            if transfer.source in ("fridge", "storage", "cupboard"):
+                _proof(e, {}, ("source_container_closed",))
+            retained_work_grasp = (actor == "human" and transfer.destination in ("sink", "chopping_board")
+                                   and e.get("human_holds") is True)
+            if retained_work_grasp:
+                _proof(e, {}, ("work_location_verified",))
+            else:
+                _proof(e, {}, ("released", "supported"))
+            if transfer.destination == "pot":
+                _proof(e, {"pot_id": self.config.meal_container,
+                           "pot_native_object_id": self._native_ids[self.config.meal_container]}, ("added_to_pot_verified",))
+            if not retained_work_grasp:
+                self._held[key] = None
+            if transfer.destination == "pot":
+                self.added.add(key)
+            self.locations[key] = transfer.destination
+            if key == self.config.meal_container:
+                self.meal_served = True
+            if actor == "human" and key in self.config.table_settings:
+                self._last_human_kind = "TRANSPORT_UNCLAIMED_SETTING"
+            elif actor == "human" and transfer.destination == "pot":
+                self._last_human_kind = "ADD_PREPARED"
+        del self.pending_transports[transport_id]
+        self._claims[key] = None
+        self._change()
+        self._emit("transport_finished", **asdict(transfer), succeeded=bool(succeeded), actual_location=self.locations[key])
+        self._validate_active_work()
+
+    def claim_container(self, container, actor):
+        _need(container in ("fridge", "storage", "cupboard") and actor in ("robot", "human"), "Known source container/actor required")
+        container = "storage" if container == "cupboard" else container
+        if container in self._containers:
+            return False
+        self._containers[container] = actor
+        self._change()
+        return True
+
+    def release_container(self, container, actor, native_evidence):
+        key = "storage" if container == "cupboard" else container
+        _need(self._containers.get(key) == actor, "Matching source-container claim required")
+        _proof(native_evidence, {"container": container, "actor": actor}, ("closed_verified",))
+        del self._containers[key]
+        self._change()
+
+    def _pot_complete(self):
+        return all(k in self.washed and k in self.chopped and k in self.added
+                   and self.locations[k] == "pot" and not self._busy_object(k) for k in self.config.ingredients)
+
+    def enabled_human_actions(self):
+        """Runner-only feasible work, never an oracle model action menu."""
+        if self._busy_actor("human"):
+            return []
+        held = next((k for k, owner in self._held.items() if owner == "human"), None)
+        actions = []
+        for key in self.config.ingredients:
+            if self._busy_object(key) or self._held[key] not in (None, "human") or held not in (None, key) or key in self.added:
+                continue
+            location = self.locations[key]
+            if location is None or location == "fridge":
+                continue
+            if key in self.washed and key in self.chopped:
+                kind, destination = "ADD_PREPARED", "pot"
+            elif key in self.washed:
+                kind, destination = "CHOP_WASHED", "chopping_board"
+            else:
+                kind, destination = "WASH_AVAILABLE", "sink"
+            if location in ("input_counter", "sink", "chopping_board", "held_human"):
+                actions.append(dict(kind=kind, object_id=key, destination=destination))
+        for key in self.config.table_settings:
+            if (not self._busy_object(key) and self.locations[key] not in (None, "dining_table")
+                    and self._held[key] in (None, "human") and held in (None, key)):
+                actions.append(dict(kind="TRANSPORT_UNCLAIMED_SETTING", object_id=key, destination="dining_table"))
+        return actions
+
+    def private_next_step(self):
+        """Pure private priority selection; no reservation, work or log effect."""
+        actions = self.enabled_human_actions()
+        if not actions:
+            return {"kind": "Wait", "reason": "human_busy" if self._busy_actor("human") else "no_available_useful_work"}
+        priority, ingredients = PRIVATE_POLICIES[self._policy]
+        priority = list(priority)
+        if self._policy == "private_dinner_priority_03":
+            setting = "TRANSPORT_UNCLAIMED_SETTING"
+            middle = ["CHOP_WASHED", "WASH_AVAILABLE", setting] if self._last_human_kind == setting else [setting, "CHOP_WASHED", "WASH_AVAILABLE"]
+            priority = ["ADD_PREPARED"] + middle
+        ingredients = list(ingredients) + [k for k in self.config.ingredients if k not in ingredients]
+        settings = list(self.config.table_settings)
+        if self._policy == "private_dinner_priority_03":
+            preferred = ["spoon_1", "plate_2", "bread_side", "napkin_1", "plate_1", "spoon_2", "napkin_2"]
+            settings = [k for k in preferred if k in settings] + [k for k in settings if k not in preferred]
+        order = ingredients + settings
+        return dict(min(actions, key=lambda a: (priority.index(a["kind"]), order.index(a["object_id"]))))
+
+    def _start_work(self, kind, key):
+        station = "sink" if kind == "wash" else "chopping_board"
+        _need(self.locations[key] == station and self._held[key] in (None, "human") and not self._busy_object(key), "Work item unavailable at its station")
+        self._claims[key] = {"actor": "human", "kind": kind}
+        if kind == "wash":
+            self.washing_object, self.wash_elapsed_seconds = key, 0.0
+        else:
+            self.chopping_object, self.chop_elapsed_seconds = key, 0.0
+        self._work_observation, self._ready_emitted = None, False
+        self._change()
+        self._emit(kind + "_started", actor="human", object_id=key,
+                   duration_seconds=self.config.wash_seconds if kind == "wash" else self.config.chop_seconds,
+                   visual="two_hand_sink_work_pose" if kind == "wash" else "left_food_right_knife_static_pose")
+
+    def _settle(self):
+        self._validate_active_work()
+        if not self.meal_ready and not self.cooking and self._pot_complete() and self.locations[self.config.meal_container] == "pot":
+            self.cooking, self.cook_elapsed_seconds = True, 0.0
+            self._change()
+            self._emit("cooking_started", duration_seconds=self.config.cook_seconds)
+        if not self._auto_human or self._busy_actor("human"):
+            return
+        choice = self.private_next_step()
+        if choice["kind"] == "Wait":
+            return
+        key, destination = choice["object_id"], choice["destination"]
+        self._last_choice = choice["kind"]
+        if choice["kind"] in ("WASH_AVAILABLE", "CHOP_WASHED") and self.locations[key] == destination:
+            self._start_work("wash" if choice["kind"] == "WASH_AVAILABLE" else "chop", key)
+        else:
+            self.start_transport("human", key, destination)
+
+    def _active_work(self):
+        if self.washing_object is not None:
+            return "wash", self.washing_object, "sink", self.wash_elapsed_seconds, self.config.wash_seconds
+        if self.chopping_object is not None:
+            return "chop", self.chopping_object, "chopping_board", self.chop_elapsed_seconds, self.config.chop_seconds
+        return None
+
+    def observe_work(self, native_evidence):
+        work = self._active_work()
+        _need(work is not None, "No active human work to observe")
+        self._native(work[1], native_evidence)
+        _proof(native_evidence, {"actor": "human", "station": work[2]})
+        self._work_observation = deepcopy(native_evidence)
+
+    def observe_cooking(self, native_evidence):
+        _need(self.cooking, "No active cooking process")
+        _need(self._native_ids is not None, "Bind actual native IDs first")
+        _proof(native_evidence, {"pot_id": self.config.meal_container,
+                               "native_object_id": self._native_ids[self.config.meal_container]})
+        self._cook_observation = deepcopy(native_evidence)
+
+    @property
+    def work_ready(self):
+        work = self._active_work()
+        if work is None or work[3] + 1e-9 < work[4]:
+            return None
+        return dict(kind=work[0], object_id=work[1], station=work[2], elapsed_seconds=work[3], duration_seconds=work[4])
+
+    def finish_work(self, native_evidence):
+        work = self._active_work()
+        _need(self.work_ready is not None, "Observed work duration not reached")
+        kind, key, station, _, _ = work
+        self._native(key, native_evidence)
+        _proof(native_evidence, {"kind": kind, "actor": "human", "station": station},
+               ("pose_valid", "work_motion_verified", "human_released", "supported", "at_station"))
+        _need(self._held[key] == "human", "Human grasp evidence required for completed work")
+        if kind == "wash":
+            _proof(native_evidence, {}, ("native_clean_state",))
+            self.washed.add(key)
+            self.washing_object, self.wash_elapsed_seconds = None, 0.0
+        else:
+            self.chopped.add(key)
+            self.chopping_object, self.chop_elapsed_seconds = None, 0.0
+        self._held[key], self._claims[key] = None, None
+        self._work_observation, self._ready_emitted = None, False
+        self._last_human_kind = "WASH_AVAILABLE" if kind == "wash" else "CHOP_WASHED"
+        self._change()
+        self._emit(kind + "_finished", actor="human", object_id=key)
+
+    def _validate_active_work(self):
+        work = self._active_work()
+        if work and self.locations[work[1]] != work[2]:
+            kind, key = work[:2]
+            self._claims[key] = None
+            self.washing_object = self.chopping_object = None
+            self.wash_elapsed_seconds = self.chop_elapsed_seconds = 0.0
+            self._work_observation, self._ready_emitted = None, False
+            self._change()
+            self._emit(kind + "_cancelled", actor="human", object_id=key, reason="work_station_changed")
+        if (self.cooking or self.meal_ready) and not self._pot_complete():
+            self.cooking = self.meal_ready = self.meal_served = False
+            self.cook_elapsed_seconds = 0.0
+            self._cook_observation = None
+            self._change()
+            self._emit("cooking_cancelled", reason="prepared_ingredient_membership_changed")
+
+    def tick(self, dt_seconds, evidence=None):
+        dt = _seconds(dt_seconds, zero=True)
+        self._settle()
+        if evidence is not None:
+            _need(isinstance(evidence, dict) and set(evidence) <= {"work", "cooking"}, "tick evidence uses work/cooking packets")
+            if "work" in evidence:
+                self.observe_work(evidence["work"])
+            if "cooking" in evidence:
+                self.observe_cooking(evidence["cooking"])
+        if dt == 0:
+            return
+        self.time_seconds += dt
+        self._change()
+        work = self._active_work()
+        if work:
+            e = self._work_observation
+            valid = (isinstance(e, dict) and self._held[work[1]] == "human"
+                     and all(e.get(k) is True for k in ("pose_valid", "at_station", "human_holds", "same_id_verified")))
+            if valid:
+                if work[0] == "wash":
+                    self.wash_elapsed_seconds = min(work[4], work[3] + dt)
+                else:
+                    self.chop_elapsed_seconds = min(work[4], work[3] + dt)
+            else:
+                if work[0] == "wash":
+                    self.wash_elapsed_seconds = 0.0
+                else:
+                    self.chop_elapsed_seconds = 0.0
+                self._ready_emitted = False
+                self._emit("work_blocked", kind=work[0], object_id=work[1], reason="fresh_native_work_pose_or_ownership_evidence_missing_or_invalid")
+            self._work_observation = None
+            if self.work_ready and not self._ready_emitted:
+                self._ready_emitted = True
+                self._emit(work[0] + "_ready", actor="human", object_id=work[1])
+        if self.cooking:
+            e = self._cook_observation
+            if e and all(e.get(k) is True for k in ("on_stove", "ingredients_retained")) and self._pot_complete():
+                self.cook_elapsed_seconds = min(self.config.cook_seconds, self.cook_elapsed_seconds + dt)
+                if self.cook_elapsed_seconds + 1e-9 >= self.config.cook_seconds:
+                    self.cooking, self.meal_ready = False, True
+                    self._emit("meal_ready", object_id=self.config.meal_container, ingredients=list(self.config.ingredients))
+            else:
+                self.cook_elapsed_seconds = 0.0
+                self._emit("cooking_blocked", reason="fresh_native_pot_stove_or_contents_evidence_missing_or_invalid")
+            self._cook_observation = None
+
+    def robot_tasks(self):
+        """Runner-only current opportunities, not a masked model action menu."""
+        if self._busy_actor("robot"):
+            return []
+        held = next((k for k, owner in self._held.items() if owner == "robot"), None)
+        result = []
+        for key in self.config.ingredients:
+            if not self._busy_object(key) and key not in self.added and held in (None, key) and self._held[key] in (None, "robot"):
+                if self.locations[key] == "fridge" or self._held[key] == "robot":
+                    result.append(dict(verb="transport", actor="robot", object_id=key, destination="input_counter"))
+        for key in self.config.table_settings:
+            if not self._busy_object(key) and self.locations[key] not in (None, "dining_table") and held in (None, key) and self._held[key] in (None, "robot"):
+                result.append(dict(verb="transport", actor="robot", object_id=key, destination="dining_table"))
+        key = self.config.meal_container
+        if self.meal_ready and not self.meal_served and not self._busy_object(key) and held in (None, key) and self._held[key] in (None, "robot"):
+            result.append(dict(verb="transport", actor="robot", object_id=key, destination="dining_table"))
+        return result
+
+    @property
+    def semantic_complete(self):
+        return (self._pot_complete() and self.meal_ready and self.meal_served
+                and all(self.locations[k] == "dining_table" for k in (*self.config.table_settings, self.config.meal_container))
+                and not self.pending_transports and self._active_work() is None
+                and not any(self._claims.values()) and not any(self._held.values()) and not self._containers)
+
+    def observe_terminal(self, native_evidence):
+        """Accept a current adapter audit; returns false for unmet native goals."""
+        _need(isinstance(native_evidence, dict) and self._native_ids is not None, "Current native terminal audit required")
+        e = deepcopy(native_evidence)
+        targets = set((*self.config.table_settings, self.config.meal_container))
+        supports, unheld = e.get("dining_support", {}), e.get("dining_unheld", {})
+        native_ids, closed, hands = e.get("native_object_ids"), e.get("containers_closed"), e.get("hands_free")
+        exact_ingredients = lambda values: isinstance(values, (list, tuple)) and len(values) == len(set(values)) == len(self.config.ingredients) and set(values) == set(self.config.ingredients)
+        valid = (e.get("observed") is True and isinstance(native_ids, dict)
+                 and native_ids == self._native_ids and all(type(v) is int for v in native_ids.values())
+                 and isinstance(supports, dict) and set(supports) == targets and all(v is True for v in supports.values())
+                 and isinstance(unheld, dict) and set(unheld) == targets and all(v is True for v in unheld.values())
+                 and exact_ingredients(e.get("washed_ids")) and exact_ingredients(e.get("added_ids"))
+                 and isinstance(closed, dict) and set(closed) == {"fridge", "storage"} and all(v is True for v in closed.values())
+                 and isinstance(hands, dict) and set(hands) == {"robot", "human"} and all(v is True for v in hands.values())
+                 and all(e.get(k) is True for k in ("same_pot_id_verified", "pot_carried_by_robot", "native_jobs_empty", "container_claims_empty")))
+        self._terminal = {"revision": self._revision, "valid": bool(valid), "evidence": e}
+        return self.success
+
+    @property
+    def success(self):
+        return bool(self.semantic_complete and self._terminal and self._terminal["revision"] == self._revision and self._terminal["valid"])
+
+    def observe_wait(self, dt_seconds, reason, native_evidence):
+        dt = _seconds(dt_seconds)
+        _proof(native_evidence, {"actor": "human"}, ("idle_observed",))
+        self._emit("human_wait_observed", duration_seconds=dt, reason=str(reason))
+
+    def snapshot(self):
+        return dict(runner_only=True, time_seconds=self.time_seconds, locations=dict(self.locations),
+            washed=sorted(self.washed), chopped=sorted(self.chopped), added=sorted(self.added),
+            washing_object=self.washing_object, wash_elapsed_seconds=self.wash_elapsed_seconds,
+            chopping_object=self.chopping_object, chop_elapsed_seconds=self.chop_elapsed_seconds,
+            cooking=self.cooking, cook_elapsed_seconds=self.cook_elapsed_seconds, meal_ready=self.meal_ready,
+            meal_served=self.meal_served, pending_transports=[asdict(t) for t in self.pending_transports.values()],
+            robot_tasks=self.robot_tasks(), work_ready=self.work_ready, semantic_complete=self.semantic_complete, success=self.success)
+
+    def private_audit_log(self):
+        return dict(selected_private_policy=self._policy, events=deepcopy(self._events),
+                    claims=deepcopy(self._claims), held_by=dict(self._held), terminal=deepcopy(self._terminal))

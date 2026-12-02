@@ -1,0 +1,34 @@
+{
+  "schema": "dinner_v8_native_portion_stance_calibration_v1",
+  "stances": {
+    "soup_bowl_1": [
+      -11.678415298461914,
+      0.177588552236557,
+      -1.0055564641952515
+    ],
+    "soup_bowl_2": [
+      -11.718332290649414,
+      0.177588552236557,
+      -1.0073708295822144
+    ]
+  },
+  "pot_world_position": [
+    -11.40459156036377,
+    1.01259183883667,
+    -0.35466063022613525
+  ],
+  "bowl_world_positions": {
+    "soup_bowl_1": [
+      -12.044591903686523,
+      0.906039834022522,
+      -0.5246606469154358
+    ],
+    "soup_bowl_2": [
+      -12.044591903686523,
+      0.906039834022522,
+      -0.1846606284379959
+    ]
+  },
+  "source": "bounded actual native stance/wrist/trajectory probe",
+  "full_reference_must_walk": true
+}

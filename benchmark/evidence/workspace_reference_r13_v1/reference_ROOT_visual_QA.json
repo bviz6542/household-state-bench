@@ -1,0 +1,21 @@
+{
+  "status": "ROOT_REFERENCE_VISUAL_QA_PASS",
+  "reference_case_id": "workspace_reference_r13",
+  "video_sha256": "8fdedf0d96599f8c348ffb0d9efbd025f27e4f1c305dbafc917d809fe84a1a6c",
+  "archive_sha256": "d2ede23a44e8b117650f17a90227c37bf03883d47adf5e595ab5aedcb4bd8c7a",
+  "PC_integrity_receipt_sha256": "775d8a4016ed73474a697d3b07cbb2cf55026de78f416e959770ac2dc54dc812",
+  "full_CPU_decoded_frames": 2021,
+  "visual_scope": "ROOT inspected5actualhumanworkmidpoints and finalcomposedframe; fullmovieCPUdecoded, noteveryframehumanwatched",
+  "observed": [
+    "Five actual work stages show facing human, hands and their device; authored standing motion",
+    "Current final4objects released/5ACKs/bothhandsfree backed by raw and source-consistency check",
+    "Original whole-world bird plus two externaltrackingviews, overlay clearlyviewer-only"
+  ],
+  "limitations": [
+    "Lamp arms partly obstruct some human/desk samples; real occlusion retained",
+    "Whole-house bird identity labels cluster at newdesk; idle tracking hasforegroundTV; no perfectrecognition claim",
+    "Authored kinematic work, no electrical/OS execution, contact-force proof or optimalGT claim"
+  ],
+  "independent_reviewer": false,
+  "training_steps": 0
+}

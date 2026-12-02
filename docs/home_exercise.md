@@ -1,15 +1,68 @@
 # Home exercise reference — 바벨 운동과 다음 기구 준비
 
+## 과제 한눈에 보기
+
+**목적:** 사람이 집에서 바벨3회·블록 스트레칭·수건 닦기를 마치고,
+사용한 기구와 수건까지 정리한다. 로봇은 사람이 운동하는 동안 필요한
+물건을 준비하고, 사용이 끝난 물건을 회수할 수 있다.
+
+| 구간 | 사람이 실제로 하는 일 | 로봇이 선택할 수 있는 도움 |
+|---|---|---|
+| 바벨 운동 | 양손으로 같은 바벨을 들고 내리는3회 동작 | 매트 쪽에 블록 또는 수건을 가져오기, 기다리기 |
+| 다음 동작으로 이동 | 바벨을 해제하고 운동 구역에서 걸어 나오기 | 실제 해제·퇴장을 확인한 뒤 바벨 회수 |
+| 블록 스트레칭 | 블록 앞까지 이동·회전하고 손을 짚어4초간 움직이기 | 아직 필요한 물건 준비, 사용이 끝난 물건 회수 |
+| 수건 사용 | 수건 앞으로 이동해 집고, 얼굴 쪽으로 올려4초간 닦은 뒤 내려놓기 | 수건을 사용하는 중에는 가져가지 않고 다른 정리 수행 |
+| 종료 정리 | 마지막 동작을 마치고 빈손으로 있기 | 바벨·블록은 기구 구역, 사용 수건은 별도 정리 구역으로 회수 |
+
+바벨을 잠시 바닥에 댄 상태는 반납 허용 신호가 아니다. 사람의 최종
+해제와 실제 퇴장이 모두 필요하다. 블록·수건의 비공개 선호 순서는
+`block_first`, `towel_first`, `available_first` 세 가지이며, 필요한 물건이
+오지 않았을 때 사람이 직접 가져올 수도 있다. 이 변형들의 실제 검증
+범위는 완료된 실행 증거와 별도로 표시한다.
+
+처음에는 바벨이 운동 바닥에, 펼친 매트가 옆 준비 구역에 놓인다.
+블록은 기구 보관 구역, 수건은 깨끗한 수건 구역에서 시작한다. 현재
+정리 목적지는 선언된 바닥 구역이며 세탁통 내부나 수납장 개폐를
+시뮬레이션하는 과제가 아니다. 정확한 위치는 동결된 layout JSON에 있다.
+
+성공은 사람의 세 작업 완료, 현재 물체별 정리 위치·받침 확인, 양손
+해제와 남은 작업/소유권이 없는 상태를 함께 검사한다. 로봇이 취할 수
+있는 유효한 순서는 여러 가지다. 참조 시연은 그중 한 방법이며 유일한
+정답이나 최적 정책이 아니다. 모델에는 같은 순간의 bird/human/robot
+영상3장과 공개 목표·전체 행동 문법·자기 행동 피드백만 전달하고,
+사람의 다음 작업 순서와 참조 정답은 전달하지 않는다.
+
 This task keeps the previously approved **2.2m barbell** and its original
 505-frame,30fps,16.8-second,three-repetition positional reference. It is authored
 kinematic animation, not captured mocap. Native retargeting preserves that time
 axis and measured body/hand/foot deviations on the actual humanoid; it does not
 copy21XYZ markers into native quaternion slots or resize anatomy/equipment.
 
-The implemented CPU contract and explicit native driver are new. **No exercise
-native layout, six-pose prerequisite, grasp, transport, complete reference or
-video has yet passed.** `native_ready` remains false. CPU tests and successful
-references from other tasks do not supply that missing evidence.
+**R28의 전체 참조 시연이 완료됐다.** 사람의 세 작업과 로봇의 두 공급·세 회수,
+현재 정리 위치·받침·빈손·남은 작업 없음까지 통과했다. 원본은 56.4초,
+564프레임이며 전체 디코딩·원시 정합성과 주요 화면을 ROOT가 확인했다.
+[완료 증거와 원본 영상 위치](exercise_reference_r28.md)를 참조한다.
+이후 [v6 사람 직접 공급 점검](exercise_human_supply_repairs_v4_v6.md)은 원래 초기
+배치에서 블록 집기·운반·지지 해제까지 통과했다. 이를 사용한 [Qwen27B v6 파일럿](exercise_qwen_low_source_v6.md)은
+실행기 오류 없이 48회 선택 예산으로 끝났지만, 사람의 세 운동 뒤 기구 세 개의 정리가
+남아 현재 과제는 미완료였다. 로봇은 수건을 한 번 공급했고 정리 명령은 선택하지 않았다.
+[과거 17응답 파일럿](exercise_qwen_pilot_v2.md)의 source reach 중단과
+[이전 실패 진단](exercise_source_pickup_repairs.md)은 별도의 unscored 개발 기록으로 보존한다.
+나머지 인간 선호 변형과 모든 합법적 동작 분기는 미검증이므로 global `native_ready`는
+여전히 false다. R28 참조와 v6 한 사례를 일반 성공률이나 같은 seed의 효율 비교로 해석하지 않으며,
+합법적 인간 직접 운반을 숨기거나 금지하지 않는다.
+
+The current root-operated entry point and measured ground/frame corrections are
+documented in [exercise_reference_v2.md](exercise_reference_v2.md). Older launch
+interfaces below are retained as development history.
+
+The current prospective v1.1 motion contract retains the original bar path/time,
+actual same-ID hand alignment and foot/support checks. Torso targets use native
+adjacent landmark lengths; hip-to-head direction is checked within 45 degrees.
+Absolute torso-marker offsets are recorded as diagnostics. Earlier failures stay
+failed under their original 0.18m marker contract. R19/R20 executed the V18
+contract; those historical partial executions remain partial. The later R28
+complete-reference evidence is linked above and does not relabel earlier failures.
 
 ## Intended flow
 

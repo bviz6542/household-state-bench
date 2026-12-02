@@ -1,0 +1,166 @@
+{
+  "schema": "dinner_preparation_v8_motion_bindings_v1",
+  "scenario_id": "dinner_preparation_v8",
+  "status": "ONE_POLICY03_NATIVE_REFERENCE_VERIFIED_JSON_6_OF_6",
+  "bindings": [
+    {
+      "work": "WASH",
+      "source": "vendor/prototypes/dinner_preparation_v3/source/partnr_bridge/dinner_visuals_v2.py",
+      "symbols": [
+        "set_two_hand_wash_pose"
+      ]
+    },
+    {
+      "work": "CHOP",
+      "source": "src/household_state_bench/dinner_cooking_motion_v6.py",
+      "symbols": [
+        "set_gripped_chop_pose"
+      ]
+    },
+    {
+      "work": "STIR_AFTER_ADD_AND_FINAL_COOK",
+      "source": "src/household_state_bench/dinner_stir_motion_v7.py",
+      "symbols": [
+        "set_immersed_ladle_stir_pose"
+      ],
+      "per_add_intervals": 5,
+      "per_add_seconds": 4.0,
+      "distinct_final_cook_seconds": 25.0
+    },
+    {
+      "work": "PORTION_SOUP",
+      "source": "src/household_state_bench/dinner_portion_motion_v8.py",
+      "symbols": [
+        "set_ladle_portion_pose"
+      ],
+      "scoops_per_bowl": 2,
+      "seconds_per_scoop": 6.0,
+      "bowl_count": 2,
+      "actual_grasp_dip_and_bowl_target_pour_required": true,
+      "fill_updates_only_on_new_verified_pour": true,
+      "calibrated_motion_keyframe_count": 37,
+      "strict_actual_candidate_cycles_on_existing_bowls": true,
+      "full_run_walks_to_calibrated_navmesh_stances": true,
+      "full_run_initial_rest_used": false,
+      "actual_qualified_seconds_per_bowl": 12.0,
+      "actual_dips_per_bowl": 2,
+      "actual_pours_per_bowl": 2,
+      "calibration_scope": "Successful setup probe05; no initial-rest pose credited as portioning in full run01."
+    },
+    {
+      "work": "BOWL_AND_LIQUID_VISUALS",
+      "source": "src/household_state_bench/dinner_bowls_v8.py",
+      "symbols": [
+        "SoupBowlVisuals",
+        "write_soup_bowl_assets"
+      ],
+      "fill_stages": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "native_bowl_and_all_insert_ids_stable": true,
+      "visual_fill_is_not_task_ack": true
+    },
+    {
+      "work": "HUMAN_AND_ROBOT_WALK",
+      "source": "src/household_state_bench/dinner_locomotion_v7.py",
+      "symbols": [
+        "NativeDinnerLocomotion"
+      ],
+      "actors": [
+        "human",
+        "robot"
+      ],
+      "dynamic_balance_or_contact": false
+    },
+    {
+      "work": "SHARED_DELIVERY_AND_CLEANUP",
+      "source": "src/household_state_bench/native_dinner_reference.py",
+      "allowed_actors": [
+        "human",
+        "robot"
+      ],
+      "no_fixed_owner": true,
+      "observed_run01_transports": {
+        "bowl_deliveries": [
+          {
+            "object_id": "soup_bowl_1",
+            "native_id": 394,
+            "actor": "robot",
+            "release_native_seconds": 263.1,
+            "destination": "dining_table"
+          },
+          {
+            "object_id": "soup_bowl_2",
+            "native_id": 398,
+            "actor": "human",
+            "release_native_seconds": 272.5,
+            "destination": "dining_table"
+          }
+        ],
+        "tool_cleanups": [
+          {
+            "object_id": "cutting_board",
+            "native_id": 395,
+            "actor": "robot",
+            "release_native_seconds": 245.9,
+            "destination": "sink"
+          },
+          {
+            "object_id": "kitchen_knife",
+            "native_id": 392,
+            "actor": "robot",
+            "release_native_seconds": 250.1,
+            "destination": "sink"
+          }
+        ],
+        "assignments_are_observations_not_fixed_permissions": true
+      }
+    }
+  ],
+  "native_pose_or_execution_validated": true,
+  "three_view_readability_validated": false,
+  "new_version_motion_registered": true,
+  "physical_contact_validated": false,
+  "native_runs": 6,
+  "model_runs": 0,
+  "evidence": [
+    "docs/evidence/dinner_v8_reference_run01/actual",
+    "docs/dinner_v8_reference.md"
+  ],
+  "operator_detail_raw_sources_separate": true,
+  "public_video_operator_detail_inset": false,
+  "native_setup_attempt_count": 5,
+  "successful_setup_attempt_count": 1,
+  "failed_setup_attempt_count": 4,
+  "native_reference_runs": 1,
+  "successful_native_reference_runs": 1,
+  "failed_native_reference_runs": 0,
+  "engineering_attempt_count": 6,
+  "independent_json_audit": {
+    "status": "PASS",
+    "passed": 6,
+    "total": 6,
+    "scope": "ONE_POLICY03_V8_SCRIPTED_REFERENCE_JSON_ONLY",
+    "evidence_directory": "docs/evidence/dinner_v8_reference_run01/actual",
+    "publication_status": "ACTUAL_EVIDENCE_PRESERVED"
+  },
+  "video_decode": {
+    "status": "PASS",
+    "decoded_frames": 2757,
+    "exit_code": 0,
+    "stderr": "",
+    "scope": "Actual whole-video CPU decode; no frame skipped."
+  },
+  "scope": "One full authored-policy03 scripted native reference after five engineering setup attempts; setup failures and separate setup calibration are not extra strategies or model trials.",
+  "transport_clearance_visual_review": {
+    "status": "KNOWN_VISIBLE_OVERLAP_NOT_PASS",
+    "seconds": [
+      245,
+      253,
+      272
+    ],
+    "scope": "Root and separate assistant inspected actual sampled frames; whole-body human/Spot separation remains unresolved."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "dinner_preparation_v5_asset_manifest_v1",
+  "scenario_id": "dinner_preparation_v5",
+  "status": "GENERATED_PAYLOADS_AND_ONE_NATIVE_REFERENCE",
+  "reused_external_template_receipt": "../dinner_preparation_v4/external_asset_manifest.json",
+  "reused_external_templates": [
+    "tomato",
+    "potato",
+    "bread",
+    "plate",
+    "spoon"
+  ],
+  "original_project_foods": [
+    {
+      "id": "carrot",
+      "template_key": "procedural_carrot_v5",
+      "source_module": "src/household_state_bench/dinner_recipe_v5.py",
+      "generator_symbol": "create_v5_extra_ingredients",
+      "render_dimensions_m": [
+        0.17369374092217926,
+        0.04528429673263144,
+        0.04649948258724412
+      ],
+      "collision_dimensions_m": [
+        0.13,
+        0.042,
+        0.042
+      ],
+      "mass_kg": 0.08,
+      "terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
+      "external_mesh_used": false,
+      "native_scale_grasp_support_validated": false,
+      "collision_margin_m": 0.002,
+      "prepared_payload_directory": "assets/payloads/dinner_preparation_v5/files/extra_ingredients",
+      "native_loaded_and_transported_in_one_reference": true
+    },
+    {
+      "id": "onion",
+      "template_key": "procedural_onion_v5",
+      "source_module": "src/household_state_bench/dinner_recipe_v5.py",
+      "generator_symbol": "create_v5_extra_ingredients",
+      "render_dimensions_m": [
+        0.072,
+        0.08715392368238838,
+        0.07
+      ],
+      "collision_dimensions_m": [
+        0.072,
+        0.069,
+        0.07
+      ],
+      "mass_kg": 0.14,
+      "terms": "Original project-generated geometry; repository LICENSE.md applies (private research collaboration, no repository-wide open-source grant).",
+      "external_mesh_used": false,
+      "native_scale_grasp_support_validated": false,
+      "collision_margin_m": 0.002,
+      "prepared_payload_directory": "assets/payloads/dinner_preparation_v5/files/extra_ingredients",
+      "native_loaded_and_transported_in_one_reference": true
+    }
+  ],
+  "supporting_procedural_props": [
+    "open pot and soup/steam cues",
+    "cutting board",
+    "knife",
+    "napkins",
+    "ladle"
+  ],
+  "inventory": {
+    "goal_task_instances": 13,
+    "goal_ingredient_instances": 5,
+    "goal_dining_instances": 8,
+    "supporting_work_props_excluded_from_goal_count": [
+      "cutting_board",
+      "kitchen_knife",
+      "ladle"
+    ],
+    "generated_new_food_asset_files": 10,
+    "generated_receipts_separate": true
+  },
+  "native_generated_asset_receipt": "Each fresh run stores visual_assets/.../manifest.json and native_objects.json from the generator; actual directory bound by runner.",
+  "no_new_redistribution_of_external_meshes": true,
+  "native_layout_validated": true,
+  "v5_source_template_collision_margin_m": 0.002,
+  "native_layout_scope": "Five initial ingredients contained and pairwise conservative-AABB-separated in one reference; no global trajectory/contact clearance certification.",
+  "prepared_payload_root": "assets/payloads/dinner_preparation_v5/files",
+  "original_source_receipt": "assets/sources/dinner_preparation_v5/original_geometry.json"
+}

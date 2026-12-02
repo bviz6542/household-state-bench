@@ -1,0 +1,39 @@
+{
+  "kind": "workspace_paused_carry_gait_prerequisite_v15",
+  "seed": 106031005,
+  "scope": "One saved original human gait start/goal plus held-arm constraint, paused FK curve validation only. No actualheldobject, world/controller replay, transport or task outcome claim.",
+  "status": "SINGLE_CARRY_GAIT_PATH_PASS",
+  "new_fit_passed": true,
+  "owned_environment_closed": true,
+  "model_calls": 0,
+  "native_steps": 0,
+  "comparisons": [],
+  "new_steps": 45,
+  "old_steps": 30,
+  "old_original_curve_maxima": {
+    "root_translation": 0.003758257432937918,
+    "root_rotation": 0.005433552932489409,
+    "joint_rotation": 0.09695271145019883,
+    "EE": 0.11912612352612094,
+    "foot": 0.014565299127609543
+  },
+  "new_maxima": {
+    "root_translation": 0.0025058323286746512,
+    "root_rotation": 0.0036171842734400686,
+    "joint_rotation": 0.03979261886510524,
+    "EE": 0.03972740930439931,
+    "foot": 0.009710955530757792
+  },
+  "restored_start_errors": {
+    "F": 4.671166120573389e-09,
+    "B": 5.587935447692871e-09,
+    "O": 0.0,
+    "C": 0.0,
+    "q": 0.0
+  },
+  "restored_F_error": 1.1920928955078125e-07,
+  "restored_q_error": 0.0,
+  "task_success": false,
+  "clock": 0.0,
+  "projection_note": "Exact scalar/key projection of external original report; plannedstates retained in external54file archive."
+}

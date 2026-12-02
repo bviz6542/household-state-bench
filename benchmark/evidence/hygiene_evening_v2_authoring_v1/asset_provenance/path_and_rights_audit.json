@@ -1,0 +1,752 @@
+{
+  "status": "CPU_METADATA_PATH_PROVENANCE_CHECK_NOT_NATIVE_COMPATIBILITY",
+  "inventory": "assets/after_work_hygiene_v2.json",
+  "inventory_sha256": "d311364ef4033ff6f56c9837bf6eb042976a167429c874d14ebf18fe5dffceb1",
+  "generated_count": 13,
+  "reused_count": 11,
+  "payload_hashes": "Root byte-exact publication receipt reused; this evidence packaging did not regenerate/re-audit the assets. Native import/support/visibility remain unattempted.",
+  "entries": [
+    {
+      "id": "toothbrush",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/toothbrush/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "316f1452681fc7b5f169769ee65a09ed381ba969b18aa11c1bd249984422eab7",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/toothbrush/toothbrush.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "toothpaste",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/toothpaste/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "13c4052811df49bf24c209900efe1848f950563b8643436ce658e323a6ff9579",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/toothpaste/toothpaste.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "face_cleanser",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/face_cleanser/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "cfcc09361767525b5a5ec13bd03922643e68060c643d332d74bdc3b6d9dd812b",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/face_cleanser/face_cleanser.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "moisturizer",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/moisturizer/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "0c185659c74900eb3935c0fd5ca2e20ea038dbe7e4d08f3634f31806ff963a6a",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/moisturizer/moisturizer.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "brush_rest",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/brush_rest/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "36b6284bfd5128b68405660039df624984c047d4ab52ed0b4b278d9d2e2eb569",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/brush_rest/brush_rest.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "towel_receiver_fixture",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "7eac6434ed3a18438ca2cd85a53c1e351a2bf7b8735d7354e19d61ad05321e69",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/towel_receiver_fixture.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "basin_fixture",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/basin_fixture/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "970e39167653f645b0edf8b92fb1006e940056d6b0b2fe62d34c6e5409e46b3e",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/basin_fixture/basin_fixture.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "faucet_fixture",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/faucet_fixture/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "ce37600b3019272c9595fa4999a8e1a6b8cea86dc5458cf22c7e8aed925b4f30",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/faucet_fixture/faucet_fixture.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "mirror_fixture",
+      "kind": "reused_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v1/mirror_fixture/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "1025c634cd0d91ed9f4a536469e3dbf2b70d02a9930cc372d7e322238bfb2a70",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v1/mirror_fixture/mirror_fixture.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "face_towel",
+      "kind": "reused_assets",
+      "license": "CC-BY-4.0",
+      "source_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Hand_Towel_Blue_Medallion_16_x_27/1/Threshold_Hand_Towel_Blue_Medallion_16_x_27.zip",
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/family_travel_packing_v2/objects/hand_towel/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131",
+          "publication": "Existing repository payload, retained unchanged"
+        },
+        "object_config": {
+          "path": "assets/payloads/family_travel_packing_v2/objects/hand_towel/hand_towel.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+          "publication": "Existing repository payload, retained unchanged"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "rinse_cup",
+      "kind": "reused_assets",
+      "license": "See original asset-specific upstream terms; no relicensing by this repository",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "data/hri-household-state/assets/files/train_val/hssd/assets/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+          "exists_in_current_checkout": false,
+          "declared_sha256": "734c2b1c4952678e1d2a1f2c8517b66405fb8984704490637db256f77ededbfb",
+          "publication": "External upstream handoff; not redistributed"
+        },
+        "object_config": {
+          "path": "data/hri-household-state/assets/files/train_val/hssd/configs/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.object_config.json",
+          "exists_in_current_checkout": false,
+          "declared_sha256": "04ef569eeb6793839ccda4e9447fe8d53563baf5a5a1acda6c84edbbf68f7504",
+          "publication": "External upstream handoff; not redistributed"
+        }
+      },
+      "source_code": null,
+      "source_code_sha256": null,
+      "native_validated": false
+    },
+    {
+      "id": "shampoo",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/shampoo/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "4b1df989d1fb5f237e4beadbd05f9c4647c87203aafade01bb1e65a774d62b41",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/shampoo/shampoo.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "4288a377cfc24661cebf19e03439991780bcb55f5724fa8dcf32af0512af37a8",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/shampoo/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "9a033cb729eddb1cc62f3da7aa630d5cbe618e09c8161a68b4c96a75e5fcd1a0",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/shampoo/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "0193e556a78f8d01af0a9eb7712b4f171082b4031f811da7a97e1083789557f0",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "hairdryer",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/hairdryer/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "069179258faa980a890ad5b470e3c54d5912d10bebb17277d17594e02d804f02",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/hairdryer/hairdryer.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "068c6b04ab4177053b6945c06acbda38db8af6f9f82b61e431d9d00538ac5afa",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/hairdryer/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "1a1994d320da955668c23826bd7085fd7d79a9cea25ba9cccff352a624e6d93c",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/hairdryer/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "f921ffe22c4ce45a5879be3723e25c8375e3e520c04d2540cc979ec75aa6eccc",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "night_clothes_bundle",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_bundle/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "db6e080b0e95cb6cff0b6209e9f477810bfbaeb417a284c32e22860b36b139a0",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_bundle/night_clothes_bundle.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "4c139c9049b48af560579a4647e471558b2107f3bf4b99cda5a8057cabc85c94",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_bundle/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "350a964c9b39e457aef66f81936688a293dd07fb9abac7c9bbd8ecf4d44915ac",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_bundle/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "ffe0765c33201f38feeed9f2bad65db1cf028adcda4ac6a120bbab2797678ddf",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "night_clothes_torso_overlay",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_torso_overlay/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5d76535067bc2f384d888a8b8e1048cf2ef515f441cc34cdb8b1992bb251dc6e",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_torso_overlay/night_clothes_torso_overlay.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "ecfab75acffc227a18f294d9e11844084868deca265864fcf470b93a550bebe9",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_torso_overlay/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "7bd09a526ae7bcb16cbf88a587ed6669f70591278d3b3195b1f8545ff8bcac20",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_torso_overlay/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "6c9379af99acd3bb8469c3e71681283f629481e7fabc6093a64edc71ce2a7dfb",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "open_linen_shelf",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/open_linen_shelf/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "c92559762e6af55bcc02f57440b9697e787a98583e6f8767bf3b703834a308ec",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/open_linen_shelf/open_linen_shelf.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "4a6d856a3a2a630714c58f7f00223856976d33e968f4ec092e1cf82f139e9dfc",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/open_linen_shelf/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "48f2cab0b6fb95f40b5318eee7a4660cc269f1f9d7389fb7e88ea2ba9c5db734",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/open_linen_shelf/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "646c1425f783c9ea11d182a044fedd69e3b9a72a8020ca44875900b675fe6712",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "open_laundry_hamper",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/open_laundry_hamper/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "2375e8c207c88d351e6631aae0ea81ba90cdad09119e8090ef9434737f834607",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/open_laundry_hamper/open_laundry_hamper.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "a4710a39ecc177df5c5fcc6e3a053f1390752ce708d12926ec03a9448280beaa",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/open_laundry_hamper/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "0f26dcd7d80c4296653cfdb51a5e75d966592b23f4625dd1ec0c3b47464b51a2",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/open_laundry_hamper/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "5ed395411fc449604a83997800d752f7eaec00fad38423fa5eff2e983f105fae",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "dry_vanity_table",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/dry_vanity_table/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "8e4c29a65d4a5e0a3b6a0ce44eeab41c58787d4649fcf87a73bdf207080940d6",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/dry_vanity_table/dry_vanity_table.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "446e9e318cb497267873311943e4e52b9eae501b54308ad798bd6becfff849a7",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/dry_vanity_table/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "8ddc784b1d38ff27f13410b3d2ec070dee98193835904591df403c7c7a097468",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/dry_vanity_table/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "60d3ea46ad4c855d51cbaeeba9075a8d8f750a2705187bdb862ff06fdb16c678",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "night_clothes_left_upper_arm",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_upper_arm/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "ceb9b2baec9a28db2dd55c0701235a6fefa9b9ecc013c1707314ed98a77bd998",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_upper_arm/night_clothes_left_upper_arm.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "490a3d63da22d282ecd2489cd5db57df7e1bc861bc36e3fac80638ab1a086688",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_upper_arm/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "2b41902b921bd607544576d57ea3a982d092719c460c09f7194d6adf18f5626f",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_upper_arm/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "085ab18d94186f43cc4dbc6837a344b76d7f9a45625d0d9ccd349fc230e41791",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "night_clothes_left_thigh",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_thigh/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "d7636cca7afc768c8ac11525d8f863a2a058216e160b7853b007a1d837e71772",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_thigh/night_clothes_left_thigh.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "490a3d63da22d282ecd2489cd5db57df7e1bc861bc36e3fac80638ab1a086688",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_thigh/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "c3e9db372e7cb8a42d6084ccee5aa03bc6e5cbec9fe95a70d9bb8df9210d35e3",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_thigh/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "ee28e39ca36e02994fa86167e85d4ed013a9fc4f885d3db8504276c178f727c7",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "night_clothes_left_shin",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_shin/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "aefe4800b7c182b5e8d9ee8781df1c3a82e31740d37ff9fc24845778807f6acc",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_shin/night_clothes_left_shin.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "490a3d63da22d282ecd2489cd5db57df7e1bc861bc36e3fac80638ab1a086688",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_shin/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "0e6fd630f55ed77d09d644f75fa768179986c0015848142718ef4c4ef24f5232",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_left_shin/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "356c1ef79624bcb0320f3652cd2995b0158a499add8791462414e37fc91cdd33",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "night_clothes_right_upper_arm",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_upper_arm/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "ceb9b2baec9a28db2dd55c0701235a6fefa9b9ecc013c1707314ed98a77bd998",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_upper_arm/night_clothes_right_upper_arm.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "490a3d63da22d282ecd2489cd5db57df7e1bc861bc36e3fac80638ab1a086688",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_upper_arm/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "04436aad7966eb743112029a275d4ffb0b084b8539f2a8a687ea2713d95496ee",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_upper_arm/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "fbaa3ac1d05040b259278f52011aa1dd440bd94db137286b61967392c2f60176",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "night_clothes_right_thigh",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_thigh/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "d7636cca7afc768c8ac11525d8f863a2a058216e160b7853b007a1d837e71772",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_thigh/night_clothes_right_thigh.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "490a3d63da22d282ecd2489cd5db57df7e1bc861bc36e3fac80638ab1a086688",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_thigh/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "6d85565770b6e792532b7c777822594a7768d3fce70979a546f3a7a812064705",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_thigh/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "1e792a067a9602273063857efb6d5bb23a8dc1865dbae207474edcf5fc2ea0ec",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    },
+    {
+      "id": "night_clothes_right_shin",
+      "kind": "generated_assets",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "paths": {
+        "mesh": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_shin/mesh.glb",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "aefe4800b7c182b5e8d9ee8781df1c3a82e31740d37ff9fc24845778807f6acc",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "object_config": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_shin/night_clothes_right_shin.object_config.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "490a3d63da22d282ecd2489cd5db57df7e1bc861bc36e3fac80638ab1a086688",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "source_markers": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_shin/source_markers.json",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "85778581adfffef2685a244bee1314bc2fb2cc8b076ca8e9235d75ffcc73b7ae",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        },
+        "cpu_preview": {
+          "path": "assets/payloads/after_work_hygiene_v2/night_clothes_right_shin/preview.png",
+          "exists_in_current_checkout": true,
+          "declared_sha256": "ff517df27d389f090b1a73cc6fbb9256d5fd32168fa55c57f6316bda40b46a5b",
+          "publication": "Original small generated payload copied byte-exact into repository; no regeneration or native compatibility proof"
+        }
+      },
+      "source_code": "src/household_state_bench/hygiene_v2_assets.py",
+      "source_code_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "native_validated": false
+    }
+  ],
+  "rights_blocker": "rinse_cup comes from external upstream handoff with unresolved asset-specific redistribution terms; no license inherited from CC0 assets. External cup payload is not added.",
+  "external_generation_sources": {
+    "current_recipe": {
+      "path": "src/household_state_bench/hygiene_v2_assets.py",
+      "sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a"
+    },
+    "original_geometry_snapshot": {
+      "path": "asset_provenance/original_geometry_generator.py",
+      "sha256": "df4329cd964025123937adab461d5d179c11a9d77369f488dd8841070ca5d5e6",
+      "also_published_at": "assets/payloads/after_work_hygiene_v2/provenance/pre_marker_hygiene_v2_assets.py"
+    },
+    "marker_revision": {
+      "id": "shampoo_dispense_axis_v1",
+      "previous_inventory_sha256": "2a13b0c0b2302d8bcba3e35a15178b4f85b75a6332e4baaf69b434bf4c7a2217",
+      "previous_marker_path": "build/hygiene-v2/assets-final-r2/shampoo/source_markers.json",
+      "previous_marker_sha256": "5b15c737cdcb8aefb6cfd60918d2e431df94e78188725c4eedab23af7749326f",
+      "new_marker_path": "build/hygiene-v2/asset_marker_revision_v1/shampoo/source_markers.json",
+      "new_marker_sha256": "9a033cb729eddb1cc62f3da7aa630d5cbe618e09c8161a68b4c96a75e5fcd1a0",
+      "changed_source_field": "dispense_axis_tail_local_m",
+      "mesh_or_config_or_preview_rebuilt": false,
+      "current_recipe_source_sha256": "76a80ffc01fef963340f5901e4a319d15576f04edadec3bf4787af44627d772a",
+      "original_generation_source_sha256": "df4329cd964025123937adab461d5d179c11a9d77369f488dd8841070ca5d5e6"
+    }
+  },
+  "previous_inventory_sha256": "af3a90a8fa73309411207c75ba492c49671fabd5ab762a76e444265d564d1da3",
+  "current_payload_publication": {
+    "path": "assets/payloads/after_work_hygiene_v2",
+    "files": 54,
+    "bytes": 498195,
+    "generated_GLBS": 13,
+    "receipt": "payload_publication_v1.json",
+    "native_validated": false,
+    "historical_attempt_inventories_unchanged": "af3a90a8fa73309411207c75ba492c49671fabd5ab762a76e444265d564d1da3"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SOURCE_REVIEW_C1_C2_CLOSED_PENDING_ACTUAL_NATIVE_SENSOR",
+  "reviewer": "root_independent_from_author",
+  "source_sha256": "3bbd57613cc938342aa9eb3d7399274a3103236d402439f2895aaffc8dbb4d44",
+  "test_sha256": "70f8cfa72fb930b4eb2bcb205795f4c7a73aa13ce2d22bcaa2ae02c5e48d53a9",
+  "supersedes": "garment_capture_independent_review_v2.json",
+  "resolved_findings": [
+    "C1 callable node matrix",
+    "C2 actualbone nativeobjectID distinctfromlinkindex"
+  ],
+  "new_review_scope": [
+    "Actual unique link_object_ids inverse mapping readback; preparedboneID mismatch/ambiguity rejected",
+    "bone_link_id saved separately and actual bindingreadback inrawQAmetadata"
+  ],
+  "original_scope_preserved": true,
+  "author_new_mapping_cases": 2,
+  "tests_repeated": 0,
+  "native_sensor_calls": 0,
+  "actual_garment_or_native_ready": false
+}

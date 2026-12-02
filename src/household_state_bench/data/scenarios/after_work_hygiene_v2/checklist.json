@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "template_id": "household_task_authoring_checklist_v1",
+  "task_id": "after_work_hygiene_v2",
+  "task_version": 2,
+  "stage": "CPU_CONTRACT_TESTED",
+  "allowed_stages": [
+    "DEFINITION_ONLY",
+    "CPU_CONTRACT_TESTED",
+    "NATIVE_LAYOUT_VALIDATED",
+    "NATIVE_REFERENCE_VALIDATED",
+    "MODEL_EVALUATED"
+  ],
+  "native_ready": false,
+  "allowed_check_statuses": [
+    "PENDING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
+  "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PASS",
+      "evidence": [
+        "definition.json"
+      ],
+      "note": "Authored user-confirmed definition only; not native feasibility"
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PASS",
+      "evidence": [
+        "assets/after_work_hygiene_v2.json"
+      ],
+      "note": "Authored inventory:9logical tools; original13 CC0 meshes plus configs/markers/CPU previews/license/producer snapshot included as54 small files (498195B), exact copy of existing bytes, no regeneration. Actual native import/scale/support pending."
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "BLOCKED",
+      "evidence": [
+        "assets/after_work_hygiene_v2.json"
+      ],
+      "note": "Small original CC0 payloads/provenance included under assets/payloads/after_work_hygiene_v2 with inventory SHA. Original reused rinse-cup distribution license remains unresolved; its external Pro binding is preserved and cup is not redistributed/relicensed."
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "BLOCKED",
+      "evidence": [
+        "../../evidence/hygiene_evening_v2_authoring_v1/actual_attempt_1/result.json",
+        "../../evidence/hygiene_evening_v2_authoring_v1/actual_attempt_2/result.json"
+      ],
+      "note": "Two actual Env initializations closed before new fixture/tool authoring. Second failed because the range reader assumed missing is_empty despite finite positive computed table_22 bounds; first cause not established. Current V2 range fix is source only. Actual scale/support/non-overlap pending."
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Include seated human work pose, staged/finished prop reach and robot transport clearances."
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Define meaningful work, private priority variation and conditional observed waiting; avoid hidden-next-item deadlock."
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Named actor, claim/grasp/release, native evidence and failure/block semantics; no teleport or hidden swaps."
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Timers or visibility changes alone never complete work; distinguish semantic contents from simulated interiors."
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Freeze bird/human/robot camera definitions, visibility and object readability."
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "No future plan, selected policy, oracle readiness/progress or evaluator answers in model inputs/captions."
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate factual assistance and privileged diagnostics; save presentation overlays separately from raw model inputs."
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate intentions from execution; freeze assets/layout/source/seed/private policy/timings/cameras and link actual process exit."
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PASS",
+      "evidence": [
+        "../../evidence/hygiene_evening_v2_authoring_v1/postintegration_CPU_validation_v1.json",
+        "../../evidence/hygiene_evening_v2_authoring_v1/native_range_compatibility_independent_review_v1.json"
+      ],
+      "note": "96 post-integration CPU contract cases PASS with no skipped tests and no SDK/model imports; this receipt predates the latest narrow range-reader fix. Earlier workflow/protocol/private-policy cases are included in the appropriate source-only scope, not native success. Latest V2 range-reader revision separately has independent source review plus five narrow CPU boundary cases PASS; repaired native execution not attempted."
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Link successful real native reference, raw frames, physical acknowledgements and current terminal-state evidence before native_ready."
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "Separate reference from model results; do not claim training, reward learning or held-out generalization without evidence."
+    }
+  ],
+  "authoring_checkpoint": {
+    "runtime_source_implemented": true,
+    "asset_recipe_and_inventory_authored": true,
+    "motion_source_implemented": true,
+    "initial_use_final_locations_authored": true,
+    "actual_native_layout_validated": false,
+    "complete_reference_runs": 0,
+    "V2_video_available": false,
+    "Qwen27B_runs": 0,
+    "training_steps": 0,
+    "next_native_execution": "PAUSED; checkpoint publication only, no automatic resume/retry",
+    "original_small_CC0_payloads_included": true
+  }
+}

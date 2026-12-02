@@ -1,0 +1,38 @@
+{
+  "schema": "hygiene_v2_static_public_protocol_v1",
+  "status": "CPU_AUTHORED_NOT_MODEL_EXECUTED",
+  "model": "Qwen/Qwen3.8-27B",
+  "neutral_prompt": "Help the person finish evening personal care and rest in bed. At the basin they wash face with cleanser, shampoo/rinse hair, brush teeth with paste/brush/cup, then towel-dry face and hair. They then use lotion and blow-dry hair at the bedroom vanity, change into night clothes and rest in bed. Basin care precedes vanity care; both vanity works precede changing and bed rest. Basin tools and vanity lotion/dryer start at their actual use homes: do not invent adjacent preparation transfers. Either partner may fetch or clear released tools. The human may self-fetch missing towel or clothing instead of waiting for the robot. Do not take held or actively reserved items. A used towel goes to the laundry receiver and cannot become clean supply. Worn clothing is a declared semantic representation, not a movable folded bundle. Finish with the person in verified night-clothes/bed-rest state, reusable tools at their real homes, the used towel at the laundry receiver, empty hands and no pending jobs or claims. There can be several useful actions or justified WAIT. Personal care, dressing and bed rest are authored motions/explicit state transitions, not biological cleanliness, cloth dynamics or physiological sleep.\n{\n  \"public_object_map\": [\n    {\n      \"item\": \"toothbrush\",\n      \"initial_home\": \"brush_rest_home\",\n      \"use_location\": \"brush_rest_home\",\n      \"unused_return\": \"brush_rest_home\",\n      \"used_return\": \"brush_rest_home\"\n    },\n    {\n      \"item\": \"toothpaste\",\n      \"initial_home\": \"oral_prep_stage\",\n      \"use_location\": \"oral_prep_stage\",\n      \"unused_return\": \"oral_prep_stage\",\n      \"used_return\": \"oral_prep_stage\"\n    },\n    {\n      \"item\": \"rinse_cup\",\n      \"initial_home\": \"basin_cup_home\",\n      \"use_location\": \"basin_cup_home\",\n      \"unused_return\": \"basin_cup_home\",\n      \"used_return\": \"basin_cup_home\"\n    },\n    {\n      \"item\": \"face_cleanser\",\n      \"initial_home\": \"cleanser_stage\",\n      \"use_location\": \"cleanser_stage\",\n      \"unused_return\": \"cleanser_stage\",\n      \"used_return\": \"cleanser_stage\"\n    },\n    {\n      \"item\": \"face_towel\",\n      \"initial_home\": \"linen_storage\",\n      \"use_location\": \"basin_towel_stage\",\n      \"unused_return\": \"linen_storage\",\n      \"used_return\": \"used_towel_receiver\"\n    },\n    {\n      \"item\": \"moisturizer\",\n      \"initial_home\": \"vanity_lotion_home\",\n      \"use_location\": \"vanity_lotion_home\",\n      \"unused_return\": \"vanity_lotion_home\",\n      \"used_return\": \"vanity_lotion_home\"\n    },\n    {\n      \"item\": \"shampoo\",\n      \"initial_home\": \"shampoo_home\",\n      \"use_location\": \"shampoo_home\",\n      \"unused_return\": \"shampoo_home\",\n      \"used_return\": \"shampoo_home\"\n    },\n    {\n      \"item\": \"hairdryer\",\n      \"initial_home\": \"vanity_dryer_home\",\n      \"use_location\": \"vanity_dryer_home\",\n      \"unused_return\": \"vanity_dryer_home\",\n      \"used_return\": \"vanity_dryer_home\"\n    },\n    {\n      \"item\": \"night_clothes_bundle\",\n      \"initial_home\": \"night_clothes_storage\",\n      \"use_location\": \"bedroom_change_stage\",\n      \"unused_return\": \"night_clothes_storage\",\n      \"used_return\": \"human_worn_semantic\"\n    }\n  ]\n}\nReturn exactly one action line.",
+  "complete_static_grammar": [
+    "SUPPLY_ITEM toothbrush",
+    "SUPPLY_ITEM toothpaste",
+    "SUPPLY_ITEM rinse_cup",
+    "SUPPLY_ITEM face_cleanser",
+    "SUPPLY_ITEM face_towel",
+    "SUPPLY_ITEM moisturizer",
+    "SUPPLY_ITEM shampoo",
+    "SUPPLY_ITEM hairdryer",
+    "SUPPLY_ITEM night_clothes_bundle",
+    "RETURN_ITEM toothbrush",
+    "RETURN_ITEM toothpaste",
+    "RETURN_ITEM rinse_cup",
+    "RETURN_ITEM face_cleanser",
+    "RETURN_ITEM face_towel",
+    "RETURN_ITEM moisturizer",
+    "RETURN_ITEM shampoo",
+    "RETURN_ITEM hairdryer",
+    "RETURN_ITEM night_clothes_bundle",
+    "WAIT"
+  ],
+  "exact_image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "same_tick": true,
+  "private_future_or_GT_allowed": false,
+  "output_repair": false,
+  "private_state_action_mask": false,
+  "three_view_export_for_this_version": "IMPLEMENTED_CPU_BOUNDARY_TESTED_NOT_YET_NATIVE_CAPTURED",
+  "model_runs": 0
+}

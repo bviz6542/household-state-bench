@@ -1,0 +1,39 @@
+{
+  "status": "PASS_SOURCE_REVIEW_WITH_NARROW_CPU_BOUNDARY_PENDING_NATIVE",
+  "reviewed_sources": {
+    "src/household_state_bench/hygiene_v2_spatial_access.py": "1387cea32bf2ab1b0bd19c23e3c21cf402ad5e44124ddcfdfa27513a4b206812",
+    "src/household_state_bench/hygiene_v2_native_driver.py": "af0cea607887115cddd03dca9d5aa96e989e02fc1b0498f4b1b0eab332b1ec5d",
+    "tests/test_hygiene_v2_spatial_access.py": "0550a28a9e83a61ccdc0f7e8f08430d3a3eb4f354d388b97678be451f2eb228b",
+    "tests/test_hygiene_v2_native_driver.py": "538f17599e3c0138b4581a5af2f600d73475289a63c24ed98ff1e44a4dd9aa66"
+  },
+  "findings": [],
+  "scope": "Current physical-intent/zone-grant/claim ordering, generator nonpreemption, source/destination handoff, no-waiter motion, room labels, far fetch and terminal bed-rest integration. Existing author tests were read but not rerun.",
+  "verified_source_properties": [
+    "transport_intent uses a pure workflow copy. A queued request creates no actual tool/work claim. On grant, transport rechecks current source/target before begin_transport; work rechecks ready_works before human_work's actual owns_work guard and begin_work.",
+    "Only overlapping measured approach footprints serialize by FIFO. A disjoint remote fetch is not blocked by a global bathroom mutex. Actual navigation retains current-actor collision/detour guards and never relocates the other actor.",
+    "pump cannot preempt an actual ongoing human work or current zone owner. An actor with a destination ticket after source-lease release may temporarily yield while still holding its same item, but step_jobs advances clear_jobs OR its main job, never both in one interval.",
+    "When a clear generator finishes, its original main generator is still not advanced in that same iteration. The next eligible interval can resume the still-held transfer after its actual destination grant.",
+    "No current conflicting waiter: release ends its lease without an unnecessary standby walk, leaves the actual actor position untouched, and reports physical_zone_free from current position rather than claiming the room became empty.",
+    "A later real current requester can trigger an idle occupant yield. Current source waiters still require measured same-ID-preserving clear before source lease release. No-waiter source exit instead permits natural destination departure.",
+    "region_room follows actual declared region/context/fixture-parent rooms and detects conflicting/missing declarations. Used towel receiver resolves to laundryroom_1; driver plan standby coverage is derived from actual layout rooms instead of a fixed two-room list.",
+    "Verified final Sleep releases its access lease while retaining its current bed pose. The reference preference clears used returns before Sleep and the schedule waits for outstanding robot transport/clear/grasp activity. Current terminal separately requires empty native hands, no queues/owners/jobs/leases, actual current supports, worn render evidence and current bed geometry."
+  ],
+  "new_independent_boundary": {
+    "path": "build/hygiene-v2/spatial_single_actor_generator_independent_boundary_v1.json",
+    "sha256": "f9822cf416d4bca89a5a7e3846980b05de7589bac7fb3b6aefc0263701766779",
+    "case": "Carrier source lease already ended, item104 still held, original generator awaits destination ticket; earlier human current-source request creates real clear for that carrier.",
+    "observed_CPU_double": "Main job advanced0 times during clear movement and0 during clear completion. It resumed once only at later tick2 after destination grant; held-ID104 remained unchanged."
+  },
+  "execution_scope": {
+    "new_independent_CPU_boundary": 1,
+    "existing_author_tests_repeated": 0,
+    "target_source_edits": 0,
+    "SDK_imports": 0,
+    "Env_GPU_model_SSH": 0
+  },
+  "limits": [
+    "CPU navigation is an explicit one-yield double. No actual floor projection, path, standby reachability, clearance, human care or simultaneous native transport was executed.",
+    "A lease-idle state is not proof that a floor region is physically empty; occupancy remains a current measurement.",
+    "Native motion, full reference video, object-ID garment visibility, current terminal and cleanup still require separately frozen actual execution."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "HYGIENE_V2_REFERENCE_SETTINGS_DRAFT_NOT_EXECUTABLE",
+  "status": "CPU_AUTHORED_NATIVE_PREREQUISITES_PENDING",
+  "training": false,
+  "model_calls": 0,
+  "private_preference_example": "face_hair_teeth",
+  "reference_transport_preference": "robot_supply_human_used_towel_return_v1",
+  "phase_sample_counts": {
+    "cleanser_dispense": 12,
+    "face_wash_bent": 40,
+    "shampoo_dispense": 12,
+    "scalp_wash_bent": 50,
+    "hair_rinse_bent": 30,
+    "toothpaste_dispense": 12,
+    "brush_strokes": 60,
+    "rinse": 15,
+    "towel_face_dry": 25,
+    "towel_hair_dry": 25,
+    "moisturizer_dispense": 12,
+    "lotion_rub": 30,
+    "hair_dry_sweep": 60,
+    "change_clothes": 40,
+    "sleep": 30
+  },
+  "sample_counts_are_not_measured_durations": true,
+  "clock": "Record actual native elapsed time including preparation/travel/release/yield; 0.1s requested intervals may be quantized.",
+  "control_budget_proposal": 6000,
+  "resource_limit_not_goal_deadline": true,
+  "spatial_standby_floor_world_m": "PENDING actual declared per-room/actor current route and access measurements; no guessed ready default",
+  "garment_qa_cameras": "PENDING two explicitly reviewed world cameras from actual bedroom scene",
+  "required_before_fullplan": [
+    "Current nine-tool/eight-fixture scene support/access evidence",
+    "Actual bed raw geometry/two images and explicit reviewed head/mattress/entry declaration",
+    "Exact seven fixed-size garment/bone initializer config and paused RGB/OBJECT_ID QA rules",
+    "Current source and independent review pins",
+    "Owned lifetime GPU0 parent and fresh global seed reservation"
+  ],
+  "full_reference_runs": 0,
+  "Qwen27B_runs": 0,
+  "model_decision_budget": "NOT_FROZEN. Set only under separate public inference protocol after complete native reference; do not confuse budget tail with model WAIT."
+}

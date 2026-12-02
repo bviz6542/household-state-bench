@@ -1,0 +1,39 @@
+{
+  "status": "PASS_SOURCE_REVIEW_PENDING_NATIVE_EXECUTION",
+  "source": "scripts/run_hygiene_v2_reference.py",
+  "source_sha256": "091fd7384520429c9e7b4d3a14f807c7c24f6f90e34483a279e50f30515df0b7",
+  "resolved_findings": [
+    {
+      "id": "R1",
+      "original_source_sha256": "904987606780b823f83046324cf19349fbc5a3521ed06bcd16269a392103cf83",
+      "original_preserved": "build/hygiene-v2/reference_entry_pre_source_pin_fix_v1/run_hygiene_v2_reference.py",
+      "problem": "Required source closure omitted the executed reference entry and imported parent_guard script.",
+      "fix": "Both scripts/run_hygiene_v2_reference.py and scripts/run_hygiene_v2_scene_probe.py are now mandatory source_sha256 entries, and each actual pinned file is hashed before native execution.",
+      "independent_check": "Re-read the fixed source required_paths and preceding actual-byte hash loop; verified both old/new actual file SHAs. Root's two new missing-script negative tests were not repeated."
+    }
+  ],
+  "source_review_scope": [
+    "Exact path and nonoptimized Native3.9 entry; actual native executable, physical GPU0 UUID/free admission and no model/system overlays.",
+    "Source/input byte pins, explicit full bed proof and garment/capture configuration, and pinned independent review file status checks.",
+    "Actual direct parent PID/starttick/argv, inherited lifetime GPU flock and fresh seed reservation via the now-mandatory pinned scene-probe parent guard.",
+    "Full geometry_survey_mode=False World -> actual prepared seven-part bindings -> wrapped actual capture -> new native driver; no plan-ready flag independently grants terminal success.",
+    "driver current-terminal authority precedes QA close -> Env/recording close -> result, and cleanup failures prevent full_reference_completed.",
+    "Partial errors preserve traceback/current tick/init audit and full_reference_completed=False. A blocked scripted reference is explicitly not a model result.",
+    "No model loading, training, download or retry calls appear in the entry. Native time advances within the separately reviewed driver; QA captures have their own paused-clock guards."
+  ],
+  "API_coordination": "Layout author confirmed prepare_native_garment(world,frozen_config)->PreparedNativeGarment with .bindings/.report/.readback_provider; actual binding source must be independently reviewed/frozen separately.",
+  "execution_scope": {
+    "independent_source_read_and_hash_check": true,
+    "root_new_negative_boundaries_repeated": 0,
+    "existing_suites_repeated": 0,
+    "entry_import_or_execution": 0,
+    "SDK_imports": 0,
+    "Env_GPU_model_SSH": 0
+  },
+  "limits": [
+    "No full reference plan is frozen or executed by this review.",
+    "This is entry source review, not transitive certification of currently evolving garment-binding/native World code.",
+    "Pinned review-file status proves selected bytes/status, not arbitrary visual/native provenance. Exact plan/source review matching remains an operator freeze responsibility.",
+    "Actual bed images/proof, garment fit/object-ID rendering, physical ACKs, current terminal, uncut video and owned cleanup remain required before reference success."
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "status": "IMPLEMENTED_PURE_LAYOUT_RESOLVER_CPU_BOUNDARIES_PASS_NATIVE_PENDING",
+  "created_files": [
+    "benchmark\\scenarios\\after_work_hygiene_v2\\layout_candidate.json",
+    "benchmark\\scenarios\\after_work_hygiene_v2\\object_locations.json"
+  ],
+  "source_references": {
+    "native_scene_survey": {
+      "path": "benchmark/evidence/pro6000_9502_scene_survey_v1/outputs/pro6000_9502_scene_survey_v1/native_geometry.json",
+      "sha256": "19ae188cdc9b42cce0e9fb8c1a53f626e484cf205b0eaa293529ab3e90508dba",
+      "scope": "Previously executed scene geometry/receptacle observations; no V2 support/reach proof"
+    },
+    "actual_same_scene_furniture": {
+      "path": "docs/evidence/dinner_v8_reference_run01/actual/furniture.json",
+      "sha256": "da6202ee11f739ebb7b3822a4032c64e4828ec1e8fb693e649b2c6da2f721d9d",
+      "scope": "Existing original furniture handles and rounded native translations in prior same-house execution. Not a V2 geometry run."
+    },
+    "h22_layout": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyg22\\episode\\layout.json",
+      "sha256": "6afb35513e1138bbcbcd759179eb84318f4a87cea8bae3da665924d2ad8f5fd8",
+      "scope": "Preserved previous task authoring layout"
+    },
+    "h22_initial_audit": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyg22\\episode\\initial_layout_audit.json",
+      "sha256": "0728f46caa95f8bc195321cc2ab6e975631a2175528ff7e20d6514df716bf76e",
+      "scope": "Prior exact six-tool/five-fixture initial supports; applies only to those saved poses"
+    },
+    "h22_release_events": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyg22\\episode\\events.json",
+      "sha256": "6a39fc282d12570e11990b11d2dca9252bc7b847775693ea1bcb40d3030131a6",
+      "scope": "Prior same-ID released support anchors, not new V2 work evidence"
+    }
+  },
+  "decisions": [
+    "Keep existing table22/bed45/bench49/chest52 unchanged; the old low.50×.50/.533m table22 is not relabeled as a standing vanity",
+    "Explicit NEW dry_vanity_table .90×.45×.78+unchanged mirror separate instance in existing bedroom",
+    "Separate open linen shelf from work vanity; no assumed drawer open",
+    "Genuine open laundry hamper candidate in existing laundryroom; actual inside/bottom support required",
+    "Seven resident tools initial=use=final; no manufactured adjacent supply",
+    "Night clothes final is explicit worn semantic; no physical-support fiction"
+  ],
+  "new_GPU_native_model_calls": 0,
+  "new_assets_downloaded": 0,
+  "new_seed_reserved": 0,
+  "source_furniture_actuals": "Existence/translations and table22/table37 surveyed receptacles only; bed/bench/dresser full support geometry unresolved",
+  "native_blockers": [
+    "New resident shampoo and dryer support/non-overlap/orientation",
+    "Upper/lower linen shelf source import, support, actual grasp and route",
+    "True open-hamper bottom support/whole-object containment/release/reach",
+    "Bench49 garment-stage exact surface/support/approach",
+    "Bed45 actual mattress top/orientation/bounds/entry and lying-pose evidence",
+    "Vanity actual standing work reach and hand/head framing",
+    "Basin bent torso/head clearance and new shampoo/towel scalp motion",
+    "Full named-actor same-ID transport and current terminal video",
+    "New dry vanity table+unchanged-mirror separate instance import/support/non-overlap and standing work reach"
+  ],
+  "owned_files": [
+    "benchmark/scenarios/after_work_hygiene_v2/layout_candidate.json",
+    "benchmark/scenarios/after_work_hygiene_v2/object_locations.json",
+    "src/household_state_bench/hygiene_v2_layout.py",
+    "tests/test_hygiene_v2_layout.py"
+  ],
+  "file_sha256": {
+    "benchmark/scenarios/after_work_hygiene_v2/layout_candidate.json": "37aa4a42598d22ea68204ba4d7ab71e2fff971296fae0b82ba679880288621ce",
+    "benchmark/scenarios/after_work_hygiene_v2/object_locations.json": "035e2f297f6bfd0e0906cae0a419c15eed3a1881e91a5fd96b8c7a8bf74f92e5",
+    "src/household_state_bench/hygiene_v2_layout.py": "d9ae9c8006ebceb2212f8dcd5cd1acb7ba89e3d4c86fcce09b58aee539d603da",
+    "tests/test_hygiene_v2_layout.py": "4ee41c5972dd3c8381e6ad700f77e7f8274b745eba4bc883224e156845f91f86"
+  },
+  "current_asset_inventory_sha256": "af3a90a8fa73309411207c75ba492c49671fabd5ab762a76e444265d564d1da3",
+  "source_footprint_checks": [
+    {
+      "check": "lying_dryer_on_new_vanity",
+      "kind": "SOURCE_AABB_FOOTPRINT_ONLY",
+      "minimum_edge_margin_xz_m": [
+        0.11700000241398811,
+        0.10700000256299974
+      ],
+      "native_success_implied": false
+    },
+    {
+      "check": "lotion_on_new_vanity",
+      "kind": "SOURCE_AABB_FOOTPRINT_ONLY",
+      "minimum_edge_margin_xz_m": [
+        0.218,
+        0.1525
+      ],
+      "native_success_implied": false
+    },
+    {
+      "check": "centered_bundle_on_lower_linen_shelf",
+      "kind": "SOURCE_AABB_FOOTPRINT_ONLY",
+      "minimum_edge_margin_xz_m": [
+        0.1449999988079071,
+        0.04999999999999999
+      ],
+      "native_success_implied": false
+    },
+    {
+      "check": "towel_on_upper_linen_shelf",
+      "kind": "SOURCE_AABB_FOOTPRINT_ONLY",
+      "minimum_edge_margin_xz_m": [
+        0.059059,
+        0.06875549999999998
+      ],
+      "native_success_implied": false
+    },
+    {
+      "check": "resident_shampoo_on_original_counter",
+      "kind": "SOURCE_AABB_FOOTPRINT_ONLY",
+      "minimum_edge_margin_xz_m": [
+        0.34679999919533727,
+        0.08855569997913837
+      ],
+      "native_success_implied": false
+    },
+    {
+      "check": "towel_on_counter_delivery_region",
+      "kind": "SOURCE_AABB_FOOTPRINT_ONLY",
+      "minimum_edge_margin_xz_m": [
+        0.04485899999999993,
+        0.0897112
+      ],
+      "native_success_implied": false
+    },
+    {
+      "check": "dryer_lotion_horizontal_separation",
+      "gap_x_m": 0.23500000241398813,
+      "native_success_implied": false
+    },
+    {
+      "check": "cleanser_shampoo_Z_separation",
+      "gap_z_m": 0.13009999997913838,
+      "native_success_implied": false
+    }
+  ],
+  "focused_CPU_tests": {
+    "count": 9,
+    "scope": "CPU callback doubles, structural constraints and fail-closed measurements; no native validation",
+    "passed": true,
+    "last_run": "Final current source:9tests in0.007s; new component-only nonbed resolver cannot bypass full bed measurement requirement",
+    "large_existing_suite_rerun": false
+  },
+  "runtime_API": {
+    "first": "resolve_fixture_poses(layout,furniture_evidence,floor_cb,surface_cb)",
+    "then": "Caller instantiates8declared fixtures once; supplies current IDs/handles",
+    "second": "resolve_layout(layout,objects,furniture_evidence,fixture_evidence,floor_cb,surface_cb,fixture_plan)",
+    "surface_callback": "(parent_id,x,z,purpose,declared_surface_y_or_None) -> parent_id,sampled_xz_m,height_y_world_m,support_native_ids",
+    "bed_required": "mattress_support_world_m,mattress_usable_world_bounds,head_direction_world,human_entry_floor_xz_m; no COM/zero fallback",
+    "survey_only": "resolve_nonbed_initial_layout(layout,objects,furniture_evidence,fixture_evidence,surface_cb,fixture_plan);12nonbedregions/9initialtools/no bed pose/no transport/work/model"
+  },
+  "new_native_or_model_runs": 0,
+  "known_unverified_cup_dimensions": "Original source payload not available in current local inventory; do not call all-basin/source fit validated.",
+  "new_contexts": [
+    "open_linen_shelf",
+    "open_laundry_hamper",
+    "dry_vanity_table",
+    "dry_vanity_mirror_reused_template_instance"
+  ],
+  "native_model_or_Env_execution_this_assignment": 0
+}

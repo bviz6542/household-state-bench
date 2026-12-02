@@ -1,0 +1,8 @@
+{
+  "status": "ARCHIVE_SHA_CRC_AND_ESSENTIAL_GATE_WHOLE_VIDEO_DECODE_PASS",
+  "archive_sha256": "d67c3da97e091d3e5724fcd554b272a9f7e2bcb7c60c8efebec60ced0f2fc553",
+  "files": 60,
+  "raw_PNGs_retained_server": true,
+  "whole_decode_log": "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exercise_all_heading_v9_probe\\episode\\exercise_workstation_heading_probe.mp4':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    encoder         : Lavf61.1.100\n  Duration: 00:00:36.40, start: 0.000000, bitrate: 2527 kb/s\n  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1600x1200, 2526 kb/s, 10 fps, 10 tbr, 10240 tbn (default)\n      Metadata:\n        handler_name    : VideoHandler\n        vendor_id       : [0][0][0][0]\n        encoder         : Lavc61.3.100 libx264\nStream mapping:\n  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))\nPress [q] to stop, [?] for help\nOutput #0, null, to 'pipe:':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    encoder         : Lavf61.7.100\n  Stream #0:0(und): Video: wrapped_avframe, yuv420p(progressive), 1600x1200, q=2-31, 200 kb/s, 10 fps, 10 tbn (default)\n      Metadata:\n        handler_name    : VideoHandler\n        vendor_id       : [0][0][0][0]\n        encoder         : Lavc61.19.100 wrapped_avframe\n[out#0/null @ 0000019617fb5680] video:156KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  364 fps=0.0 q=-0.0 Lsize=N/A time=00:00:36.40 bitrate=N/A speed= 179x    \n",
+  "independent": false
+}

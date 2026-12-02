@@ -1,0 +1,18 @@
+{
+  "status": "PRE_GENERATION_IMPLEMENTATION_GUARD_ERROR",
+  "parent": 1676894,
+  "server": 1676897,
+  "all_owned_absent": true,
+  "model_constructor": 1,
+  "weights_loaded": true,
+  "model_generation": 0,
+  "model_requests": 0,
+  "native_constructor": 0,
+  "native_seed_consumed": false,
+  "reserved_seed": 107200007,
+  "error": "GenerationConfig.num_beams and num_return_sequences are None in Transformers5.24.1; strict==1 guard rejected valid greedy defaults",
+  "native_output_exists": false,
+  "observed_unix": 1796207412.1332195,
+  "source_and_plan_unchanged": true,
+  "retry_same_seed": false
+}

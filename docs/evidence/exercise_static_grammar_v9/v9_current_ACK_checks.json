@@ -1,0 +1,146 @@
+{
+  "status": "AUTHOR_CURRENT_STATE_AND_ACK_ID_CONSISTENCY_PASS",
+  "independent": false,
+  "same_native_ID_grasp_release_pairs": [
+    {
+      "actor": "robot",
+      "object": "hand_towel",
+      "native_id": 375,
+      "grasp_tick": 32,
+      "release_tick": 85
+    },
+    {
+      "actor": "human",
+      "object": "barbell",
+      "native_id": 372,
+      "grasp_tick": 27,
+      "release_tick": 146
+    },
+    {
+      "actor": "robot",
+      "object": "yoga_block",
+      "native_id": 373,
+      "grasp_tick": 155,
+      "release_tick": 231
+    },
+    {
+      "actor": "human",
+      "object": "hand_towel",
+      "native_id": 375,
+      "grasp_tick": 228,
+      "release_tick": 287
+    }
+  ],
+  "all_hands_empty": true,
+  "no_pending_jobs_or_claims": true,
+  "human_completed": [
+    "BlockStretch",
+    "DeadliftSet",
+    "TowelWipe"
+  ],
+  "object_workflow_states": {
+    "barbell": {
+      "zone": "lift_zone",
+      "claim": null,
+      "held_by": null,
+      "used": true
+    },
+    "yoga_block": {
+      "zone": "next_station",
+      "claim": null,
+      "held_by": null,
+      "used": true
+    },
+    "hand_towel": {
+      "zone": "next_station",
+      "claim": null,
+      "held_by": null,
+      "used": true
+    }
+  },
+  "current_membership": {
+    "barbell": {
+      "actual_position": [
+        -4.724999904632568,
+        0.00020003318786621094,
+        -4.699999809265137
+      ],
+      "expected_position": [
+        -6.224999904632568,
+        0.00020003318786621094,
+        -4.699999809265137
+      ],
+      "position_error_m": 1.5,
+      "declared_tolerance_m": 0.08,
+      "verified": false
+    },
+    "yoga_block": {
+      "actual_position": [
+        -4.798567295074463,
+        0.07071176916360855,
+        -2.7993955612182617
+      ],
+      "expected_position": [
+        -6.224999904632568,
+        0.03770003467798233,
+        -3.3499999046325684
+      ],
+      "position_error_m": 1.5293674859925577,
+      "declared_tolerance_m": 0.08,
+      "verified": false
+    },
+    "hand_towel": {
+      "actual_position": [
+        -4.802084922790527,
+        0.061821043491363525,
+        -1.7999274730682373
+      ],
+      "expected_position": [
+        -5.599849224090576,
+        0.02581053227186203,
+        -2.699056386947632
+      ],
+      "position_error_m": 1.2025628636877927,
+      "declared_tolerance_m": 0.08,
+      "verified": false
+    },
+    "yoga_mat": {
+      "actual_position": [
+        -4.800000190734863,
+        0.029180625453591347,
+        -2.5
+      ],
+      "expected_position": [
+        -4.800000190734863,
+        0.029180625453591347,
+        -2.5
+      ],
+      "position_error_m": 0.0,
+      "declared_tolerance_m": 0.08,
+      "verified": true
+    }
+  },
+  "unmet_home_goals": [
+    "barbell",
+    "yoga_block",
+    "hand_towel"
+  ],
+  "current_terminal": false,
+  "motion_rows": 169,
+  "work_rows": 120,
+  "all_saved_strict_pose_gates": true,
+  "whole_frame_tick_map": 693,
+  "not_claimed": [
+    "raw FK recomputation",
+    "force contact",
+    "collision safety",
+    "optimality",
+    "paired decoder-only causal gain"
+  ],
+  "raw_links": {
+    "terminal_current_state.json": "b68329d95a3ebaf5cf4fea0c2fbb02c1d2c9363c307d873599a59196c792ed8e",
+    "private_workflow_audit.json": "67585e40bd98687d645c854e9881b9e1f732768ec0718c887fd0fef17be7b105",
+    "actual_events.json": "8b85a8226e11fe4f022b11f1cd29034e34c0ca8d0c01ae87c6e9211fa4d94b0e",
+    "frame_metadata.jsonl": "4152fd9630a79b467d1306e0f9ba3fde2459ac657a8e02554673800e266391bf"
+  }
+}

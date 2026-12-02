@@ -1,0 +1,58 @@
+{
+  "condition": "STATIC_ALL_SIX_CANONICAL_TOKEN_TRIE_V1",
+  "actions": [
+    "SUPPLY_ITEM yoga_block",
+    "SUPPLY_ITEM hand_towel",
+    "RETURN_ITEM barbell",
+    "RETURN_ITEM yoga_block",
+    "RETURN_ITEM hand_towel",
+    "WAIT"
+  ],
+  "token_paths": {
+    "SUPPLY_ITEM yoga_block": [
+      73335,
+      24048,
+      15978,
+      25180,
+      6892
+    ],
+    "SUPPLY_ITEM hand_towel": [
+      73335,
+      24048,
+      15978,
+      1375,
+      516,
+      64792
+    ],
+    "RETURN_ITEM barbell": [
+      49796,
+      15978,
+      3498,
+      16742
+    ],
+    "RETURN_ITEM yoga_block": [
+      49796,
+      15978,
+      25180,
+      6892
+    ],
+    "RETURN_ITEM hand_towel": [
+      49796,
+      15978,
+      1375,
+      516,
+      64792
+    ],
+    "WAIT": [
+      68620
+    ]
+  },
+  "eos_ids": [
+    248044,
+    248046
+  ],
+  "supplied_suffix_prefix": [],
+  "all_six_state_independent": true,
+  "post_response_repair": false,
+  "contract_sha256": "b4b2a4e38fc13c2d0a4171a1aa71f98913315a409c741a321883236ffcfaabbc"
+}

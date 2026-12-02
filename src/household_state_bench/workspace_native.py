@@ -470,7 +470,7 @@ class WorkspaceWorld:
             if not final_hold:
                 directory=self.out/'raw_frames'/('%06d'%self.frames);directory.mkdir(parents=True,exist_ok=False)
                 for name in ('bird','human','robot'):
-                    p=directory/(name+'.png');views['frames'][name].save(p,format='PNG')
+                    p=directory/(name+'.png');views['frames'][name].save(p,format='PNG',compress_level=1)
                     raw_rows.append(dict(view=name,path=p.relative_to(self.out).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
                 self.last_raw_rows=raw_rows
             else:raw_rows=self.last_raw_rows
@@ -581,8 +581,8 @@ class WorkspaceWorld:
     def write(self, name, value):
             (self.out / name).write_text(json.dumps(value, indent=2, ensure_ascii=False, default=str) + '\n', encoding='utf-8')
 
-    def event(self, kind, **fields):
-            self.events.append({'type': kind, 'tick': self.tick,
+    def event(self, event_type, **fields):
+            self.events.append({'type': event_type, 'tick': self.tick,
                                 'world_time': float(self.sim.get_world_time()) if hasattr(self, 'sim') else 0., **fields})
 
     def actor(self, uid):

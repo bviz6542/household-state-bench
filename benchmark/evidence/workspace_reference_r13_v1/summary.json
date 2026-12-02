@@ -1,0 +1,107 @@
+{
+  "status": "NATIVE_REFERENCE_VALIDATED_MODEL_PILOT_RUNTIME_INTERRUPTED",
+  "tested_runtime": "workspace_dedicated_useframe_pi_v3_r13_fixed80",
+  "tested_source_commit": "58b8b8c",
+  "scope": "One known house, primary prepare_first authored human policy, reference and interrupted27Bpilot. No heldout/humanstudy/learning/generalization result.",
+  "reference": {
+    "status": "COMPLETE",
+    "success": true,
+    "tick": 2000,
+    "native_time_seconds": 200.00000000000628,
+    "video_frames": 2021,
+    "state": {
+      "completed_work": [
+        "configure_laptop",
+        "install_keyboard",
+        "install_mouse",
+        "prepare_laptop",
+        "typing"
+      ],
+      "work": null,
+      "claims": {},
+      "native_ids": {
+        "laptop": 375,
+        "keyboard": 376,
+        "mouse": 377,
+        "usb_cable": 378
+      },
+      "native_time": 200.00000000000628
+    },
+    "observation": {
+      "supports": {
+        "laptop": "new_desk",
+        "keyboard": "new_desk",
+        "mouse": "new_desk",
+        "usb_cable": "cable_storage"
+      },
+      "held_by": {
+        "laptop": null,
+        "keyboard": null,
+        "mouse": null,
+        "usb_cable": null
+      },
+      "stable": {
+        "laptop": true,
+        "keyboard": true,
+        "mouse": true,
+        "usb_cable": true
+      },
+      "native_ids": {
+        "laptop": 375,
+        "keyboard": 376,
+        "mouse": 377,
+        "usb_cable": 378
+      },
+      "human_hands_free": true,
+      "both_hands_free": true,
+      "human_reach_valid": false
+    },
+    "current_native_ids_unchanged": true
+  },
+  "reference_raw_result_sha256": "a76dcbc5ede6c3fb4a6e7f6ede7b9d5c18e02a4be57696b4101e00928fcf3015",
+  "reference_video_sha256": "8fdedf0d96599f8c348ffb0d9efbd025f27e4f1c305dbafc917d809fe84a1a6c",
+  "qwen27b": {
+    "status": "UNSCORED_RUNTIME_INTERRUPTION",
+    "success": false,
+    "error": "RuntimeError('Native EE interpolation step too large')",
+    "tick": 2543,
+    "native_time_seconds": 254.2960000000109,
+    "completed_work": [
+      "configure_laptop",
+      "prepare_laptop"
+    ],
+    "model_calls": 51,
+    "raw_response_counts": {
+      "MOVE laptop new_desk": 21,
+      "WAIT": 29,
+      "The robot should wait for the human to finish their current interaction with the laptop before attempting to move it.\n\nWAIT": 1
+    },
+    "completed_feedback_counts": {
+      "REJECTED_PRECONDITION": 21,
+      "WAIT_COMPLETED": 28,
+      "INVALID_OUTPUT": 1
+    },
+    "pending_response_count": 1,
+    "robot_positive_manipulation": 0,
+    "raw_result_sha256": "82fc07020f0301e4384203d2a1eede2bd3de119da34c3252f5ae950df7259656",
+    "video_sha256": "121a55dff1b905a41015466ecae94bade707f84eb135e25674a1adaae1062c90"
+  },
+  "initial_three_model_images_byte_equal": [
+    true,
+    true,
+    true
+  ],
+  "current_candidate": {
+    "version": "R14",
+    "source_commit": "d61b44d",
+    "change": "Only human transport reach intervalization/readback; original endpoint solver/target/curve and all gates remain.",
+    "status": "PAUSED_RECORDED_STATE_DIAGNOSTIC_QUEUED",
+    "probe_pid": 813430,
+    "probe_seed": 106031003,
+    "next_model_seed": 106030008,
+    "next_model_run": false,
+    "reference_reuse": "Reference has zero humantransport reaches. CPU exact-source/robot-branch/tracecoverage proof; existing completed R13 video retained, no new R14 reference or fresh matched-seed pair claimed."
+  },
+  "independent_review": false,
+  "training": false
+}

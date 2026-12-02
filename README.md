@@ -97,6 +97,8 @@ human scheduler, Qwen interface, external data, and native environment requireme
 | 9504 | Drawing / 그림 활동 준비 | Preserve the original drawing objective, including the actual activity book. |
 | 9505 | Workspace relocation / 재택 작업 공간 이전 | Actual laptop, monitor, keyboard, mouse and dock; spare electronics and play materials sorted into bins. |
 
+The separate [workspace v2 workflow](docs/workspace_reference_v15.md) develops preparation, transport, setup, use verification and physical cable cleanup. Its current native/reference/model evidence is reported there; historical9505 is preserved.
+
 9501 now uses `family_travel_packing_v2`; 9502–9505 retain their earlier definitions
 pending goal/resource review. Reusing case IDs does not inherit old native
 instance handles, poses, seeds, or results.

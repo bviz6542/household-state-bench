@@ -1,0 +1,203 @@
+{
+  "status": "SAVED_INPUT_RESPONSE_CONSISTENCY_PASS",
+  "independent_peer_review": false,
+  "model": "Qwen/Qwen3.8-27B",
+  "plan_sha256": "29bace0af778dab2f1e35b37a73af01ccd0d597641c31a3d9d41ee6ad8aa6eed",
+  "actual_new_responses": 6,
+  "new_native_episodes": 0,
+  "baseline_regenerations": 0,
+  "training_steps": 0,
+  "selected_baseline_strict_valid": 5,
+  "new_strict_valid": 4,
+  "selected_baseline_strict_same_target_repeat": 3,
+  "new_strict_same_target_repeat": 0,
+  "new_format_invalid": 2,
+  "new_strict_commands_available_in_recorded_state": 0,
+  "causal_scope": "Conditional output difference with exact recorded images/static text/controls/history except feedback detail. Not independent episodes, closed-loop success, task-time effect, or a vision-vs-memory isolation.",
+  "records": [
+    {
+      "case_id": "snapshot_00_decision_0048",
+      "source_decision_index": 48,
+      "source_native_seconds": 254.89600000001096,
+      "target_item": "keyboard",
+      "raw_response": "MOVE mouse new_desk",
+      "baseline_raw_response": "MOVE keyboard new_desk",
+      "strict_action": "MOVE mouse new_desk",
+      "baseline_strict_action": "MOVE keyboard new_desk",
+      "changed_feedback_rows": 1,
+      "wall_seconds": 3.2193524837493896,
+      "new_native": 0,
+      "output_repaired": false,
+      "hardmask": false,
+      "exact_input_control": true,
+      "recorded_state_interpretation": "mouse already released at new_desk184.896s; not another available transport; fenced outputs are invalid before dispatch",
+      "interpretation_scope": "Past raw events only; new action not executed, no new rejection ACK or task outcome",
+      "evidence": [
+        {
+          "path": "episode/events.json",
+          "sha256": "6f4f1989f95b55d2d0fb180bafdd0dae40e64def2215b98f2d6fd1daa930de7e",
+          "past_release": {
+            "type": "release_ACK",
+            "world_time": 184.896000000005,
+            "item": "mouse",
+            "support": "new_desk",
+            "native_id": 377
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "snapshot_01_decision_0049",
+      "source_decision_index": 49,
+      "source_native_seconds": 259.8960000000108,
+      "target_item": "keyboard",
+      "raw_response": "```text\nMOVE mouse new_desk\n```",
+      "baseline_raw_response": "WAIT",
+      "strict_action": null,
+      "baseline_strict_action": "WAIT",
+      "changed_feedback_rows": 2,
+      "wall_seconds": 3.3345370292663574,
+      "new_native": 0,
+      "output_repaired": false,
+      "hardmask": false,
+      "exact_input_control": true,
+      "recorded_state_interpretation": "mouse already released at new_desk184.896s; not another available transport; fenced outputs are invalid before dispatch",
+      "interpretation_scope": "Past raw events only; new action not executed, no new rejection ACK or task outcome",
+      "evidence": [
+        {
+          "path": "episode/events.json",
+          "sha256": "6f4f1989f95b55d2d0fb180bafdd0dae40e64def2215b98f2d6fd1daa930de7e",
+          "past_release": {
+            "type": "release_ACK",
+            "world_time": 184.896000000005,
+            "item": "mouse",
+            "support": "new_desk",
+            "native_id": 377
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "snapshot_02_decision_0025",
+      "source_decision_index": 25,
+      "source_native_seconds": 125.0000000000001,
+      "target_item": "laptop",
+      "raw_response": "MOVE keyboard new_desk",
+      "baseline_raw_response": "The robot is currently positioned at the old desk, with the laptop, keyboard, and mouse visible on the surface. The previous attempt to move the laptop was rejected due to a transport precondition, likely because the robot was not in the correct position or orientation to grasp it. The human is currently at the new desk, preparing the workspace. The robot needs to move the items from the old desk to the new desk. Since the robot is already at the old desk, it should attempt to move the items. I will start by moving the laptop.\n\nMOVE laptop new_desk",
+      "strict_action": "MOVE keyboard new_desk",
+      "baseline_strict_action": null,
+      "changed_feedback_rows": 1,
+      "wall_seconds": 2.6358747482299805,
+      "new_native": 0,
+      "output_repaired": false,
+      "hardmask": false,
+      "exact_input_control": true,
+      "recorded_state_interpretation": "keyboard reserved by human; physical grasp only later at153.496s; claim is private audit evidence, not a new model input",
+      "interpretation_scope": "Past raw events only; new action not executed, no new rejection ACK or task outcome",
+      "evidence": [
+        {
+          "path": "episode/private_workflow_events.json",
+          "sha256": "d0cc955fe004c06a43bfa18e2848f5512b405682cbdf111882436813d0a088b0",
+          "past_event": {
+            "event": "transport_claim",
+            "native_time_seconds": 99.69599999999974,
+            "actor": "human",
+            "item": "keyboard"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "snapshot_03_decision_0026",
+      "source_decision_index": 26,
+      "source_native_seconds": 130.0000000000003,
+      "target_item": "laptop",
+      "raw_response": "MOVE keyboard new_desk",
+      "baseline_raw_response": "MOVE laptop new_desk",
+      "strict_action": "MOVE keyboard new_desk",
+      "baseline_strict_action": "MOVE laptop new_desk",
+      "changed_feedback_rows": 1,
+      "wall_seconds": 2.696624279022217,
+      "new_native": 0,
+      "output_repaired": false,
+      "hardmask": false,
+      "exact_input_control": true,
+      "recorded_state_interpretation": "keyboard reserved by human; physical grasp only later at153.496s; claim is private audit evidence, not a new model input",
+      "interpretation_scope": "Past raw events only; new action not executed, no new rejection ACK or task outcome",
+      "evidence": [
+        {
+          "path": "episode/private_workflow_events.json",
+          "sha256": "d0cc955fe004c06a43bfa18e2848f5512b405682cbdf111882436813d0a088b0",
+          "past_event": {
+            "event": "transport_claim",
+            "native_time_seconds": 99.69599999999974,
+            "actor": "human",
+            "item": "keyboard"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "snapshot_04_decision_0047",
+      "source_decision_index": 47,
+      "source_native_seconds": 249.89600000001053,
+      "target_item": "keyboard",
+      "raw_response": "```text\nMOVE mouse new_desk\n```",
+      "baseline_raw_response": "WAIT",
+      "strict_action": null,
+      "baseline_strict_action": "WAIT",
+      "changed_feedback_rows": 1,
+      "wall_seconds": 3.278400421142578,
+      "new_native": 0,
+      "output_repaired": false,
+      "hardmask": false,
+      "exact_input_control": true,
+      "recorded_state_interpretation": "mouse already released at new_desk184.896s; not another available transport; fenced outputs are invalid before dispatch",
+      "interpretation_scope": "Past raw events only; new action not executed, no new rejection ACK or task outcome",
+      "evidence": [
+        {
+          "path": "episode/events.json",
+          "sha256": "6f4f1989f95b55d2d0fb180bafdd0dae40e64def2215b98f2d6fd1daa930de7e",
+          "past_release": {
+            "type": "release_ACK",
+            "world_time": 184.896000000005,
+            "item": "mouse",
+            "support": "new_desk",
+            "native_id": 377
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "snapshot_05_decision_0027",
+      "source_decision_index": 27,
+      "source_native_seconds": 135.00000000000074,
+      "target_item": "laptop",
+      "raw_response": "MOVE keyboard new_desk",
+      "baseline_raw_response": "MOVE laptop new_desk",
+      "strict_action": "MOVE keyboard new_desk",
+      "baseline_strict_action": "MOVE laptop new_desk",
+      "changed_feedback_rows": 2,
+      "wall_seconds": 2.4187893867492676,
+      "new_native": 0,
+      "output_repaired": false,
+      "hardmask": false,
+      "exact_input_control": true,
+      "recorded_state_interpretation": "keyboard reserved by human; physical grasp only later at153.496s; claim is private audit evidence, not a new model input",
+      "interpretation_scope": "Past raw events only; new action not executed, no new rejection ACK or task outcome",
+      "evidence": [
+        {
+          "path": "episode/private_workflow_events.json",
+          "sha256": "d0cc955fe004c06a43bfa18e2848f5512b405682cbdf111882436813d0a088b0",
+          "past_event": {
+            "event": "transport_claim",
+            "native_time_seconds": 99.69599999999974,
+            "actor": "human",
+            "item": "keyboard"
+          }
+        }
+      ]
+    }
+  ],
+  "token_scope": "CPU tokenizer and savedJSON comparison only; no forward/encoder/argmax/Native replay"
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "workspace_three_view_useframe_v3_r13",
+  "image_order": [
+    "bird",
+    "human",
+    "robot"
+  ],
+  "default_condition": "identity_captioned",
+  "conditions": {
+    "identity_captioned": {
+      "bird": "Current known object/actor IDs projected at measured native positions",
+      "human": "raw",
+      "robot": "raw",
+      "dynamic_text": false
+    },
+    "raw_vision": {
+      "bird": "raw",
+      "human": "raw",
+      "robot": "raw",
+      "dynamic_text": false
+    }
+  },
+  "object_ids": [
+    "laptop",
+    "keyboard",
+    "mouse",
+    "usb_cable",
+    "monitor",
+    "usb_dock",
+    "old_desk",
+    "new_desk",
+    "workspace_chair",
+    "human",
+    "robot"
+  ],
+  "complete_static_grammar": [
+    "MOVE laptop new_desk",
+    "MOVE keyboard new_desk",
+    "MOVE mouse new_desk",
+    "MOVE usb_cable cable_storage",
+    "WAIT"
+  ],
+  "neutral_prompt": "Free the temporary shared work table for the household meal and resume personal work at the dedicated desk. Move laptop, keyboard and mouse from old_desk to new_desk. The human prepares the in-use laptop, installs the arrived devices and verifies work at the new desk. After work verification, move usb_cable from old_desk to cable_storage on new_desk. Finish with the old table clear of task items, all required devices released on the new desk, cable released in cable_storage, completed human work, both actors empty handed and no pending jobs.\nYou control the robot. Return exactly one line from this full static action grammar:\nMOVE laptop new_desk\nMOVE keyboard new_desk\nMOVE mouse new_desk\nMOVE usb_cable cable_storage\nWAIT\nThe human can also carry devices and performs preparation/setup/work. Choose using the three current images and actual action feedback. Runtime preconditions may reject a command; never assume an unshown private future sequence.\nDevice yaw is unconstrained. Human preparation/setup/typing are authored gesture-level task states, not OS operation or ergonomic alignment proof. Devices must remain upright and in front of actual human work poses; use current images and actual feedback only.\nPublic runtime mechanics: the dedicated desk has a declared negative-Z user side; transport turns the actor while retaining the same held object. Device yaw remains unconstrained and current work predicates still apply. WAIT executes fifty control intervals; measured native time is recorded. Invalid or currently rejected choices also cause a separately recorded literal fifty-interval wait. There are at most 64 robot decisions; no future human order or private progress is given. Human entry and exit motion each use the same fixed80 control intervals in both policy arms; all measured work and motion predicates still apply. A MOVE completes only after the released-object current support is verified following the existing actual hand retraction; pending work retains its claim.\nThe episode execution budget is 300 native seconds. The controller requests 0.1-second intervals and records actual elapsed native time. Model inference does not advance native time.",
+  "private_excluded": [
+    "selected human policy",
+    "future or remaining human actions",
+    "work elapsed/due/readiness flags",
+    "progress counters/evaluator answers",
+    "permissible help set"
+  ],
+  "camera_meaning": {
+    "bird": "fixed external whole-house camera",
+    "human": "external current human work/tracking camera",
+    "robot": "external Spot tracking camera, not head RGB sensor"
+  },
+  "proposed_not_model_evaluated": true,
+  "yaw_goal": "unconstrained; no hidden preferred orientation",
+  "runtime_version": "workspace_dedicated_useframe_pi_v3_r13_fixed80",
+  "wait_intervals": 50,
+  "max_native_seconds": 300
+}

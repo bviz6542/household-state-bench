@@ -198,9 +198,11 @@ class WorkspaceInputTests(unittest.TestCase):
         source=REPO/'benchmark/scenarios/workspace_relocation_v2'
         package=REPO/'src/household_state_bench/data/scenarios/workspace_relocation_v2'
         paths=list(source.rglob('*.json'))
-        self.assertGreaterEqual(len(paths),6)
-        self.assertEqual({x.relative_to(source).as_posix() for x in paths},
-                         {x.relative_to(package).as_posix() for x in package.rglob('*.json')})
+        required={'definition.json','inference_protocol.json','checklist.json',
+                  'cpu_readiness.json','motion_bindings.json','private/human_policies.json'}
+        source_paths={p.relative_to(source).as_posix() for p in paths}
+        self.assertTrue(required <= source_paths)
+        self.assertEqual(source_paths,{p.relative_to(package).as_posix() for p in package.rglob('*.json')})
         for path in paths:self.assertEqual(path.read_bytes(),(package/path.relative_to(source)).read_bytes())
 
 

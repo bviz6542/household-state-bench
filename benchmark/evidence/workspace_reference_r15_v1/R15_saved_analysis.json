@@ -1,0 +1,4756 @@
+{
+  "status": "SAVED_INPUT_CLOCK_ACK_CONSISTENCY_PASS",
+  "independent_review": false,
+  "scope": "Saved evidence only; no new native, model forward, encoder, argmax or optimizer replay.",
+  "result_SHA": "8bf70de655562534f1f37b1a7727737832ab53393402029d512988a9027e34d3",
+  "native_seconds": 278.49600000000976,
+  "native_ticks": 2785,
+  "video_frames": 2786,
+  "raw_result_status": "ERROR",
+  "raw_error": "TimeoutError('Native deadline reserve unavailable; no ACK or snap-to-finish')",
+  "scored_task_outcome": "INCOMPLETE_NATIVE_BUDGET_ADMISSION_STOP",
+  "model_calls": 53,
+  "raw_response_counts": {
+    "MOVE laptop new_desk": 17,
+    "WAIT": 20,
+    "The robot is currently positioned at the old desk, with the laptop, keyboard, and mouse visible on the surface. The previous attempt to move the laptop was rejected due to a transport precondition, likely because the robot was not in the correct position or orientation to grasp it. The human is currently at the new desk, preparing the workspace. The robot needs to move the items from the old desk to the new desk. Since the robot is already at the old desk, it should attempt to move the items. I will start by moving the laptop.\n\nMOVE laptop new_desk": 1,
+    "MOVE keyboard new_desk": 14,
+    "MOVE mouse new_desk": 1
+  },
+  "completed_feedback_counts": {
+    "REJECTED_PRECONDITION": 30,
+    "WAIT_COMPLETED": 20,
+    "INVALID_OUTPUT": 1,
+    "SUCCESS": 1
+  },
+  "rejection_details": {
+    "Current precondition rejected; literal actual WAIT: BUSY: current human interaction lease": 8,
+    "Current precondition rejected; literal actual WAIT: BUSY: same-item live job (including retract)": 12,
+    "Current precondition rejected; literal actual WAIT: Transport precondition not met": 10,
+    "Raw output rejected; literal actual WAIT: One complete raw action line required": 1
+  },
+  "pending_choices": 1,
+  "budget_admission": {
+    "declared_deadline_native_seconds": 300,
+    "stopped_native_seconds": 278.49600000000976,
+    "unused_native_seconds": 21.503999999990242,
+    "required_worst_case_entry_work_exit_seconds": 35.20000161,
+    "source_INTERVAL_UPPER_seconds": 0.20000001,
+    "original_raw_status_preserved": true,
+    "hard_300_seconds_reached": false,
+    "interpretation": "Protocol budget-admission incomplete, not actual300s exhaustion or EE/HTTP/allocator error; conservative reservation itself limits the outcome and was not changed after seeing results."
+  },
+  "work_ACKs": [
+    {
+      "event": "work_commit_ACK",
+      "native_time_seconds": 13.999999999999984,
+      "kind": "prepare_laptop",
+      "item": "laptop",
+      "elapsed": 5.999999999999979,
+      "due": true,
+      "duration": 6.0,
+      "native_id": 375,
+      "success": true,
+      "native_motion_measurement": {
+        "measurement_source": "native_adapter",
+        "actor": "human",
+        "item": "laptop",
+        "native_id": 375,
+        "samples": 60,
+        "max_joint_component_change": 0.029995501041412354,
+        "max_native_link_rotation_change": 0.09603089094161987,
+        "limit": "Measured native joints+skeletal link rotation; not OS, keys, skin contact or skinned-vertex validation"
+      },
+      "abstraction": "authored native pose+valid duration, not OS/plug/hinge execution"
+    },
+    {
+      "event": "work_commit_ACK",
+      "native_time_seconds": 91.69599999999963,
+      "kind": "configure_laptop",
+      "item": "laptop",
+      "elapsed": 6.000000000000085,
+      "due": true,
+      "duration": 6.0,
+      "native_id": 375,
+      "success": true,
+      "native_motion_measurement": {
+        "measurement_source": "native_adapter",
+        "actor": "human",
+        "item": "laptop",
+        "native_id": 375,
+        "samples": 60,
+        "max_joint_component_change": 0.029995501041412354,
+        "max_native_link_rotation_change": 0.09974098205566406,
+        "limit": "Measured native joints+skeletal link rotation; not OS, keys, skin contact or skinned-vertex validation"
+      },
+      "abstraction": "authored native pose+valid duration, not OS/plug/hinge execution"
+    },
+    {
+      "event": "work_commit_ACK",
+      "native_time_seconds": 234.2960000000092,
+      "kind": "install_keyboard",
+      "item": "keyboard",
+      "elapsed": 4.000000000000341,
+      "due": true,
+      "duration": 4.0,
+      "native_id": 376,
+      "success": true,
+      "native_motion_measurement": {
+        "measurement_source": "native_adapter",
+        "actor": "human",
+        "item": "keyboard",
+        "native_id": 376,
+        "samples": 40,
+        "max_joint_component_change": 0.029995501041412354,
+        "max_native_link_rotation_change": 0.09718909859657288,
+        "limit": "Measured native joints+skeletal link rotation; not OS, keys, skin contact or skinned-vertex validation"
+      },
+      "abstraction": "authored native pose+valid duration, not OS/plug/hinge execution"
+    },
+    {
+      "event": "work_commit_ACK",
+      "native_time_seconds": 261.4000000000107,
+      "kind": "install_mouse",
+      "item": "mouse",
+      "elapsed": 3.9999999999997726,
+      "due": true,
+      "duration": 4.0,
+      "native_id": 377,
+      "success": true,
+      "native_motion_measurement": {
+        "measurement_source": "native_adapter",
+        "actor": "human",
+        "item": "mouse",
+        "native_id": 377,
+        "samples": 40,
+        "max_joint_component_change": 0.029995501041412354,
+        "max_native_link_rotation_change": 0.10457143187522888,
+        "limit": "Measured native joints+skeletal link rotation; not OS, keys, skin contact or skinned-vertex validation"
+      },
+      "abstraction": "authored native pose+valid duration, not OS/plug/hinge execution"
+    }
+  ],
+  "grasp_release_ACKs": [
+    {
+      "type": "grasp_ACK",
+      "tick": 242,
+      "world_time": 24.199999999999946,
+      "actor": "human",
+      "item": "laptop",
+      "native_id": 375,
+      "success": true,
+      "hand_grip_distance_m": 0.0027294076261832113,
+      "force_snap_intermediate_delta_m": 0.10311904549598694,
+      "net_object_pose_change_m": 0.0,
+      "physical_contact_force_validated": false
+    },
+    {
+      "type": "release_ACK",
+      "tick": 757,
+      "world_time": 75.6959999999994,
+      "actor": "human",
+      "item": "laptop",
+      "native_id": 375,
+      "success": true,
+      "support": "new_desk",
+      "position": [
+        -2.4818646907806396,
+        0.7625790238380432,
+        -2.06496262550354
+      ],
+      "rotation_xyzw": [
+        0.0,
+        -0.9986348152160645,
+        0.0,
+        0.05223502218723297
+      ],
+      "hand_grip_distance_m": 0.0027293300784124327,
+      "root_anchor_error_m": 0.002976882831126203,
+      "desnap_delta_m": 0.0,
+      "authored_pose_correction_m": 0.0,
+      "grasp_manager_empty": true,
+      "actual_retract_intervals": 8,
+      "all_support_diagnostic": {
+        "actor": "human",
+        "item": "laptop",
+        "native_id": 375,
+        "phase": "AFTER_ACTUAL_RETRACT",
+        "tick": 757,
+        "native_time": 75.6959999999994,
+        "pending_release": {
+          "native_id": 375,
+          "actor": "human",
+          "desnap_tick": 748,
+          "desnap_native_time": 74.79999999999939,
+          "grip_error_m": 0.0027293300784124327,
+          "initial_root_error_m": 0.002976882831126203,
+          "desnap_delta_m": 0.0,
+          "retract_steps": 8,
+          "last_retract_command_tick": 756,
+          "last_retract_command_native_time": 75.5999999999994
+        },
+        "support": {
+          "rays": [
+            {
+              "origin": [
+                -2.634452724456787,
+                0.7825790238380432,
+                -2.1693445801734925
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005923271179199219,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.0044416691549122355,
+                  "point": [
+                    -2.6344528198242188,
+                    0.7781372666358948,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025923206647858025,
+                  "point": [
+                    -2.6344528198242188,
+                    0.756655752658844,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.026579009434208274,
+                  "point": [
+                    -2.6344528198242188,
+                    0.7559999227523804,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563976942747832,
+                  "point": [
+                    -2.634453058242798,
+                    0.026181280612945557,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.6344528198242188,
+                    0.00019997358322143555,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.6344528198242188,
+                    0.00010001659393310547,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.6344528198242188,
+                    -5.960464477539063e-08,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.634452724456787,
+                0.7825790238380432,
+                -2.024430572986603
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.0020034313201904297,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.0038319687638431804,
+                  "point": [
+                    -2.634453058242798,
+                    0.778747022151947,
+                    -2.024430751800537
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.018238984765484932,
+                  "point": [
+                    -2.6344525814056396,
+                    0.7643399834632874,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.022003407869488,
+                  "point": [
+                    -2.6344528198242188,
+                    0.7605755925178528,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025536596644669774,
+                  "point": [
+                    -2.6344528198242188,
+                    0.7570423483848572,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563976010680199,
+                  "point": [
+                    -2.634453058242798,
+                    0.026181399822235107,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.6344528198242188,
+                    0.00019997358322143555,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.6344528198242188,
+                    0.00010001659393310547,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.6344528198242188,
+                    -5.960464477539063e-08,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.634452724456787,
+                0.7825790238380432,
+                -1.879516565799713
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005207359790802002,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025207320451736452,
+                  "point": [
+                    -2.6344528198242188,
+                    0.7573716640472412,
+                    -1.8795164823532104
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.026522782454267146,
+                  "point": [
+                    -2.6344528198242188,
+                    0.7560561895370483,
+                    -1.8795167207717896
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563979738950729,
+                  "point": [
+                    -2.634453058242798,
+                    0.02618098258972168,
+                    -1.8795167207717896
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.6344528198242188,
+                    0.00019997358322143555,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.6344528198242188,
+                    0.00010001659393310547,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.6344528198242188,
+                    -5.960464477539063e-08,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.4776129722595215,
+                0.7825790238380432,
+                -2.1693445801734925
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.006148695945739746,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.0038004007982090134,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7787785530090332,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.01839586339890957,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7641831636428833,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.0261486039031297,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7564303278923035,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027076046150177717,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7555029392242432,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23687186405062674,
+                  "point": [
+                    -2.4776129722595215,
+                    0.545707106590271,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2403855726122856,
+                  "point": [
+                    -2.4776127338409424,
+                    0.5421934127807617,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563977874815464,
+                  "point": [
+                    -2.4776129722595215,
+                    0.026181161403656006,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.4776129722595215,
+                    0.00019997358322143555,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.4776129722595215,
+                    0.00010001659393310547,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.4776129722595215,
+                    -5.960464477539063e-08,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.4776129722595215,
+                0.7825790238380432,
+                -2.024430572986603
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.0054419636726379395,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.002223062743432822,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7803559303283691,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.003580217296257617,
+                  "point": [
+                    -2.4776132106781006,
+                    0.7789987325668335,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.018060785084962845,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7645182013511658,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025441933525726202,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7571370601654053,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025976660726591945,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7566022872924805,
+                    -2.024430274963379
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23470201060175894,
+                  "point": [
+                    -2.4776129722595215,
+                    0.5478769540786743,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23656470116227865,
+                  "point": [
+                    -2.4776132106781006,
+                    0.5460143089294434,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563977874815464,
+                  "point": [
+                    -2.4776129722595215,
+                    0.026181161403656006,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.4776129722595215,
+                    0.00019997358322143555,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.4776129722595215,
+                    0.00010001659393310547,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.4776129722595215,
+                    -5.960464477539063e-08,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.4776129722595215,
+                0.7825790238380432,
+                -1.879516565799713
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.003681778907775879,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.023681747103109958,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7588972449302673,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02772467201575637,
+                  "point": [
+                    -2.4776129722595215,
+                    0.7548543214797974,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2310988701507449,
+                  "point": [
+                    -2.4776129722595215,
+                    0.5514801144599915,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23897863982245324,
+                  "point": [
+                    -2.4776129722595215,
+                    0.54360032081604,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563976010680199,
+                  "point": [
+                    -2.4776129722595215,
+                    0.026181399822235107,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.4776129722595215,
+                    0.00019997358322143555,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.4776129722595215,
+                    0.00010001659393310547,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.4776129722595215,
+                    -5.960464477539063e-08,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.320773220062256,
+                0.7825790238380432,
+                -2.1693445801734925
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.006579101085662842,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.0035665392037481087,
+                  "point": [
+                    -2.320773124694824,
+                    0.7790124416351318,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.026579009434208274,
+                  "point": [
+                    -2.320773124694824,
+                    0.7559999227523804,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027867942461743952,
+                  "point": [
+                    -2.320773124694824,
+                    0.7547110319137573,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2389998210594058,
+                  "point": [
+                    -2.320773124694824,
+                    0.5435791015625,
+                    -2.169344425201416
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.24090221770107745,
+                  "point": [
+                    -2.3207733631134033,
+                    0.5416768193244934,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563980671018362,
+                  "point": [
+                    -2.320773124694824,
+                    0.026180922985076904,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.320773124694824,
+                    0.00019997358322143555,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.320773124694824,
+                    0.00010001659393310547,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.320773124694824,
+                    -5.960464477539063e-08,
+                    -2.169344663619995
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.320773220062256,
+                0.7825790238380432,
+                -2.024430572986603
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.004749953746795654,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.004186970023438336,
+                  "point": [
+                    -2.320773124694824,
+                    0.77839195728302,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 375,
+                  "ray_distance": 0.01809263849630952,
+                  "point": [
+                    -2.320773124694824,
+                    0.7644863724708557,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02474991991184652,
+                  "point": [
+                    -2.320773124694824,
+                    0.7578290700912476,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027863305425271392,
+                  "point": [
+                    -2.320773124694824,
+                    0.7547156810760498,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.23893320152536032,
+                  "point": [
+                    -2.320773124694824,
+                    0.5436457991600037,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.24088576670736073,
+                  "point": [
+                    -2.320773124694824,
+                    0.5416932106018066,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563978806883097,
+                  "point": [
+                    -2.320773124694824,
+                    0.02618110179901123,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.320773124694824,
+                    0.00019997358322143555,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.320773124694824,
+                    0.00010001659393310547,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.320773124694824,
+                    -5.960464477539063e-08,
+                    -2.024430513381958
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.320773220062256,
+                0.7825790238380432,
+                -1.879516565799713
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.004794299602508545,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.024794239727780224,
+                  "point": [
+                    -2.320773124694824,
+                    0.7577847242355347,
+                    -1.8795164823532104
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02779633636586368,
+                  "point": [
+                    -2.320773124694824,
+                    0.7547826170921326,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.233453832231462,
+                  "point": [
+                    -2.320773124694824,
+                    0.5491251349449158,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.2340445766970515,
+                  "point": [
+                    -2.320773124694824,
+                    0.5485343933105469,
+                    -1.8795164823532104
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7563977874815464,
+                  "point": [
+                    -2.320773124694824,
+                    0.026181161403656006,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7823789863288403,
+                  "point": [
+                    -2.320773124694824,
+                    0.00019997358322143555,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7824789971858264,
+                  "point": [
+                    -2.320773124694824,
+                    0.00010001659393310547,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7825790080428123,
+                  "point": [
+                    -2.320773124694824,
+                    -5.960464477539063e-08,
+                    -1.8795166015625
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            }
+          ],
+          "all_nine_verified": true,
+          "current_actor_collision_ids": {
+            "0": {
+              "root_object_id": 296,
+              "link_object_ids_raw": {
+                "316": 19,
+                "315": 18,
+                "314": 17,
+                "313": 16,
+                "312": 15,
+                "311": 14,
+                "310": 13,
+                "297": 0,
+                "298": 1,
+                "299": 2,
+                "300": 3,
+                "301": 4,
+                "302": 5,
+                "303": 6,
+                "304": 7,
+                "305": 8,
+                "306": 9,
+                "307": 10,
+                "308": 11,
+                "309": 12
+              },
+              "native_links": [
+                {
+                  "link_index": 0,
+                  "name": "arm0.link_sh0"
+                },
+                {
+                  "link_index": 1,
+                  "name": "arm0.link_sh1"
+                },
+                {
+                  "link_index": 2,
+                  "name": "arm0.link_hr0"
+                },
+                {
+                  "link_index": 3,
+                  "name": "arm0.link_el0"
+                },
+                {
+                  "link_index": 4,
+                  "name": "arm0.link_el1"
+                },
+                {
+                  "link_index": 5,
+                  "name": "arm0.link_wr0"
+                },
+                {
+                  "link_index": 6,
+                  "name": "arm0.link_wr1"
+                },
+                {
+                  "link_index": 7,
+                  "name": "arm0.link_fngr"
+                },
+                {
+                  "link_index": 8,
+                  "name": "fl.hip"
+                },
+                {
+                  "link_index": 9,
+                  "name": "fl.uleg"
+                },
+                {
+                  "link_index": 10,
+                  "name": "fl.lleg"
+                },
+                {
+                  "link_index": 11,
+                  "name": "fr.hip"
+                },
+                {
+                  "link_index": 12,
+                  "name": "fr.uleg"
+                },
+                {
+                  "link_index": 13,
+                  "name": "fr.lleg"
+                },
+                {
+                  "link_index": 14,
+                  "name": "hl.hip"
+                },
+                {
+                  "link_index": 15,
+                  "name": "hl.uleg"
+                },
+                {
+                  "link_index": 16,
+                  "name": "hl.lleg"
+                },
+                {
+                  "link_index": 17,
+                  "name": "hr.hip"
+                },
+                {
+                  "link_index": 18,
+                  "name": "hr.uleg"
+                },
+                {
+                  "link_index": 19,
+                  "name": "hr.lleg"
+                }
+              ]
+            },
+            "1": {
+              "root_object_id": 317,
+              "link_object_ids_raw": {
+                "371": 53,
+                "370": 52,
+                "369": 51,
+                "368": 50,
+                "367": 49,
+                "366": 48,
+                "365": 47,
+                "364": 46,
+                "363": 45,
+                "362": 44,
+                "361": 43,
+                "360": 42,
+                "359": 41,
+                "358": 40,
+                "357": 39,
+                "356": 38,
+                "355": 37,
+                "354": 36,
+                "353": 35,
+                "352": 34,
+                "351": 33,
+                "350": 32,
+                "349": 31,
+                "348": 30,
+                "347": 29,
+                "330": 12,
+                "329": 11,
+                "328": 10,
+                "327": 9,
+                "326": 8,
+                "325": 7,
+                "324": 6,
+                "323": 5,
+                "322": 4,
+                "321": 3,
+                "320": 2,
+                "319": 1,
+                "318": 0,
+                "331": 13,
+                "332": 14,
+                "333": 15,
+                "334": 16,
+                "335": 17,
+                "336": 18,
+                "337": 19,
+                "338": 20,
+                "339": 21,
+                "340": 22,
+                "341": 23,
+                "342": 24,
+                "343": 25,
+                "344": 26,
+                "345": 27,
+                "346": 28
+              },
+              "native_links": [
+                {
+                  "link_index": 0,
+                  "name": "left_hip"
+                },
+                {
+                  "link_index": 1,
+                  "name": "left_knee"
+                },
+                {
+                  "link_index": 2,
+                  "name": "left_ankle"
+                },
+                {
+                  "link_index": 3,
+                  "name": "left_foot"
+                },
+                {
+                  "link_index": 4,
+                  "name": "right_hip"
+                },
+                {
+                  "link_index": 5,
+                  "name": "right_knee"
+                },
+                {
+                  "link_index": 6,
+                  "name": "right_ankle"
+                },
+                {
+                  "link_index": 7,
+                  "name": "right_foot"
+                },
+                {
+                  "link_index": 8,
+                  "name": "spine1"
+                },
+                {
+                  "link_index": 9,
+                  "name": "spine2"
+                },
+                {
+                  "link_index": 10,
+                  "name": "spine3"
+                },
+                {
+                  "link_index": 11,
+                  "name": "neck"
+                },
+                {
+                  "link_index": 12,
+                  "name": "head"
+                },
+                {
+                  "link_index": 13,
+                  "name": "jaw"
+                },
+                {
+                  "link_index": 14,
+                  "name": "left_eye_smplhf"
+                },
+                {
+                  "link_index": 15,
+                  "name": "right_eye_smplhf"
+                },
+                {
+                  "link_index": 16,
+                  "name": "left_collar"
+                },
+                {
+                  "link_index": 17,
+                  "name": "left_shoulder"
+                },
+                {
+                  "link_index": 18,
+                  "name": "left_elbow"
+                },
+                {
+                  "link_index": 19,
+                  "name": "left_wrist"
+                },
+                {
+                  "link_index": 20,
+                  "name": "left_index1"
+                },
+                {
+                  "link_index": 21,
+                  "name": "left_index2"
+                },
+                {
+                  "link_index": 22,
+                  "name": "left_index3"
+                },
+                {
+                  "link_index": 23,
+                  "name": "left_middle1"
+                },
+                {
+                  "link_index": 24,
+                  "name": "left_middle2"
+                },
+                {
+                  "link_index": 25,
+                  "name": "left_middle3"
+                },
+                {
+                  "link_index": 26,
+                  "name": "left_pinky1"
+                },
+                {
+                  "link_index": 27,
+                  "name": "left_pinky2"
+                },
+                {
+                  "link_index": 28,
+                  "name": "left_pinky3"
+                },
+                {
+                  "link_index": 29,
+                  "name": "left_ring1"
+                },
+                {
+                  "link_index": 30,
+                  "name": "left_ring2"
+                },
+                {
+                  "link_index": 31,
+                  "name": "left_ring3"
+                },
+                {
+                  "link_index": 32,
+                  "name": "left_thumb1"
+                },
+                {
+                  "link_index": 33,
+                  "name": "left_thumb2"
+                },
+                {
+                  "link_index": 34,
+                  "name": "left_thumb3"
+                },
+                {
+                  "link_index": 35,
+                  "name": "right_collar"
+                },
+                {
+                  "link_index": 36,
+                  "name": "right_shoulder"
+                },
+                {
+                  "link_index": 37,
+                  "name": "right_elbow"
+                },
+                {
+                  "link_index": 38,
+                  "name": "right_wrist"
+                },
+                {
+                  "link_index": 39,
+                  "name": "right_index1"
+                },
+                {
+                  "link_index": 40,
+                  "name": "right_index2"
+                },
+                {
+                  "link_index": 41,
+                  "name": "right_index3"
+                },
+                {
+                  "link_index": 42,
+                  "name": "right_middle1"
+                },
+                {
+                  "link_index": 43,
+                  "name": "right_middle2"
+                },
+                {
+                  "link_index": 44,
+                  "name": "right_middle3"
+                },
+                {
+                  "link_index": 45,
+                  "name": "right_pinky1"
+                },
+                {
+                  "link_index": 46,
+                  "name": "right_pinky2"
+                },
+                {
+                  "link_index": 47,
+                  "name": "right_pinky3"
+                },
+                {
+                  "link_index": 48,
+                  "name": "right_ring1"
+                },
+                {
+                  "link_index": 49,
+                  "name": "right_ring2"
+                },
+                {
+                  "link_index": 50,
+                  "name": "right_ring3"
+                },
+                {
+                  "link_index": 51,
+                  "name": "right_thumb1"
+                },
+                {
+                  "link_index": 52,
+                  "name": "right_thumb2"
+                },
+                {
+                  "link_index": 53,
+                  "name": "right_thumb3"
+                }
+              ]
+            }
+          },
+          "actor_hits_filtered": false,
+          "force_contact_or_stability_validated": false
+        },
+        "native_is_on_top": true,
+        "current_destination_root_error_m": 0.002976882831126203,
+        "destination_root_limit_m": 0.08,
+        "authored_pose_correction_m": 0.0,
+        "release_ACK": true,
+        "current_support": "new_desk"
+      },
+      "placement_method": "Bounded actual desnap then existing real retract then unchanged nine-ray/native support and membership ACK"
+    },
+    {
+      "type": "grasp_ACK",
+      "tick": 1535,
+      "world_time": 153.4960000000023,
+      "actor": "human",
+      "item": "keyboard",
+      "native_id": 376,
+      "success": true,
+      "hand_grip_distance_m": 0.007168980574888621,
+      "force_snap_intermediate_delta_m": 0.011179058812558651,
+      "net_object_pose_change_m": 0.0,
+      "physical_contact_force_validated": false
+    },
+    {
+      "type": "grasp_ACK",
+      "tick": 1694,
+      "world_time": 169.40000000000367,
+      "actor": "robot",
+      "item": "mouse",
+      "native_id": 377,
+      "success": true,
+      "hand_grip_distance_m": 0.004767214491644848,
+      "force_snap_intermediate_delta_m": 0.017563609406352043,
+      "net_object_pose_change_m": 0.0,
+      "physical_contact_force_validated": false
+    },
+    {
+      "type": "release_ACK",
+      "tick": 1849,
+      "world_time": 184.896000000005,
+      "actor": "robot",
+      "item": "mouse",
+      "native_id": 377,
+      "success": true,
+      "support": "new_desk",
+      "position": [
+        -3.4007532596588135,
+        0.7630140781402588,
+        -2.2907044887542725
+      ],
+      "rotation_xyzw": [
+        0.0,
+        -1.0,
+        0.0,
+        7.549790126404332e-08
+      ],
+      "hand_grip_distance_m": 0.004767214491644848,
+      "root_anchor_error_m": 0.00155059918179056,
+      "desnap_delta_m": 0.0,
+      "authored_pose_correction_m": 0.0,
+      "grasp_manager_empty": true,
+      "actual_retract_intervals": 18,
+      "all_support_diagnostic": {
+        "actor": "robot",
+        "item": "mouse",
+        "native_id": 377,
+        "phase": "AFTER_ACTUAL_RETRACT",
+        "tick": 1849,
+        "native_time": 184.896000000005,
+        "pending_release": {
+          "native_id": 377,
+          "actor": "robot",
+          "desnap_tick": 1830,
+          "desnap_native_time": 183.00000000000483,
+          "grip_error_m": 0.004767214491644848,
+          "initial_root_error_m": 0.00155059918179056,
+          "desnap_delta_m": 0.0,
+          "retract_steps": 18,
+          "last_retract_command_tick": 1848,
+          "last_retract_command_native_time": 184.80000000000499
+        },
+        "support": {
+          "rays": [
+            {
+              "origin": [
+                -3.4244673252105713,
+                0.7830140781402588,
+                -2.332504415512085
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005978703498840332,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.006829107967205347,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7761849164962769,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.020951697705313566,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7620623707771301,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.0259786646720022,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7570353746414185,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027954985927790405,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7550590634346008,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.04788630853407085,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7351276874542236,
+                    -2.3325042724609375
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.055321575151756404,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7276924848556519,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7568336223065854,
+                  "point": [
+                    -3.4244673252105713,
+                    0.026180386543273926,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.4244673252105713,
+                    0.00019997358322143555,
+                    -2.3325047492980957
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.4244673252105713,
+                    0.00010007619857788086,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.4244673252105713,
+                    0.0,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.4244673252105713,
+                0.7830140781402588,
+                -2.2907044887542725
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.004498124122619629,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.015365000823512675,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7676490545272827,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.024498110190033916,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7585159540176392,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02701399374753237,
+                  "point": [
+                    -3.424467086791992,
+                    0.7560000419616699,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.052897197334095834,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7301168441772461,
+                    -2.2907042503356934
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.756833156272769,
+                  "point": [
+                    -3.4244673252105713,
+                    0.02618086338043213,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.4244673252105713,
+                    0.00019997358322143555,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.4244673252105713,
+                    0.00010007619857788086,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.4244673252105713,
+                    0.0,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.4244673252105713,
+                0.7830140781402588,
+                -2.24890456199646
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005190372467041016,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.01675793512258679,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7662560939788818,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.023586571346968413,
+                  "point": [
+                    -3.4244675636291504,
+                    0.7594274878501892,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025190368471667172,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7578237056732178,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.026715277722105385,
+                  "point": [
+                    -3.4244673252105713,
+                    0.7562987804412842,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.06338592916727066,
+                  "point": [
+                    -3.4244673252105713,
+                    0.719628095626831,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7568314785510302,
+                  "point": [
+                    -3.4244673252105713,
+                    0.02618253231048584,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.4244673252105713,
+                    0.00019997358322143555,
+                    -2.2489047050476074
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.4244673252105713,
+                    0.00010007619857788086,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.4244673252105713,
+                    0.0,
+                    -2.248904228210449
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.4007532596588135,
+                0.7830140781402588,
+                -2.332504415512085
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.0058713555335998535,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.006563893947750332,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7764501571655273,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02587129048071802,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7571427226066589,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02713785388506949,
+                  "point": [
+                    -3.4007534980773926,
+                    0.7558761835098267,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.04706653174944222,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7359474897384644,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.05224264118820429,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7307714223861694,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.756833156272769,
+                  "point": [
+                    -3.4007532596588135,
+                    0.02618086338043213,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.4007534980773926,
+                    0.00019997358322143555,
+                    -2.3325047492980957
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.4007532596588135,
+                    0.00010007619857788086,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.4007532596588135,
+                    0.0,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.4007532596588135,
+                0.7830140781402588,
+                -2.2907044887542725
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.00444263219833374,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.014187927562743428,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7688261270523071,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.01809995522722602,
+                  "point": [
+                    -3.4007534980773926,
+                    0.7649140954017639,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.024442558959126472,
+                  "point": [
+                    -3.4007532596588135,
+                    0.758571445941925,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027253873003646734,
+                  "point": [
+                    -3.4007532596588135,
+                    0.755760133266449,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.05511189488694072,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7279021739959717,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.11683306399732828,
+                  "point": [
+                    -3.4007530212402344,
+                    0.6661809682846069,
+                    -2.2907042503356934
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.756833529099822,
+                  "point": [
+                    -3.4007532596588135,
+                    0.026180505752563477,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.4007534980773926,
+                    0.00019997358322143555,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.4007532596588135,
+                    0.00010007619857788086,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.4007532596588135,
+                    0.0,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.4007532596588135,
+                0.7830140781402588,
+                -2.24890456199646
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005082845687866211,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.004640263640321793,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7783737778663635,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02508279621601105,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7579312324523926,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02671688553877175,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7562971711158752,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.06638853844255209,
+                  "point": [
+                    -3.4007532596588135,
+                    0.7166255712509155,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.756833156272769,
+                  "point": [
+                    -3.4007532596588135,
+                    0.02618086338043213,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.4007534980773926,
+                    0.00019997358322143555,
+                    -2.2489047050476074
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.4007532596588135,
+                    0.00010007619857788086,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.4007532596588135,
+                    0.0,
+                    -2.248904228210449
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.3770391941070557,
+                0.7830140781402588,
+                -2.332504415512085
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.004742562770843506,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.00487615830730647,
+                  "point": [
+                    -3.3770394325256348,
+                    0.7781379222869873,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.020951441386714578,
+                  "point": [
+                    -3.3770394325256348,
+                    0.7620626091957092,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.024742475021630527,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7582715153694153,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025764626991003754,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7572494149208069,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.04508529383689165,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7379287481307983,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.054596950821578505,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7284170389175415,
+                    -2.3325042724609375
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7568336223065854,
+                  "point": [
+                    -3.3770391941070557,
+                    0.026180386543273926,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.3770391941070557,
+                    0.00019997358322143555,
+                    -2.3325047492980957
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.3770391941070557,
+                    0.00010007619857788086,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.3770391941070557,
+                    0.0,
+                    -2.3325045108795166
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.3770391941070557,
+                0.7830140781402588,
+                -2.2907044887542725
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.0037629008293151855,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.015365053252317013,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7676489949226379,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.0237628369871527,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7592511773109436,
+                    -2.2907042503356934
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.024335406133905054,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7586786150932312,
+                    -2.2907042503356934
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.052928211884573105,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7300858497619629,
+                    -2.2907042503356934
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7568330630660057,
+                  "point": [
+                    -3.3770391941070557,
+                    0.02618098258972168,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.3770391941070557,
+                    0.00019997358322143555,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.3770391941070557,
+                    0.00010007619857788086,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.3770391941070557,
+                    0.0,
+                    -2.2907044887542725
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.3770391941070557,
+                0.7830140781402588,
+                -2.24890456199646
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.004974305629730225,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.013756153057329358,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7692579030990601,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 377,
+                  "ray_distance": 0.023586489791050554,
+                  "point": [
+                    -3.3770391941070557,
+                    0.759427547454834,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.024974256940186026,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7580397725105286,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.026716908840462565,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7562971115112305,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 296,
+                  "ray_distance": 0.06352429460734128,
+                  "point": [
+                    -3.3770391941070557,
+                    0.7194897532463074,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7568332494795322,
+                  "point": [
+                    -3.3770391941070557,
+                    0.026180803775787354,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.782814075499773,
+                  "point": [
+                    -3.3770391941070557,
+                    0.00019997358322143555,
+                    -2.2489047050476074
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7829139931499959,
+                  "point": [
+                    -3.3770391941070557,
+                    0.00010007619857788086,
+                    -2.2489044666290283
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7830140040069818,
+                  "point": [
+                    -3.3770391941070557,
+                    0.0,
+                    -2.248904228210449
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            }
+          ],
+          "all_nine_verified": true,
+          "current_actor_collision_ids": {
+            "0": {
+              "root_object_id": 296,
+              "link_object_ids_raw": {
+                "316": 19,
+                "315": 18,
+                "314": 17,
+                "313": 16,
+                "312": 15,
+                "311": 14,
+                "310": 13,
+                "297": 0,
+                "298": 1,
+                "299": 2,
+                "300": 3,
+                "301": 4,
+                "302": 5,
+                "303": 6,
+                "304": 7,
+                "305": 8,
+                "306": 9,
+                "307": 10,
+                "308": 11,
+                "309": 12
+              },
+              "native_links": [
+                {
+                  "link_index": 0,
+                  "name": "arm0.link_sh0"
+                },
+                {
+                  "link_index": 1,
+                  "name": "arm0.link_sh1"
+                },
+                {
+                  "link_index": 2,
+                  "name": "arm0.link_hr0"
+                },
+                {
+                  "link_index": 3,
+                  "name": "arm0.link_el0"
+                },
+                {
+                  "link_index": 4,
+                  "name": "arm0.link_el1"
+                },
+                {
+                  "link_index": 5,
+                  "name": "arm0.link_wr0"
+                },
+                {
+                  "link_index": 6,
+                  "name": "arm0.link_wr1"
+                },
+                {
+                  "link_index": 7,
+                  "name": "arm0.link_fngr"
+                },
+                {
+                  "link_index": 8,
+                  "name": "fl.hip"
+                },
+                {
+                  "link_index": 9,
+                  "name": "fl.uleg"
+                },
+                {
+                  "link_index": 10,
+                  "name": "fl.lleg"
+                },
+                {
+                  "link_index": 11,
+                  "name": "fr.hip"
+                },
+                {
+                  "link_index": 12,
+                  "name": "fr.uleg"
+                },
+                {
+                  "link_index": 13,
+                  "name": "fr.lleg"
+                },
+                {
+                  "link_index": 14,
+                  "name": "hl.hip"
+                },
+                {
+                  "link_index": 15,
+                  "name": "hl.uleg"
+                },
+                {
+                  "link_index": 16,
+                  "name": "hl.lleg"
+                },
+                {
+                  "link_index": 17,
+                  "name": "hr.hip"
+                },
+                {
+                  "link_index": 18,
+                  "name": "hr.uleg"
+                },
+                {
+                  "link_index": 19,
+                  "name": "hr.lleg"
+                }
+              ]
+            },
+            "1": {
+              "root_object_id": 317,
+              "link_object_ids_raw": {
+                "371": 53,
+                "370": 52,
+                "369": 51,
+                "368": 50,
+                "367": 49,
+                "366": 48,
+                "365": 47,
+                "364": 46,
+                "363": 45,
+                "362": 44,
+                "361": 43,
+                "360": 42,
+                "359": 41,
+                "358": 40,
+                "357": 39,
+                "356": 38,
+                "355": 37,
+                "354": 36,
+                "353": 35,
+                "352": 34,
+                "351": 33,
+                "350": 32,
+                "349": 31,
+                "348": 30,
+                "347": 29,
+                "330": 12,
+                "329": 11,
+                "328": 10,
+                "327": 9,
+                "326": 8,
+                "325": 7,
+                "324": 6,
+                "323": 5,
+                "322": 4,
+                "321": 3,
+                "320": 2,
+                "319": 1,
+                "318": 0,
+                "331": 13,
+                "332": 14,
+                "333": 15,
+                "334": 16,
+                "335": 17,
+                "336": 18,
+                "337": 19,
+                "338": 20,
+                "339": 21,
+                "340": 22,
+                "341": 23,
+                "342": 24,
+                "343": 25,
+                "344": 26,
+                "345": 27,
+                "346": 28
+              },
+              "native_links": [
+                {
+                  "link_index": 0,
+                  "name": "left_hip"
+                },
+                {
+                  "link_index": 1,
+                  "name": "left_knee"
+                },
+                {
+                  "link_index": 2,
+                  "name": "left_ankle"
+                },
+                {
+                  "link_index": 3,
+                  "name": "left_foot"
+                },
+                {
+                  "link_index": 4,
+                  "name": "right_hip"
+                },
+                {
+                  "link_index": 5,
+                  "name": "right_knee"
+                },
+                {
+                  "link_index": 6,
+                  "name": "right_ankle"
+                },
+                {
+                  "link_index": 7,
+                  "name": "right_foot"
+                },
+                {
+                  "link_index": 8,
+                  "name": "spine1"
+                },
+                {
+                  "link_index": 9,
+                  "name": "spine2"
+                },
+                {
+                  "link_index": 10,
+                  "name": "spine3"
+                },
+                {
+                  "link_index": 11,
+                  "name": "neck"
+                },
+                {
+                  "link_index": 12,
+                  "name": "head"
+                },
+                {
+                  "link_index": 13,
+                  "name": "jaw"
+                },
+                {
+                  "link_index": 14,
+                  "name": "left_eye_smplhf"
+                },
+                {
+                  "link_index": 15,
+                  "name": "right_eye_smplhf"
+                },
+                {
+                  "link_index": 16,
+                  "name": "left_collar"
+                },
+                {
+                  "link_index": 17,
+                  "name": "left_shoulder"
+                },
+                {
+                  "link_index": 18,
+                  "name": "left_elbow"
+                },
+                {
+                  "link_index": 19,
+                  "name": "left_wrist"
+                },
+                {
+                  "link_index": 20,
+                  "name": "left_index1"
+                },
+                {
+                  "link_index": 21,
+                  "name": "left_index2"
+                },
+                {
+                  "link_index": 22,
+                  "name": "left_index3"
+                },
+                {
+                  "link_index": 23,
+                  "name": "left_middle1"
+                },
+                {
+                  "link_index": 24,
+                  "name": "left_middle2"
+                },
+                {
+                  "link_index": 25,
+                  "name": "left_middle3"
+                },
+                {
+                  "link_index": 26,
+                  "name": "left_pinky1"
+                },
+                {
+                  "link_index": 27,
+                  "name": "left_pinky2"
+                },
+                {
+                  "link_index": 28,
+                  "name": "left_pinky3"
+                },
+                {
+                  "link_index": 29,
+                  "name": "left_ring1"
+                },
+                {
+                  "link_index": 30,
+                  "name": "left_ring2"
+                },
+                {
+                  "link_index": 31,
+                  "name": "left_ring3"
+                },
+                {
+                  "link_index": 32,
+                  "name": "left_thumb1"
+                },
+                {
+                  "link_index": 33,
+                  "name": "left_thumb2"
+                },
+                {
+                  "link_index": 34,
+                  "name": "left_thumb3"
+                },
+                {
+                  "link_index": 35,
+                  "name": "right_collar"
+                },
+                {
+                  "link_index": 36,
+                  "name": "right_shoulder"
+                },
+                {
+                  "link_index": 37,
+                  "name": "right_elbow"
+                },
+                {
+                  "link_index": 38,
+                  "name": "right_wrist"
+                },
+                {
+                  "link_index": 39,
+                  "name": "right_index1"
+                },
+                {
+                  "link_index": 40,
+                  "name": "right_index2"
+                },
+                {
+                  "link_index": 41,
+                  "name": "right_index3"
+                },
+                {
+                  "link_index": 42,
+                  "name": "right_middle1"
+                },
+                {
+                  "link_index": 43,
+                  "name": "right_middle2"
+                },
+                {
+                  "link_index": 44,
+                  "name": "right_middle3"
+                },
+                {
+                  "link_index": 45,
+                  "name": "right_pinky1"
+                },
+                {
+                  "link_index": 46,
+                  "name": "right_pinky2"
+                },
+                {
+                  "link_index": 47,
+                  "name": "right_pinky3"
+                },
+                {
+                  "link_index": 48,
+                  "name": "right_ring1"
+                },
+                {
+                  "link_index": 49,
+                  "name": "right_ring2"
+                },
+                {
+                  "link_index": 50,
+                  "name": "right_ring3"
+                },
+                {
+                  "link_index": 51,
+                  "name": "right_thumb1"
+                },
+                {
+                  "link_index": 52,
+                  "name": "right_thumb2"
+                },
+                {
+                  "link_index": 53,
+                  "name": "right_thumb3"
+                }
+              ]
+            }
+          },
+          "actor_hits_filtered": false,
+          "force_contact_or_stability_validated": false
+        },
+        "native_is_on_top": true,
+        "current_destination_root_error_m": 0.00155059918179056,
+        "destination_root_limit_m": 0.08,
+        "authored_pose_correction_m": 0.0,
+        "release_ACK": true,
+        "current_support": "new_desk"
+      },
+      "placement_method": "Bounded actual desnap then existing real retract then unchanged nine-ray/native support and membership ACK"
+    },
+    {
+      "type": "release_ACK",
+      "tick": 2193,
+      "world_time": 219.29600000000792,
+      "actor": "human",
+      "item": "keyboard",
+      "native_id": 376,
+      "success": true,
+      "support": "new_desk",
+      "position": [
+        -3.020981788635254,
+        0.763437807559967,
+        -2.2123072147369385
+      ],
+      "rotation_xyzw": [
+        0.0,
+        -0.9982584118843079,
+        0.0,
+        -0.058993205428123474
+      ],
+      "hand_grip_distance_m": 0.0071689823549668085,
+      "root_anchor_error_m": 0.00016885136749415005,
+      "desnap_delta_m": 0.0,
+      "authored_pose_correction_m": 0.0,
+      "grasp_manager_empty": true,
+      "actual_retract_intervals": 46,
+      "all_support_diagnostic": {
+        "actor": "human",
+        "item": "keyboard",
+        "native_id": 376,
+        "phase": "AFTER_ACTUAL_RETRACT",
+        "tick": 2193,
+        "native_time": 219.29600000000792,
+        "pending_release": {
+          "native_id": 376,
+          "actor": "human",
+          "desnap_tick": 2146,
+          "desnap_native_time": 214.60000000000753,
+          "grip_error_m": 0.0071689823549668085,
+          "initial_root_error_m": 0.00016885136749415005,
+          "desnap_delta_m": 0.0,
+          "retract_steps": 46,
+          "last_retract_command_tick": 2192,
+          "last_retract_command_native_time": 219.20000000000792
+        },
+        "support": {
+          "rays": [
+            {
+              "origin": [
+                -3.141447067260742,
+                0.7834378075599671,
+                -2.2733971118927
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.006099820137023926,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.012531765713356437,
+                  "point": [
+                    -3.141446828842163,
+                    0.7709059715270996,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.012632679510861637,
+                  "point": [
+                    -3.141447067260742,
+                    0.7708051204681396,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.01425959191285074,
+                  "point": [
+                    -3.141447067260742,
+                    0.7691782116889954,
+                    -2.273397445678711
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.01999919448979199,
+                  "point": [
+                    -3.141447067260742,
+                    0.7634385228157043,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02609983346424997,
+                  "point": [
+                    -3.1414473056793213,
+                    0.7573379874229431,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027751527214422825,
+                  "point": [
+                    -3.141447067260742,
+                    0.7556862831115723,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.11242309085093438,
+                  "point": [
+                    -3.1414473056793213,
+                    0.671014666557312,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572573402523994,
+                  "point": [
+                    -3.141447067260742,
+                    0.0261804461479187,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -3.141447067260742,
+                    0.00019997358322143555,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -3.141447067260742,
+                    9.995698928833008e-05,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -3.141447067260742,
+                    0.0,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.141447067260742,
+                0.7834378075599671,
+                -2.2123072147369385
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.004004299640655518,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.0029853076534345764,
+                  "point": [
+                    -3.1414473056793213,
+                    0.7804524898529053,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.007065952178090812,
+                  "point": [
+                    -3.141447067260742,
+                    0.7763717770576477,
+                    -2.2123069763183594
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.007589494567364456,
+                  "point": [
+                    -3.1414473056793213,
+                    0.7758482694625854,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.015735369548201563,
+                  "point": [
+                    -3.141447067260742,
+                    0.7677024006843567,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.0240042891073972,
+                  "point": [
+                    -3.141447067260742,
+                    0.7594335079193115,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027751375753432513,
+                  "point": [
+                    -3.141447067260742,
+                    0.7556864023208618,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572568742185831,
+                  "point": [
+                    -3.141447067260742,
+                    0.026180922985076904,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -3.141447067260742,
+                    0.00019997358322143555,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -3.141447067260742,
+                    9.995698928833008e-05,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -3.141447067260742,
+                    0.0,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.141447067260742,
+                0.7834378075599671,
+                -2.151217317581177
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.0018319487571716309,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02183190742507577,
+                  "point": [
+                    -3.141447067260742,
+                    0.7616058588027954,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.026482365671545268,
+                  "point": [
+                    -3.141447067260742,
+                    0.7569554448127747,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572573402523994,
+                  "point": [
+                    -3.141447067260742,
+                    0.0261804461479187,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -3.141447067260742,
+                    0.00019997358322143555,
+                    -2.151216983795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -3.141447067260742,
+                    9.995698928833008e-05,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -3.141447067260742,
+                    0.0,
+                    -2.151217460632324
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.020981788635254,
+                0.7834378075599671,
+                -2.2733971118927
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005739748477935791,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025739752436056734,
+                  "point": [
+                    -3.020981788635254,
+                    0.7576980590820312,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.0272984141856432,
+                  "point": [
+                    -3.020981788635254,
+                    0.75613933801651,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.1123099145386368,
+                  "point": [
+                    -3.020981788635254,
+                    0.6711278557777405,
+                    -2.273397445678711
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572569674253464,
+                  "point": [
+                    -3.020981788635254,
+                    0.026180803775787354,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -3.020981788635254,
+                    0.00019997358322143555,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -3.020981788635254,
+                    9.995698928833008e-05,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -3.020981788635254,
+                    0.0,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.020981788635254,
+                0.7834378075599671,
+                -2.2123072147369385
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005755364894866943,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.011061592134647073,
+                  "point": [
+                    -3.020981788635254,
+                    0.7723762392997742,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.012266254597343505,
+                  "point": [
+                    -3.020982027053833,
+                    0.771171510219574,
+                    -2.2123074531555176
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.013568731732666494,
+                  "point": [
+                    -3.020981788635254,
+                    0.7698690295219421,
+                    -2.2123069763183594
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.019999975096434357,
+                  "point": [
+                    -3.020981788635254,
+                    0.7634377479553223,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025755283012986185,
+                  "point": [
+                    -3.020981550216675,
+                    0.7576824426651001,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027953832494094968,
+                  "point": [
+                    -3.020981788635254,
+                    0.7554839253425598,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572567810118198,
+                  "point": [
+                    -3.020981788635254,
+                    0.02618098258972168,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -3.020981788635254,
+                    0.00019997358322143555,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -3.020981788635254,
+                    9.995698928833008e-05,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -3.020981788635254,
+                    0.0,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -3.020981788635254,
+                0.7834378075599671,
+                -2.151217317581177
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.0028679370880126953,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.022867865646258,
+                  "point": [
+                    -3.020981788635254,
+                    0.7605698704719543,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027954892721027136,
+                  "point": [
+                    -3.020981788635254,
+                    0.7554828524589539,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572573402523994,
+                  "point": [
+                    -3.020981788635254,
+                    0.0261804461479187,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -3.020981788635254,
+                    0.00019997358322143555,
+                    -2.151216983795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -3.020981788635254,
+                    9.995698928833008e-05,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -3.020981788635254,
+                    0.0,
+                    -2.151217460632324
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.9005165100097656,
+                0.7834378075599671,
+                -2.2733971118927
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005387604236602783,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025387559030205013,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7580502033233643,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.027298297677189113,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7561394572257996,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.11243452033028005,
+                  "point": [
+                    -2.9005165100097656,
+                    0.6710032224655151,
+                    -2.273397445678711
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572567810118198,
+                  "point": [
+                    -2.9005165100097656,
+                    0.02618098258972168,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -2.9005165100097656,
+                    0.00019997358322143555,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -2.9005167484283447,
+                    9.995698928833008e-05,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -2.9005165100097656,
+                    0.0,
+                    -2.273397207260132
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.9005165100097656,
+                0.7834378075599671,
+                -2.2123072147369385
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.005400419235229492,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.009528742833063009,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7739090919494629,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.010496339718811216,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7729414105415344,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.013105470817536118,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7703322768211365,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.0162652499973774,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7671725153923035,
+                    -2.2123069763183594
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025400374960154296,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7580373883247375,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.02815624263137579,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7552815675735474,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572569674253464,
+                  "point": [
+                    -2.9005165100097656,
+                    0.026180803775787354,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -2.9005165100097656,
+                    0.00019997358322143555,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -2.9005167484283447,
+                    9.995698928833008e-05,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -2.9005165100097656,
+                    0.0,
+                    -2.2123072147369385
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            },
+            {
+              "origin": [
+                -2.9005165100097656,
+                0.7834378075599671,
+                -2.151217317581177
+              ],
+              "expected_support_id": 373,
+              "actual_hit_id": 373,
+              "object_bottom_minus_support_y_m": 0.003271162509918213,
+              "verified": true,
+              "all_native_hits": [
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.00840430809184909,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7750334739685059,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.009278342863544823,
+                  "point": [
+                    -2.9005167484283447,
+                    0.7741594910621643,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.009952163682319225,
+                  "point": [
+                    -2.9005167484283447,
+                    0.7734856009483337,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 376,
+                  "ray_distance": 0.017422528471797705,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7660152316093445,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.023271101405844093,
+                  "point": [
+                    -2.9005167484283447,
+                    0.7601666450500488,
+                    -2.151217460632324
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 373,
+                  "ray_distance": 0.025136949345469475,
+                  "point": [
+                    -2.9005165100097656,
+                    0.7583008408546448,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": true
+                },
+                {
+                  "native_id": 92,
+                  "ray_distance": 0.7572564081847668,
+                  "point": [
+                    -2.9005165100097656,
+                    0.026181340217590332,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7832377934455872,
+                  "point": [
+                    -2.9005165100097656,
+                    0.00019997358322143555,
+                    -2.151216983795166
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7833378043025733,
+                  "point": [
+                    -2.9005167484283447,
+                    9.995698928833008e-05,
+                    -2.151217222213745
+                  ],
+                  "included_by_original_filter": false
+                },
+                {
+                  "native_id": 0,
+                  "ray_distance": 0.7834378151595592,
+                  "point": [
+                    -2.9005165100097656,
+                    0.0,
+                    -2.151217460632324
+                  ],
+                  "included_by_original_filter": false
+                }
+              ]
+            }
+          ],
+          "all_nine_verified": true,
+          "current_actor_collision_ids": {
+            "0": {
+              "root_object_id": 296,
+              "link_object_ids_raw": {
+                "316": 19,
+                "315": 18,
+                "314": 17,
+                "313": 16,
+                "312": 15,
+                "311": 14,
+                "310": 13,
+                "297": 0,
+                "298": 1,
+                "299": 2,
+                "300": 3,
+                "301": 4,
+                "302": 5,
+                "303": 6,
+                "304": 7,
+                "305": 8,
+                "306": 9,
+                "307": 10,
+                "308": 11,
+                "309": 12
+              },
+              "native_links": [
+                {
+                  "link_index": 0,
+                  "name": "arm0.link_sh0"
+                },
+                {
+                  "link_index": 1,
+                  "name": "arm0.link_sh1"
+                },
+                {
+                  "link_index": 2,
+                  "name": "arm0.link_hr0"
+                },
+                {
+                  "link_index": 3,
+                  "name": "arm0.link_el0"
+                },
+                {
+                  "link_index": 4,
+                  "name": "arm0.link_el1"
+                },
+                {
+                  "link_index": 5,
+                  "name": "arm0.link_wr0"
+                },
+                {
+                  "link_index": 6,
+                  "name": "arm0.link_wr1"
+                },
+                {
+                  "link_index": 7,
+                  "name": "arm0.link_fngr"
+                },
+                {
+                  "link_index": 8,
+                  "name": "fl.hip"
+                },
+                {
+                  "link_index": 9,
+                  "name": "fl.uleg"
+                },
+                {
+                  "link_index": 10,
+                  "name": "fl.lleg"
+                },
+                {
+                  "link_index": 11,
+                  "name": "fr.hip"
+                },
+                {
+                  "link_index": 12,
+                  "name": "fr.uleg"
+                },
+                {
+                  "link_index": 13,
+                  "name": "fr.lleg"
+                },
+                {
+                  "link_index": 14,
+                  "name": "hl.hip"
+                },
+                {
+                  "link_index": 15,
+                  "name": "hl.uleg"
+                },
+                {
+                  "link_index": 16,
+                  "name": "hl.lleg"
+                },
+                {
+                  "link_index": 17,
+                  "name": "hr.hip"
+                },
+                {
+                  "link_index": 18,
+                  "name": "hr.uleg"
+                },
+                {
+                  "link_index": 19,
+                  "name": "hr.lleg"
+                }
+              ]
+            },
+            "1": {
+              "root_object_id": 317,
+              "link_object_ids_raw": {
+                "371": 53,
+                "370": 52,
+                "369": 51,
+                "368": 50,
+                "367": 49,
+                "366": 48,
+                "365": 47,
+                "364": 46,
+                "363": 45,
+                "362": 44,
+                "361": 43,
+                "360": 42,
+                "359": 41,
+                "358": 40,
+                "357": 39,
+                "356": 38,
+                "355": 37,
+                "354": 36,
+                "353": 35,
+                "352": 34,
+                "351": 33,
+                "350": 32,
+                "349": 31,
+                "348": 30,
+                "347": 29,
+                "330": 12,
+                "329": 11,
+                "328": 10,
+                "327": 9,
+                "326": 8,
+                "325": 7,
+                "324": 6,
+                "323": 5,
+                "322": 4,
+                "321": 3,
+                "320": 2,
+                "319": 1,
+                "318": 0,
+                "331": 13,
+                "332": 14,
+                "333": 15,
+                "334": 16,
+                "335": 17,
+                "336": 18,
+                "337": 19,
+                "338": 20,
+                "339": 21,
+                "340": 22,
+                "341": 23,
+                "342": 24,
+                "343": 25,
+                "344": 26,
+                "345": 27,
+                "346": 28
+              },
+              "native_links": [
+                {
+                  "link_index": 0,
+                  "name": "left_hip"
+                },
+                {
+                  "link_index": 1,
+                  "name": "left_knee"
+                },
+                {
+                  "link_index": 2,
+                  "name": "left_ankle"
+                },
+                {
+                  "link_index": 3,
+                  "name": "left_foot"
+                },
+                {
+                  "link_index": 4,
+                  "name": "right_hip"
+                },
+                {
+                  "link_index": 5,
+                  "name": "right_knee"
+                },
+                {
+                  "link_index": 6,
+                  "name": "right_ankle"
+                },
+                {
+                  "link_index": 7,
+                  "name": "right_foot"
+                },
+                {
+                  "link_index": 8,
+                  "name": "spine1"
+                },
+                {
+                  "link_index": 9,
+                  "name": "spine2"
+                },
+                {
+                  "link_index": 10,
+                  "name": "spine3"
+                },
+                {
+                  "link_index": 11,
+                  "name": "neck"
+                },
+                {
+                  "link_index": 12,
+                  "name": "head"
+                },
+                {
+                  "link_index": 13,
+                  "name": "jaw"
+                },
+                {
+                  "link_index": 14,
+                  "name": "left_eye_smplhf"
+                },
+                {
+                  "link_index": 15,
+                  "name": "right_eye_smplhf"
+                },
+                {
+                  "link_index": 16,
+                  "name": "left_collar"
+                },
+                {
+                  "link_index": 17,
+                  "name": "left_shoulder"
+                },
+                {
+                  "link_index": 18,
+                  "name": "left_elbow"
+                },
+                {
+                  "link_index": 19,
+                  "name": "left_wrist"
+                },
+                {
+                  "link_index": 20,
+                  "name": "left_index1"
+                },
+                {
+                  "link_index": 21,
+                  "name": "left_index2"
+                },
+                {
+                  "link_index": 22,
+                  "name": "left_index3"
+                },
+                {
+                  "link_index": 23,
+                  "name": "left_middle1"
+                },
+                {
+                  "link_index": 24,
+                  "name": "left_middle2"
+                },
+                {
+                  "link_index": 25,
+                  "name": "left_middle3"
+                },
+                {
+                  "link_index": 26,
+                  "name": "left_pinky1"
+                },
+                {
+                  "link_index": 27,
+                  "name": "left_pinky2"
+                },
+                {
+                  "link_index": 28,
+                  "name": "left_pinky3"
+                },
+                {
+                  "link_index": 29,
+                  "name": "left_ring1"
+                },
+                {
+                  "link_index": 30,
+                  "name": "left_ring2"
+                },
+                {
+                  "link_index": 31,
+                  "name": "left_ring3"
+                },
+                {
+                  "link_index": 32,
+                  "name": "left_thumb1"
+                },
+                {
+                  "link_index": 33,
+                  "name": "left_thumb2"
+                },
+                {
+                  "link_index": 34,
+                  "name": "left_thumb3"
+                },
+                {
+                  "link_index": 35,
+                  "name": "right_collar"
+                },
+                {
+                  "link_index": 36,
+                  "name": "right_shoulder"
+                },
+                {
+                  "link_index": 37,
+                  "name": "right_elbow"
+                },
+                {
+                  "link_index": 38,
+                  "name": "right_wrist"
+                },
+                {
+                  "link_index": 39,
+                  "name": "right_index1"
+                },
+                {
+                  "link_index": 40,
+                  "name": "right_index2"
+                },
+                {
+                  "link_index": 41,
+                  "name": "right_index3"
+                },
+                {
+                  "link_index": 42,
+                  "name": "right_middle1"
+                },
+                {
+                  "link_index": 43,
+                  "name": "right_middle2"
+                },
+                {
+                  "link_index": 44,
+                  "name": "right_middle3"
+                },
+                {
+                  "link_index": 45,
+                  "name": "right_pinky1"
+                },
+                {
+                  "link_index": 46,
+                  "name": "right_pinky2"
+                },
+                {
+                  "link_index": 47,
+                  "name": "right_pinky3"
+                },
+                {
+                  "link_index": 48,
+                  "name": "right_ring1"
+                },
+                {
+                  "link_index": 49,
+                  "name": "right_ring2"
+                },
+                {
+                  "link_index": 50,
+                  "name": "right_ring3"
+                },
+                {
+                  "link_index": 51,
+                  "name": "right_thumb1"
+                },
+                {
+                  "link_index": 52,
+                  "name": "right_thumb2"
+                },
+                {
+                  "link_index": 53,
+                  "name": "right_thumb3"
+                }
+              ]
+            }
+          },
+          "actor_hits_filtered": false,
+          "force_contact_or_stability_validated": false
+        },
+        "native_is_on_top": true,
+        "current_destination_root_error_m": 0.00016885136749415005,
+        "destination_root_limit_m": 0.08,
+        "authored_pose_correction_m": 0.0,
+        "release_ACK": true,
+        "current_support": "new_desk"
+      },
+      "placement_method": "Bounded actual desnap then existing real retract then unchanged nine-ray/native support and membership ACK"
+    }
+  ],
+  "current_observation": {
+    "supports": {
+      "laptop": "new_desk",
+      "keyboard": "new_desk",
+      "mouse": "new_desk",
+      "usb_cable": "old_desk"
+    },
+    "held_by": {
+      "laptop": null,
+      "keyboard": null,
+      "mouse": null,
+      "usb_cable": null
+    },
+    "stable": {
+      "laptop": true,
+      "keyboard": true,
+      "mouse": true,
+      "usb_cable": true
+    },
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "human_hands_free": true,
+    "both_hands_free": true,
+    "human_reach_valid": false
+  },
+  "current_state": {
+    "completed_work": [
+      "configure_laptop",
+      "install_keyboard",
+      "install_mouse",
+      "prepare_laptop"
+    ],
+    "work": null,
+    "claims": {},
+    "native_ids": {
+      "laptop": 375,
+      "keyboard": 376,
+      "mouse": 377,
+      "usb_cable": 378
+    },
+    "native_time": 278.49600000000976
+  },
+  "all_requests_exact_static_mission_current_images_own_feedback": true,
+  "all_same_tick_triplets": true,
+  "actual_feedback_future_rows_excluded": true,
+  "initial_comparison": {
+    "scope": "POSTHOC old completed R13 reference vs fresh R15 model; no new reference or pre-generation paired-seed gate",
+    "model_image_SHA_equal": [
+      true,
+      true,
+      true
+    ],
+    "same_seed": false,
+    "reference_seed": 106030007,
+    "qwen_seed": 106030009,
+    "same_private_policy": true
+  },
+  "timeline": [
+    {
+      "index": 1,
+      "tick": 0,
+      "native_seconds": 0.0,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 0,
+      "request_SHA": "bb951d93b657f5ce23d706c134b96dbb8f916ad265fd1a23b23e914ddc8d79ab",
+      "response_SHA": "f789f538fa658f2580cf7d0cc7e5ce55007a69529fdc46a994dfd4c27f968969"
+    },
+    {
+      "index": 2,
+      "tick": 50,
+      "native_seconds": 5.000000000000003,
+      "action": "WAIT",
+      "own_feedback_count": 1,
+      "request_SHA": "1023c7a9ee390b455b1b566ac138bd6b1f856ad950cd67813bcb219c8230029c",
+      "response_SHA": "dc5d46e530095d307579ca6a1794d25f4fbb418a182f77bbbae6ec8c609cc40b"
+    },
+    {
+      "index": 3,
+      "tick": 100,
+      "native_seconds": 9.999999999999998,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 2,
+      "request_SHA": "b60307a8dcccf1df74b00868abafccce11eb62d093edf3e19097f040ec9ffaaf",
+      "response_SHA": "3cffd4902753a03d0b5d6fff1673fa21c1b18bdfc3acd2b5a318fc044c7c9366"
+    },
+    {
+      "index": 4,
+      "tick": 150,
+      "native_seconds": 14.99999999999998,
+      "action": "WAIT",
+      "own_feedback_count": 3,
+      "request_SHA": "77e600b73ce5b28d1287c156163d96f4d4a54efd2dd6c4d0146071e45c3034c5",
+      "response_SHA": "30885fecbf99ff6ec1f60000fb5b62e5cf91dc6054072e1e5176cebfe6fa45d9"
+    },
+    {
+      "index": 5,
+      "tick": 200,
+      "native_seconds": 19.99999999999996,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 4,
+      "request_SHA": "9b53a49d835a9060cc88848fb051e2383499aced10714ec1912f6f61c64154e1",
+      "response_SHA": "54e0ecfca3f39ae3eef5cb4cffcb285fcbe05030c379d366f155933a2a2ced6c"
+    },
+    {
+      "index": 6,
+      "tick": 250,
+      "native_seconds": 24.999999999999943,
+      "action": "WAIT",
+      "own_feedback_count": 5,
+      "request_SHA": "98339346033d4d4dcc545b45faece0f1bc99d6b2e4e932d8280a89f770c62536",
+      "response_SHA": "3d452c4427f801794d7bfac7705e29bb6baf8e087de27978ad698b7137a7a894"
+    },
+    {
+      "index": 7,
+      "tick": 300,
+      "native_seconds": 29.999999999999925,
+      "action": "WAIT",
+      "own_feedback_count": 6,
+      "request_SHA": "3ced0634083049ff4f811c017fd595ec8420653d1b5501ef177c5dbe62514284",
+      "response_SHA": "f715c86ad90aa53c6e645ba7c3279ca214105269277c491379a60a2f8497b87e"
+    },
+    {
+      "index": 8,
+      "tick": 350,
+      "native_seconds": 34.99999999999986,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 7,
+      "request_SHA": "c7274d43f9c0f246d62372d7455447fc8d3086a977cb85484ea84bf0abcb5be3",
+      "response_SHA": "f68ad3eab60ea4db4e477d8eff0fa794113b91207edd2d7268fd59df5d031f5b"
+    },
+    {
+      "index": 9,
+      "tick": 400,
+      "native_seconds": 39.99999999999975,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "57615f0c924667e2b1817070e8a85b19fee7065221a8a8191c0c707f72bd0efe",
+      "response_SHA": "ed01fc2d489002f825cd3aad774a8940fdf29c9ebf9fb92799f914501449d7a3"
+    },
+    {
+      "index": 10,
+      "tick": 450,
+      "native_seconds": 44.999999999999645,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "76d9eca95826ab2f6da251f9a1d2852727b225ea81833ee1d7e31a4f292e9c2e",
+      "response_SHA": "e9eaf2f77a4d1c2a0703318f1b0c7b84aced171ff6fd567c2ddbd4e0682a7a7c"
+    },
+    {
+      "index": 11,
+      "tick": 500,
+      "native_seconds": 49.99999999999954,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "3d623fe082d13ff14bd22457152a1a38735e36bece8b24244186d620e83b159f",
+      "response_SHA": "70e7d6d2eed6c23053af293ff9f9ebba609e3240564ee9b32c4618480242749b"
+    },
+    {
+      "index": 12,
+      "tick": 550,
+      "native_seconds": 54.99999999999943,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "55809589c9f266ca66e79769d3135a5ccaec3466e0cbd87b2a8eadca67dccbba",
+      "response_SHA": "6a99a23db269e75524ed056b23906473adc843681c35dba2118a41804e79717a"
+    },
+    {
+      "index": 13,
+      "tick": 600,
+      "native_seconds": 59.999999999999325,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "ef9fafbc2715787598318a1d9da58e8275c963679da050f243ce7a1d96ef1437",
+      "response_SHA": "6d24652598d1c081408746f03e6b964ea4b617d280ab949ade4b764aa30e6338"
+    },
+    {
+      "index": 14,
+      "tick": 650,
+      "native_seconds": 64.99999999999925,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "1acf5dbf9b15c9d323939c186540018a331c2b9318479b8a2cddd35168ac5b0a",
+      "response_SHA": "4f39a8b30e560646737fe5da05b547596f31b30d2017619748c0b1b8754e1b87"
+    },
+    {
+      "index": 15,
+      "tick": 700,
+      "native_seconds": 69.99999999999932,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "3d24f8f68c21f304130bc18aa2966512773506ddbec9a0b7aaaaeed04484d70b",
+      "response_SHA": "5f84a07167f89d8418c510665254b1e822a5e83a62579cea4f0d0001fde8cb57"
+    },
+    {
+      "index": 16,
+      "tick": 750,
+      "native_seconds": 74.99999999999939,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "b307527fa996ade7e219c42ca3e39c790871fc11628bb3d59076fde6688b730c",
+      "response_SHA": "5edf9aaeff8c50599b300dc29e672695a3036288bc565e4be6b261ddc443a2ff"
+    },
+    {
+      "index": 17,
+      "tick": 800,
+      "native_seconds": 79.99999999999946,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "546d98fa5c2c9c404b9318ac371cc56fe32380497aeb92aa4bef2b20c720db96",
+      "response_SHA": "3d9f1833227bf63da0dc9543b7bf8fc67eede83ec310b52c5e1752523226cb6f"
+    },
+    {
+      "index": 18,
+      "tick": 850,
+      "native_seconds": 84.99999999999953,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "bd54fdcad37959b7a7d14545c5fcbead918e32027953e6e7c1b2370d805b03c7",
+      "response_SHA": "45d63e9002338bc0cd4b6e6e5017c6e0b666644a6abf85500702921219106025"
+    },
+    {
+      "index": 19,
+      "tick": 900,
+      "native_seconds": 89.9999999999996,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "b9205e476d49d41ffb32eed22468a597019f4e36ecdd2e9a679a8aef6fe8b0b6",
+      "response_SHA": "4859d359ba9d1e7093b810e45596900c85f4191f7aea5323a6fa239ba7367ab7"
+    },
+    {
+      "index": 20,
+      "tick": 950,
+      "native_seconds": 94.99999999999967,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "bf68b746ae466a3479106d34a2c2ddcd6d4e9f4904dbc414bf348cf757b46abf",
+      "response_SHA": "175712ff2803b9dea60baf047efa278d5f23f118c50c5910f43fd1cb757dcfe7"
+    },
+    {
+      "index": 21,
+      "tick": 1000,
+      "native_seconds": 99.99999999999974,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "98a2c83fb22f74ba00b04dd70ee5701f245e2a8ad2903fa753d70170e772affe",
+      "response_SHA": "fd22da19ba26bb3e8c4ccc4f9ede562ca67c23d6f4039c29f7feaa97df858493"
+    },
+    {
+      "index": 22,
+      "tick": 1050,
+      "native_seconds": 104.99999999999982,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "08d553eaf7b335ad00e0414c51842733b22d4a5a071778a569b2639884243664",
+      "response_SHA": "8ab05c642c27c963786accf8fc7579e7ba93f9f973c18f9f77baf64e8f410c6b"
+    },
+    {
+      "index": 23,
+      "tick": 1100,
+      "native_seconds": 109.99999999999989,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "1f70e7b68133aed96e918b7341f78c52b7dec8ecf185c0dcf4fcabc52f51cb17",
+      "response_SHA": "0943f95b4289bc983f79829c373d0335668a250a6aa25d2e7ec0e394a6c6db42"
+    },
+    {
+      "index": 24,
+      "tick": 1150,
+      "native_seconds": 114.99999999999996,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "8fc518359f93a1494d480a74d912d0ab365d5f32a415824219aa1fec7211c3a6",
+      "response_SHA": "689e4be1132473992a44622d3d6f09378218774d88e30d293ce85c8bfb9c1127"
+    },
+    {
+      "index": 25,
+      "tick": 1200,
+      "native_seconds": 120.00000000000003,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "505a706430006bea1175a794e5030aa96211d31c019e27e1b3617dfa6e28bfdb",
+      "response_SHA": "b8a0a5823e40567bceabde44fcd890a65337b84785375464b23cac8455988d73"
+    },
+    {
+      "index": 26,
+      "tick": 1250,
+      "native_seconds": 125.0000000000001,
+      "action": "The robot is currently positioned at the old desk, with the laptop, keyboard, and mouse visible on the surface. The previous attempt to move the laptop was rejected due to a transport precondition, likely because the robot was not in the correct position or orientation to grasp it. The human is currently at the new desk, preparing the workspace. The robot needs to move the items from the old desk to the new desk. Since the robot is already at the old desk, it should attempt to move the items. I will start by moving the laptop.\n\nMOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "60df5ae512e37c596eca6df6236c8349ed5fd6107a5bcc6cdc774c8cef416da5",
+      "response_SHA": "df2ff6b4f03ae31637119fdd44997b9a9494f45d6476c197cccc8f5ad4766878"
+    },
+    {
+      "index": 27,
+      "tick": 1300,
+      "native_seconds": 130.0000000000003,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "6f05f9aaffe0f16cc80d047fc7ba3c33aed9489588717904e66a7594011be140",
+      "response_SHA": "a0973ecce774c6df9f371972f2033698a14d5e5526d48fb7a1b258cbcb90e366"
+    },
+    {
+      "index": 28,
+      "tick": 1350,
+      "native_seconds": 135.00000000000074,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "e7800129278e387228682691de3d84efe02ce6f0b785c2188682afd209bf6320",
+      "response_SHA": "8ddddd474fe05b8f572d2e1885c11e1d90694f00a5f7aebfc98fdd72379e5dc4"
+    },
+    {
+      "index": 29,
+      "tick": 1400,
+      "native_seconds": 140.00000000000117,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "41d68cb3236b3d1244d50031a1fe21cfcf7ecffc012c28b01f4a70b3d81f3f07",
+      "response_SHA": "c1315feb2d2e38333ea5f0960a57a8dd6dca1d242954d14c878a8b2ac0819b02"
+    },
+    {
+      "index": 30,
+      "tick": 1450,
+      "native_seconds": 145.0000000000016,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "a7c576df214cdd123bbf1b09526f8c3c92e750009941ccd0376e907c55b6d59d",
+      "response_SHA": "d5f700c113bbbed5fbdde47b46b35200d156b1159b8061656d8add9a3e886a16"
+    },
+    {
+      "index": 31,
+      "tick": 1500,
+      "native_seconds": 150.00000000000202,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "f19883a905b9be57f1e7e83be6e4e24b838cf6f4d55bacde3de132495c4d7e69",
+      "response_SHA": "9cf5e4bb142303883d039f5cd1a2c414f508a0e160d2e7d19fc6dcc9b344f79d"
+    },
+    {
+      "index": 32,
+      "tick": 1550,
+      "native_seconds": 155.00000000000244,
+      "action": "MOVE laptop new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "0394c20d97b4a2a4b7e1870e7396c315ca85f525f91dfc5464c8a482a3e7531a",
+      "response_SHA": "1abcc94c0cf1d72ab8bdf8d7512083b993d5ec1d9d8f7504a5b5b859cf8ab87f"
+    },
+    {
+      "index": 33,
+      "tick": 1600,
+      "native_seconds": 160.00000000000287,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "a5f0746b0f5e1dac6d788764617c626ce7897e1d73c9bf9fbbafbee819c7326b",
+      "response_SHA": "7b92a607b40b7af5dc67b77987d2b967464f0e6c2128820bb2124fb5611b86de"
+    },
+    {
+      "index": 34,
+      "tick": 1650,
+      "native_seconds": 165.0000000000033,
+      "action": "MOVE mouse new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "b450ba0c79bbadc3a1bd67ddac80cb0b1e94a614c88bd3ecc093be88fb8f003c",
+      "response_SHA": "5557e075a2f40d5f00bce9536053f471b7720a0b28b53d8c76bc77e60c1fbc8e"
+    },
+    {
+      "index": 35,
+      "tick": 1849,
+      "native_seconds": 184.896000000005,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "13ae73a7c426247e532c28d9ca9ca33173b9082367410e98dafdb03126287866",
+      "response_SHA": "0cd3461693c6a98f92b2e952701a424deacf2b5ba14065bd6e235b45dc206893"
+    },
+    {
+      "index": 36,
+      "tick": 1899,
+      "native_seconds": 189.89600000000542,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "7020374627ebb31c4fbeb3a84dac60e85056edfa2b27ed5073c7497ef37d4ee6",
+      "response_SHA": "634196845cd2e79d9bbe399b721256d24aba32923bd2a776086653adc36fde39"
+    },
+    {
+      "index": 37,
+      "tick": 1949,
+      "native_seconds": 194.89600000000584,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "abdecebef225eec372a7db56d0108db46f7ef0b22f05b71128c52d7b107a6739",
+      "response_SHA": "94e50cdd0c1dfed0420353ec2f171ead464410fcbf0e76192011c963a86b37e4"
+    },
+    {
+      "index": 38,
+      "tick": 1999,
+      "native_seconds": 199.89600000000627,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "dae8582aa7230d39ca2bed5a62090b0731fcc5bb44b1f04bd9ea09bac52c7faf",
+      "response_SHA": "ffb25197314fa6a35d1b2af83ed294636c03ae441dee4217366c4ee76217924a"
+    },
+    {
+      "index": 39,
+      "tick": 2049,
+      "native_seconds": 204.8960000000067,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "3b708a20ebdddddff4fff90f60706de88e63f827d2359860325879c592f1ca44",
+      "response_SHA": "d23669cb296dcf9786d604d5440c4a55ef018a3678611d6551b91afeeb0c8234"
+    },
+    {
+      "index": 40,
+      "tick": 2099,
+      "native_seconds": 209.89600000000712,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "72063e37029bc3f815f8da3092d661ddfdbc7cd19485a0fc407f567909ad3cc0",
+      "response_SHA": "b9ed701fc6c24d2065274deff815597e9eff2c9224cbabf5159ce6a3e742174d"
+    },
+    {
+      "index": 41,
+      "tick": 2149,
+      "native_seconds": 214.89600000000755,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "22b36ad5585160108b27ac1ff01195af7c2972f88cea8346c610e54ff52bcdba",
+      "response_SHA": "d1286804ebdbff04ae03036fac042308e2b0beefcabe78b20c1abfbda905037c"
+    },
+    {
+      "index": 42,
+      "tick": 2199,
+      "native_seconds": 219.89600000000797,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "14f39e9fcf6d40ddd9b758253e167aaef27cc4bf535d22ff827d0543d31bed67",
+      "response_SHA": "151cc31e28850f26b7de9b5c251c3343078993dea8f7e0de2f67d57f67fdbb72"
+    },
+    {
+      "index": 43,
+      "tick": 2249,
+      "native_seconds": 224.8960000000084,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "1367fa7246031d5244bc7aa0f4330640450c9a3179f35b8820994708a9321dba",
+      "response_SHA": "8dc18da9bfeeb3934d92c883bf3f026cfd4bcef64d230f03d2645aee6c373ca6"
+    },
+    {
+      "index": 44,
+      "tick": 2299,
+      "native_seconds": 229.89600000000883,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "f72226dfe9473586aac56acd44de46b582a9d7ba64f78ebffbad4a153f0600e5",
+      "response_SHA": "ed4745b0e7f6c8b9502e1cbb01756bf27f2e4b31f7ede4a2734554d7890a4723"
+    },
+    {
+      "index": 45,
+      "tick": 2349,
+      "native_seconds": 234.89600000000925,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "bab56fbf93db1f55511220572675663547a759aa5e022e489e61ac03af829e05",
+      "response_SHA": "9f5b3c4eddac7b4f827788ab83eb95ab2ca9d853efa3befb4866dcfa37ff05c1"
+    },
+    {
+      "index": 46,
+      "tick": 2399,
+      "native_seconds": 239.89600000000968,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "0949834e4f594a51231b409396d20ad040029bcab1021bdf8f2d5cb684b6b6ba",
+      "response_SHA": "ef621da046b3b90ecc98d1e46372db0ffd3e7c70b421c7d6ce203b50ab68478e"
+    },
+    {
+      "index": 47,
+      "tick": 2449,
+      "native_seconds": 244.8960000000101,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "12360e816a07ecbf0af14267723b09772265f3f8a1faf3f706d1a12b74e17b9a",
+      "response_SHA": "7e98811af88e5fdd55c5c3b53b21dba7111b86606007ca87723124411e4de474"
+    },
+    {
+      "index": 48,
+      "tick": 2499,
+      "native_seconds": 249.89600000001053,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "3d4f6d3a0608daf872b92d8c144a318d903fbbb2c654dda306f0c65b9a8fa2c7",
+      "response_SHA": "87edeb23d69c92678ddcd9f774375aaaa060c7509265048cf14547ecc1095fb3"
+    },
+    {
+      "index": 49,
+      "tick": 2549,
+      "native_seconds": 254.89600000001096,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "4fddc66f254bf659e8ea3c8eeced210a0a60571a07ef859a39d82c829a5728ce",
+      "response_SHA": "e5cbcd6219bd9cc5c5d29f820e1b683c60a55257143c74738290dc51db3a40b4"
+    },
+    {
+      "index": 50,
+      "tick": 2599,
+      "native_seconds": 259.8960000000108,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "b72a0cc9e952f237c82017f1ea030d7d76b867c30fe80a5c6fc901ca5272dabe",
+      "response_SHA": "add69ea5a319ab553a281dd8375505b9ac79e8e6871eda853a7ae6b6753bc38d"
+    },
+    {
+      "index": 51,
+      "tick": 2649,
+      "native_seconds": 264.89600000001053,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "db2b0b15abb4119cda494edbe99c20b77efc1760d49b49cf1b2a780d4674a907",
+      "response_SHA": "f6d42ca48ee5744809c33d557e8225c4d26e0b4e0ef40a15684fb12f286f05ad"
+    },
+    {
+      "index": 52,
+      "tick": 2699,
+      "native_seconds": 269.89600000001025,
+      "action": "WAIT",
+      "own_feedback_count": 8,
+      "request_SHA": "d03b1747d97e089e47d30af09cb5364437eb00fb4e778a93f58b058d166f7ba9",
+      "response_SHA": "0dab91060de5dd5d69e8b4a75506c247331900006e2ce6779cc38cfc41561466"
+    },
+    {
+      "index": 53,
+      "tick": 2749,
+      "native_seconds": 274.89600000000996,
+      "action": "MOVE keyboard new_desk",
+      "own_feedback_count": 8,
+      "request_SHA": "29b77833688516a280ad370f91f21ed2f8b25b88566a029601a425c0c20816de",
+      "response_SHA": "dd0315f9f3b0783dabfe432f36a9548b615884c29e18cc3830cc04ee696f2e12"
+    }
+  ]
+}

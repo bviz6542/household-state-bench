@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | [Home exercise](home_exercise.md) | Human deadlifts the retained2.2mbarbell, then stretches/wipes; partners prepare and clear released props. | CPU source reviewed. First native origin import stopped at a frame-calibration guard; layout/work/video pending. |
 | [After-work personal care](after_work_hygiene.md) | Human brushes teeth, washes/dries face and moisturizes; robot supplies and returns tools. | CPU component source reviewed; tool-frame binding and full native workflow/video pending. |
-| [Workspace relocation](workspace_relocation.md) | Free the shared table, move devices, prepare/work at the dedicated desk and physically clear the cable. | Full source/candidate reviewed; actual native setup/work/video pending. |
+| [Workspace relocation](workspace_relocation.md) | Free the shared table, move devices, prepare/work at the dedicated desk and physically clear the cable. | Complete primary reference/video; one27B protocol pilot incomplete at conservative budget admission (1 robot MOVE succeeded); earlier2 runtime interruptions unscored. |
 
 Definitions live under the corresponding versioned scenario IDs. Their task-owned
 reference scripts have fresh-seed and GPU-owner gates. The historical final-state
@@ -94,6 +94,8 @@ reading book from a separate travel asset pack. Drawing itself is not an
 extra action or completion condition.
 
 ## 9505: workspace
+
+Current authored workflow: [workspace relocation v2](workspace_reference_v15.md). The older final-state contract below is retained as historical source, and does not replace the new prepare/setup/use/cleanup goal.
 
 - Loose equipment: `laptop`, `monitor`, `keyboard`, `mouse`, `dock`.
 - Bin 1 exact contents: `drive`, `ink`, `cable`.

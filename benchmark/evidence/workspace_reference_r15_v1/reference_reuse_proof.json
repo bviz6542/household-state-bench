@@ -1,0 +1,33 @@
+{
+  "status": "CLOSED_REFERENCE_REUSED_UNAFFECTED_TRANSPORT_BRANCH",
+  "scope": "ExistingR13reference reused, not anotherR14reference execution or a fresh matched-seed pair. R14only human-transport intervalization changes, unused in the closedreference; publicprompt/layout/usedrobottransport functions preserved.",
+  "reference_success": true,
+  "reference_native_seconds": 200.00000000000628,
+  "reference_video_sha256": "8fdedf0d96599f8c348ffb0d9efbd025f27e4f1c305dbafc917d809fe84a1a6c",
+  "reference_source_commit": "58b8b8c",
+  "reference_human_transport_reaches": 0,
+  "unchanged_transport_functions": [
+    "blend_matrix",
+    "bounded_FK_jacobian",
+    "constrained_FK_update",
+    "distance_gate",
+    "grasp",
+    "grip_world",
+    "held_update",
+    "human_plan",
+    "nlerp_quaternion",
+    "release",
+    "release_target",
+    "robot_plan",
+    "robot_reach_path",
+    "support_rays"
+  ],
+  "robot_apply_branch_AST_equal": true,
+  "public_prompt_and_grammar_equal": true,
+  "geometry_assets_and_other_runtime_sources_equal": true,
+  "PC_receipt_sha256": "775d8a4016ed73474a697d3b07cbb2cf55026de78f416e959770ac2dc54dc812",
+  "ROOT_QA_sha256": "c5abd5219596d7d5d35c33039e4080ed4e62284c3b6de0f746eae219a26dd3b0",
+  "independent_review": false,
+  "new_reference_Env": 0,
+  "new_model": 0
+}

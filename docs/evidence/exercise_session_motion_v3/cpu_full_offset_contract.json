@@ -1,0 +1,140 @@
+{
+  "status": "AUTHOR_CPU_V3_FULL_ANATOMICAL_OFFSET_MAPPING_PASS_NATIVE_PENDING",
+  "independent": false,
+  "basis": "Saved actual R28 initial native anatomy; new motion02 initial equivalence not yet checked because actual archive transfer pending",
+  "neutral_per_landmark": [
+    {
+      "name": "left_collar",
+      "initial_actual": [
+        -4.773737907409668,
+        1.211208701133728,
+        -4.7375993728637695
+      ],
+      "v2_neutral_target": [
+        -4.766093618087122,
+        1.2085677696202448,
+        -4.738448458169939
+      ],
+      "v3_neutral_target": [
+        -4.773737907409668,
+        1.211208701133728,
+        -4.7375993728637695
+      ],
+      "v2_neutral_error_m": 0.00813207380456291,
+      "v3_neutral_error_m": 0.0
+    },
+    {
+      "name": "right_collar",
+      "initial_actual": [
+        -4.787307262420654,
+        1.2044564485549927,
+        -4.6415791511535645
+      ],
+      "v2_neutral_target": [
+        -4.766568395325698,
+        1.2041057673648963,
+        -4.641343008219769
+      ],
+      "v3_neutral_target": [
+        -4.787307262420654,
+        1.2044564485549927,
+        -4.6415791511535645
+      ],
+      "v2_neutral_error_m": 0.020743175966195133,
+      "v3_neutral_error_m": 0.0
+    },
+    {
+      "name": "left_shoulder",
+      "initial_actual": [
+        -4.8050031661987305,
+        1.2203242778778076,
+        -4.827267646789551
+      ],
+      "v2_neutral_target": [
+        -4.765746678948804,
+        1.2118283370861358,
+        -4.830324426310719
+      ],
+      "v3_neutral_target": [
+        -4.8050031661987305,
+        1.2203242778778076,
+        -4.827267646789551
+      ],
+      "v2_neutral_error_m": 0.04028146847100136,
+      "v3_neutral_error_m": 0.0
+    },
+    {
+      "name": "right_shoulder",
+      "initial_actual": [
+        -4.823869705200195,
+        1.2004109621047974,
+        -4.547541618347168
+      ],
+      "v2_neutral_target": [
+        -4.767119437875961,
+        1.198927016358532,
+        -4.549556178669485
+      ],
+      "v3_neutral_target": [
+        -4.823869705200195,
+        1.2004109621047974,
+        -4.547541618347168
+      ],
+      "v2_neutral_error_m": 0.056805399300085276,
+      "v3_neutral_error_m": 0.0
+    }
+  ],
+  "old_neutral_violation_m": 0.056805399300085276,
+  "new_neutral_max_error_m": 0.0,
+  "new_target_reach": {
+    "arms": 338,
+    "min_upper_reach_margin_m": 0.013879596414003714,
+    "overreach_count": 0
+  },
+  "tests": {
+    "new_tests_passed": 3,
+    "old_suite_repeated": false
+  },
+  "motion02_reported_failure": {
+    "source_index": 42,
+    "right_collar_error_m": 0.0553571,
+    "unchanged_gate_m": 0.055,
+    "exact_causal_replay": false
+  },
+  "all_numeric_gates_weights_solver_unchanged": true,
+  "new_native_runs": 0,
+  "no_measured_matrix_repair": true,
+  "files": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exercise_r28\\episode\\prerequisite_report.json",
+      "sha256": "aab32005fc511eaff00a8d8a52ae5d23b4924996b41949f37a1fba1b163d40b5"
+    },
+    {
+      "path": "src\\household_state_bench\\exercise_session_motion_v2.py",
+      "sha256": "b2f20514d0bd2d3a482e01288c4dbdcf2f79f4ec383310ab4841a77dc5b27263"
+    },
+    {
+      "path": "src\\household_state_bench\\exercise_session_motion_v3.py",
+      "sha256": "6437ab83ffd6aed415ffb55424a7da6a287b4e804c5081423a95c44bb6d86891"
+    },
+    {
+      "path": "tests\\test_exercise_session_motion_v3.py",
+      "sha256": "0937d690d5f5a328e62d1cf9392356a1d4c8d64331cb50739ab52ff6b2294925"
+    }
+  ],
+  "source_scope": {
+    "status": "AUTHOR_V3_MAPPING_ONLY_SOURCE_SCOPE",
+    "V2_source_sha256": "b2f20514d0bd2d3a482e01288c4dbdcf2f79f4ec383310ab4841a77dc5b27263",
+    "V3_source_sha256": "6437ab83ffd6aed415ffb55424a7da6a287b4e804c5081423a95c44bb6d86891",
+    "copied_method": "_fit_target_bundle",
+    "V2_method_sha256": "43aac4f34ad40f29da8a134d2edc819a3f912b8171679af80659b658abccae89",
+    "mapping_replacement": {
+      "before": "transverse, frame = transverse_frame_targets(self.anatomy, body, self.work_forward)",
+      "after": "transverse, frame = full_native_transverse_targets(self.anatomy, body, self.work_forward)"
+    },
+    "all_other_method_text_exact": true,
+    "changed_numeric_gates": false,
+    "changed_weights_or_solver": false,
+    "measured_native_pose_modified": false
+  }
+}

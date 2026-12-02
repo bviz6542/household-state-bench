@@ -1,0 +1,568 @@
+{
+  "status": "CPU_STAGED_GEOMETRY_AND_DECLARED_LAYOUT_CONSISTENCY_PASS",
+  "independent": false,
+  "checks": [
+    {
+      "check": "all_runtime_payloads_present_hash_bound_and_scale1",
+      "passed": true,
+      "count": 11
+    },
+    {
+      "check": "actual_OBJ_triangle_flat_support_patches",
+      "passed": true,
+      "rays": 45
+    },
+    {
+      "check": "open_bottle_mouth_not_a_closed_top",
+      "passed": true,
+      "centre_hit_y": 0.008,
+      "rim_hit_y": 0.26
+    },
+    {
+      "check": "initial_home_staging_footprints_within_declared_flat_surfaces",
+      "passed": true,
+      "placements": 14
+    },
+    {
+      "check": "simultaneous_initial_home_and_staging_payload_AABB_nonoverlap",
+      "passed": true
+    },
+    {
+      "check": "new_fixture_AABBs_nonoverlap_only_not_original_house_meshes",
+      "passed": true
+    },
+    {
+      "check": "front_stance_centres_clear_fixture_AABB_by_declared_robot_radius",
+      "passed": true,
+      "count": 5
+    }
+  ],
+  "flat_surface_CPU_rays": [
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        -0.25,
+        -1.17
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        -0.25,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        -0.25,
+        1.17
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        0,
+        -1.17
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        0,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        0,
+        1.17
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        0.25,
+        -1.17
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        0.25,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "barbell_rack",
+      "origin_xz": [
+        0.25,
+        1.17
+      ],
+      "CPU_triangle_hit_y": 0.14,
+      "expected_y": 0.14
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        -0.245,
+        -0.515
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        -0.245,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        -0.245,
+        0.515
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        0,
+        -0.515
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        0,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        0,
+        0.515
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        0.245,
+        -0.515
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        0.245,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "equipment_rack",
+      "origin_xz": [
+        0.245,
+        0.515
+      ],
+      "CPU_triangle_hit_y": 0.3,
+      "expected_y": 0.3
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        -0.28,
+        -0.255
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        -0.28,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        -0.28,
+        0.255
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        0,
+        -0.255
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        0,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        0,
+        0.255
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        0.28,
+        -0.255
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        0.28,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "refreshment_table",
+      "origin_xz": [
+        0.28,
+        0.255
+      ],
+      "CPU_triangle_hit_y": 0.46,
+      "expected_y": 0.46
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        -0.195,
+        -0.195
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        -0.195,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        -0.195,
+        0.195
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        0,
+        -0.195
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        0,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        0,
+        0.195
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        0.195,
+        -0.195
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        0.195,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "used_towel_basket",
+      "origin_xz": [
+        0.195,
+        0.195
+      ],
+      "CPU_triangle_hit_y": 0.035,
+      "expected_y": 0.035
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        -0.3,
+        -0.68
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        -0.3,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        -0.3,
+        0.68
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        0,
+        -0.68
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        0,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        0,
+        0.68
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        0.3,
+        -0.68
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        0.3,
+        0
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "origin_xz": [
+        0.3,
+        0.68
+      ],
+      "CPU_triangle_hit_y": 0.08,
+      "expected_y": 0.08
+    }
+  ],
+  "declared_payload_fits": [
+    {
+      "object": "barbell",
+      "stage": "initial",
+      "fixture": "barbell_rack",
+      "minimum_CPU_planar_margin_m": 0.025000005960464478
+    },
+    {
+      "object": "barbell",
+      "stage": "home",
+      "fixture": "barbell_rack",
+      "minimum_CPU_planar_margin_m": 0.025000005960464478
+    },
+    {
+      "object": "dumbbell",
+      "stage": "initial",
+      "fixture": "equipment_rack",
+      "minimum_CPU_planar_margin_m": 0.11665271490812312
+    },
+    {
+      "object": "dumbbell",
+      "stage": "home",
+      "fixture": "equipment_rack",
+      "minimum_CPU_planar_margin_m": 0.11665271490812312
+    },
+    {
+      "object": "dumbbell",
+      "stage": "staging",
+      "fixture": "ready_equipment_pad",
+      "minimum_CPU_planar_margin_m": 0.12165271490812302
+    },
+    {
+      "object": "kettlebell",
+      "stage": "initial",
+      "fixture": "equipment_rack",
+      "minimum_CPU_planar_margin_m": 0.12253169357776672
+    },
+    {
+      "object": "kettlebell",
+      "stage": "home",
+      "fixture": "equipment_rack",
+      "minimum_CPU_planar_margin_m": 0.12253169357776672
+    },
+    {
+      "object": "kettlebell",
+      "stage": "staging",
+      "fixture": "ready_equipment_pad",
+      "minimum_CPU_planar_margin_m": 0.15753169357776642
+    },
+    {
+      "object": "hand_towel",
+      "stage": "initial",
+      "fixture": "refreshment_table",
+      "minimum_CPU_planar_margin_m": 0.009058999270200374
+    },
+    {
+      "object": "hand_towel",
+      "stage": "home",
+      "fixture": "used_towel_basket",
+      "minimum_CPU_planar_margin_m": 0.08875549927353865
+    },
+    {
+      "object": "hand_towel",
+      "stage": "staging",
+      "fixture": "ready_equipment_pad",
+      "minimum_CPU_planar_margin_m": 0.07375549927353875
+    },
+    {
+      "object": "water_bottle",
+      "stage": "initial",
+      "fixture": "refreshment_table",
+      "minimum_CPU_planar_margin_m": 0.04750000000000032
+    },
+    {
+      "object": "water_bottle",
+      "stage": "home",
+      "fixture": "refreshment_table",
+      "minimum_CPU_planar_margin_m": 0.04750000000000032
+    },
+    {
+      "object": "water_bottle",
+      "stage": "staging",
+      "fixture": "ready_equipment_pad",
+      "minimum_CPU_planar_margin_m": 0.047499999999999876
+    }
+  ],
+  "front_approach_gaps": [
+    {
+      "fixture": "barbell_rack",
+      "CPU_front_surface_gap_m": 0.41500000000000004
+    },
+    {
+      "fixture": "equipment_rack",
+      "CPU_front_surface_gap_m": 0.4449999999999994
+    },
+    {
+      "fixture": "refreshment_table",
+      "CPU_front_surface_gap_m": 0.34999999999999964
+    },
+    {
+      "fixture": "used_towel_basket",
+      "CPU_front_surface_gap_m": 0.3899999999999997
+    },
+    {
+      "fixture": "ready_equipment_pad",
+      "CPU_front_surface_gap_m": 0.33000000000000007
+    }
+  ],
+  "not_checked": [
+    "Habitat collision representation or imports",
+    "Actual house furniture intersections",
+    "Navigable routes/fullbody/bar sweeps",
+    "Humanoid/robot FK or native grasp/release",
+    "Mesh origin to native body/COM calibration",
+    "Native basket opening or support ACK"
+  ],
+  "runtime_worlds": 0,
+  "GPU": 0,
+  "model_calls": 0,
+  "asset_manifest_sha256": "1f3defe212cfab889ea5dcde0a01e5054a90d0eaaf187c81125eca44c99b095a",
+  "layout_sha256": "e03a0a777a0f324587b29e6305246a8967eff96faf41fdcbf2d459bd0ced6fbf"
+}

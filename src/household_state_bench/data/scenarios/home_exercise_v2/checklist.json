@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "template_id": "household_task_authoring_checklist_v1",
+  "task_id": "home_exercise_v2",
+  "task_version": "2.0-cpu-contract",
+  "stage": "CPU_CONTRACT_TESTED",
+  "allowed_stages": [
+    "DEFINITION_ONLY",
+    "CPU_CONTRACT_TESTED",
+    "NATIVE_LAYOUT_VALIDATED",
+    "NATIVE_REFERENCE_VALIDATED",
+    "MODEL_EVALUATED"
+  ],
+  "native_ready": false,
+  "allowed_check_statuses": [
+    "PENDING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "Copy for a task; add concrete evidence paths and hashes. A declaration, timer or CPU test cannot establish native success.",
+  "checks": [
+    {
+      "id": "believable_goal_and_exact_current_terminal_state",
+      "status": "PASS",
+      "evidence": [
+        "definition.json",
+        "private/contract_test_evidence.json",
+        "tests/test_exercise_session_workflow_v2.py"
+      ],
+      "note": "Author CPU semantic contract only. Native movement, object support, motion quality and actual reference remain pending; old v1 evidence is not inherited."
+    },
+    {
+      "id": "logical_object_template_and_file_inventory",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "New v2 native/visualization/asset/reference/model evidence must be recorded after actual execution; no old v1 success inheritance."
+    },
+    {
+      "id": "asset_source_license_original_and_prepared_hashes",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "New v2 native/visualization/asset/reference/model evidence must be recorded after actual execution; no old v1 success inheritance."
+    },
+    {
+      "id": "native_scale_orientation_collision_and_support",
+      "status": "FAIL",
+      "evidence": [
+        "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json"
+      ],
+      "note": "Latest executed V3 layout02 failed ArmCurl floor support (existing house ID129); candidate V5 is CPU-only. Motion05 also stopped at source54 elbow posture. No full reference."
+    },
+    {
+      "id": "layout_reach_grasp_release_and_navigation",
+      "status": "FAIL",
+      "evidence": [
+        "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json"
+      ],
+      "note": "Latest executed V3 layout02 failed ArmCurl floor support (existing house ID129); candidate V5 is CPU-only. Motion05 also stopped at source54 elbow posture. No full reference."
+    },
+    {
+      "id": "finite_human_work_and_adaptive_available_item_policy",
+      "status": "PASS",
+      "evidence": [
+        "definition.json",
+        "private/contract_test_evidence.json",
+        "tests/test_exercise_session_workflow_v2.py"
+      ],
+      "note": "Author CPU semantic contract only. Native movement, object support, motion quality and actual reference remain pending; old v1 evidence is not inherited."
+    },
+    {
+      "id": "exclusive_ownership_and_ack_gated_transitions",
+      "status": "PASS",
+      "evidence": [
+        "definition.json",
+        "private/contract_test_evidence.json",
+        "tests/test_exercise_session_workflow_v2.py"
+      ],
+      "note": "Author CPU semantic contract only. Native movement, object support, motion quality and actual reference remain pending; old v1 evidence is not inherited."
+    },
+    {
+      "id": "explicit_work_commit_and_membership_semantics",
+      "status": "PASS",
+      "evidence": [
+        "definition.json",
+        "private/contract_test_evidence.json",
+        "tests/test_exercise_session_workflow_v2.py"
+      ],
+      "note": "Author CPU semantic contract only. Native movement, object support, motion quality and actual reference remain pending; old v1 evidence is not inherited."
+    },
+    {
+      "id": "exact_three_same_tick_camera_inputs",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "New v2 native/visualization/asset/reference/model evidence must be recorded after actual execution; no old v1 success inheritance."
+    },
+    {
+      "id": "public_goal_static_actions_and_private_future_boundary",
+      "status": "PASS",
+      "evidence": [
+        "definition.json",
+        "private/contract_test_evidence.json",
+        "tests/test_exercise_session_workflow_v2.py"
+      ],
+      "note": "Author CPU semantic contract only. Native movement, object support, motion quality and actual reference remain pending; old v1 evidence is not inherited."
+    },
+    {
+      "id": "raw_input_demo_overlay_and_caption_provenance",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "New v2 native/visualization/asset/reference/model evidence must be recorded after actual execution; no old v1 success inheritance."
+    },
+    {
+      "id": "actual_action_wait_log_and_reproducibility_freeze",
+      "status": "PASS",
+      "evidence": [
+        "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json"
+      ],
+      "note": "Six partial attempts have frozen source/seed, raw results and preservation receipts; this is not a completed new reference."
+    },
+    {
+      "id": "pure_contract_tests",
+      "status": "PASS",
+      "evidence": [
+        "definition.json",
+        "private/contract_test_evidence.json",
+        "tests/test_exercise_session_workflow_v2.py"
+      ],
+      "note": "Author CPU semantic contract only. Native movement, object support, motion quality and actual reference remain pending; old v1 evidence is not inherited."
+    },
+    {
+      "id": "complete_native_reference_and_final_current_state_audit",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "New v2 native/visualization/asset/reference/model evidence must be recorded after actual execution; no old v1 success inheritance."
+    },
+    {
+      "id": "model_evaluation_protocol_and_results",
+      "status": "PENDING",
+      "evidence": [],
+      "note": "New v2 native/visualization/asset/reference/model evidence must be recorded after actual execution; no old v1 success inheritance."
+    }
+  ],
+  "required_extra_checks": [
+    {
+      "id": "no_early_clear_during_released_exercise_pause",
+      "status": "PASS",
+      "scope": "CPU guard and attempted-action logging only; no actual VLM/native safety result",
+      "evidence": [
+        "tests/test_exercise_session_workflow_v2.py"
+      ]
+    },
+    {
+      "id": "human_and_robot_swapped_transport_capability",
+      "status": "PASS",
+      "scope": "CPU same terminal under human or robot cleanup; native swapped allocation pending",
+      "evidence": [
+        "tests/test_exercise_session_workflow_v2.py"
+      ]
+    },
+    {
+      "id": "deadlift_torso_heading_actual_native_visual_check",
+      "status": "PENDING",
+      "evidence": []
+    }
+  ],
+  "new_execution_counts": {
+    "native": 6,
+    "old_scaffold_motion_probes": 5,
+    "new_layout": 1,
+    "completed_new_references": 0,
+    "model": 0,
+    "training": 0
+  }
+}

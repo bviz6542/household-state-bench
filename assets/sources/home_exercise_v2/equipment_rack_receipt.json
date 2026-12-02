@@ -1,0 +1,60 @@
+{
+  "id": "equipment_rack",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/equipment_rack/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/equipment_rack/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/equipment_rack/equipment_rack.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "0802f1fcfa7d0bf50a3d7a6095a97f8fb4d8180e22d4e6a8d5205a26885a5607",
+  "config_sha256": "435d0ad7b6f99b0e15025f5400e2c5c0a6116b419f2800554e8e39a3099e75ff",
+  "collision_sha256": "869613888a375cbbf9fa592b963e04db467c18a01d7bd3989fd8cd12a3687088",
+  "mesh_bytes": 8668,
+  "bounds_xyz_m": [
+    [
+      -0.28,
+      0.0,
+      -0.55
+    ],
+    [
+      0.28,
+      0.39999999999999997,
+      0.55
+    ]
+  ],
+  "extents_xyz_m": [
+    0.56,
+    0.39999999999999997,
+    1.1
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Two separate low shelf bays for dumbbell and kettlebell; front remains open.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 15,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 6,
+  "triangle_count": 72,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "weight_shelf",
+      "top_local_y_m": 0.3,
+      "min_xz": [
+        -0.245,
+        -0.515
+      ],
+      "max_xz": [
+        0.245,
+        0.515
+      ]
+    }
+  ]
+}

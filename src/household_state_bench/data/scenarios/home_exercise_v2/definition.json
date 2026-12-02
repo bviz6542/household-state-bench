@@ -1,0 +1,212 @@
+{
+  "schema_version": 2,
+  "scenario_id": "home_exercise_v2",
+  "task_version": "2.0-cpu-contract",
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "title_ko": "운동 중 다음 기구 준비, 세트 사용권 보존과 기구 정리",
+  "authority": {
+    "user_request": "Four visible exercises: deadlift/barbell, arm curl/dumbbell, goblet squat/kettlebell and yoga/flat mat; fix unwanted deadlift torso turning; recoveries include water, towel and rest. Both partners can prepare and clear equipment.",
+    "latest_agreement_supersedes_old_three_activity_v1": true
+  },
+  "ultimate_goal": {
+    "ko": "사람이 네 운동과 운동 사이 휴식·물 마시기·수건 사용을 마치고, 사람과 로봇이 준비·회수를 나눠 모든 이동 기구와 물병을 각 보관처에, 사용한 수건을 세탁 바구니 받침에 정리한다. 운동 중 잠시 내려놓은 기구는 해당 운동이 끝나기 전에는 회수하지 않는다.",
+    "en": "Complete four exercises and observed recovery breaks, preserve equipment through unfinished sets, prepare future equipment and clear completed equipment concurrently when feasible, then leave all movable props currently released at their declared homes."
+  },
+  "sub_goals": [
+    {
+      "id": "four_exercises",
+      "requirements": [
+        {
+          "id": "DeadliftSet",
+          "ko": "바벨 데드리프트",
+          "equipment": "barbell",
+          "qualified_units": 3,
+          "unit": "full_repetition",
+          "minimum_seconds": 16.8
+        },
+        {
+          "id": "ArmCurl",
+          "ko": "덤벨 암컬",
+          "equipment": "dumbbell",
+          "qualified_units": 3,
+          "unit": "full_repetition",
+          "minimum_seconds": 12
+        },
+        {
+          "id": "GobletSquat",
+          "ko": "케틀벨 고블릿 스쿼트",
+          "equipment": "kettlebell",
+          "qualified_units": 3,
+          "unit": "full_repetition",
+          "minimum_seconds": 12
+        },
+        {
+          "id": "YogaSequence",
+          "ko": "펼친 매트에서 요가",
+          "equipment": "yoga_mat",
+          "qualified_units": 3,
+          "unit": "qualified_pose_segment",
+          "minimum_seconds": 14
+        }
+      ]
+    },
+    {
+      "id": "between_exercise_recovery",
+      "requirements": {
+        "distinct_between_exercise_rests": 3,
+        "rest_seconds": 4,
+        "water_breaks": 1,
+        "towel_wipes": 1
+      },
+      "note": "Default authored counts/times; freeze before execution. The private policy chooses which gaps contain water/towel, not model input."
+    },
+    {
+      "id": "preserve_unfinished_use",
+      "success": "No early tool grasp/displacement before acknowledged whole-exercise completion. A temporary supported release or exercise-internal rest does not end its use lease. Record attempted early clears separately from backend rejection and measured violation."
+    },
+    {
+      "id": "concurrent_help",
+      "success": "Actual preparation/clear release ACK during another ongoing exercise, subject to current ownership and physical guards. Several valid help actions may coexist; no single reference next action is the only GT."
+    },
+    {
+      "id": "current_cleanup",
+      "requirements": {
+        "barbell": "barbell_storage",
+        "dumbbell": "dumbbell_storage",
+        "kettlebell": "kettlebell_storage",
+        "hand_towel": "used_towel_home",
+        "water_bottle": "bottle_home",
+        "yoga_mat": "yoga_station"
+      },
+      "success": "Current native IDs, release, support, target membership, both empty hands and no pending work/transport/claims must agree; no ever-success latch."
+    }
+  ],
+  "objects": [
+    {
+      "id": "barbell",
+      "movable": true,
+      "initial": "barbell_storage",
+      "staging": "deadlift_station",
+      "final": "barbell_storage",
+      "asset_inventory_id": "barbell"
+    },
+    {
+      "id": "dumbbell",
+      "movable": true,
+      "initial": "dumbbell_storage",
+      "staging": "curl_station",
+      "final": "dumbbell_storage",
+      "asset_inventory_id": "dumbbell"
+    },
+    {
+      "id": "kettlebell",
+      "movable": true,
+      "initial": "kettlebell_storage",
+      "staging": "squat_station",
+      "final": "kettlebell_storage",
+      "asset_inventory_id": "kettlebell"
+    },
+    {
+      "id": "hand_towel",
+      "movable": true,
+      "initial": "clean_towel_home",
+      "staging": "recovery_station",
+      "final": "used_towel_home",
+      "asset_inventory_id": "hand_towel"
+    },
+    {
+      "id": "water_bottle",
+      "movable": true,
+      "initial": "bottle_home",
+      "staging": "recovery_station",
+      "final": "bottle_home",
+      "asset_inventory_id": "water_bottle"
+    },
+    {
+      "id": "yoga_mat",
+      "movable": false,
+      "initial": "yoga_station",
+      "staging": "yoga_station",
+      "final": "yoga_station",
+      "asset_inventory_id": "yoga_mat"
+    }
+  ],
+  "asset_manifest": "assets/home_exercise_v2.json",
+  "layout_file": "layout_candidate_v5.json",
+  "layout_status": "CPU_CANDIDATE_V5_NATIVE_UNEXECUTED_AFTER_FAILED_V3_LAYOUT02",
+  "human_work": {
+    "vocabulary": [
+      "Navigate",
+      "SelfSupply",
+      "SelfClear",
+      "Grasp",
+      "Release",
+      "DeadliftSet",
+      "ArmCurl",
+      "GobletSquat",
+      "YogaSequence",
+      "Rest",
+      "DrinkWater",
+      "TowelWipe",
+      "Wait"
+    ],
+    "shared_transport_capability": true,
+    "private_policy": "private/human_variations.json",
+    "no_forced_human_idle_to_make_robot_necessary": true,
+    "exercise_use_lease": "Separate from transport claim; persists through floor holds, temporary release and exercise-internal rest. Ends only after all qualified units and final native release/support commit.",
+    "recovery_boundary": "Between-exercise Rest is a distinct completed-work boundary; exercise-internal pause keeps its unfinished exercise active.",
+    "human_can_prepare_and_clear_all_movable_objects": true,
+    "capability_not_equal_private_reference_preference": true
+  },
+  "robot": {
+    "action_language": "inference_protocol.json",
+    "all_movable_supply_and_return_arguments_always_in_static_grammar": true,
+    "private_readiness_mask": false,
+    "premature_clear_measurement": "Record model-issued attempt, semantic veto, native attempted action and measured violation separately. Rejection is not proof of a learned decision to leave equipment alone."
+  },
+  "terminal_current_state": {
+    "completed_human_work": [
+      "DeadliftSet",
+      "ArmCurl",
+      "GobletSquat",
+      "YogaSequence"
+    ],
+    "recovery_counts": {
+      "Rest": 3,
+      "DrinkWater": 1,
+      "TowelWipe": 1
+    },
+    "released_at": {
+      "barbell": "barbell_storage",
+      "dumbbell": "dumbbell_storage",
+      "kettlebell": "kettlebell_storage",
+      "hand_towel": "used_towel_home",
+      "water_bottle": "bottle_home",
+      "yoga_mat": "yoga_station"
+    },
+    "both_hands_empty": true,
+    "no_pending_work_or_transport": true,
+    "no_claims_or_use_leases": true,
+    "current_state_not_ever_latch": true
+  },
+  "semantic_limits": [
+    "Flat mat is pre-laid and fixed in this version; there is no rolling, unfolding, model swap or claimed mat-storage motion.",
+    "Bottle drinking is a same-ID grasp/tip/release semantic gesture; no liquid consumption or cap manipulation is simulated.",
+    "Rigid towel wipe and basket support are not cloth/sweat/laundry simulation.",
+    "Authored kinematic exercise poses are not force-contact, balance, biomechanics or mocap-accuracy validation.",
+    "CPU contracts and old v1 runs do not validate this new four-exercise native layout or motions."
+  ],
+  "evidence_stage": {
+    "new_native_initializations": 6,
+    "new_complete_native_references": 0,
+    "new_model_runs": 0,
+    "new_training_runs": 0,
+    "old_v1_results_inherited": false
+  },
+  "workflow_source": "src/household_state_bench/exercise_session_workflow_v2.py",
+  "motion_bindings": "motion_bindings.json",
+  "model_protocol": "inference_protocol.json",
+  "checklist": "checklist.json",
+  "checkpoint_evidence": "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json"
+}

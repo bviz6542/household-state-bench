@@ -1,0 +1,16 @@
+{
+  "status": "CPU_BAKED_KETTLE_AND_DECLARED_POSE_METADATA_PASS",
+  "changes": [
+    "One logical kettle now references separately baked identity-node geometry; original GLBs/configs preserved.",
+    "Kettle initial/home/staging explicitly command sourceX180; bottom-centre positions unchanged.",
+    "Grip hint transformed from old raw accessor [0,.231,0] into baked scene [0,.0309999945,0]; native hand fit pending."
+  ],
+  "earlier_geometry_checks_preserved_not_repeated": true,
+  "earlier_layout_preserved": "assets/sources/home_exercise_v2/layout_before_kettle_bake.json",
+  "earlier_manifest_preserved": "assets/sources/home_exercise_v2/asset_manifest_before_kettle_bake.json",
+  "strict_same_scene_bounds": true,
+  "extents_and_all_fixture_support_planes_unchanged": true,
+  "asset_manifest_sha256": "8092c918c8acad9e1fb70a1d565fb07b65eebfe0301443435a7570b2a8aaaae3",
+  "layout_sha256": "aa028636328ff68ea7938c7018d1fb3e1b0c6a3064841728fb05ba1c8b02131d",
+  "native": 0
+}

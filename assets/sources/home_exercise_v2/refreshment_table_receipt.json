@@ -1,0 +1,60 @@
+{
+  "id": "refreshment_table",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/refreshment_table/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/refreshment_table/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/refreshment_table/refreshment_table.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "8f1dc7767d141e627e8260020a6865648b7dbba3d97ec4c7b468a3744b5d6ed4",
+  "config_sha256": "a2528e0a7ebc208799bccbc170956f50718e3e6b86e47fc711cdba0f000ecff1",
+  "collision_sha256": "39a3bc6859ccc9bfaf8245de026e909fb0c279b63c417963c04e7191c543b4d9",
+  "mesh_bytes": 7276,
+  "bounds_xyz_m": [
+    [
+      -0.3,
+      0.0,
+      -0.275
+    ],
+    [
+      0.3,
+      0.46,
+      0.275
+    ]
+  ],
+  "extents_xyz_m": [
+    0.6,
+    0.46,
+    0.55
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Clean towel and water bottle source/final shelf with side-by-side visible slots.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 12,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 5,
+  "triangle_count": 60,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "refreshment_top",
+      "top_local_y_m": 0.46,
+      "min_xz": [
+        -0.28,
+        -0.255
+      ],
+      "max_xz": [
+        0.28,
+        0.255
+      ]
+    }
+  ]
+}

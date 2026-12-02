@@ -1,0 +1,60 @@
+{
+  "id": "equipment_rack_access_v3",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/equipment_rack_access_v3/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/equipment_rack_access_v3/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/equipment_rack_access_v3/equipment_rack_access_v3.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "a2b8d654125e07d9c07f8936375faa26ee3adfb4e117a7bf0e2446f27333245a",
+  "config_sha256": "a9627b1009534bfc0eb1eb3d6a15d2e5d8aa11f04221237ac4f8d8c7bb030e01",
+  "collision_sha256": "1b510fea5e6b5541dbbde36ceeedf4e218c2b29a9d95ca02062e7a1a369f69cc",
+  "mesh_bytes": 8696,
+  "bounds_xyz_m": [
+    [
+      -0.28,
+      0.0,
+      -0.55
+    ],
+    [
+      0.28,
+      0.65,
+      0.55
+    ]
+  ],
+  "extents_xyz_m": [
+    0.56,
+    0.65,
+    1.1
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Single .55m-height source/home shelf with the same two source slots and unchanged prop geometry.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 18,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 6,
+  "triangle_count": 72,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "weight_shelf",
+      "top_local_y_m": 0.55,
+      "min_xz": [
+        -0.245,
+        -0.515
+      ],
+      "max_xz": [
+        0.245,
+        0.515
+      ]
+    }
+  ]
+}

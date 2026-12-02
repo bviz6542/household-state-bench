@@ -1,0 +1,32 @@
+{
+  "status": "OPERATOR_SOURCE_PEER_REVIEW_PASS_NATIVE_PENDING",
+  "independent": true,
+  "source_sha256": {
+    "src/household_state_bench/exercise_session_motion_v5.py": "b132ef80b5d60cd9486508d1eb09f9544869a0a17340344469e410974448179b",
+    "src/household_state_bench/exercise_session_probe_v6.py": "95c1a3258ae06c34a28734c6d044097b53ced7d1e612750d4704e78bc9680f45",
+    "scripts/run_exercise_session_motion_probe_v7.py": "e24044767eede27b78625296d08486476f0955d5ad36949a8565aeccc57c4e3c"
+  },
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "test_log": "test_actual_v5_only_adds_target_wrappers_not_new_solver_gate_or_body_repair (__main__.ParentChainPeer.test_actual_v5_only_adds_target_wrappers_not_new_solver_gate_or_body_repair) ... ok\ntest_new_probe_and_queued_entry_change_only_profile_and_version_metadata (__main__.ParentChainPeer.test_new_probe_and_queued_entry_change_only_profile_and_version_metadata) ... ok\ntest_source_target_adapter_preserves_exact_original_hand_array (__main__.ParentChainPeer.test_source_target_adapter_preserves_exact_original_hand_array) ... ok\ntest_v5_fitter_cannot_relabel_failed_v4_gate_or_change_explicit_elbow_command (__main__.ParentChainPeer.test_v5_fitter_cannot_relabel_failed_v4_gate_or_change_explicit_elbow_command) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.122s\n\nOK\n",
+  "source_scope": "Native fixed pelvis→spine1 origin plus native individually rotatable parent edges; source-specific elbow posture is a soft target, exact hand array/169times/V4solver/gates retained.",
+  "test_scope": "New wrapper/unchanged-gate propagation and exact AST deltas with explicit mocks; author4CPU geometry evidence read rather than repeated.",
+  "author_evidence": "docs/evidence/exercise_session_motion_v5/cpu_parent_chain_contract.json",
+  "limitations": [
+    "99/338 nominal hand-to-commanded-shoulder spans exceed exact two-link sphere by up to42mm; no hand repair, actual unchanged FK gates still decide",
+    "Parent-aware commands and upper-arm posture do not prove actual native reach, smoothness, semantic mouth/hand contact or full uncut video quality"
+  ],
+  "execution": {
+    "native": 0,
+    "SSH": 0,
+    "GPU": 0,
+    "model": 0,
+    "Popen": 0
+  },
+  "pending": [
+    "Actual V5 source samples",
+    "Current raw measured gates and motion smoothness",
+    "Uncut native video QA"
+  ]
+}

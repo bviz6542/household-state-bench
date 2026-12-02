@@ -1,0 +1,31 @@
+{
+  "status": "OPERATOR_SOURCE_PEER_REVIEW_PASS_NATIVE_PENDING",
+  "independent": true,
+  "source_sha256": {
+    "src/household_state_bench/exercise_session_world_v3.py": "688ffd4fb64befe3cf34303f32b1aa60528fb76c0b3e5ffdbea8d1e1d46f4e22",
+    "scripts/run_exercise_session_native_v4.py": "0b7d9e05047e36d3bdd1d4509fa88befa9e706e633a091b15a6aa3b1294178b8"
+  },
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "test_log": "test_eight_current_world_corners_and_entry_delta_preserve_original_scene_and_gates (__main__.GeometryAuditPeer.test_eight_current_world_corners_and_entry_delta_preserve_original_scene_and_gates) ... ok\ntest_finite_native_bound_contract_rejects_missing_nan_or_inverted_data_without_repair (__main__.GeometryAuditPeer.test_finite_native_bound_contract_rejects_missing_nan_or_inverted_data_without_repair) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.162s\n\nOK\n",
+  "checks": [
+    "Finite/noninverted native root bounds and finite transformed corners; raw values unmodified",
+    "Property/callable absolute transforms map all eight root corners into world AABB",
+    "Paused tick0 ROM inventory is audit-only and floor-hit ID is linked in finally without replacing original floor predicate",
+    "New entry differs only by schema/World version; inherited FD, source/runtime/reviews/GPU/owner/seed/cleanup gates unchanged"
+  ],
+  "execution": {
+    "native": 0,
+    "SSH": 0,
+    "GPU": 0,
+    "model": 0,
+    "Popen": 0
+  },
+  "scope": "New current-house visual geometry inventory/identity linkage only. No furniture motion, new routing obstacles, collision validation or policy inputs.",
+  "pending": [
+    "Actual native ROM API/inventory and unknown floor hit identity",
+    "New layout supporting floor/fixture contacts",
+    "Whole reference/current terminal/uncut video"
+  ]
+}

@@ -1,0 +1,702 @@
+{
+  "status": "NEW_THREE_FIXTURE_GEOMETRY_AND_ALL_ACTOR_APPROACH_ENDPOINTS_CPU_PASS_NATIVE_PENDING",
+  "independent": false,
+  "source_sha256": "9ccfaa13da6460e0328f4d8268007e80453272e112b1283a831cb16348ef0156",
+  "layout_sha256": "d9224676b692016815f2c215fc0c0192f9147c4c627c2230e38c74742d21a626",
+  "manifest_sha256": "236f1d226d7aac84fbc3dc602e6bf1f5612b549d188fc65b6c9deb47f1f28982",
+  "new_fixture_flat_support_rays": [
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        -0.25,
+        -1.17
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        -0.25,
+        0.0
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        -0.25,
+        1.17
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        0.0,
+        -1.17
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        0.0,
+        0.0
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        0.0,
+        1.17
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        0.25,
+        -1.17
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        0.25,
+        0.0
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "barbell_rack",
+      "local_xz": [
+        0.25,
+        1.17
+      ],
+      "highest_triangle_y": 0.35
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        -0.245,
+        -0.515
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        -0.245,
+        0.0
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        -0.245,
+        0.515
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        0.0,
+        -0.515
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        0.0,
+        0.0
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        0.0,
+        0.515
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        0.245,
+        -0.515
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        0.245,
+        0.0
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "equipment_rack",
+      "local_xz": [
+        0.245,
+        0.515
+      ],
+      "highest_triangle_y": 0.55
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        -0.195,
+        -0.195
+      ],
+      "highest_triangle_y": 0.45
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        -0.195,
+        0.0
+      ],
+      "highest_triangle_y": 0.45
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        -0.195,
+        0.195
+      ],
+      "highest_triangle_y": 0.45
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        0.0,
+        -0.195
+      ],
+      "highest_triangle_y": 0.45
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        0.0,
+        0.0
+      ],
+      "highest_triangle_y": 0.45
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        0.0,
+        0.195
+      ],
+      "highest_triangle_y": 0.45
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        0.195,
+        -0.195
+      ],
+      "highest_triangle_y": 0.45
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        0.195,
+        0.0
+      ],
+      "highest_triangle_y": 0.45
+    },
+    {
+      "fixture": "used_towel_basket",
+      "local_xz": [
+        0.195,
+        0.195
+      ],
+      "highest_triangle_y": 0.45
+    }
+  ],
+  "actor_approaches_all_current_fixture_AABBs": [
+    {
+      "zone": "barbell_storage",
+      "actor": "human",
+      "point": [
+        -5.69,
+        0.1802000331878662,
+        -4.7
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.004999999999999644,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 0.004999999999999644,
+        "equipment_rack": 1.28,
+        "refreshment_table": 2.805,
+        "used_towel_basket": 2.75,
+        "ready_equipment_pad": 2.88
+      }
+    },
+    {
+      "zone": "barbell_storage",
+      "actor": "robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -4.7
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.11500000000000005,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 0.11500000000000005,
+        "equipment_rack": 1.2,
+        "refreshment_table": 2.7250000000000005,
+        "used_towel_basket": 2.6700000000000004,
+        "ready_equipment_pad": 2.8000000000000003
+      }
+    },
+    {
+      "zone": "dumbbell_storage",
+      "actor": "human",
+      "point": [
+        -5.7,
+        0.1802000331878662,
+        -2.95
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.024999999999999217,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 0.32999999999999985,
+        "equipment_rack": 0.024999999999999217,
+        "refreshment_table": 1.0550000000000004,
+        "used_towel_basket": 1.0000000000000002,
+        "ready_equipment_pad": 1.1300000000000001
+      }
+    },
+    {
+      "zone": "dumbbell_storage",
+      "actor": "robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -2.95
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.1449999999999994,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 0.24999999999999983,
+        "equipment_rack": 0.1449999999999994,
+        "refreshment_table": 0.9750000000000003,
+        "used_towel_basket": 0.9200000000000002,
+        "ready_equipment_pad": 1.05
+      }
+    },
+    {
+      "zone": "kettlebell_storage",
+      "actor": "human",
+      "point": [
+        -5.7,
+        0.1802000331878662,
+        -2.35
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.024999999999999217,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 0.9299999999999999,
+        "equipment_rack": 0.024999999999999217,
+        "refreshment_table": 0.4550000000000003,
+        "used_towel_basket": 0.40000000000000013,
+        "ready_equipment_pad": 1.11
+      }
+    },
+    {
+      "zone": "kettlebell_storage",
+      "actor": "robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -2.35
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.1449999999999994,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 0.8499999999999999,
+        "equipment_rack": 0.1449999999999994,
+        "refreshment_table": 0.3750000000000003,
+        "used_towel_basket": 0.3200000000000001,
+        "ready_equipment_pad": 0.8299999999999998
+      }
+    },
+    {
+      "zone": "clean_towel_home",
+      "actor": "human",
+      "point": [
+        -5.78,
+        0.1802000331878662,
+        -0.89
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.014999999999999986,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.3899999999999997,
+        "equipment_rack": 0.9899999999999995,
+        "refreshment_table": 0.014999999999999986,
+        "used_towel_basket": 0.16,
+        "ready_equipment_pad": 1.1900000000000002
+      }
+    },
+    {
+      "zone": "clean_towel_home",
+      "actor": "robot",
+      "point": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.049999999999999656,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 1.8,
+        "equipment_rack": 0.6949999999999992,
+        "refreshment_table": 0.049999999999999656,
+        "used_towel_basket": 0.7199999999999995,
+        "ready_equipment_pad": 0.2800000000000001
+      }
+    },
+    {
+      "zone": "bottle_home",
+      "actor": "human",
+      "point": [
+        -5.42,
+        0.1802000331878662,
+        -0.89
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.014999999999999986,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.3899999999999997,
+        "equipment_rack": 0.9899999999999995,
+        "refreshment_table": 0.014999999999999986,
+        "used_towel_basket": 0.32999999999999985,
+        "ready_equipment_pad": 0.8299999999999998
+      }
+    },
+    {
+      "zone": "bottle_home",
+      "actor": "robot",
+      "point": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.049999999999999656,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 1.8,
+        "equipment_rack": 0.6949999999999992,
+        "refreshment_table": 0.049999999999999656,
+        "used_towel_basket": 0.7199999999999995,
+        "ready_equipment_pad": 0.2800000000000001
+      }
+    },
+    {
+      "zone": "used_towel_home",
+      "actor": "human",
+      "point": [
+        -6.225,
+        0.1802000331878662,
+        -1.02
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.03,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.26,
+        "equipment_rack": 0.8599999999999997,
+        "refreshment_table": 0.10500000000000018,
+        "used_towel_basket": 0.03,
+        "ready_equipment_pad": 1.6349999999999996
+      }
+    },
+    {
+      "zone": "used_towel_home",
+      "actor": "robot",
+      "point": [
+        -6.225,
+        0.1802000331878662,
+        -0.94
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.02500000000000019,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.2600000000000002,
+        "equipment_rack": 0.8599999999999997,
+        "refreshment_table": 0.02500000000000019,
+        "used_towel_basket": 0.030000000000000082,
+        "ready_equipment_pad": 1.5549999999999995
+      }
+    },
+    {
+      "zone": "deadlift_station",
+      "actor": "human",
+      "point": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.8950000000000002,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 0.8950000000000002,
+        "equipment_rack": 1.28,
+        "refreshment_table": 2.805,
+        "used_towel_basket": 2.75,
+        "ready_equipment_pad": 2.88
+      }
+    },
+    {
+      "zone": "deadlift_station",
+      "actor": "robot",
+      "point": [
+        -3.9,
+        0.1802000331878662,
+        -4.7
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 1.715,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 1.715,
+        "equipment_rack": 1.7449999999999994,
+        "refreshment_table": 2.7250000000000005,
+        "used_towel_basket": 2.6700000000000004,
+        "ready_equipment_pad": 2.8000000000000003
+      }
+    },
+    {
+      "zone": "curl_station",
+      "actor": "human",
+      "point": [
+        -4.65,
+        0.1802000331878662,
+        -1.35
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.06000000000000025,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 1.93,
+        "equipment_rack": 1.074999999999999,
+        "refreshment_table": 0.4299999999999995,
+        "used_towel_basket": 1.0999999999999994,
+        "ready_equipment_pad": 0.06000000000000025
+      }
+    },
+    {
+      "zone": "curl_station",
+      "actor": "robot",
+      "point": [
+        -3.4,
+        0.1802000331878662,
+        -1.35
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.030000000000000082,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.2150000000000003,
+        "equipment_rack": 2.2449999999999997,
+        "refreshment_table": 1.5999999999999999,
+        "used_towel_basket": 2.27,
+        "ready_equipment_pad": 0.030000000000000082
+      }
+    },
+    {
+      "zone": "squat_station",
+      "actor": "human",
+      "point": [
+        -4.65,
+        0.1802000331878662,
+        -0.95
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.06000000000000025,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.3299999999999996,
+        "equipment_rack": 1.074999999999999,
+        "refreshment_table": 0.4299999999999995,
+        "used_towel_basket": 1.0999999999999994,
+        "ready_equipment_pad": 0.06000000000000025
+      }
+    },
+    {
+      "zone": "squat_station",
+      "actor": "robot",
+      "point": [
+        -3.4,
+        0.1802000331878662,
+        -0.95
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.030000000000000082,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.25,
+        "equipment_rack": 2.2449999999999997,
+        "refreshment_table": 1.5999999999999999,
+        "used_towel_basket": 2.27,
+        "ready_equipment_pad": 0.030000000000000082
+      }
+    },
+    {
+      "zone": "recovery_station",
+      "actor": "human",
+      "point": [
+        -4.65,
+        0.1802000331878662,
+        -0.45
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.06000000000000025,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.8299999999999996,
+        "equipment_rack": 1.4299999999999997,
+        "refreshment_table": 0.45500000000000007,
+        "used_towel_basket": 1.0999999999999994,
+        "ready_equipment_pad": 0.06000000000000025
+      }
+    },
+    {
+      "zone": "recovery_station",
+      "actor": "robot",
+      "point": [
+        -3.4,
+        0.1802000331878662,
+        -0.45
+      ],
+      "radius_m": 0.3,
+      "minimum_inflated_AABB_gap_m": 0.030000000000000082,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 2.75,
+        "equipment_rack": 2.2449999999999997,
+        "refreshment_table": 1.5999999999999999,
+        "used_towel_basket": 2.27,
+        "ready_equipment_pad": 0.030000000000000082
+      }
+    },
+    {
+      "zone": "yoga_station",
+      "actor": "human",
+      "point": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "radius_m": 0.22,
+      "minimum_inflated_AABB_gap_m": 0.6050000000000002,
+      "gaps_by_fixture_m": {
+        "barbell_rack": 0.8950000000000002,
+        "equipment_rack": 0.9249999999999996,
+        "refreshment_table": 0.6050000000000002,
+        "used_towel_basket": 0.95,
+        "ready_equipment_pad": 0.6799999999999999
+      }
+    }
+  ],
+  "actor_endpoint_collisions": [],
+  "new_source_and_home_footprints": [
+    {
+      "object": "barbell",
+      "phase": "initial",
+      "fixture": "barbell_rack",
+      "minimum_planar_margin_m": 0.025000005960464478
+    },
+    {
+      "object": "barbell",
+      "phase": "home",
+      "fixture": "barbell_rack",
+      "minimum_planar_margin_m": 0.025000005960464478
+    },
+    {
+      "object": "dumbbell",
+      "phase": "initial",
+      "fixture": "equipment_rack",
+      "minimum_planar_margin_m": 0.11665271490812312
+    },
+    {
+      "object": "dumbbell",
+      "phase": "home",
+      "fixture": "equipment_rack",
+      "minimum_planar_margin_m": 0.11665271490812312
+    },
+    {
+      "object": "kettlebell",
+      "phase": "initial",
+      "fixture": "equipment_rack",
+      "minimum_planar_margin_m": 0.12253169357776672
+    },
+    {
+      "object": "kettlebell",
+      "phase": "home",
+      "fixture": "equipment_rack",
+      "minimum_planar_margin_m": 0.12253169357776672
+    },
+    {
+      "object": "hand_towel",
+      "phase": "home",
+      "fixture": "used_towel_basket",
+      "minimum_planar_margin_m": 0.08875549927353865
+    }
+  ],
+  "elevated_hamper_open_top_CPU_rays": [
+    {
+      "local_xz": [
+        0,
+        0
+      ],
+      "highest_collision_triangle_y": 0.45,
+      "rim_y": 0.7
+    },
+    {
+      "local_xz": [
+        -0.12,
+        -0.12
+      ],
+      "highest_collision_triangle_y": 0.45,
+      "rim_y": 0.7
+    },
+    {
+      "local_xz": [
+        -0.12,
+        0.12
+      ],
+      "highest_collision_triangle_y": 0.45,
+      "rim_y": 0.7
+    },
+    {
+      "local_xz": [
+        0.12,
+        -0.12
+      ],
+      "highest_collision_triangle_y": 0.45,
+      "rim_y": 0.7
+    },
+    {
+      "local_xz": [
+        0.12,
+        0.12
+      ],
+      "highest_collision_triangle_y": 0.45,
+      "rim_y": 0.7
+    }
+  ],
+  "native_static_collision_opening_and_current_support": "PENDING",
+  "continuous_route_fullbody_bar_sweep_and_over_rim_hamper_descent": "PENDING",
+  "exact_V4_anatomical_reach": "SEPARATE_MOTION_REVIEW_REQUIRED",
+  "no_surface_height_template_seed_search": true,
+  "numeric_pose_or_hand_gate_changes": false,
+  "execution": {
+    "native": 0,
+    "model": 0,
+    "GPU": 0
+  }
+}

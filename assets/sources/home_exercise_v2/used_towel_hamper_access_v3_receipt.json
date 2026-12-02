@@ -1,0 +1,62 @@
+{
+  "id": "used_towel_hamper_access_v3",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/used_towel_hamper_access_v3/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/used_towel_hamper_access_v3/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/used_towel_hamper_access_v3/used_towel_hamper_access_v3.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "c8949a4bd640323583bbb62c6c6ca419b9b4afdddc872382f8141cc0f76729e0",
+  "config_sha256": "9a76d99ee3a3920460ac24c923c65dcc79b22521e0c976f6f7b4bdf3cd81ecf6",
+  "collision_sha256": "06e3fb6af3fbcf5c8fb287bbe8314525358ce85102fb17c8e27bf7f086c83a54",
+  "mesh_bytes": 13132,
+  "bounds_xyz_m": [
+    [
+      -0.23,
+      0.0,
+      -0.23
+    ],
+    [
+      0.23,
+      0.7,
+      0.23
+    ]
+  ],
+  "extents_xyz_m": [
+    0.46,
+    0.7,
+    0.46
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Elevated open-top used-towel hamper. Same footprint; insidebase .45/rim.70. Actual over-rim placement/collision pending.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 7,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 9,
+  "triangle_count": 108,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "basket_inside_bottom",
+      "top_local_y_m": 0.45,
+      "min_xz": [
+        -0.195,
+        -0.195
+      ],
+      "max_xz": [
+        0.195,
+        0.195
+      ],
+      "rim_top_local_y_m": 0.7,
+      "required_native_collision": "STATIC concave triangle mesh; verify no convex hull closes opening"
+    }
+  ]
+}

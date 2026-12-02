@@ -1,0 +1,63 @@
+{
+  "stage": "complete",
+  "repo": "ai-habitat/OVMM_objects",
+  "revision": "e69d754e7256f6f906a5d553f79ad38edc37e462",
+  "template": "B00R3MZITG",
+  "created_at": "2026-11-29T11:14:10.600498+00:00",
+  "files": {
+    "train_val/amazon_berkeley/configs/B00R3MZITG.object_config.json": {
+      "bytes": 309,
+      "sha256": "bd38ab0ba6c920ffa0888d32ab174abd9a2e98a89d24b3d260ca26a434c43872",
+      "source_url": "https://huggingface.co/datasets/ai-habitat/OVMM_objects/resolve/e69d754e7256f6f906a5d553f79ad38edc37e462/train_val/amazon_berkeley/configs/B00R3MZITG.object_config.json?download=true",
+      "official_metadata": {
+        "type": "file",
+        "oid": "9fc09665b44b03fcb5e7cc0102abf6558141a582",
+        "size": 309,
+        "path": "train_val/amazon_berkeley/configs/B00R3MZITG.object_config.json"
+      },
+      "verification": "official_Git_blob_SHA1"
+    },
+    "train_val/amazon_berkeley/assets/objects/B00R3MZITG.glb": {
+      "bytes": 260096,
+      "sha256": "82c48865e959e7a9aa0f553df529458d5a50e1c9c9d58e7572298b6f6f094017",
+      "source_url": "https://huggingface.co/datasets/ai-habitat/OVMM_objects/resolve/e69d754e7256f6f906a5d553f79ad38edc37e462/train_val/amazon_berkeley/assets/objects/B00R3MZITG.glb?download=true",
+      "official_metadata": {
+        "type": "file",
+        "oid": "63d282387530303c7878b86ca880b2feb907098b",
+        "size": 260096,
+        "lfs": {
+          "oid": "82c48865e959e7a9aa0f553df529458d5a50e1c9c9d58e7572298b6f6f094017",
+          "size": 260096,
+          "pointerSize": 131
+        },
+        "xetHash": "f72227dc724c221869f003841577a88180893c85f65e40831ecb4ac2632857ee",
+        "path": "train_val/amazon_berkeley/assets/objects/B00R3MZITG.glb"
+      },
+      "verification": "official_LFS_SHA256"
+    },
+    "train_val/amazon_berkeley/assets/collision_meshes/B00R3MZITG.obj": {
+      "bytes": 40214,
+      "sha256": "efd24d7116ef6ce07d13d420c40ff97af341f955d44ccd98252394a99886b403",
+      "source_url": "https://huggingface.co/datasets/ai-habitat/OVMM_objects/resolve/e69d754e7256f6f906a5d553f79ad38edc37e462/train_val/amazon_berkeley/assets/collision_meshes/B00R3MZITG.obj?download=true",
+      "official_metadata": {
+        "type": "file",
+        "oid": "7322ff1a4a8d8b930a14f7dcc4b9649c8ca83255",
+        "size": 40214,
+        "path": "train_val/amazon_berkeley/assets/collision_meshes/B00R3MZITG.obj"
+      },
+      "verification": "official_Git_blob_SHA1"
+    }
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "source_dataset": "Amazon Berkeley Objects",
+    "attribution": "Amazon.com; ABO dataset authors",
+    "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/LICENSE-CC-BY-4.0.txt",
+    "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+    "evidence_page": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html"
+  },
+  "original_thumbnail": "not supplied by the selected OVMM asset files; derive labeled software previews",
+  "native_runs": 0,
+  "GPU_runs": 0,
+  "source_geometry_modified": false
+}

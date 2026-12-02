@@ -1,0 +1,60 @@
+{
+  "id": "ready_equipment_bench_v2",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/ready_equipment_bench_v2/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/ready_equipment_bench_v2/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/ready_equipment_bench_v2/ready_equipment_bench_v2.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "4de2dac6fe7ff19f4f880487636ec70841c3c1941050e44630427d39dff6be20",
+  "config_sha256": "a9627b1009534bfc0eb1eb3d6a15d2e5d8aa11f04221237ac4f8d8c7bb030e01",
+  "collision_sha256": "14f6a86e110b80f79f4cb0aca05c599640b7fb1e7169f975c9828b602d29096f",
+  "mesh_bytes": 7520,
+  "bounds_xyz_m": [
+    [
+      -0.32,
+      0.0,
+      -0.7
+    ],
+    [
+      0.32,
+      0.5499999999999999,
+      0.7
+    ]
+  ],
+  "extents_xyz_m": [
+    0.64,
+    0.5499999999999999,
+    1.4
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Waist-low preparation bench beside the mat; current use lease still determines whether equipment may be cleared.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 18,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 5,
+  "triangle_count": 60,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "ready_top",
+      "top_local_y_m": 0.55,
+      "min_xz": [
+        -0.3,
+        -0.68
+      ],
+      "max_xz": [
+        0.3,
+        0.68
+      ]
+    }
+  ]
+}

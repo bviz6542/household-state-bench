@@ -1,0 +1,19 @@
+{
+  "status": "HUMAN_WORK_V5_DEPENDENCY_DELTA_PEER_REVIEW_PASS_NATIVE_PENDING",
+  "source_sha256": "1abfac3c8c435377ff117d36c8fd410152cb98ed8bad162726706cdff17867db",
+  "scope": "Independent delta review of asset-agent driver imports and guard text; reviewer authored V5 motion, not independent native quality.",
+  "checks": [
+    "Reversing exactly two imports and one profile guard message reproduces previous reviewed b1ed9972 bytes",
+    "AST has exactly two V5 imports, no V4 dependency remaining",
+    "Original tests exact51c12 bytes unchanged; author executed seven under V5; no duplicate test run in this delta review"
+  ],
+  "new_motion_source_sha256": "b132ef80b5d60cd9486508d1eb09f9544869a0a17340344469e410974448179b",
+  "prior_source_review_sha256": "937adb9107c8aff52b5ed9d157f666215c974958d30e81f7f5437c62f0588177",
+  "author_receipt_sha256": "e93305babfa1366e58ec785bfac6ed0ba00dfc6865be9ac16778c4691aade13c",
+  "native_whole_flow_or_video_verified": false,
+  "execution": {
+    "native": 0,
+    "model": 0,
+    "GPU": 0
+  }
+}

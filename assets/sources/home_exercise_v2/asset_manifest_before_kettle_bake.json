@@ -1,0 +1,559 @@
+{
+  "schema_version": 2,
+  "scenario_id": "home_exercise_v2",
+  "status": "CPU_ASSETS_STAGED_NATIVE_LAYOUT_AND_MOTION_PENDING",
+  "logical_movable_objects": 5,
+  "logical_fixed_context_objects": 1,
+  "logical_fixture_objects": 5,
+  "assets": [
+    {
+      "id": "barbell",
+      "key": "barbell",
+      "label_ko": "바벨",
+      "kind": "movable_equipment",
+      "mesh": "assets/payloads/home_exercise_v1/objects/barbell/mesh.glb",
+      "object_config": "assets/payloads/home_exercise_v1/objects/barbell/barbell.object_config.json",
+      "source_record": "assets/sources/home_exercise_v1/barbell.json",
+      "mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+      "mesh_bytes": 27984,
+      "config_sha256": "46b5a90b754b3c4565235de75bcf0197cc6836520037920c6ee172f3e85eee79",
+      "config_bytes": 280,
+      "extents_xyz_m": [
+        0.44999998807907104,
+        0.44999998807907104,
+        2.200000047683716
+      ],
+      "extents_basis": "prepared CPU mesh axes; not native body frame",
+      "license": "CC0-1.0",
+      "initial_station": "barbell_storage",
+      "final_station": "barbell_storage",
+      "native_validated_for_this_scenario": false,
+      "exact_existing_repository_payload_reused": true
+    },
+    {
+      "id": "hand_towel",
+      "key": "hand_towel",
+      "mesh": "assets/payloads/family_travel_packing_v2/objects/hand_towel/mesh.glb",
+      "object_config": "assets/payloads/family_travel_packing_v2/objects/hand_towel/hand_towel.object_config.json",
+      "source_record": "assets/sources/family_travel_packing_v2/hand_towel.json",
+      "mesh_sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131",
+      "mesh_bytes": 7722840,
+      "config_sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+      "config_bytes": 245,
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "attribution": "GoogleResearch / Google Scanned Objects",
+        "evidence": "assets/sources/family_travel_packing_v2/evidence/hand_towel_metadata.pbtxt"
+      },
+      "label_ko": "운동용 손수건",
+      "kind": "movable_equipment",
+      "extents_xyz_m": [
+        0.18188200145959854,
+        0.051164998885724344,
+        0.21248900145292282
+      ],
+      "extents_basis": "prepared CPU mesh axes; not native body frame",
+      "initial_station": "clean_towel_home",
+      "final_station": "used_towel_home",
+      "shared_resource_reused_without_duplicate_mesh": true,
+      "cloth_or_real_wiping_physics": false,
+      "native_validated_for_this_scenario": false,
+      "exact_existing_repository_payload_reused": true
+    },
+    {
+      "id": "yoga_mat",
+      "key": "yoga_mat",
+      "label_ko": "펼친 요가 매트",
+      "kind": "fixed_context",
+      "mesh": "assets/payloads/home_exercise_v1/objects/yoga_mat/yoga_mat_flat.glb",
+      "object_config": "assets/payloads/home_exercise_v1/objects/yoga_mat/yoga_mat_flat.object_config.json",
+      "source_record": "assets/sources/home_exercise_v1/yoga_mat.json",
+      "mesh_sha256": "10dc0ae19846b10bafad65633a6c7e72b585c898a87287feb48478e4bdf33674",
+      "mesh_bytes": 11724,
+      "config_sha256": "9ad991e81309d0463c25b673f7db08ea869c9b6ae98b7e54fbcc936d2aec750a",
+      "config_bytes": 281,
+      "extents_xyz_m": [
+        0.6000000238418579,
+        0.006000000052154064,
+        1.7999999523162842
+      ],
+      "extents_basis": "prepared CPU mesh axes; not native body frame",
+      "license": "CC0-1.0",
+      "initial_station": "yoga_station",
+      "final_station": "yoga_station",
+      "native_validated_for_this_scenario": false,
+      "exact_existing_repository_payload_reused": true
+    },
+    {
+      "id": "dumbbell",
+      "key": "dumbbell",
+      "label_ko": "덤벨",
+      "kind": "movable_equipment",
+      "mesh": "assets/payloads/home_exercise_v2/objects/dumbbell/mesh.glb",
+      "object_config": "assets/payloads/home_exercise_v2/objects/dumbbell/dumbbell.object_config.json",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/dumbbell/collision.obj",
+      "mesh_sha256": "82c48865e959e7a9aa0f553df529458d5a50e1c9c9d58e7572298b6f6f094017",
+      "config_sha256": "4cbb83febd8d19fcf8c2b3ed4693d2f1fcd8d601d8310456b50974e4d0017280",
+      "mesh_bytes": 260096,
+      "extents_xyz_m": [
+        0.25669457018375397,
+        0.11388803273439407,
+        0.12596498429775238
+      ],
+      "source_url": "https://huggingface.co/datasets/ai-habitat/OVMM_objects/blob/e69d754e7256f6f906a5d553f79ad38edc37e462/train_val/amazon_berkeley/assets/objects/B00R3MZITG.glb",
+      "license": {
+        "name": "CC BY 4.0",
+        "source_dataset": "Amazon Berkeley Objects",
+        "attribution": "Amazon.com; ABO dataset authors",
+        "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/LICENSE-CC-BY-4.0.txt",
+        "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+        "evidence_page": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_scale_preserved": true,
+      "source_mesh_bytes_preserved": true,
+      "prior_native_import_scope": "Individual object import/render in blank scene only",
+      "native_validated_for_this_scenario": false,
+      "source_record": "assets/sources/home_exercise_v2/dumbbell_source_record.json",
+      "initial_station": "dumbbell_storage",
+      "final_station": "dumbbell_storage"
+    },
+    {
+      "id": "kettlebell",
+      "key": "kettlebell",
+      "label_ko": "케틀벨",
+      "kind": "movable_equipment",
+      "mesh": "assets/payloads/home_exercise_v2/objects/kettlebell/mesh.glb",
+      "object_config": "assets/payloads/home_exercise_v2/objects/kettlebell/kettlebell.object_config.json",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/kettlebell/mesh.glb",
+      "mesh_sha256": "9cb8624d633f12bb2dec2d54e1b546299e989cf535a2048bbdeb3815f377cfdd",
+      "config_sha256": "ccfe3bc5eeebc99edafcb27e5c24e8b33d0c9f2987f9465988fb015a4f0b0525",
+      "mesh_bytes": 72172,
+      "extents_xyz_m": [
+        0.18493661284446716,
+        0.2619999945163727,
+        0.18493661284446716
+      ],
+      "source_url": "https://tevy.dev/models/kettlebell-12-kg",
+      "license": {
+        "name": "CC0 1.0",
+        "spdx": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "declaration_source_url": "https://tevy.dev/models/kettlebell-12-kg",
+        "declaration_source_sha256": "20fd42d1cb8f8f829cdfc4b03a3fdde763d6d52d6da6ec0de049a47cfdef5f32",
+        "attribution": "tevy",
+        "changes": "Source GLB preserved. Prepared mesh is decoded, reoriented 180deg about X and grounded at Y=0 without resizing; compressed textures replaced by explicitly documented matte charcoal material."
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "source_scale_preserved": true,
+      "source_mesh_bytes_preserved": true,
+      "prior_native_import_scope": "Individual object import/render in blank scene only",
+      "native_validated_for_this_scenario": false,
+      "source_record": "assets/sources/home_exercise_v2/kettlebell_source_record.json",
+      "initial_station": "kettlebell_storage",
+      "final_station": "kettlebell_storage"
+    },
+    {
+      "id": "water_bottle",
+      "kind": "movable_equipment",
+      "mesh": "assets/payloads/home_exercise_v2/objects/water_bottle_open/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/water_bottle_open/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/water_bottle_open/water_bottle_open.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "92a5677d6a4e7f5b4c94a68458263082acdafd2bb42cfdffbd9bae08e6e089cf",
+      "config_sha256": "410bdf286da43afb9641ae5e8635e42b5a77269097c641f4fbcf337653c8a41d",
+      "collision_sha256": "17672f927fc8fc995908313c50d317da7f33e8227e0cedecef2543c079633aa6",
+      "mesh_bytes": 139668,
+      "bounds_xyz_m": [
+        [
+          -0.0525,
+          0,
+          -0.0525
+        ],
+        [
+          0.0525,
+          0.26,
+          0.0525
+        ]
+      ],
+      "extents_xyz_m": [
+        0.105,
+        0.26,
+        0.105
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Original generic open-mouth sports bottle for a visible sip gesture; no cap mechanism, liquid or hydration physics.",
+      "motion_type_required": "KINEMATIC",
+      "simulation_mass_kg": 0.45,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 2,
+      "triangle_count": 1920,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "landmarks_mesh_m": {
+        "grip_centre": [
+          0,
+          0.12,
+          0
+        ],
+        "long_axis": [
+          0,
+          1,
+          0
+        ],
+        "mouth_centre": [
+          0,
+          0.26,
+          0
+        ],
+        "mouth_outward_normal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "key": "water_bottle",
+      "asset_variant": "water_bottle_open",
+      "initial_station": "bottle_home",
+      "final_station": "bottle_home",
+      "label_ko": "열린 입구 운동용 물병",
+      "source_record": "assets/sources/home_exercise_v2/water_bottle_open_receipt.json"
+    },
+    {
+      "id": "barbell_rack",
+      "kind": "fixture",
+      "mesh": "assets/payloads/home_exercise_v2/objects/barbell_rack/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/barbell_rack/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/barbell_rack/barbell_rack.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "6d821addded01e6840c818ff6308928f52fc3a7a48987e5b8fe4bf57ba2c0159",
+      "config_sha256": "0ae3957b7450472dc32d3ebebf346a2049aff984cb5b3a55abdb7cd409d59018",
+      "collision_sha256": "418a8f2b539468d046c96b818014968239bd8afcef1ed87b59b84fc9e75900e7",
+      "mesh_bytes": 3104,
+      "bounds_xyz_m": [
+        [
+          -0.31,
+          0.0,
+          -1.2
+        ],
+        [
+          0.31,
+          0.22999999999999998,
+          1.2
+        ]
+      ],
+      "extents_xyz_m": [
+        0.62,
+        0.22999999999999998,
+        2.4
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Low horizontal cradle: original 2.2m barbell rests on a visible flat plinth, not an arbitrary floor coordinate.",
+      "motion_type_required": "STATIC",
+      "simulation_mass_kg": 25,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 2,
+      "triangle_count": 24,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "support_surfaces": [
+        {
+          "id": "barbell_plinth",
+          "top_local_y_m": 0.14,
+          "min_xz": [
+            -0.25,
+            -1.17
+          ],
+          "max_xz": [
+            0.25,
+            1.17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_rack",
+      "kind": "fixture",
+      "mesh": "assets/payloads/home_exercise_v2/objects/equipment_rack/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/equipment_rack/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/equipment_rack/equipment_rack.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "0802f1fcfa7d0bf50a3d7a6095a97f8fb4d8180e22d4e6a8d5205a26885a5607",
+      "config_sha256": "435d0ad7b6f99b0e15025f5400e2c5c0a6116b419f2800554e8e39a3099e75ff",
+      "collision_sha256": "869613888a375cbbf9fa592b963e04db467c18a01d7bd3989fd8cd12a3687088",
+      "mesh_bytes": 8668,
+      "bounds_xyz_m": [
+        [
+          -0.28,
+          0.0,
+          -0.55
+        ],
+        [
+          0.28,
+          0.39999999999999997,
+          0.55
+        ]
+      ],
+      "extents_xyz_m": [
+        0.56,
+        0.39999999999999997,
+        1.1
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Two separate low shelf bays for dumbbell and kettlebell; front remains open.",
+      "motion_type_required": "STATIC",
+      "simulation_mass_kg": 15,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 6,
+      "triangle_count": 72,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "support_surfaces": [
+        {
+          "id": "weight_shelf",
+          "top_local_y_m": 0.3,
+          "min_xz": [
+            -0.245,
+            -0.515
+          ],
+          "max_xz": [
+            0.245,
+            0.515
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refreshment_table",
+      "kind": "fixture",
+      "mesh": "assets/payloads/home_exercise_v2/objects/refreshment_table/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/refreshment_table/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/refreshment_table/refreshment_table.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "8f1dc7767d141e627e8260020a6865648b7dbba3d97ec4c7b468a3744b5d6ed4",
+      "config_sha256": "a2528e0a7ebc208799bccbc170956f50718e3e6b86e47fc711cdba0f000ecff1",
+      "collision_sha256": "39a3bc6859ccc9bfaf8245de026e909fb0c279b63c417963c04e7191c543b4d9",
+      "mesh_bytes": 7276,
+      "bounds_xyz_m": [
+        [
+          -0.3,
+          0.0,
+          -0.275
+        ],
+        [
+          0.3,
+          0.46,
+          0.275
+        ]
+      ],
+      "extents_xyz_m": [
+        0.6,
+        0.46,
+        0.55
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Clean towel and water bottle source/final shelf with side-by-side visible slots.",
+      "motion_type_required": "STATIC",
+      "simulation_mass_kg": 12,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 5,
+      "triangle_count": 60,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "support_surfaces": [
+        {
+          "id": "refreshment_top",
+          "top_local_y_m": 0.46,
+          "min_xz": [
+            -0.28,
+            -0.255
+          ],
+          "max_xz": [
+            0.28,
+            0.255
+          ]
+        }
+      ]
+    },
+    {
+      "id": "used_towel_basket",
+      "kind": "fixture",
+      "mesh": "assets/payloads/home_exercise_v2/objects/used_towel_basket/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/used_towel_basket/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/used_towel_basket/used_towel_basket.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "ff69eae9ff341445f7e6ced6523bfa82100b38e0d9dbd0db80701a1bc8e43d02",
+      "config_sha256": "e761c5089881c85f0bd9865e8a2e6de92d2b5267c5b61bf5e0d09921f200d2d6",
+      "collision_sha256": "834d1a856714afde5ef996930c7069d1072edd3044260d77b98dea9886463872",
+      "mesh_bytes": 7284,
+      "bounds_xyz_m": [
+        [
+          -0.23,
+          0.0,
+          -0.23
+        ],
+        [
+          0.23,
+          0.4,
+          0.23
+        ]
+      ],
+      "extents_xyz_m": [
+        0.46,
+        0.4,
+        0.46
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Open-top used-towel basket. Actual bottom support and released containment require native checks; no cloth deformation.",
+      "motion_type_required": "STATIC",
+      "simulation_mass_kg": 2,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 5,
+      "triangle_count": 60,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "support_surfaces": [
+        {
+          "id": "basket_inside_bottom",
+          "top_local_y_m": 0.035,
+          "min_xz": [
+            -0.195,
+            -0.195
+          ],
+          "max_xz": [
+            0.195,
+            0.195
+          ],
+          "rim_top_local_y_m": 0.4,
+          "required_native_collision": "STATIC concave triangle mesh; verify no convex hull closes opening"
+        }
+      ]
+    },
+    {
+      "id": "ready_equipment_pad",
+      "kind": "fixture",
+      "mesh": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/ready_equipment_pad.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "56960bb6cffaf55c22f05385e74b52134b4000d065d003a400ed705f4e42a5d2",
+      "config_sha256": "a2528e0a7ebc208799bccbc170956f50718e3e6b86e47fc711cdba0f000ecff1",
+      "collision_sha256": "dd382531b5c775ffc7e80dd515ce4cdaf5be37a3241b564a2dbc4186983b6a80",
+      "mesh_bytes": 1672,
+      "bounds_xyz_m": [
+        [
+          -0.32,
+          0.0,
+          -0.7
+        ],
+        [
+          0.32,
+          0.08,
+          0.7
+        ]
+      ],
+      "extents_xyz_m": [
+        0.64,
+        0.08,
+        1.4
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Separate ready/used staging surface beside the exercise mat; never labels an in-use item free for clearing.",
+      "motion_type_required": "STATIC",
+      "simulation_mass_kg": 12,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 1,
+      "triangle_count": 12,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "support_surfaces": [
+        {
+          "id": "ready_top",
+          "top_local_y_m": 0.08,
+          "min_xz": [
+            -0.3,
+            -0.68
+          ],
+          "max_xz": [
+            0.3,
+            0.68
+          ]
+        }
+      ]
+    }
+  ],
+  "omitted_old_yoga_block": "Preserved in v1; no block required by the four-exercise v2 routine.",
+  "source_closed_bottle": {
+    "used": false,
+    "reason": "Original single mesh includes a closed screw cap; avoid depicting drinking through it.",
+    "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/WaterBottle",
+    "mesh_sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b",
+    "original_preserved_external_bundle": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\home_workout_assets_v2\\bundle\\home_workout_resources_v2",
+    "replacement": "Separately authored CC0 open-mouth sports bottle, not an edited/relicensed source model."
+  },
+  "native_validation": {
+    "Env": 0,
+    "model": 0,
+    "GPU": 0,
+    "layout_or_fit": false
+  },
+  "builder": "assets/sources/home_exercise_v2/build_assets.py"
+}

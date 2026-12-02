@@ -5,14 +5,19 @@
     {
       "case_id": "9501",
       "authoritative_definition": "family_travel_livingroom_v3/definition.json",
-      "status": "CPU_CONTRACT_TESTED",
+      "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
       "superseded_definition": "benchmark/definitions/designs.json#9501",
       "preserved_previous_definition": "family_travel_packing_v2/definition.json",
       "native_ready": false,
       "compatibility_note": "Version-specific family_tasks/hsb inspect9501 still expose preserved v2; v3 has a dedicated guarded launcher and explicit versioned declaration.",
-      "evidence_scope": "Current R9 staging/held-place/curl profile is native pending. Historical R8 primary reference and R6 remain preserved; Qwen/other variations unexecuted.",
+      "evidence_scope": "One closed current-terminal R19 reference for private_priority_05 (seed106040013) completed 12 Pack/4 Finish/4 delivered bags. Selected after preserved development failures; all33 legal actions/other branches are not validated, native_ready stays false, v3 model calls0. Raw pending-close result plus actual owned close establish the scoped completion; old failed attempts and historical R8/R6 evidence remain unchanged.",
       "historical_readiness_evidence": "benchmark/evidence/family_livingroom_v3/reference06/completion_link_v1.json",
-      "historical_reference08_readiness_evidence": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json"
+      "historical_reference08_readiness_evidence": "benchmark/evidence/family_livingroom_v3/reference08/completion_link_v1.json",
+      "historical_index_status": "CPU_CONTRACT_TESTED",
+      "historical_index_evidence_scope": "Current R9 staging/held-place/curl profile is native pending. Historical R8 primary reference and R6 remain preserved; Qwen/other variations unexecuted.",
+      "current_reference_evidence": "benchmark/evidence/family_livingroom_v3/revision19_source/reference19_closed/independent_actual_reference19_consistency_v1.json",
+      "current_reference_manifest": "benchmark/evidence/family_livingroom_v3/revision19_source/copy_manifest_v1.json",
+      "current_reference_report": "docs/family_livingroom_v3.md"
     },
     {
       "case_id": "9502",
@@ -41,21 +46,37 @@
       "authoritative_definition": "home_exercise_v1/definition.json",
       "case_id": null,
       "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
-      "native_ready": false
+      "native_ready": false,
+      "evidence_scope": "R28 complete primary reference; one later unmodified27B v6 development episode ended at48choices without runtime error, task incomplete with3cleanup goals remaining. Earlier17-response runtime interruption stays unscored. Other policies/primitive coverage unvalidated; no paired timing/general success-rate claim.",
+      "current_reference_report": "docs/exercise_reference_r28.md",
+      "current_model_report": "docs/exercise_qwen_low_source_v6.md"
     },
     {
       "scenario_id": "after_work_hygiene_v1",
       "authoritative_definition": "after_work_hygiene_v1/definition.json",
       "case_id": null,
-      "status": "CPU_CONTRACT_TESTED_NATIVE_PENDING",
-      "native_ready": false
+      "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
+      "native_ready": false,
+      "historical_index_status": "CPU_CONTRACT_TESTED_NATIVE_PENDING",
+      "evidence_scope": "H22 complete oral-first scripted reference. Later V24 development episode reached current terminal at367.8native seconds after64model responses and subsequent adaptive-human cleanup; not a correct model stop decision, efficiency gain or matched-version reference comparison. Repeated supplies/zero robot returns and earlier runtime failures remain preserved. Full13primitive readiness remains false.",
+      "current_reference_evidence": "benchmark/evidence/personal_hygiene_runtime_development_v1/status.json",
+      "current_reference_report": "docs/personal_hygiene_completion.md",
+      "current_model_evidence": "benchmark/evidence/personal_hygiene_access_v24/evidence_manifest.json",
+      "current_model_report": "docs/personal_hygiene_access_v24.md"
     },
     {
       "scenario_id": "workspace_relocation_v2",
       "authoritative_definition": "workspace_relocation_v2/definition.json",
       "case_id": null,
-      "status": "CPU_CONTRACT_TESTED_NATIVE_PENDING",
-      "native_ready": false
+      "status": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
+      "native_ready": false,
+      "historical_index_status": "CPU_CONTRACT_TESTED_NATIVE_PENDING",
+      "evidence_scope": "R13 complete primary scripted reference (200.0native seconds). R15 unmodified27B pilot incomplete at conservative budget admission after278.496native seconds/53responses; not actual300second exhaustion or pure VLM timing failure. Earlier runtime interruptions remain unscored. R17 uses6saved-input generations with native0, not a new task-outcome comparison. Other human policies/branches unvalidated; native_ready stays false.",
+      "current_reference_evidence": "benchmark/evidence/workspace_reference_r13_v1/manifest.json",
+      "current_model_evidence": "benchmark/evidence/workspace_reference_r15_v1/manifest.json",
+      "current_saved_input_diagnostic_evidence": "benchmark/evidence/workspace_feedback_diagnostic_v17/manifest.json",
+      "current_reference_and_model_report": "docs/workspace_reference_v15.md",
+      "current_saved_input_diagnostic_report": "docs/workspace_feedback_diagnostic_v17.md"
     }
   ],
   "additional_scenario_scope": "These explicit versioned workflows preserve their own goals. Historical9503/9504/9505 are not silently reassigned; see task-specific scripts/docs. No completed model benchmark is claimed."

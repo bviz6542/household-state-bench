@@ -4,8 +4,8 @@
 
 | Scenario | Household outcome | Actual readiness |
 | --- | --- | --- |
-| [Home exercise](home_exercise.md) | Human deadlifts the retained2.2mbarbell, then stretches/wipes; partners prepare and clear released props. | CPU source reviewed. First native origin import stopped at a frame-calibration guard; layout/work/video pending. |
-| [After-work personal care](after_work_hygiene.md) | Human brushes teeth, washes/dries face and moisturizes; robot supplies and returns tools. | CPU component source reviewed; tool-frame binding and full native workflow/video pending. |
+| [Home exercise](home_exercise.md) | Human deadlifts the retained 2.2 m barbell, then stretches/wipes; partners prepare and clear released props. | R28 complete reference/video. Latest [27B v6 pilot](exercise_qwen_low_source_v6.md): 48 choices, no runtime error, task incomplete with all three cleanups remaining. The earlier 17-response runtime interruption stays historical; global native readiness remains false. |
+| [After-work personal care](personal_hygiene_completion.md) | Human brushes teeth, washes/dries face and moisturizes; robot supplies and returns tools. | H22 complete reference/video. One V24 development episode reached current terminal after 64 model responses and subsequent human cleanup; repeated supplies and zero robot returns are preserved. Full primitive readiness remains false. |
 | [Workspace relocation](workspace_relocation.md) | Free the shared table, move devices, prepare/work at the dedicated desk and physically clear the cable. | Complete primary reference/video; one27B protocol pilot incomplete at conservative budget admission (1 robot MOVE succeeded); earlier2 runtime interruptions unscored. |
 
 Definitions live under the corresponding versioned scenario IDs. Their task-owned
@@ -13,18 +13,27 @@ reference scripts have fresh-seed and GPU-owner gates. The historical final-stat
 cases remain available separately; a source implementation is not a successful
 Habitat run. Source reviews and the preserved first diagnostic are in
 [`docs/evidence/three_task_source_v1`](evidence/three_task_source_v1/manifest.json).
+Current results are version-specific development evidence, not general success
+rates or matched reference-versus-model timing trials. The care reference and
+V24 model episode use different executor versions. A successful scripted
+division does not validate every legal human or robot primitive. The current
+[research scope](research_scope.md) uses unmodified 27B inference only; preserved
+learned-head/training reports are historical and excluded from current results.
 
 
-**Current 9501 is the [four-bag family packing workflow](family_travel_packing.md).**
-Its authoritative version is `benchmark/scenarios/family_travel_packing_v2/definition.json`.
-9502–9505 keep the historical descriptions below pending the same goal/resource review.
+**Current authored 9501 is the [living-room family packing workflow](family_livingroom_v3.md).**
+Its authoritative version is `benchmark/scenarios/family_travel_livingroom_v3/definition.json`.
+The earlier [v2 family workflow](family_travel_packing.md) and its version-specific
+CLI remain preserved; they do not substitute for the v3 reference. Historical
+9502–9505 descriptions below likewise do not override the newer versioned workflows.
 The historical two-bin 9501 remains available only through explicit `--legacy` inspection/build.
 
 The retained final-state cases below have the historical arrangements. Their grouping is not a required
 execution sequence or actor assignment. Retained 9502–9505 and historical 9501 each have ten ordinary objects,
-two real open bins, and fifteen final predicates; current 9501 has four bags and twelve contents. The logical initial supports
-are declared in the definitions; world poses and reachability remain to be
-authored and validated.
+two real open bins, and fifteen final predicates; current 9501 has four bags and twelve contents.
+Initial-support declarations in those historical definitions alone do not
+establish native world poses or reachability. Actual validated scope is recorded
+in each newer workflow's evidence.
 
 | Case | Theme | Final arrangement |
 | --- | --- | --- |
@@ -41,12 +50,17 @@ authored and validated.
 - Food bag: snack cup, chocolate bar, raisin chocolate.
 - Toiletry bag: conditioner, boxed cleanser, boxed moisturizer.
 
-Human packing happens at the living-room work table; robots assist with supply
-and ready-bag delivery. Supply precedes packing and complete packing precedes
-delivery, while three private bag priorities can vary. Within the active bag,
-the human chooses an appropriate already released item rather than waiting for
-a hidden fixed next item. The primary scripted native reference passed independent
-decoded audit. The [actual image-based model pilot](family_qwen_pilot_v4_results.md)
+Human packing happens at the living-room coffee table. Either partner may supply
+bags/items or deliver finished bags; only the human packs them. The latest
+[v3 R19 reference](family_livingroom_v3.md) completed all four bags under
+private_priority_05 with five-second item packing, waiting-bag staging and the
+revised held table-placement gesture. It is one feasible authored division,
+selected after preserved development failures. The full set of 33 legal actions
+and remaining human branches is not validated, global native readiness is false, and v3 model
+calls are zero. Its completion is not copied to earlier versions or a Qwen result.
+
+The earlier v2 primary reference remains separate historical evidence. Its
+[actual image-based model pilot](family_qwen_pilot_v4_results.md)
 and separate [privileged state diagnostic](family_native_state_diagnostic_v2_results.md)
 each completed 192 calls and 0/3 tasks. Other policy/position variants remain
 unvalidated; these small pilots are not general benchmark results or training.
@@ -58,11 +72,19 @@ New tasks follow the [shared authoring rules](task_authoring_rules.md).
 The list below is the preserved historical final-state case. The separate
 [dinner v4 preparation workflow](dinner_preparation.md) includes washing,
 chopping, cooking and same-pot serving, with one primary-policy scripted
-reference independently audited. Four generative-Qwen episodes and two learned-
-head episodes have now completed (256 generated-action decisions and 72 head
+reference independently audited. Historical four generative-Qwen episodes and two learned-
+head episodes completed (256 generated-action decisions and 72 head
 queries). A small frozen-backbone head trained for 100 updates on sixteen
 native teacher samples. See the [actual outcomes and limitations](dinner_frozen_head_pilot_v1_results.md);
-this is supervised imitation, not RL or a general benchmark success rate.
+this historical supervised-imitation experiment is excluded from the current
+unmodified 27B benchmark scope. Later native visual/recipe revisions are documented
+separately in the [v5](dinner_v5_motion_reference.md), [v6](dinner_v6_reference.md),
+[v7](dinner_v7_reference.md) and [v8](dinner_v8_reference.md) reports; their
+reference completions must not be presented as reruns of the older Qwen pilots.
+The latest [full112 reference with revised human motions](dinner_human_motion_v9_full_reference.md)
+completes the V8 household goal in 533.896 native seconds, with 5,370 uncut video
+frames including the final hold. It made no model requests and is not a fresh
+Qwen result or matched timing comparison.
 
 - Loose dining items: `casserole`, `plate_1`, `plate_2`, `spoon_1`, `spoon_2`, `bread`.
 - Bin 1 exact contents: `bowl`, `mill`.

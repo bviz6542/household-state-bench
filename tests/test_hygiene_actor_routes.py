@@ -28,26 +28,60 @@ class CurrentActorRoutes(unittest.TestCase):
         self.assertIn('RETURN_ITEM face_towel',GRAMMAR)
         self.assertEqual(len(options),3)
 
-    def test_human_return_keeps_job_until_real_standby_walk_finishes(self):
+    def test_spatial_release_keeps_owner_until_clear_and_aftercare_is_explicit(self):
         from unittest.mock import patch
         from household_state_bench.hygiene_task_driver import HygieneTaskDriver
         from household_state_bench.hygiene_reference import HygieneReference
+        from household_state_bench.hygiene_spatial_access_v1 import SpatialAccess
         from household_state_bench.hygiene_workflow import WORKS
         d=HygieneTaskDriver.__new__(HygieneTaskDriver);d.aftercare_cleared=False
-        d.flow=NS(completed=set(WORKS));d.w=NS(work_center=[1,0,2],actor=lambda uid:NS(base_pos=[1,0,3]))
+        actor=NS(base_pos=[1,0,3])
+        d.flow=NS(completed=set(WORKS),human_work=None)
+        d.w=NS(work_center=[1,0,2],actor=lambda uid:actor,tick=0,
+               sim=NS(get_world_time=lambda:0.))
         observed=[]
         def nav(uid,target,region):
             observed.append((uid,region));yield 'real_standing_transition';yield 'real_walking_interval'
+            actor.base_pos=[1,0,5]
         def transfer(*args):yield 'same_ID_release'
         d.nav=nav;d.event=lambda *args,**kw:observed.append((args,kw))
         with patch.object(HygieneReference,'transport',transfer):
             g=d.transport(1,'RETURN_ITEM','face_towel','used_towel_receiver')
             self.assertEqual(next(g),'same_ID_release');self.assertFalse(d.aftercare_cleared)
-            self.assertEqual(next(g),'real_standing_transition');self.assertFalse(d.aftercare_cleared)
-            self.assertEqual(next(g),'real_walking_interval');self.assertFalse(d.aftercare_cleared)
             with self.assertRaises(StopIteration):next(g)
+        # The primitive ends at release. V24's spatial owner, rather than the
+        # primitive, must remain live through the actual post-release walk.
+        self.assertEqual(observed,[])
+        spatial=SpatialAccess.__new__(SpatialAccess);spatial.d=d;spatial.w=d.w
+        ticket=NS(uid=1,seq=0,parent=None,depth=1,points=[[1,0,3]],
+                  item='face_towel',operation='RETURN_ITEM')
+        spatial.owners={1:ticket};spatial.queue=[];spatial.clearing=set()
+        spatial.radius=.45;spatial.held=lambda:[]
+        g=spatial.release(ticket)
+        for expected in ('real_standing_transition','real_walking_interval'):
+            self.assertEqual(next(g),expected)
+            self.assertIs(spatial.owners[1],ticket)
+            self.assertIn(1,spatial.clearing)
+            self.assertFalse(d.aftercare_cleared)
+        with self.assertRaises(StopIteration):next(g)
+        self.assertEqual(spatial.owners,{})
+        self.assertEqual(spatial.clearing,set())
+        self.assertFalse(d.aftercare_cleared)
+        self.assertIn((1,'internal_after_care_standby'),observed)
+        clear_ack=next(kw for args,kw in observed if isinstance(args,tuple)
+                       and args==('spatial_clear_ack',))
+        self.assertFalse(clear_ack['task_credit'])
+        self.assertFalse(clear_ack['aftercare_flag_changed'])
+        self.assertEqual(clear_ack['actual_base'],[1,0,5])
+        # The semantic aftercare flag belongs only to the explicit final
+        # leave-care-area operation, and is set after its navigation completes.
+        g=d.leave_care_area()
+        for expected in ('real_standing_transition','real_walking_interval'):
+            self.assertEqual(next(g),expected);self.assertFalse(d.aftercare_cleared)
+        with self.assertRaises(StopIteration):next(g)
         self.assertTrue(d.aftercare_cleared)
-        self.assertEqual(observed[0],(1,'internal_after_care_standby'))
+        self.assertEqual(observed[-1][0],('human_aftercare_workstation_cleared',))
+        self.assertFalse(observed[-1][1]['task_credit'])
 
     def test_transport_spine_assist_excludes_pelvis_and_legs(self):
         from household_state_bench.hygiene_human_reach_v5 import transport_fit_groups

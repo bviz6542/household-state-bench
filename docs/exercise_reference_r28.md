@@ -53,11 +53,15 @@ pending-audit 필드는 수정하지 않았다. 저장소의 새 준비 상태�
 
 ## 남은 범위
 
-이번에 실제 통과한 것은 `block_first`와 참조 로봇 순서 하나다.
-`towel_first`, `available_first`, 사람의 직접 도구 운반은 아직 실행 검증하지
-않았다. 이후 현재 사람 카메라 경로를 맞춘 별도 [Qwen27B 파일럿](exercise_qwen_pilot_v2.md)이
-17응답 뒤 인간의 source reach 런타임 오류로 중단됐다. **운동 모델의 과제
-성공·실패 점수는 아직 없다.** 학습·SFT·RL·8B 실행은 하지 않았다.
+이 R28에서 실제 통과한 것은 `block_first`와 참조 로봇 순서 하나다.
+`towel_first`, `available_first`와 모든 합법적 동작 분기는 아직 검증하지 않았다.
+후속 [v6 사람 직접 공급 점검](exercise_human_supply_repairs_v4_v6.md)은 원래 초기
+배치에서 블록 집기·운반·지지 해제까지 통과했다. 이 수리를 사용한 별도
+[Qwen27B v6 파일럿](exercise_qwen_low_source_v6.md)은 실행기 오류 없이 48선택 예산으로
+끝났지만, 사람의 세 운동 뒤 세 물건의 정리가 남아 과제 미완료였다. 한 seed의 개발 결과이며
+R28과 짝지은 효율 비교나 일반 성공률은 아니다. 과거 [17응답 파일럿](exercise_qwen_pilot_v2.md)은
+인간 source reach 런타임 오류로 중단된 unscored 기록으로 보존한다.
+Global `native_ready`는 여전히 false다. 학습·SFT·RL·8B 실행은 하지 않았다.
 
 원래 2.2m 바벨과 505프레임/30fps/16.8초의 authored 동작을 유지하고,
 native 10Hz에서 선언된 169샘플을 실제 적용했다. 하나의 집계 set ACK가

@@ -1,0 +1,244 @@
+{
+  "status": "ACCESS_TRANSFER_HANDOFF_PREFIX_PASS",
+  "probe_success": true,
+  "tick": 137,
+  "native_time_seconds": 13.695999999999986,
+  "literal": "SUPPLY_ITEM toothpaste",
+  "literal_commands": 1,
+  "model_calls": 0,
+  "toothpaste_native_id": 378,
+  "naturally_selected_human_supply": "toothbrush",
+  "human_native_id": 377,
+  "robot_release_ACKs": [
+    {
+      "kind": "native_release_ack",
+      "tick": 57,
+      "native_time_seconds": 5.696000000000003,
+      "actor": "robot",
+      "item": "toothpaste",
+      "operation": "SUPPLY_ITEM",
+      "native_id": 378,
+      "actual_held_id_before": 378,
+      "native_hand_empty_after": true,
+      "support": {
+        "verified": true,
+        "on_parent": true,
+        "predicate_info": {
+          "object_handles": "hygiene_task_toothpaste_:0000",
+          "receptacle_handles": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000"
+        },
+        "native_id": 378,
+        "region_id": "oral_prep_stage",
+        "measured_world_center": [
+          -10.975117683410645,
+          0.8200996220111847,
+          -8.651833534240723
+        ],
+        "region_world_anchor": [
+          -10.975589714050294,
+          0.8176771659851074,
+          -8.655079040527344
+        ],
+        "horizontal_error_m": 0.003279653027572533,
+        "declared_tolerance_m": 0.04,
+        "FRAME_BOUND": false,
+        "physical_contact_validated": false
+      },
+      "body_before_rows": [
+        [
+          0.030672220513224602,
+          0.00866106990724802,
+          -0.9994919300079346,
+          -10.9754056930542
+        ],
+        [
+          0.0928795114159584,
+          0.995611310005188,
+          0.011477712541818619,
+          0.8075950145721436
+        ],
+        [
+          0.9952049255371094,
+          -0.09318437427282333,
+          0.02973318099975586,
+          -8.656686782836914
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_after_rows": [
+        [
+          0.030672220513224602,
+          0.00866106990724802,
+          -0.9994919300079346,
+          -10.9754056930542
+        ],
+        [
+          0.0928795114159584,
+          0.995611310005188,
+          0.011477712541818619,
+          0.8075950145721436
+        ],
+        [
+          0.9952049255371094,
+          -0.09318437427282333,
+          0.02973318099975586,
+          -8.656686782836914
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "pose_correction_after_release": false
+    }
+  ],
+  "human_release_ACKs": [
+    {
+      "kind": "native_release_ack",
+      "tick": 120,
+      "native_time_seconds": 11.999999999999991,
+      "actor": "human",
+      "item": "toothbrush",
+      "operation": "SUPPLY_ITEM",
+      "native_id": 377,
+      "actual_held_id_before": 377,
+      "native_hand_empty_after": true,
+      "support": {
+        "verified": true,
+        "on_parent": true,
+        "predicate_info": {
+          "object_handles": "hygiene_task_toothbrush_:0000",
+          "receptacle_handles": "hygiene_task_brush_rest_:0000"
+        },
+        "native_id": 377,
+        "region_id": "brush_rest_home",
+        "measured_world_center": [
+          -11.096370220184326,
+          0.8494259119033813,
+          -8.744670867919922
+        ],
+        "region_world_anchor": [
+          -11.095589714050293,
+          0.8344947357177734,
+          -8.745079040527344
+        ],
+        "horizontal_error_m": 0.0008807920882438248,
+        "declared_tolerance_m": 0.04,
+        "FRAME_BOUND": false,
+        "physical_contact_validated": false
+      },
+      "body_before_rows": [
+        [
+          0.024288000538945198,
+          0.02176380529999733,
+          -0.9994680285453796,
+          -11.096623420715332
+        ],
+        [
+          0.002537426073104143,
+          0.9997584223747253,
+          0.02183178812265396,
+          0.8344371318817139
+        ],
+        [
+          0.9997016191482544,
+          -0.0030663274228572845,
+          0.024226900190114975,
+          -8.741625785827637
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "body_after_rows": [
+        [
+          0.024288000538945198,
+          0.02176380529999733,
+          -0.9994680285453796,
+          -11.096623420715332
+        ],
+        [
+          0.002537426073104143,
+          0.9997584223747253,
+          0.02183178812265396,
+          0.8344371318817139
+        ],
+        [
+          0.9997016191482544,
+          -0.0030663274228572845,
+          0.024226900190114975,
+          -8.741625785827637
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "pose_correction_after_release": false
+    }
+  ],
+  "idle_human_yield_ACKs": [
+    {
+      "kind": "spatial_clear_ack",
+      "tick": 7,
+      "native_time_seconds": 0.696,
+      "not_model_input": true,
+      "uid": 1,
+      "purpose": "idle_occupant_yield",
+      "start_tick": 0,
+      "end_tick": 7,
+      "native_before": 0.0,
+      "native_after": 0.696,
+      "actual_base": [
+        -10.515589714050293,
+        0.1775885820388794,
+        -7.1950788497924805
+      ],
+      "held": [
+        {
+          "uid": 0,
+          "index": 0,
+          "held_id": null
+        },
+        {
+          "uid": 1,
+          "index": 0,
+          "held_id": null
+        }
+      ],
+      "task_credit": false,
+      "aftercare_flag_changed": false
+    }
+  ],
+  "current_toothpaste_support": true,
+  "current_human_supplied_support": true,
+  "actual_slots": [
+    {
+      "uid": 0,
+      "index": 0,
+      "held_id": null
+    },
+    {
+      "uid": 1,
+      "index": 0,
+      "held_id": null
+    }
+  ],
+  "spatial_idle": true,
+  "pending_jobs": [],
+  "claims": {},
+  "full_task_terminal": false,
+  "scope": "Only current tool transfer, actual park/standby and spatial handoff; no forced human tool order or full hygiene task success"
+}

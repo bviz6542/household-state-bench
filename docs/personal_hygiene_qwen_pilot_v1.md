@@ -107,3 +107,12 @@ Small original receipts and analysis are in
 `benchmark/evidence/personal_hygiene_executor_repair_v23/`. Global native/model
 readiness remains false. Further shared-access recovery would be a new executor
 change requiring its own declared check, not a VLM performance improvement.
+
+## Subsequent V24 development episode
+
+The later authorized physical-access executor and its model-free handoff check
+enabled one fresh full Qwen27B episode. It reached the current terminal at367.8
+native seconds, after64model responses and human cleanup. Repeated supplies,
+six format rejections and zero robot return commands remain visible in the full
+movie. This does not relabel either earlier failed attempt or establish an
+efficiency gain. See [the V24 evidence and observation limits](personal_hygiene_access_v24.md).

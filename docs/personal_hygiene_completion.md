@@ -91,3 +91,14 @@ preserved; they are runtime failures and are not counted as Qwen failures.
 The H22 source CPU suite ran570tests with2expected skips; the care subset ran101.
 Execution used only Pro6000 physical GPU0 under the shared lifetime kernel lock.
 No reference rerun or new model run is needed to view the saved full movie.
+
+## Later V24 development result
+
+A separately authorized access executor and one model-free handoff check were
+followed by one fresh Qwen27B episode. Its complete3679frame movie reaches the
+current terminal after367.8native seconds. The model made64choices, repeatedly
+supplied used tools, made no return command and then exhausted its generation
+budget; the adaptive human finished cleanup. This is not an optimal demonstration,
+paired speed comparison or proof that every public motor branch is supported.
+The original H22 reference and all failed raw attempts remain unchanged. See
+[the V24 result](personal_hygiene_access_v24.md) for exact counts and input limits.

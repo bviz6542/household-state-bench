@@ -1,0 +1,612 @@
+{
+  "kind": "hygiene_access_transfer_handoff_prefix_v1",
+  "mode": "reference",
+  "case_id": "hygiene_access_prefix_v1",
+  "seed": 107030005,
+  "pid": 1638843,
+  "parent": {
+    "parent_pid": 1638840,
+    "inherited_fd": 3,
+    "shared_lock_path": "/home/users/junwoojung/household-state-bench/outputs/operator_records/pro6000_gpu0.lock",
+    "same_inode": true,
+    "parent_lease_already_held": true,
+    "child_unlocks_shared": false
+  },
+  "plan_sha256": "e1349d50feeceb9693beab4419eb82a6bf63299172306d71e580145232eb6446",
+  "status": "ACCESS_TRANSFER_HANDOFF_PREFIX_PASS",
+  "model_calls": 0,
+  "workflow_commits": 0,
+  "profile": "hygiene_task_geometry_hypothesis_v1",
+  "clock_profile": "hygiene_measured_native_intervals_v3",
+  "FRAME_BOUND": false,
+  "physical_contact_or_cleanliness_validated": false,
+  "full_reference_completed": false,
+  "loaded_sources": {
+    "src/household_state_bench/__init__.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/__init__.py",
+      "sha256": "d346b555d7e15da4fc14da73ce07a010ca2b6af9efc2100c8fcc73c21881a759"
+    },
+    "src/household_state_bench/family_navigation.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/family_navigation.py",
+      "sha256": "2f4b2e57dd1b31b6f385bd19fe6aa79257d5d80a81160be25cd2002762c20347"
+    },
+    "src/household_state_bench/family_qwen_policy.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/family_qwen_policy.py",
+      "sha256": "ac918081440952b121f78a65f317042a3c208a30e0dfe2a0bbd3d86cf6d064b6"
+    },
+    "src/household_state_bench/family_visualization.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/family_visualization.py",
+      "sha256": "69278a28c405e541e58089c6cff182d662ec844e5c99f145b8fac17b398b9552"
+    },
+    "src/household_state_bench/geometry_inspection.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/geometry_inspection.py",
+      "sha256": "d1537760bdaa2537c00c66c49867c5799d152dfcc64c7e9fcd5ea3963216d6c9"
+    },
+    "src/household_state_bench/hygiene_assets.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_assets.py",
+      "sha256": "6d348a3240bd97e0ee5638cd1f5e6d2cbdf986de61735cdc23daba55a33b4f39"
+    },
+    "src/household_state_bench/hygiene_frames.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_frames.py",
+      "sha256": "df7433875a3915bc0bdab120d95e5f67336e359d0e52d3b1364606e14fc0f8e9"
+    },
+    "src/household_state_bench/hygiene_gestures.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_gestures.py",
+      "sha256": "6ff51ffa06e6f40346e70a074c8b20cdf7abc7154c310093b6d139af163a9660"
+    },
+    "src/household_state_bench/hygiene_human_reach_v5.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_human_reach_v5.py",
+      "sha256": "d175dfc027c9bf7d4c6b2917c8af5a45ac5e8d21344834a3a2100da56be7cbb4"
+    },
+    "src/household_state_bench/hygiene_native_world.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_native_world.py",
+      "sha256": "dc76ac64444b397671e1f37f863701a661abd34c2a522f76899db8770f7a0743"
+    },
+    "src/household_state_bench/hygiene_plan.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_plan.py",
+      "sha256": "7d6592b666eee89ff70e4ee71ac432dc356be0283f6c8c5db4f2cd56412448cc"
+    },
+    "src/household_state_bench/hygiene_protocol.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_protocol.py",
+      "sha256": "17a93441f9b6617d4093ea3c0a7d54cabc9c3dce2927d78e9d4ba9d65ae461b1"
+    },
+    "src/household_state_bench/hygiene_provisional_layout.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_provisional_layout.py",
+      "sha256": "2dc148900db9c99936ec16b08024e777407f9e17c4beedf4a38d204e603830d2"
+    },
+    "src/household_state_bench/hygiene_reference.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_reference.py",
+      "sha256": "98e8c4c1c4ac3e5d99652ba56524164ba8b474403cf479a376af72adeb221cad"
+    },
+    "src/household_state_bench/hygiene_reference_plan.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_reference_plan.py",
+      "sha256": "a8f9d31376e751075c13bf7c17327f62293f27fa0b7db1e3c774154f64d768fe"
+    },
+    "src/household_state_bench/hygiene_reference_world.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_reference_world.py",
+      "sha256": "201bbc2bba900e638a3431eb1cbbf5cc4b7c7140f63086d0e81d39406a6bc883"
+    },
+    "src/household_state_bench/hygiene_task_driver.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_task_driver.py",
+      "sha256": "1bf5584361a47c73889d9ea0d63ae065af404da8e7e6bad11171d139e95fee8c"
+    },
+    "src/household_state_bench/hygiene_task_plan.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_task_plan.py",
+      "sha256": "786d4f9db062db813a4d310d757ffedc7fb743f1fd1a723e24a72d2013e3c02c"
+    },
+    "src/household_state_bench/hygiene_task_world.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_task_world.py",
+      "sha256": "4d483b92a5b92a5b10bb1b8925246c2316547b062ae7e3fa05eaba0480330699"
+    },
+    "src/household_state_bench/hygiene_workflow.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_workflow.py",
+      "sha256": "2daa56c642269724c42a1c1a66f53c0438afae24a771162270a7ef56b363e52b"
+    },
+    "src/household_state_bench/native_family_pose.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/native_family_pose.py",
+      "sha256": "bccbb91ad885af8fadb043ba0425e244d78cb9c941da72058f896a448e47c3f8"
+    },
+    "src/household_state_bench/native_mesh_frames.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/native_mesh_frames.py",
+      "sha256": "8ce3ea42870e4495456d7a3dd5cb3553789ef80fe9e05df8d542ee19d252d416"
+    },
+    "src/household_state_bench/native_runtime_adapter.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/native_runtime_adapter.py",
+      "sha256": "8722b944257eb72b7a3f3a0827a45db9d52dc05b82d59b81b89d86c62b9e0125"
+    },
+    "src/household_state_bench/native_visual_candidate_v1.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/native_visual_candidate_v1.py",
+      "sha256": "23b42a0d3b88acd0ee9e2d9f3847f135df5847524c890eff4b96334bebdabbcf"
+    },
+    "src/household_state_bench/public_scene_qwen.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/public_scene_qwen.py",
+      "sha256": "82a7e88b26b63a38ef238110ef6e8aa4fa8a16d6871c962057ba37e911fc631f"
+    },
+    "src/household_state_bench/workspace_transitions.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/workspace_transitions.py",
+      "sha256": "9d44428bc78efc33142baec6f06c3fc1251f5e53d84a0f5e841f8e616da0c376"
+    },
+    "src/household_state_bench/hygiene_task_visuals.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_task_visuals.py",
+      "sha256": "73d646ba121678ad6f71dbb107d242fe8f415a900c18015d8917c77662c41cc4"
+    },
+    "src/household_state_bench/hygiene_actor_routes.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_actor_routes.py",
+      "sha256": "b6b5a9c0731f192c0d46e93ea854214355be82721c929597067795c017a2f56a"
+    },
+    "src/household_state_bench/hygiene_control_pose.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_control_pose.py",
+      "sha256": "c516a5c23a736c26f4f760d3ad0f3fd01f86fdb540512d6533d21fa55f4259f4"
+    },
+    "src/household_state_bench/hygiene_standing_care.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_standing_care.py",
+      "sha256": "604a639cad9f70e8cdf2e0f589262ec1d9f7cb283669e0f580980ccc4e5871c0"
+    },
+    "src/household_state_bench/hygiene_robot_ik.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_robot_ik.py",
+      "sha256": "b1f0e7dc476a42bb5d98710a12397159a7bcc449d179f9eb6ca9806e69b2d217"
+    },
+    "src/household_state_bench/hygiene_spatial_access_v1.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_spatial_access_v1.py",
+      "sha256": "b17153e4d802263fc197f4744bf3d0956723a6406f47be32cca9e0ac346428ff"
+    },
+    "src/household_state_bench/hygiene_access_prefix_v1.py": {
+      "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/src/household_state_bench/hygiene_access_prefix_v1.py",
+      "sha256": "626b3f5c06f0483f0573a6a01af02cad44cc941c07dfa5885af4bf88baa88ae1"
+    }
+  },
+  "external_inputs": {
+    "runtime_files": {
+      "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/scenarios/household-state/episodes.json.gz": "5d1216ab9551febd8a4b8b4f423c34434afaea95b97acac3470374232eac0f25",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/hssd-hab-partnr.scene_dataset_config.json": "84d753a577914f7ead6ca522d6b40a198b99d8928b75d174ba3d45328b591199",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/humanoids/humanoid_data/female_0/female_0.urdf": "beefa71417e13eadf0e93a9689581d7ffec37586d062bb8118fda6f840f8c536",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/humanoids/humanoid_data/female_0/female_0_motion_data_smplx.pkl": "601b8b210e00c73bf26e6ec9d5e2573d2e8b1f815a2e2e172fc1ae53262c69d8",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/humanoids/kinematic_humanoid.py": "14403bb58ea3661db12046c438fa58f1e164ca9c555358e950f344ea3c8e8f5e",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agent_controllers/humanoid_rearrange_controller.py": "ea9b9982278ee5343e380579ae9b9d59ec266dd381210eb04fcb67ce90491955",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/mobile_manipulator.py": "46601ffce891818acface219bb34b14477cc1a1480db3709d3626ad54b76aa29",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/robots/spot_robot.py": "b598110a269842c359660c827b0db3c9b23b6b07a3eeb82db0db6ca152b66e09",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/manipulator.py": "5412ce3085393a50e90ff39bc892283de1594e47705e1cbe052c6f6d7cb1e43d",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agents/articulated_agent_base.py": "3486a286f4a3719b48c4f207d55553471a5e31229eb688ca485f2a14ebfde156",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/tasks/rearrange/articulated_agent_manager.py": "0bb334978626c8d206149bbd54e02a68a920e2c61c15182eb5f45006439f2e00",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/sims/habitat_simulator/kinematic_relationship_manager.py": "d5b7af86a6a025502450c6ce57f6a3487bdd3d5cc1541df2e42395883e12a163",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/tasks/rearrange/rearrange_grasp_manager.py": "8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b",
+      "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/third_party/habitat-lab/habitat-lab/habitat/articulated_agent_controllers/humanoid_base_controller.py": "62dbdd3c3dca7ea0c20155e6ea3c256a303a6cb78f3ca5377b06982e15b6da1e"
+    },
+    "actual_scene_config": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/hssd-hab-partnr.scene_dataset_config.json",
+    "assets": [
+      {
+        "id": "toothbrush",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/toothbrush/toothbrush.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/toothbrush/mesh.glb",
+            "sha256": "316f1452681fc7b5f169769ee65a09ed381ba969b18aa11c1bd249984422eab7"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/toothbrush/mesh.glb",
+            "sha256": "316f1452681fc7b5f169769ee65a09ed381ba969b18aa11c1bd249984422eab7"
+          }
+        }
+      },
+      {
+        "id": "toothpaste",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/toothpaste/toothpaste.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/toothpaste/mesh.glb",
+            "sha256": "13c4052811df49bf24c209900efe1848f950563b8643436ce658e323a6ff9579"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/toothpaste/mesh.glb",
+            "sha256": "13c4052811df49bf24c209900efe1848f950563b8643436ce658e323a6ff9579"
+          }
+        }
+      },
+      {
+        "id": "face_cleanser",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/face_cleanser/face_cleanser.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/face_cleanser/mesh.glb",
+            "sha256": "cfcc09361767525b5a5ec13bd03922643e68060c643d332d74bdc3b6d9dd812b"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/face_cleanser/mesh.glb",
+            "sha256": "cfcc09361767525b5a5ec13bd03922643e68060c643d332d74bdc3b6d9dd812b"
+          }
+        }
+      },
+      {
+        "id": "moisturizer",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/moisturizer/moisturizer.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/moisturizer/mesh.glb",
+            "sha256": "0c185659c74900eb3935c0fd5ca2e20ea038dbe7e4d08f3634f31806ff963a6a"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/moisturizer/mesh.glb",
+            "sha256": "0c185659c74900eb3935c0fd5ca2e20ea038dbe7e4d08f3634f31806ff963a6a"
+          }
+        }
+      },
+      {
+        "id": "brush_rest",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/brush_rest/brush_rest.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/brush_rest/mesh.glb",
+            "sha256": "36b6284bfd5128b68405660039df624984c047d4ab52ed0b4b278d9d2e2eb569"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/brush_rest/mesh.glb",
+            "sha256": "36b6284bfd5128b68405660039df624984c047d4ab52ed0b4b278d9d2e2eb569"
+          }
+        }
+      },
+      {
+        "id": "towel_receiver_fixture",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/towel_receiver_fixture.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/mesh.glb",
+            "sha256": "7eac6434ed3a18438ca2cd85a53c1e351a2bf7b8735d7354e19d61ad05321e69"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/towel_receiver_fixture/mesh.glb",
+            "sha256": "7eac6434ed3a18438ca2cd85a53c1e351a2bf7b8735d7354e19d61ad05321e69"
+          }
+        }
+      },
+      {
+        "id": "basin_fixture",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/basin_fixture/basin_fixture.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/basin_fixture/mesh.glb",
+            "sha256": "970e39167653f645b0edf8b92fb1006e940056d6b0b2fe62d34c6e5409e46b3e"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/basin_fixture/mesh.glb",
+            "sha256": "970e39167653f645b0edf8b92fb1006e940056d6b0b2fe62d34c6e5409e46b3e"
+          }
+        }
+      },
+      {
+        "id": "faucet_fixture",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/faucet_fixture/faucet_fixture.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/faucet_fixture/mesh.glb",
+            "sha256": "ce37600b3019272c9595fa4999a8e1a6b8cea86dc5458cf22c7e8aed925b4f30"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/faucet_fixture/mesh.glb",
+            "sha256": "ce37600b3019272c9595fa4999a8e1a6b8cea86dc5458cf22c7e8aed925b4f30"
+          }
+        }
+      },
+      {
+        "id": "mirror_fixture",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/mirror_fixture/mirror_fixture.object_config.json",
+        "config_sha256": "5a212537096451554beb3d0451aa571e0bcd33e96b655edcedca3d6a3777a39d",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/mirror_fixture/mesh.glb",
+            "sha256": "1025c634cd0d91ed9f4a536469e3dbf2b70d02a9930cc372d7e322238bfb2a70"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/after_work_hygiene_v1/mirror_fixture/mesh.glb",
+            "sha256": "1025c634cd0d91ed9f4a536469e3dbf2b70d02a9930cc372d7e322238bfb2a70"
+          }
+        }
+      },
+      {
+        "id": "face_towel",
+        "actual_config": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/family_travel_packing_v2/objects/hand_towel/hand_towel.object_config.json",
+        "config_sha256": "3759e73833dde1d8bf09f643957f6174bb80183f4bb6fbb8366b3c2f30bc57f6",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/family_travel_packing_v2/objects/hand_towel/mesh.glb",
+            "sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/task_worktrees/hygiene-task-v24-access/assets/payloads/family_travel_packing_v2/objects/hand_towel/mesh.glb",
+            "sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131"
+          }
+        }
+      },
+      {
+        "id": "rinse_cup",
+        "actual_config": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/data/hri-household-state/assets/files/train_val/hssd/configs/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.object_config.json",
+        "config_sha256": "04ef569eeb6793839ccda4e9447fe8d53563baf5a5a1acda6c84edbbf68f7504",
+        "resolved": {
+          "render_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/data/hri-household-state/assets/files/train_val/hssd/assets/objects/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+            "sha256": "734c2b1c4952678e1d2a1f2c8517b66405fb8984704490637db256f77ededbfb"
+          },
+          "collision_asset": {
+            "actual_path": "/home/users/junwoojung/household-state-bench/external/native_inputs_v1/data/hri-household-state/assets/files/train_val/hssd/assets/collision_meshes/c89ad9df5af596d19da02bea32f469ecb872e57d.glb",
+            "sha256": "36b8595e99cda517e1bc056e0b8aa377d77416aab185675c530bf7f42bbf964b"
+          }
+        }
+      }
+    ],
+    "native_imports_at_receipt": 0
+  },
+  "terminal": {
+    "status": "ACCESS_TRANSFER_HANDOFF_PREFIX_PASS",
+    "probe_success": true,
+    "tick": 137,
+    "native_time_seconds": 13.695999999999986,
+    "literal": "SUPPLY_ITEM toothpaste",
+    "literal_commands": 1,
+    "model_calls": 0,
+    "toothpaste_native_id": 378,
+    "naturally_selected_human_supply": "toothbrush",
+    "human_native_id": 377,
+    "robot_release_ACKs": [
+      {
+        "kind": "native_release_ack",
+        "tick": 57,
+        "native_time_seconds": 5.696000000000003,
+        "actor": "robot",
+        "item": "toothpaste",
+        "operation": "SUPPLY_ITEM",
+        "native_id": 378,
+        "actual_held_id_before": 378,
+        "native_hand_empty_after": true,
+        "support": {
+          "verified": true,
+          "on_parent": true,
+          "predicate_info": {
+            "object_handles": "hygiene_task_toothpaste_:0000",
+            "receptacle_handles": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000"
+          },
+          "native_id": 378,
+          "region_id": "oral_prep_stage",
+          "measured_world_center": [
+            -10.975117683410645,
+            0.8200996220111847,
+            -8.651833534240723
+          ],
+          "region_world_anchor": [
+            -10.975589714050294,
+            0.8176771659851074,
+            -8.655079040527344
+          ],
+          "horizontal_error_m": 0.003279653027572533,
+          "declared_tolerance_m": 0.04,
+          "FRAME_BOUND": false,
+          "physical_contact_validated": false
+        },
+        "body_before_rows": [
+          [
+            0.030672220513224602,
+            0.00866106990724802,
+            -0.9994919300079346,
+            -10.9754056930542
+          ],
+          [
+            0.0928795114159584,
+            0.995611310005188,
+            0.011477712541818619,
+            0.8075950145721436
+          ],
+          [
+            0.9952049255371094,
+            -0.09318437427282333,
+            0.02973318099975586,
+            -8.656686782836914
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "body_after_rows": [
+          [
+            0.030672220513224602,
+            0.00866106990724802,
+            -0.9994919300079346,
+            -10.9754056930542
+          ],
+          [
+            0.0928795114159584,
+            0.995611310005188,
+            0.011477712541818619,
+            0.8075950145721436
+          ],
+          [
+            0.9952049255371094,
+            -0.09318437427282333,
+            0.02973318099975586,
+            -8.656686782836914
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "pose_correction_after_release": false
+      }
+    ],
+    "human_release_ACKs": [
+      {
+        "kind": "native_release_ack",
+        "tick": 120,
+        "native_time_seconds": 11.999999999999991,
+        "actor": "human",
+        "item": "toothbrush",
+        "operation": "SUPPLY_ITEM",
+        "native_id": 377,
+        "actual_held_id_before": 377,
+        "native_hand_empty_after": true,
+        "support": {
+          "verified": true,
+          "on_parent": true,
+          "predicate_info": {
+            "object_handles": "hygiene_task_toothbrush_:0000",
+            "receptacle_handles": "hygiene_task_brush_rest_:0000"
+          },
+          "native_id": 377,
+          "region_id": "brush_rest_home",
+          "measured_world_center": [
+            -11.096370220184326,
+            0.8494259119033813,
+            -8.744670867919922
+          ],
+          "region_world_anchor": [
+            -11.095589714050293,
+            0.8344947357177734,
+            -8.745079040527344
+          ],
+          "horizontal_error_m": 0.0008807920882438248,
+          "declared_tolerance_m": 0.04,
+          "FRAME_BOUND": false,
+          "physical_contact_validated": false
+        },
+        "body_before_rows": [
+          [
+            0.024288000538945198,
+            0.02176380529999733,
+            -0.9994680285453796,
+            -11.096623420715332
+          ],
+          [
+            0.002537426073104143,
+            0.9997584223747253,
+            0.02183178812265396,
+            0.8344371318817139
+          ],
+          [
+            0.9997016191482544,
+            -0.0030663274228572845,
+            0.024226900190114975,
+            -8.741625785827637
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "body_after_rows": [
+          [
+            0.024288000538945198,
+            0.02176380529999733,
+            -0.9994680285453796,
+            -11.096623420715332
+          ],
+          [
+            0.002537426073104143,
+            0.9997584223747253,
+            0.02183178812265396,
+            0.8344371318817139
+          ],
+          [
+            0.9997016191482544,
+            -0.0030663274228572845,
+            0.024226900190114975,
+            -8.741625785827637
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "pose_correction_after_release": false
+      }
+    ],
+    "idle_human_yield_ACKs": [
+      {
+        "kind": "spatial_clear_ack",
+        "tick": 7,
+        "native_time_seconds": 0.696,
+        "not_model_input": true,
+        "uid": 1,
+        "purpose": "idle_occupant_yield",
+        "start_tick": 0,
+        "end_tick": 7,
+        "native_before": 0.0,
+        "native_after": 0.696,
+        "actual_base": [
+          -10.515589714050293,
+          0.1775885820388794,
+          -7.1950788497924805
+        ],
+        "held": [
+          {
+            "uid": 0,
+            "index": 0,
+            "held_id": null
+          },
+          {
+            "uid": 1,
+            "index": 0,
+            "held_id": null
+          }
+        ],
+        "task_credit": false,
+        "aftercare_flag_changed": false
+      }
+    ],
+    "current_toothpaste_support": true,
+    "current_human_supplied_support": true,
+    "actual_slots": [
+      {
+        "uid": 0,
+        "index": 0,
+        "held_id": null
+      },
+      {
+        "uid": 1,
+        "index": 0,
+        "held_id": null
+      }
+    ],
+    "spatial_idle": true,
+    "pending_jobs": [],
+    "claims": {},
+    "full_task_terminal": false,
+    "scope": "Only current tool transfer, actual park/standby and spatial handoff; no forced human tool order or full hygiene task success"
+  },
+  "probe_success": true,
+  "tick": 137,
+  "cleanup": {
+    "owned_environment_closed": true,
+    "lingering_grasps": [],
+    "world_time_before_close": 13.695999999999986,
+    "errors": [],
+    "signals_to_others": 0
+  },
+  "initialization": {
+    "scene_config_binding": {
+      "source_episode_field": "data/hssd-hab/hssd-hab-partnr.scene_dataset_config.json",
+      "actual_resolved_path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/hssd-hab-partnr.scene_dataset_config.json",
+      "sha256": "84d753a577914f7ead6ca522d6b40a198b99d8928b75d174ba3d45328b591199"
+    },
+    "native_imports_started": true,
+    "environment_constructor_calls": 1,
+    "environment_constructor_returned": true,
+    "interface_constructor_calls": 1,
+    "interface_reset_completed": true
+  },
+  "finished_wall_time": 1796205216.0124412,
+  "started_wall_time": 1796205177.7014885
+}

@@ -1,0 +1,49 @@
+{
+  "status": "CURRENT_TERMINAL_VERIFIED_PENDING_CLEANUP",
+  "mode": "qwen",
+  "completed_works": [
+    "BrushTeeth",
+    "DryFace",
+    "Moisturize",
+    "WashFace"
+  ],
+  "measured_phases": [
+    "brush_strokes",
+    "cleanser_dispense",
+    "face_rub",
+    "lotion_rub",
+    "moisturizer_dispense",
+    "rinse",
+    "toothpaste_dispense",
+    "towel_dry"
+  ],
+  "current_supports": {
+    "toothbrush": true,
+    "toothpaste": true,
+    "rinse_cup": true,
+    "face_cleanser": true,
+    "face_towel": true,
+    "moisturizer": true
+  },
+  "native_ids": {
+    "toothbrush": 377,
+    "toothpaste": 378,
+    "rinse_cup": 379,
+    "face_cleanser": 380,
+    "face_towel": 381,
+    "moisturizer": 382
+  },
+  "all_native_slots_empty": true,
+  "pending_jobs": [],
+  "claims": {},
+  "access_leases": {
+    "0": null,
+    "1": null
+  },
+  "spatial_idle": true,
+  "model_choices": 64,
+  "tick": 3678,
+  "native_time_seconds": 367.8000000000047,
+  "FRAME_BOUND": false,
+  "physical_contact_or_cleanliness": false
+}

@@ -1,0 +1,45 @@
+{
+  "version": "workspace_dedicated_useframe_pi_v3_r2_fixed80",
+  "status": "CPU_AUTHORED_PENDING_NATIVE",
+  "native_ready": false,
+  "base_scenario": "workspace_relocation_v2",
+  "movable_count": 4,
+  "context_count": 5,
+  "work_count": 5,
+  "new_desk_use_yaw_rad": 3.141592653589793,
+  "old_desk_use_yaw_rad": 0.0,
+  "desk_centers_unchanged": true,
+  "old_source_poses_unchanged": true,
+  "front_distance_m": 0.625,
+  "snap_tolerance_m": 0.04,
+  "navmesh_radius_m": 0.25,
+  "workside": {
+    "old_desk": [
+      0,
+      0,
+      1
+    ],
+    "new_desk": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "rule": "One coherent use-frame rotation: negate new-desk local XZ offsets for goals and monitor/dock, add pi to initial context yaw, rotate human focus/hand-offset patterns, and approach from the new desk negative-Z user side. Actual transport rotation remains measured grasp_rotation plus bounded actor-yaw delta; never correct an object pose after release.",
+  "chair": "Existing west-side parked contextual chair pose/yaw unchanged; human work remains standing. No seated/contact proof.",
+  "goal_yaw": "unconstrained; work requires original actual front/up/body/reach predicates",
+  "unchanged": [
+    "four same logical/native instances throughout each episode",
+    "five genuine work ACKs",
+    "private adaptive choices",
+    "complete MOVE/WAIT grammar",
+    "180 native seconds",
+    "all original .2/.8/.95/.12 work gates",
+    "no new assets/scale/COM/radius/height/tolerance search"
+  ],
+  "stage_rule": "No all-five preflight success gate for this new runtime. Validate actual current work admission and keep failures in raw/video. This source declaration is not actual success.",
+  "transition_intervals": 80,
+  "transition_samples": 81,
+  "transition_rule": "Exactly80 predeclared intervals in bothENTRY andEXIT:79absolute-motion intervals plusoneactualendpoint barrier; nofailed-sample adaptiveN growth orsearch. Original delta/FK/reach/facing/restoration gates unchanged.",
+  "previous_actual_attempt": "workspace_reference_v1/seed105010002 preservedfailedN8; thisnewprofile isnotareplayoroldresultrepair."
+}

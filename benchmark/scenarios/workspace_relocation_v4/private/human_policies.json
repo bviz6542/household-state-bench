@@ -1,7 +1,9 @@
 {
   "schema": "workspace_seated_private_choices_v4",
   "model_input": false,
-  "native_validated_policies": [],
+  "native_validated_policies": [
+    "prepare_first"
+  ],
   "policies": [
     {
       "id": "prepare_first",
@@ -14,5 +16,5 @@
   ],
   "historical_alias_not_distinct_variation": "transport_when_free is retained for source compatibility; it is not counted as an independently different human variation.",
   "valid_help_judgement": "Several available deliveries and brief WAIT may be valid. Current ACK/ownership/support determine execution success; no private future schedule defines a unique correct next action.",
-  "native_scope": "Only the primary complete reference is being verified; other actor/item branches remain pending."
+  "native_scope": "One closed prepare_first reference65.432native seconds verified; other actor/item branches and policy/allocation coverage remain pending."
 }

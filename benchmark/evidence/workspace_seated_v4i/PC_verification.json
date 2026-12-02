@@ -1,0 +1,74 @@
+{
+  "status": "PRIMARY_REFERENCE_CURRENT_TERMINAL_AND_MEDIA_PASS",
+  "independent_peer_review": false,
+  "archive_sha256": "cfb2f7449d58c76efd807a1badc2c5590790fc4bb577536d841145254038984d",
+  "archive_bytes": 142857161,
+  "payload_files": 1303,
+  "CRC": true,
+  "all_manifest_SHA": true,
+  "transport_and_semantic_verification": "First verify_final_PC invocation completed assertions through extraction/currentterminal/ACKs/sourceinputs/metadata; initial FFmpeg filter syntax error only. Continued media-only; old failed decode log retained.",
+  "snapshot": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\wsv4i",
+  "video": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\wsv4i\\runs\\i\\episode\\workspace_reference.mp4",
+  "video_sha256": "b98e41dc99d704613320701565cdcc8161129dffad1869b0336051f049b47293",
+  "full_CPU_decode_frames": 3947,
+  "full_uncut_ticks": 3927,
+  "tagged_final_hold_frames": 20,
+  "native_seconds": 65.43199999999597,
+  "video_fps": 60,
+  "model_calls": 0,
+  "training_steps": 0,
+  "selected_video_frames": [
+    60,
+    1497,
+    3205,
+    3926
+  ],
+  "timeline": {
+    "work": [
+      {
+        "kind": "save_session",
+        "native_seconds": 4.000000000000003,
+        "qualified_seconds": 3.000000000000002
+      },
+      {
+        "kind": "connect_dock",
+        "native_seconds": 28.94399999999878,
+        "qualified_seconds": 3.9999999999996305
+      },
+      {
+        "kind": "resume_work",
+        "native_seconds": 65.41599999999596,
+        "qualified_seconds": 11.999999999999439
+      }
+    ],
+    "releases": [
+      {
+        "actor": "robot",
+        "item": "usb_dock",
+        "native_seconds": 14.279999999999983
+      },
+      {
+        "actor": "human",
+        "item": "laptop",
+        "native_seconds": 22.175999999999405
+      },
+      {
+        "actor": "robot",
+        "item": "keyboard",
+        "native_seconds": 29.695999999998712
+      },
+      {
+        "actor": "robot",
+        "item": "mouse",
+        "native_seconds": 43.23199999999746
+      },
+      {
+        "actor": "human",
+        "item": "usb_cable",
+        "native_seconds": 50.77599999999676
+      }
+    ]
+  },
+  "global_native_ready": false,
+  "scope": "One primary scripted reference. CPU saved evidence and full decode; no simulator/FK/forward rerun, other human allocations still unverified."
+}

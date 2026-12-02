@@ -21,7 +21,7 @@ from .hygiene_human_reach_v5 import HygieneHumanReachV5,HUMAN_REACH_PROFILE
 
 GRASP_SHA = '8c42536450fef1aefc4e8f6b816eaa4e8ccfd923bc1df1d73bc08daf4dbfcb0b'
 GRAMMAR = tuple(a+' '+i for a in ('SUPPLY_ITEM','RETURN_ITEM') for i in ITEMS)+('WAIT',)
-MOTOR_PROFILE = 'hygiene_oral_source_seed_candidate_v23'
+MOTOR_PROFILE = 'hygiene_spatial_access_v24'
 REFERENCE_POLICY_PROFILE = 'supply_first_human_floor_towel_cleanup_v1'
 
 
@@ -114,6 +114,8 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         if world.plan['mode']=='qwen':
             from .public_scene_qwen import PublicSceneQwenClient
             self.client=PublicSceneQwenClient(world.plan['model_endpoint'],world.out/'model_calls',max_tokens=192)
+        from .hygiene_spatial_access_v1 import SpatialAccess
+        self.spatial=SpatialAccess(self)
 
     def event(self,kind,**fields):
         # Navigation/idle helpers describe a requested control interval before
@@ -125,6 +127,17 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
             fields['duration_is_actual_elapsed']=False
         return super().event(kind,**fields)
 
+    def added_fixture_boxes(self):
+        w,np=self.w,self.w.np
+        added=[]
+        for key,row in w.layout['fixtures'].items():
+            if row['height_mode']!='floor':continue
+            obj=w.fixtures[key];box=obj.aabb
+            corners=[np.asarray(obj.transformation.transform_point(w.mn.Vector3(x,y,z)))
+                for x in (box.min[0],box.max[0]) for y in (box.min[1],box.max[1]) for z in (box.min[2],box.max[2])]
+            added.append(dict(min_world=np.min(corners,axis=0).tolist(),max_world=np.max(corners,axis=0).tolist()))
+        return added
+
     def nav(self,uid,target,region):
         """One fixed final approach with bounded observed-actor avoidance.
 
@@ -133,6 +146,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         navmesh, against fixtures and the current human clearance. This changes
         its walking route, never its final goal, object poses or task layout.
         """
+        if hasattr(self,'spatial'):yield from self.spatial.before_nav(uid,region)
         if uid==1:yield from self.return_to_standing()
         w,np=self.w,self.w.np;offsets=w.layout.get('approach_offsets_m',{})
         park=uid==0 and region=='internal_robot_initial_park'
@@ -157,13 +171,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         points=[np.asarray(p,dtype=float) for p in path.points[1:]]
         if any(not np.isfinite(p).all() for p in points):raise RuntimeError('Nonfinite actual native route')
         from .family_navigation import path_clear
-        added=[]
-        for key,row in w.layout['fixtures'].items():
-            if row['height_mode']!='floor':continue
-            obj=w.fixtures[key];box=obj.aabb
-            corners=[np.asarray(obj.transformation.transform_point(w.mn.Vector3(x,y,z)))
-                for x in (box.min[0],box.max[0]) for y in (box.min[1],box.max[1]) for z in (box.min[2],box.max[2])]
-            added.append(dict(min_world=np.min(corners,axis=0).tolist(),max_world=np.max(corners,axis=0).tolist()))
+        added=self.added_fixture_boxes()
         direct_clear=path_clear([np.asarray(w.actor(uid).base_pos)]+points,added,radius=CONTROLS['added_fixture_clearance_m'])
         self.event('native_added_fixture_clearance',actor_uid=uid,region=region,boxes=added,
             inflated_radius_m=CONTROLS['added_fixture_clearance_m'],direct_route_clear=direct_clear)
@@ -317,6 +325,14 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         self.own_feedback.append(dict(action=action,outcome='ACK' if success else 'REJECTED',success=success,start_tick=start,end_tick=self.w.tick,detail=detail))
         self.w.write('policy_own_feedback.json',self.own_feedback)
 
+    def start_transport(self,uid,action,item):
+        target=self.flow.check_transport('robot' if uid==0 else 'human',action,item)
+        job=self.spatial.queue_transport(uid,action,item)
+        self.jobs[uid]=job;self.actions[uid]=action+' '+item
+        self.access[uid]=dict(operation=action,item=item,target=target,spatial_pending=True)
+        self.event('current_transport_intent',actor_uid=uid,item=item,operation=action,
+            target=target,item_claim_created=False,not_model_input=True)
+
     def start_robot(self,text):
         action,item=parse_action(text);start=self.w.tick
         try:
@@ -348,12 +364,12 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
             self.jobs[0]=self.wait(12);self.actions[0]='WAIT invalid model output';self.access[0]=dict(operation='WAIT');self.robot_job=None
 
     def schedule(self):
-        if 0 not in self.jobs:self.choose_robot()
+        if 0 not in self.jobs and 0 not in self.spatial.clear_jobs:self.choose_robot()
         # Reuse the established adaptive human choices without running the
         # reference robot scheduler in model mode.
-        if 1 in self.jobs or self.flow.human_work is not None:return
+        if 1 in self.jobs or 1 in self.spatial.clear_jobs or self.flow.human_work is not None:return
         ready=self.flow.ready_work(self.policy)
-        if ready:self.jobs[1]=self.human_work(ready);self.access[1]=dict(operation='observed_human_work',work=ready);return
+        if ready:self.jobs[1]=self.spatial.queue_work(ready);self.access[1]=dict(operation='current_work_request',work=ready);return
         for work in POLICIES[self.policy]:
             if work in self.flow.completed or not set(PRIOR[work])<=self.flow.completed:continue
             item=next((i for i in NEEDS[work] if self.flow.support[i]!=MAP[i][1] and i not in self.flow.claims and i not in self.flow.used),None)
@@ -361,7 +377,7 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         item=next((i for a,i in self.flow.private_helpful_actions() if a=='RETURN_ITEM'),None)
         if item:self.start_transport(1,'RETURN_ITEM',item)
         elif set(WORKS)<=self.flow.completed and not self.aftercare_cleared:
-            self.jobs[1]=self.leave_care_area();self.access[1]=dict(operation='aftercare_step_back')
+            self.spatial.clear_jobs[1]=self.leave_care_area();self.access[1]=dict(operation='aftercare_step_back')
 
     def leave_care_area(self):
         # Finish any self-return first, then physically clear the shared counter
@@ -371,21 +387,14 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
         self.event('human_aftercare_workstation_cleared',actual_base_world=list(self.w.actor(1).base_pos),task_credit=False)
 
     def transport(self,uid,action,item,target):
+        # SpatialAccess owns the actual post-release clearance for both actors.
+        # The original robot primitive already includes its real initial park.
         yield from super().transport(uid,action,item,target)
-        if uid==1 and action=='RETURN_ITEM':
-            # A completed cleanup must not leave an idle person bent over the
-            # receiver across the robot's next preparation approach. Actual
-            # standing transition and walking count in the recorded episode.
-            yield from self.nav(1,self.w.work_center,'internal_after_care_standby')
-            if set(WORKS)<=self.flow.completed:self.aftercare_cleared=True
-            self.event('transport_access_cleared',actor='human',item=item,
-                actual_base_world=list(self.w.actor(1).base_pos),task_credit=False)
 
     def ensure_tool(self,item):
         while self.flow.support[item]!=MAP[item][1]:
             if item not in self.flow.claims:
-                target=self.flow.begin_transport('human','SUPPLY_ITEM',item)
-                yield from self.transport(1,'SUPPLY_ITEM',item,target)
+                yield from self.spatial.queue_transport(1,'SUPPLY_ITEM',item)
             else:self.actions[1]='WAIT current tool occupied';yield
 
     def held_work(self,item,phase,release_region=None):
@@ -426,21 +435,15 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
     def run(self):
         while self.w.tick<self.budget:
             self.schedule()
-            for uid in (0,1):
-                if uid not in self.jobs:self.actions[uid]='WAIT';continue
-                try:next(self.jobs[uid])
-                except StopIteration:
-                    del self.jobs[uid];self.actions[uid]='WAIT';self.access[uid]=None
-                    if uid==0 and self.robot_job:
-                        text,start=self.robot_job;self.feedback(text,True,'Native same-ID transport/support completed' if text!='WAIT' else 'Actual passive wait completed',start);self.robot_job=None
-            self.sync_held();self.w.step();self.sync_held();self.w.capture_frame(self.actions[0],self.phase or self.actions[1])
-            if self.flow.terminal() and not self.jobs:self.finished=True;break
+            self.spatial.step_jobs()
+            self.sync_held();self.w.step();self.sync_held();self.spatial.record_step();self.w.capture_frame(self.actions[0],self.phase or self.actions[1])
+            if self.flow.terminal() and not self.jobs and self.spatial.idle():self.finished=True;break
         supports={i:self.w.supported(i,self.flow.support[i]) if self.flow.support[i] is not None else False for i in ITEMS}
         ids={i:int(self.w.items[i].object_id) for i in ITEMS};hands_empty=all(not g.is_grasped for u,i,g in self.all_grasps())
         passed=self.finished and current_terminal_valid(self.flow,supports,ids,hands_empty,self.jobs,self.access)
         result=dict(status='CURRENT_TERMINAL_VERIFIED_PENDING_CLEANUP' if passed else 'INCOMPLETE',mode=self.w.plan['mode'],
             completed_works=sorted(self.flow.completed),measured_phases=sorted(self.flow.phases),current_supports=supports,native_ids=ids,all_native_slots_empty=hands_empty,
-            pending_jobs=list(self.jobs),claims=dict(self.flow.claims),access_leases=self.access,model_choices=self.model_count,
+            pending_jobs=list(self.jobs),claims=dict(self.flow.claims),access_leases=self.access,spatial_idle=self.spatial.idle(),model_choices=self.model_count,
             tick=self.w.tick,native_time_seconds=float(self.w.sim.get_world_time()),FRAME_BOUND=False,physical_contact_or_cleanliness=False)
         self.w.current_terminal_verified=bool(passed);self.w.write('task_terminal.json',result)
         if not passed:raise RuntimeError('Current care-task terminal not satisfied; preserve incomplete native video')

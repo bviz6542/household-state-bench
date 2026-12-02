@@ -16,6 +16,7 @@ from .hygiene_human_reach_v5 import HUMAN_REACH_PROFILE
 GPU_UUID='GPU-87736b57-143b-db07-62c0-3ab60b4165d8'
 PROFILE='hygiene_task_geometry_hypothesis_v1'
 SOURCES=set(REFERENCE_SOURCES)|DATA_FILES|{
+ 'src/household_state_bench/hygiene_spatial_access_v1.py','src/household_state_bench/hygiene_access_prefix_v1.py','scripts/run_hygiene_access_probe_v1.py',
  'scripts/run_hygiene_task_v1.py','src/household_state_bench/hygiene_task_world.py',
  'src/household_state_bench/hygiene_task_driver.py','src/household_state_bench/hygiene_task_plan.py',
  'src/household_state_bench/hygiene_provisional_layout.py','src/household_state_bench/native_visual_candidate_v1.py',

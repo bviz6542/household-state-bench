@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "home_exercise_v1",
   "task_version": "1.1-draft-native-anatomy",
-  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "stage": "MODEL_EVALUATED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -147,19 +147,22 @@
     },
     {
       "id": "model_evaluation_protocol_and_results",
-      "status": "BLOCKED",
+      "status": "PASS",
       "evidence": [
-        "docs/evidence/exercise_qwen_pilot_v2/analysis_summary.json"
+        "docs/evidence/exercise_static_grammar_v9/v9_closed_native_result.json",
+        "docs/evidence/exercise_static_grammar_v9/v9_current_ACK_checks.json",
+        "docs/exercise_static_grammar_v9.md"
       ],
-      "note": "Actual27B17responses/one towel supply observed, then human source reach runtime interruption. No task score; see repair-v3 CPU-only proposal."
+      "note": "Actual bounded27B case closed normally:48static-valid outputs, two actual supplies, all three human works complete, no returns and final current terminal false. PASS means recorded evaluation evidence, not model task success or generalization. V6 and V8 original results remain separate."
     },
     {
       "id": "legal_human_self_supply_source_pickup",
-      "status": "FAIL",
+      "status": "PENDING",
       "evidence": [
-        "docs/evidence/exercise_source_face_v3/ROOT_closed_probe_analysis.json"
+        "docs/evidence/exercise_human_supply_v4_v6/v6_analysis.json",
+        "docs/evidence/exercise_static_grammar_v9/v9_model0_gate_exit.json"
       ],
-      "note": "Separate one-shot face-source probe stops before grasp with EE0 .1000636m > unchanged .065m; feet/sole PASS. R28 primary reference stays passed; no generic/native model readiness."
+      "note": "Original-init V6 block source pickup/recover/carry/release passed unchanged strict gates; V9 towel-first then block work heading passed separately. Earlier v3 FAIL is preserved. Remaining human-source/private variations are unverified; global native_ready stays false."
     }
   ],
   "historical_native_prerequisite_attempt": {
@@ -177,5 +180,32 @@
     "reference_video_complete": true,
     "evidence": "docs/evidence/exercise_reference_native_r28/scope.json"
   },
-  "primary_scripted_reference_ready": true
+  "primary_scripted_reference_ready": true,
+  "historical_interrupted_model_check": {
+    "id": "model_evaluation_protocol_and_results",
+    "status": "BLOCKED",
+    "evidence": [
+      "docs/evidence/exercise_qwen_pilot_v2/analysis_summary.json"
+    ],
+    "note": "Actual27B17responses/one towel supply observed, then human source reach runtime interruption. No task score; see repair-v3 CPU-only proposal."
+  },
+  "historical_failed_source_pickup_check": {
+    "id": "legal_human_self_supply_source_pickup",
+    "status": "FAIL",
+    "evidence": [
+      "docs/evidence/exercise_source_face_v3/ROOT_closed_probe_analysis.json"
+    ],
+    "note": "Separate one-shot face-source probe stops before grasp with EE0 .1000636m > unchanged .065m; feet/sole PASS. R28 primary reference stays passed; no generic/native model readiness."
+  },
+  "latest_model_pilot": {
+    "seed": 107200010,
+    "runtime": "all_human_rigid_heading_v9",
+    "decoding": "STATIC_ALL_SIX_CANONICAL_TOKEN_TRIE_V1",
+    "status": "MODEL_BUDGET_INCOMPLETE",
+    "model": "Qwen/Qwen3.8-27B",
+    "responses": 48,
+    "current_terminal": false,
+    "training": false,
+    "evidence": "docs/evidence/exercise_static_grammar_v9/v9_closed_native_result.json"
+  }
 }

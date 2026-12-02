@@ -1,0 +1,428 @@
+{
+  "status": "ACTUAL_TOKENIZER_EOS_HF_PREFIX_CPU_PASS",
+  "model_constructor_calls": 0,
+  "model_weights_read": 0,
+  "native_world_constructor_calls": 0,
+  "model_generation_calls": 0,
+  "SGD": 0,
+  "no_global_import_side_effect_trap_claimed": true,
+  "CUDA_VISIBLE_DEVICES": "",
+  "torch_cuda_initialized": false,
+  "torch_version": "2.10.0+cu128",
+  "transformers_version": "5.24.1",
+  "tokenizer_class": "Qwen3_5Tokenizer",
+  "model_root": "/home/users/junwoojung/household-state-bench/models/Qwen3.8-27B/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "contract": {
+    "condition": "STATIC_ALL_SIX_CANONICAL_TOKEN_TRIE_V1",
+    "actions": [
+      "SUPPLY_ITEM yoga_block",
+      "SUPPLY_ITEM hand_towel",
+      "RETURN_ITEM barbell",
+      "RETURN_ITEM yoga_block",
+      "RETURN_ITEM hand_towel",
+      "WAIT"
+    ],
+    "token_paths": {
+      "SUPPLY_ITEM yoga_block": [
+        73335,
+        24048,
+        15978,
+        25180,
+        6892
+      ],
+      "SUPPLY_ITEM hand_towel": [
+        73335,
+        24048,
+        15978,
+        1375,
+        516,
+        64792
+      ],
+      "RETURN_ITEM barbell": [
+        49796,
+        15978,
+        3498,
+        16742
+      ],
+      "RETURN_ITEM yoga_block": [
+        49796,
+        15978,
+        25180,
+        6892
+      ],
+      "RETURN_ITEM hand_towel": [
+        49796,
+        15978,
+        1375,
+        516,
+        64792
+      ],
+      "WAIT": [
+        68620
+      ]
+    },
+    "eos_ids": [
+      248044,
+      248046
+    ],
+    "supplied_suffix_prefix": [],
+    "all_six_state_independent": true,
+    "post_response_repair": false,
+    "contract_sha256": "b4b2a4e38fc13c2d0a4171a1aa71f98913315a409c741a321883236ffcfaabbc"
+  },
+  "baseline_decision_sha256": "8002b53e1b1d82ef18da037277001f4f630062a79198549b94983659b5cfa457",
+  "baseline_WAIT_canonical_token_path_matches": true,
+  "actual_saved_prompt_tail_ids": [
+    424,
+    13,
+    561,
+    6875,
+    364,
+    279,
+    1727,
+    7123,
+    318,
+    4425,
+    321,
+    41198,
+    8,
+    369,
+    2582,
+    48372,
+    506,
+    279,
+    1510,
+    3480,
+    43308,
+    27653,
+    561,
+    1379,
+    8053,
+    1852,
+    369,
+    310,
+    3655,
+    364,
+    279,
+    1637,
+    310,
+    4434,
+    279,
+    5418,
+    33812,
+    716,
+    321,
+    4722,
+    279,
+    3498,
+    16742,
+    6889,
+    77,
+    1639,
+    68620,
+    487,
+    328,
+    83220,
+    763,
+    328,
+    93122,
+    2123,
+    85850,
+    487,
+    328,
+    5453,
+    763,
+    867,
+    11,
+    328,
+    14165,
+    763,
+    328,
+    13662,
+    33578,
+    30320,
+    22016,
+    8934,
+    60,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "actual_saved_prompt_tail_text": " it. The equipment for the next steps (block and towel) is already staged at the `next_station`. The most appropriate action is to wait for the person to complete the deadlift set and release the barbell.\\n\\nWAIT\", \"outcome\": \"PARSE_REJECTED\", \"success\": false, \"detail\": \"NOT_ONE_STATIC_COMMAND\"}]<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "no_supplied_generated_prefix": true,
+  "checks": [
+    {
+      "prefix": [],
+      "allowed_next_token_ids": [
+        49796,
+        68620,
+        73335
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796
+      ],
+      "allowed_next_token_ids": [
+        15978
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        68620
+      ],
+      "allowed_next_token_ids": [
+        248044,
+        248046
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        73335
+      ],
+      "allowed_next_token_ids": [
+        24048
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796,
+        15978
+      ],
+      "allowed_next_token_ids": [
+        1375,
+        3498,
+        25180
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        73335,
+        24048
+      ],
+      "allowed_next_token_ids": [
+        15978
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796,
+        15978,
+        1375
+      ],
+      "allowed_next_token_ids": [
+        516
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796,
+        15978,
+        3498
+      ],
+      "allowed_next_token_ids": [
+        16742
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796,
+        15978,
+        25180
+      ],
+      "allowed_next_token_ids": [
+        6892
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        73335,
+        24048,
+        15978
+      ],
+      "allowed_next_token_ids": [
+        1375,
+        25180
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796,
+        15978,
+        1375,
+        516
+      ],
+      "allowed_next_token_ids": [
+        64792
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796,
+        15978,
+        3498,
+        16742
+      ],
+      "allowed_next_token_ids": [
+        248044,
+        248046
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796,
+        15978,
+        25180,
+        6892
+      ],
+      "allowed_next_token_ids": [
+        248044,
+        248046
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        73335,
+        24048,
+        15978,
+        1375
+      ],
+      "allowed_next_token_ids": [
+        516
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        73335,
+        24048,
+        15978,
+        25180
+      ],
+      "allowed_next_token_ids": [
+        6892
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        49796,
+        15978,
+        1375,
+        516,
+        64792
+      ],
+      "allowed_next_token_ids": [
+        248044,
+        248046
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        73335,
+        24048,
+        15978,
+        1375,
+        516
+      ],
+      "allowed_next_token_ids": [
+        64792
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        73335,
+        24048,
+        15978,
+        25180,
+        6892
+      ],
+      "allowed_next_token_ids": [
+        248044,
+        248046
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    },
+    {
+      "prefix": [
+        73335,
+        24048,
+        15978,
+        1375,
+        516,
+        64792
+      ],
+      "allowed_next_token_ids": [
+        248044,
+        248046
+      ],
+      "actual_installed_HF_processor": true,
+      "all_other_tokens_minus_infinity": true
+    }
+  ],
+  "all_six_complete_paths": 6,
+  "HF_prefix_processor_file": {
+    "path": "/home/users/junwoojung/household-state-bench/external/runtime_envs/qwen27b_pro6000_v1/lib/python3.12/site-packages/transformers/generation/logits_process.py",
+    "sha256": "25e1faaed94a0fff1a243c7491268910d529f0d7052c362a110bf6a124c22ca6"
+  },
+  "HF_generate_file": {
+    "path": "/home/users/junwoojung/household-state-bench/external/runtime_envs/qwen27b_pro6000_v1/lib/python3.12/site-packages/transformers/generation/utils.py",
+    "sha256": "d8f22301fc9ba6ff469ba9d56fa908dc48eed557fa60358e382e4beedd3ff3bd"
+  },
+  "generate_prefix_wiring_snippets": [
+    "            )\n        if prefix_allowed_tokens_fn is not None:\n            processors.append(\n                PrefixConstrainedLogitsProcessor(\n                    prefix_allowed_tokens_fn,\n                    max(generation_config.num_beams, generation_config.num_return_sequences),\n                )\n            )\n        if generation_config.forced_bos_token_id is not None:\n            processors.append("
+  ],
+  "tokenizer_files": [
+    {
+      "path": "tokenizer.json",
+      "sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "sha256": "b11349aafa7cdc6a320767cf7ceb29ed82f7eda5d65e8e0819e76f0ce947bf27"
+    },
+    {
+      "path": "generation_config.json",
+      "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e"
+    }
+  ]
+}

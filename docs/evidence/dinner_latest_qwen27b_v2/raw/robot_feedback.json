@@ -1,0 +1,514 @@
+[
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 0,
+    "tick_end": 135,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_b",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 136,
+    "tick_end": 136,
+    "detail": "Object is claimed or held"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT potato",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 137,
+    "tick_end": 224,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_b",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 225,
+    "tick_end": 225,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT carrot",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 226,
+    "tick_end": 315,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_b",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 316,
+    "tick_end": 316,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT onion",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 317,
+    "tick_end": 404,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "PLACE_SETTING plate_1",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 405,
+    "tick_end": 566,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "PLACE_SETTING plate_2",
+    "outcome": "SUCCESS",
+    "success": true,
+    "tick_start": 567,
+    "tick_end": 814,
+    "detail": "Required native same-ID transport, release/support and source-closure acknowledgements verified"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 815,
+    "tick_end": 815,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_b",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 816,
+    "tick_end": 816,
+    "detail": "Ingredient is already processed"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT potato",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 817,
+    "tick_end": 817,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 818,
+    "tick_end": 818,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT carrot",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 819,
+    "tick_end": 819,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "PLACE_SETTING spoon_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 820,
+    "tick_end": 820,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 821,
+    "tick_end": 831,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "PLACE_SETTING plate_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 831,
+    "tick_end": 831,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 832,
+    "tick_end": 842,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 842,
+    "tick_end": 852,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 852,
+    "tick_end": 862,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 862,
+    "tick_end": 872,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 872,
+    "tick_end": 872,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 873,
+    "tick_end": 883,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "PLACE_SETTING plate_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 883,
+    "tick_end": 883,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 884,
+    "tick_end": 894,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 894,
+    "tick_end": 904,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 904,
+    "tick_end": 914,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 914,
+    "tick_end": 924,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 924,
+    "tick_end": 934,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 934,
+    "tick_end": 944,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 944,
+    "tick_end": 944,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "PLACE_SETTING plate_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 945,
+    "tick_end": 945,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 946,
+    "tick_end": 956,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 956,
+    "tick_end": 956,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 957,
+    "tick_end": 967,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "PLACE_SETTING plate_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 967,
+    "tick_end": 967,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 968,
+    "tick_end": 978,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 978,
+    "tick_end": 988,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 988,
+    "tick_end": 998,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 998,
+    "tick_end": 1008,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1008,
+    "tick_end": 1018,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1018,
+    "tick_end": 1028,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 1028,
+    "tick_end": 1028,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1029,
+    "tick_end": 1039,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "PLACE_SETTING plate_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 1039,
+    "tick_end": 1039,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1040,
+    "tick_end": 1050,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1050,
+    "tick_end": 1060,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1060,
+    "tick_end": 1070,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1070,
+    "tick_end": 1080,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1080,
+    "tick_end": 1090,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1090,
+    "tick_end": 1100,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 1100,
+    "tick_end": 1100,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1101,
+    "tick_end": 1111,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "PLACE_SETTING plate_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 1111,
+    "tick_end": 1111,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1112,
+    "tick_end": 1122,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1122,
+    "tick_end": 1132,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1132,
+    "tick_end": 1142,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1142,
+    "tick_end": 1152,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1152,
+    "tick_end": 1162,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 1162,
+    "tick_end": 1162,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1163,
+    "tick_end": 1173,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  },
+  {
+    "action": "SUPPLY_INGREDIENT tomato_a",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 1173,
+    "tick_end": 1173,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "PLACE_SETTING plate_1",
+    "outcome": "REJECTED_PRECONDITION",
+    "success": false,
+    "tick_start": 1174,
+    "tick_end": 1174,
+    "detail": "Object is not currently at the declared macro source"
+  },
+  {
+    "action": "WAIT",
+    "outcome": "WAIT_COMPLETED",
+    "success": true,
+    "tick_start": 1175,
+    "tick_end": 1185,
+    "detail": "One native-second wait interval completed with the human and environment active"
+  }
+]

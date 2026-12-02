@@ -1,0 +1,71 @@
+{
+  "schema": "dinner_latest_qwen27b_v2_result_summary_v1",
+  "case_scope": "ONE_ACTUAL_DEVELOPMENT_EPISODE_NOT_GENERAL_SUCCESS_RATE",
+  "classification": "UNSCORED_RUNTIME_INTERRUPTION",
+  "performance_score": null,
+  "performance_score_reason": "UNSCORED_RUNTIME_INTERRUPTION before current terminal; not a policy success/failure or 900s deadline result.",
+  "seed": 115700002,
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "generation": {
+    "greedy": true,
+    "max_tokens": 192,
+    "thinking": false,
+    "hardmask": false,
+    "output_repair": false
+  },
+  "max_decisions": 64,
+  "max_native_seconds": 900.0,
+  "actual_native_last_recorded_seconds": 678.496,
+  "actual_native_last_recorded_tick": 6785,
+  "last_actual_model_input_seconds": 117.496,
+  "passive_tail_start_seconds": 118.49600000000001,
+  "passive_tail_not_model_WAIT": true,
+  "model_response_count": 64,
+  "model_decision_count": 64,
+  "actual_own_ACK_count": 64,
+  "raw_action_group_counts": {
+    "WAIT": 35,
+    "SUPPLY_INGREDIENT": 19,
+    "PLACE_SETTING": 10
+  },
+  "feedback_outcomes": {
+    "SUCCESS": 6,
+    "REJECTED_PRECONDITION": 23,
+    "WAIT_COMPLETED": 35
+  },
+  "positive_macro_ACK_actions": {
+    "SUPPLY_INGREDIENT tomato_a": 1,
+    "SUPPLY_INGREDIENT potato": 1,
+    "SUPPLY_INGREDIENT carrot": 1,
+    "SUPPLY_INGREDIENT onion": 1,
+    "PLACE_SETTING plate_1": 1,
+    "PLACE_SETTING plate_2": 1
+  },
+  "same_rejected_action_visible_in_recent_own8_then_rejected_again": 10,
+  "same_action_visible_SUCCESS_then_rejected_examples": 0,
+  "raw_model_budget_exhausted_flag": false,
+  "budget_flag_caveat": "False is preserved from interrupted raw result=None fallback; actual64 response/decision/ACK records and the passive-tail event establish budget use.",
+  "error": "RuntimeError('No bounded free tabletop position passed native placement approach')",
+  "error_scope": "Human soup_bowl_2 after pickup recovery, before carry route creation; bounded placement candidate selection had0candidates, not proof every physical placement is impossible.",
+  "owned_environment_closed": true,
+  "server_and_native_absent_recorded": true,
+  "inflight_http": false,
+  "http_error": false,
+  "private_future_or_hidden_reasoning_reconstructed": false,
+  "current_terminal_goal_proof_available": false,
+  "movie": {
+    "file": "dinner_qwen.mp4",
+    "sha256": "8c427492aba7424548e1472b60ffab4710805aed1909168c80d02471a135f1da",
+    "bytes": 121299728,
+    "PC_relative_to_HRI": "artifacts/d27b2/cases/dinner/dinner_qwen.mp4",
+    "server_original_path": "/home/users/junwoojung/household-state-bench/task_worktrees/dinner-qwen27b-v2/outputs/dinner_latest_qwen27b_v2/dinner_qwen.mp4",
+    "CPU_decode_frames": 6786,
+    "fps_from_saved_metadata": 10,
+    "encoded_duration_from_frames_over_fps_seconds": 678.6,
+    "source_modified": false,
+    "known_viewer_label_residue": "QWEN27B header also contains historical SCRIPTED REFERENCE suffix; treat as model episode and preserve original bytes."
+  },
+  "frame_metadata_archive_sha256": "4ca2a43211dddc73bccbacd0b4446cb609d7123cec255d07374f3c4ec7f8540f",
+  "validation_scope": "Existing saved HTTP wire/public17+own8/threePNG byte links/suffix lists/ACK/clock checks and completeCPUvideo decode, plus byte preservation here; no repeated GPUforward, argmax, imageencoder, nativephysics or terminalgoal proof."
+}

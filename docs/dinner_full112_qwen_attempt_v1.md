@@ -1,4 +1,6 @@
-# Latest full112 Dinner: preserved pre-query interruption
+# First full112 Dinner attempt: preserved pre-query interruption
+
+Later status: the[separate actual V2 episode](dinner_full112_qwen_actual_v2.md) received64 model responses, then ended in an unscored human placement interruption. The following V1 zero-response record is retained unchanged in its raw snapshot.
 
 The first new attempt initialized Habitat and closed its environment, but sent **zero model requests**. Its input-export boundary raised `ValueError('Three finite native coordinates required')`; it remains `UNSCORED_RUNTIME_INTERRUPTION`, not a model task failure.
 

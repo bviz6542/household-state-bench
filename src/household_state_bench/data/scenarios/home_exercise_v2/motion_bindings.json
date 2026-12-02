@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "scenario_id": "home_exercise_v2",
+  "status": "CPU_AUTHORED_V5_PARTIAL_NATIVE_FAILURE_V6_UNWIRED_CANDIDATE",
+  "motion_module": "src/household_state_bench/exercise_session_motion_v5.py",
+  "exercises": [
+    {
+      "id": "DeadliftSet",
+      "ko": "바벨 데드리프트",
+      "equipment": "barbell",
+      "qualified_units": 3,
+      "unit": "full_repetition",
+      "minimum_seconds": 16.8
+    },
+    {
+      "id": "ArmCurl",
+      "ko": "덤벨 암컬",
+      "equipment": "dumbbell",
+      "qualified_units": 3,
+      "unit": "full_repetition",
+      "minimum_seconds": 12
+    },
+    {
+      "id": "GobletSquat",
+      "ko": "케틀벨 고블릿 스쿼트",
+      "equipment": "kettlebell",
+      "qualified_units": 3,
+      "unit": "full_repetition",
+      "minimum_seconds": 12
+    },
+    {
+      "id": "YogaSequence",
+      "ko": "펼친 매트에서 요가",
+      "equipment": "yoga_mat",
+      "qualified_units": 3,
+      "unit": "qualified_pose_segment",
+      "minimum_seconds": 14
+    }
+  ],
+  "recoveries": {
+    "Rest": {
+      "seconds": 4,
+      "type": "Observed stationary native pose; not work timer-only success"
+    },
+    "DrinkWater": {
+      "seconds": 4,
+      "type": "Same-ID grasp, visible tip near mouth and supported release; no liquid/cap physics"
+    },
+    "TowelWipe": {
+      "seconds": 4,
+      "type": "Same-ID grasp, visible face/forehead path and supported release; no cloth/sweat physics"
+    }
+  },
+  "torso_heading_requirement": "Stable exercise-facing thorax/lateral frame with continuous shoulder/elbow/wrist pose, measured from actual native skeleton; lowered bar and floor pauses preserve exercise use.",
+  "original_deadlift_source_preserved": true,
+  "old_frozen_v1_not_overwritten": true,
+  "complete_native_motion_validation": false,
+  "new_native_exercise_runs": 5,
+  "draft_deadlift_candidate_module": "src/household_state_bench/exercise_session_motion_v6.py",
+  "draft_deadlift_candidate_wired": false,
+  "completed_new_motion_validation": 0
+}

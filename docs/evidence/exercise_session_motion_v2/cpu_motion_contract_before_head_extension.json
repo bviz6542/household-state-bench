@@ -1,0 +1,70 @@
+{
+  "status": "AUTHOR_CPU_MOTION_CONTRACT_PASS_NATIVE_PENDING",
+  "independent": false,
+  "profile": "EXERCISE_SESSION_FIXED_TRANSVERSE_FRAME_V2",
+  "diagnosis": {
+    "centreline_cosines": {
+      "pelvis->spine3": 1.0,
+      "spine3->neck": 1.0,
+      "neck->head": 1.0,
+      "pelvis->head": 1.0
+    },
+    "old_hip_to_head_45degree_gate_accepts": true,
+    "transverse_twist_degrees": 90.0,
+    "new_transverse_gate_accepts": false,
+    "scope": "Synthetic CPU underconstraint witness, not replay or exact cause proof of an old native clip"
+  },
+  "source_gap": [
+    "Old objective measures feet, knees, spine3/neck/head centreline and EE targets.",
+    "No collar/shoulder transverse markers or elbow bend targets enter the old objective.",
+    "Quaternion q/-q sign continuity does not restrict actual axial rotation.",
+    "The saved centreline direction guard is not a chest yaw guard."
+  ],
+  "new_constraints": {
+    "named_collar_shoulders": true,
+    "elbow_bend_targets": true,
+    "fixed_chest_forward_right_markers": true,
+    "shoulder_twist_max_degrees": 12,
+    "shoulder_position_max_m": 0.055,
+    "elbow_position_max_m": 0.08,
+    "original_hand_feet_sole_gates_preserved": true
+  },
+  "tests": {
+    "command": "PYTHONPATH=src python -B -m unittest discover -s tests -p test_exercise_session_motion_v2.py -v",
+    "passed": 9,
+    "failed": 0,
+    "scope": "Synthetic CPU target semantics, continuity, yaw/translation equivariance, actual open-bottle grip-to-mouth geometry and old-gate blindness. No native constructor/import/generation or model."
+  },
+  "work_durations": {
+    "DeadliftSet": 16.8,
+    "ArmCurl": 12.0,
+    "GobletSquat": 12.0,
+    "YogaSequence": 14.0,
+    "TowelWipe": 4.0,
+    "DrinkWater": 4.0,
+    "Rest": 4.0
+  },
+  "native_simulator_runs": 0,
+  "model_runs": 0,
+  "training_runs": 0,
+  "extra_dependencies": 0,
+  "no_claims": [
+    "No exact root-cause proof of an old rendered chest twist.",
+    "No actual new native fit, hand/palm rendering, force/contact, full motion or rollout yet.",
+    "No retargeted CMU mocap claim."
+  ],
+  "files": [
+    {
+      "path": "src/household_state_bench/exercise_motion.py",
+      "sha256": "2091fd45d6485061e923477f3bf90a0067b82549761a92de1da4d46c67afb86e"
+    },
+    {
+      "path": "src/household_state_bench/exercise_session_motion_v2.py",
+      "sha256": "56d497d15d00f7f4537aae737428b234ec79e43124a5e91caf136163ed48147b"
+    },
+    {
+      "path": "tests/test_exercise_session_motion_v2.py",
+      "sha256": "3fed3df6ce22728a8e77e7939ce0ec5eed07183367be41c84a531c971903dee9"
+    }
+  ]
+}

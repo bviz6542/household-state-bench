@@ -1,0 +1,584 @@
+{
+  "status": "CPU_PARENT_AWARE_V5_DECLARED_REACH_BOUND_ONLY_LAYOUT_NATIVE_PENDING",
+  "script_sha256": "45876c24187f7390e8e9fd230436edb4bfa64b5220e0378f08f3f75c7a671f74",
+  "exact_initial_anatomy": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exercise_session_v2_motion04\\episode\\native_retarget_initial_metadata.json",
+  "anatomy_sha256": "30a47ef3b3e3b970676d0636e3ef890bb4984c90a987beeb55be1bd7a05d0eec",
+  "saved_first_actual_hand_row_sha256": "30887bfb92191594845d4b04262f5e60ccfeba3948f7341f504158728df481bf",
+  "layout_sha256": "0a877babe82dd3296d5aec2c49318003a382e8fb4a999e3bb73d75342299662b",
+  "motion_v5_sha256": "b132ef80b5d60cd9486508d1eb09f9544869a0a17340344469e410974448179b",
+  "native_arm_upper_bounds_m": {
+    "left": 0.5871033040404305,
+    "right": 0.5748831048887862
+  },
+  "assumptions": [
+    "Reuse exact motion03 admitted neutral anatomy, rigidly relocate to declared new stance/facing.",
+    "Decode unchanged rendered GLB hierarchy for authored source grips; new native mesh-body map remains pending.",
+    "Wrist-to-EE norm is a conservative upper bound, not proof of inverse kinematics.",
+    "Final actual-contact anchors are acquired at runtime and may differ; these are authored semantic-grip bounds.",
+    "No FK, collision, support, route, simulator, model or parameter search was run."
+  ],
+  "failures": [
+    {
+      "object": "barbell",
+      "placement": "staging",
+      "zone": "deadlift_station",
+      "human_approach": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ],
+      "authored_source_mesh_grip_world": [
+        -4.725,
+        0.22520003318786622,
+        -4.7
+      ],
+      "facing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.7329967655336029,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": 0.1458934614931724,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": 0.0258934614931724,
+          "impossible_even_using_full_allowed_position_residuals": true
+        },
+        {
+          "side": "right",
+          "nominal_target_shoulder_distance_m": 0.7183382041560566,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5748831048887862,
+          "nominal_reach_excess_m": 0.1434550992672704,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": 0.023455099267270407,
+          "impossible_even_using_full_allowed_position_residuals": true
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    }
+  ],
+  "rows": [
+    {
+      "object": "barbell",
+      "placement": "initial",
+      "zone": "barbell_storage",
+      "human_approach": [
+        -5.69,
+        0.1802000331878662,
+        -4.7
+      ],
+      "authored_source_mesh_grip_world": [
+        -6.225,
+        0.5752000331878662,
+        -4.7
+      ],
+      "facing": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.569331317550651,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.017771986489779512,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.1377719864897795,
+          "impossible_even_using_full_allowed_position_residuals": false
+        },
+        {
+          "side": "right",
+          "nominal_target_shoulder_distance_m": 0.5766489531090263,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5748831048887862,
+          "nominal_reach_excess_m": 0.0017658482202400627,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.11823415177975993,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "barbell",
+      "placement": "staging",
+      "zone": "deadlift_station",
+      "human_approach": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ],
+      "authored_source_mesh_grip_world": [
+        -4.725,
+        0.22520003318786622,
+        -4.7
+      ],
+      "facing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.7329967655336029,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": 0.1458934614931724,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": 0.0258934614931724,
+          "impossible_even_using_full_allowed_position_residuals": true
+        },
+        {
+          "side": "right",
+          "nominal_target_shoulder_distance_m": 0.7183382041560566,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5748831048887862,
+          "nominal_reach_excess_m": 0.1434550992672704,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": 0.023455099267270407,
+          "impossible_even_using_full_allowed_position_residuals": true
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "barbell",
+      "placement": "home",
+      "zone": "barbell_storage",
+      "human_approach": [
+        -5.69,
+        0.1802000331878662,
+        -4.7
+      ],
+      "authored_source_mesh_grip_world": [
+        -6.225,
+        0.5752000331878662,
+        -4.7
+      ],
+      "facing": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.569331317550651,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.017771986489779512,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.1377719864897795,
+          "impossible_even_using_full_allowed_position_residuals": false
+        },
+        {
+          "side": "right",
+          "nominal_target_shoulder_distance_m": 0.5766489531090263,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5748831048887862,
+          "nominal_reach_excess_m": 0.0017658482202400627,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.11823415177975993,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "dumbbell",
+      "placement": "initial",
+      "zone": "dumbbell_storage",
+      "human_approach": [
+        -5.7,
+        0.1802000331878662,
+        -2.95
+      ],
+      "authored_source_mesh_grip_world": [
+        -6.22500047863245,
+        0.6071440331878662,
+        -2.949999743134499
+      ],
+      "facing": [
+        -0.9999999999998803,
+        0.0,
+        4.892671754940263e-07
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.5296136061240155,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.057489697916415006,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.177489697916415,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "dumbbell",
+      "placement": "staging",
+      "zone": "curl_station",
+      "human_approach": [
+        -4.65,
+        0.1802000331878662,
+        -1.35
+      ],
+      "authored_source_mesh_grip_world": [
+        -4.10000047863245,
+        0.6071440331878662,
+        -1.3499997431344988
+      ],
+      "facing": [
+        0.9999999999998908,
+        0.0,
+        4.6702859063373e-07
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.5485384269085443,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.03856487713188628,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.15856487713188627,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "dumbbell",
+      "placement": "home",
+      "zone": "dumbbell_storage",
+      "human_approach": [
+        -5.7,
+        0.1802000331878662,
+        -2.95
+      ],
+      "authored_source_mesh_grip_world": [
+        -6.22500047863245,
+        0.6071440331878662,
+        -2.949999743134499
+      ],
+      "facing": [
+        -0.9999999999998803,
+        0.0,
+        4.892671754940263e-07
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.5296136061240155,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.057489697916415006,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.177489697916415,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "kettlebell",
+      "placement": "initial",
+      "zone": "kettlebell_storage",
+      "human_approach": [
+        -5.7,
+        0.1802000331878662,
+        -2.35
+      ],
+      "authored_source_mesh_grip_world": [
+        -6.225,
+        0.7812000331878662,
+        -2.35
+      ],
+      "facing": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.4432724374452343,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.14383086659519623,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.2638308665951962,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "kettlebell",
+      "placement": "staging",
+      "zone": "squat_station",
+      "human_approach": [
+        -4.65,
+        0.1802000331878662,
+        -0.95
+      ],
+      "authored_source_mesh_grip_world": [
+        -4.1,
+        0.7812000331878662,
+        -0.95
+      ],
+      "facing": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.46571994707885905,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.12138335696157149,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.24138335696157148,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "kettlebell",
+      "placement": "home",
+      "zone": "kettlebell_storage",
+      "human_approach": [
+        -5.7,
+        0.1802000331878662,
+        -2.35
+      ],
+      "authored_source_mesh_grip_world": [
+        -6.225,
+        0.7812000331878662,
+        -2.35
+      ],
+      "facing": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.4432724374452343,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.14383086659519623,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.2638308665951962,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "hand_towel",
+      "placement": "initial",
+      "zone": "clean_towel_home",
+      "human_approach": [
+        -5.78,
+        0.1802000331878662,
+        -0.89
+      ],
+      "authored_source_mesh_grip_world": [
+        -5.780150997191668,
+        0.4601720331874822,
+        -1.2609435005486012
+      ],
+      "facing": [
+        -0.0004070624742963139,
+        0.0,
+        -0.9999999171500676
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.5481309701936333,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.038972333846797214,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.1589723338467972,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "hand_towel",
+      "placement": "staging",
+      "zone": "recovery_station",
+      "human_approach": [
+        -4.65,
+        0.1802000331878662,
+        -0.45
+      ],
+      "authored_source_mesh_grip_world": [
+        -4.200150997191668,
+        0.5501720331874822,
+        -0.6009435005486011
+      ],
+      "facing": [
+        0.9480530768146979,
+        0.0,
+        -0.3181121870381339
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.5326733977615639,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.05442990627886668,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.17442990627886668,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "hand_towel",
+      "placement": "home",
+      "zone": "used_towel_home",
+      "human_approach": [
+        -6.225,
+        0.1802000331878662,
+        -1.02
+      ],
+      "authored_source_mesh_grip_world": [
+        -6.200150997191668,
+        0.45017203318748217,
+        -1.420943500548601
+      ],
+      "facing": [
+        0.06185763457577108,
+        0.0,
+        -0.9980849828770546
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.570845059300478,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.01625824473995252,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.13625824473995252,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "water_bottle",
+      "placement": "initial",
+      "zone": "bottle_home",
+      "human_approach": [
+        -5.42,
+        0.1802000331878662,
+        -0.89
+      ],
+      "authored_source_mesh_grip_world": [
+        -5.42,
+        0.5802000331878663,
+        -1.4
+      ],
+      "facing": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.5359723788420686,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.05113092519836193,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.17113092519836193,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "water_bottle",
+      "placement": "staging",
+      "zone": "recovery_station",
+      "human_approach": [
+        -4.65,
+        0.1802000331878662,
+        -0.45
+      ],
+      "authored_source_mesh_grip_world": [
+        -4.1,
+        0.6702000331878663,
+        -0.3
+      ],
+      "facing": [
+        0.9647638212377322,
+        0.0,
+        0.26311740579210846
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.5298732339483724,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.05723007009205816,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.17723007009205816,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    },
+    {
+      "object": "water_bottle",
+      "placement": "home",
+      "zone": "bottle_home",
+      "human_approach": [
+        -5.42,
+        0.1802000331878662,
+        -0.89
+      ],
+      "authored_source_mesh_grip_world": [
+        -5.42,
+        0.5802000331878663,
+        -1.4
+      ],
+      "facing": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "pelvis_drop_m": 0.24,
+      "torso_pitch_degrees": 30.0,
+      "arm_bounds": [
+        {
+          "side": "left",
+          "nominal_target_shoulder_distance_m": 0.5359723788420686,
+          "native_upper_plus_forearm_plus_wrist_to_EE_triangle_bound_m": 0.5871033040404305,
+          "nominal_reach_excess_m": -0.05113092519836193,
+          "excess_after_maximum_shoulder_and_hand_tolerances_m": -0.17113092519836193,
+          "impossible_even_using_full_allowed_position_residuals": false
+        }
+      ],
+      "actual_native_contact_anchor_for_final_release_pending": true
+    }
+  ]
+}

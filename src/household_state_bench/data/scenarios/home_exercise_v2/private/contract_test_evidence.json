@@ -1,0 +1,23 @@
+{
+  "status": "AUTHOR_CPU_CONTRACT_PASS",
+  "independent": false,
+  "checked_utc": "2026-12-02T11:59:29.069860+00:00",
+  "test_count": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "test_log": "test_between_exercise_rest_cannot_be_farmed_at_same_boundary (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_between_exercise_rest_cannot_be_farmed_at_same_boundary) ... ok\ntest_both_actors_can_prepare_and_clear_every_movable_item (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_both_actors_can_prepare_and_clear_every_movable_item) ... ok\ntest_current_grasp_release_and_route_evidence_are_all_required (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_current_grasp_release_and_route_evidence_are_all_required) ... ok\ntest_current_native_regression_breaks_success_without_latching (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_current_native_regression_breaks_success_without_latching) ... ok\ntest_drink_needs_actual_grasp_tip_and_release_not_elapsed_time (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_drink_needs_actual_grasp_tip_and_release_not_elapsed_time) ... ok\ntest_floor_release_and_pause_are_not_permission_to_clear (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_floor_release_and_pause_are_not_permission_to_clear) ... ok\ntest_multiple_helpful_preparations_and_static_language_do_not_leak_priority (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_multiple_helpful_preparations_and_static_language_do_not_leak_priority) ... ok\ntest_no_timer_or_one_rep_can_commit_exercise (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_no_timer_or_one_rep_can_commit_exercise) ... ok\ntest_swapped_cleanup_allocation_reaches_same_ultimate_goal (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_swapped_cleanup_allocation_reaches_same_ultimate_goal) ... ok\ntest_two_props_cannot_alias_the_same_native_object (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_two_props_cannot_alias_the_same_native_object) ... ok\ntest_whole_multiple_sets_remain_leased (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_whole_multiple_sets_remain_leased) ... ok\ntest_wrong_native_identity_cannot_commit_transport (test_exercise_session_workflow_v2.ExerciseSessionContractTest.test_wrong_native_identity_cannot_commit_transport) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.004s\n\nOK\n",
+  "source_sha256": {
+    "src/household_state_bench/exercise_session_workflow_v2.py": "450dc92e794fc0c3d513e504ed5f9a4ab2c4f7ccbec5c4d0a1649815675027b4",
+    "tests/test_exercise_session_workflow_v2.py": "b060229f1f0d768d31587b560d4df07c411596c84af93ffdfab51493aacfafe2"
+  },
+  "scenario_json_parsed": 6,
+  "public_prompt_hash_valid": true,
+  "static_grammar_actions": 11,
+  "execution": {
+    "native": 0,
+    "model": 0,
+    "training": 0
+  },
+  "scope": "Pure supplied-ACK workflow boundaries only; no motion/FK/geometry/video/native/model performance proof."
+}

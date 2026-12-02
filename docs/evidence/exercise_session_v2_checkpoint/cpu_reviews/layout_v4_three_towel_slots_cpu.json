@@ -1,0 +1,77 @@
+{
+  "status": "THREE_NEW_TOWEL_SLOT_RENDER_FOOTPRINT_CPU_PASS_NATIVE_PENDING",
+  "independent": false,
+  "layout_sha256": "0a877babe82dd3296d5aec2c49318003a382e8fb4a999e3bb73d75342299662b",
+  "previous_layout_sha256": "d9224676b692016815f2c215fc0c0192f9147c4c627c2230e38c74742d21a626",
+  "asset_manifest_sha256": "236f1d226d7aac84fbc3dc602e6bf1f5612b549d188fc65b6c9deb47f1f28982",
+  "actual_source_mesh_sha256": "0f1b8844004be5b2c578abf895c0f1129379dc203bd0944d760559d1095db131",
+  "actual_render_extent_xyz_m": [
+    0.18188200145959854,
+    0.051164998885724344,
+    0.21248900145292282
+  ],
+  "checks": [
+    {
+      "point": [
+        -5.78,
+        0.46020003318786623,
+        -1.26
+      ],
+      "fixture": "refreshment_table",
+      "planar_margins_m": [
+        0.009058999270200374,
+        0.3690589992702016,
+        0.2887554992735384,
+        0.00875549927353858
+      ],
+      "minimum_margin_m": 0.00875549927353858,
+      "declared_support_patch_pass": true
+    },
+    {
+      "point": [
+        -4.2,
+        0.5502000331878663,
+        -0.6
+      ],
+      "fixture": "ready_equipment_pad",
+      "planar_margins_m": [
+        0.059058999270200196,
+        0.3590589992702009,
+        0.8737554992735387,
+        0.2737554992735386
+      ],
+      "minimum_margin_m": 0.059058999270200196,
+      "declared_support_patch_pass": true
+    },
+    {
+      "point": [
+        -6.2,
+        0.4502000331878662,
+        -1.42
+      ],
+      "fixture": "used_towel_basket",
+      "planar_margins_m": [
+        0.10405899927020101,
+        0.10405899927020101,
+        0.16875549927353872,
+        0.00875549927353858
+      ],
+      "minimum_margin_m": 0.00875549927353858,
+      "declared_support_patch_pass": true
+    }
+  ],
+  "unused_home_equals_initial": true,
+  "only_four_position_arrays_three_slots_and_authoring_metadata_changed": true,
+  "previous_minus1p25_candidate_rejection": {
+    "path": "build/exercise-session-v2/layout_v4_towel_table_minus1p25_rejected_cpu.json",
+    "sha256": "7636ab5fdadba24e5cf64afe194685ad2b90004179de564d23bdaeb78beeb478"
+  },
+  "existing83file_assetpacket_or_queued_v3_modified": false,
+  "V5_exact_arm_bounds": "MOTION_AGENT_INDEPENDENT_REVIEW_PENDING",
+  "native_support_grasp_over_rim_placement_or_success": false,
+  "execution": {
+    "native": 0,
+    "model": 0,
+    "GPU": 0
+  }
+}

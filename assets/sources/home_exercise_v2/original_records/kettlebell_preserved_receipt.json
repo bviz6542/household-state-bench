@@ -1,0 +1,142 @@
+{
+  "status": "UPRIGHT_RUNTIME_CORRECTION_APPLIED_PENDING_NATIVE_RECHECK",
+  "source_url": "https://tevy.dev/models/kettlebell-12-kg",
+  "source_version": 1,
+  "model_name": "12 kg Kettlebell",
+  "description": "A cast iron kettlebell of 12 kg, 26 cm tall. Matte black coating with casting pits, a few chips to bare iron and a handle worn smooth by hands.",
+  "license": {
+    "name": "CC0 1.0",
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "declaration_source_url": "https://tevy.dev/models/kettlebell-12-kg",
+    "declaration_source_sha256": "20fd42d1cb8f8f829cdfc4b03a3fdde763d6d52d6da6ec0de049a47cfdef5f32",
+    "attribution": "tevy",
+    "changes": "Source GLB preserved. Prepared mesh is decoded, reoriented 180deg about X and grounded at Y=0 without resizing; compressed textures replaced by explicitly documented matte charcoal material."
+  },
+  "source_units": "meters",
+  "source_up": "+Y",
+  "source_forward": "+Z",
+  "source_declared_dimensions": {
+    "x": 0.185,
+    "y": 0.262,
+    "z": 0.185
+  },
+  "bounds_xyz_m": [
+    [
+      -0.09246830642223358,
+      0.0,
+      -0.09246830642223358
+    ],
+    [
+      0.09246830642223358,
+      0.2619999945163727,
+      0.09246830642223358
+    ]
+  ],
+  "extents_xyz_m": [
+    0.18493661284446716,
+    0.2619999945163727,
+    0.18493661284446716
+  ],
+  "mesh_count": 1,
+  "vertices": 1304,
+  "triangles": 2400,
+  "raw_files": [
+    {
+      "path": "official_model_page.html",
+      "url": "https://tevy.dev/models/kettlebell-12-kg",
+      "bytes": 13534,
+      "sha256": "20fd42d1cb8f8f829cdfc4b03a3fdde763d6d52d6da6ec0de049a47cfdef5f32"
+    },
+    {
+      "path": "kettlebell-12-kg-v1-lod0.glb",
+      "url": "https://tevy.dev/models/kettlebell-12-kg/v1/lod0.glb",
+      "bytes": 581956,
+      "sha256": "f0f35419a825eb1470ca533e8d32fd0811632f1636a45158a349ddb039ef36d0"
+    },
+    {
+      "path": "original_preview.webp",
+      "url": "https://tevy.dev/models/kettlebell-12-kg/v1/preview.webp",
+      "bytes": 55066,
+      "sha256": "d1203fee2b6bc8b8945d9b90f965d45937cce8ee14e0ce5207507d3b6037c336"
+    },
+    {
+      "path": "official_model_metadata.json",
+      "url": "https://tevy.dev/models/kettlebell-12-kg.json",
+      "bytes": 2347,
+      "sha256": "90dd948e18cb92de8fdba37465c512846ee389cd2a7b576b2728e494bdedf847"
+    }
+  ],
+  "source_published_sha256": "f0f35419a825eb1470ca533e8d32fd0811632f1636a45158a349ddb039ef36d0",
+  "source_sha_verified": true,
+  "source_geometry_preserved": true,
+  "arbitrary_resize": false,
+  "external_uris": [],
+  "conversion": "meshoptimizer_v0.25_lossless_mesh_decode; original_quantized_geometry_and_node_transforms_preserved; KTX2_PBR_textures_replaced_by_declared_plain_charcoal_material; native_QA_X180_Y0_orientation_fix_and_plain_material_RGBA54_55_56_255_metallic0.15",
+  "decoder": {
+    "version": "meshoptimizer_v0.25",
+    "license": "MIT",
+    "source_url": "https://raw.githubusercontent.com/zeux/meshoptimizer/v0.25/js/meshopt_decoder.js",
+    "sha256": "05e1d7b12b8fe408b07690d701328671d026c4ace808684c942f398b1f0801d5"
+  },
+  "prepared_mesh_sha256": "9cb8624d633f12bb2dec2d54e1b546299e989cf535a2048bbdeb3815f377cfdd",
+  "prepared_config_sha256": "ccfe3bc5eeebc99edafcb27e5c24e8b33d0c9f2987f9465988fb015a4f0b0525",
+  "native_runs": 0,
+  "GPU_runs": 0,
+  "limits": [
+    "Model geometry and source meters checked, not physical mass independently measured.",
+    "Original KTX2 texture detail retained only in preserved source GLB/preview; prepared runtime mesh uses plain charcoal material.",
+    "Render GLB reused as draft collision source; native load/grasp/contact/handle cavity validation pending."
+  ],
+  "visual_review": {
+    "source_preview": "original_preview.webp",
+    "findings": [
+      "Single cast-iron-style bell with a closed-loop exposed handle, not packaging or a merged set",
+      "Original preview includes surface texture that is intentionally absent in portable plain-material GLB"
+    ],
+    "native_render_review_pending": true
+  },
+  "canonical_orientation_correction": {
+    "reason": "First root native render showed bell above its handle",
+    "transform_from_previous_runtime": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.2619999945163727
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "previous_runtime_sha256": "f19477b25b7a7b393b5b5d26b25c57a61b181d2bb6d076807dc334f9ec171a67",
+    "source_original_glb_unchanged": true,
+    "preserved_scale": true,
+    "preserved_triangle_count": 2400,
+    "material_baseColorFactor_RGBA": [
+      54,
+      55,
+      56,
+      255
+    ],
+    "metallicFactor": 0.15,
+    "roughnessFactor": 0.85,
+    "applied_at_utc": "2026-11-29T12:22:03.313240+00:00",
+    "native_recheck_pending": true
+  }
+}

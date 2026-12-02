@@ -1,0 +1,493 @@
+{
+  "status": "SINGLE_SHARED_HUMAN_ACCESS_AUTHORING_CANDIDATE_NATIVE_PENDING",
+  "builder_sha256": "eb75a2fae3c42d2c94e4f3d37b9346fbe070101c917bff9a8f7ce3410a5820b5",
+  "archived_previous": [
+    {
+      "path": "assets/home_exercise_v2.json",
+      "sha256": "e2b6da01c267a1fc0e42b04974d799fc76dd3990247d359590f48bdecad8d102"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v2/layout_candidate_v2.json",
+      "sha256": "aefe7c733730a1a81b9112c1582db9291ef97ce3035cdda798f3b83280f24545"
+    },
+    {
+      "path": "docs/exercise_session_assets_v2.md",
+      "sha256": "8ef63f767a2fe8606232ac463edb27091750de04faf0444be20436f204332e3a"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_final_metadata_consistency.json",
+      "sha256": "962a0d2f4242354227c845e3cd1f049c4cecf8afac5840c17c2f4ef9f8553923"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_geometry_layout_checks.json",
+      "sha256": "0a46100cabbfd92a0498cd9346a785ebd1b2c961ea150bf690caa63d73d35b4a"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_kettle_final_metadata.json",
+      "sha256": "b636939c8bc6db9c7a6f680449c6bbdeca4ca2de32f5c270969e95339f0bd01c"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_kettle_mapper_compatibility.json",
+      "sha256": "b7fde2010c5a29642802d91dea1b022c84939d7a0a8863e5cc79914662a29420"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/CPU_ready_bench_v2_checks.json",
+      "sha256": "cdf61a3af549b5d5aacb8cdd738e252972e70a5bc2f55f8485dd1910804cd948"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/files_manifest.json",
+      "sha256": "5a6ffd8a96cd59ab2a857141b9319af9e7a22231e8a0c9154bc1a17ef6de6338"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/files_manifest_v2.json",
+      "sha256": "26b9d8c38b757d7d4dbbf13092f62ceecbd9df0b170f748f57396be663f3970b"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/files_manifest_v3.json",
+      "sha256": "7d7906f7a72eec31142c6aaa10b279d496f652259f59f8270cdc7c18e13a9e4f"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/barbell_rack_receipt.json",
+      "sha256": "acb570453618e952ce4f880381253a8527c9ee87bdb3035a62999d5f943c6beb"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/equipment_rack_receipt.json",
+      "sha256": "9892d2df5125096b7436eb64236464faf60f74b41c50cfd5f4b2454ad59c16cb"
+    },
+    {
+      "path": "assets/sources/home_exercise_v2/used_towel_basket_receipt.json",
+      "sha256": "f07078b215602191cb15b674d39ceda5cf42ee6e4fbfac723db804daa21df293"
+    }
+  ],
+  "previous_manifest_sha256": "e2b6da01c267a1fc0e42b04974d799fc76dd3990247d359590f48bdecad8d102",
+  "previous_layout_sha256": "aefe7c733730a1a81b9112c1582db9291ef97ce3035cdda798f3b83280f24545",
+  "active_manifest_sha256": "236f1d226d7aac84fbc3dc602e6bf1f5612b549d188fc65b6c9deb47f1f28982",
+  "new_layout_sha256": "d9224676b692016815f2c215fc0c0192f9147c4c627c2230e38c74742d21a626",
+  "generated": {
+    "barbell_rack": {
+      "id": "barbell_rack",
+      "kind": "fixture",
+      "mesh": "assets/payloads/home_exercise_v2/objects/barbell_rack_access_v3/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/barbell_rack_access_v3/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/barbell_rack_access_v3/barbell_rack_access_v3.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "30544ec66e41d97c37d59ddcb6c4e9e71d47562742addf07d2ecbe0c60ffb6fb",
+      "config_sha256": "e201873e485229060eade647317746ab2f0060dfcb5988c60810c699861d5d3e",
+      "collision_sha256": "b761219007e331ba379f4b0a61b8a4e69a34255ff8f09c61c5598fb9382e3271",
+      "mesh_bytes": 8920,
+      "bounds_xyz_m": [
+        [
+          -0.31,
+          0.0,
+          -1.2
+        ],
+        [
+          0.31,
+          0.45,
+          1.2
+        ]
+      ],
+      "extents_xyz_m": [
+        0.62,
+        0.45,
+        2.4
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Single .35m-height horizontal bar support, preserving2.2m source geometry; both actors may transport.",
+      "motion_type_required": "STATIC",
+      "simulation_mass_kg": 28,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 6,
+      "triangle_count": 72,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "support_surfaces": [
+        {
+          "id": "barbell_plinth",
+          "top_local_y_m": 0.35,
+          "min_xz": [
+            -0.25,
+            -1.17
+          ],
+          "max_xz": [
+            0.25,
+            1.17
+          ]
+        }
+      ],
+      "asset_variant": "barbell_rack_access_v3",
+      "label_ko": "수평 바벨 받침",
+      "source_record": "assets/sources/home_exercise_v2/barbell_rack_access_v3_receipt.json",
+      "previous_variant_preserved": {
+        "id": "barbell_rack",
+        "kind": "fixture",
+        "mesh": "assets/payloads/home_exercise_v2/objects/barbell_rack/mesh.glb",
+        "collision_asset": "assets/payloads/home_exercise_v2/objects/barbell_rack/collision.obj",
+        "object_config": "assets/payloads/home_exercise_v2/objects/barbell_rack/barbell_rack.object_config.json",
+        "source_type": "procedural_original",
+        "license": "CC0-1.0",
+        "source_url": null,
+        "mesh_sha256": "6d821addded01e6840c818ff6308928f52fc3a7a48987e5b8fe4bf57ba2c0159",
+        "config_sha256": "0ae3957b7450472dc32d3ebebf346a2049aff984cb5b3a55abdb7cd409d59018",
+        "collision_sha256": "418a8f2b539468d046c96b818014968239bd8afcef1ed87b59b84fc9e75900e7",
+        "mesh_bytes": 3104,
+        "bounds_xyz_m": [
+          [
+            -0.31,
+            0.0,
+            -1.2
+          ],
+          [
+            0.31,
+            0.22999999999999998,
+            1.2
+          ]
+        ],
+        "extents_xyz_m": [
+          0.62,
+          0.22999999999999998,
+          2.4
+        ],
+        "units": "metres",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "up_axis": "Y",
+        "purpose": "Low horizontal cradle: original 2.2m barbell rests on a visible flat plinth, not an arbitrary floor coordinate.",
+        "motion_type_required": "STATIC",
+        "simulation_mass_kg": 25,
+        "mass_is_placeholder_not_measured": true,
+        "component_count": 2,
+        "triangle_count": 24,
+        "native_validated_for_this_scenario": false,
+        "CPU_geometry_finite": true,
+        "support_surfaces": [
+          {
+            "id": "barbell_plinth",
+            "top_local_y_m": 0.14,
+            "min_xz": [
+              -0.25,
+              -1.17
+            ],
+            "max_xz": [
+              0.25,
+              1.17
+            ]
+          }
+        ]
+      },
+      "logical_alias_retained_for_runtime_compatibility": true
+    },
+    "equipment_rack": {
+      "id": "equipment_rack",
+      "kind": "fixture",
+      "mesh": "assets/payloads/home_exercise_v2/objects/equipment_rack_access_v3/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/equipment_rack_access_v3/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/equipment_rack_access_v3/equipment_rack_access_v3.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "a2b8d654125e07d9c07f8936375faa26ee3adfb4e117a7bf0e2446f27333245a",
+      "config_sha256": "a9627b1009534bfc0eb1eb3d6a15d2e5d8aa11f04221237ac4f8d8c7bb030e01",
+      "collision_sha256": "1b510fea5e6b5541dbbde36ceeedf4e218c2b29a9d95ca02062e7a1a369f69cc",
+      "mesh_bytes": 8696,
+      "bounds_xyz_m": [
+        [
+          -0.28,
+          0.0,
+          -0.55
+        ],
+        [
+          0.28,
+          0.65,
+          0.55
+        ]
+      ],
+      "extents_xyz_m": [
+        0.56,
+        0.65,
+        1.1
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Single .55m-height source/home shelf with the same two source slots and unchanged prop geometry.",
+      "motion_type_required": "STATIC",
+      "simulation_mass_kg": 18,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 6,
+      "triangle_count": 72,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "support_surfaces": [
+        {
+          "id": "weight_shelf",
+          "top_local_y_m": 0.55,
+          "min_xz": [
+            -0.245,
+            -0.515
+          ],
+          "max_xz": [
+            0.245,
+            0.515
+          ]
+        }
+      ],
+      "asset_variant": "equipment_rack_access_v3",
+      "label_ko": "운동 기구 보관 선반",
+      "source_record": "assets/sources/home_exercise_v2/equipment_rack_access_v3_receipt.json",
+      "previous_variant_preserved": {
+        "id": "equipment_rack",
+        "kind": "fixture",
+        "mesh": "assets/payloads/home_exercise_v2/objects/equipment_rack/mesh.glb",
+        "collision_asset": "assets/payloads/home_exercise_v2/objects/equipment_rack/collision.obj",
+        "object_config": "assets/payloads/home_exercise_v2/objects/equipment_rack/equipment_rack.object_config.json",
+        "source_type": "procedural_original",
+        "license": "CC0-1.0",
+        "source_url": null,
+        "mesh_sha256": "0802f1fcfa7d0bf50a3d7a6095a97f8fb4d8180e22d4e6a8d5205a26885a5607",
+        "config_sha256": "435d0ad7b6f99b0e15025f5400e2c5c0a6116b419f2800554e8e39a3099e75ff",
+        "collision_sha256": "869613888a375cbbf9fa592b963e04db467c18a01d7bd3989fd8cd12a3687088",
+        "mesh_bytes": 8668,
+        "bounds_xyz_m": [
+          [
+            -0.28,
+            0.0,
+            -0.55
+          ],
+          [
+            0.28,
+            0.39999999999999997,
+            0.55
+          ]
+        ],
+        "extents_xyz_m": [
+          0.56,
+          0.39999999999999997,
+          1.1
+        ],
+        "units": "metres",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "up_axis": "Y",
+        "purpose": "Two separate low shelf bays for dumbbell and kettlebell; front remains open.",
+        "motion_type_required": "STATIC",
+        "simulation_mass_kg": 15,
+        "mass_is_placeholder_not_measured": true,
+        "component_count": 6,
+        "triangle_count": 72,
+        "native_validated_for_this_scenario": false,
+        "CPU_geometry_finite": true,
+        "support_surfaces": [
+          {
+            "id": "weight_shelf",
+            "top_local_y_m": 0.3,
+            "min_xz": [
+              -0.245,
+              -0.515
+            ],
+            "max_xz": [
+              0.245,
+              0.515
+            ]
+          }
+        ]
+      },
+      "logical_alias_retained_for_runtime_compatibility": true
+    },
+    "used_towel_basket": {
+      "id": "used_towel_basket",
+      "kind": "fixture",
+      "mesh": "assets/payloads/home_exercise_v2/objects/used_towel_hamper_access_v3/mesh.glb",
+      "collision_asset": "assets/payloads/home_exercise_v2/objects/used_towel_hamper_access_v3/collision.obj",
+      "object_config": "assets/payloads/home_exercise_v2/objects/used_towel_hamper_access_v3/used_towel_hamper_access_v3.object_config.json",
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "source_url": null,
+      "mesh_sha256": "c8949a4bd640323583bbb62c6c6ca419b9b4afdddc872382f8141cc0f76729e0",
+      "config_sha256": "9a76d99ee3a3920460ac24c923c65dcc79b22521e0c976f6f7b4bdf3cd81ecf6",
+      "collision_sha256": "06e3fb6af3fbcf5c8fb287bbe8314525358ce85102fb17c8e27bf7f086c83a54",
+      "mesh_bytes": 13132,
+      "bounds_xyz_m": [
+        [
+          -0.23,
+          0.0,
+          -0.23
+        ],
+        [
+          0.23,
+          0.7,
+          0.23
+        ]
+      ],
+      "extents_xyz_m": [
+        0.46,
+        0.7,
+        0.46
+      ],
+      "units": "metres",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "up_axis": "Y",
+      "purpose": "Elevated open-top used-towel hamper. Same footprint; insidebase .45/rim.70. Actual over-rim placement/collision pending.",
+      "motion_type_required": "STATIC",
+      "simulation_mass_kg": 7,
+      "mass_is_placeholder_not_measured": true,
+      "component_count": 9,
+      "triangle_count": 108,
+      "native_validated_for_this_scenario": false,
+      "CPU_geometry_finite": true,
+      "support_surfaces": [
+        {
+          "id": "basket_inside_bottom",
+          "top_local_y_m": 0.45,
+          "min_xz": [
+            -0.195,
+            -0.195
+          ],
+          "max_xz": [
+            0.195,
+            0.195
+          ],
+          "rim_top_local_y_m": 0.7,
+          "required_native_collision": "STATIC concave triangle mesh; verify no convex hull closes opening"
+        }
+      ],
+      "asset_variant": "used_towel_hamper_access_v3",
+      "label_ko": "사용 수건 수거함",
+      "source_record": "assets/sources/home_exercise_v2/used_towel_hamper_access_v3_receipt.json",
+      "previous_variant_preserved": {
+        "id": "used_towel_basket",
+        "kind": "fixture",
+        "mesh": "assets/payloads/home_exercise_v2/objects/used_towel_basket/mesh.glb",
+        "collision_asset": "assets/payloads/home_exercise_v2/objects/used_towel_basket/collision.obj",
+        "object_config": "assets/payloads/home_exercise_v2/objects/used_towel_basket/used_towel_basket.object_config.json",
+        "source_type": "procedural_original",
+        "license": "CC0-1.0",
+        "source_url": null,
+        "mesh_sha256": "ff69eae9ff341445f7e6ced6523bfa82100b38e0d9dbd0db80701a1bc8e43d02",
+        "config_sha256": "e761c5089881c85f0bd9865e8a2e6de92d2b5267c5b61bf5e0d09921f200d2d6",
+        "collision_sha256": "834d1a856714afde5ef996930c7069d1072edd3044260d77b98dea9886463872",
+        "mesh_bytes": 7284,
+        "bounds_xyz_m": [
+          [
+            -0.23,
+            0.0,
+            -0.23
+          ],
+          [
+            0.23,
+            0.4,
+            0.23
+          ]
+        ],
+        "extents_xyz_m": [
+          0.46,
+          0.4,
+          0.46
+        ],
+        "units": "metres",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "up_axis": "Y",
+        "purpose": "Open-top used-towel basket. Actual bottom support and released containment require native checks; no cloth deformation.",
+        "motion_type_required": "STATIC",
+        "simulation_mass_kg": 2,
+        "mass_is_placeholder_not_measured": true,
+        "component_count": 5,
+        "triangle_count": 60,
+        "native_validated_for_this_scenario": false,
+        "CPU_geometry_finite": true,
+        "support_surfaces": [
+          {
+            "id": "basket_inside_bottom",
+            "top_local_y_m": 0.035,
+            "min_xz": [
+              -0.195,
+              -0.195
+            ],
+            "max_xz": [
+              0.195,
+              0.195
+            ],
+            "rim_top_local_y_m": 0.4,
+            "required_native_collision": "STATIC concave triangle mesh; verify no convex hull closes opening"
+          }
+        ]
+      },
+      "logical_alias_retained_for_runtime_compatibility": true
+    }
+  },
+  "unchanged_source_prop_geometry_scale_grip_and_scene": true,
+  "original_payloads_not_modified": true,
+  "single_declared_heights_m": {
+    "barbell_rack": 0.35,
+    "equipment_rack": 0.55,
+    "used_towel_basket": 0.45
+  },
+  "hamper_rim_local_y_m": 0.7,
+  "human_approaches": {
+    "barbell_storage": [
+      -5.69,
+      0.1802000331878662,
+      -4.7
+    ],
+    "dumbbell_storage": [
+      -5.7,
+      0.1802000331878662,
+      -2.95
+    ],
+    "kettlebell_storage": [
+      -5.7,
+      0.1802000331878662,
+      -2.35
+    ],
+    "clean_towel_home": [
+      -5.78,
+      0.1802000331878662,
+      -0.89
+    ],
+    "bottle_home": [
+      -5.42,
+      0.1802000331878662,
+      -0.89
+    ],
+    "used_towel_home": [
+      -6.225,
+      0.1802000331878662,
+      -1.02
+    ]
+  },
+  "geometry_reason": "Saved actual native-arm bounds showed old source/home reach impossible; previous east hamper approach also lies inside table footprint. Same one prescribed height design with open +Z approaches.",
+  "height_or_surface_or_seed_search": false,
+  "gate_tolerances_changed": false,
+  "native_ownership_collision_support_and_full_kinematic_fit": "PENDING",
+  "execution": {
+    "native": 0,
+    "model": 0,
+    "GPU": 0
+  }
+}

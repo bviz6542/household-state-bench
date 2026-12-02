@@ -1,0 +1,60 @@
+{
+  "id": "barbell_rack",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/barbell_rack/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/barbell_rack/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/barbell_rack/barbell_rack.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "6d821addded01e6840c818ff6308928f52fc3a7a48987e5b8fe4bf57ba2c0159",
+  "config_sha256": "0ae3957b7450472dc32d3ebebf346a2049aff984cb5b3a55abdb7cd409d59018",
+  "collision_sha256": "418a8f2b539468d046c96b818014968239bd8afcef1ed87b59b84fc9e75900e7",
+  "mesh_bytes": 3104,
+  "bounds_xyz_m": [
+    [
+      -0.31,
+      0.0,
+      -1.2
+    ],
+    [
+      0.31,
+      0.22999999999999998,
+      1.2
+    ]
+  ],
+  "extents_xyz_m": [
+    0.62,
+    0.22999999999999998,
+    2.4
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Low horizontal cradle: original 2.2m barbell rests on a visible flat plinth, not an arbitrary floor coordinate.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 25,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 2,
+  "triangle_count": 24,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "barbell_plinth",
+      "top_local_y_m": 0.14,
+      "min_xz": [
+        -0.25,
+        -1.17
+      ],
+      "max_xz": [
+        0.25,
+        1.17
+      ]
+    }
+  ]
+}

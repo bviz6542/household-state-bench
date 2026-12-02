@@ -1,0 +1,60 @@
+{
+  "id": "ready_equipment_pad",
+  "kind": "fixture",
+  "mesh": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/ready_equipment_pad/ready_equipment_pad.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "56960bb6cffaf55c22f05385e74b52134b4000d065d003a400ed705f4e42a5d2",
+  "config_sha256": "a2528e0a7ebc208799bccbc170956f50718e3e6b86e47fc711cdba0f000ecff1",
+  "collision_sha256": "dd382531b5c775ffc7e80dd515ce4cdaf5be37a3241b564a2dbc4186983b6a80",
+  "mesh_bytes": 1672,
+  "bounds_xyz_m": [
+    [
+      -0.32,
+      0.0,
+      -0.7
+    ],
+    [
+      0.32,
+      0.08,
+      0.7
+    ]
+  ],
+  "extents_xyz_m": [
+    0.64,
+    0.08,
+    1.4
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Separate ready/used staging surface beside the exercise mat; never labels an in-use item free for clearing.",
+  "motion_type_required": "STATIC",
+  "simulation_mass_kg": 12,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 1,
+  "triangle_count": 12,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "support_surfaces": [
+    {
+      "id": "ready_top",
+      "top_local_y_m": 0.08,
+      "min_xz": [
+        -0.3,
+        -0.68
+      ],
+      "max_xz": [
+        0.3,
+        0.68
+      ]
+    }
+  ]
+}

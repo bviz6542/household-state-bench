@@ -1,0 +1,62 @@
+{
+  "status": "BASKET_RETURN_FINAL_SOURCE_DELTA_PEER_REVIEW_PASS_NATIVE_PENDING",
+  "independent": true,
+  "reviewer": "exercise_assets_layout_v2",
+  "scope": "Raised towel hamper geometry/dispatch/source gates plus finaltransport adapter wiring, not native FK feasibility or complete runtime proof",
+  "source_sha256": "bcd4a5ce64e3465e58d75f5c8223d95595bf8ed0ad9803c99dc2800bb59bd5b9",
+  "prior_guard_review": {
+    "path": "build/exercise-session-v2/basket_return_independent_review_v2.json",
+    "sha256": "d1512f14ba4aa27e8d9311fc949a33f8bf01883094fe649195c95b68b46516ea",
+    "first_independent_tests": 8,
+    "independent_negative_cases": 3
+  },
+  "unchanged_reviewed_basket_methods": [
+    "basket_return_geometry",
+    "assess_basket_bounds",
+    "_is_basket_return",
+    "_basket_local_corners",
+    "_basket_actual_assessment",
+    "_begin_basket_return",
+    "_advance_basket_return"
+  ],
+  "basket_deltas": [
+    {
+      "method": "_basket_path_assessment",
+      "delta": "Current actual t0 +8 intended subinterval bounds, explicit provenance metadata only",
+      "new_sha256": "5d6570835e181f22606fcb3fa05d7fea6b39bc134334e77b55cf03fa2eb2ec54"
+    }
+  ],
+  "new_integration_tests": 5,
+  "new_integration_test_sha256": "7ec2cf637b8120e1cca7c8f4c209422c4c8e81bb76644ea11e05c3e43392345b",
+  "new_test_log_sha256": "bacca7d7d0e4ffb4e96fa179fe96f399e1d42c97492a975b672be48768da0976",
+  "new_t0_counterexample": {
+    "previous8intended_samples_all_clear": true,
+    "current_t0_AABB_rejected": true,
+    "new_source_includes_t0": true
+  },
+  "dependencies": {
+    "transport_pose_helper_sha256": "d3435c410f73186ff5ecdcfc4f290be3a7bc75f42a3c279245ec744dd24e6b5f",
+    "motion_V5_sha256": "b132ef80b5d60cd9486508d1eb09f9544869a0a17340344469e410974448179b",
+    "HumanWork_V5_sha256": "1abfac3c8c435377ff117d36c8fd410152cb98ed8bad162726706cdff17867db"
+  },
+  "source_checks": [
+    "Exact5 finite currentfixture boxes fail closed",
+    "Actor UID/same nativeGM ID/holder checked before phase mutation",
+    "Currentbefore t0 plus8 intended subinterval samples are distinct from actualFK endpoint readbacks",
+    "Actual bbox bottom clearsrim before lateral entry; full XZ footprint inside±.195 before descent",
+    "Target hamper solidAABB exception limited to declared interior abovebottom; otherfixtures remainblocking",
+    "Final release uses original sameID current support and8cm membership without pose snap",
+    "V5 factory/currentwork-floor uses measured stance floor; stageditem human approaches use existing per-object declarations",
+    "Transport helper receives unchanged hand object, phase/source-target zone and exactlyone easing, preserving V5 measured gates"
+  ],
+  "limitations": [
+    "Current samples do not prove continuous collision or contactforces",
+    "Actual human/robot over-rim reach and all-original-house geometry remain native pending",
+    "No rollout, video, task completion, Qwen or performance evidence is produced"
+  ],
+  "execution": {
+    "native": 0,
+    "model": 0,
+    "GPU": 0
+  }
+}

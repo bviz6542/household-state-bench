@@ -1,0 +1,132 @@
+{
+  "status": "AUTHOR_CPU_REST_RELATIVE_MOTION_CONTRACT_PASS_NATIVE_PENDING",
+  "independent": false,
+  "basis": "Exact motion03 actual native_retarget_initial_metadata, source45 raw rejected pose retained",
+  "neutral_body_errors": {
+    "left_knee": {
+      "old_error_m": 0.11785599035289744,
+      "new_error_m": 0.0
+    },
+    "right_knee": {
+      "old_error_m": 0.07643869544599399,
+      "new_error_m": 0.0
+    },
+    "spine3": {
+      "old_error_m": 0.042990689613711795,
+      "new_error_m": 0.0
+    },
+    "neck": {
+      "old_error_m": 0.03949414563422588,
+      "new_error_m": 0.0
+    },
+    "head": {
+      "old_error_m": 0.07785916299807862,
+      "new_error_m": 0.0
+    }
+  },
+  "neutral_old_absolute_head_marker": {
+    "forward_error_degrees": 13.679412049535213,
+    "right_error_degrees": 5.04249225254597,
+    "maximum_degrees": 12.0,
+    "verified": false,
+    "actual_forward_vector": [
+      0.9999999999997745,
+      0.0,
+      6.715443472415422e-07
+    ],
+    "actual_right_vector": [
+      -6.715443472415422e-07,
+      0.0,
+      0.9999999999997745
+    ],
+    "measured_pose_corrected": false,
+    "mouth_landmark_measured": false
+  },
+  "neutral_new_relative_head_marker": {
+    "forward_error_degrees": 0.0,
+    "right_error_degrees": 0.0,
+    "maximum_degrees": 12.0,
+    "verified": true,
+    "actual_forward_vector": [
+      0.9999999999997745,
+      0.0,
+      6.715443472415422e-07
+    ],
+    "actual_right_vector": [
+      -6.715443472415422e-07,
+      0.0,
+      0.9999999999997745
+    ],
+    "measured_pose_corrected": false,
+    "mouth_landmark_measured": false
+  },
+  "old_failed_raw": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exercise_session_v2_motion03\\episode\\actual_pose_measurements.jsonl",
+    "sha256": "a014366c56df61a1cccf567b3ac9d6cce020becebe2b63a8591e8c4b36e7e299",
+    "source_index": 45,
+    "body_target_errors_m": {
+      "left_knee": 0.030405270404571288,
+      "right_knee": 0.016360111925044458,
+      "spine3": 0.0865712279227049,
+      "neck": 0.06909197496283719,
+      "head": 0.06504842410974038,
+      "left_collar": 0.06867097224085472,
+      "right_collar": 0.06484814832412271,
+      "left_shoulder": 0.016223502025354674,
+      "right_shoulder": 0.007993861794441377
+    }
+  },
+  "new_target_reach": {
+    "arm_pairs": 338,
+    "overreach_count": 0,
+    "minimum_upper_bound_margin_m": 0.027953017954940762,
+    "scope": "Scalar reach only; no native FK/jointlimit/visual proof"
+  },
+  "tests": {
+    "new_current_source_tests_passed": 4,
+    "old_suite_repeated": false
+  },
+  "original_hand_targets_timeline_preserved": true,
+  "solver_weights_numeric_gates_unchanged": true,
+  "measured_native_matrices_repaired": false,
+  "new_native_runs": 0,
+  "files": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exercise_session_v2_motion03\\episode\\native_retarget_initial_metadata.json",
+      "sha256": "5ae0a68408c3354d4a2ea8eb3153d2163c3e77511951c7c57dbb7f77f607ca9b"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exercise_session_v2_motion03\\episode\\exercise_motion_samples.json",
+      "sha256": "674b7cb51e0671811176dffe37eea8ba967365547a584d578f4bb1cf19bdb299"
+    },
+    {
+      "path": "src\\household_state_bench\\exercise_session_motion_v4.py",
+      "sha256": "0ba40b8a0c0388f9e44d08985decd0f120fddb1562274bfa9398fa9c772fc71d"
+    },
+    {
+      "path": "tests\\test_exercise_session_motion_v4.py",
+      "sha256": "6df8717fbb863e2dea694edff274719b16a2ce5a2a76a4a19ba45b12a54286ff"
+    }
+  ],
+  "source_scope": {
+    "status": "AUTHOR_V4_COMMAND_MAPPING_ONLY_SOURCE_SCOPE",
+    "V3_source_sha256": "6437ab83ffd6aed415ffb55424a7da6a287b4e804c5081423a95c44bb6d86891",
+    "V4_source_sha256": "0ba40b8a0c0388f9e44d08985decd0f120fddb1562274bfa9398fa9c772fc71d",
+    "copied_method": "_fit_target_bundle",
+    "mapping_replacements": [
+      {
+        "before": "transverse, frame = full_native_transverse_targets(self.anatomy, body, self.work_forward)",
+        "after": "transverse, frame = relative_chest_anatomy_targets(self.anatomy, body, self.work_forward)"
+      },
+      {
+        "before": "head_frame = head_target_frame(body,self.work_forward)",
+        "after": "head_frame = relative_head_marker_frame(self.anatomy,body,self.work_forward)"
+      }
+    ],
+    "all_other_method_text_exact": true,
+    "source_hand_paths_and_timestamps_unchanged": true,
+    "changed_numeric_gates": false,
+    "changed_weights_or_solver": false,
+    "measured_native_pose_modified": false
+  }
+}

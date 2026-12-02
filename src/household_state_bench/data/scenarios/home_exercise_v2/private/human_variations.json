@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "private_only": true,
+  "scenario_id": "home_exercise_v2",
+  "status": "AUTHORED_EXAMPLES_NOT_VALIDATED_HUMAN_PROFILES",
+  "examples": [
+    {
+      "id": "strength_then_yoga",
+      "preference": [
+        "DeadliftSet",
+        "ArmCurl",
+        "GobletSquat",
+        "YogaSequence"
+      ],
+      "water_after_completed_count": 1,
+      "towel_after_completed_count": 2
+    },
+    {
+      "id": "arms_then_lower_body",
+      "preference": [
+        "ArmCurl",
+        "DeadliftSet",
+        "GobletSquat",
+        "YogaSequence"
+      ],
+      "water_after_completed_count": 2,
+      "towel_after_completed_count": 3
+    },
+    {
+      "id": "available_first",
+      "preference": "Currently released reachable supported equipment; measured current distance, then exercise ID tie-break.",
+      "water_after_completed_count": 1,
+      "towel_after_completed_count": 3
+    }
+  ],
+  "between_exercise_rest": "One four-second observed Rest per completed-count boundary1,2,3; not a future-order hint.",
+  "exercise_internal_pause": "A temporary supported weight release and short rest may occur before remaining repetitions. The exercise lease remains active.",
+  "fallback": "Human may physically self-supply or self-clear any unclaimed movable object with the same current native guards as the robot; otherwise choose another enabled work or record actual blocked WAIT.",
+  "reference_allocation_is_not_permanent_role_assignment": true,
+  "future_never_policy_input": true,
+  "heldout_human_generalization": false
+}

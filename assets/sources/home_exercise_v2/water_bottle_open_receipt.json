@@ -1,0 +1,68 @@
+{
+  "id": "water_bottle_open",
+  "kind": "movable_equipment",
+  "mesh": "assets/payloads/home_exercise_v2/objects/water_bottle_open/mesh.glb",
+  "collision_asset": "assets/payloads/home_exercise_v2/objects/water_bottle_open/collision.obj",
+  "object_config": "assets/payloads/home_exercise_v2/objects/water_bottle_open/water_bottle_open.object_config.json",
+  "source_type": "procedural_original",
+  "license": "CC0-1.0",
+  "source_url": null,
+  "mesh_sha256": "92a5677d6a4e7f5b4c94a68458263082acdafd2bb42cfdffbd9bae08e6e089cf",
+  "config_sha256": "410bdf286da43afb9641ae5e8635e42b5a77269097c641f4fbcf337653c8a41d",
+  "collision_sha256": "17672f927fc8fc995908313c50d317da7f33e8227e0cedecef2543c079633aa6",
+  "mesh_bytes": 139668,
+  "bounds_xyz_m": [
+    [
+      -0.0525,
+      0,
+      -0.0525
+    ],
+    [
+      0.0525,
+      0.26,
+      0.0525
+    ]
+  ],
+  "extents_xyz_m": [
+    0.105,
+    0.26,
+    0.105
+  ],
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "up_axis": "Y",
+  "purpose": "Original generic open-mouth sports bottle for a visible sip gesture; no cap mechanism, liquid or hydration physics.",
+  "motion_type_required": "KINEMATIC",
+  "simulation_mass_kg": 0.45,
+  "mass_is_placeholder_not_measured": true,
+  "component_count": 2,
+  "triangle_count": 1920,
+  "native_validated_for_this_scenario": false,
+  "CPU_geometry_finite": true,
+  "landmarks_mesh_m": {
+    "grip_centre": [
+      0,
+      0.12,
+      0
+    ],
+    "long_axis": [
+      0,
+      1,
+      0
+    ],
+    "mouth_centre": [
+      0,
+      0.26,
+      0
+    ],
+    "mouth_outward_normal": [
+      0,
+      1,
+      0
+    ]
+  }
+}

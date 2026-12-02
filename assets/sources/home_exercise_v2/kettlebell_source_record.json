@@ -1,0 +1,45 @@
+{
+  "source_asset_record": {
+    "key": "kettlebell",
+    "label_ko": "손잡이형 12kg 케틀벨",
+    "extents_xyz_m": [
+      0.18493661284446716,
+      0.2619999945163727,
+      0.18493661284446716
+    ],
+    "source_url": "https://tevy.dev/models/kettlebell-12-kg",
+    "license": {
+      "name": "CC0 1.0",
+      "spdx": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "declaration_source_url": "https://tevy.dev/models/kettlebell-12-kg",
+      "declaration_source_sha256": "20fd42d1cb8f8f829cdfc4b03a3fdde763d6d52d6da6ec0de049a47cfdef5f32",
+      "attribution": "tevy",
+      "changes": "Source GLB preserved. Prepared mesh is decoded, reoriented 180deg about X and grounded at Y=0 without resizing; compressed textures replaced by explicitly documented matte charcoal material."
+    },
+    "runtime_material_change": "Plain charcoal RGBA54,55,56,255; metallic .15; original compressed textures preserved separately",
+    "prepared_mesh_sha256": "9cb8624d633f12bb2dec2d54e1b546299e989cf535a2048bbdeb3815f377cfdd",
+    "canonical_orientation": "X180 and grounded at Y=0 after first native QA; second native review pending",
+    "mesh": "objects/kettlebell/mesh.glb",
+    "object_config": "objects/kettlebell/kettlebell.object_config.json",
+    "native_import_verified": true,
+    "native_preview": "native_previews/kettlebell.png"
+  },
+  "source_bundle_manifest_sha256": "c3856ced1b1f95ccfd1481cfc6db95a6869cd6649f9b1e827a3d289760e3ee83",
+  "source_bundle_path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\home_workout_equipment_v1\\bundle\\home_workout_equipment_v1",
+  "copied_files": [
+    {
+      "path": "kettlebell.object_config.json",
+      "sha256": "ccfe3bc5eeebc99edafcb27e5c24e8b33d0c9f2987f9465988fb015a4f0b0525",
+      "bytes": 241
+    },
+    {
+      "path": "mesh.glb",
+      "sha256": "9cb8624d633f12bb2dec2d54e1b546299e989cf535a2048bbdeb3815f377cfdd",
+      "bytes": 72172
+    }
+  ],
+  "source_payload_unmodified": true,
+  "native_task_fit_validated": false,
+  "source_weight_texture_claim": "Not transcribed or used as mass evidence; original template mass is a simulation parameter"
+}

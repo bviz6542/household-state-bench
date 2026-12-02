@@ -1,0 +1,799 @@
+{
+  "schema_version": 3,
+  "scenario_id": "home_exercise_v2",
+  "status": "CPU_LAYOUT_CANDIDATE_NATIVE_COLLISION_REACH_AND_SUPPORT_PENDING",
+  "scene_id": "102817140",
+  "asset_manifest": "assets/home_exercise_v2.json",
+  "source_layout": "benchmark/scenarios/home_exercise_v1/layout_v20.json",
+  "source_actual_floor_evidence": "docs/evidence/exercise_reference_native_r28/initial_floor_binding.json",
+  "world_up": [
+    0,
+    1,
+    0
+  ],
+  "distance_units": "metres",
+  "floor_y_reference": 0.00020003318786621094,
+  "rug_top_y_reference": 0.026180624961853027,
+  "pose_convention": "Object position is desired oriented-mesh AABB bottom-centre on support, never blindly assign native body/COM translation. Resolve actual mesh-to-body transform at native import.",
+  "actor_starts": {
+    "human": {
+      "position": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ],
+      "yaw": 0
+    },
+    "robot": {
+      "position": [
+        -5.5,
+        0.1802000331878662,
+        -4.0
+      ],
+      "yaw": 3.141592653589793
+    }
+  },
+  "fixtures": {
+    "barbell_rack": {
+      "asset_id": "barbell_rack",
+      "pose": {
+        "position": [
+          -6.225,
+          0.00020003318786621094,
+          -4.7
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "support_id": "barbell_plinth",
+      "support_top_world_y_m": 0.14020003318786622,
+      "extent_xz_m": [
+        0.62,
+        2.4
+      ],
+      "front_approach_x": -5.5
+    },
+    "equipment_rack": {
+      "asset_id": "equipment_rack",
+      "pose": {
+        "position": [
+          -6.225,
+          0.00020003318786621094,
+          -2.65
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "support_id": "weight_shelf",
+      "support_top_world_y_m": 0.3002000331878662,
+      "extent_xz_m": [
+        0.56,
+        1.1
+      ],
+      "front_approach_x": -5.5
+    },
+    "refreshment_table": {
+      "asset_id": "refreshment_table",
+      "pose": {
+        "position": [
+          -5.6,
+          0.00020003318786621094,
+          -1.4
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "support_id": "refreshment_top",
+      "support_top_world_y_m": 0.46020003318786623,
+      "extent_xz_m": [
+        0.6,
+        0.55
+      ],
+      "front_approach_x": -4.95
+    },
+    "used_towel_basket": {
+      "asset_id": "used_towel_basket",
+      "pose": {
+        "position": [
+          -6.2,
+          0.00020003318786621094,
+          -1.5
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "support_id": "basket_inside_bottom",
+      "support_top_world_y_m": 0.035200033187866214,
+      "rim_top_world_y_m": 0.40020003318786623,
+      "extent_xz_m": [
+        0.46,
+        0.46
+      ],
+      "front_approach_x": -5.58
+    },
+    "ready_equipment_pad": {
+      "asset_id": "ready_equipment_pad",
+      "pose": {
+        "position": [
+          -4.05,
+          0.00020003318786621094,
+          -0.9
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "support_id": "ready_top",
+      "support_top_world_y_m": 0.5502000331878663,
+      "extent_xz_m": [
+        0.64,
+        1.4
+      ],
+      "front_approach_x": -3.4,
+      "asset_variant": "ready_equipment_bench_v2",
+      "back_approach_x": -4.65,
+      "front_approach_side": "robot east (+X)",
+      "back_approach_side": "human west (-X)"
+    }
+  },
+  "objects": {
+    "barbell": {
+      "initial": {
+        "position": [
+          -6.225,
+          0.14020003318786622,
+          -4.7
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "initial_zone": "barbell_storage",
+      "home": {
+        "position": [
+          -6.225,
+          0.14020003318786622,
+          -4.7
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "home_zone": "barbell_storage",
+      "home_fixture": "barbell_rack",
+      "staging": {
+        "position": [
+          -4.725,
+          0.00020003318786621094,
+          -4.7
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "staging_zone": "deadlift_station",
+      "staging_fixture": "stage_floor",
+      "grip_anchor_mesh_m": [
+        0,
+        0.225,
+        0
+      ]
+    },
+    "dumbbell": {
+      "initial": {
+        "position": [
+          -6.225,
+          0.3002000331878662,
+          -2.95
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "initial_zone": "dumbbell_storage",
+      "home": {
+        "position": [
+          -6.225,
+          0.3002000331878662,
+          -2.95
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "home_zone": "dumbbell_storage",
+      "home_fixture": "equipment_rack",
+      "staging": {
+        "position": [
+          -4.1,
+          0.5502000331878663,
+          -1.35
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "staging_zone": "curl_station",
+      "staging_fixture": "ready_equipment_pad",
+      "grip_anchor_mesh_m": [
+        -7e-05,
+        0.056944,
+        -7e-06
+      ]
+    },
+    "kettlebell": {
+      "initial": {
+        "position": [
+          -6.225,
+          0.3002000331878662,
+          -2.35
+        ],
+        "rotation_xyzw": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "initial_zone": "kettlebell_storage",
+      "home": {
+        "position": [
+          -6.225,
+          0.3002000331878662,
+          -2.35
+        ],
+        "rotation_xyzw": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "home_zone": "kettlebell_storage",
+      "home_fixture": "equipment_rack",
+      "staging": {
+        "position": [
+          -4.1,
+          0.5502000331878663,
+          -0.95
+        ],
+        "rotation_xyzw": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "staging_zone": "squat_station",
+      "staging_fixture": "ready_equipment_pad",
+      "grip_anchor_mesh_m": [
+        0.0,
+        0.03099999451637267,
+        0.0
+      ],
+      "grip_frame_note": "Baked source scene coordinates; actual source/body/native palm mapping pending. The declared X180 object pose restores the raw-accessor upright orientation."
+    },
+    "hand_towel": {
+      "initial": {
+        "position": [
+          -5.78,
+          0.46020003318786623,
+          -1.4
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "initial_zone": "clean_towel_home",
+      "home": {
+        "position": [
+          -6.2,
+          0.035200033187866214,
+          -1.5
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "home_zone": "used_towel_home",
+      "home_fixture": "used_towel_basket",
+      "unused_home": {
+        "position": [
+          -5.78,
+          0.46020003318786623,
+          -1.4
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "unused_home_zone": "clean_towel_home",
+      "initial_fixture": "refreshment_table",
+      "staging": {
+        "position": [
+          -4.1,
+          0.5502000331878663,
+          -0.6
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "staging_zone": "recovery_station",
+      "staging_fixture": "ready_equipment_pad",
+      "grip_anchor_mesh_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "water_bottle": {
+      "initial": {
+        "position": [
+          -5.42,
+          0.46020003318786623,
+          -1.4
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "initial_zone": "bottle_home",
+      "home": {
+        "position": [
+          -5.42,
+          0.46020003318786623,
+          -1.4
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "home_zone": "bottle_home",
+      "home_fixture": "refreshment_table",
+      "staging": {
+        "position": [
+          -4.1,
+          0.5502000331878663,
+          -0.3
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "staging_zone": "recovery_station",
+      "staging_fixture": "ready_equipment_pad",
+      "grip_anchor_mesh_m": [
+        0,
+        0.12,
+        0
+      ],
+      "mouth_mesh_m": [
+        0,
+        0.26,
+        0
+      ]
+    },
+    "yoga_mat": {
+      "initial": {
+        "position": [
+          -4.8,
+          0.026180624961853027,
+          -2.5
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "initial_zone": "yoga_station",
+      "home": {
+        "position": [
+          -4.8,
+          0.026180624961853027,
+          -2.5
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "position_semantics": "desired_mesh_AABB_bottom_centre_not_native_body_origin"
+      },
+      "home_zone": "yoga_station",
+      "home_fixture": "static_rug",
+      "movable": false
+    }
+  },
+  "zones": {
+    "barbell_storage": {
+      "fixture": "barbell_rack",
+      "support_id": "barbell_plinth",
+      "robot": [
+        -5.5,
+        0.1802000331878662,
+        -4.7
+      ],
+      "human": [
+        -5.5,
+        0.1802000331878662,
+        -4.7
+      ]
+    },
+    "dumbbell_storage": {
+      "fixture": "equipment_rack",
+      "support_id": "weight_shelf",
+      "robot": [
+        -5.5,
+        0.1802000331878662,
+        -2.95
+      ],
+      "human": [
+        -5.5,
+        0.1802000331878662,
+        -2.95
+      ]
+    },
+    "kettlebell_storage": {
+      "fixture": "equipment_rack",
+      "support_id": "weight_shelf",
+      "robot": [
+        -5.5,
+        0.1802000331878662,
+        -2.35
+      ],
+      "human": [
+        -5.5,
+        0.1802000331878662,
+        -2.35
+      ]
+    },
+    "clean_towel_home": {
+      "fixture": "refreshment_table",
+      "support_id": "refreshment_top",
+      "robot": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "human": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ]
+    },
+    "bottle_home": {
+      "fixture": "refreshment_table",
+      "support_id": "refreshment_top",
+      "robot": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "human": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ]
+    },
+    "used_towel_home": {
+      "fixture": "used_towel_basket",
+      "support_id": "basket_inside_bottom",
+      "robot": [
+        -5.58,
+        0.1802000331878662,
+        -1.5
+      ],
+      "human": [
+        -5.58,
+        0.1802000331878662,
+        -1.5
+      ]
+    },
+    "deadlift_station": {
+      "fixture": "stage_floor",
+      "support_id": "stage_floor",
+      "robot": [
+        -3.9,
+        0.1802000331878662,
+        -4.7
+      ],
+      "human": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ]
+    },
+    "curl_station": {
+      "fixture": "ready_equipment_pad",
+      "support_id": "ready_top",
+      "robot": [
+        -3.4,
+        0.1802000331878662,
+        -1.35
+      ],
+      "human": [
+        -4.65,
+        0.1802000331878662,
+        -1.35
+      ]
+    },
+    "squat_station": {
+      "fixture": "ready_equipment_pad",
+      "support_id": "ready_top",
+      "robot": [
+        -3.4,
+        0.1802000331878662,
+        -0.95
+      ],
+      "human": [
+        -4.65,
+        0.1802000331878662,
+        -0.95
+      ]
+    },
+    "recovery_station": {
+      "fixture": "ready_equipment_pad",
+      "support_id": "ready_top",
+      "robot": [
+        -3.4,
+        0.1802000331878662,
+        -0.45
+      ],
+      "human": [
+        -4.65,
+        0.1802000331878662,
+        -0.45
+      ]
+    },
+    "yoga_station": {
+      "fixture": "static_rug",
+      "support_id": "mat_surface",
+      "robot": null,
+      "human": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ]
+    }
+  },
+  "human_workstations": {
+    "DeadliftSet": {
+      "position": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ],
+      "yaw": 0
+    },
+    "ArmCurl": {
+      "position": [
+        -4.65,
+        0.1802000331878662,
+        -1.35
+      ],
+      "yaw": 0
+    },
+    "GobletSquat": {
+      "position": [
+        -4.65,
+        0.1802000331878662,
+        -0.95
+      ],
+      "yaw": 0
+    },
+    "Yoga": {
+      "position": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "yaw": 0
+    },
+    "TowelWipe": {
+      "position": [
+        -4.65,
+        0.1802000331878662,
+        -0.6
+      ],
+      "yaw": 0
+    },
+    "DrinkWater": {
+      "position": [
+        -4.65,
+        0.1802000331878662,
+        -0.3
+      ],
+      "yaw": 0
+    },
+    "Rest": {
+      "position": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "yaw": 0
+    }
+  },
+  "use_regions": {
+    "deadlift": {
+      "min_xz": [
+        -5.4,
+        -6.0
+      ],
+      "max_xz": [
+        -4.1,
+        -3.4
+      ]
+    },
+    "mat": {
+      "min_xz": [
+        -5.1,
+        -3.4
+      ],
+      "max_xz": [
+        -4.5,
+        -1.6
+      ]
+    }
+  },
+  "actor_clearance_reference": {
+    "robot_capsule_radius_m": 0.3,
+    "human_capsule_radius_m": 0.22,
+    "front_gap_required": true,
+    "native_full_body_and_routes_unverified": true
+  },
+  "staging_is_not_usage_completion": true,
+  "home_storage_is_not_a_model_private_hint": true,
+  "actors_both_can_transport_and_clear": true,
+  "native_binding": {
+    "fixture_ids": "Resolve actual spawned rigid IDs; never reuse old numeric support IDs.",
+    "floor_refs": "Confirm per-fixture measured floor/rug, all support corners and agent navmesh before approval.",
+    "static_fixture_collision": "Fixtures must be STATIC; basket must retain open top in native collision. A convex closure is unsupported, not silently accepted."
+  },
+  "known_pending": [
+    "Measured house furniture, fixture-foot support and navmesh at the new bench position.",
+    "Actual native V3 full-body pickup/work fit and current same-ID grasp/release.",
+    "Body/capsule, equipment sweep and full2.2m barbell transport clearances.",
+    "All current released object-support bindings and open-basket collision.",
+    "Rendering, three camera framing and uncut full-session execution."
+  ],
+  "execution": {
+    "native_env": 0,
+    "model_calls": 0,
+    "GPU": 0,
+    "seed_reserved": false
+  },
+  "human_pickup_stances": {
+    "dumbbell": {
+      "position": [
+        -4.65,
+        0.1802000331878662,
+        -1.35
+      ],
+      "yaw": 0,
+      "declared_pelvis_drop_m": 0.24,
+      "declared_forward_torso_pitch_degrees": 30,
+      "geometric_arm_bound_only_not_native_IK": true
+    },
+    "kettlebell": {
+      "position": [
+        -4.65,
+        0.1802000331878662,
+        -0.95
+      ],
+      "yaw": 0,
+      "declared_pelvis_drop_m": 0.24,
+      "declared_forward_torso_pitch_degrees": 30,
+      "geometric_arm_bound_only_not_native_IK": true
+    },
+    "hand_towel": {
+      "position": [
+        -4.65,
+        0.1802000331878662,
+        -0.6
+      ],
+      "yaw": 0,
+      "declared_pelvis_drop_m": 0.24,
+      "declared_forward_torso_pitch_degrees": 30,
+      "geometric_arm_bound_only_not_native_IK": true
+    },
+    "water_bottle": {
+      "position": [
+        -4.65,
+        0.1802000331878662,
+        -0.3
+      ],
+      "yaw": 0,
+      "declared_pelvis_drop_m": 0.24,
+      "declared_forward_torso_pitch_degrees": 30,
+      "geometric_arm_bound_only_not_native_IK": true
+    }
+  },
+  "authoring_revision": "READY_BENCH_HEIGHT_AND_SIDE_POSITION_V2",
+  "previous_layout_preserved": "benchmark/scenarios/home_exercise_v2/layout_candidate.json",
+  "bench_design_receipt": "assets/sources/home_exercise_v2/ready_bench_v2_design_receipt.json"
+}

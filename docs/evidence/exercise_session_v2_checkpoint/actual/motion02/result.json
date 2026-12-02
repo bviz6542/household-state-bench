@@ -1,0 +1,16 @@
+{
+  "status": "MOTION_PROFILE_IMPLEMENTATION_OR_NATIVE_ERROR",
+  "seed": 107300001,
+  "pid": 1792646,
+  "plan_sha256": "f4dfdd774d9946f9dff29562d5dcd5ca18fd7981f716636bb1469117c17940ce",
+  "model_calls": 0,
+  "training": false,
+  "Env": 1,
+  "full_task": false,
+  "actual_new_scenario_layout": false,
+  "error": "RuntimeError('Authored exercise sample failed frame 42')",
+  "stop_reason": "MOTION_OR_IMPLEMENTATION_ERROR",
+  "native_tick": 15,
+  "native_seconds": 1.4960000000000002,
+  "environment_closed": true
+}

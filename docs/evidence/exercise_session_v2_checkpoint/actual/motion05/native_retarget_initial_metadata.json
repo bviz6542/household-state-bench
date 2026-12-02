@@ -1,0 +1,368 @@
+{
+  "joint_slices": [
+    {
+      "name": "left_hip",
+      "link_id": 0,
+      "start": 0,
+      "count": 4
+    },
+    {
+      "name": "right_hip",
+      "link_id": 4,
+      "start": 16,
+      "count": 4
+    },
+    {
+      "name": "left_knee",
+      "link_id": 1,
+      "start": 4,
+      "count": 4
+    },
+    {
+      "name": "right_knee",
+      "link_id": 5,
+      "start": 20,
+      "count": 4
+    },
+    {
+      "name": "left_ankle",
+      "link_id": 2,
+      "start": 8,
+      "count": 4
+    },
+    {
+      "name": "right_ankle",
+      "link_id": 6,
+      "start": 24,
+      "count": 4
+    },
+    {
+      "name": "left_foot",
+      "link_id": 3,
+      "start": 12,
+      "count": 4
+    },
+    {
+      "name": "right_foot",
+      "link_id": 7,
+      "start": 28,
+      "count": 4
+    },
+    {
+      "name": "spine1",
+      "link_id": 8,
+      "start": 32,
+      "count": 4
+    },
+    {
+      "name": "spine2",
+      "link_id": 9,
+      "start": 36,
+      "count": 4
+    },
+    {
+      "name": "spine3",
+      "link_id": 10,
+      "start": 40,
+      "count": 4
+    },
+    {
+      "name": "neck",
+      "link_id": 11,
+      "start": 44,
+      "count": 4
+    },
+    {
+      "name": "head",
+      "link_id": 12,
+      "start": 48,
+      "count": 4
+    },
+    {
+      "name": "left_collar",
+      "link_id": 16,
+      "start": 64,
+      "count": 4
+    },
+    {
+      "name": "right_collar",
+      "link_id": 35,
+      "start": 140,
+      "count": 4
+    },
+    {
+      "name": "left_shoulder",
+      "link_id": 17,
+      "start": 68,
+      "count": 4
+    },
+    {
+      "name": "right_shoulder",
+      "link_id": 36,
+      "start": 144,
+      "count": 4
+    },
+    {
+      "name": "left_elbow",
+      "link_id": 18,
+      "start": 72,
+      "count": 4
+    },
+    {
+      "name": "right_elbow",
+      "link_id": 37,
+      "start": 148,
+      "count": 4
+    },
+    {
+      "name": "left_wrist",
+      "link_id": 19,
+      "start": 76,
+      "count": 4
+    },
+    {
+      "name": "right_wrist",
+      "link_id": 38,
+      "start": 152,
+      "count": 4
+    }
+  ],
+  "initial_native_links": {
+    "left_hip": [
+      -4.819212913513184,
+      0.7687644958496094,
+      -4.765084743499756
+    ],
+    "right_hip": [
+      -4.820556163787842,
+      0.7620814442634583,
+      -4.635863780975342
+    ],
+    "left_knee": [
+      -4.867713451385498,
+      0.4084712564945221,
+      -4.795380592346191
+    ],
+    "right_knee": [
+      -4.830245018005371,
+      0.40208375453948975,
+      -4.624946117401123
+    ],
+    "left_ankle": [
+      -4.936619758605957,
+      0.0480828583240509,
+      -4.787520885467529
+    ],
+    "right_ankle": [
+      -4.91288423538208,
+      0.054573506116867065,
+      -4.656167984008789
+    ],
+    "left_foot": [
+      -4.835119724273682,
+      0.020684294402599335,
+      -4.829262733459473
+    ],
+    "right_foot": [
+      -4.824044704437256,
+      0.014115352183580399,
+      -4.609508514404297
+    ],
+    "spine1": [
+      -4.821864128112793,
+      0.9469844698905945,
+      -4.6953606605529785
+    ],
+    "spine2": [
+      -4.804281234741211,
+      1.0625007152557373,
+      -4.701457500457764
+    ],
+    "spine3": [
+      -4.777368068695068,
+      1.102609395980835,
+      -4.694715976715088
+    ],
+    "neck": [
+      -4.7846999168396,
+      1.285332441329956,
+      -4.682831764221191
+    ],
+    "head": [
+      -4.748923301696777,
+      1.4323235750198364,
+      -4.669483184814453
+    ],
+    "left_collar": [
+      -4.773737907409668,
+      1.211208701133728,
+      -4.7375993728637695
+    ],
+    "right_collar": [
+      -4.787307262420654,
+      1.2044564485549927,
+      -4.6415791511535645
+    ],
+    "left_shoulder": [
+      -4.8050031661987305,
+      1.2203242778778076,
+      -4.827267646789551
+    ],
+    "right_shoulder": [
+      -4.823869705200195,
+      1.2004109621047974,
+      -4.547541618347168
+    ],
+    "left_elbow": [
+      -4.8650288581848145,
+      0.956195592880249,
+      -4.848931789398193
+    ],
+    "right_elbow": [
+      -4.8708295822143555,
+      0.9439160823822021,
+      -4.555263519287109
+    ],
+    "left_wrist": [
+      -4.785749912261963,
+      0.7636013031005859,
+      -4.9175262451171875
+    ],
+    "right_wrist": [
+      -4.8177809715271,
+      0.7384064793586731,
+      -4.496344089508057
+    ]
+  },
+  "ee_link_names": [
+    "left_index1",
+    "right_index1"
+  ],
+  "base_offset": [
+    0.0,
+    -0.8999999761581421,
+    0.0
+  ],
+  "source_markers_are_native_rotations": false,
+  "motion_profile": "EXERCISE_SESSION_PARENT_AWARE_NATIVE_TORSO_V5",
+  "fixed_work_forward": [
+    0.9999999999997745,
+    0.0,
+    6.715443472415422e-07
+  ],
+  "transverse_frame_measured_on_native": true,
+  "shoulder_twist_max_degrees": 12.0,
+  "head_facing_max_degrees": 12.0,
+  "mouth_landmark_measured": false,
+  "orientation_marker_calibration": {
+    "spine3": {
+      "raw_initial_world_rotation_rows": [
+        [
+          0.07886596024036407,
+          0.12251400947570801,
+          0.9893283247947693
+        ],
+        [
+          0.03895677626132965,
+          0.99128258228302,
+          -0.1258615255355835
+        ],
+        [
+          -0.996123731136322,
+          0.048467230051755905,
+          0.0734056830406189
+        ]
+      ],
+      "local_axes": {
+        "right": [
+          -0.9961238280562394,
+          0.048467151863149434,
+          0.07340504031971176
+        ],
+        "forward": [
+          0.07886526865318022,
+          0.12251404092739995,
+          0.9893283189782128
+        ]
+      },
+      "intended_initial_world_axes": {
+        "right": [
+          -6.715443472415422e-07,
+          0.0,
+          0.9999999999997745
+        ],
+        "forward": [
+          0.9999999999997745,
+          0.0,
+          6.715443472415422e-07
+        ]
+      },
+      "semantic_face_or_mouth_landmark_measured": false,
+      "measured_pose_corrected": false
+    },
+    "head": {
+      "raw_initial_world_rotation_rows": [
+        [
+          0.5829010009765625,
+          0.1803722381591797,
+          0.7922703623771667
+        ],
+        [
+          0.012098170816898346,
+          0.9730154871940613,
+          -0.23042264580726624
+        ],
+        [
+          -0.8124530911445618,
+          0.143898606300354,
+          0.5649895668029785
+        ]
+      ],
+      "local_axes": {
+        "right": [
+          -0.8124534940678901,
+          0.14389847805903322,
+          0.5649889407656891
+        ],
+        "forward": [
+          0.5829004943752913,
+          0.18037232980436135,
+          0.7922706532231326
+        ]
+      },
+      "intended_initial_world_axes": {
+        "right": [
+          -6.715443472415422e-07,
+          0.0,
+          0.9999999999997745
+        ],
+        "forward": [
+          0.9999999999997745,
+          0.0,
+          6.715443472415422e-07
+        ]
+      },
+      "semantic_face_or_mouth_landmark_measured": false,
+      "measured_pose_corrected": false
+    }
+  },
+  "original_timeline_unchanged": true,
+  "native_motion_validation": "PENDING",
+  "transverse_target_mapping": "FULL_INDIVIDUAL_NATIVE_FORWARD_UP_RIGHT_OFFSETS",
+  "prior_fitter_source_sha256": "b2f20514d0bd2d3a482e01288c4dbdcf2f79f4ec383310ab4841a77dc5b27263",
+  "original_solver_weights_and_all_numeric_gates_unchanged": true,
+  "source_body_mapping": "FIXED_ROOT_SPINE1_ORIGIN_THEN_NATIVE_PARENT_EDGES_RELATIVE_SOURCE_BENDS",
+  "chest_and_head_markers": "TRANSPORT_INITIAL_KNOWN_FACING_BY_SAME_RELATIVE_ANATOMICAL_FRAME",
+  "generic_work_neutral_reproduces_actual_initial_anatomy": true,
+  "native_parent_chain": {
+    "spine1": "pelvis",
+    "spine2": "spine1",
+    "spine3": "spine2",
+    "neck": "spine3",
+    "head": "neck",
+    "left_collar": "spine3",
+    "right_collar": "spine3"
+  },
+  "solver_implementation": "UNCHANGED_NATIVE_SESSION_RETARGET_V4_FIT_TARGET_BUNDLE",
+  "source_elbow_posture": "ACTUAL_NATIVE_UPPER_BONE_WITH_SOURCE_RELATIVE_SHOULDER_ELBOW_BEND_NOT_EXACT_HAND_ENDPOINT_CONSTRUCTION"
+}

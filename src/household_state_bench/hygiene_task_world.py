@@ -19,6 +19,54 @@ from .hygiene_provisional_layout import source_pose, initial_body_pose, parent_o
 from .native_mesh_frames import native_rows, rigid_inverse
 
 PROFILE = 'hygiene_task_geometry_hypothesis_v1'
+CLOCK_PROFILE = 'hygiene_measured_native_intervals_v3'
+CAMERA_PROFILE = 'hygiene_current_head_hand_center_v6'
+
+
+def camera_ray_clear(distance,hits,allowed_ids):
+    if not math.isfinite(float(distance)) or distance<1e-8:return False
+    for hit in hits:
+        ray_distance=float(hit['ray_distance'])
+        if not math.isfinite(ray_distance):raise RuntimeError('Nonfinite actual camera obstruction distance')
+        if ray_distance<distance-.10 and int(hit['object_id']) not in allowed_ids:return False
+    return True
+
+
+def measured_native_interval(before,after,requested):
+    values=[float(before),float(after),float(requested)]
+    if not all(math.isfinite(x) for x in values) or values[2]<=0 or values[1]<=values[0]:
+        raise RuntimeError('Actual native interval must advance by a finite positive amount')
+    return dict(native_before_seconds=values[0],native_after_seconds=values[1],
+        elapsed_native_seconds=values[1]-values[0],requested_seconds=values[2],
+        requested_duration_is_elapsed_proof=False)
+
+
+def measured_frame_timeline(rows,intervals,final_tick):
+    """Uncut control ticks, with each clock difference bound to its actual step."""
+    if type(final_tick) is not int or final_tick<0 or len(rows)!=final_tick+1 or len(intervals)!=final_tick:
+        raise ValueError('All native frames and actual step-clock records required')
+    for index,row in enumerate(rows):
+        now=row['native_time_seconds']
+        if type(now) not in (int,float) or not math.isfinite(now):raise ValueError('Actual finite frame clock required')
+        if row.get('tick')!=index or row.get('frame_index')!=index or row.get('final_hold') is not False:
+            raise ValueError('Missing/duplicate/held native frame')
+        if row.get('capture_time_before')!=now or row.get('capture_time_after')!=now:
+            raise ValueError('Three-view capture changed actual native time')
+        if set(row.get('cameras',{}))!={'bird','human','robot'} or len(row.get('model_images',[]))!=3:
+            raise ValueError('Exactly three current model-camera inputs required')
+        if row.get('same_native_state_three_images') is not True or row.get('model_input_is_viewer_frame') is not False:
+            raise ValueError('Raw current input/viewer separation missing')
+        if len(row.get('input_metadata_sha256',''))!=64 or len(row.get('viewer_png_sha256',''))!=64:
+            raise ValueError('Raw-input and viewer evidence links required')
+        if index:
+            interval=intervals[index-1]
+            actual=measured_native_interval(interval['native_before_seconds'],interval['native_after_seconds'],interval['requested_seconds'])
+            if interval.get('tick')!=index or interval.get('elapsed_native_seconds')!=actual['elapsed_native_seconds'] or abs(interval['native_before_seconds']-rows[index-1]['native_time_seconds'])>1e-6 or abs(interval['native_after_seconds']-now)>1e-6:
+                raise ValueError('Frame clocks differ from the recorded actual native interval')
+    return dict(frames=len(rows),initial_tick=0,final_tick=final_tick,all_ticks_present=True,
+        actual_elapsed_native_seconds=sum(r['elapsed_native_seconds'] for r in intervals),
+        requested_seconds=sum(r['requested_seconds'] for r in intervals),clock_profile=CLOCK_PROFILE,
+        video_presentation_fps=10,native_clock_is_not_frame_index_divided_by_fps=True)
 
 
 def needs_failure_frame(tick,frame_count,frame_rows):
@@ -66,7 +114,11 @@ def approach_offsets(regions):
         if row['parent'] in ('bench_48','table_22'):
             result[key]={'0':[.35,0,.55],'1':[-.35,0,.50]}
         elif key=='used_towel_receiver':
-            result[key]={'0':[.30,0,.40],'1':[-.30,0,.40]}
+            result[key]={'0':[.15,0,.50],'1':[-.15,0,.50]}
+        elif key in ('clean_towel_stage','used_towel_stage','moisturizer_stage'):
+            # The rear side projects into the floor hamper's footprint.
+            # Use the open front, preserving every prop/support destination.
+            result[key]={'0':[0,0,.60],'1':[0,0,.55]}
         else:
             result[key]={'0':[0,0,-.60],'1':[0,0,.50]}
     return result
@@ -85,6 +137,7 @@ class HygieneTaskWorld(HygieneWorld):
         self.repo,self.out=Path(repo).resolve(),Path(out).resolve();self.out.mkdir(parents=True,exist_ok=False)
         self.np,self.mn,self.hs=np,mn,hs;self.plan=plan;self.profile=PROFILE
         self.tick,self.dt,self.events,self.visualizers=0,.1,[],{}
+        self.native_intervals=[];self.native_clock_log=None;self.camera_ray_log=None
         self.items,self.fixtures,self.region,self.frame_bindings,self.frame_diagnostics={},{},{},{},{}
         self.authored_sources={};self.writer=None;self.frame_log=None;self.frame_rows=[];self.frame_count=0
         self.flow=None;self.public_robot_feedback=[];self.component=False
@@ -215,6 +268,23 @@ class HygieneTaskWorld(HygieneWorld):
             self.writer=self.imageio.get_writer(str(self.out/self.video_name),fps=10,codec='libx264',quality=7,macro_block_size=1)
             self.frame_log=(self.out/'frame_metadata.jsonl').open('x',encoding='utf-8')
 
+    def step(self):
+        # Physics can quantize the requested 0.1 seconds (observed 0.096 in
+        # the retained v2 attempt). It is never counted as requested duration.
+        before=float(self.sim.get_world_time());self.sim.step_physics(self.dt)
+        after=float(self.sim.get_world_time())
+        raw=dict(requested_seconds=self.dt,native_before_seconds=before,native_after_seconds=after,tick_attempt=self.tick+1)
+        try:interval=measured_native_interval(before,after,self.dt)
+        except BaseException:
+            try:self.write('native_step_last_attempt.json',raw)
+            except BaseException:pass
+            raise
+        self.tick+=1;interval['tick']=self.tick;self.native_intervals.append(interval)
+        self.write('native_step_last_attempt.json',raw)
+        if self.native_clock_log is None:self.native_clock_log=(self.out/'native_step_clock.jsonl').open('x',encoding='utf-8')
+        self.native_clock_log.write(json.dumps(interval,allow_nan=False)+'\n');self.native_clock_log.flush()
+        return interval['elapsed_native_seconds']
+
     def capture_frame(self,action='WAIT',phase=None):
         from .family_visualization import capture_native_views,compose_frame
         from .hygiene_protocol import export_inputs
@@ -227,16 +297,33 @@ class HygieneTaskWorld(HygieneWorld):
         labels=[dict(key=k,label=k,world_point=list(v.translation)) for k,v in dict(self.fixtures,**self.items).items()]
         labels += [dict(key=k,label=k,world_point=v['anchor'].tolist()) for k,v in self.region.items()]
         labels += [dict(key=k,label=k,world_point=list(self.actor(uid).base_pos)) for uid,k in ((0,'robot'),(1,'human'))]
-        target=self.head_point().tolist() if hasattr(self,'head_link') else (self.np.asarray(self.actor(1).base_pos)+[0,1.3,0]).tolist()
-        views=capture_native_views(self.sim,robot=actor(0),human=actor(1),overhead=overhead,labels=labels,human_work_target=target,visualizers=self.visualizers)
+        from .hygiene_task_visuals import current_head_hand_camera,viewer_views
+        framing=current_head_hand_camera(self.head_point(),[self.actor(1).ee_transform(i).translation for i in (0,1)])
+        target=framing['shared_camera_anchor_world']
+        ray_records=[]
+        def clear(eye,aim,actor_name):
+            delta=self.np.asarray(aim,dtype=float)-self.np.asarray(eye,dtype=float);distance=float(self.np.linalg.norm(delta))
+            own=self.actor(0 if actor_name=='robot' else 1).sim_obj
+            allowed={int(own.object_id)}|{int(x) for x in getattr(own,'link_object_ids',{})}
+            if distance<1e-8:return False
+            hits=self.sim.cast_ray(self.hs.geo.Ray(self.mn.Vector3(eye),self.mn.Vector3(delta/distance))).hits
+            raw=[dict(object_id=int(h.object_id),ray_distance=float(h.ray_distance)) for h in hits]
+            accepted=camera_ray_clear(distance,raw,allowed)
+            ray_records.append(dict(actor=actor_name,eye=list(eye),target=list(aim),ray_length_m=distance,
+                current_actor_allowed_ids=sorted(allowed),hits=raw,clear=accepted))
+            return accepted
+        views=capture_native_views(self.sim,robot=actor(0),human=actor(1),overhead=overhead,labels=labels,human_work_target=target,visualizers=self.visualizers,occlusion_test=clear)
         self.visualizers=views['visualizers']
         if float(self.sim.get_world_time())!=before:raise RuntimeError('Capture changed native time')
+        if self.camera_ray_log is None:self.camera_ray_log=(self.out/'camera_visibility_rays.jsonl').open('x',encoding='utf-8')
+        self.camera_ray_log.write(json.dumps(numeric_json(dict(tick=self.tick,native_time_seconds=before,camera_profile=CAMERA_PROFILE,
+            selected={k:dict(candidate=v.get('candidate'),clear=v.get('clear'),visibility_attempts=v.get('visibility_attempts')) for k,v in views['cameras'].items()},checks=ray_records,human_framing=framing)))+'\n');self.camera_ray_log.flush()
         current=dict(tick=self.tick,native_time_seconds=before,robot_action=action,human_action=phase or 'observed idle',captions=[])
         folder=self.out/'inputs'/('%06d'%self.tick);raw=export_inputs(folder,views,current,condition=self.plan['observation_condition'])
         viewer=copy.deepcopy(current);viewer['captions']=['Authored kinematic care motion; no fluid/skin/oral/force proof.',
             'Observed work ACKs: '+', '.join(sorted(self.flow.completed)) if self.flow else 'INITIALIZATION INCOMPLETE']
-        frame=compose_frame(views,viewer,title='After-work hygiene | '+('SCRIPTED REFERENCE' if self.plan['mode']=='reference' else 'QWEN27B'),font_path=self.font)
-        image=self.out/'frames'/('%06d.png'%self.tick);frame.save(image);self.writer.append_data(self.np.asarray(frame))
+        frame=compose_frame(viewer_views(views),viewer,title='After-work hygiene | '+('SCRIPTED REFERENCE' if self.plan['mode']=='reference' else 'QWEN27B'),font_path=self.font,mode='scripted_reference' if self.plan['mode']=='reference' else 'model_evaluation')
+        image=self.out/'frames'/('%06d.png'%self.tick);frame.save(image,compress_level=1);self.writer.append_data(self.np.asarray(frame))
         row=dict(tick=self.tick,native_time_seconds=before,frame_index=self.frame_count,capture_time_before=before,capture_time_after=before,
             cameras=views['cameras'],model_images=raw['model_images'],input_metadata_sha256=hashlib.sha256((folder/'metadata.json').read_bytes()).hexdigest(),
             prompt_sha256=raw['hashes']['prompt.txt'],viewer_png_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),same_native_state_three_images=True,model_input_is_viewer_frame=False,final_hold=False)
@@ -244,16 +331,18 @@ class HygieneTaskWorld(HygieneWorld):
 
     def close(self):
         errors=[]
-        for name in ('writer','frame_log'):
+        for name in ('writer','frame_log','native_clock_log','camera_ray_log'):
             try:
                 value=getattr(self,name,None)
                 if value is not None:value.close()
             except BaseException as e:errors.append(dict(stage=name,error=repr(e)))
+        try:self.write('native_step_clock.json',dict(clock_profile=CLOCK_PROFILE,intervals=self.native_intervals))
+        except BaseException as e:errors.append(dict(stage='native_step_clock_write',error=repr(e)))
         receipt=super().close();receipt['errors'].extend(errors)
         if self.writer is not None:
             try:
-                from .hygiene_reference_world import validate_frame_timeline,validate_saved_frame_files
-                timeline=validate_frame_timeline(self.frame_rows,self.tick,self.dt)
+                from .hygiene_reference_world import validate_saved_frame_files
+                timeline=measured_frame_timeline(self.frame_rows,self.native_intervals,self.tick)
                 files=validate_saved_frame_files(self.out,self.frame_rows,self.plan['observation_condition'])
                 reader=self.imageio.get_reader(str(self.out/self.video_name))
                 try:decoded=sum(1 for frame in reader)

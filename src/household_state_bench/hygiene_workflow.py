@@ -71,7 +71,7 @@ class HygieneWorkflow:
         require(item in ITEMS, 'Unknown item')
         return MAP[item][3] if item in self.used else MAP[item][2]
 
-    def begin_transport(self, actor, action, item):
+    def check_transport(self, actor, action, item):
         require(actor in self.hands and item in ITEMS, 'Unknown actor/item')
         require(action in ('SUPPLY_ITEM', 'RETURN_ITEM'), 'Unknown transport')
         require(actor not in self.transports and self.hands[actor] is None, 'Actor busy/holding')
@@ -79,6 +79,10 @@ class HygieneWorkflow:
         require(not (action == 'SUPPLY_ITEM' and item == 'face_towel' and item in self.used), 'Used towel cannot become clean supply')
         target = MAP[item][1] if action == 'SUPPLY_ITEM' else self.return_target(item)
         require(self.support[item] != target, 'Already at target; do not invent transport')
+        return target
+
+    def begin_transport(self, actor, action, item):
+        target = self.check_transport(actor, action, item)
         self.claims[item] = actor
         self.transports[actor] = dict(action=action, item=item, target=target)
         self.event('transport_started', actor=actor, item=item, target=target)

@@ -42,7 +42,7 @@ def main():
     world=HygieneTaskWorld.__new__(HygieneTaskWorld);driver=None;error=None;cleanup=None;result=None;started=time.time()
     report=dict(kind='hygiene_task_runtime_v1',mode=p['mode'],case_id=p['case_id'],seed=p['seed'],pid=os.getpid(),
         parent=parent,plan_sha256=args.plan_sha256,status='STARTED',model_calls=0,workflow_commits=0,
-        profile=p['profile'],FRAME_BOUND=False,physical_contact_or_cleanliness_validated=False,full_reference_completed=False,
+        profile=p['profile'],clock_profile=p['clock_profile'],FRAME_BOUND=False,physical_contact_or_cleanliness_validated=False,full_reference_completed=False,
         loaded_sources=modules,external_inputs=external)
     try:
         HygieneTaskWorld.__init__(world,repo,p,p['output'])

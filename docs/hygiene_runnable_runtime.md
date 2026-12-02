@@ -23,6 +23,57 @@ and current-terminal checks remain. A far projection may subsequently fail the
 original reach check. Both reference and Qwen must pin this same new motor
 profile and use a fresh case/root/paired seed, retaining the v1 failed attempt.
 
+Clock successor `hygiene_measured_native_intervals_v3` requests the same 0.1
+physics seconds but counts only the actual finite positive native clock delta.
+The retained v2 attempt advanced 0.096 seconds on its first call; equating the
+request with elapsed time was an implementation error. Each step records both
+clocks and requested/actual durations, and the uncut timeline checks frame times
+against those measured intervals. Eight gesture paths and four work ACK gates
+are unchanged; their actual elapsed spans are recorded independently of the
+requested duration. A video frame remains a 10fps presentation frame, not proof
+that native time advanced exactly 0.1 seconds. Zero/backward/nonfinite native
+progress is rejected. No old source, failed case, video or consumed seed is
+relabelled or retried.
+
+Human-reach successor `hygiene_native_reach_mocap_seed_once_v4` supplies the
+missing authored body pose before the unchanged same-target, 70-iteration
+bounded arm FK. Exactly one pinned native `calculate_reach_pose` for left hand0
+is called per transfer reach. There is no alternative pose/angle/height/seed or
+manual fallback. Original/seed/refined actual EE, shoulder, root, base, feet and
+target values are retained, including failures before restoration. Rigid held
+placement goals determine the seed EE geometrically; their original three-point
+FK objective is unchanged.
+
+All native spherical joints and the measured root offset interpolate through
+the original eight actual reach intervals, keeping the base anchor fixed.
+Before subsequent walking, the same eight-interval motion returns to the pinned
+native stop pose; a low reaching pose is never instantly reset into a gait.
+Original 2.5cm hand/target and visual-foot/floor gates remain. These are authored
+kinematic motions, with force, skin contact, anatomical safety and foot planting
+unvalidated. Both policy arms must pin this same new profile with a fresh case.
+
+Camera profile `hygiene_current_geometry_fixed_candidates_v4` supplies a
+task-local current-native ray callback to the unchanged shared fixed candidate
+selector, using the existing exercise rule. Hits on the current target actor
+are excluded; an intervening current wall/fixture rejects that candidate.
+Selected candidates, all attempts and raw ray checks are recorded. It does not
+change actors/objects, use future state or annotate hidden GT. If every fixed
+candidate is obstructed, the selector's honest blocked-fallback flag remains;
+ray clearance is not a claim that every face/tool pixel is unobstructed.
+
+Reach successor v5 keeps the same one native seed, original target/FK and eight
+full-pose intervals. The retained v4 input stop-pose foot proxies were already
+47.8/74.7mm above the navmesh reference, outside the static work-pose 40mm band;
+the accepted reach endpoint was inside that band. A transition now uses a
+fixed envelope derived once from its exact measured start/end proxy minima:
+the original floor-minus-5mm lower bound and per-side upper
+`max(start_min_y,end_min_y,floor+40mm)`, with the existing 1e-5 numeric readback
+tolerance only at the upper endpoint. No root height, target, pose or IK result
+is corrected. The same rule applies on return to the native walking stop pose.
+Actual WORK gestures retain the original absolute static-foot check. This
+distinguishes an authored transition from static standing and does not assert
+physical foot planting, skin sole contact or correctness of the old stop pose.
+
 Reference mode uses the existing adaptive human and robot heuristic. Qwen mode
 replaces only the robot choice. Both execute actual navigation, bounded FK,
 no-force same-ID native acquisition, measured fixed EE attachment and release
@@ -65,7 +116,7 @@ ROOT main manifest. `control_repository` is the shared checkout. Output is
 exactly fresh `TASK_ROOT/outputs/<case_id>`, never reused.
 
 `hygiene_task_<mode>.mp4` records one frame at native tick zero and every actual
-0.1-second control tick, with no final hold or omitted interval. Raw three-view
+control interval, with no final hold or omitted interval. Raw three-view
 inputs and viewer overlays remain separate. `frame_metadata.jsonl`, model
 responses/token IDs, actual gesture samples, current support measurements and
 workflow events align choices/ACKs to native time. Result becomes

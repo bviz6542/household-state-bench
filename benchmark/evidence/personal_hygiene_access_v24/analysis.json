@@ -1,0 +1,270 @@
+{
+  "status": "SAVED_NEW_V24_EVIDENCE_CONSISTENT",
+  "author_review_not_independent": true,
+  "source_commit": "f7b9548",
+  "plan_sha256": "b3719017acf14f0c52eefa7b994a01614fc29ce095cc3b6796610a7ce69968fb",
+  "scope": "Saved current-input request reconstruction, response/token-ID links, ACK pairing and clock/state arithmetic only; no model/processor/argmax/FK/native/physics rerun",
+  "prefix": {
+    "status": "ACCESS_TRANSFER_HANDOFF_PREFIX_PASS",
+    "tick": 137,
+    "naturally_selected_human_supply": "toothbrush",
+    "robot_native_id": 378,
+    "human_native_id": 377,
+    "first_yield": {
+      "kind": "spatial_clear_ack",
+      "tick": 7,
+      "native_time_seconds": 0.696,
+      "not_model_input": true,
+      "uid": 1,
+      "purpose": "idle_occupant_yield",
+      "start_tick": 0,
+      "end_tick": 7,
+      "native_before": 0.0,
+      "native_after": 0.696,
+      "actual_base": [
+        -10.515589714050293,
+        0.1775885820388794,
+        -7.1950788497924805
+      ],
+      "held": [
+        {
+          "uid": 0,
+          "index": 0,
+          "held_id": null
+        },
+        {
+          "uid": 1,
+          "index": 0,
+          "held_id": null
+        }
+      ],
+      "task_credit": false,
+      "aftercare_flag_changed": false
+    },
+    "full_task": false
+  },
+  "final": {
+    "status": "CURRENT_TERMINAL_VERIFIED",
+    "tick": 3678,
+    "native_seconds": 367.8000000000047,
+    "current_works": [
+      "BrushTeeth",
+      "DryFace",
+      "Moisturize",
+      "WashFace"
+    ],
+    "current_supports": {
+      "toothbrush": true,
+      "toothpaste": true,
+      "rinse_cup": true,
+      "face_cleanser": true,
+      "face_towel": true,
+      "moisturizer": true
+    },
+    "empty_hands": true,
+    "spatial_idle": true,
+    "all_owned_closed": true
+  },
+  "responses": {
+    "total": 64,
+    "valid": 58,
+    "format_rejected": 6,
+    "commands": {
+      "SUPPLY_ITEM toothbrush": 5,
+      "SUPPLY_ITEM toothpaste": 5,
+      "FORMAT_REJECTED": 6,
+      "SUPPLY_ITEM rinse_cup": 4,
+      "WAIT": 30,
+      "SUPPLY_ITEM face_cleanser": 4,
+      "SUPPLY_ITEM face_towel": 7,
+      "SUPPLY_ITEM moisturizer": 3
+    },
+    "feedback_outcomes": {
+      "ACK": 47,
+      "REJECTED": 17
+    },
+    "rejection_reasons": {
+      "Literal output is outside complete static grammar": 6,
+      "Object owned or reserved": 1,
+      "Already at target; do not invent transport": 4,
+      "Used towel cannot become clean supply": 6
+    },
+    "suffix_lengths": {
+      "6": 13,
+      "192": 6,
+      "7": 11,
+      "2": 30,
+      "8": 4
+    },
+    "return_commands": 0
+  },
+  "native": {
+    "work_ACKs": [
+      {
+        "kind": "native_work_commit",
+        "tick": 451,
+        "native_time_seconds": 45.09599999999964,
+        "work": "BrushTeeth"
+      },
+      {
+        "kind": "native_work_commit",
+        "tick": 637,
+        "native_time_seconds": 63.695999999999245,
+        "work": "WashFace"
+      },
+      {
+        "kind": "native_work_commit",
+        "tick": 938,
+        "native_time_seconds": 93.79999999999966,
+        "work": "DryFace"
+      },
+      {
+        "kind": "native_work_commit",
+        "tick": 1332,
+        "native_time_seconds": 133.20000000000059,
+        "work": "Moisturize"
+      }
+    ],
+    "all_same_ID_grasp_release_pairs": 39,
+    "transports": 35,
+    "robot_transports": 17,
+    "human_transports": 18,
+    "robot_deliveries_after_all_four_work_ACKs": 12,
+    "post_work_robot_deliveries": [
+      {
+        "kind": "native_transport_ack",
+        "tick": 1397,
+        "native_time_seconds": 139.69600000000113,
+        "actor": "robot",
+        "item": "toothpaste",
+        "target": "oral_prep_stage",
+        "native_id": 378
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 1484,
+        "native_time_seconds": 148.40000000000188,
+        "actor": "robot",
+        "item": "rinse_cup",
+        "target": "rinse_cup_stage",
+        "native_id": 379
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 1792,
+        "native_time_seconds": 179.2000000000045,
+        "actor": "robot",
+        "item": "toothpaste",
+        "target": "oral_prep_stage",
+        "native_id": 378
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 1907,
+        "native_time_seconds": 190.69600000000548,
+        "actor": "robot",
+        "item": "rinse_cup",
+        "target": "rinse_cup_stage",
+        "native_id": 379
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 2048,
+        "native_time_seconds": 204.8000000000067,
+        "actor": "robot",
+        "item": "face_cleanser",
+        "target": "cleanser_stage",
+        "native_id": 380
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 2441,
+        "native_time_seconds": 244.09600000001004,
+        "actor": "robot",
+        "item": "moisturizer",
+        "target": "moisturizer_stage",
+        "native_id": 382
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 2619,
+        "native_time_seconds": 261.8960000000107,
+        "actor": "robot",
+        "item": "toothpaste",
+        "target": "oral_prep_stage",
+        "native_id": 378
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 2688,
+        "native_time_seconds": 268.8000000000103,
+        "actor": "robot",
+        "item": "rinse_cup",
+        "target": "rinse_cup_stage",
+        "native_id": 379
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 2888,
+        "native_time_seconds": 288.80000000000916,
+        "actor": "robot",
+        "item": "face_cleanser",
+        "target": "cleanser_stage",
+        "native_id": 380
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 3281,
+        "native_time_seconds": 328.09600000000694,
+        "actor": "robot",
+        "item": "moisturizer",
+        "target": "moisturizer_stage",
+        "native_id": 382
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 3420,
+        "native_time_seconds": 342.00000000000614,
+        "actor": "robot",
+        "item": "toothpaste",
+        "target": "oral_prep_stage",
+        "native_id": 378
+      },
+      {
+        "kind": "native_transport_ack",
+        "tick": 3598,
+        "native_time_seconds": 359.8000000000051,
+        "actor": "robot",
+        "item": "face_cleanser",
+        "target": "cleanser_stage",
+        "native_id": 380
+      }
+    ],
+    "space_grants_released": 56,
+    "claims_only_after_grant": 35,
+    "stale_intents_normally_rejected": 2
+  },
+  "budget": {
+    "model_choice_cap": 64,
+    "last_generation_tick": 3611,
+    "last_generation_native_seconds": 361.09600000000506,
+    "last_command": "SUPPLY_ITEM face_towel",
+    "last_feedback": {
+      "action": "SUPPLY_ITEM face_towel",
+      "outcome": "REJECTED",
+      "success": false,
+      "start_tick": 3611,
+      "end_tick": 3611,
+      "detail": "Used towel cannot become clean supply"
+    },
+    "final_native_seconds": 367.8000000000047,
+    "native_seconds_after_last_generation": 6.70399999999961,
+    "interpretation": "After the64th rejected command and its literal wait, no new model generations; the adaptive human finished cleanup under the frozen executor. Final completion is not a model stop decision."
+  },
+  "information_limits": [
+    "Current same-tick views and last8 own action feedback only; no temporal image history or human work-completion ledger is supplied. Human work ACKs in viewer panel are private/viewer-only.",
+    "At selected60s frame the human camera is substantially wall-occluded; at128s human/Spot silhouettes overlap. Bird identity/place labels cluster densely.",
+    "Current appearance alone may not identify whether a previously returned tool has already been used. This is a possible observation/history limitation, not a demonstrated causal explanation.",
+    "One development episode, different executor/seed from H22. No matched efficiency claim; no broad VLM failure rate, force/contact or full13branch readiness claim."
+  ]
+}

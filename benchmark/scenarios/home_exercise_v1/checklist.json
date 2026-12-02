@@ -2,8 +2,8 @@
   "schema_version": 1,
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "home_exercise_v1",
-  "task_version": "1.0-draft",
-  "stage": "CPU_CONTRACT_TESTED",
+  "task_version": "1.1-draft-native-anatomy",
+  "stage": "NATIVE_REFERENCE_VALIDATED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -23,46 +23,52 @@
   "checks": [
     {
       "id": "believable_goal_and_exact_current_terminal_state",
-      "status": "PENDING",
+      "status": "PASS",
       "evidence": [
-        "definition.json"
+        "definition.json",
+        "docs/evidence/exercise_reference_native_r28/scope.json"
       ],
-      "note": "Describe intended household outcome, object-to-goal mapping and explicit semantic abstractions. Authored declaration only; not yet a tested implementation or native PASS."
+      "note": "PASS for the stated three human works and actual current tidy state; one scripted schedule."
     },
     {
       "id": "logical_object_template_and_file_inventory",
-      "status": "PENDING",
+      "status": "PASS",
       "evidence": [
-        "assets/home_exercise_v1.json"
+        "assets/home_exercise_v1.json",
+        "docs/evidence/exercise_reference_native_r28/scope.json"
       ],
-      "note": "Count logical instances, unique templates and supporting files separately. Authored declaration only; not yet a tested implementation or native PASS."
+      "note": "Four logical objects, four meshes, three movable props and a pre-laid fixed mat; original manifest retained."
     },
     {
       "id": "asset_source_license_original_and_prepared_hashes",
-      "status": "PENDING",
+      "status": "PASS",
       "evidence": [
-        "assets/home_exercise_v1.json"
+        "assets/home_exercise_v1.json",
+        "docs/evidence/exercise_reference_native_r28/scope.json"
       ],
-      "note": "Preserve originals, attribution and preparation modifications. Existing copied mesh/config bytes are verified; motion-data public-release terms remain separately declared internal, and native fit is unvalidated."
+      "note": "Source/license/hash records retained. Motion remains project-authored internal provenance; no new public-motion license is inferred."
     },
     {
       "id": "native_scale_orientation_collision_and_support",
-      "status": "BLOCKED",
+      "status": "PASS",
       "evidence": [
         "docs/evidence/three_task_source_v1/origin_result.json",
         "docs/evidence/three_task_source_v1/origin_template_frame_diagnostics.json",
         "docs/evidence/exercise_origin_v2/result.json",
         "docs/evidence/exercise_origin_v2/actual_independent_consistency_v1.json",
         "docs/evidence/exercise_origin_v3/result.json",
-        "docs/evidence/exercise_origin_v3/actual_independent_consistency_v1.json"
+        "docs/evidence/exercise_origin_v3/actual_independent_consistency_v1.json",
+        "docs/evidence/exercise_reference_native_r28/scope.json"
       ],
-      "note": "Three distinct consumed native diagnostics preserved. Latest collected native15nodes and32range endpoints, then missing Range3D.is_empty stopped before candidates. Point bounds remain unresolved, no structural/geometry impossibility claim. Remaining3templates NOT_ATTEMPTED, FRAME_BOUND/anchor readiness false."
+      "note": "Task-owned operational native bounds, retained 2.2m bar and actual released-support checks passed. Not FRAME_BOUND, force or general semantic-anchor certification."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Include seated human work pose, staged/finished prop reach and robot transport clearances."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/exercise_reference_native_r28/scope.json"
+      ],
+      "note": "All five robot transports and the primary human work poses passed on layout_v20; other paths/variants untested."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
@@ -71,46 +77,57 @@
         "definition.json",
         "private/human_variations.json"
       ],
-      "note": "Define meaningful work, private priority variation and conditional observed waiting; avoid hidden-next-item deadlock. Authored declaration only; not yet a tested implementation or native PASS."
+      "note": "Primary block_first path passed; other two private variants and human self-supply remain NOT_ATTEMPTED."
     },
     {
       "id": "exclusive_ownership_and_ack_gated_transitions",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Named actor, claim/grasp/release, native evidence and failure/block semantics; no teleport or hidden swaps."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/exercise_reference_native_r28/scope.json"
+      ],
+      "note": "Actual same-ID grasp/release, exclusive claims, active work and terminal empty-hand checks passed."
     },
     {
       "id": "explicit_work_commit_and_membership_semantics",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Timers or visibility changes alone never complete work; distinguish semantic contents from simulated interiors."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/exercise_reference_native_r28/scope.json"
+      ],
+      "note": "169 applied bar samples/one aggregate set ACK plus actual block and towel motion/support/grasp-release evidence; not timer-only work."
     },
     {
       "id": "exact_three_same_tick_camera_inputs",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Freeze bird/human/robot camera definitions, visibility and object readability."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/exercise_reference_native_r28/scope.json"
+      ],
+      "note": "564 consecutive current states, three raw views each and seven input triplets; selected frames inspected. Tracking views remain external; furniture/ID occlusion limits recorded."
     },
     {
       "id": "public_goal_static_actions_and_private_future_boundary",
-      "status": "PENDING",
+      "status": "PASS",
       "evidence": [
         "inference_protocol.json",
-        "private/helpfulness_rules.json"
+        "private/helpfulness_rules.json",
+        "docs/evidence/exercise_reference_native_r28/scope.json"
       ],
-      "note": "No future plan, selected policy, oracle readiness/progress or evaluator answers in model inputs/captions. Authored declaration only; not yet a tested implementation or native PASS."
+      "note": "Seven saved prompts/static full grammar/identity captions checked without private human future or viewer panel. No model request was sent."
     },
     {
       "id": "raw_input_demo_overlay_and_caption_provenance",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Separate factual assistance and privileged diagnostics; save presentation overlays separately from raw model inputs."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/exercise_reference_native_r28/scope.json"
+      ],
+      "note": "All raw camera images and separate viewer-only MP4 retained with hashes; projected IDs do not independently establish visibility."
     },
     {
       "id": "actual_action_wait_log_and_reproducibility_freeze",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Separate intentions from execution; freeze assets/layout/source/seed/private policy/timings/cameras and link actual process exit."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/exercise_reference_native_r28/scope.json"
+      ],
+      "note": "Exact seed, plan, source/layout/asset bindings, all events and closed owned PID retained. No rerun or exact restore claim."
     },
     {
       "id": "pure_contract_tests",
@@ -122,22 +139,43 @@
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "No exercise work/transport/reference/video has run. The origin diagnostic is not a task rollout."
+      "status": "PASS",
+      "evidence": [
+        "docs/evidence/exercise_reference_native_r28/scope.json"
+      ],
+      "note": "R28 full reference, terminal current state, CRC/all manifest SHA, 564-frame CPU decode and selected visual QA passed under ROOT author review, not independent peer audit."
     },
     {
       "id": "model_evaluation_protocol_and_results",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Separate reference from model results; do not claim training, reward learning or held-out generalization without evidence."
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/evidence/exercise_qwen_pilot_v2/analysis_summary.json"
+      ],
+      "note": "Actual27B17responses/one towel supply observed, then human source reach runtime interruption. No task score; see repair-v3 CPU-only proposal."
+    },
+    {
+      "id": "legal_human_self_supply_source_pickup",
+      "status": "FAIL",
+      "evidence": [
+        "docs/evidence/exercise_source_face_v3/ROOT_closed_probe_analysis.json"
+      ],
+      "note": "Separate one-shot face-source probe stops before grasp with EE0 .1000636m > unchanged .065m; feet/sole PASS. R28 primary reference stays passed; no generic/native model readiness."
     }
   ],
-  "latest_native_prerequisite_attempt": {
+  "historical_native_prerequisite_attempt": {
     "seed": 104700002,
     "status": "UNSUPPORTED_FRAME_BINDING",
     "native_ready": false,
     "model_calls": 0,
     "reference_video_complete": false
-  }
+  },
+  "latest_native_reference": {
+    "seed": 107100023,
+    "status": "FULL_CURRENT_TERMINAL_PASS_ROOT_REVIEWED",
+    "native_ready": true,
+    "model_calls": 0,
+    "reference_video_complete": true,
+    "evidence": "docs/evidence/exercise_reference_native_r28/scope.json"
+  },
+  "primary_scripted_reference_ready": true
 }

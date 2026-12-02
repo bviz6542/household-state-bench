@@ -1,0 +1,31 @@
+{
+  "status": "OWNED_NATIVE_EXIT",
+  "pid": 1629601,
+  "plan_sha256": "41e68e304a6cb88c483878c5191caa7165ce95364e15a6f5ce6ec4191423dd34",
+  "native_returncode": 0,
+  "native_result": {
+    "status": "MODEL_BUDGET_INCOMPLETE",
+    "seed": 107200006,
+    "pid": 1629828,
+    "plan_sha256": "41e68e304a6cb88c483878c5191caa7165ce95364e15a6f5ce6ec4191423dd34",
+    "model_calls": 48,
+    "Env": 1,
+    "training": false,
+    "repair_condition": "source_low_reach_rigid_heading_v6",
+    "full_task": false,
+    "stop_reason": "MODEL_CHOICE_BUDGET",
+    "native_current_terminal_pass": false,
+    "actual_control_ticks": 557,
+    "native_seconds": 55.695999999999415,
+    "model_runs": 1,
+    "output_repaired": false,
+    "hardmask": false,
+    "reference_run": false,
+    "media_post_decode_review": "PENDING",
+    "native_tick": 557,
+    "environment_closed": true
+  },
+  "native_pid_absent": true,
+  "server_pid_absent": true,
+  "closed_unix": 1796205072.7421641
+}

@@ -91,7 +91,8 @@ class ExerciseRecorderV2:
             raw[name] = {'path': path.relative_to(w.out).as_posix(), 'sha256': sha(path)}
         # Generic composition only; task-specific human action is observed, no next-task hint.
         frame = compose_frame(views, current, demo_progress={'both_hands_free': w.hands_empty()},
-            font_path=w.font, title='HOME EXERCISE | '+getattr(w,'execution_mode','reference').upper())
+            font_path=w.font, title='HOME EXERCISE | '+getattr(w,'execution_mode','reference').upper(),
+            mode='model_evaluation' if getattr(w,'execution_mode','reference')=='qwen' else 'scripted_reference')
         self.writer.append_data(w.np.asarray(frame))
         row = {'frame_index': self.count, 'control_tick': w.tick, 'native_time_seconds': time,
                'final_hold': bool(final_hold), 'raw_views': raw, 'cameras': views['cameras'],

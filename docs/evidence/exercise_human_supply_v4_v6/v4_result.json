@@ -1,0 +1,16 @@
+{
+  "status": "INFRASTRUCTURE_OR_IMPLEMENTATION_ERROR",
+  "seed": 107200003,
+  "pid": 1602881,
+  "plan_sha256": "4a6d1ca206db47fd4cfbc9d4427f1dc79c15122c4dc4d1bfac6677d25c5e4599",
+  "model_calls": 0,
+  "Env": 1,
+  "training": false,
+  "repair_condition": "source_low_reach_v4",
+  "full_task": false,
+  "error": "RuntimeError('Render-floor convention changed navmesh base')",
+  "stop_reason": "RUNTIME_ERROR",
+  "native_tick": 338,
+  "native_seconds": 33.79999999999988,
+  "environment_closed": true
+}

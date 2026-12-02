@@ -35,7 +35,7 @@ class ExerciseV2Boundaries(unittest.TestCase):
         layout=json.loads((ROOT/'benchmark/scenarios/home_exercise_v1/layout_candidate_v2.json').read_text(encoding='utf-8'))
         world=ExerciseWorldV2.__new__(ExerciseWorldV2);world.layout=copy.deepcopy(layout)
         world.mn=SimpleNamespace(Vector3=lambda *args:list(args[0]) if len(args)==1 else list(args))
-        world.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda origin,direction:(origin,direction)))
+        world.hs=SimpleNamespace(stage_id=-1,geo=SimpleNamespace(Ray=lambda origin,direction:(origin,direction)))
         world.actor=lambda uid:SimpleNamespace(sim_obj=SimpleNamespace(object_id=uid+100,link_object_ids={}))
         calls=[];records=[]
         world.write=lambda name,value:records.append(copy.deepcopy(value))
@@ -48,6 +48,29 @@ class ExerciseV2Boundaries(unittest.TestCase):
         with self.assertRaises(RuntimeError):world.bind_declared_floor_once()
         self.assertEqual(len(calls),1);self.assertEqual(records[-1]['status'],'PARTIAL')
         self.assertEqual(records[-1]['zones']['lift_zone']['actual_point'][1],.30)
+    def test_native_navmesh_xz_and_human_measured_support_height_are_distinct(self):
+        import numpy as np
+        import uuid
+        folder=ROOT/'build'/('route_height_'+uuid.uuid4().hex);folder.mkdir(parents=True)
+        try:
+            snapped=np.array([-5.2,.1776,-2.65]);start=np.array([-5.2,.18,-3.8])
+            def find(path):
+                path.points=[start.copy(),snapped.copy()];path.geodesic_distance=1.15;return True
+            world=SimpleNamespace(np=np,tick=0,out=folder,robot_navmesh_floor_delta=.1774,
+                actor=lambda uid:SimpleNamespace(base_pos=start.copy()),
+                mn=SimpleNamespace(Vector3=lambda v:np.asarray(v,dtype=float)),
+                hs=SimpleNamespace(ShortestPath=SimpleNamespace),
+                sim=SimpleNamespace(pathfinder=SimpleNamespace(snap_point=lambda target:snapped.copy(),find_path=find)))
+            trial=ExerciseReferenceV2.__new__(ExerciseReferenceV2);trial.w=world;trial.route_rows=[]
+            trial.flow=SimpleNamespace(private_audit=lambda:dict(departed=True))
+            human=trial.route(1,[-5.2,.2062,-2.65]);robot=trial.route(0,[-5.2,.2062,-2.65])
+            self.assertEqual(human[-1].tolist(),[-5.2,.2062,-2.65])
+            self.assertEqual(robot[-1].tolist(),snapped.tolist())
+            self.assertEqual(trial.route_rows[0]['points'][-1],snapped.tolist())
+        finally:
+            for file in folder.iterdir():file.unlink()
+            folder.rmdir()
+
     def test_qwen_wait_never_falls_back_to_private_reference_action(self):
         reference=ExerciseReferenceV2.__new__(ExerciseReferenceV2)
         reference.w=SimpleNamespace(tick=2)

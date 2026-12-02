@@ -1,0 +1,150 @@
+{
+  "status": "MEASURED_INITIAL_FLOOR_ONLY",
+  "zones": {
+    "lift_zone": {
+      "declared_point": [
+        -3.9,
+        0.18,
+        -4.7
+      ],
+      "ray_origin": [
+        -3.9000000953674316,
+        1.0,
+        -4.699999809265137
+      ],
+      "expected_kind": "stage_floor",
+      "expected_stage_id": 0,
+      "actual_id": 0,
+      "actual_point": [
+        -3.8999998569488525,
+        0.00020003318786621094,
+        -4.699999809265137
+      ],
+      "identity_verified": true
+    },
+    "next_station": {
+      "declared_point": [
+        -4.05,
+        0.18,
+        -2.4
+      ],
+      "ray_origin": [
+        -4.050000190734863,
+        1.0,
+        -2.4000000953674316
+      ],
+      "expected_kind": "stage_or_exact_source_pinned_static_rug",
+      "expected_stage_id": 0,
+      "actual_id": 92,
+      "actual_point": [
+        -4.050000190734863,
+        0.026180624961853027,
+        -2.4000000953674316
+      ],
+      "floor_cover": {
+        "expected_template": "6612b8bbaa15f88ff679932eb9b370d843831c75",
+        "actual_native_id": 92,
+        "actual_handle": "6612b8bbaa15f88ff679932eb9b370d843831c75_:0000",
+        "actual_motion_type": "MotionType.STATIC",
+        "exact_source_provenance": {
+          "scene_instance": {
+            "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/scenes-partnr-filtered/102817140.scene_instance.json",
+            "sha256": "a4933b2f8873bfbcd73b5b57f42154e0ee722042ada63bd01a8dcdb2cfed93ed"
+          },
+          "object_config": {
+            "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/objects/6/6612b8bbaa15f88ff679932eb9b370d843831c75.object_config.json",
+            "sha256": "2a0ed9836b74d4fed5bc8eb3da892e6258836ccf098a53723530a250570638cc"
+          },
+          "metadata": {
+            "path": "/home/users/junwoojung/hri-proactive-poc-20261126/third_party/partnr-planner/data/versioned_data/hssd-partnr-ci/metadata/fpmodels-with-decomposed.csv",
+            "sha256": "3686aac1c1219a502a446fbd6aa64bb5cf9a8830732e79fbd9db4b2c83ce0bf7"
+          }
+        }
+      },
+      "identity_verified": true
+    },
+    "equipment_storage": {
+      "declared_point": [
+        -5.9,
+        0.18,
+        -4.0
+      ],
+      "ray_origin": [
+        -5.900000095367432,
+        1.0,
+        -4.0
+      ],
+      "expected_kind": "stage_floor",
+      "expected_stage_id": 0,
+      "actual_id": 0,
+      "actual_point": [
+        -5.900000095367432,
+        0.00020003318786621094,
+        -4.0
+      ],
+      "identity_verified": true
+    },
+    "linen_home": {
+      "declared_point": [
+        -5.9,
+        0.18,
+        -2.9
+      ],
+      "ray_origin": [
+        -5.900000095367432,
+        1.0,
+        -2.9000000953674316
+      ],
+      "expected_kind": "stage_floor",
+      "expected_stage_id": 0,
+      "actual_id": 0,
+      "actual_point": [
+        -5.900000095367432,
+        0.00020003318786621094,
+        -2.8999998569488525
+      ],
+      "identity_verified": true
+    },
+    "used_towel_home": {
+      "declared_point": [
+        -5.9,
+        0.18,
+        -2.9
+      ],
+      "ray_origin": [
+        -5.900000095367432,
+        1.0,
+        -2.9000000953674316
+      ],
+      "expected_kind": "stage_floor",
+      "expected_stage_id": 0,
+      "actual_id": 0,
+      "actual_point": [
+        -5.900000095367432,
+        0.00020003318786621094,
+        -2.8999998569488525
+      ],
+      "identity_verified": true
+    }
+  },
+  "lift_plane_floor_y": 0.00020003318786621094,
+  "per_zone_floor_y": {
+    "lift_zone": 0.00020003318786621094,
+    "next_station": 0.026180624961853027,
+    "equipment_storage": 0.00020003318786621094,
+    "linen_home": 0.00020003318786621094,
+    "used_towel_home": 0.00020003318786621094
+  },
+  "per_zone_initial_translation_y": {
+    "lift_zone": 0.00020003318786621094,
+    "next_station": 0.026180624961853027,
+    "equipment_storage": 0.00020003318786621094,
+    "linen_home": 0.00020003318786621094,
+    "used_towel_home": 0.00020003318786621094
+  },
+  "initial_authored_lift_plane_translation_y": 0.00020003318786621094,
+  "floor_support_profile": "exercise_exact_rug_per_zone_floor_v4",
+  "actual_support_or_route_success": false,
+  "FRAME_BOUND": false,
+  "semantic_grip": false
+}

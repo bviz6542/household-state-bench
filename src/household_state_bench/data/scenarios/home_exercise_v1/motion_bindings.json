@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scenario_id": "home_exercise_v1",
-  "status": "RESOURCES_INCLUDED_NATIVE_RETARGET_PENDING",
+  "status": "NATIVE_PRIMARY_REFERENCE_VALIDATED",
   "barbell": {
     "path": "assets/payloads/home_exercise_v1/motions/barbell_deadlift_positions.npz",
     "sha256": "e33ff74a85830b93988446937391e1fc4edddd1e2c82f63efada82736ef722e3",
@@ -18,7 +18,7 @@
       "forward": "+X",
       "bar_shaft": "+/-Z"
     },
-    "native_retargeting_validated": false,
+    "native_retargeting_validated": true,
     "original_data_regenerated_or_numerically_reaudited": false,
     "native_control_sampling_proposal": {
       "hz": 10,
@@ -37,8 +37,8 @@
     ],
     "native_frame_and_COM_mapping": null,
     "actual_joint_link_and_hand_anchors": null,
-    "actual_hand_foot_pose_deviations": null,
-    "actual_grasp_release_and_departure_evidence": null,
+    "actual_hand_foot_pose_deviations": "External archive: episode/exercise_motion_samples.json; 169 accepted samples under the declared V18 gates.",
+    "actual_grasp_release_and_departure_evidence": "docs/evidence/exercise_reference_native_r28/actual_events.json",
     "required_native_gates": [
       "unchanged2.2m template import/frame",
       "actual rig link lengths and hand/palm anchors",
@@ -46,17 +46,19 @@
       "floor pauses remain held",
       "explicit release plus actual departure",
       "released barbell swept transport clearance"
-    ]
+    ],
+    "body_target_mapping": "Adjacent native pelvis→spine3→neck→head lengths along the original authored segment directions",
+    "torso_fidelity_scope": "45degree hip-to-head direction guard; absolute torso marker residuals recorded separately. This task checks exercise behavior, not captured-motion reproduction."
   },
   "other_work": {
     "BlockStretch": {
       "type": "NEW_AUTHORED_KINEMATIC_GESTURE",
-      "status": "NATIVE_UNVALIDATED",
+      "status": "NATIVE_PRIMARY_REFERENCE_VALIDATED",
       "actual_movement_and_supported_tool_required": true
     },
     "TowelWipe": {
       "type": "NEW_AUTHORED_KINEMATIC_GESTURE",
-      "status": "NATIVE_UNVALIDATED",
+      "status": "NATIVE_PRIMARY_REFERENCE_VALIDATED",
       "same_ID_grasp_face_path_release_required": true
     },
     "walking": {
@@ -65,6 +67,9 @@
       "resource_note": "Use the exact verified Pro inventory; do not rely on this prose as a file binding."
     }
   },
-  "native_exercise_executed": false,
-  "retargeting_validated": false
+  "native_exercise_executed": true,
+  "retargeting_validated": true,
+  "native_acceptance_contract": "definition.json:motion_acceptance_contract",
+  "native_validation_scope": "R28 primary block_first authored kinematic task contract; not mocap accuracy, biomechanics or all variants.",
+  "native_reference_evidence": "docs/evidence/exercise_reference_native_r28/scope.json"
 }

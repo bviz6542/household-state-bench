@@ -1,0 +1,322 @@
+{
+  "schema_version": 2,
+  "scene_id": "102817140",
+  "scene_transform_rows": [
+    [
+      1,
+      0,
+      0,
+      -4.8
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      -4.7
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "floor_y": 0,
+  "actor_starts": {
+    "human": {
+      "position": [
+        -4.8,
+        0.18,
+        -4.7
+      ],
+      "yaw": 0
+    },
+    "robot": {
+      "position": [
+        -5.9,
+        0.18,
+        -4.0
+      ],
+      "yaw": 3.141592653589793
+    }
+  },
+  "human_lift": {
+    "position": [
+      -4.8,
+      0.18,
+      -4.7
+    ],
+    "yaw": 0
+  },
+  "human_next": {
+    "position": [
+      -5.2,
+      0.18,
+      -2.65
+    ],
+    "yaw": 0
+  },
+  "robot_approaches": {
+    "lift_zone": [
+      -3.9,
+      0.18,
+      -4.7
+    ],
+    "next_station": [
+      -4.2,
+      0.18,
+      -2.3
+    ],
+    "equipment_storage": [
+      -5.9,
+      0.18,
+      -4.0
+    ],
+    "linen_home": [
+      -5.9,
+      0.18,
+      -2.9
+    ],
+    "used_towel_home": [
+      -5.9,
+      0.18,
+      -2.9
+    ]
+  },
+  "object_initials": {
+    "barbell": {
+      "position": [
+        -4.725,
+        0,
+        -4.7
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "yoga_block": {
+      "position": [
+        -6.225,
+        0,
+        -3.35
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "hand_towel": {
+      "position": [
+        -5.6,
+        0,
+        -2.2
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "yoga_mat": {
+      "position": [
+        -4.8,
+        0,
+        -2.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "destinations": {
+    "next_station": {
+      "yoga_block": {
+        "position": [
+          -4.8,
+          0.006,
+          -2.8
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "hand_towel": {
+        "position": [
+          -4.8,
+          0.006,
+          -1.8
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "equipment_storage": {
+      "barbell": {
+        "position": [
+          -6.225,
+          0,
+          -4.7
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "yoga_block": {
+        "position": [
+          -6.225,
+          0,
+          -3.35
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "linen_home": {
+      "hand_towel": {
+        "position": [
+          -5.6,
+          0,
+          -2.2
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "used_towel_home": {
+      "hand_towel": {
+        "position": [
+          -5.6,
+          0.0,
+          -2.7
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "lift_region_xz": {
+    "min": [
+      -5.4,
+      -6.0
+    ],
+    "max": [
+      -4.1,
+      -3.4
+    ]
+  },
+  "overhead": {
+    "eye": [
+      -4.9,
+      8,
+      -4.2
+    ],
+    "target": [
+      -4.9,
+      0.6,
+      -4.4
+    ]
+  },
+  "grip_anchors_mesh": {
+    "barbell": [
+      0,
+      0.225,
+      0
+    ],
+    "yoga_block": [
+      0,
+      0.0375,
+      0
+    ],
+    "hand_towel": [
+      0,
+      0.025,
+      0
+    ]
+  },
+  "support_ids": {
+    "lift_zone": [
+      -1
+    ],
+    "next_station": [
+      -1
+    ],
+    "equipment_storage": [
+      -1
+    ],
+    "linen_home": [
+      -1
+    ],
+    "used_towel_home": [
+      -1
+    ]
+  },
+  "robot_safety_waypoint": [
+    -5.9,
+    0.18,
+    -2.9
+  ],
+  "floor_measurement_points": {
+    "lift_zone": [
+      -3.9,
+      0.18,
+      -4.7
+    ],
+    "next_station": [
+      -4.05,
+      0.18,
+      -2.4
+    ],
+    "equipment_storage": [
+      -5.9,
+      0.18,
+      -4.0
+    ],
+    "linen_home": [
+      -5.9,
+      0.18,
+      -2.9
+    ],
+    "used_towel_home": [
+      -5.9,
+      0.18,
+      -2.9
+    ]
+  }
+}

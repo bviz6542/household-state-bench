@@ -1,0 +1,75 @@
+{
+  "stage": "NATIVE_REFERENCE_VALIDATED",
+  "authority": "ROOT_AUTHOR_REVIEW_NOT_INDEPENDENT_PEER_REVIEW",
+  "scenario": "home_exercise_v1",
+  "run": "R28",
+  "seed": 107100023,
+  "owned_pid": 834142,
+  "owned_pid_absent": true,
+  "environment_closed": true,
+  "full_reference": true,
+  "native_current_terminal_pass": true,
+  "private_policy": "block_first",
+  "validated_robot_schedule": "Two supplies then bar/block/used-towel returns",
+  "native_tick": 563,
+  "native_seconds": 56.2959999999994,
+  "frames": 564,
+  "fps": 10,
+  "source_commit_before_evidence_promotion": "fab665c",
+  "archive": {
+    "filename": "full_reference_r28_v1.zip",
+    "bytes": 873082685,
+    "files": 1837,
+    "sha256": "0eda1656a386c8acd5fbea60b12c80dbddbd7b6c42a4ebbffd8a4aece6a84a70",
+    "local_path": "artifacts/exercise_r28/full_reference_r28_v1.zip"
+  },
+  "video": {
+    "filename": "exercise_reference.mp4",
+    "bytes": 17854119,
+    "sha256": "f7cab7485dab1941224f3d055f76ceaf60cdae8a77e523983c5584baf0b9af27",
+    "local_path": "artifacts/exercise_r28/episode/exercise_reference.mp4"
+  },
+  "input_examples": 7,
+  "all_raw_same_tick_camera_images": 1692,
+  "checks": {
+    "CRC_all_manifest_SHA": "PASS",
+    "full_CPU_decode": "PASS",
+    "current_terminal": "PASS",
+    "selected_encoded_frame_visual_review": "PASS",
+    "independent_peer_review": "NOT_PERFORMED"
+  },
+  "NOT_ATTEMPTED": [
+    "towel_first native variant",
+    "available_first native variant",
+    "human self-supply native path",
+    "Qwen27B exercise evaluation"
+  ],
+  "model_execution_ready": false,
+  "model_readiness_reason": "Unify future Qwen current-human camera rule with this validated reference before a separate model plan.",
+  "training": false,
+  "model_calls": 0,
+  "immutable_runtime_status": "SCRIPTED_EXERCISE_REFERENCE_OBSERVED_REQUIRES_INDEPENDENT_AUDIT",
+  "promotion_note": "Post-run ROOT evidence/metadata promotion only. Raw result retains its original pending-audit fields.",
+  "asset_manifest_unchanged_sha256": "fdf0da2653593e85ca236717ebbf8cbdccb8b541f3c5dac051187e95dffecb57",
+  "limitations": [
+    "Eight selected encoded frames inspected, not manual inspection of every video frame",
+    "Furniture partly occludes the lower body at later towel/idle poses",
+    "Overview IDs can overlap; projection does not prove occlusion visibility",
+    "Robot/human cameras are external tracking cameras, not eye cameras",
+    "Uncut MP4 and all raw PNGs remain unchanged",
+    "Kinematic authored gestures and force-grasp; no real payload/contact/biomechanics proof",
+    "Reference is one valid schedule, not an optimal or unique ground truth"
+  ],
+  "CPU_checks": {
+    "total": 571,
+    "skipped": 2,
+    "result": "OK",
+    "native_or_model_execution": false
+  },
+  "human_pose_command_readback": {
+    "actual_samples": 59,
+    "maximum_element_error": 1.0803193593034166e-06,
+    "fixed_gate": 1e-05,
+    "raw_matrices_retained": true
+  }
+}

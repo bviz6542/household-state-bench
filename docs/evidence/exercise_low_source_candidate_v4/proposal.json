@@ -1,0 +1,54 @@
+{
+  "status": "CPU_CANDIDATE_ONLY_NOT_NATIVE_CONNECTED_DEPLOYED_OR_RUN",
+  "candidate_source": "src/household_state_bench/exercise_low_source_candidate_v4.py",
+  "candidate_source_sha256": "e0ddc2955613c12d3e9e84bc9d5d42070e265bbfdd76cc3dab04c5dafca63293",
+  "existing_profile_source": "ExerciseReferenceV2.advance_work/TowelWipe reach",
+  "fixed_existing_constants": {
+    "pelvis_drop_max": 0.3,
+    "head_forward_max": 0.12,
+    "head_drop_max": 0.3,
+    "smoothstep": "alpha^2*(3-2alpha)"
+  },
+  "unchanged_source_hand_target_array": true,
+  "new_CPU_boundaries": 2,
+  "native_runs": 0,
+  "model_runs": 0,
+  "seed": "UNASSIGNED_UNRESERVED",
+  "fixture": {
+    "human_source_approach": "same fixed equipment_storage approach/yaw repaired by existing face step",
+    "block": "same retained mesh/config/initial body/grip/goal",
+    "robot": "Use the last actual unheld robot pose from closed27Bv2 as a separately declared diagnostic fixture so actor silhouettes do not overlap; no alternative pose search",
+    "not_old_wholeworld_replay": true,
+    "recorded_robot_pose": {
+      "native_time_seconds": 21.399999999999956,
+      "position": [
+        -4.199999809265137,
+        0.00020003318786621094,
+        -2.299999952316284
+      ],
+      "yaw": -0.3392900824546814,
+      "arm_joint_positions": [
+        -0.16865047812461853,
+        0.2846473455429077,
+        -0.012708751484751701,
+        1.1073929071426392,
+        -0.9572098851203918,
+        0.18301813304424286,
+        -0.5825873613357544
+      ],
+      "provenance": "Closed original27Bv2 actual_events.json last robot locomotion and release arm samples"
+    },
+    "interpretation": "Removing v3 diagnostic actor silhouette overlap is a fixture correction; a later new condition is not an exact old wholeworld replay or a single-factor performance comparison with v3."
+  },
+  "narrow_plan": [
+    "Preserve original17responses and failedv3 raw",
+    "Freeze one source-facing plus existing low-body offsets condition; no model",
+    "Log exact unchanged handtargets, bodyoffset command, original hand/feet/sole audit and native joints before rejection",
+    "Stop at first rejection or sameIDgrasp; preserve actualexit",
+    "Do not infer full carry/model readiness from grasp; explicitly validate held recovery/handoff before any fullpilot"
+  ],
+  "stop_on_failure": true,
+  "no_height_asset_size_grip_target_solver_threshold_or_seed_search": true,
+  "carry_transition_note": "Old immediate pose.restore after grasp must not become an unrecorded held-object jump. Candidate needs an explicit existing recover/raise-style transition before walking; not implemented or validated.",
+  "current_authority": "CPU candidate and plan only; GPU remains other owners priority"
+}

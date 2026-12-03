@@ -86,6 +86,27 @@ class HygieneProgressCaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):private_context(f,information_sufficient='true')
         with self.assertRaises(TypeError):private_context(f,evidence_status='NATIVE_SAVED_EVIDENCE')
 
+    def test_own_transport_is_not_a_new_response_opportunity_or_a_human_conflict(self):
+        f=washed();f.begin_transport('robot','SUPPLY_ITEM','face_towel')
+        before=deepcopy(f.__dict__)
+        c=private_context(f,observation_status='CONFIRMED',observation_evidence=['CPU_ONLY'],
+            information_sufficient=True,information_evidence=['CPU_ONLY'],justified_wait=True)
+        self.assertTrue(c['robot_current_action_inflight'])
+        self.assertEqual(c['observation_status'],'UNKNOWN')
+        self.assertIsNone(c['information_sufficient']);self.assertIsNone(c['justified_wait'])
+        for key in ('useful_actions','useful_prefetch_actions','redundant_actions',
+                    'premature_removal_actions','conflicting_actions','invalid_actions'):
+            self.assertEqual(c[key],[])
+        for action in ('SUPPLY_ITEM face_towel','SUPPLY_ITEM night_clothes_bundle','WAIT'):
+            a=assess_private_action(f,action)
+            self.assertEqual(a['semantic_labels'],['unknown']);self.assertFalse(a['score_eligible'])
+        self.assertEqual(f.__dict__,before)
+        human=washed();human.begin_transport('human','SUPPLY_ITEM','face_towel')
+        other=private_context(human)
+        self.assertFalse(other['robot_current_action_inflight'])
+        self.assertIn('SUPPLY_ITEM face_towel',other['conflicting_actions'])
+        self.assertIn('SUPPLY_ITEM night_clothes_bundle',other['useful_prefetch_actions'])
+
     def test_worn_semantic_clothing_never_becomes_a_folded_transport_object(self):
         f=washed();transfer(f,'face_towel');transfer(f,'night_clothes_bundle')
         for work in WORKS[3:7]:finish(f,work)

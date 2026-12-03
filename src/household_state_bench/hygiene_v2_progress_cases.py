@@ -81,6 +81,19 @@ def private_context(flow, *, observation_status='UNKNOWN', observation_evidence=
         invalid_actions=sorted(invalid),
         valid_actions_exhaustive=False, safe_actions_exhaustive=False,
         useful_actions_exhaustive=False)
+    # A running own transport is not a new response opportunity. The pure
+    # workflow cannot infer unrelated native executor jobs or literal WAITs.
+    own_inflight = ('robot' in flow.transports or flow.hands['robot'] is not None
+                    or any(owner == 'robot' for owner in flow.claims.values()))
+    result['robot_current_action_inflight'] = own_inflight
+    if own_inflight:
+        for key in ('useful_actions', 'useful_prefetch_actions', 'redundant_actions',
+                    'premature_removal_actions', 'conflicting_actions', 'blocking_actions',
+                    'invalid_actions'):
+            result[key] = []
+        result.update(observation_status='UNKNOWN', observation_evidence=[],
+                      information_sufficient=None, information_evidence=[],
+                      justified_wait=None)
     for key in ('useful_actions','useful_prefetch_actions','redundant_actions',
                 'premature_removal_actions','conflicting_actions','invalid_actions'):
         if any(a not in GRAMMAR for a in result[key]):

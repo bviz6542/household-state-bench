@@ -28,6 +28,10 @@ separates current help from valid prefetch, keeps unlisted actions unknown and
 does not manufacture resident-tool transport. It never mutates the workflow or
 hooks into model inputs. Its shared-scorer bridge is deliberately CPU-only:
 even synthetic confirmed cues cannot become measured model scores.
+While its own transport is running, the adapter emits unknown help annotations
+and an explicit in-flight flag, rather than treating that claim as a new human
+conflict or response opportunity. Unrelated native executor jobs are not inferred
+from the pure workflow.
 
 Every authored pair currently has `observation_status=UNKNOWN`, no native
 evidence and `measured_results=null`. In particular, the released-towel

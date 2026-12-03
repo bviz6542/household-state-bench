@@ -1,0 +1,22 @@
+{
+  "status": "PASS_COMBINED_MAIN_CPU_NATIVE_QUALIFICATION_PENDING",
+  "source_commit_before_metadata": "eb0763333936b1d262fc62ce993fbd716666c633",
+  "actual_execution_commit": "eb0763333936b1d262fc62ce993fbd716666c633",
+  "tested_source_tree": "e0a1742ec6dade464fc03ce3c52b9142230cc5e2",
+  "unit_tests": {
+    "tests": 1750,
+    "expected_Windows_skips": 10,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 33.855,
+    "log_sha256": "a1d1e2a903b39bb85b87b4dcbfe317375237c63db29e7c0fc281cefc195eda5b"
+  },
+  "source_review": "benchmark/evidence/hygiene_garment_part_metadata_fix_v1/root_source_review_v1.json",
+  "CLI": "No repeatedhistoricalCLI for metadata-onlyruntimecorrection",
+  "hosted_CI": "Not claimed",
+  "actual_new_Env": 0,
+  "actual_new_model": 0,
+  "seed107040022": "Unreserved prospective only",
+  "historical_seed107040021": "Consumed/failed/immutable, no replay",
+  "scope": "Source fix andcombinedCPU only; wholeactualreference+movieQA stillrequired beforeQwen"
+}

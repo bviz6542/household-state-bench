@@ -191,6 +191,54 @@ class NativeBoundsUnionBoundaryTests(unittest.TestCase):
             read_current_native_world_bounds(obj,records.append,'unresolved')
         self.assertEqual(records[-1]['status'],'BOUNDS_READ_ERROR')
 
+    def test_actual_zero_point_articulated_root_requires_positive_owned_link_geometry(self):
+        zero=node([0,0,0],[0,0,0]);del zero.cumulative_bb.is_empty
+        positive=node([-.2,0.,-.3],[.2,1.,.3],(2.,0.,3.));del positive.cumulative_bb.is_empty
+        obj=SimpleNamespace(object_id=257,handle='CPU_CHEST_ZERO_TRANSFORM',root_scene_node=zero,
+            get_link_ids=lambda:[0],get_link_scene_node=lambda link:zero if link==-1 else positive,
+            visual_scene_nodes=[])
+        records=[];low,high=read_current_native_world_bounds(obj,records.append,'chest_of_drawers_52')
+        self.assertEqual(low,[1.8,0.,2.7]);self.assertEqual(high,[2.2,1.,3.3])
+        skips=[r for r in records[-1]['nodes'] if r['status']=='ZERO_POINT_ARTICULATED_TRANSFORM_SKIPPED_NOT_GEOMETRY']
+        self.assertEqual(len(skips),2)
+        self.assertTrue(all(r['transformed_corner_count']==0 for r in skips))
+        self.assertTrue(all(r['range']['classification']=='UNSUPPORTED' for r in skips))
+        self.assertEqual(records[-1]['geometry_corner_count'],8)
+
+    def test_zero_transform_nodes_can_only_use_actual_owned_visual_geometry(self):
+        zero=node([0,0,0],[0,0,0]);del zero.cumulative_bb.is_empty
+        visual=node([-1,0,-.5],[1,.8,.5],(3,1,2));del visual.cumulative_bb.is_empty
+        obj=SimpleNamespace(object_id=257,handle='CPU_OWNED_VISUAL_ONLY',root_scene_node=zero,
+            get_link_ids=lambda:[0],get_link_scene_node=lambda link:zero,visual_scene_nodes=[visual])
+        records=[];low,high=read_current_native_world_bounds(obj,records.append)
+        self.assertEqual(low,[2.,1.,1.5]);self.assertEqual(high,[4.,1.8,2.5])
+        self.assertEqual(records[-1]['owned_visual_node_count'],1)
+        self.assertEqual(records[-1]['nodes'][-1]['source'],'obj.visual_scene_nodes')
+        self.assertEqual(records[-1]['nodes'][-1]['visual_index'],0)
+
+    def test_all_zero_articulated_nodes_never_become_an_aggregate_zero_box(self):
+        zero=node([0,0,0],[0,0,0]);del zero.cumulative_bb.is_empty
+        obj=SimpleNamespace(object_id=257,handle='CPU_ALL_ZERO',root_scene_node=zero,
+            get_link_ids=lambda:[0],get_link_scene_node=lambda link:zero,visual_scene_nodes=[])
+        records=[]
+        with self.assertRaisesRegex(RuntimeError,'No actual geometry-bearing'):
+            read_current_native_world_bounds(obj,records.append)
+        self.assertEqual(records[-1]['status'],'BOUNDS_READ_ERROR')
+        self.assertNotIn('actual_world_bounds_min',records[-1])
+        self.assertFalse(records[-1]['catalog_or_zero_fallback'])
+
+    def test_point_rigid_root_and_nonfinite_or_inverse_articulated_root_still_fail(self):
+        for low,high,articulated in (([0,0,0],[0,0,0],False),
+                ([float('nan'),0,0],[1,1,1],True),([1,1,1],[0,0,0],True),
+                ([1,1,1],[1,1,1],True)):
+            root=node(low,high);del root.cumulative_bb.is_empty
+            obj=SimpleNamespace(object_id=258,handle='CPU_NOT_ZERO_TRANSFORM',root_scene_node=root)
+            if articulated:
+                obj.get_link_ids=lambda:[0]
+                obj.get_link_scene_node=lambda i:node([0,0,0],[1,1,1])
+            with self.assertRaisesRegex(RuntimeError,'Unsupported actual native node range'):
+                read_current_native_world_bounds(obj,lambda row:None)
+
 
 class NativeV2RangeBoundaryTests(unittest.TestCase):
     def test_positive_actual_range_without_empty_API_preserves_measured_numbers(self):

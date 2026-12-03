@@ -166,21 +166,18 @@ class HygieneTaskDriver(HygieneHumanReachV5,HygieneReference):
             canonical_sdk_endpoint_world=snapped.tolist(),projection_calls=1,motor_profile=MOTOR_PROFILE)
         record=projected_approach_record(end,snapped)
         self.event('native_named_approach_projection',actor_uid=uid,region=region,target_world=np.asarray(target).tolist(),**record)
-        path=w.hs.ShortestPath();path.requested_start=w.actor(uid).base_pos;path.requested_end=w.mn.Vector3(snapped)
-        if not w.sim.pathfinder.find_path(path):raise RuntimeError('No actual navmesh route to canonical named approach')
-        points=[np.asarray(p,dtype=float) for p in path.points[1:]]
-        if any(not np.isfinite(p).all() for p in points):raise RuntimeError('Nonfinite actual native route')
-        from .family_navigation import path_clear
+        from .hygiene_actor_routes import plan_static_nav_route
         added=self.added_fixture_boxes()
-        direct_clear=path_clear([np.asarray(w.actor(uid).base_pos)]+points,added,radius=CONTROLS['added_fixture_clearance_m'])
+        static=plan_static_nav_route(self,w.actor(uid).base_pos,snapped,added)
+        self.event('native_static_route_assessment',actor_uid=uid,region=region,
+            not_model_input=True,**static)
         self.event('native_added_fixture_clearance',actor_uid=uid,region=region,boxes=added,
-            inflated_radius_m=CONTROLS['added_fixture_clearance_m'],direct_route_clear=direct_clear)
-        if not direct_clear:
-            from .hygiene_actor_routes import static_fixture_route
-            fixed=static_fixture_route(self,w.actor(uid).base_pos,snapped,added)
-            self.event('native_fixed_fixture_detour',actor_uid=uid,region=region,**fixed)
-            if not fixed['points']:raise RuntimeError('No actual native route around added fixture footprint')
-            points=[np.asarray(p,dtype=float) for p in fixed['points']]
+            inflated_radius_m=CONTROLS['added_fixture_clearance_m'],direct_route_clear=static['direct_fixture_clear'])
+        if static['fixed_fixture_route'] is not None:
+            self.event('native_fixed_fixture_detour',actor_uid=uid,region=region,**static['fixed_fixture_route'])
+        if static['status']!='PASS_STATIC_ROUTE':
+            raise RuntimeError('Actual static native route unavailable: '+static['status']+': '+str(static['reason']))
+        points=[np.asarray(p,dtype=float) for p in static['points']]
         self.event('native_route',actor_uid=uid,region=region,nominal_world=record['nominal_world'],
             canonical_sdk_endpoint_world=record['canonical_sdk_endpoint_world'],points=[p.tolist() for p in points],motor_profile=MOTOR_PROFILE)
         actor=w.actor(uid);self.actions[uid]='WALK toward '+region

@@ -72,6 +72,87 @@ def segment_clear(a,b,center,radius):
     u=max(0.,min(1.,((float(center[0])-ax)*dx+(float(center[2])-az)*dz)/max(dx*dx+dz*dz,1e-12)))
     return math.hypot(ax+u*dx-float(center[0]),az+u*dz-float(center[2]))+1e-8>=radius
 
+
+def route_geometry(points,other,added,*,actor_radius=.45,fixture_radius=.25):
+    """Pure current-polyline AND check; empty paths never pass vacuously.
+
+    Uses the original predicates, including their boundary conventions. Names
+    are not inferred for unnamed fixture boxes; their stable input index is
+    recorded instead. No body, goal, input list or geometry is changed.
+    """
+    from .family_navigation import path_clear
+    path=[[float(v) for v in p] for p in points]
+    center=[float(v) for v in other]
+    if (not path or any(len(p)!=3 or not all(math.isfinite(v) for v in p) for p in path)
+            or len(center)!=3 or not all(math.isfinite(v) for v in center)):
+        raise ValueError('Nonempty finite current route and other-actor position required')
+    if any(not math.isfinite(r) or r<=0 for r in (actor_radius,fixture_radius)):
+        raise ValueError('Original positive finite route clearances required')
+    segments=list(zip(path,path[1:])) or [(path[0],path[0])]
+    blocked=[];distances=[]
+    for i,(a,b) in enumerate(segments):
+        if not segment_clear(a,b,center,actor_radius):blocked.append(i)
+        dx,dz=b[0]-a[0],b[2]-a[2]
+        u=max(0.,min(1.,((center[0]-a[0])*dx+(center[2]-a[2])*dz)/max(dx*dx+dz*dz,1e-12)))
+        distances.append(math.hypot(a[0]+u*dx-center[0],a[2]+u*dz-center[2]))
+    fixtures=[dict(index=i,fixture_id=box.get('fixture_id')) for i,box in enumerate(added)
+              if not path_clear(path,[box],radius=fixture_radius)]
+    return dict(actor_clear=not blocked,fixture_clear=path_clear(path,added,radius=fixture_radius),
+        actor_blocked_segments=blocked,fixture_intersections=fixtures,
+        minimum_actor_XZ_distance_m=min(distances),actor_radius_m=actor_radius,
+        fixture_radius_m=fixture_radius)
+
+
+def plan_static_nav_route(driver,start,goal,added):
+    """Shared read-only STATIC branch of the existing motor, not actor planning.
+
+    No new projection, waypoint candidate or endpoint tolerance is introduced.
+    Raw endpoints must equal their requested native Vector3 representations.
+    Whether the installed SDK always preserves those endpoints is still a
+    native qualification question; a mismatch fails closed, never searches.
+    """
+    from .family_navigation import path_clear
+    from .hygiene_reference import CONTROLS
+    w=driver.w;clock=float(w.sim.get_world_time())
+    begin=[float(v) for v in w.mn.Vector3(start)];end=[float(v) for v in w.mn.Vector3(goal)]
+    if any(len(p)!=3 or not all(math.isfinite(v) for v in p) for p in (begin,end)):
+        raise ValueError('Finite native start and canonical goal required')
+    result=dict(status=None,reason=None,raw_find_path=None,raw_points=None,path=None,points=None,
+        start=begin,canonical_goal=end,direct_fixture_clear=None,fixed_fixture_route=None,
+        fixture_radius_m=CONTROLS['added_fixture_clearance_m'],actual_native_seconds=clock)
+    def finish(status,reason=None):
+        if float(w.sim.get_world_time())!=clock:
+            raise RuntimeError('Read-only static route planning advanced native time')
+        result.update(status=status,reason=reason)
+        return result
+    def finite_path(values):
+        try:rows=[[float(v) for v in p] for p in values]
+        except (TypeError,ValueError):return None
+        return rows if rows and all(len(p)==3 and all(math.isfinite(v) for v in p) for p in rows) else None
+    native=w.hs.ShortestPath();native.requested_start=w.mn.Vector3(begin);native.requested_end=w.mn.Vector3(end)
+    result['raw_find_path']=bool(w.sim.pathfinder.find_path(native))
+    if not result['raw_find_path']:
+        return finish('NO_NAVMESH_PATH','Native find_path returned False; any stale points are not a route')
+    raw=finite_path(native.points)
+    if raw is None:return finish('BAD_NATIVE_ROUTE','Empty, malformed or nonfinite native polyline')
+    result['raw_points']=raw
+    if raw[0]!=begin or raw[-1]!=end:
+        return finish('BAD_NATIVE_ROUTE','Native polyline endpoints differ from exact requested Vector3 endpoints')
+    result['direct_fixture_clear']=path_clear(raw,added,radius=CONTROLS['added_fixture_clearance_m'])
+    selected=raw
+    if not result['direct_fixture_clear']:
+        fixed=static_fixture_route(driver,begin,end,added);result['fixed_fixture_route']=fixed
+        if fixed['points'] is None:
+            return finish('STATIC_FIXTURE_UNSUPPORTED',fixed.get('reason'))
+        selected=finite_path([begin]+fixed['points'])
+        if selected is None or selected[-1]!=end:
+            return finish('BAD_NATIVE_ROUTE','Existing fixed-fixture route is malformed or changes the canonical goal')
+        if not path_clear(selected,added,radius=CONTROLS['added_fixture_clearance_m']):
+            return finish('STATIC_FIXTURE_UNSUPPORTED','Existing fixed route still intersects added fixture clearance')
+    result.update(path=selected,points=selected[1:])
+    return finish('PASS_STATIC_ROUTE')
+
+
 def detour_vertices(start,goal,other,clearance,side):
     if side not in (-1,1) or not math.isfinite(clearance) or clearance<=0:
         raise ValueError('Positive fixed clearance and one declared side required')

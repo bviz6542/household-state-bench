@@ -25,7 +25,7 @@ def setup():
     def nav(uid,target,region):
         actors[uid].base_pos=list(target);yield
     d.nav=nav
-    s=EveningCareSpatialAccess(d);s.route_clear=lambda ticket,other:True;d.spatial=s
+    s=EveningCareSpatialAccess(d);s.route_assessment=lambda ticket,other:dict(status='CLEAR');d.spatial=s
     def advance():w.tick+=1;clocks['time']+=.1
     return d,s,actors,managers,events,advance
 
@@ -61,7 +61,7 @@ class SpatialBoundaryTests(unittest.TestCase):
         basin.granted=True;s.queue.remove(basin);s.owners[1]=basin;d.flow.begin_work('WashFace','basin')
         actors[1].base_pos=[0.,0.,0.]
         fetch=s.request(0,[[10.,0.,0.]],[10.,0.,0.],'transport','bedroom_1',item='face_towel')
-        s.route_clear=lambda ticket,other:False  # primitive may use its existing safe current-actor detour
+        s.route_assessment=lambda ticket,other:dict(status='OTHER_ACTOR_BLOCKED')  # existing dynamic motor handles it
         s.pump();self.assertTrue(fetch.granted);self.assertIs(s.owners[1],basin)
         self.assertFalse(s.clear_jobs)
 

@@ -106,16 +106,27 @@ class EveningCareSpatialAccess:
         return [dict(uid=u,index=i,native_id=int(g.snap_idx) if g.is_grasped else None)
                 for u,i,g in self.d.all_grasps()]
 
+    def route_assessment(self,t,other):
+        from .hygiene_actor_routes import plan_static_nav_route,route_geometry
+        from .hygiene_reference import CONTROLS
+        w=self.w;added=self.d.added_fixture_boxes()
+        static=plan_static_nav_route(self.d,w.actor(t.uid).base_pos,t.goal,added)
+        other_base=[float(v) for v in w.actor(other).base_pos]
+        status=static['status'];geometry=None
+        if status=='PASS_STATIC_ROUTE':
+            geometry=route_geometry(static['path'],other_base,added,actor_radius=self.radius,
+                fixture_radius=CONTROLS['added_fixture_clearance_m'])
+            status=('CLEAR' if geometry['actor_clear'] else 'OTHER_ACTOR_BLOCKED') if geometry['fixture_clear'] else 'STATIC_FIXTURE_UNSUPPORTED'
+        row=dict(status=status,static_route=static,geometry=geometry,other_uid=other,other_base=other_base)
+        self.event('current_route_assessment',uid=t.uid,ticket=t.seq,**row)
+        return row
+
     def route_clear(self,t,other):
-        from .hygiene_actor_routes import segment_clear
-        from .family_navigation import path_clear
-        w,np=self.w,self.w.np;p=w.hs.ShortestPath()
-        p.requested_start=w.actor(t.uid).base_pos;p.requested_end=w.mn.Vector3(t.goal)
-        if not w.sim.pathfinder.find_path(p):return False
-        points=[np.asarray(v,dtype=float) for v in p.points]
-        if len(points)<2:return outside(w.actor(other).base_pos,[t.goal],self.radius)
-        return (all(segment_clear(a,b,w.actor(other).base_pos,self.radius) for a,b in zip(points,points[1:]))
-                and path_clear(points,self.d.added_fixture_boxes(),radius=.25))
+        return self.route_assessment(t,other)['status']=='CLEAR'
+
+    def require_static_route(self,assessment):
+        if assessment['status'] not in ('CLEAR','OTHER_ACTOR_BLOCKED'):
+            raise RuntimeError('Current static route unavailable; not an actor-yield cause: '+assessment['status'])
 
     def pump(self):
         for t in list(sorted(self.queue,key=lambda x:x.seq)):
@@ -125,7 +136,8 @@ class EveningCareSpatialAccess:
             other=1-t.uid
             if other in self.clear_jobs:continue
             inside=not outside(self.w.actor(other).base_pos,t.points,self.radius)
-            route_blocked=not self.route_clear(t,other)
+            assessment=self.route_assessment(t,other);self.require_static_route(assessment)
+            route_blocked=assessment['status']=='OTHER_ACTOR_BLOCKED'
             active_other=other in self.owners or (other==1 and self.d.flow.active_work is not None)
             if inside or (route_blocked and not active_other):
                 # A measured ongoing work/transport owner cannot be displaced.
@@ -146,13 +158,23 @@ class EveningCareSpatialAccess:
         self.event('real_clear_started',uid=uid,purpose=purpose,room=room,held=before)
         moved=False
         try:
-            if not outside(self.w.actor(uid).base_pos,points,self.radius) or (recipient and not self.route_clear(recipient,uid)):
+            before_route=self.route_assessment(recipient,uid) if recipient is not None else None
+            if before_route is not None:self.require_static_route(before_route)
+            route_blocked=before_route is not None and before_route['status']=='OTHER_ACTOR_BLOCKED'
+            if not outside(self.w.actor(uid).base_pos,points,self.radius) or route_blocked:
                 target=self.w.np.asarray(self.w.plan['spatial_standby_floor_world_m'][room][str(uid)])
+                if route_blocked and [float(v) for v in self.w.actor(uid).base_pos]==[float(v) for v in target]:
+                    self.event('already_at_declared_standby_route_blocked',uid=uid,recipient_ticket=recipient.seq,
+                        actual_base=list(self.w.actor(uid).base_pos),declared_standby=list(target),task_credit=False)
+                    raise RuntimeError('Declared standby still blocks actual current route: OTHER_ACTOR_BLOCKED_AT_DECLARED_STANDBY')
                 yield from self.d.nav(uid,target,'spatial_standby:'+room);moved=True
             if not outside(self.w.actor(uid).base_pos,points,self.radius):
                 raise RuntimeError('Declared actual standby did not clear the current physical zone')
-            if recipient is not None and not self.route_clear(recipient,uid):
-                raise RuntimeError('Declared standby still blocks the actual current route')
+            after_route=self.route_assessment(recipient,uid) if recipient is not None else None
+            if after_route is not None:
+                self.require_static_route(after_route)
+                if after_route['status']=='OTHER_ACTOR_BLOCKED':
+                    raise RuntimeError('Declared standby still blocks actual current route: OTHER_ACTOR_BLOCKED')
             if [r for r in self.held() if r['uid']==uid] != [r for r in before if r['uid']==uid]:
                 raise RuntimeError('Physical yield changed same-ID native ownership')
             after=float(self.w.sim.get_world_time())

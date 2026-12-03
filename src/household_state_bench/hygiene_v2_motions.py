@@ -435,7 +435,8 @@ class NativeGarmentRepresentation:
             if (row.get('measurement_source') not in ('native_render_object_id','native_rgb_before_after_part_roi') or row.get('visible') is not True
                     or row.get('hit_native_id')!=int(b['native_object'].object_id)):
                 raise UnsupportedMotion('Actual garment part not visibly observed: '+key)
-            rows.append(dict(part=key,**row))
+            if row.get('part', key) != key:raise UnsupportedMotion('Actual garment part identity differs: '+key)
+            rows.append(dict(row,part=key))
         return rows
 
     def activate(self,item,release_evidence,semantic_authorization):

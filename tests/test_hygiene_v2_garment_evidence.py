@@ -8,6 +8,7 @@ import uuid
 import numpy as np
 from household_state_bench.hygiene_v2_garment_evidence import (
     PARTS, GarmentEvidenceBlocked, measure_activation, measure_current, make_visibility_probe)
+from household_state_bench.hygiene_v2_motions import NativeGarmentRepresentation, UnsupportedMotion
 
 
 class GarmentEvidenceTests(unittest.TestCase):
@@ -47,6 +48,49 @@ class GarmentEvidenceTests(unittest.TestCase):
             row=probe(SimpleNamespace(object_id=2000+i))
             self.assertIs(row['visible'],True);self.assertEqual(row['hit_native_id'],2000+i)
             self.assertEqual(row['views'][0]['visible_pixel_count'],4)
+
+    def test_representation_accepts_measured_part_metadata_without_mutating_probe(self):
+        evidence=self.activation()
+        probe=make_visibility_probe(lambda:evidence,lambda:self.state,lambda:self.bindings)
+        garment=NativeGarmentRepresentation.__new__(NativeGarmentRepresentation)
+        garment.bindings={part:dict(native_object=SimpleNamespace(object_id=row['native_id']))
+                          for part,row in self.bindings['parts'].items()}
+        returned={}
+        def observed(native):
+            row=probe(native);returned[native.object_id]=row
+            return row
+        garment.visibility_probe=observed
+        before=deepcopy(evidence.rows)
+        rows=garment.visibility()
+        self.assertEqual([row['part']for row in rows],list(PARTS))
+        self.assertEqual([row['hit_native_id']for row in rows],list(range(2000,2007)))
+        self.assertEqual(evidence.rows,before)
+        for row in rows:
+            self.assertEqual(row,returned[row['hit_native_id']])
+            self.assertIsNot(row,returned[row['hit_native_id']])
+        # Older probes omitted the part label; their input rows must stay so.
+        def legacy(native):
+            row=probe(native);row.pop('part');returned[native.object_id]=row
+            return row
+        garment.visibility_probe=legacy
+        self.assertEqual([row['part']for row in garment.visibility()],list(PARTS))
+        self.assertTrue(all('part'not in row for row in returned.values()))
+        self.assertEqual(evidence.rows,before)
+
+    def test_representation_rejects_mismatched_part_with_valid_native_ID(self):
+        evidence=self.activation()
+        probe=make_visibility_probe(lambda:evidence,lambda:self.state,lambda:self.bindings)
+        garment=NativeGarmentRepresentation.__new__(NativeGarmentRepresentation)
+        garment.bindings={part:dict(native_object=SimpleNamespace(object_id=row['native_id']))
+                          for part,row in self.bindings['parts'].items()}
+        def mismatched(native):
+            row=probe(native);row['part']='left_upper_arm'
+            return row
+        garment.visibility_probe=mismatched
+        before=deepcopy(evidence.rows)
+        with self.assertRaisesRegex(UnsupportedMotion,'part identity differs: torso'):
+            garment.visibility()
+        self.assertEqual(evidence.rows,before)
 
     def test_hash_or_ray_without_saved_pixels_is_blocked(self):
         for mutation in ('source','missing_raw'):

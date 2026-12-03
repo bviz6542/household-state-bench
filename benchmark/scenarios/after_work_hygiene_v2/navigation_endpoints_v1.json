@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "scenario_id": "after_work_hygiene_v2",
+  "status": "ACTUAL_SAVED_MAP_ENDPOINTS_ONLY_NATIVE_WORK_PENDING",
+  "native_ready": false,
+  "full_reference_completed": false,
+  "model_evaluated": false,
+  "correction_rule": "Each rejected nominal is replaced by its single actual saved-map projection plus fixed .05m along the nominal-to-projection horizontal direction. Five distinct candidates were then queried once on the same actual saved map.",
+  "saved_native_map_sha256": "6e70a0a6866d982f4fb595cb96ce45559802a689c943dedcc3c1e5ecd102c6b4",
+  "raw_native_measurement": {
+    "path": "benchmark/evidence/hygiene_evening_v2_measured_navigation_v1/corrected_candidates_native_cpu.json",
+    "sha256": "58c3b6087843af7f0cff47ef1e26c9a26486e354656eab55273231f2d0f577f9"
+  },
+  "prospective_candidates": {
+    "path": "benchmark/evidence/hygiene_evening_v2_measured_navigation_v1/correction_candidates.frozen.json",
+    "sha256": "90b07981072f4ec76400f61dde7bc75357522c51d0bb88d1c081900b791b6f83"
+  },
+  "actual_native_measurements": {
+    "request_count": 5,
+    "maximum_horizontal_projection_error_m": 2.3467466996867055e-07,
+    "all_island_ids": [
+      0
+    ],
+    "Env_constructors": 0,
+    "Simulator_constructors": 0,
+    "seed_consumed": false
+  },
+  "declared_endpoint_world_m": {
+    "station:bedroom_change:1": [
+      -1.6142582370791834,
+      0.177588552236557,
+      2.320742049531429
+    ],
+    "region:bedroom_change_stage:0": [
+      -1.510691203911506,
+      0.177588552236557,
+      2.3235832514496826
+    ],
+    "region:used_towel_receiver:0": [
+      -2.962916183471637,
+      0.177588552236557,
+      -6.8499998392373245
+    ],
+    "standby:bathroom_1:0": [
+      -9.312915611267089,
+      0.177588552236557,
+      -7.0999998953359675
+    ],
+    "standby:laundryroom_1:0": [
+      -1.6186134712253655,
+      0.177588552236557,
+      -7.407624002301473
+    ]
+  },
+  "aliases": {
+    "region:bedroom_change_stage:1": "station:bedroom_change:1",
+    "station:bedroom_change:0": "region:bedroom_change_stage:0"
+  },
+  "spatial_standby_floor_world_m": {
+    "bathroom_1": {
+      "0": [
+        -9.312915611267089,
+        0.177588552236557,
+        -7.0999998953359675
+      ],
+      "1": [
+        -11.25,
+        0.177588552236557,
+        -7.1
+      ]
+    },
+    "bedroom_1": {
+      "0": [
+        -7.0,
+        0.177588552236557,
+        3.0
+      ],
+      "1": [
+        -4.7,
+        0.177588552236557,
+        2.45
+      ]
+    },
+    "laundryroom_1": {
+      "0": [
+        -1.6186134712253655,
+        0.177588552236557,
+        -7.407624002301473
+      ],
+      "1": [
+        -4.3,
+        0.177588552236557,
+        -7.45
+      ]
+    }
+  },
+  "unchanged_floor_xz_gate_m": 0.04,
+  "original_layout_sha256": "b7913dd5fca3019c88c0b2bbb71da33356553d01949bbb8a2623148ac5426634",
+  "protected_other_layout_fields_sha256": "30ca1d5c3b23b29a25f970009357256b439e603a761d18a17cac347778705e9c",
+  "baseline_controls_sha256": "8b8fa61f8df7748a5b5ed1f39c5ec6eaab393f6fcac14e0dfeb8c551f76508d8",
+  "limitations": [
+    "Saved-map endpoint checks are not live owned-scene route/body/fixture clearance or reach/grasp evidence.",
+    "All objects/fixtures/tools/goals/timings and existing physical thresholds stay unchanged.",
+    "Seven resident tools still reject transport; their unused old region approach candidates are preserved.",
+    "Robot care station metadata is unused; its change pose now shares the real robot clothes transport endpoint, without adding robot care capability.",
+    "Named standby rooms are declared workflow zones; actual architectural room membership is unverified.",
+    "Garment FK/visibility/dressing, bed transition and complete reference/Qwen remain unverified."
+  ]
+}

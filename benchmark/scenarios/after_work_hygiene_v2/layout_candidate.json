@@ -34,6 +34,10 @@
       "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyg22\\episode\\events.json",
       "sha256": "6a39fc282d12570e11990b11d2dca9252bc7b847775693ea1bcb40d3030131a6",
       "scope": "Prior same-ID released support anchors, not new V2 work evidence"
+    },
+    "measured_navigation_endpoints": {
+      "path": "benchmark/scenarios/after_work_hygiene_v2/navigation_endpoints_v1.json",
+      "scope": "Only declared station/transport/standby authoring points corrected from actual saved-map measurements. No object poses, physical thresholds or task/motion success changed."
     }
   },
   "existing_context": {
@@ -879,14 +883,14 @@
     },
     "bedroom_change": {
       "1": [
-        0,
-        0,
-        -0.6
+        -0.025308199122945574,
+        0.0,
+        -0.7138877722459149
       ],
       "0": [
-        0.6,
-        0,
-        -0.55
+        0.07825883404473188,
+        0.0,
+        -0.7110465703276612
       ]
     },
     "bedroom_bed": {
@@ -1031,21 +1035,21 @@
     },
     "bedroom_change_stage": {
       "0": [
-        0.6,
-        0,
-        -0.55
+        0.07825883404473188,
+        0.0,
+        -0.7110465703276612
       ],
       "1": [
-        0,
-        0,
-        -0.6
+        -0.025308199122945574,
+        0.0,
+        -0.7138877722459149
       ]
     },
     "used_towel_receiver": {
       "0": [
-        0.25,
-        0,
-        0.6
+        0.12708381652836298,
+        0.0,
+        0.6000001607626757
       ],
       "1": [
         -0.25,

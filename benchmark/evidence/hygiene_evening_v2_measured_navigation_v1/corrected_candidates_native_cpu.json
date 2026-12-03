@@ -1,0 +1,386 @@
+{
+  "status": "SAVED_NATIVE_NAVMESH_FIXED_POINT_DIAGNOSTIC_NOT_TASK_PASS",
+  "pid": 2910774,
+  "native_python": "3.9.23 | packaged by conda-forge | (main, Jun  4 2025, 17:57:12) \n[GCC 13.3.0]",
+  "inputs": {
+    "navmesh": {
+      "path": "/home/users/junwoojung/household-state-bench/task_worktrees/main-latest-qwen-20261203-v3/outputs/exercise_main_v3_reference_s107320003/actual_native_navmesh.navmesh",
+      "sha256": "6e70a0a6866d982f4fb595cb96ce45559802a689c943dedcc3c1e5ecd102c6b4",
+      "bytes": 23268
+    },
+    "requests": {
+      "path": "/home/users/junwoojung/household-state-bench/outputs/operator_records/hygiene_saved_navmesh_cpu_query_v1/measured_endpoint_correction_candidates_v1.json",
+      "sha256": "90b07981072f4ec76400f61dde7bc75357522c51d0bb88d1c081900b791b6f83",
+      "bytes": 5642
+    }
+  },
+  "load_nav_mesh_actual_doc": "load_nav_mesh(self: habitat_sim._ext.habitat_sim_bindings.PathFinder, path: str) -> bool\n\nLoad a .navmesh file overriding this PathFinder instance.\n",
+  "requests": 5,
+  "points": [
+    {
+      "request": {
+        "purpose": "station:bedroom_change:1",
+        "uid": 1,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -1.6142582370791834,
+          0.177588552236557,
+          2.320742049531429
+        ],
+        "original_declared_world_m": [
+          -1.5889500379562378,
+          0.0,
+          2.4346298217773437
+        ],
+        "actual_savedmap_projection_world_m": [
+          -1.6034117937088013,
+          0.177588552236557,
+          2.369551420211792
+        ],
+        "original_projection_distance_m": 0.0666658888021003,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      "query_world_m": [
+        -1.6142582370791834,
+        0.0,
+        2.320742049531429
+      ],
+      "actual_snap_world_m": [
+        -1.6142582893371582,
+        0.177588552236557,
+        2.320742130279541
+      ],
+      "finite": true,
+      "horizontal_snap_distance_m": 9.618291718037637e-08,
+      "passes_existing_floor_04m_guard": true,
+      "query_count": 1,
+      "no_point_search": true,
+      "island": 0
+    },
+    {
+      "request": {
+        "purpose": "region:bedroom_change_stage:0",
+        "uid": 0,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -1.510691203911506,
+          0.177588552236557,
+          2.3235832514496826
+        ],
+        "original_declared_world_m": [
+          -0.9889500379562378,
+          0.4223759174346924,
+          2.484629821777344
+        ],
+        "actual_savedmap_projection_world_m": [
+          -1.4629154205322266,
+          0.177588552236557,
+          2.3383302688598633
+        ],
+        "original_projection_distance_m": 0.4960309900240691,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      "query_world_m": [
+        -1.510691203911506,
+        0.0,
+        2.3235832514496826
+      ],
+      "actual_snap_world_m": [
+        -1.5106911659240723,
+        0.177588552236557,
+        2.3235833644866943
+      ],
+      "finite": true,
+      "horizontal_snap_distance_m": 1.1924936536662782e-07,
+      "passes_existing_floor_04m_guard": true,
+      "query_count": 1,
+      "no_point_search": true,
+      "island": 0
+    },
+    {
+      "request": {
+        "purpose": "region:used_towel_receiver:0",
+        "uid": 0,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -2.962916183471637,
+          0.177588552236557,
+          -6.8499998392373245
+        ],
+        "original_declared_world_m": [
+          -2.84,
+          0.23458854854106903,
+          -6.8500000000000005
+        ],
+        "actual_savedmap_projection_world_m": [
+          -2.9129161834716797,
+          0.177588552236557,
+          -6.849999904632568
+        ],
+        "original_projection_distance_m": 0.0729161834717422,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      "query_world_m": [
+        -2.962916183471637,
+        0.0,
+        -6.8499998392373245
+      ],
+      "actual_snap_world_m": [
+        -2.962916135787964,
+        0.177588552236557,
+        -6.849999904632568
+      ],
+      "finite": true,
+      "horizontal_snap_distance_m": 8.093374200380162e-08,
+      "passes_existing_floor_04m_guard": true,
+      "query_count": 1,
+      "no_point_search": true,
+      "island": 0
+    },
+    {
+      "request": {
+        "purpose": "standby:bathroom_1:0",
+        "uid": 0,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -9.312915611267089,
+          0.177588552236557,
+          -7.0999998953359675
+        ],
+        "original_declared_world_m": [
+          -8.75,
+          0.177588552236557,
+          -7.1
+        ],
+        "actual_savedmap_projection_world_m": [
+          -9.26291561126709,
+          0.177588552236557,
+          -7.099999904632568
+        ],
+        "original_projection_distance_m": 0.5129156112670987,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      "query_world_m": [
+        -9.312915611267089,
+        0.0,
+        -7.0999998953359675
+      ],
+      "actual_snap_world_m": [
+        -9.312915802001953,
+        0.177588552236557,
+        -7.099999904632568
+      ],
+      "finite": true,
+      "horizontal_snap_distance_m": 1.909612925813652e-07,
+      "passes_existing_floor_04m_guard": true,
+      "query_count": 1,
+      "no_point_search": true,
+      "island": 0
+    },
+    {
+      "request": {
+        "purpose": "standby:laundryroom_1:0",
+        "uid": 0,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -1.6186134712253655,
+          0.177588552236557,
+          -7.407624002301473
+        ],
+        "original_declared_world_m": [
+          -2.0,
+          0.177588552236557,
+          -7.45
+        ],
+        "actual_savedmap_projection_world_m": [
+          -1.6683076620101929,
+          0.177588552236557,
+          -7.413145542144775
+        ],
+        "original_projection_distance_m": 0.3337335136676372,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      "query_world_m": [
+        -1.6186134712253655,
+        0.0,
+        -7.407624002301473
+      ],
+      "actual_snap_world_m": [
+        -1.6186134815216064,
+        0.177588552236557,
+        -7.407623767852783
+      ],
+      "finite": true,
+      "horizontal_snap_distance_m": 2.3467466996867055e-07,
+      "passes_existing_floor_04m_guard": true,
+      "query_count": 1,
+      "no_point_search": true,
+      "island": 0
+    }
+  ],
+  "source_request_document": {
+    "status": "EXPLICIT_MEASURED_POINT_CORRECTION_CANDIDATES_NOT_NATIVE_VALIDATION",
+    "source_report": {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hnq1\\actual_native_saved_navmesh_queries_v1.json",
+      "sha256": "c0079291b9b71b278352f415b6bb1aafbaa1a68fb892d55ce8cb60e166b24aed"
+    },
+    "requests": [
+      {
+        "purpose": "station:bedroom_change:1",
+        "uid": 1,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -1.6142582370791834,
+          0.177588552236557,
+          2.320742049531429
+        ],
+        "original_declared_world_m": [
+          -1.5889500379562378,
+          0.0,
+          2.4346298217773437
+        ],
+        "actual_savedmap_projection_world_m": [
+          -1.6034117937088013,
+          0.177588552236557,
+          2.369551420211792
+        ],
+        "original_projection_distance_m": 0.0666658888021003,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      {
+        "purpose": "region:bedroom_change_stage:0",
+        "uid": 0,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -1.510691203911506,
+          0.177588552236557,
+          2.3235832514496826
+        ],
+        "original_declared_world_m": [
+          -0.9889500379562378,
+          0.4223759174346924,
+          2.484629821777344
+        ],
+        "actual_savedmap_projection_world_m": [
+          -1.4629154205322266,
+          0.177588552236557,
+          2.3383302688598633
+        ],
+        "original_projection_distance_m": 0.4960309900240691,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      {
+        "purpose": "region:used_towel_receiver:0",
+        "uid": 0,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -2.962916183471637,
+          0.177588552236557,
+          -6.8499998392373245
+        ],
+        "original_declared_world_m": [
+          -2.84,
+          0.23458854854106903,
+          -6.8500000000000005
+        ],
+        "actual_savedmap_projection_world_m": [
+          -2.9129161834716797,
+          0.177588552236557,
+          -6.849999904632568
+        ],
+        "original_projection_distance_m": 0.0729161834717422,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      {
+        "purpose": "standby:bathroom_1:0",
+        "uid": 0,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -9.312915611267089,
+          0.177588552236557,
+          -7.0999998953359675
+        ],
+        "original_declared_world_m": [
+          -8.75,
+          0.177588552236557,
+          -7.1
+        ],
+        "actual_savedmap_projection_world_m": [
+          -9.26291561126709,
+          0.177588552236557,
+          -7.099999904632568
+        ],
+        "original_projection_distance_m": 0.5129156112670987,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      },
+      {
+        "purpose": "standby:laundryroom_1:0",
+        "uid": 0,
+        "kind": "FIXED_MEASURED_PROJECTION_PLUS_POINT05_INWARD_AUTHORING_CANDIDATE",
+        "declared_world_m": [
+          -1.6186134712253655,
+          0.177588552236557,
+          -7.407624002301473
+        ],
+        "original_declared_world_m": [
+          -2.0,
+          0.177588552236557,
+          -7.45
+        ],
+        "actual_savedmap_projection_world_m": [
+          -1.6683076620101929,
+          0.177588552236557,
+          -7.413145542144775
+        ],
+        "original_projection_distance_m": 0.3337335136676372,
+        "fixed_additional_inward_m": 0.05,
+        "inward_direction_basis": "Unit horizontal vector from rejected nominal to its single actual saved-map nearest projection; no search or alternative candidates",
+        "native_clearance_reach_roommembership_verified": false
+      }
+    ],
+    "extra_purpose_aliases": {
+      "region:bedroom_change_stage:1": "station:bedroom_change:1",
+      "station:bedroom_change:0": "region:bedroom_change_stage:0"
+    },
+    "unchanged": [
+      "all furniture/fixture/tool object poses",
+      "all task goals/actions/timings",
+      "bed mattress/head/entry",
+      "all existing physical thresholds including .04 floor gate",
+      "all original good endpoints",
+      "all resident-tool approach points (nonmovable, not used as transports)"
+    ],
+    "limits": "Nearest-map points plus a single fixed .05m interior direction are prospective authoring candidates. Must be queried on saved native map before freeze; current live route/body clearance and actual grasps still unverified. Named standby rooms remain declared task zones, not independently measured architectural room membership.",
+    "new_Env": 0,
+    "model": 0,
+    "seed_reserved": false
+  },
+  "Env_constructors": 0,
+  "Simulator_constructors": 0,
+  "rendering": 0,
+  "native_time_steps": 0,
+  "model_calls": 0,
+  "seed_consumed": false,
+  "map_rebuilt": false,
+  "source_geometry_changed": false,
+  "task_actions_allowed": false,
+  "limitation": "Saved pre-prop map. Current added-prop/body clearance, live endpoint/route, physical work and task success remain unverified."
+}

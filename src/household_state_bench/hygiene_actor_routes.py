@@ -106,10 +106,9 @@ def route_geometry(points,other,added,*,actor_radius=.45,fixture_radius=.25):
 def plan_static_nav_route(driver,start,goal,added):
     """Shared read-only STATIC branch of the existing motor, not actor planning.
 
-    No new projection, waypoint candidate or endpoint tolerance is introduced.
-    Raw endpoints must equal their requested native Vector3 representations.
-    Whether the installed SDK always preserves those endpoints is still a
-    native qualification question; a mismatch fails closed, never searches.
+    One read-only current-island floor query distinguishes the actual body
+    start from the native floor representation. XZ and the canonical goal
+    remain exact; no body/goal move, new waypoint or tolerance is introduced.
     """
     from .family_navigation import path_clear
     from .hygiene_reference import CONTROLS
@@ -118,7 +117,8 @@ def plan_static_nav_route(driver,start,goal,added):
     if any(len(p)!=3 or not all(math.isfinite(v) for v in p) for p in (begin,end)):
         raise ValueError('Finite native start and canonical goal required')
     result=dict(status=None,reason=None,raw_find_path=None,raw_points=None,path=None,points=None,
-        start=begin,canonical_goal=end,direct_fixture_clear=None,fixed_fixture_route=None,
+        start=begin,requested_body_start=begin,canonical_floor_start=None,current_walking_island=None,
+        canonical_goal=end,direct_fixture_clear=None,fixed_fixture_route=None,
         fixture_radius_m=CONTROLS['added_fixture_clearance_m'],actual_native_seconds=clock)
     def finish(status,reason=None):
         if float(w.sim.get_world_time())!=clock:
@@ -129,6 +129,14 @@ def plan_static_nav_route(driver,start,goal,added):
         try:rows=[[float(v) for v in p] for p in values]
         except (TypeError,ValueError):return None
         return rows if rows and all(len(p)==3 and all(math.isfinite(v) for v in p) for p in rows) else None
+    try:
+        _,floor,island=connected_floor_approach(w.sim.pathfinder,w.mn.Vector3,begin,begin)
+    except ValueError as error:
+        return finish('BAD_CURRENT_FLOOR_START',str(error))
+    floor=[float(v) for v in floor]
+    result.update(canonical_floor_start=floor,current_walking_island=island)
+    if len(floor)!=3 or floor[0]!=begin[0] or floor[2]!=begin[2]:
+        return finish('BAD_CURRENT_FLOOR_START','Current-island floor projection changes exact body XZ')
     native=w.hs.ShortestPath();native.requested_start=w.mn.Vector3(begin);native.requested_end=w.mn.Vector3(end)
     result['raw_find_path']=bool(w.sim.pathfinder.find_path(native))
     if not result['raw_find_path']:
@@ -136,10 +144,10 @@ def plan_static_nav_route(driver,start,goal,added):
     raw=finite_path(native.points)
     if raw is None:return finish('BAD_NATIVE_ROUTE','Empty, malformed or nonfinite native polyline')
     result['raw_points']=raw
-    if raw[0]!=begin or raw[-1]!=end:
-        return finish('BAD_NATIVE_ROUTE','Native polyline endpoints differ from exact requested Vector3 endpoints')
-    result['direct_fixture_clear']=path_clear(raw,added,radius=CONTROLS['added_fixture_clearance_m'])
-    selected=raw
+    if raw[0]!=floor or raw[-1]!=end:
+        return finish('BAD_NATIVE_ROUTE','Native polyline endpoints differ from exact current floor start or canonical goal')
+    selected=[begin]+raw[1:]
+    result['direct_fixture_clear']=path_clear(selected,added,radius=CONTROLS['added_fixture_clearance_m'])
     if not result['direct_fixture_clear']:
         fixed=static_fixture_route(driver,begin,end,added);result['fixed_fixture_route']=fixed
         if fixed['points'] is None:

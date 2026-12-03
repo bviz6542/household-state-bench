@@ -43,9 +43,13 @@ def finite(value, name='native time'):
     return float(value)
 
 
-def validate_driver_plan(plan,layout=None):
-    if plan.get('native_driver_profile') != PROFILE or plan.get('mode') != 'reference':
-        raise DriverBlocked('This new driver is scripted-reference only, with an explicit V2 profile')
+def validate_driver_plan(plan,layout=None,*,model_mode=False):
+    expected='qwen' if model_mode else 'reference'
+    if plan.get('native_driver_profile') != PROFILE or plan.get('mode') != expected:
+        raise DriverBlocked('Explicit V2 driver mode/profile required; reference cannot silently run a model')
+    if model_mode:
+        from .hygiene_v2_qwen_driver import validate_model_controls
+        validate_model_controls(plan)
     if plan.get('private_policy') not in POLICIES:
         raise ValueError('Explicit finite private human preference required')
     count = plan.get('control_budget')
@@ -160,7 +164,8 @@ class EveningCareNativeDriver(HygieneTaskDriver):
     Without real garment rendering evidence, it stops explicitly at ChangeClothes.
     """
     def __init__(self, world, *, garment=None):
-        self.counts = validate_driver_plan(world.plan,getattr(world,'layout',None))
+        self.counts = validate_driver_plan(world.plan,getattr(world,'layout',None),
+                                          model_mode=getattr(self,'MODEL_MODE',False))
         if (getattr(world, 'geometry_survey_mode', None) is not False
                 or world.profile != 'hygiene_evening_v2_native_scene_v1'
                 or world.initialization_status != 'V2_INITIAL_SCENE_CONFIGURED_NOT_A_REFERENCE_RESULT'):
@@ -425,6 +430,10 @@ class EveningCareNativeDriver(HygieneTaskDriver):
         self.w.write('native_v2_work_acks.json',self.work_acks)
 
     def schedule(self):
+        self.schedule_robot()
+        self.schedule_human()
+
+    def schedule_robot(self):
         if 0 not in self.jobs and 0 not in self.spatial.clear_jobs:
             options=self.flow.helpful_transports()
             # A reference preference, not a capability restriction or model mask.
@@ -436,6 +445,8 @@ class EveningCareNativeDriver(HygieneTaskDriver):
                 selected=list(choice) if choice else None,reference_transport_preference=REFERENCE_TRANSPORT_PREFERENCE,
                 private_not_model_input=True,not_unique_or_optimal_GT=True,public_capability_and_grammar_unchanged=True))
             if choice:self.start_transport(0,*choice)
+
+    def schedule_human(self):
         if 1 not in self.jobs and 1 not in self.spatial.clear_jobs:
             choice=choose_human(self.flow,self.policy)
             self.private_decisions.append(dict(tick=self.w.tick,actor='human',selected=list(choice) if choice else None,

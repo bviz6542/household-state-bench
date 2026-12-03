@@ -370,7 +370,8 @@ class _SessionRuntimeCoreV2(ExerciseAllHeadingRuntimeV9):
             feet = _feet_geometry(w.actor(1), _named_links(w.actor(1)), _urdf_visual_boxes(w.runtime["humanoid_urdf"]))
             floor = min(float(row["min_world"][1]) for row in feet)
             floor_scope = "CURRENT_NATIVE_VISUAL_SOLE_PRESERVATION_NOT_SUPPORT_RAY"
-        pose = NativeSessionRetargetV5(w.actor(1), self.timeline, w.layout["scene_transform_rows"],
+        pose_class = getattr(self, "session_retarget_class", NativeSessionRetargetV5)
+        pose = pose_class(w.actor(1), self.timeline, w.layout["scene_transform_rows"],
             floor, w.runtime["humanoid_urdf"])
         pose.native_metadata.update(session_floor_scope=floor_scope, supplied_floor_zone=floor_zone)
         return pose
@@ -500,7 +501,9 @@ class _SessionRuntimeCoreV2(ExerciseAllHeadingRuntimeV9):
         else:
             self.robot_job = job
         self.event(actor+"_action_attempt", action=action, object_id=key, source=source, target=target,
-            scripted_reference=True, model_request=False, actor_capabilities_identical=True)
+            scripted_reference=actor == "human" or getattr(self, "robot_policy", "reference") == "reference",
+            model_request=actor == "robot" and getattr(self, "robot_policy", "reference") == "qwen",
+            actor_capabilities_identical=True)
         return True
 
     def start_robot(self):
@@ -1116,7 +1119,7 @@ class _SessionRuntimeCoreV2(ExerciseAllHeadingRuntimeV9):
     def native_terminal(self):
         evidence = self.flow.terminal_current_evidence(FINAL)
         passed = self.flow.current_terminal(evidence) if self.flow.terminal() else False
-        return dict(evidence, pass_current=bool(passed), model_calls=0,
+        return dict(evidence, pass_current=bool(passed), model_calls=self.qwen_client.count if getattr(self, "qwen_client", None) else 0,
             reference_allocation=self.allocation, current_state_not_ever_latch=True)
 
     def _flush(self, error):
@@ -1132,7 +1135,8 @@ class _SessionRuntimeCoreV2(ExerciseAllHeadingRuntimeV9):
         w.write("session_stop.json", dict(error=error, actual_tick=w.tick, native_seconds=self._clock(),
             current_jobs=jobs, both_hands_empty=w.hands_empty(), allocation=self.allocation,
             completed_human_transports=self._completed_human_transports,
-            completed_robot_transports=self._completed_robot_transports, model_calls=0,
+            completed_robot_transports=self._completed_robot_transports,
+            model_calls=self.qwen_client.count if getattr(self, "qwen_client", None) else 0,
             current_manipulation_physical_wait_count=len(self._current_manipulation_blocks),
             semantic_early_clear_attempt_count=sum(1 for e in self.flow.private_audit()["events"]
                 if e.get("event") == "transport_attempt" and e.get("early_clear_attempt") is True),

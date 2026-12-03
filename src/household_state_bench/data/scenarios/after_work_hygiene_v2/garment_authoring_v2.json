@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "scenario_id": "after_work_hygiene_v2",
+  "kind": "INITIAL_GARMENT_BIND_AUTHORING_PARAMETERS_V2",
+  "status": "PRE_MODEL_EVALUATION_AUTHORING_CORRECTION_NATIVE_WORN_FIT_PENDING",
+  "scope": "INITIAL_GARMENT_BIND_ONLY_NOT_CARE_BED_FLOOR_NAVIGATION_OR_REACH_VALIDATION",
+  "upright_reference": {
+    "head_to_ankle_span_bounds_m": [
+      1.2,
+      1.9
+    ],
+    "maximum_lean_ratio": 0.17632698070846498
+  },
+  "maximum_initial_angle_degrees": 10.0,
+  "prior_authoring_proposal": {
+    "maximum_lean_ratio": 0.1,
+    "equivalent_angle_degrees": 5.710593137499643,
+    "outcome": "Consumed full reference107040007 rejected before care/model; preserve original failure and config unchanged."
+  },
+  "rationale": "The installed avatar reset and locomotion controller both read the same supplied motion stop_pose joints. The saved paused factory neutral stance has head-to-mean-ankle lean about7.57 degrees and vertical span1.381m. The earlier5.71-degree proposal was an unvalidated initial garment authoring restriction; preserve the natural mocap stance and declare10degrees before any new27B evaluation rather than retargeting its body.",
+  "provided_mocap_source": {
+    "motion_file_sha256": "601b8b210e00c73bf26e6ec9d5e2573d2e8b1f815a2e2e172fc1ae53262c69d8",
+    "avatar_sdk_source_sha256": "14403bb58ea3661db12046c438fa58f1e164ca9c555358e950f344ea3c8e8f5e",
+    "controller_sdk_source_sha256": "ea9b9982278ee5343e380579ae9b9d59ec266dd381210eb04fcb67ce90491955",
+    "reset_and_stop_share_joints": true
+  },
+  "saved_evidence": [
+    {
+      "path": "benchmark/evidence/hygiene_evening_v2_garment_authoring_v2/prior_hgd4_initial_human_stature_readonly_v1.json",
+      "sha256": "69cea4fb9f1c3ab0aabfe763e19a0398be7602123ea5f8cceecff89d3a6e3a9a"
+    },
+    {
+      "path": "benchmark/evidence/hygiene_evening_v2_garment_authoring_v2/prior_hgd4_seven_garment_source_fit_precheck_v1.json",
+      "sha256": "8c70250bcd2e1721153754ec4c36c1719c13e3c0ef72ba70f80da93652c6235d"
+    }
+  ],
+  "unchanged": [
+    "Native avatar joints/base/initial pose",
+    "Garment source meshes/scales/markers and all seven per-part coverage/overrun limits",
+    "Head-to-ankle span1.2..1.9m",
+    "Navigation/floor/support/ray/hand-reach thresholds",
+    "Care, dressing and bed transition physical evidence gates",
+    "Task objects/goals/human policy/timings/actions"
+  ],
+  "claims": {
+    "new_native_FK": false,
+    "new_native_worn_fit": false,
+    "render_visibility_verified": false,
+    "task_complete": false,
+    "model_evaluated": false,
+    "avatar_pose_changed": false,
+    "mesh_changed": false
+  },
+  "interpretation": "CPU arithmetic reuses saved prior diagnostic native FK. It is not exact replay of full reference107040007, not a new native fit and not a benchmark performance improvement."
+}

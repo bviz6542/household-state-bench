@@ -1,0 +1,56 @@
+{
+  "status": "PRIOR_CLOSED_DIAGNOSTIC_FK_ARITHMETIC_NOT_EXACT_FULLREF2_REPLAY",
+  "source": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hgd4\\case\\native_scene_identity.json",
+    "sha256": "9c31e2379cc24cced8a03de00e8fac8d4ddcb800a24256882c2fb65da3666384"
+  },
+  "actor_native_id": 317,
+  "tick": 0,
+  "native_time_seconds": 0.0,
+  "actual_named_bone_origins_world_m": {
+    "head": [
+      -10.485074043273926,
+      1.6575887203216553,
+      -8.24615478515625
+    ],
+    "left_ankle": [
+      -10.60311222076416,
+      0.2733479142189026,
+      -8.058459281921387
+    ],
+    "right_ankle": [
+      -10.471757888793945,
+      0.2798384726047516,
+      -8.082193374633789
+    ]
+  },
+  "mean_ankle_world_m": [
+    -10.537435054779053,
+    0.2765931934118271,
+    -8.070326328277588
+  ],
+  "head_ankle_delta_m": [
+    0.05236101150512695,
+    1.3809955269098282,
+    -0.1758284568786621
+  ],
+  "vertical_span_m": 1.3809955269098282,
+  "horizontal_lean_ratio": 0.13284570119970288,
+  "declared_limits": {
+    "head_to_ankle_span_bounds_m": [
+      1.2,
+      1.9
+    ],
+    "maximum_lean_ratio": 0.1
+  },
+  "vertical_span_within_limit": true,
+  "lean_within_limit": false,
+  "exact_new_fullref2_measurements_available": false,
+  "causal_limitations": [
+    "Same initializer and authored base coordinates but a different consumed seed and actual run.",
+    "No stored initial joint arrays/stop-pose comparison, so do not assert whether default joint randomization or a specific reset caused the deviation.",
+    "No new native/model/SDK/scene action or limit change."
+  ],
+  "new_Env": 0,
+  "model": 0
+}

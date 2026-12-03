@@ -1,0 +1,30 @@
+{
+  "status": "CLOSED_FAILURE_EVIDENCE_PASS",
+  "archive_sha256": "8d74ac8aeae1ff62d85fa1b89a2de087aca5bdff46e3e3e49f0a9b6656d55ac3",
+  "payload_files": 97,
+  "CRC": true,
+  "all_manifest_SHA": true,
+  "cause": "start_transport constructs job after current claim and route expression; legacy source/back route chosen before V6 job-based predicate existed",
+  "route": {
+    "type": "seated_route",
+    "tick": 1200,
+    "world_time": 19.99999999999961,
+    "actor": "human",
+    "station": "old_desk",
+    "declared": [
+      -6.8602399826049805,
+      0.18,
+      -8.295950000000001
+    ],
+    "actual": [
+      -6.8602399826049805,
+      0.177588552236557,
+      -8.295949935913086
+    ],
+    "snap_error_m": 6.408691533010824e-08
+  },
+  "full_reference_success": false,
+  "human_grasp": 0,
+  "policy_failure": false,
+  "time": 1796284008.8910685
+}

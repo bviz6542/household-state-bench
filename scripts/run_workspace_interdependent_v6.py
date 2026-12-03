@@ -3,14 +3,15 @@ import argparse,hashlib,json,os,sys,traceback
 from pathlib import Path
 
 
-def component(world):
+def component(world,key='laptop'):
     from household_state_bench.workspace_seated_state_v4 import PlanningSnapshot,sensor_nodes,native_state,adapter_reference_digest
     from household_state_bench.workspace_transitions import PlanningClock
     from household_state_bench.workspace_arm_transport_v6 import plan_palm_reach,carry_object_matrix,object_matrix
     from household_state_bench.workspace_human_reach_v14 import set_fraction
     w=world;w.VIEWER_TITLE='V6 PAUSED POSE DIAGNOSTIC | NOT A TASK EXECUTION'
     pins=sensor_nodes(w);initial=PlanningSnapshot(w);initial._sensor_node_keepalive=pins
-    key='laptop';w.jobs[1]=dict(type='transport',key=key,phase='approach',held=False,points=[])
+    assert key in('laptop','keyboard')
+    w.jobs[1]=dict(type='transport',key=key,phase='approach',held=False,points=[])
     point=w.route(1,w.items[key].translation)[-1]
     w.set_ground(1,point,w.items[key].translation)
     w.jobs[1]['upright_native']=native_state(w)
@@ -91,7 +92,7 @@ def main():
     w=InterdependentWorkspaceWorld.__new__(InterdependentWorkspaceWorld);error=None;closed=False
     try:
         w.__init__(repo,plan['runtime'],plan['output'],plan['seed'],controls=plan['controls'])
-        if plan['kind']=='motion_probe':component(w)
+        if plan['kind']=='motion_probe':component(w,plan.get('probe_item','laptop'))
         else:
             assert plan['kind']=='reference';reference_preflight(w);w.run()
         w.close(setup_only=plan['kind']=='motion_probe');closed=True

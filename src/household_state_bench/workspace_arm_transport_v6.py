@@ -57,6 +57,17 @@ def plan_palm_reach(w, job, desired_object, phase, *, support_other=False):
         # Original SDK body/arm samples precede the constrained refinement.
         pose=_prepare(w.env,grip.tolist(),1,face_target=False)
         pose.base=w.mn.Matrix4(original[2]);pose.apply()
+        body_seed='original_SDK_bilateral_body_blend'
+        if key=='keyboard'and phase!='carry':
+            # This is a single-hand edge pickup. A bilateral-average torso
+            # left the right elbow fully extended and the palm 2cm high in J.
+            # Retain the SDK's original RIGHT-hand reach body instead; do not
+            # move the admitted ground point or loosen the arm/fit guards.
+            c=pose.controller;c.reset(pose.base);c.calculate_stop_pose()
+            c.calculate_reach_pose(w.mn.Vector3(grip),index_hand=hand)
+            pose.joints=list(c.joint_pose);pose.offset=w.mn.Matrix4(c.obj_transform_offset)
+            pose._v9_body_seed=list(pose.joints);pose.apply()
+            body_seed='original_SDK_active_right_hand_body'
         if phase=='carry':
             upright=job['upright_native']
             pose.offset=w.mn.Matrix4(np.asarray(upright['O']))
@@ -70,7 +81,7 @@ def plan_palm_reach(w, job, desired_object, phase, *, support_other=False):
         attachments={};ee_targets=[]
         for h in(0,1):
             if h==hand or support_other and key=='laptop':
-                if key=='laptop':
+                if key in('laptop','keyboard'):
                     right=np.asarray(desired_object.transform_vector(w.mn.Vector3(1.,0.,0.)))
                     normal=-right if h==hand else right
                 else:normal=up if key=='keyboard'else-up
@@ -89,6 +100,7 @@ def plan_palm_reach(w, job, desired_object, phase, *, support_other=False):
             finger_modes={hand:'open',other:'open'if support_other else'preserve'},
             urdf_path=w.runtime['humanoid_urdf'],iterations=80,tolerance=.025,
             attachment_targets=attachments,strict=False)
+        receipt['SDK_body_seed']=body_seed
         w.write('human_anatomical_'+key+'_'+phase+'_latest.json',receipt)
         if not receipt.get('natural_arm_pose_valid'):
             try:

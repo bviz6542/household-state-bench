@@ -87,6 +87,15 @@ class CoupledWorkspace(unittest.TestCase):
         self.assertFalse(human_laptop_route({},dict(laptop=dict(actor='robot'))))
         self.assertFalse(human_laptop_route(dict(type='work_transition',key='laptop'),{}))
         self.assertFalse(human_laptop_route(dict(type='transport',key='mouse'),{}))
+        self.assertTrue(human_laptop_route({},dict(keyboard=dict(actor='human'))))
+
+    def test_opt_in_qwen_v6_uses_its_protocol_and_robot_controller(self):
+        from household_state_bench.workspace_qwen_v5 import public_protocol,QwenWorkspaceV5World
+        from household_state_bench.workspace_qwen_v6 import QwenWorkspaceV6World
+        root=Path(__file__).resolve().parents[1]
+        self.assertIn('keyboard_area',public_protocol(root,QwenWorkspaceV6World.PROTOCOL)['object_ids'])
+        self.assertEqual(QwenWorkspaceV6World._schedule_robot,QwenWorkspaceV5World._schedule_robot)
+        self.assertEqual(QwenWorkspaceV6World.WORK_COUNT,2)
 
 
 if __name__=='__main__':unittest.main()

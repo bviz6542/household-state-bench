@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "workspace_relocation_v6",
   "task_version": "6",
-  "stage": "DEFINITION_ONLY",
+  "stage": "CPU_CONTRACT_TESTED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -95,15 +95,18 @@
     },
     {
       "id": "pure_contract_tests",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Verify meaningful invalid transitions and evidence gates without claiming native execution."
+      "status": "PASS",
+      "evidence": [
+        "tests/test_workspace_interdependent_v6.py",
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json"
+      ],
+      "note": "9 V6 boundaries; 142 workspace CPU tests pass. No native/model success inferred."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
       "status": "PENDING",
       "evidence": [],
-      "note": "Link successful real native reference, raw frames, physical acknowledgements and current terminal-state evidence before native_ready."
+      "note": "PENDING: H real laptop transport complete, whole episode failed at keyboard. New K body-seed candidate unexecuted; partial evidence is not a full reference."
     },
     {
       "id": "model_evaluation_protocol_and_results",

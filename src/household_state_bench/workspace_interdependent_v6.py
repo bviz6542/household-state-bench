@@ -15,8 +15,8 @@ def human_laptop_route(job,claims):
     # start_transport acquires the current claim BEFORE evaluating the route
     # expression that constructs its job. Do not accidentally use the legacy
     # back-of-table route during this real construction boundary.
-    if job:return job.get('type')=='transport'and job.get('key')=='laptop'
-    return claims.get('laptop',{}).get('actor')=='human'
+    if job:return job.get('type')=='transport'and job.get('key')in('laptop','keyboard')
+    return any(claims.get(k,{}).get('actor')=='human'for k in('laptop','keyboard'))
 
 
 class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
@@ -32,7 +32,7 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
     def __init__(self,*args,**kwargs):
         self.v6_ready=False
         super().__init__(*args,**kwargs)
-        self.human_grips={'laptop':[.205,.035,.04],'keyboard':[.10,.008,.07],
+        self.human_grips={'laptop':[.205,.035,.04],'keyboard':[.175,.022,.04],
             'mouse':[0.,.038,0.],'usb_dock':[0.,.03,0.],'usb_cable':[0.,.012,.08]}
         gm=self.grasp(1)
         if gm.is_grasped:raise RuntimeError('Cannot select a hand with a live grasp')
@@ -46,15 +46,22 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
             if any(part in name for part in('index','middle','ring','pinky','thumb')):
                 start=int(obj.get_link_joint_pos_offset(link))
                 for i in range(start,start+int(obj.get_link_num_joint_pos(link))):self.carry_neutral[i]=q[i]
-        # Author one explicit initial obstruction, before tick0 or any command.
-        self.place_at(self.items['usb_cable'],'new_desk',self.anchors['new_desk']['keyboard'],math.pi)
-        self.last_placed['usb_cable']=self.np.asarray(self.items['usb_cable'].translation).copy()
+        # The cable was authored directly into this footprint by place_item
+        # during the base layout phase, before its non-overlap validation.
         self.v6_ready=True
         self.phase_checkpoints=[];self.phase_checkpoint_keys=set()
         self.write('v6_initial_work_area.json',dict(observation=self.observation(),layout=self.layout_audit(),
             slot_box=self.slot_box(),human_grips=self.human_grips,source='Declared cable obstruction before tick0',
             extra_work_kinds=False))
         if self.observation()['keyboard_slot_clear']:raise RuntimeError('Declared keyboard area obstruction missing')
+
+    def place_item(self,key,station):
+        if (key=='usb_cable'and station=='old_desk'and getattr(self,'configured',False)
+                and not getattr(self,'v6_ready',False)):
+            p=self.place_at(self.items[key],'new_desk',self.anchors['new_desk']['keyboard'],math.pi)
+            self.last_placed[key]=self.np.asarray(p).copy()
+            return p
+        return super().place_item(key,station)
 
     def bounds(self,obj,transform=None):
         m=obj.transformation if transform is None else transform
@@ -80,9 +87,13 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
         job=self.jobs.get(1,{})if hasattr(self,'jobs')else{}
         if (getattr(self,'v6_ready',False)and uid==1
                 and human_laptop_route(job,self.flow.claims)):
+            key=job.get('key')or next(k for k in('laptop','keyboard')if self.flow.claims.get(k,{}).get('actor')=='human')
             station='new_desk'if job.get('held')else'old_desk'
             seat=self.seats[station];c=self.centers[station]
-            desired=self.np.asarray([seat[0]+.685,.18,c[2]+(.625 if station=='old_desk'else-.625)])
+            grip_x=(self.destination_root(key)[0]-self.human_grips[key][0]if station=='new_desk'
+                else self.items[key].transformation.transform_point(self.mn.Vector3(self.human_grips[key]))[0])
+            side=1. if grip_x>=seat[0]else-1.
+            desired=self.np.asarray([seat[0]+side*.685,.18,c[2]+(.625 if station=='old_desk'else-.625)])
             actual=self.np.asarray(self.sim.pathfinder.snap_point(self.mn.Vector3(desired)))
             error=float(self.np.linalg.norm((actual-desired)[[0,2]]))
             self.event('laptop_keyboard_side_approach',declared=desired.tolist(),actual=actual.tolist(),snap_error_m=error)

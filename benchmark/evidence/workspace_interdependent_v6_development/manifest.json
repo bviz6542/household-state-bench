@@ -1,0 +1,33 @@
+{
+  "schema": "workspace_interdependent_v6_development_evidence",
+  "native_ready": false,
+  "primary_reference_ready": false,
+  "stage": "CPU_CONTRACT_TESTED",
+  "CPU_workspace_tests": 142,
+  "new_V6_contracts": 9,
+  "historical_combined_CPU": {
+    "count": 1419,
+    "expected_skips": 10,
+    "scope": "before subsequent keyboard and opt-in Qwen adapter changes"
+  },
+  "model_calls": 0,
+  "training": false,
+  "verified_scope": [
+    "F three paused laptop endpoint poses, actual task execution false",
+    "H real human laptop grasp/carry/place/withdraw/same-ID support release at tick1897/native31.616s",
+    "H full episode ERROR at tick2476/native41.264s, keyboard grasp rejected; not a reference success",
+    "I transient initial cable/key overlap preserved; J fully extended right arm/palm reach rejected"
+  ],
+  "current_candidate": "K: original SDK active-right-hand body for one-handed keyboard, no tolerance relaxation; CPU frozen/native NOT_ATTEMPTED",
+  "remaining": [
+    "native keyboard and complete V6 episode",
+    "whole-video transition visual review",
+    "unmodified Qwen27B on V6",
+    "second human policy and other human allocations"
+  ],
+  "not_claimed": [
+    "dynamic finger force or skin vertex contact",
+    "generalization or model improvement",
+    "an optimal or unique complementary robot policy"
+  ]
+}

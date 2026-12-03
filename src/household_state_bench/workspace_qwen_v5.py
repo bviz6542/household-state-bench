@@ -14,8 +14,8 @@ from .workspace_seated_flow_v4 import ITEMS, DESTINATIONS
 GRAMMAR = tuple('MOVE '+key+' '+DESTINATIONS[key] for key in ITEMS) + ('WAIT',)
 
 
-def public_protocol(repo):
-    path = Path(repo)/NaturalCarryWorkspaceWorld.PROTOCOL
+def public_protocol(repo, protocol_path=None):
+    path = Path(repo)/(protocol_path or NaturalCarryWorkspaceWorld.PROTOCOL)
     protocol = json.loads(path.read_text(encoding='utf-8'))
     if any(line not in protocol['neutral_prompt'].splitlines() for line in GRAMMAR):
         raise ValueError('Every fixed V5 command must be present in the static mission')
@@ -26,7 +26,7 @@ def public_protocol(repo):
 
 def export_input(world, directory, views, current):
     from .family_visualization import make_model_inputs, caption_bird_identities
-    protocol = public_protocol(world.repo)
+    protocol = public_protocol(world.repo, world.PROTOCOL)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     packet = make_model_inputs(views, current)
@@ -43,7 +43,7 @@ def export_input(world, directory, views, current):
     rows[0].update(path=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     prompt = protocol['neutral_prompt']
     (directory/'prompt.txt').write_text(prompt, encoding='utf-8')
-    metadata = dict(schema='workspace_natural_carry_v5_qwen_input_v1',
+    metadata = dict(schema=getattr(world, 'INPUT_SCHEMA', 'workspace_natural_carry_v5_qwen_input_v1'),
         tick=current['tick'], native_time_seconds=current['native_time_seconds'],
         image_order=['bird', 'human', 'robot'], raw_images=raw, model_images=rows,
         identity_captions=labels, cameras=views['cameras'],

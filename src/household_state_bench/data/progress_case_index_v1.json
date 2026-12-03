@@ -1,0 +1,26 @@
+{
+  "schema": "progress_assistance_case_index_v1",
+  "model_input": false,
+  "evidence_status": "CPU_CONTRACT_ONLY",
+  "purpose": "Evaluator-only conceptual cases of changing help needs; not a measured model benchmark result.",
+  "banks": [
+    {"task_id": "family_travel_livingroom_v3", "path": "family_travel_livingroom_v3/private/progress_state_pairs_v1.json", "conceptual_pairs": 7},
+    {"task_id": "dinner_preparation_v8", "path": "dinner_preparation_v8/private/progress_state_pairs_v1.json", "conceptual_pairs": 5},
+    {"task_id": "after_work_hygiene_v2", "path": "after_work_hygiene_v2/private_progress_cases_v1.json", "conceptual_pairs": 6},
+    {"task_id": "workspace_relocation_v6", "path": "workspace_relocation_v6/private/progress_state_pairs_v1.json", "conceptual_pairs": 4},
+    {"task_id": "home_exercise_v2", "path": "home_exercise_v2/private/progress_state_pairs_v1.json", "conceptual_pairs": 4}
+  ],
+  "conceptual_pairs": 26,
+  "synthetic_states": 52,
+  "new_native_matched_pairs": 0,
+  "measured_model_results": null,
+  "readiness": "CPU_CONTRACT_TESTED; actual matched images and public-information qualification are PENDING per case",
+  "field_compatibility": {
+    "history_aliases": ["required_history", "required_public_history"],
+    "visible_cue_aliases": ["required_visible_cues", "required_observable_cues"],
+    "combined_notes": "required_public_information is retained as combined notes, never guessed to be a sufficient history or cue.",
+    "omitted_context_fields": "Keep UNKNOWN/null/nonexhaustive defaults. Never synthesize evidence, idle status or physical safety.",
+    "potential_actions": "potential_blocking_actions and potential_delay_actions remain diagnostic possibilities, not adverse action labels."
+  },
+  "runtime_effect": "No case bank is sent to the model or installed as a default native controller. Existing task goals, assets and public input protocol are unchanged."
+}

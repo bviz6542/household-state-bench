@@ -1,0 +1,73 @@
+{
+  "schema": "independent_cpu_source_review_v1",
+  "status": "PASS_CPU_SOURCE_SCOPE_NATIVE_PENDING",
+  "reviewer": "/root/hygiene_latest_main_qwen",
+  "reviewer_kind": "codex_assistant",
+  "source_worktree": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\wexp1",
+  "files_sha256": {
+    "benchmark/evaluation/progress_case_index_v1.json": "7e453ddd84c732c4ed4b99306ea772d01bb65c72c3e6ef2ea0e7be855e97e37f",
+    "src/household_state_bench/data/progress_case_index_v1.json": "7e453ddd84c732c4ed4b99306ea772d01bb65c72c3e6ef2ea0e7be855e97e37f",
+    "scripts/validate_progress_assistance_cases_v1.py": "d4e6f53c9ff25aca654abc64fde0f3bc7b9bb07971eafa1013181edadff45a7d",
+    "docs/progress_task_improvements_v1.md": "67e69f8071901ececd3fa98be679fa6ea0a920767cac84f8f2e979b18e576309"
+  },
+  "common_assessor_source_sha256": "f2604bee70686b826f278edae9cec8b832258e09d53f1b182f029f62963340f6",
+  "findings": [],
+  "source_review": [
+    "Index is explicitly private/CPU-only and enumerates26 conceptual pairs/52 semantic states across five task families, not actual matched observations.",
+    "Hygiene history/cue aliases are losslessly read; contradictory coexisting aliases reject. Workspace/exercise combined notes stay combined and do not fabricate sufficient history or cues.",
+    "Known native-ready flags, nonzero actual-run counters, nonempty native/input-pair arrays, result objects and nonpending native statuses reject CPU-only inventory validation.",
+    "All authored contexts must remain CPU-only/UNKNOWN with no actual image/history/input evidence; shared assessor must return score_eligible=false for all checked literals.",
+    "Potential delay/blocking diagnostic sets are not promoted into adverse labels; omitted nonexhaustive fields are not changed to exhaustive truth.",
+    "Read-only validation uses author/package byte equality and hashes; optional receipt uses exclusive creation. No native/model/SDK loading or model-input hook is added."
+  ],
+  "new_independent_boundary_checks": {
+    "baseline": {
+      "result": "ACCEPTED",
+      "fixtures": "One synthetic task/pair/twoUNKNOWN contexts, privateCPU-only."
+    },
+    "negative_count": 8,
+    "all_expected_rejected": true,
+    "results": [
+      {
+        "case": "case_native_provenance",
+        "result": "REJECTED: Inventory metadata claims non-CPU evidence"
+      },
+      {
+        "case": "context_information_true",
+        "result": "REJECTED: Conceptual cases have not established information sufficiency"
+      },
+      {
+        "case": "context_model_input_true",
+        "result": "REJECTED: Context must stay private and CPU-only"
+      },
+      {
+        "case": "nonempty_native_evidence",
+        "result": "REJECTED: native_evidence must be empty"
+      },
+      {
+        "case": "contradictory_history_alias",
+        "result": "REJECTED: Contradictory information aliases: required_history"
+      },
+      {
+        "case": "native_bank_ready",
+        "result": "REJECTED: native_ready must be false in a conceptual bank"
+      },
+      {
+        "case": "new_native_runs_nonzero",
+        "result": "REJECTED: new_native_runs must be zero"
+      },
+      {
+        "case": "native_input_pairs_nonempty",
+        "result": "REJECTED: actual_same_tick_public_input_pairs must be empty"
+      }
+    ],
+    "stub_boundary": "validator.read was mocked with fresh synthetic dictionaries and Path.read_bytes returned identical synthetic bytes only for these metadata boundary checks. This does not establish actual casebank/package parity or filesystem hashing correctness."
+  },
+  "actual_five_bank_validation_runs_by_reviewer": 0,
+  "old_component_tests_repeated": 0,
+  "actual_native_or_model_runs": 0,
+  "scope_limits": [
+    "ROOT will run one integrated actual-five-bank/package inventory and combined suite; this note does not preclaim those results.",
+    "Metadata truth inventory is not an auditor of saved native/image/model evidence, physical feasibility or actual VLM performance."
+  ]
+}

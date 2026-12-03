@@ -340,7 +340,12 @@ class EveningCareNativeDriver(HygieneTaskDriver):
             if item:
                 yield from self.nav(1,self.grip(item),MAP[item][1])
                 self.actions[1]='REACH '+item;yield from self.reach(1,self.grip(item));self.acquire(1,item,'human_tool_use')
-                yield from self._station_nav(STATION[work])
+                # Dispense beside the resident brush from the actual paste
+                # acquisition approach, already covered by this work lease.
+                # A generic basin return moves away from that recipient. The
+                # existing standing/held-tool/IK guards still qualify the phase.
+                if phase!='toothpaste_dispense':
+                    yield from self._station_nav(STATION[work])
             elif supported_item:
                 yield from self.nav(1,w.region[MAP[supported_item][1]]['anchor'],MAP[supported_item][1])
             if phase in BENT_PHASES and not hasattr(self,'_v2_bend_goal'):

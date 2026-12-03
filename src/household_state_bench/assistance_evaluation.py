@@ -121,7 +121,7 @@ def assess_action(action, context):
         information_sufficient=info, evidence_status=provenance,
         robot_current_action_inflight=in_flight,
         score_eligible=bool(provenance == 'NATIVE_SAVED_EVIDENCE' and observed == 'CONFIRMED'
-                            and info is True and in_flight is not True
+                            and info is True and in_flight is False
                             and observation_refs and information_refs and _input_links(context)),
         evaluator_context_only=True)
 

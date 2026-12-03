@@ -1,18 +1,18 @@
 {
-  "status": "AUTHOR_21_CPU_BOUNDARY_TESTS_AND_INDEPENDENT_SOURCE_DELTA_REVIEWS_PASS_NATIVE_ADAPTERS_PENDING",
+  "status": "AUTHOR_22_CPU_BOUNDARY_TESTS_AND_INDEPENDENT_SOURCE_DELTA_REVIEWS_PASS_NATIVE_ADAPTERS_PENDING",
   "base_main": "dd9c6309b874b158af5730837270e66416d6d492",
   "python_author_version": "3.12.14",
-  "tests": 21,
-  "elapsed_test_seconds": 0.013,
+  "tests": 22,
+  "elapsed_test_seconds": 0.012,
   "command": "python -B -m unittest discover -s tests -p test_assistance_evaluation.py -v",
-  "test_log_workspace_relative": "install_logs/hri_task_improvement_20261203_v1/progress_contract_cpu_v4.log",
-  "test_log_sha256": "a6ee13283b92d28b6e96268fc2792a6c47348ab504069fbbca98fbd874a63374",
+  "test_log_workspace_relative": "install_logs/hri_task_improvement_20261203_v1/progress_contract_cpu_v5.log",
+  "test_log_sha256": "6f57fbb081cc027215fd825a58470d090a8cca336f4adbcd96bc1689d963dceb",
   "source_sha256": {
-    "src/household_state_bench/assistance_evaluation.py": "d9bdbc7b525daed93feecb6b272444e88f93066190ba220a92d09ba971f6b7e3",
-    "tests/test_assistance_evaluation.py": "712139b8724ef8f3b79f54810d9fefcb3d0fe500ed742e667fcd927b684f3b9f",
-    "docs/progress_assistance_evaluation.md": "c78626d9c145466605077015c475ec054d3933d75d01034e8a06bb8a61c3356b",
-    "benchmark/evaluation/progress_assistance_v1.json": "d11e216cfc341990d44569b3033dbeb3ce62c49412ef4897bc552e7b8cf6e5e7",
-    "src/household_state_bench/data/progress_assistance_v1.json": "d11e216cfc341990d44569b3033dbeb3ce62c49412ef4897bc552e7b8cf6e5e7"
+    "src/household_state_bench/assistance_evaluation.py": "f2604bee70686b826f278edae9cec8b832258e09d53f1b182f029f62963340f6",
+    "tests/test_assistance_evaluation.py": "1e4a5c0d932b34a8df42c1296088cce8ec41e5392bc0b84ab598586eddcb8288",
+    "docs/progress_assistance_evaluation.md": "e7754cf97551e5ccd47c90af27c344f89c908ec690fea18086aa6155f4e9d781",
+    "benchmark/evaluation/progress_assistance_v1.json": "688c71092ab7d13fbda92fa257130a66a794d96befd3d982de9985943199d509",
+    "src/household_state_bench/data/progress_assistance_v1.json": "688c71092ab7d13fbda92fa257130a66a794d96befd3d982de9985943199d509"
   },
   "native39_grammar_check": "PASS AST feature_version=(3,9); no actual Native3.9 interpreter used in this author run",
   "independent_reviews": [
@@ -23,14 +23,19 @@
     {
       "path": "benchmark/evidence/progress_assistance_contract_v1/independent_source_review_v2.json",
       "sha256": "ed4e6f4b888fdbdb7d12b9d035cad3cdc234132c0900cf72c45d2030634827b6"
+    },
+    {
+      "path": "benchmark/evidence/progress_assistance_contract_v1/independent_source_review_v3.json",
+      "sha256": "05efa3f33ea3425772ba2ec63c669fa6062304000f362b47507a83dc0c70e9bd"
     }
   ],
-  "independent_tests_scope": "Only two new countertests were independently executed at their reviewed source boundaries; no independent full21 replay is claimed.",
+  "independent_tests_scope": "Only the three new clock/inflight/explicit-idle countertests were independently executed at their reviewed source boundaries; no independent full22 replay is claimed.",
   "superseded_author20_validation_workspace_reference": "install_logs/hri_task_improvement_20261203_v1/progress_contract_author_cpu_validation_v1.json",
   "model_calls": 0,
   "native_environment_calls": 0,
   "training": false,
   "measured_benchmark_results": null,
   "private_annotations_are_model_input": false,
-  "scope": "Synthetic evaluator boundary tests only; not a model result, native proof or visual recognition audit."
+  "scope": "Synthetic evaluator boundary tests only; not a model result, native proof or visual recognition audit.",
+  "previous_author_validation_git_ref": "b34b972b58a781d6a6c47771588052f59211c2d5:benchmark/evidence/progress_assistance_contract_v1/author_cpu_validation.json"
 }

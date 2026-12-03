@@ -75,8 +75,9 @@ checks the link structure; the producer/archive auditor must hash and link the
 actual saved bytes. The scorer does not prove that an annotation is visually
 correct or replay a model/encoder. These private annotations are never prompts,
 captions, action masks or model-visible recommended actions.
-An explicit `robot_current_action_inflight=true` context is unscorable as a fresh
-decision even if the other supplied native/observation links are present.
+Explicit `robot_current_action_inflight=false` is required for fresh-decision
+scoring. A busy or unknown executor state remains unscorable even if the other
+supplied native/observation links are present.
 
 `adaptation_delays(changes, decisions)` starts at the first new observation after
 a source-backed change for which the robot is idle, the change is confirmed and

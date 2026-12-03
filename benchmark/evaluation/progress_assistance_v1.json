@@ -33,11 +33,11 @@
     "evidence_status": ["CPU_CONTRACT_ONLY", "NATIVE_SAVED_EVIDENCE"],
     "observation_status": ["CONFIRMED", "NOT_VISIBLE", "UNKNOWN"],
     "information_sufficient": [true, false, null],
-    "robot_current_action_inflight": "true excludes fresh-decision scoring; record-level robot_in_flight must also be false for an adaptation opportunity.",
+    "robot_current_action_inflight": "Explicit false is required for fresh-decision scoring; true/null/missing are unscored. Record-level robot_in_flight must also be false for an adaptation opportunity.",
     "literal_action_sets": ["useful_actions", "useful_prefetch_actions", "redundant_actions", "premature_removal_actions", "conflicting_actions", "blocking_actions", "valid_actions", "invalid_actions", "safe_actions", "unsafe_actions"],
     "exhaustiveness_flags_default_false": ["useful_actions_exhaustive", "valid_actions_exhaustive", "safe_actions_exhaustive"],
     "justified_wait": [true, false, null],
-    "actual_score_requirements": ["NATIVE_SAVED_EVIDENCE", "CONFIRMED observation", "information_sufficient=true", "observation_evidence", "information_evidence", "input_evidence"],
+    "actual_score_requirements": ["NATIVE_SAVED_EVIDENCE", "CONFIRMED observation", "information_sufficient=true", "robot_current_action_inflight=false", "observation_evidence", "information_evidence", "input_evidence"],
     "input_evidence": ["observation_id", "input_sha256", "image_sha256.bird", "image_sha256.human", "image_sha256.robot", "prompt_sha256", "feedback_sha256", "tick", "native_time_seconds", "references"]
   },
   "decision_diagnostics": {

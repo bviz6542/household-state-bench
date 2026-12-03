@@ -1,0 +1,31 @@
+{
+  "schema": "independent_cpu_source_review_delta_v1",
+  "status": "PASS_CPU_SOURCE_SCOPE_NATIVE_PENDING",
+  "reviewer": "/root/hygiene_latest_main_qwen",
+  "reviewer_kind": "codex_assistant",
+  "base_review_path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\hri_task_improvement_20261203_v1\\independent_progress_contract_hygiene_review_v2.json",
+  "base_review_sha256": "ed4e6f4b888fdbdb7d12b9d035cad3cdc234132c0900cf72c45d2030634827b6",
+  "files_sha256": {
+    "src/household_state_bench/assistance_evaluation.py": "f2604bee70686b826f278edae9cec8b832258e09d53f1b182f029f62963340f6",
+    "tests/test_assistance_evaluation.py": "1e4a5c0d932b34a8df42c1296088cce8ec41e5392bc0b84ab598586eddcb8288",
+    "benchmark/evaluation/progress_assistance_v1.json": "688c71092ab7d13fbda92fa257130a66a794d96befd3d982de9985943199d509",
+    "src/household_state_bench/data/progress_assistance_v1.json": "688c71092ab7d13fbda92fa257130a66a794d96befd3d982de9985943199d509",
+    "docs/progress_assistance_evaluation.md": "e7754cf97551e5ccd47c90af27c344f89c908ec690fea18086aa6155f4e9d781"
+  },
+  "blocking_findings": [],
+  "source_delta_verified": "The only implementation delta from reviewed d9bdbc7b is in_flight is False in place of in_flight is not True. Reversing that single conjunction reconstructs exact previous source bytes.",
+  "behavior": "Fresh-decision score eligibility now requires explicit idle attestation. Null, missing and true in-flight values are unscored; only false can qualify alongside all existing native/observation/information/byte-link requirements.",
+  "actual_independent_tests": [
+    {
+      "name": "ActionAssessmentTests.test_missing_or_unknown_idle_attestation_cannot_qualify_native_annotations",
+      "result": "PASS",
+      "count": 1
+    }
+  ],
+  "previous_tests_repeated": false,
+  "author_suite_attribution": "Author22 synthetic CPU tests PASS reported separately; not repeated.",
+  "actual_native_or_model_runs": 0,
+  "limitations": [
+    "Producer must supply genuine current executor attestation and saved observation evidence; the pure scorer does not discover native state."
+  ]
+}

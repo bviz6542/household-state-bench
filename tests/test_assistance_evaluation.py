@@ -17,6 +17,7 @@ def context(native=False, tick=10, observation_id=None, **changes):
     result = dict(model_input=False,
         evidence_status='NATIVE_SAVED_EVIDENCE' if native else 'CPU_CONTRACT_ONLY',
         observation_status='CONFIRMED', information_sufficient=True,
+        robot_current_action_inflight=False,
         observation_evidence=['SYNTHETIC_UNIT_TEST/image'],
         information_evidence=['SYNTHETIC_UNIT_TEST/public-goal-and-history'],
         useful_actions=['SUPPLY_ITEM towel'], useful_prefetch_actions=['SUPPLY_ITEM clothes'],
@@ -109,6 +110,14 @@ class ActionAssessmentTests(unittest.TestCase):
         report = summarize_decisions([decision(0,10,'SUPPLY_ITEM towel',context=c)])
         self.assertEqual(report['score_eligible_decisions'], 0)
         self.assertEqual(report['observation_or_information_unscored_decisions'], 1)
+
+    def test_missing_or_unknown_idle_attestation_cannot_qualify_native_annotations(self):
+        for value in (None, True):
+            self.assertFalse(assess_action('WAIT', context(True, robot_current_action_inflight=value))['score_eligible'])
+        absent = context(True)
+        absent.pop('robot_current_action_inflight')
+        self.assertFalse(assess_action('WAIT', absent)['score_eligible'])
+        self.assertTrue(assess_action('WAIT', context(True, robot_current_action_inflight=False))['score_eligible'])
 
 
 class DecisionSummaryTests(unittest.TestCase):

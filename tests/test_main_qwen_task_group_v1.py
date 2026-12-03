@@ -2,7 +2,7 @@
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import unittest
 from unittest.mock import patch
 
@@ -30,6 +30,13 @@ class MainExecutionGuards(unittest.TestCase):
         self.assertTrue(group.within(root + '/main-v1', root))
         for bad in (root, root + '/../other', 'relative/main', root + '-other/main'):
             self.assertFalse(group.within(bad, root), bad)
+
+    def test_typed_windows_paths_preserve_the_same_posix_scope_without_repairing_raw_strings(self):
+        root = '/home/users/junwoojung/household-state-bench/task_worktrees'
+        self.assertTrue(group.within(PureWindowsPath(root)/'main-v1', PureWindowsPath(root)))
+        self.assertFalse(group.within(PureWindowsPath(root)/'../other', PureWindowsPath(root)))
+        self.assertFalse(group.within(PureWindowsPath(root), PureWindowsPath(root)))
+        self.assertFalse(group.within(root.replace('/', '\\')+'\\main-v1', root))
 
     def main_result(self, *, branch='main', dirty='', remote=None):
         commit = 'a' * 40

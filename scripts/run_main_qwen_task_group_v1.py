@@ -8,7 +8,7 @@ import hashlib
 import importlib.util
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePath, PurePosixPath
 import socket
 import subprocess
 import sys
@@ -53,7 +53,11 @@ def write(path, value, fresh=False):
 
 
 def within(path, parent):
-    path, parent = PurePosixPath(path), PurePosixPath(parent)
+    # Python3.10 otherwise converts a WindowsPath's native backslashes into
+    # literal POSIX filename characters. Only typed internal Path arguments
+    # use their explicit POSIX rendering; raw strings keep strict POSIX rules.
+    path = PurePosixPath(path.as_posix() if isinstance(path, PurePath) else path)
+    parent = PurePosixPath(parent.as_posix() if isinstance(parent, PurePath) else parent)
     return path.is_absolute() and '..' not in path.parts and path != parent and parent in path.parents
 
 

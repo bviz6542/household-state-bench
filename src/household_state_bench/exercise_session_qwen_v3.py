@@ -16,6 +16,30 @@ from .exercise_session_workflow_v2 import ExerciseSessionError, STATIC_ACTIONS
 class ExerciseSessionRuntimeV3(ExerciseSessionRuntimeV2):
     session_retarget_class = NativeSessionRetargetV6
 
+    def sweep(self, key, before, after, uid, departure_zone=None, landing_zone=None):
+        try:
+            return super().sweep(key, before, after, uid, departure_zone=departure_zone, landing_zone=landing_zone)
+        except BaseException:
+            # Preserve the original guard/exception. Read-only diagnosis is
+            # attached only to the actual current blocking event, never used
+            # to ignore a collider, change a pose or replace a failed route.
+            blocked = self.w.events[-1] if self.w.events else {}
+            if blocked.get('event') == 'bar_sweep_blocked' and blocked.get('tick') == self.w.tick:
+                try:
+                    from .native_scene_identity import capture_native_scene_identity
+                    ids = [row['id'] for row in blocked['hits']]
+                    snapshot = capture_native_scene_identity(self.w.sim, self.w.mn, self.w.np,
+                        actor_objects={actor: self.w.actor(actor).sim_obj for actor in (0, 1)},
+                        requested_ids=ids, tick=self.w.tick)
+                    self.w.write('bar_sweep_blocking_scene_identity.json', dict(snapshot, blocking_event=blocked))
+                except BaseException as diagnostic_error:
+                    try:
+                        self.w.write('bar_sweep_identity_capture_error.json', dict(error=repr(diagnostic_error),
+                            original_blocking_event=blocked, original_guard_not_overridden=True))
+                    except BaseException:
+                        pass  # Diagnostic I/O must never replace the original safety exception.
+            raise
+
 
 class ExerciseSessionQwenV3(ExerciseSessionRuntimeV3):
     """Full static11 commands, three current views and actual own feedback only."""

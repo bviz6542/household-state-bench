@@ -31,6 +31,7 @@ def _context():
                 information_sufficient=None, information_evidence=[],
                 useful_actions=[], useful_prefetch_actions=[], redundant_actions=[],
                 premature_removal_actions=[], conflicting_actions=[], blocking_actions=[],
+                potential_blocking_actions=[], potential_delay_actions=[],
                 valid_actions=[], invalid_actions=[], justified_wait=None,
                 valid_actions_exhaustive=False, useful_actions_exhaustive=False,
                 validity_scope='CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED')
@@ -40,8 +41,9 @@ def _finish(context):
     for key, value in context.items():
         if key.endswith('_actions') and isinstance(value, list):
             context[key] = sorted(set(value))
-    # No listed opportunity is not proof that waiting is the only useful choice.
-    context['justified_wait'] = False if (context['useful_actions'] or context['useful_prefetch_actions']) else None
+    # Neither available help nor its absence proves whether WAIT was justified.
+    # A separate observed temporal opportunity annotation is required.
+    context['justified_wait'] = None
     context['valid_actions'].append('WAIT')
     return context
 
@@ -62,8 +64,8 @@ def family_context(state):
     """Semantic current opportunities; no private future-bag filtering.
 
     Physical validity and perceptual sufficiency remain separately unproven.
-    Other-bag prefetch is permitted when it does not consume the last free item
-    slot while an idle person lacks any current-bag input.
+    Last-slot prefetch and released-item returns can carry prospective delay
+    risk. They are not adverse action GT without observed actual effects.
     """
     s = deepcopy(state); loc = s['object_locations']; slots = s['slots']
     if set(loc) != set(FAMILY_IDS) or set(slots) != {BAG_SLOT, WAITING_BAG_SLOT, *ITEM_SLOTS}:
@@ -103,7 +105,7 @@ def family_context(state):
                 if key in current and bag not in finished:
                     c['useful_actions'].append(supply)
                 elif current and not released and not current_pack and free == 1:
-                    c['blocking_actions'].append(supply)
+                    c['potential_blocking_actions'].append(supply)
                 else:
                     c['useful_prefetch_actions'].append(supply)
             else:
@@ -113,7 +115,7 @@ def family_context(state):
         elif loc[key] in ITEM_SLOTS and key not in packed:
             c['valid_actions'].append(returned)
             if key in current and bag not in finished:
-                c['premature_removal_actions'].append(returned)
+                c['potential_delay_actions'].append(returned)
             elif current and not released and free == 0:
                 c['useful_actions'].append(returned)
         elif key in packed:

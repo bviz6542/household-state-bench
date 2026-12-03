@@ -1,0 +1,51 @@
+{
+  "status": "PASS_NEW_CPU_FAIRNESS_BOUNDARIES_ONLY_NATIVE_PENDING",
+  "observed_utc": "2026-12-03T11:44:31.741536+00:00",
+  "baseline_local_commit": "b5268cfc4563037e4d76e5ee3444f24145cb7e05",
+  "prior_validation": {
+    "path": "benchmark/evidence/family_dinner_progress_v1/cpu_validation_v1.json",
+    "sha256": "5e9fd28ac54b23f2acc66f6768b40bce0e4738b66753251c4a5c71870fe2ffd2",
+    "prior_tests": 11,
+    "rerun": false
+  },
+  "new_tests": {
+    "class": "test_family_dinner_progress_v1.FairnessBoundaryTests",
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "output": "test_last_slot_foreign_prefetch_is_potential_risk_not_observed_harm (test_family_dinner_progress_v1.FairnessBoundaryTests.test_last_slot_foreign_prefetch_is_potential_risk_not_observed_harm) ... ok\ntest_released_current_item_return_is_valid_until_actual_use_owns_it (test_family_dinner_progress_v1.FairnessBoundaryTests.test_released_current_item_return_is_valid_until_actual_use_owns_it) ... ok\ntest_wait_with_alternative_help_remains_unclassified_without_time_evidence (test_family_dinner_progress_v1.FairnessBoundaryTests.test_wait_with_alternative_help_remains_unclassified_without_time_evidence) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.011s\n\nOK\n"
+  },
+  "changes": [
+    "WAIT justified status stays null without independent temporal/opportunity evidence, including when useful alternatives exist.",
+    "Last-free-slot foreign prefetch is potential_blocking_actions metadata only, not known_harmful or observed workflow_blocking.",
+    "Released current-member RETURN is legal and only potential_delay_actions; actual held/PackItem claims still produce role_conflict."
+  ],
+  "shared_assessor_source_sha256": "68c44fddff632739894afafbc15023bd852f138beaea10984860ac41dd7d7587",
+  "source_sha256": {
+    "src/household_state_bench/family_dinner_progress_v1.py": "baf85525f7353fadb8d0ca8542517698ec881ad14ed6938f5927be05cd199402",
+    "tests/test_family_dinner_progress_v1.py": "5efac57451e9d8b8df68b2c51c982785faf2cf552a80b810bb3015d04faa6675",
+    "docs/family_dinner_progress_assistance_v1.md": "c46f14f459fb0da510bde3a044bc404977c93c16e8772b8f971160c27fca9a3c",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/progress_assistance_profile_v1.json": "04bad457e994f1ff2075b2a2a692634ae15cc248a8164a700bcce17631729cc0",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/progress_state_pairs_v1.json": "d82b9d981250b21afbc6ac9a4da02b0d9e9c40cbe99ae1105ab4401671a33814",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_progress_variations_v1.json": "98c27951a8cf95034694ab8f4af043f81afc7397f169e0f2764789d18fc3663a",
+    "benchmark/scenarios/dinner_preparation_v8/private/progress_assistance_profile_v1.json": "d4746f548aaa469766c8cd802c61922f86c6102fec1b3eb1b58495a0798ad3cc",
+    "benchmark/scenarios/dinner_preparation_v8/private/progress_state_pairs_v1.json": "1471aa43c27ee7c6b12b3d0696ff8102245ffce271dd7e9f6c54a78b5a71fe46",
+    "benchmark/scenarios/dinner_preparation_v8/private/human_progress_variations_v1.json": "49f503aeb68de5bc39e998bfe779a54660ce8a689bc3b8ba704691cc3bbbe67a",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/progress_assistance_profile_v1.json": "04bad457e994f1ff2075b2a2a692634ae15cc248a8164a700bcce17631729cc0",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/progress_state_pairs_v1.json": "d82b9d981250b21afbc6ac9a4da02b0d9e9c40cbe99ae1105ab4401671a33814",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_progress_variations_v1.json": "98c27951a8cf95034694ab8f4af043f81afc7397f169e0f2764789d18fc3663a",
+    "src/household_state_bench/data/scenarios/dinner_preparation_v8/private/progress_assistance_profile_v1.json": "d4746f548aaa469766c8cd802c61922f86c6102fec1b3eb1b58495a0798ad3cc",
+    "src/household_state_bench/data/scenarios/dinner_preparation_v8/private/progress_state_pairs_v1.json": "1471aa43c27ee7c6b12b3d0696ff8102245ffce271dd7e9f6c54a78b5a71fe46",
+    "src/household_state_bench/data/scenarios/dinner_preparation_v8/private/human_progress_variations_v1.json": "49f503aeb68de5bc39e998bfe779a54660ce8a689bc3b8ba704691cc3bbbe67a"
+  },
+  "information_and_model_results": "All cases CPU_CONTRACT_ONLY, information_sufficient null, actual pairs empty, measured_results null.",
+  "combined_validation": "ROOT integration should run the combined suite; earlier11 were not repeated for this delta.",
+  "operations": {
+    "old_tests_repeated": 0,
+    "new_tests": 3,
+    "Env": 0,
+    "models": 0,
+    "GPU": 0,
+    "source_runtime_default_changes": 0
+  }
+}

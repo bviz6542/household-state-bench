@@ -19,9 +19,10 @@ The seven Family pairs cover first-bag selection, human fetch, human pack,
 foreign-input congestion, valid parallel prefetch, a finished bag blocking the
 work slot, and human-owned delivery. Other-bag item/bag preparation can be useful.
 No evaluator requires an arbitrary unique next bag or the current bag's items
-exclusively. Filling the last free input slot with a foreign item while an idle
-person has no current-bag input is separately annotated as a semantic blocking
-choice; this is not a measured delay or a native collision result.
+exclusively. Filling the last free input slot with a foreign item, or returning
+a released current-bag input, is recorded only as potential delay metadata.
+These legal choices are not automatically harmful, premature or wrong. Actual
+blocking needs observed accepted actions, resource occupancy and effects.
 
 Dinner retains the existing single public five-ingredient soup recipe, two
 separate bowls, seven table settings and shared delivery/cleanup. Its five pairs
@@ -41,6 +42,8 @@ an unlisted action is unknown rather than automatically wrong. Current semantic
 opportunities do not establish physical reach, camera visibility or optimality.
 An unowned object with an unknown location stays unclassified; disappearance
 does not establish that the person supplied, packed or used it successfully.
+WAIT remains unclassified even when alternatives exist, unless separate observed
+timing/opportunity evidence establishes whether that particular wait was justified.
 
 Every case is `model_input:false`, `CPU_CONTRACT_ONLY`, with empty native/input
 evidence and `information_sufficient:null`. It declares the public goal, visible

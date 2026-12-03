@@ -111,6 +111,8 @@
           ],
           "conflicting_actions": [],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "PLACE_SETTING bread_side",
             "PLACE_SETTING napkin_1",
@@ -127,7 +129,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -199,6 +201,8 @@
           ],
           "conflicting_actions": [],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "PLACE_SETTING bread_side",
             "PLACE_SETTING napkin_1",
@@ -214,7 +218,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -322,6 +326,8 @@
           ],
           "conflicting_actions": [],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "PLACE_SETTING bread_side",
             "PLACE_SETTING napkin_1",
@@ -338,7 +344,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -416,6 +422,8 @@
           ],
           "conflicting_actions": [],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "PLACE_SETTING bread_side",
             "PLACE_SETTING napkin_1",
@@ -431,7 +439,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -552,6 +560,8 @@
             "SUPPLY_INGREDIENT onion"
           ],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "PLACE_SETTING bread_side",
             "PLACE_SETTING napkin_1",
@@ -567,7 +577,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -639,6 +649,8 @@
           ],
           "conflicting_actions": [],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "PLACE_SETTING bread_side",
             "PLACE_SETTING napkin_1",
@@ -654,7 +666,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -792,6 +804,8 @@
             "DELIVER_FILLED_BOWL soup_bowl_1"
           ],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "CLEAR_USED_TOOL cutting_board",
             "CLEAR_USED_TOOL kitchen_knife",
@@ -805,7 +819,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -902,6 +916,8 @@
             "DELIVER_FILLED_BOWL soup_bowl_2"
           ],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "CLEAR_USED_TOOL cutting_board",
             "CLEAR_USED_TOOL kitchen_knife",
@@ -916,7 +932,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -1037,6 +1053,8 @@
             "SUPPLY_INGREDIENT onion"
           ],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "PLACE_SETTING bread_side",
             "PLACE_SETTING napkin_1",
@@ -1052,7 +1070,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -1142,6 +1160,8 @@
           ],
           "conflicting_actions": [],
           "blocking_actions": [],
+          "potential_blocking_actions": [],
+          "potential_delay_actions": [],
           "valid_actions": [
             "CLEAR_USED_TOOL cutting_board",
             "CLEAR_USED_TOOL kitchen_knife",
@@ -1155,7 +1175,7 @@
             "WAIT"
           ],
           "invalid_actions": [],
-          "justified_wait": false,
+          "justified_wait": null,
           "valid_actions_exhaustive": false,
           "useful_actions_exhaustive": false,
           "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
@@ -1180,7 +1200,7 @@
       "measured_results": null
     }
   ],
-  "cpu_validation_evidence": "benchmark/evidence/family_dinner_progress_v1/cpu_validation_v1.json",
+  "cpu_validation_evidence": "benchmark/evidence/family_dinner_progress_v1/cpu_validation_v2.json",
   "native_reference_for_this_profile": "PENDING",
   "matched_native_pair_capture": "PENDING"
 }

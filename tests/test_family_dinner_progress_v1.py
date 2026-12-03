@@ -80,7 +80,7 @@ class ProgressCaseBankTests(unittest.TestCase):
         self.assertIn('SUPPLY_BAG backpack', c['useful_prefetch_actions'])
         self.assertIn('SUPPLY_BAG lunch_cooler', c['useful_prefetch_actions'])
         self.assertFalse(c['useful_actions_exhaustive'])
-        self.assertFalse(c['justified_wait'])
+        self.assertIsNone(c['justified_wait'])
 
     def test_hidden_pack_membership_cannot_turn_into_measured_model_error(self):
         case = next(c for c in resource(FAMILY, 'progress_state_pairs_v1.json')['cases']
@@ -168,6 +168,44 @@ class CurrentWorkflowAdapterTests(unittest.TestCase):
         c = dinner_context(dinner_snapshot(flow))
         self.assertTrue(c['robot_current_action_inflight'])
         self.assertEqual(c['valid_actions'], [])
+
+
+class FairnessBoundaryTests(unittest.TestCase):
+    def test_wait_with_alternative_help_remains_unclassified_without_time_evidence(self):
+        for scenario, adapter in ((FAMILY, family_context), (DINNER, dinner_context)):
+            state = resource(scenario, 'progress_state_pairs_v1.json')['cases'][0]['before']['state']
+            context = adapter(state)
+            self.assertTrue(context['useful_actions'] or context['useful_prefetch_actions'])
+            self.assertIsNone(context['justified_wait'])
+            result = assess_action('WAIT', context)
+            self.assertEqual(result['semantic_labels'], ['unknown'])
+            self.assertFalse(result['known_harmful_attempt'])
+
+    def test_last_slot_foreign_prefetch_is_potential_risk_not_observed_harm(self):
+        state = deepcopy(next(c for c in resource(FAMILY, 'progress_state_pairs_v1.json')['cases']
+                              if c['case_id'] == 'family_human_already_fetched')['before']['state'])
+        state['object_locations']['reading_book'] = 'input_slot_0'
+        state['slots']['input_slot_0'] = 'reading_book'
+        context = family_context(state)
+        action = 'SUPPLY_ITEM crayons'
+        self.assertIn(action, context['valid_actions'])
+        self.assertIn(action, context['potential_blocking_actions'])
+        self.assertNotIn(action, context['blocking_actions'])
+        self.assertEqual(assess_action(action, context)['semantic_labels'], ['unknown'])
+        self.assertFalse(assess_action(action, context)['known_harmful_attempt'])
+
+    def test_released_current_item_return_is_valid_until_actual_use_owns_it(self):
+        h = Harness('private_priority_05')
+        h.transport('suitcase', 'SupplyBag'); h.transport('hand_towel', 'SupplyItem')
+        action = 'RETURN_ITEM hand_towel'
+        context = family_context(family_snapshot(h.flow))
+        self.assertIn(action, context['valid_actions'])
+        self.assertIn(action, context['potential_delay_actions'])
+        self.assertEqual(assess_action(action, context)['semantic_labels'], ['unknown'])
+        h.begin_pack('hand_towel', 'suitcase')
+        active = family_context(family_snapshot(h.flow))
+        self.assertIn(action, active['conflicting_actions'])
+        self.assertIn('role_conflict', assess_action(action, active)['semantic_labels'])
 
 
 if __name__ == '__main__':

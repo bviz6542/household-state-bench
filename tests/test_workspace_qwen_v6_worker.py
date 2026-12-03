@@ -24,6 +24,9 @@ class V6WorkerBinding(unittest.TestCase):
         p=dict(runtime_version='workspace_interdependent_anatomical_v6',
             controls=dict(version='workspace_interdependent_anatomical_v6'))
         self.worker.validate_variant(p,'v6')
+        with self.assertRaisesRegex(ValueError,'V5 entry'):self.worker.validate_variant(p,'v5')
+        with self.assertRaisesRegex(ValueError,'V5 entry'):
+            self.worker.validate_variant(dict(controls=p['controls']),'v5')
         for bad in ({},dict(p,controls=dict(version='workspace_natural_carry_v5')),
                     dict(p,runtime_version='workspace_natural_carry_v5')):
             with self.assertRaises(ValueError):self.worker.validate_variant(bad,'v6')

@@ -2,9 +2,9 @@
   "status": "AUTHOR_CPU_READY_REVIEW_PENDING_NOT_DEPLOYED",
   "base_main": "702c49af8eb39ab421e44203282132f20665b758",
   "source_sha256": {
-    "scripts/run_workspace_qwen_v5.py": "399ab328396832461a02a78717f8bc9f1da98d3c70c07075cfe7f2054b02e23a",
+    "scripts/run_workspace_qwen_v5.py": "b3024ca9e8e498e082e19fea5b6eac0794d5a1c9d465bd347b8329d249b92b88",
     "scripts/run_workspace_qwen_v6.py": "43e52ba8de4f48b92b12e32d2857ac488f172e575e246074cd8b7baa97b71e69",
-    "tests/test_workspace_qwen_v6_worker.py": "34b97ce87bc5c0efd40ef1b8cdafe5ff48df82f0b4ceb224f555d11ff52277b5"
+    "tests/test_workspace_qwen_v6_worker.py": "5a2863c154b131394404a1e072d126af497246b1b0aa552a8686b3e551770fcd"
   },
   "change": "ExplicitV6 wrapper selects existing QwenWorkspaceV6World through default-preserving ownedV5 worker; native vendor source paths and exact V6 plan version guard added. Common group/modelserver unchanged.",
   "CPU": {
@@ -12,7 +12,8 @@
     "combined_utf8": 1616,
     "expected_skips": 10,
     "combined_log_sha256": "cb74e918d826476d76ee6f91120710566df7e856598a00f31cebf158136e3aa0",
-    "prior_default_locale_failure": "cp949 read_text in two existing DinnerV10 tests; original log retained; no production/task source changed to suppress"
+    "prior_default_locale_failure": "cp949 read_text in two existing DinnerV10 tests; original log retained; no production/task source changed to suppress",
+    "supplement": "After full1616PASS: added reverse V5-entry/V6-plan rejection; latest157workspacePASS. Full combined predecessor log retained."
   },
   "reference": {
     "S_seed": 108620003,

@@ -66,6 +66,9 @@ def validate_variant(plan,variant):
     if variant=='v6'and(plan.get('runtime_version')!='workspace_interdependent_anatomical_v6'
             or plan['controls'].get('version')!='workspace_interdependent_anatomical_v6'):
         raise ValueError('Explicit V6 world/plan binding required')
+    if variant=='v5'and(plan.get('runtime_version','workspace_natural_carry_v5')!='workspace_natural_carry_v5'
+            or plan.get('controls',{}).get('version')=='workspace_interdependent_anatomical_v6'):
+        raise ValueError('V5 entry cannot execute a V6 plan')
 
 
 def main(*,variant='v5'):

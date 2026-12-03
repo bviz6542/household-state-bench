@@ -156,7 +156,8 @@ def main():
             write(out/"result.json", result)
         write(records/"native_result.json", result)
         print(json.dumps(result), flush=True)
-    return 0 if result.get("environment_closed") and not result["cleanup_errors"] else 1
+    return 0 if (result.get("environment_closed") and not result["cleanup_errors"]
+        and result["status"] != "UNSCORED_RUNTIME_INTERRUPTION") else 1
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ DIGEST = "a"*64
 class NativePlan(unittest.TestCase):
     def plan(self):
         return dict(schema="exercise_session_native_v5", training=False, mode="qwen", max_native_seconds=600,
-            layout="benchmark/scenarios/home_exercise_v2/layout_candidate_v5.json", repo=str(ROOT), main_commit="b"*40,
+            layout="benchmark/scenarios/home_exercise_v2/layout_candidate_v6.json", repo=str(ROOT), main_commit="b"*40,
             source_files=[dict(path="src/actual.py", sha256=DIGEST)],
             runtime=dict(path="runtime.json", sha256=DIGEST),
             external_files=[dict(path="native.py", sha256=DIGEST)],

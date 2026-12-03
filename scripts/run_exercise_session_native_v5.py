@@ -28,7 +28,7 @@ def validate_plan(path, digest):
     assert p["schema"] == "exercise_session_native_v5" and p["training"] is False
     assert p["mode"] in ("layout", "reference", "qwen")
     assert 0 < p["max_native_seconds"] <= 600
-    assert p["layout"] == "benchmark/scenarios/home_exercise_v2/layout_candidate_v5.json"
+    assert p["layout"] == "benchmark/scenarios/home_exercise_v2/layout_candidate_v6.json"
     assert p["source_files"] and p["reviews"] and p["external_files"]
     root = Path(p["repo"])
     assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == p["main_commit"]
@@ -92,7 +92,7 @@ def main():
         from household_state_bench.exercise_attachment_v2 import InstalledManagersV2
         from household_state_bench.exercise_session_world_v3 import ExerciseSessionWorldV3
         from household_state_bench.exercise_session_recording_v2 import SessionRecorderV2
-        from household_state_bench.exercise_session_qwen_v3 import ExerciseSessionRuntimeV3, ExerciseSessionQwenV3
+        from household_state_bench.exercise_session_bar_transport_v4 import ExerciseSessionRuntimeV4, ExerciseSessionQwenV4
         from household_state_bench.public_scene_qwen import PublicSceneQwenClient
         for name in ("habitat.articulated_agents.mobile_manipulator", "habitat.articulated_agents.robots.spot_robot",
             "habitat.articulated_agents.manipulator", "habitat.articulated_agents.articulated_agent_base",
@@ -119,10 +119,10 @@ def main():
         else:
             if p["mode"] == "qwen":
                 client = PublicSceneQwenClient(p["model_endpoint"], out/"qwen_model", max_tokens=192)
-                trial = ExerciseSessionQwenV3(world, client, private_policy=p["private_policy"],
+                trial = ExerciseSessionQwenV4(world, client, private_policy=p["private_policy"],
                     max_seconds=p["max_native_seconds"], max_choices=p["max_choices"])
             else:
-                trial = ExerciseSessionRuntimeV3(world, private_policy=p["private_policy"],
+                trial = ExerciseSessionRuntimeV4(world, private_policy=p["private_policy"],
                     allocation=p["allocation"], max_seconds=p["max_native_seconds"])
             result.update(trial.run_session())
     except BaseException as error:

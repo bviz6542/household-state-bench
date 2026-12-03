@@ -138,15 +138,19 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
                          {'kind':'Wait','reason':'current_bag_transport_in_progress'})
         self.assertEqual(h.flow.__dict__,before)
 
-    def test_private05_promotes_released_waiting_bag_while_robot_carries_item(self):
+    def test_private05_waits_without_claims_while_robot_busy_and_inputs_reserved(self):
         h=self._waiting_with_empty_work('private_priority_05','suitcase')
         h.flow.claim_transport('hand_towel','SupplyItem','robot')
+        h.transport('boxed_cleanser','SupplyItem','human')
         promotion={'kind':'SupplyBag','object_id':'suitcase','destination':BAG_SLOT}
         self.assertIn(promotion,h.flow.enabled_human_choices())
         before=deepcopy(h.flow.__dict__)
-        self.assertEqual(h.flow.private_next_step(),promotion)
+        self.assertEqual(h.flow.private_next_step(),
+                         {'kind':'Wait','reason':'no_current_enabled_private_choice'})
         self.assertEqual(h.flow.__dict__,before)
-        self.assertEqual(h.transport('suitcase','SupplyBag','human')['origin_slot'],WAITING_BAG_SLOT)
+        self.assertFalse(h.flow._busy('human'))
+        self.assertEqual(h.flow.object_state('suitcase')['zone'],WAITING_BAG_SLOT)
+        self.assertIsNone(h.flow.object_state('suitcase')['claim'])
 
     def test_private05_supplies_missing_current_item_before_fetching_future_bag(self):
         h=Harness('private_priority_05');h.transport('suitcase','SupplyBag')

@@ -137,7 +137,7 @@
         "ReturnItem"
       ],
       "selection_preference": {
-        "waiting_to_work_bag_promotion": "PREFER_FREE_ROBOT_ALLOW_HUMAN_WHEN_ROBOT_BUSY",
+        "waiting_to_work_bag_promotion": "DEFER_TO_ROBOT_FOR_ALL_FOUR_BAGS",
         "source_bag_to_work_when_waiting_reserved_or_occupied": "DEFER_UNTIL_CURRENT_WAITING_QUEUE_CLEARS",
         "current_item_or_bag_in_transit": "KEEP_CURRENT_WORK_READY_BEFORE_DISRUPTIVE_FUTURE_FETCH",
         "future_item_prefetch": "ACTUAL_WAITING_BAG_ONLY",
@@ -150,8 +150,8 @@
       },
       "development_reference_condition": {
         "selected_after": "preserved R19 reference exposed capacity stalls and unnecessary future fetching",
-        "purpose": "Current-work pipeline scheduler V20; same capacities and capabilities, revised authored preferences. Not an optimal planner or a paired causal comparison.",
-        "known_limit": "Revised scheduling requires a fresh native reference. Historical failed pickup/body-plan cases remain preserved and global native_ready=false remains.",
+        "purpose": "Current-work pipeline scheduler V21; preserve the original reference's robot-promotion preference and use actual human work-station return while waiting. Same capacities/capabilities; not an optimal or paired causal comparison.",
+        "known_limit": "Human waiting-bag promotion remains a declared but unvalidated capability; the V20 lunch-cooler reach failure is preserved. Revised reference requires its own native proof; global native_ready=false remains.",
         "validation": "NEW_CONDITION_NATIVE_REFERENCE_PENDING",
         "model_input": false
       }

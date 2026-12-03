@@ -591,10 +591,11 @@ class LivingRoomFamilyWorkflow:
                 # available; this only changes the human reference preference.
                 continue
             if (self._policy in {"private_priority_04", "private_priority_05"} and kind == "SupplyBag"
-                    and self._objects[obj]["zone"] == WAITING_BAG_SLOT
-                    and (self._policy == "private_priority_04" or not self._busy("robot"))):
-                # Keep the declared robot-first preference when it is free,
-                # but private05 can promote while the robot is already busy.
+                    and self._objects[obj]["zone"] == WAITING_BAG_SLOT):
+                # Retain the authored robot-promotion preference. The native
+                # adapter can return an idle person to the work station without
+                # exercising an unverified human waiting-bag pickup motion.
+                # The physical choice remains enabled for explicit selection.
                 continue
             if (self._policy == "private_priority_05" and kind == "SupplyBag"
                     and choice["destination"] == BAG_SLOT and waiting is not None

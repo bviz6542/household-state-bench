@@ -1,0 +1,41 @@
+{
+  "status": "PASS_CPU_SOURCE_SCOPE_NATIVE_PENDING",
+  "reviewer": "/root/progress_contract",
+  "observed_utc": "2026-12-03T14:30:24.487834+00:00",
+  "source_commit": "d9103b2a74cf010a6edabaab52e924df8ec53efc",
+  "base_main": "702c49af8eb39ab421e44203282132f20665b758",
+  "source_sha256": {
+    "scripts/run_workspace_qwen_v5.py": "b3024ca9e8e498e082e19fea5b6eac0794d5a1c9d465bd347b8329d249b92b88",
+    "scripts/run_workspace_qwen_v6.py": "43e52ba8de4f48b92b12e32d2857ac488f172e575e246074cd8b7baa97b71e69",
+    "tests/test_workspace_qwen_v6_worker.py": "5a2863c154b131394404a1e072d126af497246b1b0aa552a8686b3e551770fcd"
+  },
+  "readiness_sha256": "c5db00c43064889528d6b854266c6d71647be65c7ead68049ca4b45424719120",
+  "supersedes_review_scope": "Narrow bidirectional entry/plan guard delta only; V1 source review for0fd1d43 preserved at workspace_v6_qwen_worker_independent_source_review_v1.json.",
+  "findings": [],
+  "checked": [
+    "Default V5 still accepts legacy absent runtime_version; an explicit V6 runtime label OR V6 controls are now rejected at V5 entry. Unknown declared variant is rejected.",
+    "V6 entry still requires explicit V6 child+controls versions. This validation runs before source repo/native import/Env/client construction in the worker.",
+    "No world implementation/model input/grammar/WAIT/source-body/motion/resource ownership/seed mechanics changed in this guard-only follow-up."
+  ],
+  "independent_new_CPU_counterexample": {
+    "tests": 1,
+    "status": "PASS",
+    "case": "V5 runtime label + V6 controls rejected through exact extracted validate_variant AST; legacy missing runtime field accepts; input dictionary unchanged",
+    "native_imports": 0,
+    "Env": 0,
+    "model": 0
+  },
+  "author_CPU_scope": "Latest author157workspace tests reused; predecessor1616combined/10skip reused with explicit later guard supplement. Neither suite repeated here.",
+  "prelaunch_limit": "Generic parent may initialize model weights before native child guard; this child validation precedes Env and inference requests, not automatically parent model construction. Plan writer/ROOT must check current task version at CPU freeze.",
+  "original_reference": "Existing S26 source-link authority retained. No reference/CRC/raw audit repeated for this delta.",
+  "operations": {
+    "source_edits": 0,
+    "real_operator_plans": 0,
+    "seed_reservation": 0,
+    "native": 0,
+    "model": 0,
+    "GPU": 0,
+    "SSH": 0,
+    "network": 0
+  }
+}

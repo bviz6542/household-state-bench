@@ -1,0 +1,63 @@
+{
+  "status": "PASS_CPU_PLAN_WRITER_SOURCE_REVIEW_NO_EXECUTION",
+  "reviewer": "/root/progress_contract",
+  "observed_utc": "2026-12-03T14:32:21.641136+00:00",
+  "source": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\workspace_v6\\prepare_qwen_v6_plan_v1.py",
+  "source_sha256": "7d6edfef890c8ef9a9f04c837e621302864cce24bdb456f0dfecf973f7a500d8",
+  "compatible_worker_peer": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\hri_task_improvement_20261203_v1\\workspace_v6_qwen_worker_independent_source_review_v2.json",
+    "sha256": "94323d16166d6a968f9e6dfcb5ab5d815514920e049a7c9bbc9014bc3e66d4f3",
+    "source_commit": "d9103b2a74cf010a6edabaab52e924df8ec53efc",
+    "accepted_status": "PASS_CPU_SOURCE_SCOPE_NATIVE_PENDING",
+    "source_sha256": {
+      "scripts/run_workspace_qwen_v5.py": "b3024ca9e8e498e082e19fea5b6eac0794d5a1c9d465bd347b8329d249b92b88",
+      "scripts/run_workspace_qwen_v6.py": "43e52ba8de4f48b92b12e32d2857ac488f172e575e246074cd8b7baa97b71e69",
+      "tests/test_workspace_qwen_v6_worker.py": "5a2863c154b131394404a1e072d126af497246b1b0aa552a8686b3e551770fcd"
+    }
+  },
+  "findings": [],
+  "checked": [
+    "Writer is CPU-only preparation: imports standard library, performs read-only Git commands, reads source/reference/resource receipts, hashes small pinned inputs, and writes fresh prospective JSON. No Env/Simulator/model constructor, GPU query, model server/native launch, signal or seed-reservation write appears.",
+    "Requires a dedicated task_worktrees source repo on main with HEAD=main=origin/main=explicit requested commit and no tracked edits. It never rewrites old source-main M or old source results; child and controls/group use the newly supplied published main.",
+    "Reuses exact pinned S reference plan0386d7ad..., COMPLETE/success/current runtime terminal/model0 result, clean owned-exit and actual absent owned PIDs. Existing S26 source-link and saved-evidence authority are checked; no reference execution or new performance assertion is created.",
+    "Requires no-blocking source review in an explicit accepted status and exact current V5worker/V6wrapper/newtest source hashes. New V2 worker review above uses the accepted namespace; old V1 status must not be silently renamed or substituted.",
+    "Checks preserved/current V6 version, work18/10, anchors, chairs and native timing. Requires public wait_native_seconds1 and compares full current neutral prompt against the preserved S prompt after the declared ten-interval to60interval/1second literal substitution. Old prompt/source is read only, not edited; no other silent protocol repair is present.",
+    "Builds exactly V6 runtime and controls version, literal V6worker, fixed original27B parent/server, 64choices/300native seconds, loopback19165 and candidate116600000. New controls use current source hashes and heartbeat path while retaining the known native runtime/API sources.",
+    "Fresh control/group/task-output and seed ledger absence are checked; scoped marked JSON seed inventory rejects any matching seed or read error. All writes use exclusive x mode and mkdir freshness, preserving existing paths; no retry/overwrite/result copy fallback exists.",
+    "Group freezes child/worker/main-source/code/resource/reference/peer/asset/API input hashes and exact parent hash. It delegates actual source/version/inherited-flock/model identity/native admission/owned processes/fresh seed binding to existing parent+worker; it does not create a new competing resource owner.",
+    "Reference result remains explicitly linked as reused model0 S evidence. Actual model inputs still come from live current three images/static V6 protocol/own8 feedback; no reference images, private policy/future plans/help-set or GT labels are injected by writer."
+  ],
+  "independent_new_CPU_boundary": {
+    "tests": 1,
+    "status": "PASS",
+    "case": "Import only; exclusive write of CPU_BOUNDARY_NOT_AN_OPERATOR_PLAN fixture, second write raises FileExistsError and original bytes preserved.",
+    "fixture": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\hri_task_improvement_20261203_v1\\workspace_v6_planwriter_fresh_write_CPU_fixture_v1.json",
+    "fixture_sha256": "9fa8961bed76728ccf05c321001678c86d6a62fed9734f5035f92b077b0c6db9",
+    "source_unchanged": true,
+    "writer_main_invoked": false
+  },
+  "static_call_scope": {
+    "subprocess_calls": "Only subprocess.check_output for git inside main; no Popen/run/native/model/GPU command path.",
+    "native_imports": false
+  },
+  "prelaunch_order_limit": "The generic parent may load owned model weights before spawning the native worker. This writer builds explicit correct V6 child/control/worker fields, but no claim is made that child validate_variant automatically precedes parent model construction.",
+  "partial_CPU_freeze_limit": "If later pin/asset I/O fails after exclusive control-directory creation, preserve that partial CPU record; do not overwrite/retry the same namespace or imply the candidate seed reached Env.",
+  "preserved_evidence": "No S raw/CRC/semantic/media audit, original native reference,157workspace/1616combined tests or model-payload hashing repeated.",
+  "readiness": "Source writer ready for ROOT/owner-controlled exact-main source deployment and constructor-free preflight, then one CPU freeze. Actual shared GPU0/model/native/seed admission remains a separate manual parent launch.",
+  "actual_results": null,
+  "operations": {
+    "source_edits": 0,
+    "writer_main_calls": 0,
+    "real_operator_plan_generated": 0,
+    "seed_reservation": 0,
+    "Env": 0,
+    "Simulator": 0,
+    "native": 0,
+    "model": 0,
+    "GPU": 0,
+    "SSH": 0,
+    "network": 0,
+    "old_suite_reruns": 0,
+    "old_reference_or_CRC_audit": 0
+  }
+}

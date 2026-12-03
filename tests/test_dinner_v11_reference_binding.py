@@ -3,10 +3,13 @@ from copy import deepcopy
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 import unittest
 import uuid
+from types import SimpleNamespace as NS
+from unittest.mock import patch
 
 ROOT=Path(__file__).parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
@@ -19,6 +22,19 @@ def save(path,value):
 
 
 class DinnerV11ReferenceBindingTests(unittest.TestCase):
+    def test_unowned_or_replayed_main_group_rejects_before_environment(self):
+        plan=dict(seed=123,main_commit='a'*40,repo='/home/users/junwoojung/household-state-bench/task_worktrees/CPU_FIXTURE_ONLY')
+        good=dict(task='dinner',seed=123,parent_pid=os.getppid(),native_pid=os.getpid(),main_commit='a'*40)
+        # fcntl is imported only inside the runtime proof. These early failures
+        # must precede any actual FD/GPU/Env operation, including on Windows.
+        for key,value in [('task','exercise'),('seed',124),('parent_pid',0),('native_pid',0),('main_commit','b'*40)]:
+            row=dict(good);row[key]=value
+            with self.subTest(key=key),patch.dict(sys.modules,{'fcntl':NS()}),patch.object(worker.legacy,'read',return_value=row):
+                with self.assertRaises(ValueError):worker.inherited_main_group(plan,'CPU_ONLY','0'*64,3)
+        with patch.dict(sys.modules,{'fcntl':NS()}),patch.object(worker.legacy,'read',return_value=good),patch.object(
+                worker.legacy,'process_identity',return_value=dict(pid=os.getppid(),argv=['python','unowned.py'])):
+            with self.assertRaises(ValueError):worker.inherited_main_group(plan,'CPU_ONLY','0'*64,3)
+
     def fixture(self):
         base=ROOT/'build/unit-fixtures/dinner-v11-reference'/uuid.uuid4().hex
         actor=base/'CPU_ONLY_actor';reference=base/'CPU_ONLY_reference';actor.mkdir(parents=True)

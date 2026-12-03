@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "scenario_id": "home_exercise_v2",
-  "status": "RETARGET_V6_WIRED_MOTOR_LANE_V6_CPU_VALIDATED_NATIVE_FULL_SESSION_PENDING",
+  "status": "RETARGET_V6_WIRED_MOTOR_CONTINUATION_V7_NATIVE_BAR_RETURN_OBSERVED_FULL_SESSION_PENDING",
   "motion_module": "src/household_state_bench/exercise_session_motion_v6.py",
   "exercises": [
     {
@@ -63,19 +63,24 @@
   "transport_module": "src/household_state_bench/exercise_session_bar_continuation_v7.py",
   "historical_isolated_native_motion_attempts": 5,
   "latest_coordinated_reference": {
-    "main": "08f9d6df8567b8b9c0eeed491caed02dd63f98df",
-    "seed": 107350002,
-    "native_ticks": 634,
-    "native_seconds": 63.4,
+    "main": "5d9f9d6c5a42ac5662bf8f568601f521dfb03962",
+    "seed": 107350003,
+    "native_ticks": 647,
+    "native_seconds": 64.69599999999924,
     "model_calls": 0,
-    "status": "UNSCORED_RUNTIME_INTERRUPTION_CANONICAL_BAR_RELEASE_FK",
+    "status": "UNSCORED_RUNTIME_INTERRUPTION_DECLARED_HAND_TOWEL_APPROACH_OFF_NAVMESH",
     "full_session_complete": false,
     "original_deadlift_source_samples_passed": 169,
     "original_deadlift_source_indices": "0..504 step3",
-    "completed_human_exercises": [
-      "YogaSequence",
-      "DeadliftSet"
-    ],
+    "bar_return": {
+      "tick": 646,
+      "same_native_id": 372,
+      "released": true,
+      "support_id": 378,
+      "accepted_support_rays": 9,
+      "position_FK_error_m": 6.032743840478361e-06,
+      "rotation_FK_error_frob": 9.250393153221605e-06
+    },
     "remaining_motion_and_cleanup_not_qualified": true
   }
 }

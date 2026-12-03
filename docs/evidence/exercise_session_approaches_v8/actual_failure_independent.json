@@ -1,0 +1,266 @@
+{
+  "status": "INDEPENDENT_RAW_DIAGNOSIS_CONFIRMED_APPROACH_LAYOUT_ERROR",
+  "time": 1796294503.120992,
+  "scope": "Only new main5d9 seed107350003 case; selected raw evidence, no full archive/SHA repeat or oldcase re-audit",
+  "run": {
+    "seed": 107350003,
+    "main": "5d9f9d6c5a42ac5662bf8f568601f521dfb03962",
+    "native_ticks": 647,
+    "native_seconds": 64.69599999999924,
+    "model_calls": 0,
+    "training": false,
+    "environment_closed": true,
+    "pid_absent": true
+  },
+  "passed_before_stop": {
+    "original_deadlift_source_samples": 169,
+    "indices": "0..504 step3",
+    "completed_original_legacy_work": [
+      "DeadliftSet"
+    ],
+    "bar_return_tick": 646,
+    "native_bar_id": 372,
+    "current_released": true,
+    "support_native_id": 378,
+    "all_nine_support_rays_accepted": true,
+    "final_fk_position_error_m": 6.032743840478361e-06,
+    "final_fk_rotation_error_frobenius": 9.250393153221605e-06,
+    "same_current_native_joints_seed": true
+  },
+  "failure": {
+    "tick": 647,
+    "requested_command": "SUPPLY_ITEM hand_towel",
+    "native_prop_id": 375,
+    "failed_zone": "clean_towel_home",
+    "declared_target": [
+      -4.95,
+      0.1802000331878662,
+      -1.4
+    ],
+    "actual_snap": [
+      -5.487292289733887,
+      0.177588552236557,
+      -1.937293291091919
+    ],
+    "actual_snap_distance_m": 0.7598512387912698,
+    "unchanged_generic_route_gate_m": 0.08,
+    "semantic_claim_issued": false,
+    "native_action_issued": false,
+    "same_bad_robot_target_alias": "bottle_home",
+    "cause_scope": "Declared target is far off actual loaded navmesh; raw does not determine exact surrounding collider geometry or identify an alternative"
+  },
+  "remaining_scope": {
+    "human_current_job": {
+      "kind": "session_work",
+      "phase": "qualified_work",
+      "work_kind": "ArmCurl",
+      "action": null,
+      "key": "dumbbell",
+      "source": null,
+      "target": {
+        "position": [
+          -3.3,
+          0.1802000331878662,
+          -5.15
+        ],
+        "yaw": 0
+      }
+    },
+    "whole_reference_complete": false,
+    "qwen_run": false,
+    "all_actor_roles_unrestricted": true,
+    "reference_early_return_attempts": 0,
+    "reference_not_model_restraint_evidence": true
+  },
+  "preflight_scope": {
+    "authored_named_labels": 34,
+    "inventory": {
+      "actor_starts.human": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ],
+      "actor_starts.robot": [
+        -5.5,
+        0.1802000331878662,
+        -4.0
+      ],
+      "zones.barbell_storage.human": [
+        -5.69,
+        0.1802000331878662,
+        -4.7
+      ],
+      "zones.barbell_storage.robot": [
+        -5.5,
+        0.1802000331878662,
+        -4.7
+      ],
+      "zones.dumbbell_storage.human": [
+        -5.7,
+        0.1802000331878662,
+        -2.95
+      ],
+      "zones.dumbbell_storage.robot": [
+        -5.5,
+        0.1802000331878662,
+        -2.95
+      ],
+      "zones.kettlebell_storage.human": [
+        -5.7,
+        0.1802000331878662,
+        -2.35
+      ],
+      "zones.kettlebell_storage.robot": [
+        -5.5,
+        0.1802000331878662,
+        -2.35
+      ],
+      "zones.clean_towel_home.human": [
+        -5.78,
+        0.1802000331878662,
+        -0.89
+      ],
+      "zones.clean_towel_home.robot": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "zones.bottle_home.human": [
+        -5.42,
+        0.1802000331878662,
+        -0.89
+      ],
+      "zones.bottle_home.robot": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "zones.used_towel_home.human": [
+        -6.225,
+        0.1802000331878662,
+        -1.02
+      ],
+      "zones.used_towel_home.robot": [
+        -6.225,
+        0.1802000331878662,
+        -0.94
+      ],
+      "zones.deadlift_station.human": [
+        -4.8,
+        0.1802000331878662,
+        -4.95
+      ],
+      "zones.deadlift_station.robot": [
+        -5.45,
+        0.1802000331878662,
+        -4.95
+      ],
+      "zones.curl_station.human": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "zones.curl_station.robot": [
+        -2.05,
+        0.1802000331878662,
+        -5.15
+      ],
+      "zones.squat_station.human": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "zones.squat_station.robot": [
+        -2.05,
+        0.1802000331878662,
+        -4.75
+      ],
+      "zones.recovery_station.human": [
+        -3.3,
+        0.1802000331878662,
+        -4.25
+      ],
+      "zones.recovery_station.robot": [
+        -2.05,
+        0.1802000331878662,
+        -4.25
+      ],
+      "zones.yoga_station.human": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "human_workstations.DeadliftSet": [
+        -4.8,
+        0.1802000331878662,
+        -4.95
+      ],
+      "human_workstations.ArmCurl": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "human_workstations.GobletSquat": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "human_workstations.Yoga": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "human_workstations.TowelWipe": [
+        -3.3,
+        0.1802000331878662,
+        -4.4
+      ],
+      "human_workstations.DrinkWater": [
+        -3.3,
+        0.1802000331878662,
+        -4.1
+      ],
+      "human_workstations.Rest": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "human_pickup_stances.dumbbell": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "human_pickup_stances.kettlebell": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "human_pickup_stances.hand_towel": [
+        -3.3,
+        0.1802000331878662,
+        -4.4
+      ],
+      "human_pickup_stances.water_bottle": [
+        -3.3,
+        0.1802000331878662,
+        -4.1
+      ]
+    },
+    "recommended_contract": "Fixed named declarations against exact saved navmesh; require allfinite + stricter XZ<=.003 preflight with no alternatives/search/rebuild/Env; general runtime .08 gate remains unchanged",
+    "coverage_not_proven": "Passing fixed navmesh points does not certify fixture/body/capsule routes, current partner interference, manipulation reach/contact, or fullsession success"
+  },
+  "files": {
+    "artifacts\\exv7ref1\\episode\\result.json": "e99e8942aa50e6b72ca3b472fdfc20d8aeff2b9a88d2f9388c7c756e051670a3",
+    "artifacts\\exv7ref1\\episode\\session_stop.json": "a09cf14ffebc1138f904bcdeadf749ac07486d43ab784a3b09d7a5beed306174",
+    "artifacts\\exv7ref1\\episode\\actual_events.json": "3817e0579b866562247a6714c52f2da605726b56ce01f9471f1fcf1dc1c56cab",
+    "artifacts\\exv7ref1\\episode\\native_route_target_measurements.jsonl": "2d8505dd128edcf4e5775b7c3a0ea495df753d352300e65a33adc9090770e7e9",
+    "artifacts\\exv7ref1\\episode\\robot_target_measurements.jsonl": "f8bcac7ac0a0918c7f43a83f7ee7f1eaeb8bfa6b96c9a56f57a0ae084f9f7b14",
+    "artifacts\\exv7ref1\\episode\\source_manipulation_clearance.jsonl": "16f543bb80a408c566a6d0dfcbd198ace4710fd33485f940262a588047795240",
+    "artifacts\\exv7ref1\\episode\\native_evidence_ack_readbacks.json": "82cb17eadcc236ea78115cac6971db0c577e08f79e93ac0f89d2b25f26b06bdb",
+    "artifacts\\exv7ref1\\episode\\session_deadlift_original_phase_verifier.json": "642dafb93229b5dbfa95ec16000630869fa236ddd021dcaef1d464b125b54f69",
+    "artifacts\\exv7ref1\\episode\\session_candidate.frozen.json": "9703ea4b47778c7b3efcd997797d922d022d248e3d8aa5467db1f685056ed11b",
+    "artifacts\\exv7ref1\\episode\\native_navmesh_snapshot.json": "9da70d148b9f8b88bb80495b75ec30ed22a2cccc43353279dd7828fec2f7738b",
+    "artifacts\\exv7ref1\\group\\native_closed.json": "e5ad1b6e1c8cafb6969408e9645a72abaef1fae33a54df33474f2d8db7331913"
+  },
+  "native_or_model_executed_by_reviewer": false
+}

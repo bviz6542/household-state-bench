@@ -1,0 +1,260 @@
+{
+  "scope": "Source-only installed-URDF FK, unchanged original solver/limits/targets and predicted future attachment K; actual646 joints as initial source seed, unchanged .30m position-only lift, and previous actual CPU joint readback carried to subsequent endpoint; reference supply order TOWEL then BOTTLE preserves the previous successful staging joint vector; independent simplified canonical returns after human use. Not native grasp/support/collision/human reach proof.",
+  "original_basket_robot_stance_retained": [
+    -6.225,
+    0.1802000331878662,
+    -0.94
+  ],
+  "frame_mapping": "Exactly saved candidate.provisional_body_from_source_rows used by WorldV2.calibrate_mesh_frame; numeric operational map, not stronger FRAME_BOUND.",
+  "canonical_goals_unchanged": true,
+  "all_cpu_endpoint_fits_passed": true,
+  "cases": [
+    {
+      "label": "hand_towel_home_pickup",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0006267910445331491,
+      "rotation_error_frob": 0.0,
+      "base_position": [
+        -5.55,
+        0.00020003318786621094,
+        -2.02
+      ],
+      "base_yaw": -1.8651926659430853,
+      "target": [
+        -5.780151203274727,
+        0.46017203480005264,
+        -1.2609434872865677
+      ],
+      "precise": false
+    },
+    {
+      "label": "hand_towel_source_lift",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0047586204506749625,
+      "rotation_error_frob": 0.0,
+      "base_position": [
+        -5.55,
+        0.00020003318786621094,
+        -2.02
+      ],
+      "base_yaw": -1.8651926659430853,
+      "target": [
+        -5.779872927800138,
+        0.7599565652469273,
+        -1.2614621419360459
+      ],
+      "precise": false
+    },
+    {
+      "label": "hand_towel_staging_release",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0005935490211890927,
+      "rotation_error_frob": 0.003790362601416837,
+      "base_position": [
+        -2.05,
+        0.00020003318786621094,
+        -4.25
+      ],
+      "base_yaw": 2.9562445668407875,
+      "target": [
+        -2.849872622624356,
+        0.5499565688232063,
+        -4.401462246840221
+      ],
+      "precise": false
+    },
+    {
+      "label": "hand_towel_staging_return_pickup",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0023745836857213547,
+      "rotation_error_frob": 0.0,
+      "base_position": [
+        -2.05,
+        0.00020003318786621094,
+        -4.25
+      ],
+      "base_yaw": 2.9551398749293045,
+      "target": [
+        -2.8501508980989456,
+        0.5501720383763313,
+        -4.4009435921907425
+      ],
+      "precise": false
+    },
+    {
+      "label": "hand_towel_return_source_lift",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.00012835750417453337,
+      "rotation_error_frob": 0.0,
+      "base_position": [
+        -2.05,
+        0.00020003318786621094,
+        -4.25
+      ],
+      "base_yaw": 2.9551398749293045,
+      "target": [
+        -2.8486854039532905,
+        0.848472978071853,
+        -4.400166309313477
+      ],
+      "precise": false
+    },
+    {
+      "label": "hand_towel_basket_above_opening",
+      "passed": true,
+      "error": null,
+      "position_error_m": 1.7485522146047146e-06,
+      "rotation_error_frob": 1.556704187989058e-05,
+      "base_position": [
+        -6.225,
+        0.00020003318786621094,
+        -0.94
+      ],
+      "base_yaw": 1.5187596110523436,
+      "target": [
+        -6.198685308585859,
+        0.7984729840323175,
+        -1.420166171030701
+      ],
+      "precise": true
+    },
+    {
+      "label": "hand_towel_final_return_release",
+      "passed": true,
+      "error": null,
+      "position_error_m": 1.4448302208692767e-06,
+      "rotation_error_frob": 1.660807077504981e-05,
+      "base_position": [
+        -6.225,
+        0.00020003318786621094,
+        -0.94
+      ],
+      "base_yaw": 1.5187596110523436,
+      "target": [
+        -6.198685308585859,
+        0.4484729840323175,
+        -1.420166171030701
+      ],
+      "precise": true
+    },
+    {
+      "label": "water_bottle_home_pickup",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0040731546341342025,
+      "rotation_error_frob": 0.0,
+      "base_position": [
+        -5.55,
+        0.00020003318786621094,
+        -2.02
+      ],
+      "base_yaw": -1.3641132339066782,
+      "target": [
+        -5.420000076293945,
+        0.5802000415325165,
+        -1.399999976158142
+      ],
+      "precise": false
+    },
+    {
+      "label": "water_bottle_source_lift",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0008770653991426363,
+      "rotation_error_frob": 0.0,
+      "base_position": [
+        -5.55,
+        0.00020003318786621094,
+        -2.02
+      ],
+      "base_yaw": -1.3641132339066782,
+      "target": [
+        -5.419860384565205,
+        0.878442776893362,
+        -1.403671909692735
+      ],
+      "precise": false
+    },
+    {
+      "label": "water_bottle_staging_release",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0008699642799935955,
+      "rotation_error_frob": 0.0029026363201799157,
+      "base_position": [
+        -2.05,
+        0.00020003318786621094,
+        -4.25
+      ],
+      "base_yaw": -2.930499190109095,
+      "target": [
+        -2.74986030827126,
+        0.6684427804696401,
+        -4.103671838167162
+      ],
+      "precise": false
+    },
+    {
+      "label": "water_bottle_staging_return_pickup",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0009296692583027434,
+      "rotation_error_frob": 0.0,
+      "base_position": [
+        -2.05,
+        0.00020003318786621094,
+        -4.25
+      ],
+      "base_yaw": -2.930499190109095,
+      "target": [
+        -2.75,
+        0.6702000451087952,
+        -4.099999904632568
+      ],
+      "precise": false
+    },
+    {
+      "label": "water_bottle_return_source_lift",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.0006467804462829563,
+      "rotation_error_frob": 0.0,
+      "base_position": [
+        -2.05,
+        0.00020003318786621094,
+        -4.25
+      ],
+      "base_yaw": -2.930499190109095,
+      "target": [
+        -2.7492544106621906,
+        0.9703837988256301,
+        -4.1005239428379765
+      ],
+      "precise": false
+    },
+    {
+      "label": "water_bottle_final_return_release",
+      "passed": true,
+      "error": null,
+      "position_error_m": 0.00024829482131885866,
+      "rotation_error_frob": 0.0001606679645517365,
+      "base_position": [
+        -5.55,
+        0.00020003318786621094,
+        -2.02
+      ],
+      "base_yaw": -1.3641132339066782,
+      "target": [
+        -5.419254486956136,
+        0.5803837952493516,
+        -1.4005240143635498
+      ],
+      "precise": false
+    }
+  ]
+}

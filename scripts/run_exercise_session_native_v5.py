@@ -28,7 +28,7 @@ def validate_plan(path, digest):
     assert p["schema"] == "exercise_session_native_v5" and p["training"] is False
     assert p["mode"] in ("layout", "reference", "qwen")
     assert 0 < p["max_native_seconds"] <= 600
-    assert p["layout"] == "benchmark/scenarios/home_exercise_v2/layout_candidate_v7.json"
+    assert p["layout"] == "benchmark/scenarios/home_exercise_v2/layout_candidate_v8.json"
     assert p["source_files"] and p["reviews"] and p["external_files"]
     root = Path(p["repo"])
     assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == p["main_commit"]

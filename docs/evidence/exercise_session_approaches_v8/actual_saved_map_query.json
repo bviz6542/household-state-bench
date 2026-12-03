@@ -1,0 +1,1112 @@
+{
+  "status": "FIXED_SAVED_NAVMESH_INVENTORY_ACCOUNTED_NOT_TASK_PASS",
+  "inputs": {
+    "navmesh": {
+      "path": "/home/users/junwoojung/household-state-bench/task_worktrees/main-exercise-continuation-v7-20261203-v1/outputs/exercise_complete_v7_reference_s107350003/actual_native_navmesh.navmesh",
+      "sha256": "6e70a0a6866d982f4fb595cb96ce45559802a689c943dedcc3c1e5ecd102c6b4",
+      "bytes": 23268
+    },
+    "requests": {
+      "path": "/home/users/junwoojung/household-state-bench/cpu_transport_receipts/exercise_approach_v8_savedmap_v1/requests.json",
+      "sha256": "efb551330deca8c9827815af4aa3d3335615078c1e0576ff27d55868560e6c3e",
+      "bytes": 7629
+    }
+  },
+  "requests": {
+    "scope": "All34 original labels plus one fixed robot and one fixed human south-side handling stance. No coordinate grid or runtime query/search.",
+    "points": [
+      {
+        "label": "barbell_storage_robot",
+        "point": [
+          -5.5,
+          0.1802000331878662,
+          -4.7
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "barbell_storage_human",
+        "point": [
+          -5.69,
+          0.1802000331878662,
+          -4.7
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "dumbbell_storage_robot",
+        "point": [
+          -5.5,
+          0.1802000331878662,
+          -2.95
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "dumbbell_storage_human",
+        "point": [
+          -5.7,
+          0.1802000331878662,
+          -2.95
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "kettlebell_storage_robot",
+        "point": [
+          -5.5,
+          0.1802000331878662,
+          -2.35
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "kettlebell_storage_human",
+        "point": [
+          -5.7,
+          0.1802000331878662,
+          -2.35
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "clean_towel_home_robot",
+        "point": [
+          -4.95,
+          0.1802000331878662,
+          -1.4
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "clean_towel_home_human",
+        "point": [
+          -5.78,
+          0.1802000331878662,
+          -0.89
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "bottle_home_robot",
+        "point": [
+          -4.95,
+          0.1802000331878662,
+          -1.4
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "bottle_home_human",
+        "point": [
+          -5.42,
+          0.1802000331878662,
+          -0.89
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "used_towel_home_robot",
+        "point": [
+          -6.225,
+          0.1802000331878662,
+          -0.94
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "used_towel_home_human",
+        "point": [
+          -6.225,
+          0.1802000331878662,
+          -1.02
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "deadlift_station_robot",
+        "point": [
+          -5.45,
+          0.1802000331878662,
+          -4.95
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "deadlift_station_human",
+        "point": [
+          -4.8,
+          0.1802000331878662,
+          -4.95
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "curl_station_robot",
+        "point": [
+          -2.05,
+          0.1802000331878662,
+          -5.15
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "curl_station_human",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -5.15
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "squat_station_robot",
+        "point": [
+          -2.05,
+          0.1802000331878662,
+          -4.75
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "squat_station_human",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -4.75
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "recovery_station_robot",
+        "point": [
+          -2.05,
+          0.1802000331878662,
+          -4.25
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "recovery_station_human",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -4.25
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "yoga_station_human",
+        "point": [
+          -4.8,
+          0.20618062496185302,
+          -2.5
+        ],
+        "kind": "unchanged_declared_zone"
+      },
+      {
+        "label": "human_pickup_dumbbell",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -5.15
+        ],
+        "kind": "unchanged_human_pickup"
+      },
+      {
+        "label": "human_pickup_kettlebell",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -4.75
+        ],
+        "kind": "unchanged_human_pickup"
+      },
+      {
+        "label": "human_pickup_hand_towel",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -4.4
+        ],
+        "kind": "unchanged_human_pickup"
+      },
+      {
+        "label": "human_pickup_water_bottle",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -4.1
+        ],
+        "kind": "unchanged_human_pickup"
+      },
+      {
+        "label": "human_work_DeadliftSet",
+        "point": [
+          -4.8,
+          0.1802000331878662,
+          -4.95
+        ],
+        "kind": "unchanged_human_work"
+      },
+      {
+        "label": "human_work_ArmCurl",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -5.15
+        ],
+        "kind": "unchanged_human_work"
+      },
+      {
+        "label": "human_work_GobletSquat",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -4.75
+        ],
+        "kind": "unchanged_human_work"
+      },
+      {
+        "label": "human_work_Yoga",
+        "point": [
+          -4.8,
+          0.20618062496185302,
+          -2.5
+        ],
+        "kind": "unchanged_human_work"
+      },
+      {
+        "label": "human_work_TowelWipe",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -4.4
+        ],
+        "kind": "unchanged_human_work"
+      },
+      {
+        "label": "human_work_DrinkWater",
+        "point": [
+          -3.3,
+          0.1802000331878662,
+          -4.1
+        ],
+        "kind": "unchanged_human_work"
+      },
+      {
+        "label": "human_work_Rest",
+        "point": [
+          -4.8,
+          0.20618062496185302,
+          -2.5
+        ],
+        "kind": "unchanged_human_work"
+      },
+      {
+        "label": "initial_human",
+        "point": [
+          -4.8,
+          0.1802000331878662,
+          -4.7
+        ],
+        "kind": "unchanged_start"
+      },
+      {
+        "label": "initial_robot",
+        "point": [
+          -5.5,
+          0.1802000331878662,
+          -4.0
+        ],
+        "kind": "unchanged_start"
+      },
+      {
+        "label": "authored_refreshment_south_robot",
+        "point": [
+          -5.55,
+          0.1802000331878662,
+          -2.02
+        ],
+        "kind": "one_geometry_authored_candidate_not_snap_substitution",
+        "replaces_zones": [
+          "clean_towel_home",
+          "bottle_home",
+          "used_towel_home"
+        ],
+        "actors": [
+          "robot"
+        ],
+        "shared_by_zones_not_actors": true
+      },
+      {
+        "label": "authored_refreshment_south_human",
+        "point": [
+          -5.7,
+          0.1802000331878662,
+          -1.95
+        ],
+        "kind": "one_geometry_authored_human_stance_not_snap_substitution",
+        "replaces_zones": [
+          "clean_towel_home",
+          "bottle_home",
+          "used_towel_home"
+        ],
+        "actors": [
+          "human"
+        ]
+      }
+    ],
+    "candidate_reason": "Two fixed actor-specific stances serving the same three unchanged zones: robot(-5.55,-2.02), human(-5.70,-1.95). Table south edge Z=-1.675 => gaps .345m/.275m beyond unchanged .30m/.22m capsules. Equipment rack nearest-corner distances .403m/.287m. Actual hand/body/held-item clearance remains pending; no runtime snap replacement.",
+    "require_all_existing_or_authored_replacement_points_not_only_last_failure": true
+  },
+  "points": [
+    {
+      "label": "barbell_storage_robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -4.7
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.5,
+        0.177588552236557,
+        -4.699999809265137
+      ],
+      "XZ_error_m": 1.9073486345888568e-07,
+      "XYZ_error_m": 0.0026114809582745532,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "barbell_storage_human",
+      "point": [
+        -5.69,
+        0.1802000331878662,
+        -4.7
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.690000057220459,
+        0.177588552236557,
+        -4.699999809265137
+      ],
+      "XZ_error_m": 1.9913304351698885e-07,
+      "XYZ_error_m": 0.0026114809589014355,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "dumbbell_storage_robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -2.95
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.5,
+        0.177588552236557,
+        -2.950000047683716
+      ],
+      "XZ_error_m": 4.7683715642676816e-08,
+      "XYZ_error_m": 0.0026114809517445324,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "dumbbell_storage_human",
+      "point": [
+        -5.7,
+        0.1802000331878662,
+        -2.95
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.699999809265137,
+        0.177588552236557,
+        -2.950000047683716
+      ],
+      "XZ_error_m": 1.9660499707833326e-07,
+      "XYZ_error_m": 0.002611480958709888,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "kettlebell_storage_robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -2.35
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.5,
+        0.177588552236557,
+        -2.3499999046325684
+      ],
+      "XZ_error_m": 9.536743172944284e-08,
+      "XYZ_error_m": 0.0026114809530505363,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "kettlebell_storage_human",
+      "point": [
+        -5.7,
+        0.1802000331878662,
+        -2.35
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.699999809265137,
+        0.177588552236557,
+        -2.3499999046325684
+      ],
+      "XZ_error_m": 2.1324806018660455e-07,
+      "XYZ_error_m": 0.002611480960015892,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "clean_towel_home_robot",
+      "point": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.487292289733887,
+        0.177588552236557,
+        -1.937293291091919
+      ],
+      "XZ_error_m": 0.7598467511675419,
+      "XYZ_error_m": 0.7598512387912699,
+      "stricter_inventory_XZ_003_pass": false,
+      "generic_runtime_XYZ_080_pass": false,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "clean_towel_home_human",
+      "point": [
+        -5.78,
+        0.1802000331878662,
+        -0.89
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.78000020980835,
+        0.177588552236557,
+        -0.8899999856948853
+      ],
+      "XZ_error_m": 2.1029545827177376e-07,
+      "XYZ_error_m": 0.002611480959776458,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "bottle_home_robot",
+      "point": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.487292289733887,
+        0.177588552236557,
+        -1.937293291091919
+      ],
+      "XZ_error_m": 0.7598467511675419,
+      "XYZ_error_m": 0.7598512387912699,
+      "stricter_inventory_XZ_003_pass": false,
+      "generic_runtime_XYZ_080_pass": false,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "bottle_home_human",
+      "point": [
+        -5.42,
+        0.1802000331878662,
+        -0.89
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.5473551750183105,
+        0.177588552236557,
+        -0.7701363563537598
+      ],
+      "XZ_error_m": 0.17489034756697525,
+      "XYZ_error_m": 0.17490984393354322,
+      "stricter_inventory_XZ_003_pass": false,
+      "generic_runtime_XYZ_080_pass": false,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "used_towel_home_robot",
+      "point": [
+        -6.225,
+        0.1802000331878662,
+        -0.94
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -6.224999904632568,
+        0.177588552236557,
+        -0.9399999976158142
+      ],
+      "XZ_error_m": 9.53972289513622e-08,
+      "XYZ_error_m": 0.002611480953051625,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "used_towel_home_human",
+      "point": [
+        -6.225,
+        0.1802000331878662,
+        -1.02
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -6.224999904632568,
+        0.177588552236557,
+        -1.0199999809265137
+      ],
+      "XZ_error_m": 9.725607863446604e-08,
+      "XYZ_error_m": 0.0026114809531201898,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "deadlift_station_robot",
+      "point": [
+        -5.45,
+        0.1802000331878662,
+        -4.95
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -5.449999809265137,
+        0.177588552236557,
+        -4.949999809265137
+      ],
+      "XZ_error_m": 2.6973983072093663e-07,
+      "XYZ_error_m": 0.002611480965239909,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "deadlift_station_human",
+      "point": [
+        -4.8,
+        0.1802000331878662,
+        -4.95
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -4.800000190734863,
+        0.177588552236557,
+        -4.949999809265137
+      ],
+      "XZ_error_m": 2.6973983072093663e-07,
+      "XYZ_error_m": 0.002611480965239909,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "curl_station_robot",
+      "point": [
+        -2.05,
+        0.1802000331878662,
+        -5.15
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -2.049999952316284,
+        0.177588552236557,
+        -5.150000095367432
+      ],
+      "XZ_error_m": 1.0662402959679543e-07,
+      "XYZ_error_m": 0.002611480953485871,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "curl_station_human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -5.150000095367432
+      ],
+      "XZ_error_m": 1.0662402959679543e-07,
+      "XYZ_error_m": 0.002611480953485871,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "squat_station_robot",
+      "point": [
+        -2.05,
+        0.1802000331878662,
+        -4.75
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -2.049999952316284,
+        0.177588552236557,
+        -4.75
+      ],
+      "XZ_error_m": 4.7683715642676816e-08,
+      "XYZ_error_m": 0.0026114809517445324,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "squat_station_human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -4.75
+      ],
+      "XZ_error_m": 4.7683715642676816e-08,
+      "XYZ_error_m": 0.0026114809517445324,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "recovery_station_robot",
+      "point": [
+        -2.05,
+        0.1802000331878662,
+        -4.25
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -2.049999952316284,
+        0.177588552236557,
+        -4.25
+      ],
+      "XZ_error_m": 4.7683715642676816e-08,
+      "XYZ_error_m": 0.0026114809517445324,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "recovery_station_human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.25
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -4.25
+      ],
+      "XZ_error_m": 4.7683715642676816e-08,
+      "XYZ_error_m": 0.0026114809517445324,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "yoga_station_human",
+      "point": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "kind": "unchanged_declared_zone",
+      "actual_snap": [
+        -4.800000190734863,
+        0.177588552236557,
+        -2.5
+      ],
+      "XZ_error_m": 1.9073486345888568e-07,
+      "XYZ_error_m": 0.0285920727259322,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_pickup_dumbbell",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "kind": "unchanged_human_pickup",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -5.150000095367432
+      ],
+      "XZ_error_m": 1.0662402959679543e-07,
+      "XYZ_error_m": 0.002611480953485871,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_pickup_kettlebell",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "kind": "unchanged_human_pickup",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -4.75
+      ],
+      "XZ_error_m": 4.7683715642676816e-08,
+      "XYZ_error_m": 0.0026114809517445324,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_pickup_hand_towel",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.4
+      ],
+      "kind": "unchanged_human_pickup",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -4.400000095367432
+      ],
+      "XZ_error_m": 1.0662402959679543e-07,
+      "XYZ_error_m": 0.002611480953485871,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_pickup_water_bottle",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.1
+      ],
+      "kind": "unchanged_human_pickup",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -4.099999904632568
+      ],
+      "XZ_error_m": 1.0662402959679543e-07,
+      "XYZ_error_m": 0.002611480953485871,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_work_DeadliftSet",
+      "point": [
+        -4.8,
+        0.1802000331878662,
+        -4.95
+      ],
+      "kind": "unchanged_human_work",
+      "actual_snap": [
+        -4.800000190734863,
+        0.177588552236557,
+        -4.949999809265137
+      ],
+      "XZ_error_m": 2.6973983072093663e-07,
+      "XYZ_error_m": 0.002611480965239909,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_work_ArmCurl",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "kind": "unchanged_human_work",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -5.150000095367432
+      ],
+      "XZ_error_m": 1.0662402959679543e-07,
+      "XYZ_error_m": 0.002611480953485871,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_work_GobletSquat",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "kind": "unchanged_human_work",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -4.75
+      ],
+      "XZ_error_m": 4.7683715642676816e-08,
+      "XYZ_error_m": 0.0026114809517445324,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_work_Yoga",
+      "point": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "kind": "unchanged_human_work",
+      "actual_snap": [
+        -4.800000190734863,
+        0.177588552236557,
+        -2.5
+      ],
+      "XZ_error_m": 1.9073486345888568e-07,
+      "XYZ_error_m": 0.0285920727259322,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_work_TowelWipe",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.4
+      ],
+      "kind": "unchanged_human_work",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -4.400000095367432
+      ],
+      "XZ_error_m": 1.0662402959679543e-07,
+      "XYZ_error_m": 0.002611480953485871,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_work_DrinkWater",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.1
+      ],
+      "kind": "unchanged_human_work",
+      "actual_snap": [
+        -3.299999952316284,
+        0.177588552236557,
+        -4.099999904632568
+      ],
+      "XZ_error_m": 1.0662402959679543e-07,
+      "XYZ_error_m": 0.002611480953485871,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "human_work_Rest",
+      "point": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "kind": "unchanged_human_work",
+      "actual_snap": [
+        -4.800000190734863,
+        0.177588552236557,
+        -2.5
+      ],
+      "XZ_error_m": 1.9073486345888568e-07,
+      "XYZ_error_m": 0.0285920727259322,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "initial_human",
+      "point": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ],
+      "kind": "unchanged_start",
+      "actual_snap": [
+        -4.800000190734863,
+        0.177588552236557,
+        -4.699999809265137
+      ],
+      "XZ_error_m": 2.6973983072093663e-07,
+      "XYZ_error_m": 0.002611480965239909,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "initial_robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -4.0
+      ],
+      "kind": "unchanged_start",
+      "actual_snap": [
+        -5.5,
+        0.177588552236557,
+        -4.0
+      ],
+      "XZ_error_m": 0.0,
+      "XYZ_error_m": 0.0026114809513091974,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "authored_refreshment_south_robot",
+      "point": [
+        -5.55,
+        0.1802000331878662,
+        -2.02
+      ],
+      "kind": "one_geometry_authored_candidate_not_snap_substitution",
+      "replaces_zones": [
+        "clean_towel_home",
+        "bottle_home",
+        "used_towel_home"
+      ],
+      "actors": [
+        "robot"
+      ],
+      "shared_by_zones_not_actors": true,
+      "actual_snap": [
+        -5.550000190734863,
+        0.177588552236557,
+        -2.0199999809265137
+      ],
+      "XZ_error_m": 1.916861654373277e-07,
+      "XYZ_error_m": 0.0026114809583442067,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    },
+    {
+      "label": "authored_refreshment_south_human",
+      "point": [
+        -5.7,
+        0.1802000331878662,
+        -1.95
+      ],
+      "kind": "one_geometry_authored_human_stance_not_snap_substitution",
+      "replaces_zones": [
+        "clean_towel_home",
+        "bottle_home",
+        "used_towel_home"
+      ],
+      "actors": [
+        "human"
+      ],
+      "actual_snap": [
+        -5.699999809265137,
+        0.177588552236557,
+        -1.9500000476837158
+      ],
+      "XZ_error_m": 1.9660499713218698e-07,
+      "XYZ_error_m": 0.002611480958709888,
+      "stricter_inventory_XZ_003_pass": true,
+      "generic_runtime_XYZ_080_pass": true,
+      "island": 0,
+      "queries": 1
+    }
+  ],
+  "Env": 0,
+  "Simulator": 0,
+  "renderer": 0,
+  "model": 0,
+  "seed_consumed": false,
+  "map_rebuilt": false,
+  "pose_or_goal_changed": false,
+  "query_search": false,
+  "alternative_or_grid_points": false,
+  "scope": "One snap per36 fixed requests on preserved map. XZ.003 is a stricter CPU inventory, not a changed generic runtime .08 XYZ gate. New fixtures/dynamic actors/arm reach/manipulation/task remain unvalidated."
+}

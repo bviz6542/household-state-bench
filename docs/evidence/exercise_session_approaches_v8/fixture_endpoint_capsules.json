@@ -1,0 +1,365 @@
+{
+  "scope": "Saved initial fixture visual AABB2D vs unchanged .30robot/.22human center capsules; not native ray/collision or actual body envelope. Workpoints insideequipment are labeled separately, not transportstance proof.",
+  "rows": [
+    {
+      "label": "barbell_storage_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -4.7
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "barbell_storage_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -5.69,
+        0.1802000331878662,
+        -4.7
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "dumbbell_storage_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -2.95
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "dumbbell_storage_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -5.7,
+        0.1802000331878662,
+        -2.95
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "kettlebell_storage_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -2.35
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "kettlebell_storage_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -5.7,
+        0.1802000331878662,
+        -2.35
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "clean_towel_home_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "clean_towel_home_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -5.78,
+        0.1802000331878662,
+        -0.89
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "bottle_home_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -4.95,
+        0.1802000331878662,
+        -1.4
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "bottle_home_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -5.42,
+        0.1802000331878662,
+        -0.89
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "used_towel_home_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -6.225,
+        0.1802000331878662,
+        -0.94
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "used_towel_home_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -6.225,
+        0.1802000331878662,
+        -1.02
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "deadlift_station_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -5.45,
+        0.1802000331878662,
+        -4.95
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "deadlift_station_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -4.8,
+        0.1802000331878662,
+        -4.95
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "curl_station_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -2.05,
+        0.1802000331878662,
+        -5.15
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "curl_station_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "squat_station_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -2.05,
+        0.1802000331878662,
+        -4.75
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "squat_station_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "recovery_station_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -2.05,
+        0.1802000331878662,
+        -4.25
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "recovery_station_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.25
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "yoga_station_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_pickup_dumbbell",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_pickup_kettlebell",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_pickup_hand_towel",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.4
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_pickup_water_bottle",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.1
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_work_DeadliftSet",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -4.8,
+        0.1802000331878662,
+        -4.95
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_work_ArmCurl",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -5.15
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_work_GobletSquat",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.75
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_work_Yoga",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_work_TowelWipe",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.4
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_work_DrinkWater",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -3.3,
+        0.1802000331878662,
+        -4.1
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "human_work_Rest",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -4.8,
+        0.20618062496185302,
+        -2.5
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "initial_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -4.8,
+        0.1802000331878662,
+        -4.7
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "initial_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -5.5,
+        0.1802000331878662,
+        -4.0
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "authored_refreshment_south_robot",
+      "actor_inferred_from_label": "robot",
+      "point": [
+        -5.55,
+        0.1802000331878662,
+        -2.02
+      ],
+      "coarse_capsule_overlaps": []
+    },
+    {
+      "label": "authored_refreshment_south_human",
+      "actor_inferred_from_label": "human",
+      "point": [
+        -5.7,
+        0.1802000331878662,
+        -1.95
+      ],
+      "coarse_capsule_overlaps": []
+    }
+  ]
+}

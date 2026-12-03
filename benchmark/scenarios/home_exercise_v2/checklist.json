@@ -48,18 +48,20 @@
       "status": "FAIL",
       "evidence": [
         "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json",
-        "../../../docs/exercise_session_bar_turn_lane_v6.md"
+        "../../../docs/exercise_session_bar_turn_lane_v6.md",
+        "../../../docs/exercise_session_bar_continuation_v7.md"
       ],
-      "note": "V7 actual reference107320005 passed15static floor rays and12bar envelope edges, then stopped at64ticks/6.4s during held-bar turn against stage0. V6 fixed-heading storage-lane controller is CPU-verified only. Whole169sample/four-exercise reference and Qwen remain pending."
+      "note": "Latest main08 reference107350002 passed169 original deadlift samples and actual V6 supply/return lane, then stopped634ticks/63.4s in canonical bar release precise FK. Whole4-exercise/recovery/finalcleanup remains incomplete, Qwen0. V7 changes only precise held-bar solve initialization to current joints; canonical goals/gates remain unchanged. Native validation pending."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
       "status": "FAIL",
       "evidence": [
         "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json",
-        "../../../docs/exercise_session_bar_turn_lane_v6.md"
+        "../../../docs/exercise_session_bar_turn_lane_v6.md",
+        "../../../docs/exercise_session_bar_continuation_v7.md"
       ],
-      "note": "V7 actual reference107320005 passed15static floor rays and12bar envelope edges, then stopped at64ticks/6.4s during held-bar turn against stage0. V6 fixed-heading storage-lane controller is CPU-verified only. Whole169sample/four-exercise reference and Qwen remain pending."
+      "note": "Latest main08 reference107350002 passed169 original deadlift samples and actual V6 supply/return lane, then stopped634ticks/63.4s in canonical bar release precise FK. Whole4-exercise/recovery/finalcleanup remains incomplete, Qwen0. V7 changes only precise held-bar solve initialization to current joints; canonical goals/gates remain unchanged. Native validation pending."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",

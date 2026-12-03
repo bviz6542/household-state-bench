@@ -60,15 +60,22 @@
   "completed_new_motion_validation": 0,
   "active_native_retarget_class": "NativeSessionRetargetV6",
   "native_worker": "scripts/run_exercise_session_native_v5.py",
-  "transport_module": "src/household_state_bench/exercise_session_bar_lane_v6.py",
+  "transport_module": "src/household_state_bench/exercise_session_bar_continuation_v7.py",
   "historical_isolated_native_motion_attempts": 5,
   "latest_coordinated_reference": {
-    "main": "85cbb99c206056a3eb4abb27c1e7e93c74a62b0c",
-    "seed": 107320005,
-    "native_ticks": 64,
-    "native_seconds": 6.4,
+    "main": "08f9d6df8567b8b9c0eeed491caed02dd63f98df",
+    "seed": 107350002,
+    "native_ticks": 634,
+    "native_seconds": 63.4,
     "model_calls": 0,
-    "status": "UNSCORED_RUNTIME_INTERRUPTION_HELD_TURN_STAGE_COLLISION",
-    "full_session_complete": false
+    "status": "UNSCORED_RUNTIME_INTERRUPTION_CANONICAL_BAR_RELEASE_FK",
+    "full_session_complete": false,
+    "original_deadlift_source_samples_passed": 169,
+    "original_deadlift_source_indices": "0..504 step3",
+    "completed_human_exercises": [
+      "YogaSequence",
+      "DeadliftSet"
+    ],
+    "remaining_motion_and_cleanup_not_qualified": true
   }
 }

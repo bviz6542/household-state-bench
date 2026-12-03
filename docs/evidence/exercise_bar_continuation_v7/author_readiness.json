@@ -1,0 +1,20 @@
+{
+  "status": "AUTHOR_CPU_READY_NATIVE_UNTESTED",
+  "time": 1796291882.7348351,
+  "scope": "Single current actual arm seed replaces finite midpoint only for native-held bar canonical precise release; unchanged canonical 6DOF target/80DLS/0.2mm/0.0002Frob/fullbar sweep/release law",
+  "files": {
+    "src/household_state_bench/exercise_session_bar_continuation_v7.py": "4cdff553931f3f8a2b456d7d26080bf68c72837de6853abb194b560c37d96761",
+    "tests/test_exercise_session_bar_continuation_v7.py": "a84e2b6242a2f74ebbe1a123b7abe0a587403bff81060c7fee887db90a0ed080",
+    "build/exercise-held-lane-v6/probe_actual_urdf_continuation_v7.py": "b1c63962289a850203d352083051beca0f320d993b0054a9131debe71bca49e4",
+    "build/exercise-held-lane-v6/current_pose_continuation_cpu/report.json": "54a002f848d5fcd268ec3b64b60226b9d1d222abe17321a8412f6f5b5acc41a8"
+  },
+  "focused_tests": {
+    "module": "tests/test_exercise_session_bar_continuation_v7.py",
+    "count": 7,
+    "exit_code": 0,
+    "result": "PASS",
+    "command": "python -m unittest discover -s tests -p test_exercise_session_bar_continuation_v7.py -v"
+  },
+  "source_only_actual_URDF_result": "All 16 canonical continuation targets pass CPU; actual634 position residual1.122546e-6m. Not native clearance or full episode success.",
+  "non_source_errors": "Two earlier author test invocations failed Windows sandbox TemporaryDirectory restrictive ACL; fixture now uses explicit unique build-directory. Solver tests pass unchanged."
+}

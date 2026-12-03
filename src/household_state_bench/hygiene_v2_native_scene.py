@@ -394,7 +394,21 @@ class EveningCareWorld(HygieneTaskWorld):
         obj=self.fixtures.get(parent_id) or self.furniture[parent_id]
         ids={int(obj.object_id)}
         if hasattr(obj,'get_link_object_ids'):ids.update(int(v) for v in obj.get_link_object_ids())
-        start_y=3. if declared_y is None else float(declared_y)+.05
+        # A room-global Y=3 ray can begin above the ceiling and observe its
+        # top instead of the local table. This is one explicit local query,
+        # never a height search or a ray that discards a foreground hit.
+        if declared_y is None:
+            low,high=self.world_bounds(obj,logical_id=parent_id)
+            expected_y=float(high[1]);clearance=.10
+            height_basis='CURRENT_NAMED_PARENT_WORLD_BOUNDS_TOP'
+            parent_bounds=dict(min=[float(v) for v in low],max=[float(v) for v in high])
+        else:
+            expected_y=float(declared_y);clearance=.05
+            height_basis='EXPLICIT_DECLARED_SUPPORT_PLANE';parent_bounds=None
+        tolerance=float(getattr(self,'layout',{}).get('declared_plane_disambiguation_m',.02))
+        if not math.isfinite(expected_y) or not math.isfinite(tolerance) or tolerance<=0:
+            raise ValueError('Finite explicit support plane and positive existing plane tolerance required')
+        start_y=expected_y+clearance
         ray=self.hs.geo.Ray(self.mn.Vector3(x,start_y,z),self.mn.Vector3(0,-1,0))
         hits=self.sim.cast_ray(ray).hits
         raw=[dict(object_id=int(h.object_id),point_world_m=list(h.point),normal=list(h.normal),distance=float(h.ray_distance)) for h in hits]
@@ -405,16 +419,24 @@ class EveningCareWorld(HygieneTaskWorld):
         ordered=sorted(raw,key=lambda h:h['distance']) if valid else []
         first=ordered[0] if ordered else None
         nearest=[h for h in ordered if abs(h['distance']-first['distance'])<=1e-8] if first else []
-        accepted=bool(nearest) and all(h['object_id'] in ids and h['normal'][1]>.8 for h in nearest)
+        named_upward=bool(nearest) and all(h['object_id'] in ids and h['normal'][1]>.8 for h in nearest)
+        plane_match=bool(first) and abs(float(first['point_world_m'][1])-expected_y)<=tolerance
+        accepted=bool(named_upward and plane_match)
         record=dict(parent_id=parent_id,sampled_xz_m=[x,z],ray_start_world_m=[x,start_y,z],ray_hits=raw,
                     ordered_hit_object_ids=[h['object_id'] for h in ordered],excluded_hit_ids=[],
                     first_hit=first,accepted=accepted,purpose=purpose,
                     read_native_time_seconds=float(self.sim.get_world_time()),
-                    declared_plane_is_not_search=True,query_count=1)
+                    query_profile='ONE_LOCAL_NAMED_SUPPORT_RAY_V2',expected_support_y_world_m=expected_y,
+                    query_height_basis=height_basis,parent_current_world_bounds=parent_bounds,
+                    origin_clearance_m=clearance,plane_height_tolerance_m=tolerance,
+                    first_named_upward_hit=named_upward,first_hit_matches_expected_plane=plane_match,
+                    declared_plane_is_not_search=True,query_count=1,
+                    scope='First unexcluded hit below this local origin, not global overhead clearance')
         if not hasattr(self,'support_rays'):self.support_rays={}
         self.support_rays[purpose]=record
         if hasattr(self,'out'):self.write('support_surface_rays.json',self.support_rays)
-        if not accepted:raise RuntimeError('First unexcluded hit is not current named-parent upward support: '+purpose)
+        if not named_upward:raise RuntimeError('First unexcluded hit is not current named-parent upward support: '+purpose)
+        if not plane_match:raise RuntimeError('Named-parent support differs from measured/declared plane height: '+purpose)
         return dict(record,height_y_world_m=float(first['point_world_m'][1]),support_native_ids=[first['object_id']])
 
     def collect_bed_raw(self):

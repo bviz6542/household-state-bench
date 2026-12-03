@@ -118,6 +118,56 @@ class NativeSceneBoundaryTests(unittest.TestCase):
         foreign.ray_distance=.10
         self.assertTrue(w.surface_callback('shelf',1,2,'named_first',.50)['accepted'])
 
+    def test_current_parent_local_ray_begins_below_ceiling_without_excluding_hits(self):
+        w=EveningCareWorld.__new__(EveningCareWorld);calls=[]
+        w.fixtures={};w.furniture={'table_37':SimpleNamespace(object_id=132)}
+        w.layout=dict(declared_plane_disambiguation_m=.02)
+        w.world_bounds=lambda obj,logical_id:([-1.,0.,-1.],[1.,.8128008544,1.])
+        w.mn=SimpleNamespace(Vector3=lambda *args:list(args))
+        w.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda start,direction:(start,direction)))
+        # This ray double obeys the ray's declared origin: the ceiling is not
+        # filtered from returned hits; it is above the local segment origin.
+        surfaces=[(0,2.7999997),(132,.8144922),(132,.2805),(0,0.)]
+        def cast(ray):
+            calls.append(ray);start=ray[0]
+            return SimpleNamespace(hits=[SimpleNamespace(object_id=uid,point=[start[0],y,start[2]],
+                normal=[0.,1.,0.],ray_distance=start[1]-y) for uid,y in surfaces if y<=start[1]])
+        w.sim=SimpleNamespace(cast_ray=cast,get_world_time=lambda:0.)
+        result=w.surface_callback('table_37',-.3,.2,'fixture:basin_fixture',None)
+        self.assertEqual(len(calls),1)
+        self.assertAlmostEqual(calls[0][0][1],.9128008544)
+        self.assertEqual(result['first_hit']['object_id'],132)
+        self.assertAlmostEqual(result['height_y_world_m'],.8144922)
+        self.assertEqual(result['excluded_hit_ids'],[])
+        self.assertEqual([h['object_id'] for h in result['ray_hits']],[132,132,0])
+        self.assertTrue(result['first_hit_matches_expected_plane'])
+
+    def test_local_origin_never_discards_a_closer_foreign_obstacle(self):
+        w=EveningCareWorld.__new__(EveningCareWorld)
+        w.fixtures={};w.furniture={'table':SimpleNamespace(object_id=132)}
+        w.world_bounds=lambda obj,logical_id:([-1.,0.,-1.],[1.,.8128,1.])
+        w.mn=SimpleNamespace(Vector3=lambda *args:list(args))
+        w.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda start,direction:(start,direction)))
+        w.sim=SimpleNamespace(get_world_time=lambda:0.,cast_ray=lambda ray:SimpleNamespace(hits=[
+            SimpleNamespace(object_id=132,point=[0,.8145,0],normal=[0,1,0],ray_distance=.0983),
+            SimpleNamespace(object_id=99,point=[0,.88,0],normal=[0,1,0],ray_distance=.0328)]))
+        with self.assertRaisesRegex(RuntimeError,'First unexcluded'):
+            w.surface_callback('table',0,0,'blocked_local',None)
+        self.assertEqual(w.support_rays['blocked_local']['first_hit']['object_id'],99)
+        self.assertEqual(w.support_rays['blocked_local']['excluded_hit_ids'],[])
+
+    def test_named_support_at_wrong_actual_height_does_not_pass_local_query(self):
+        w=EveningCareWorld.__new__(EveningCareWorld)
+        w.fixtures={};w.furniture={'table':SimpleNamespace(object_id=132)}
+        w.world_bounds=lambda obj,logical_id:([-1.,0.,-1.],[1.,.8128,1.])
+        w.mn=SimpleNamespace(Vector3=lambda *args:list(args))
+        w.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda start,direction:(start,direction)))
+        w.sim=SimpleNamespace(get_world_time=lambda:0.,cast_ray=lambda ray:SimpleNamespace(hits=[
+            SimpleNamespace(object_id=132,point=[0,.28,0],normal=[0,1,0],ray_distance=.6328)]))
+        with self.assertRaisesRegex(RuntimeError,'plane height'):
+            w.surface_callback('table',0,0,'wrong_parent_level',None)
+        self.assertFalse(w.support_rays['wrong_parent_level']['accepted'])
+
 
 def node(low,high,translation=(0,0,0),empty=False):
     # Native Matrix4 indexing is columns, exactly as native_rows reads it.

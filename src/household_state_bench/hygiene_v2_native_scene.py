@@ -383,7 +383,17 @@ class EveningCareWorld(HygieneTaskWorld):
 
     def floor_callback(self,x,z,purpose):
         snap=self.np.asarray(self.sim.pathfinder.snap_point(self.mn.Vector3(x,0.,z)),dtype=float)
-        if not self.np.isfinite(snap).all() or self.np.linalg.norm(snap[[0,2]]-self.np.asarray([x,z]))>.04:
+        finite=bool(self.np.isfinite(snap).all())
+        distance=float(self.np.linalg.norm(snap[[0,2]]-self.np.asarray([x,z]))) if finite else None
+        accepted=finite and distance<=.04
+        if not hasattr(self,'floor_queries'):self.floor_queries=[]
+        self.floor_queries.append(dict(purpose=purpose,requested_world_m=[x,0.,z],
+            actual_floor_snap=[float(v) if math.isfinite(float(v)) else None for v in snap],
+            finite=finite,xz_distance_m=distance,maximum_xz_distance_m=.04,accepted=accepted,
+            read_native_time_seconds=float(self.sim.get_world_time()),
+            scope='CURRENT_SDK_NAVMESH_SNAP_NOT_ROUTE_OR_TASK_PROOF'))
+        self.write('floor_queries.json',self.floor_queries)
+        if not accepted:
             raise RuntimeError('Declared floor request is not on its actual nearby navmesh; no floor search')
         y=float(snap[1])
         return dict(height_y_world_m=y,purpose=purpose,sampled_xz_m=[x,z],actual_floor_snap=snap.tolist(),

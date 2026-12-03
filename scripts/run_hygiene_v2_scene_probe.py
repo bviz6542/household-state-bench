@@ -50,6 +50,14 @@ def validate_files(repo,path,digest):
         pinned(p[key])
     for row in p['descriptor_proof'].values():pinned(row)
     for row in p['asset_files']:pinned(row)
+    diagnostic=p.get('navigation_diagnostic_controls')
+    if diagnostic is not None:
+        c=read(pinned(diagnostic));pinned(c['bed_geometry_proof'])
+        if c.get('status')!='REVIEWED_EXPLICIT_AUTHORING_INPUTS_NATIVE_FIT_PENDING':
+            raise ValueError('Exact prior explicit reviewed authoring controls required')
+        for rel in ('src/household_state_bench/hygiene_v2_navigation_diagnostic.py',
+                    'src/household_state_bench/native_scene_identity.py'):
+            if rel not in p['source_sha256']:raise ValueError('Read-only diagnostic source closure incomplete')
     return p
 
 
@@ -108,6 +116,22 @@ def main():
         model_calls=0,transport_commands=0,care_commands=0,training_steps=0,source_sha256=p['source_sha256'])
     try:
         EveningCareWorld.__init__(world,repo,p,p['output'],geometry_survey_mode=True)
+        if p.get('navigation_diagnostic_controls') is not None:
+            from household_state_bench.hygiene_v2_navigation_diagnostic import (
+                declared_floor_requests,query_declared_floor_requests)
+            from household_state_bench.hygiene_v2_native_scene import reviewed_bed_evidence
+            from household_state_bench.native_scene_identity import capture_native_scene_identity
+            c=read(pinned(p['navigation_diagnostic_controls']))
+            bed=reviewed_bed_evidence(world.bed_raw,read(pinned(c['bed_geometry_proof'])))
+            requests=declared_floor_requests(world.layout,world.resolved_layout['regions'],
+                world.fixture_plan,world.furniture_evidence,bed,c['spatial_standby_floor_world_m'])
+            diagnostic=query_declared_floor_requests(world.sim,world.mn.Vector3,requests,
+                {uid:list(world.actor(uid).base_pos) for uid in (0,1)},tick=world.tick)
+            world.write('declared_floor_diagnostic.json',diagnostic)
+            world.write('native_scene_identity.json',capture_native_scene_identity(world.sim,world.mn,world.np,
+                actor_objects={uid:world.actor(uid).sim_obj for uid in (0,1)},requested_ids=(237,),tick=world.tick))
+            result['navigation_diagnostic_status']=diagnostic['status']
+            result['navigation_request_count']=len(requests)
         result.update(status='SCENE_SURVEY_RECORDED_BED_REVIEW_REQUIRED',geometry=world.geometry_report,
             initialization_status=world.initialization_status,actual_tick=world.tick)
         if world.tick!=0:raise RuntimeError('Static survey unexpectedly stepped the native simulator')

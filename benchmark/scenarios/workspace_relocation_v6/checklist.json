@@ -100,13 +100,13 @@
         "tests/test_workspace_interdependent_v6.py",
         "benchmark/evidence/workspace_interdependent_v6_development/manifest.json"
       ],
-      "note": "9 V6 boundaries; 142 workspace CPU tests pass. No native/model success inferred."
+      "note": "12 V6 boundaries; 145 workspace CPU tests pass. No native/model success inferred."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
       "status": "PENDING",
       "evidence": [],
-      "note": "PENDING: H real laptop transport complete, whole episode failed at keyboard. New K body-seed candidate unexecuted; partial evidence is not a full reference."
+      "note": "PENDING: H laptop transport complete; Q three paused keyboard endpoints PASS and PNG reviewed; R whole reference running. Partial/paused evidence is not a full reference."
     },
     {
       "id": "model_evaluation_protocol_and_results",

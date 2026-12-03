@@ -48,6 +48,7 @@ def plan_palm_reach(w, job, desired_object, phase, *, support_other=False):
     np=w.np;a=w.actor(1);key=job['key'];hand=w.HUMAN_CARRY_HAND;other=1-hand;clock=PlanningClock(w._plan_event)
     pins=sensor_nodes(w);saved=PlanningSnapshot(w);saved._sensor_node_keepalive=pins
     original=(list(a.sim_obj.joint_positions),w.mn.Matrix4(a.offset_transform),w.mn.Matrix4(a.base_transformation))
+    original_ee=np.asarray(a.ee_transform(hand).translation).copy()
     anchor=w.human_grips[key]
     grip=np.asarray(desired_object.transform_point(w.mn.Vector3(anchor)))
     front=np.asarray(desired_object.transform_vector(w.mn.Vector3(0.,0.,1.)))
@@ -78,14 +79,30 @@ def plan_palm_reach(w, job, desired_object, phase, *, support_other=False):
         if support_other and key=='laptop':
             targets[other]=list(desired_object.transform_point(w.mn.Vector3(-anchor[0],anchor[1],anchor[2])))
         sdk_seed=_raw_seed(pose,targets)
+        pinch_receipt=None
+        if key=='keyboard':
+            from .workspace_keyboard_grip_v6 import authored_fingers,finger_values,open_fingers
+            if phase=='withdraw':open_fingers(w,pose)
+            elif job.get('finger_pose'):
+                for index,value in job['finger_pose'].items():pose.joints[int(index)]=value
+                pose.apply()
+            else:pinch_receipt=authored_fingers(w,pose)
+            sdk_seed=list(pose.joints)
         attachments={};ee_targets=[]
         for h in(0,1):
             if h==hand or support_other and key=='laptop':
-                if key in('laptop','keyboard'):
+                if key=='keyboard':
+                    if phase=='withdraw':
+                        target=original_ee+np.asarray(desired_object.translation)-np.asarray(w.items[key].translation)
+                        spec=[]
+                    else:
+                        from .workspace_keyboard_grip_v6 import attachment_specs
+                        target,spec=attachment_specs(w,pose,desired_object)
+                elif key=='laptop':
                     right=np.asarray(desired_object.transform_vector(w.mn.Vector3(1.,0.,0.)))
                     normal=-right if h==hand else right
-                else:normal=up if key=='keyboard'else-up
-                target,spec=palm_spec(w,pose,h,targets[h],-front,normal)
+                else:normal=-up
+                if key!='keyboard':target,spec=palm_spec(w,pose,h,targets[h],-front,normal)
                 if h==hand and job.get('held') and 'hand_to_object'in job:
                     # Preserve the ACTUAL grasp calibration when lifting and
                     # lowering. Palm approximation alone cannot guarantee a
@@ -94,13 +111,16 @@ def plan_palm_reach(w, job, desired_object, phase, *, support_other=False):
                     spec=[dict(local_point=list(H.transform_point(w.mn.Vector3(p))),
                         target_world=list(desired_object.transform_point(w.mn.Vector3(p))),
                         weight=3.,tolerance_m=.008)for p in((0.,0.,0.),(.16,0.,0.),(0.,0.,.16))]
-                attachments[h]=spec;ee_targets.append(target.tolist())
+                if spec:attachments[h]=spec
+                ee_targets.append(target.tolist())
             else:ee_targets.append(list(a.ee_transform(h).translation))
         receipt=refine_natural_arms(pose,ee_targets,seed_joints=sdk_seed,
-            finger_modes={hand:'open',other:'open'if support_other else'preserve'},
+            finger_modes={hand:'preserve'if key=='keyboard'else'open',
+                other:'open'if support_other else'preserve'},
             urdf_path=w.runtime['humanoid_urdf'],iterations=80,tolerance=.025,
             attachment_targets=attachments,strict=False)
         receipt['SDK_body_seed']=body_seed
+        if key=='keyboard':receipt['authored_finger_pinch']=pinch_receipt or dict(reused_from_actual_grasp=bool(job.get('finger_pose')),opening_after_release=phase=='withdraw')
         w.write('human_anatomical_'+key+'_'+phase+'_latest.json',receipt)
         if not receipt.get('natural_arm_pose_valid'):
             try:
@@ -113,8 +133,10 @@ def plan_palm_reach(w, job, desired_object, phase, *, support_other=False):
         end=(list(a.sim_obj.joint_positions),w.mn.Matrix4(a.offset_transform),w.mn.Matrix4(a.base_transformation))
         offsets=[int(a.sim_obj.get_link_joint_pos_offset(i))for i in a.sim_obj.get_link_ids()if int(a.sim_obj.get_link_num_joint_pos(i))==4]
         plan=dict(kind='human',start=original,end=end,quaternion_offsets=offsets,
-            endpoint_error_m=max(receipt['attachment_target_errors_m']),target=grip,index=0,item=key,phase=phase,
+            endpoint_error_m=max(receipt['attachment_target_errors_m'],default=receipt['sides'][hand]['hand_target_error_m']),
+            target=np.asarray(ee_targets[hand])if key=='keyboard'else grip,index=0,item=key,phase=phase,
             previous_ee=np.asarray(original[2].translation).copy(),anatomical_receipt=receipt,active_hand=hand)
+        if key=='keyboard':plan['finger_seed']=finger_values(pose)
     finally:
         saved.restore(clock)
     plan['previous_ee']=np.asarray(a.ee_transform(hand).translation).copy()
@@ -150,13 +172,23 @@ def grasp_edge(w,key,job):
     grip=obj.transformation.transform_point(w.mn.Vector3(w.human_grips[key]))
     hand=w.HUMAN_CARRY_HAND
     palm=natural_palm_frame(a,'right'if hand==1 else'left',urdf_path=w.runtime['humanoid_urdf'])['grip_world']
-    error=float(np.linalg.norm(np.asarray(grip)-palm))
-    if error>.035 or gm.is_grasped:raise RuntimeError('Actual palm/edge same-ID grasp precondition failed')
+    error=float(np.linalg.norm(np.asarray(grip)-palm));limit=.035;finger_pose=None
+    if key=='keyboard':
+        from .workspace_keyboard_grip_v6 import tip,targets_local,finger_values
+        from types import SimpleNamespace
+        proxy=SimpleNamespace(human=a,joints=list(a.sim_obj.joint_positions))
+        errors=[float(np.linalg.norm(tip(w,proxy,name)-np.asarray(obj.transformation.transform_point(w.mn.Vector3(p)))))
+            for name,p in zip(('right_index3','right_thumb3'),targets_local(w))]
+        error=max(errors);limit=.008;finger_pose=finger_values(proxy)
+    if error>limit or gm.is_grasped:raise RuntimeError('Actual palm/edge same-ID grasp precondition failed')
     old=w.mn.Matrix4(obj.transformation);gm.snap_to_obj(obj.object_id,force=True)
     forced=w.mn.Matrix4(obj.transformation);obj.transformation=old
     if not gm.is_grasped or int(gm.snap_idx)!=int(obj.object_id):raise RuntimeError('Native human grasp did not bind')
     job['hand_to_object']=a.ee_transform(hand).inverted()@old;job['held']=True
+    if finger_pose is not None:job['finger_pose']=finger_pose
     w.flow.ack_grasp('human',key,int(obj.object_id),True)
-    w.event('grasp_ACK',actor='human',item=key,native_id=int(obj.object_id),palm_edge_error_m=error,
+    w.event('grasp_ACK',actor='human',item=key,native_id=int(obj.object_id),grasp_proxy_error_m=error,
+        proxy_kind='URDF_index_thumb_box_ends'if key=='keyboard'else'MCP_palm_landmark',
+        palm_edge_error_m=error if key!='keyboard'else None,
         force_snap_intermediate_delta_m=float(np.linalg.norm(np.asarray(forced.translation)-np.asarray(old.translation))),
         net_object_pose_change_m=0.,physical_finger_contact_validated=False)

@@ -2,7 +2,7 @@ import unittest
 import json
 from pathlib import Path
 from household_state_bench.workspace_flow_v6 import InterdependentWorkspaceWorkflow
-from household_state_bench.workspace_interdependent_v6 import boxes_overlap,human_laptop_route
+from household_state_bench.workspace_interdependent_v6 import boxes_overlap,human_laptop_route,contribution_from_events
 from household_state_bench.workspace_seated_flow_v4 import ITEMS,DESTINATIONS
 from household_state_bench.workspace_seated_state_v4 import flow_digest
 
@@ -96,6 +96,28 @@ class CoupledWorkspace(unittest.TestCase):
         self.assertIn('keyboard_area',public_protocol(root,QwenWorkspaceV6World.PROTOCOL)['object_ids'])
         self.assertEqual(QwenWorkspaceV6World._schedule_robot,QwenWorkspaceV5World._schedule_robot)
         self.assertEqual(QwenWorkspaceV6World.WORK_COUNT,2)
+        p=public_protocol(root,QwenWorkspaceV6World.PROTOCOL)
+        self.assertEqual(p['wait_native_seconds'],QwenWorkspaceV6World.WAIT_NATIVE_SECONDS)
+        self.assertIn('60 actual control intervals',p['neutral_prompt'])
+
+    def test_joint_goal_with_human_fallback_does_not_give_robot_transport_credit(self):
+        events=[dict(type='release_ACK',actor='human',item='laptop',native_id=7,tick=10,world_time=1.)]
+        d=contribution_from_events(events,True)
+        self.assertTrue(d['joint_goal_success']);self.assertFalse(d['robot_physical_transport_verified'])
+        self.assertEqual(d['robot_deliveries'],[])
+
+    def test_only_real_release_acks_count_and_partial_episode_stays_partial(self):
+        events=[dict(type='transport_started',actor='robot',item='mouse'),
+            dict(type='release_ACK',actor='robot',item='usb_cable',native_id=8,tick=10,world_time=1.),
+            dict(type='work_native_ACK',kind='save_session',world_time=2.)]
+        d=contribution_from_events(events,False)
+        self.assertFalse(d['joint_goal_success']);self.assertEqual(len(d['robot_deliveries']),1)
+        self.assertEqual(d['robot_releases_before_source_finish_ACK'][0]['item'],'usb_cable')
+
+    def test_finger_proxy_is_derived_from_declared_urdf_box_end(self):
+        from household_state_bench.workspace_keyboard_grip_v6 import box_end
+        p=Path(__file__).resolve().parent/'fixtures/workspace_finger_proxy.urdf'
+        self.assertEqual(box_end(str(p),'right_index3'),(-.02,0.,0.))
 
 
 if __name__=='__main__':unittest.main()

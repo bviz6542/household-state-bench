@@ -42,6 +42,8 @@ def component(world,key='laptop'):
             finally:
                 for k,o in w.items.items():o.transformation=original[k]
                 saved.restore(PlanningClock(w._plan_event))
+            if phase=='grasp'and plan.get('finger_seed'):
+                w.jobs[1]['finger_pose']=dict(plan['finger_seed'])
     finally:
         for k,o in w.items.items():o.transformation=original[k]
         w.jobs.clear();clock=PlanningClock(w._plan_event)

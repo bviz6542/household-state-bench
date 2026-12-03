@@ -19,6 +19,20 @@ def human_laptop_route(job,claims):
     return any(claims.get(k,{}).get('actor')=='human'for k in('laptop','keyboard'))
 
 
+def contribution_from_events(events,joint_success):
+    """Physical credit is separate from joint success; no counterfactual gain."""
+    releases=[dict(actor=e['actor'],item=e['item'],native_id=e['native_id'],
+        tick=e['tick'],native_seconds=e['world_time'])for e in events
+        if e.get('type')=='release_ACK'and e.get('success')is not False]
+    source=[e['world_time']for e in events if e.get('type')=='work_native_ACK'and e.get('kind')=='save_session']
+    return dict(joint_goal_success=bool(joint_success),
+        robot_deliveries=[e for e in releases if e['actor']=='robot'],
+        human_deliveries=[e for e in releases if e['actor']=='human'],
+        robot_releases_before_source_finish_ACK=[e for e in releases if e['actor']=='robot'and source and e['native_seconds']<source[0]],
+        robot_physical_transport_verified=any(e['actor']=='robot'for e in releases),
+        interpretation='Completed same-ID physical transports, not causal speedup or proof that the robot was necessary. Joint success may include human fallback.')
+
+
 class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
     VERSION='workspace_interdependent_anatomical_v6'
     PROFILE='benchmark/scenarios/workspace_relocation_v6/definition.json'
@@ -32,7 +46,9 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
     def __init__(self,*args,**kwargs):
         self.v6_ready=False
         super().__init__(*args,**kwargs)
-        self.human_grips={'laptop':[.205,.035,.04],'keyboard':[.175,.022,.04],
+        kb=self.items['keyboard'].aabb
+        self.human_grips={'laptop':[.205,.035,.04],
+            'keyboard':[float(kb.max[0])-.003,float(kb.max[1])+.005,.02],
             'mouse':[0.,.038,0.],'usb_dock':[0.,.03,0.],'usb_cable':[0.,.012,.08]}
         gm=self.grasp(1)
         if gm.is_grasped:raise RuntimeError('Cannot select a hand with a live grasp')
@@ -50,6 +66,7 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
         # during the base layout phase, before its non-overlap validation.
         self.v6_ready=True
         self.phase_checkpoints=[];self.phase_checkpoint_keys=set()
+        self.work_area_previous_clear=False;self.work_area_changes=[]
         self.write('v6_initial_work_area.json',dict(observation=self.observation(),layout=self.layout_audit(),
             slot_box=self.slot_box(),human_grips=self.human_grips,source='Declared cable obstruction before tick0',
             extra_work_kinds=False))
@@ -209,6 +226,13 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
         return views
 
     def after_interval(self,elapsed):
+        clear=self.observation()['keyboard_slot_clear']
+        if clear!=self.work_area_previous_clear:
+            row=dict(tick=self.tick,native_seconds=float(self.sim.get_world_time()),clear=clear,
+                authority='Current actual object AABBs versus declared keyboard placement volume')
+            self.work_area_changes.append(row);self.work_area_previous_clear=clear
+            self.event('keyboard_area_occupancy_changed',clear=clear,
+                native_seconds=row['native_seconds'],authority=row['authority'])
         job=self.jobs.get(1,{})
         if job.get('type')=='transport'and'reach'in job:
             plan=job['reach'];bucket=min(4,int(4*plan['index']/max(1,plan['steps'])))
@@ -226,4 +250,13 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
 
     def close(self,setup_only=False):
         if hasattr(self,'phase_checkpoints'):self.write('human_transport_phase_checkpoints.json',self.phase_checkpoints)
-        return super().close(setup_only)
+        result=super().close(setup_only)
+        if hasattr(self,'out')and(self.out/'result.json').exists():
+            import json
+            terminal=json.loads((self.out/'result.json').read_text())
+            complete=bool(terminal['success'])and not setup_only
+            credit=contribution_from_events(self.events,complete)
+            credit.update(controller=self.mode,whole_episode_evaluated=not setup_only,whole_episode_complete=complete,
+                keyboard_area_changes=getattr(self,'work_area_changes',[]))
+            self.write('collaboration_contribution.json',credit)
+        return result

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "scenario_id": "home_exercise_v2",
-  "task_version": "2.0-cpu-contract",
+  "task_version": "2.1-v13-pregrasp-contract",
   "stage": "CPU_CONTRACT_TESTED",
   "native_ready": false,
   "title_ko": "운동 중 다음 기구 준비, 세트 사용권 보존과 기구 정리",
@@ -269,5 +269,32 @@
     "no_fallback_multistart_or_failure_retry": true,
     "goal_family_change_adopted": false,
     "validation": "CPU installed-URDF FK on exact saved1202..1214 goals and fixed unexecuted canonical1215..1225 remainder passed24 targets. Native basket continuation, release/support, full terminal and Qwen result remain pending. Historical closed failures and rejected current-only/retained-R candidates are preserved without relabelling."
+  },
+  "pregrasp_obstruction_motor": {
+    "module": "src/household_state_bench/exercise_session_pregrasp_obstruction_v13.py",
+    "profile": "pregrasp_obstruction_v13_layout_v8_world_v4",
+    "version": "V13_PROSPECTIVE_SYMMETRIC_PREGRASP_FAILED_TOOL_CONTRACT",
+    "actors": [
+      "human",
+      "robot"
+    ],
+    "scope": "Only unheld session_transport/approach with unchanged same-ID source and exact own reservation; partner actual jobNone, both native managers empty, source supported, current endpoint blocked by original partner footprint and actual static-feasible dynamic route failure.",
+    "transition": "Distinct failed-macro event and typed own-claim cancellation. No object/base/arm motion, grasp/release success ACK, substitute command or same-call self-restart.",
+    "source_pose_numeric_contract": "Exact equality of actual native4x4 matrix captured at original macro start; no widened pose tolerance.",
+    "Qwen_ownfeedback": "Robot failures only: successFalse/outcomePHYSICAL_APPROACH_BLOCKED with actual start/end/native elapsed and original10tick reject idle. Human failure events remain raw private audit, not model feedback.",
+    "terminal": "While semantic terminal and a real controller job remains, return pendingFalse without claiming current strict attestation. After jobs drain use unchanged V11 common C2/full current support/ID/position/hands/claim/job gates.",
+    "unchanged": [
+      "public neutral prompt and11-command grammar",
+      "reference recovery/work/selftransport and transport ordering",
+      "all original goals/layout/assets/heights/speeds/route margins",
+      "V12 bound-aware basket solver and V11 human bar C2 motor",
+      "held/carry/active work waiting and valid earlier ACKs"
+    ],
+    "not_implemented": [
+      "automatic parking/yield coordinates",
+      "empty robot arm retraction",
+      "goal-family or role/capability restriction"
+    ],
+    "validation": "Author synthetic CPU guards only; actual cancellation and subsequent human transport/DrinkWater/final return, complete native reference and Qwen remain pending. Closed V12 failure is not relabelled."
   }
 }

@@ -1,0 +1,42 @@
+{
+  "status": "AUTHOR_CONTRACT_COMMON_SYMMETRIC_V13_PROSPECTIVE",
+  "main_base": "1d0d2f723fdf52fd5fcd3f004466e10b6b4cfda8",
+  "superseded_points": "Both fixed standby proposals remain unsupported and unimplemented; no point search/new coordinates. Original V12/native008 unchanged.",
+  "source_findings": {
+    "existing_claim_cancel_API": false,
+    "fake_release_ACK_forbidden": "ack_transport_release requires actual same-ID held/released/support path; pregrasp cancellation must be a different failed-macro/cancel event.",
+    "decision_order": "Both run loops advance human first, robot second. After a robot cancellation, next tick existing human recovery->work->selftransport runs before the robot may select again.",
+    "start_order": "_start_transport validates current source and route before claim; a newly attempted robot route still blocked by same human endpoint cannot reacquire a claim.",
+    "work_clearance_gap": "Human work start checks root capsule route, support/reach and strict IK, but does not call full other-body/arm _source_manipulation_clearance. Human transport does. Cancellation cannot certify all subsequent manipulation geometries.",
+    "successful_robot_release": "Leaves base and arm as actually released, resets robot_job, adds real success ACK. No empty-arm retract. Do not retroactively change a valid old ACK or promise cleared handling area.",
+    "terminal": "If semantic terminal is true while an actual controller job remains, flow.current_terminal attests no_pending_jobs and raises. Future common wrapper must return pending/False until jobs drain, then use unchanged V11 strict native terminal."
+  },
+  "one_new_motor_interface": {
+    "trigger": "Before advancing either actor session_transport phase=approach, exact target source is still ungrasped; both native grasp managers empty; actual partner jobNone and no active human work/recovery; endpoint is inside original current-partner expanded rectangle; invoking the original route proves CurrentRouteBlocked with static route available. moveFalse alone never qualifies.",
+    "source_invariance": "Snapshot actual native source body4x4 matrix, ID, semantic zone and exact own claim at macro start. Cancellation requires bitwise equality of current matrix (no new pose-error tolerance), same native ID/source zone, no holder/use lease and unchanged own claim. No object/base/arm pose mutation during cancel.",
+    "typed_API": "NEW cancel_pregrasp_transport_v13(actor,key,expected_claim,source,verified_native_evidence) clears only that exact unheld reservation and appends a distinct cancelled-before-grasp event. Keep original accepted-attempt history; no grasp/release/completion success ACK. API actor identity is explicit; automatic trigger scope is separately documented.",
+    "atomic_order": [
+      "fresh read-only gate, tick/native clock/source invariance checks",
+      "typed own-claim cancellation only",
+      "actual failed-macro ACK with start/end/native elapsed and no object motion",
+      "clear current actor job; return from this advance call without same-tick start or model generation"
+    ],
+    "Qwen": "Only robot ownfeedback successFalse/outcomePHYSICAL_APPROACH_BLOCKED. Preserve existing10tick rejected-command idle,64choice/600s budgets and all11 static commands. Do not expose human/private future state or add an automatic replacement command.",
+    "reference": "Same physical failure semantics, unchanged reference candidate ordering. No SUPPLY-first tuning or forced human/robot roles.",
+    "nonqualifying": "Held/lift/carry/release phases, active partner work/transport, changed source/claim, static-route failure keep original behavior or original fatal integration error. No drop, regrasp or held-state cancel.",
+    "known_limit": "Narrow ownership deadlock recovery only; actor body/arm may still physically block the human. Existing guards must decide actual self-transport/work. No universal liveness claim.",
+    "automatic_actor_scope": [
+      "human",
+      "robot"
+    ],
+    "public_contract": "Original repository neutral prompt and all11 commands unchanged. Only robot own failed-tool feedback reports PHYSICAL_APPROACH_BLOCKED; no human/private control state is added to model text."
+  },
+  "actual_case_counterfactual_scope": "Closed008 water claim/idle-block was established by ROOT independent note. Standard human bottle self-transport may become eligible after cancellation; no new native counterfactual has been executed. No old result repaired/relabelled.",
+  "public_contract": "Original repository neutral prompt and all11 commands unchanged. Only robot own failed-tool feedback reports PHYSICAL_APPROACH_BLOCKED; no human/private control state is added to model text.",
+  "review_boundary": "Root authorized this explicit symmetric source implementation; independent source/CPU and main publication still required before native/model/freeze. No parking/arm retraction/point change.",
+  "source_robot_standby_rejection": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\exercise_complete_v3\\v13_existing_actor_starts_cpu_contract_v1.json",
+    "sha256": "cf20da181ad60bcb8171ec84129724462acbca6902daa61c7a94279b201fd017"
+  },
+  "new_native_model_signal_pose_search_or_seed_freeze": 0
+}

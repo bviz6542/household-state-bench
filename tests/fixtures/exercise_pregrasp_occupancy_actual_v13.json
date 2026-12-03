@@ -1,0 +1,283 @@
+{
+  "scope": "Exact closed V12 physical route block and ROOT-derived live summary, reused as CPU geometry fixture only. V12 had no new start-source snapshot/cancel event; source invariance/cancellation is synthetic in unit tests and future native pending. No private/live audit repeated.",
+  "actual_route_block": {
+    "actor_uid": 0,
+    "tick": 3504,
+    "start": [
+      -5.5569844245910645,
+      0.177588552236557,
+      -2.95756459236145
+    ],
+    "target": [
+      -5.55,
+      0.1802000331878662,
+      -2.02
+    ],
+    "obstacles": [
+      {
+        "min_world": [
+          -6.535000324249268,
+          0.00020003318786621094,
+          -5.899999618530273
+        ],
+        "max_world": [
+          -5.914999485015869,
+          0.45020002126693726,
+          -3.5
+        ],
+        "object_id": "barbell_rack"
+      },
+      {
+        "min_world": [
+          -6.505000114440918,
+          0.00020003318786621094,
+          -3.200000286102295
+        ],
+        "max_world": [
+          -5.944999694824219,
+          0.6502000093460083,
+          -2.0999999046325684
+        ],
+        "object_id": "equipment_rack"
+      },
+      {
+        "min_world": [
+          -5.900000095367432,
+          0.00020003318786621094,
+          -1.6749999523162842
+        ],
+        "max_world": [
+          -5.299999713897705,
+          0.4602000117301941,
+          -1.125
+        ],
+        "object_id": "refreshment_table"
+      },
+      {
+        "min_world": [
+          -6.429999828338623,
+          0.00020003318786621094,
+          -1.7300000190734863
+        ],
+        "max_world": [
+          -5.96999979019165,
+          0.7002000212669373,
+          -1.2699999809265137
+        ],
+        "object_id": "used_towel_basket"
+      },
+      {
+        "min_world": [
+          -3.0200002193450928,
+          0.00020003318786621094,
+          -5.399999618530273
+        ],
+        "max_world": [
+          -2.379999876022339,
+          0.5502001047134399,
+          -3.999999761581421
+        ],
+        "object_id": "ready_equipment_pad"
+      },
+      {
+        "min_world": [
+          -5.9199998092651365,
+          0.1801999807357788,
+          -2.5699999046325686
+        ],
+        "max_world": [
+          -5.479999809265137,
+          2.180199980735779,
+          -2.129999904632568
+        ],
+        "object_id": "current_other_actor",
+        "current_only": true
+      }
+    ],
+    "current_dynamic_blocked": true,
+    "native_action_issued": false
+  },
+  "actual_live_summary": {
+    "status": "READ_ONLY_ACTIVE_DEVELOPMENT_OCCUPANCY_DIAGNOSIS_NOT_FINAL_TASK_AUDIT",
+    "unix": 1796311692.7752187,
+    "first": {
+      "tick": 2321,
+      "native_seconds": 232.096000000009,
+      "robot_position": [
+        -5.5569844245910645,
+        0.00020003318786621094,
+        -2.95756459236145
+      ],
+      "human_position": [
+        -5.699999809265137,
+        0.1801999807357788,
+        -2.3499999046325684
+      ],
+      "robot_action": "SUPPLY_ITEM water_bottle",
+      "human_action": "WAIT",
+      "water": {
+        "id": "water_bottle",
+        "position": [
+          -5.420000076293945,
+          0.4602000415325165,
+          -1.399999976158142
+        ],
+        "held_by": null
+      }
+    },
+    "last": {
+      "tick": 2720,
+      "native_seconds": 272.0000000000101,
+      "robot_position": [
+        -5.5569844245910645,
+        0.00020003318786621094,
+        -2.95756459236145
+      ],
+      "human_position": [
+        -5.699999809265137,
+        0.1801999807357788,
+        -2.3499999046325684
+      ],
+      "robot_action": "SUPPLY_ITEM water_bottle",
+      "human_action": "WAIT",
+      "water": {
+        "id": "water_bottle",
+        "position": [
+          -5.420000076293945,
+          0.4602000415325165,
+          -1.399999976158142
+        ],
+        "held_by": null
+      }
+    },
+    "frames_observed": 400,
+    "robot_max_position_drift": 0.0,
+    "human_max_position_drift": 0.0,
+    "robot_actions": [
+      "SUPPLY_ITEM water_bottle"
+    ],
+    "human_actions": [
+      "WAIT"
+    ],
+    "all_water_unheld_at_original_source": true,
+    "declared_robot_approach_goal": [
+      -5.55,
+      0.1802000331878662,
+      -2.02
+    ],
+    "current_goal_human_abs_xz": [
+      0.1499998092651369,
+      0.32999990463256834
+    ],
+    "source_combined_rectangle_margin": 0.52,
+    "private_claim_not_directly_memory_read": true,
+    "robot_active_claim_inferred_from_frozen_job_creation_and_no_expiry_source": true,
+    "human_job_None_inferred_from_frozen_record_WAIT_label": true,
+    "qualified_unit_evidence_rows": 9,
+    "qualified_unit_fields": [
+      {
+        "tick": 98,
+        "native_seconds": null,
+        "work": "YogaSequence",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      },
+      {
+        "tick": 144,
+        "native_seconds": null,
+        "work": "YogaSequence",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      },
+      {
+        "tick": 187,
+        "native_seconds": null,
+        "work": "YogaSequence",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      },
+      {
+        "tick": 571,
+        "native_seconds": null,
+        "work": "ArmCurl",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      },
+      {
+        "tick": 665,
+        "native_seconds": null,
+        "work": "ArmCurl",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      },
+      {
+        "tick": 705,
+        "native_seconds": null,
+        "work": "ArmCurl",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      },
+      {
+        "tick": 952,
+        "native_seconds": null,
+        "work": "GobletSquat",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      },
+      {
+        "tick": 992,
+        "native_seconds": null,
+        "work": "GobletSquat",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      },
+      {
+        "tick": 1032,
+        "native_seconds": null,
+        "work": "GobletSquat",
+        "kind": null,
+        "set_index": null,
+        "repetition_index": null,
+        "unit_index": null,
+        "source_phase_index": null
+      }
+    ],
+    "model_runs": 0,
+    "actual_parent_live": true,
+    "actual_native_live": true,
+    "source_unchanged_no_runtime_patch": true,
+    "no_signal_yet": true
+  },
+  "input_sha256": {
+    "current_route_blocks.jsonl": "02597688f48dd24d70534cd8d0f1d0df2d16467b4f38b26cd4edd7c71034e409",
+    "v12_live_wait_occupancy_observation_v1.json": "4a475563f11a15f2031b0d4d5b66e710c6ff2b0f0bf40688970ad86d289bd4d1"
+  },
+  "closed_independent_note": {
+    "path": "artifacts/exercise_v12_closed_diagnostic_independent_note_v1.json",
+    "sha256": "673a71677edece5c338e77a90f2a18cca3497e64c79c5a9e1eef1a6d63bfbbc9"
+  }
+}

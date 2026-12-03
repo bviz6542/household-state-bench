@@ -3,7 +3,7 @@
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "workspace_relocation_v6",
   "task_version": "6",
-  "stage": "CPU_CONTRACT_TESTED",
+  "stage": "NATIVE_REFERENCE_VALIDATED",
   "allowed_stages": [
     "DEFINITION_ONLY",
     "CPU_CONTRACT_TESTED",
@@ -23,96 +23,138 @@
   "checks": [
     {
       "id": "believable_goal_and_exact_current_terminal_state",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Describe intended household outcome, object-to-goal mapping and explicit semantic abstractions."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "logical_object_template_and_file_inventory",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Count logical instances, unique templates and supporting files separately."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "asset_source_license_original_and_prepared_hashes",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Preserve originals, attribution and preparation modifications."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json",
+        "assets/workspace_relocation_v2.json",
+        "assets/family_reference_context_v1.json"
+      ],
+      "note": "Preserved acquired-device and CC0 authored desk/chair templates; no new asset or license claim; actual source/asset hashes in S freeze."
     },
     {
       "id": "native_scale_orientation_collision_and_support",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Check actual native loading, support and non-overlap; CPU bounds alone are insufficient."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Include seated human work pose, staged/finished prop reach and robot transport clearances."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Define meaningful work, private priority variation and conditional observed waiting; avoid hidden-next-item deadlock."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "exclusive_ownership_and_ack_gated_transitions",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Named actor, claim/grasp/release, native evidence and failure/block semantics; no teleport or hidden swaps."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "explicit_work_commit_and_membership_semantics",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Timers or visibility changes alone never complete work; distinguish semantic contents from simulated interiors."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "exact_three_same_tick_camera_inputs",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Freeze bird/human/robot camera definitions, visibility and object readability."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "public_goal_static_actions_and_private_future_boundary",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "No future plan, selected policy, oracle readiness/progress or evaluator answers in model inputs/captions."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "raw_input_demo_overlay_and_caption_provenance",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Separate factual assistance and privileged diagnostics; save presentation overlays separately from raw model inputs."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Actual reference sample images+static prompt checked; metadata current actions are operator annotations, not Qwen input. Qwen uses its separate whitelist exporter. Future/policy/GT not in public mission or image overlays."
     },
     {
       "id": "actual_action_wait_log_and_reproducibility_freeze",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "Separate intentions from execution; freeze assets/layout/source/seed/private policy/timings/cameras and link actual process exit."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "pure_contract_tests",
       "status": "PASS",
       "evidence": [
-        "tests/test_workspace_interdependent_v6.py",
-        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json"
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
       ],
-      "note": "12 V6 boundaries; 145 workspace CPU tests pass. No native/model success inferred."
+      "note": "14 V6 boundaries/147 workspace tests; combined1511/10expectedWindows skips PASS. CPU evidence does not replace native execution."
     },
     {
       "id": "complete_native_reference_and_final_current_state_audit",
-      "status": "PENDING",
-      "evidence": [],
-      "note": "PENDING: H laptop transport complete; Q three paused keyboard endpoints PASS and PNG reviewed; R whole reference running. Partial/paused evidence is not a full reference."
+      "status": "PASS",
+      "evidence": [
+        "benchmark/evidence/workspace_interdependent_v6_development/manifest.json",
+        "benchmark/evidence/workspace_interdependent_v6_development/primary_s_saved_evidence_review.json"
+      ],
+      "note": "Scoped S108620003 primary reference plus preserved asset inventory/source/147 workspace CPU contracts. Other human branches and all-skin/force validation not established."
     },
     {
       "id": "model_evaluation_protocol_and_results",
       "status": "PENDING",
       "evidence": [],
-      "note": "Separate reference from model results; do not claim training, reward learning or held-out generalization without evidence."
+      "note": "V6 original27B evaluation not executed. Default V5 preserved; no weight training."
     }
-  ]
+  ],
+  "scope": "One prepare_first native reference S108620003; global coverage not validated."
 }

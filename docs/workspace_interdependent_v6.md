@@ -97,3 +97,44 @@ Pro6000 물리 GPU0의 공통 kernel flock를 작업 그룹 전체 수명 동안
 
 현재 준비도와 실제 전체 영상은 V6 evidence/checklist에 연결한다. 접촉력·모든 피부
 vertex의 비관통·다른 비공개 사람 선호의 완료·모델 성능을 끝자세 진단만으로 주장하지 않는다.
+
+## 실제 전체 참조 S
+
+새 seed108620003을 Pro6000 GPU0에서 한 번 실행해 **65.648 native초/3939ticks**에
+현재 목표를 완료했다. 사람은 노트북·마우스, 로봇은 예비 케이블·도크·키보드를
+실제 운반했다. 다섯 동일 ID grasp/release·원래 9-ray 지지, 두 실제 작업 ACK,
+현재 자리 확보·빈손·작업/claim 없음과 착석 runtime terminal을 확인했다.
+이 분담은 private `prepare_first` 한 실행의 결과이며 유일한 정답이 아니다.
+두 초기 work-pose preflight는 가상 자세 검사이며 실제 작업2회로 세지 않는다.
+중간 도크 만지기 없이 기존 작업 마무리와 새 책상의 작업 재개만 남는다.
+
+원본 전체 영상은 tick0부터 모든 틱과 구분된 final hold20frames를 포함해
+3960frames/60fps다. 전체 viewer와 같은 길이의 raw-human 파생본을 각각 전 프레임
+CPU 디코딩했다. 실제 운반 42개 phase checkpoint를 축소 도판으로, 노트북 운반·놓기,
+마우스 운반·놓기·최종 착석의 고해상도 장면을 작성자가 직접 검토했다.
+사람이 물건을 놓은 뒤 좌표를 고쳐 성공시킨 동작은 없다. 일부 조명 가림과
+top-down camera fallback, 의미적으로 작성한 키보드 작업의 접촉 표현 한계는 남는다.
+
+부모3176741/native3176754는 실제 종료했고 Envclosed/return0/cleanup0다.
+PC578payload/147,644,396B archive의 SHA·CRC·전체 manifest SHA와 저장된
+ACK/원시 관절·link 변화/작업 시간/Native interval 합/전체 frame 산술을 확인했다.
+실제 runtime source와 실패 원시는 보존했다. 사전 review의 V/W 두 PNG가 byte동일할
+것이라는 가정은 PC 검사에서 거부되어 원래 기록을 남기고 W 세 장 직접 검토로
+정정했다. 동결된 실행 소스·계획·원시는 바꾸지 않았다. 독립 peer 재실행 감사는 아니다.
+
+모델 요청·학습은0회다. 다른 인간 정책·사람의 키보드/도크/케이블 운반 전체 가지와
+V6 Qwen27B 평가는 미검증이라 global `native_ready=false`를 유지한다. V5와
+배치·동작·시간이 달라 완료 시간 차이를 모델 또는 협업 성능 향상으로 비교하지 않는다.
+
+S에서 저장한 참조 입력 예시의 WAIT 문구는 이전10interval 선언을 그대로 보존했다.
+현재 opt-in Qwen 프로토콜은 위에서 설명한60interval/1초 선언이다. mission과 여섯
+명령은 같으며 이 한 문장만 다르다. S는 이 prompt로 모델을 호출하지 않은 scripted
+참조다. 같은 세 이미지를 그대로 복사하고 현재 문구만 적용한 별도 제안 입력은
+`published_input_sample_initial_v1`로 명시하며 실제 모델 요청으로 세지 않는다.
+
+[원시 연결·검증 범위](../benchmark/evidence/workspace_interdependent_v6_development/manifest.json)
+· [체크리스트](../benchmark/scenarios/workspace_relocation_v6/checklist.json)
+· [고정 공개 입력](../benchmark/scenarios/workspace_relocation_v6/inference_protocol.json)
+
+전체 원본: `C:/Users/mraz9/Documents/ChatGPT/HRI/artifacts/wsv6s/case/workspace_reference.mp4`.
+전체 사람뷰: `C:/Users/mraz9/Documents/ChatGPT/HRI/artifacts/workspace_v6_visual_review/s_human_view_full.mp4`.

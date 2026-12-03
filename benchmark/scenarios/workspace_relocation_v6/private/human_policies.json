@@ -1,7 +1,9 @@
 {
   "schema": "workspace_interdependent_private_v6",
   "model_input": false,
-  "native_validated_policies": [],
+  "native_validated_policies": [
+    "prepare_first"
+  ],
   "policies": [
     {
       "id": "prepare_first",
@@ -14,5 +16,5 @@
   ],
   "historical_alias_not_distinct_variation": "transport_when_free is retained for source compatibility; it is not counted as an independently different human variation.",
   "valid_help_judgement": "Several available deliveries and brief WAIT may be valid. Current ACK/ownership/support determine execution success; no private future schedule defines a unique correct next action.",
-  "native_scope": "V6 unexecuted; previous versions are preserved and do not establish V6 capability."
+  "native_scope": "Only S108620003 prepare_first full reference: human laptop+mouse, robot cable+dock+keyboard. Other allocations and available_peripheral remain unvalidated; global native_ready false."
 }

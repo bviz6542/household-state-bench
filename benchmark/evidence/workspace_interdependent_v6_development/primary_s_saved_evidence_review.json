@@ -1,0 +1,312 @@
+{
+  "status": "AUTHOR_SAVED_EVIDENCE_CONSISTENT",
+  "checks": [
+    {
+      "check": "Complete current task, not a partial or model outcome",
+      "pass_": true
+    },
+    {
+      "check": "Scripted reference only",
+      "pass_": true
+    },
+    {
+      "check": "Five unchanged native IDs",
+      "pass_": true
+    },
+    {
+      "check": "Current released stable destinations and empty hands",
+      "pass_": true
+    },
+    {
+      "check": "Actual clearance and two work ACK state",
+      "pass_": true
+    },
+    {
+      "check": "Runtime terminal incl seated/no pending",
+      "pass_": true
+    },
+    {
+      "check": "Own matching grasp usb_cable",
+      "pass_": true
+    },
+    {
+      "check": "Own matching released ID usb_cable",
+      "pass_": true
+    },
+    {
+      "check": "Own matching grasp usb_dock",
+      "pass_": true
+    },
+    {
+      "check": "Own matching grasp laptop",
+      "pass_": true
+    },
+    {
+      "check": "Own matching released ID usb_dock",
+      "pass_": true
+    },
+    {
+      "check": "Own matching released ID laptop",
+      "pass_": true
+    },
+    {
+      "check": "Own matching grasp keyboard",
+      "pass_": true
+    },
+    {
+      "check": "Own matching grasp mouse",
+      "pass_": true
+    },
+    {
+      "check": "Own matching released ID keyboard",
+      "pass_": true
+    },
+    {
+      "check": "Own matching released ID mouse",
+      "pass_": true
+    },
+    {
+      "check": "Exactly five completed physical transports",
+      "pass_": true
+    },
+    {
+      "check": "Unchanged current nine-ray support after desnap/actual retract; no object correction",
+      "pass_": true
+    },
+    {
+      "check": "Exactly two native work commits",
+      "pass_": true
+    },
+    {
+      "check": "Measured native work duration save_session",
+      "pass_": true
+    },
+    {
+      "check": "Raw native joint/link variation and ACK arithmetic save_session",
+      "pass_": true
+    },
+    {
+      "check": "Measured native work duration resume_work",
+      "pass_": true
+    },
+    {
+      "check": "Raw native joint/link variation and ACK arithmetic resume_work",
+      "pass_": true
+    },
+    {
+      "check": "All native interval timestamps sum to final time",
+      "pass_": true
+    },
+    {
+      "check": "Uncut tick0/every native tick/20 final hold frame arithmetic",
+      "pass_": true
+    },
+    {
+      "check": "Three actual raw images per tick metadata",
+      "pass_": true
+    },
+    {
+      "check": "Public input boundary final",
+      "pass_": true
+    },
+    {
+      "check": "Same-state three image order final",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA final/bird",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA final/human",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA final/robot",
+      "pass_": true
+    },
+    {
+      "check": "Public input boundary initial",
+      "pass_": true
+    },
+    {
+      "check": "Same-state three image order initial",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA initial/bird",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA initial/human",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA initial/robot",
+      "pass_": true
+    },
+    {
+      "check": "Public input boundary work_resume_work",
+      "pass_": true
+    },
+    {
+      "check": "Same-state three image order work_resume_work",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA work_resume_work/bird",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA work_resume_work/human",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA work_resume_work/robot",
+      "pass_": true
+    },
+    {
+      "check": "Public input boundary work_save_session",
+      "pass_": true
+    },
+    {
+      "check": "Same-state three image order work_save_session",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA work_save_session/bird",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA work_save_session/human",
+      "pass_": true
+    },
+    {
+      "check": "Actual input image SHA work_save_session/robot",
+      "pass_": true
+    },
+    {
+      "check": "Joint and physical actor credit kept separate",
+      "pass_": true
+    }
+  ],
+  "native_seconds": 65.64799999999603,
+  "ticks": 3939,
+  "video_frames": 3960,
+  "release_timeline": [
+    {
+      "actor": "robot",
+      "item": "usb_cable",
+      "native_id": 378,
+      "tick": 452,
+      "world_time": 7.528000000000006
+    },
+    {
+      "actor": "robot",
+      "item": "usb_dock",
+      "native_id": 380,
+      "tick": 1659,
+      "world_time": 27.647999999998902
+    },
+    {
+      "actor": "human",
+      "item": "laptop",
+      "native_id": 375,
+      "tick": 1897,
+      "world_time": 31.615999999998536
+    },
+    {
+      "actor": "robot",
+      "item": "keyboard",
+      "native_id": 376,
+      "tick": 2544,
+      "world_time": 42.39999999999754
+    },
+    {
+      "actor": "human",
+      "item": "mouse",
+      "native_id": 377,
+      "tick": 2918,
+      "world_time": 48.631999999996964
+    }
+  ],
+  "work_timeline": [
+    {
+      "kind": "save_session",
+      "elapsed": 17.9999999999997,
+      "duration": 18.0,
+      "native_time_seconds": 18.9999999999997
+    },
+    {
+      "kind": "resume_work",
+      "elapsed": 9.999999999999709,
+      "duration": 10.0,
+      "native_time_seconds": 65.63199999999603
+    }
+  ],
+  "credit": {
+    "joint_goal_success": true,
+    "robot_deliveries": [
+      {
+        "actor": "robot",
+        "item": "usb_cable",
+        "native_id": 378,
+        "tick": 452,
+        "native_seconds": 7.528000000000006
+      },
+      {
+        "actor": "robot",
+        "item": "usb_dock",
+        "native_id": 380,
+        "tick": 1659,
+        "native_seconds": 27.647999999998902
+      },
+      {
+        "actor": "robot",
+        "item": "keyboard",
+        "native_id": 376,
+        "tick": 2544,
+        "native_seconds": 42.39999999999754
+      }
+    ],
+    "human_deliveries": [
+      {
+        "actor": "human",
+        "item": "laptop",
+        "native_id": 375,
+        "tick": 1897,
+        "native_seconds": 31.615999999998536
+      },
+      {
+        "actor": "human",
+        "item": "mouse",
+        "native_id": 377,
+        "tick": 2918,
+        "native_seconds": 48.631999999996964
+      }
+    ],
+    "robot_releases_before_source_finish_ACK": [
+      {
+        "actor": "robot",
+        "item": "usb_cable",
+        "native_id": 378,
+        "tick": 452,
+        "native_seconds": 7.528000000000006
+      }
+    ],
+    "robot_physical_transport_verified": true,
+    "interpretation": "Completed same-ID physical transports, not causal speedup or proof that the robot was necessary. Joint success may include human fallback.",
+    "controller": "reference",
+    "whole_episode_evaluated": true,
+    "whole_episode_complete": true,
+    "keyboard_area_changes": [
+      {
+        "tick": 39,
+        "native_seconds": 0.6480000000000004,
+        "clear": true,
+        "authority": "Current actual object AABBs versus declared keyboard placement volume"
+      }
+    ]
+  },
+  "scope": "No independent native/forward/skin/force replay; archive verified separately. Original failed attempts preserved. Raw camera metadata checked, whole dense source PNG SHA not reread here."
+}

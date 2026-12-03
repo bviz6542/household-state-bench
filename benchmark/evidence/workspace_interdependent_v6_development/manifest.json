@@ -1,8 +1,8 @@
 {
   "schema": "workspace_interdependent_v6_development_evidence",
   "native_ready": false,
-  "primary_reference_ready": false,
-  "stage": "CPU_CONTRACT_TESTED",
+  "primary_reference_ready": true,
+  "stage": "NATIVE_REFERENCE_VALIDATED_PRIMARY_POLICY",
   "CPU_workspace_tests": 147,
   "new_V6_contracts": 14,
   "historical_combined_CPU": {
@@ -24,18 +24,38 @@
     "R actual full run closed at tick2455/native40.912 before human mouse grasp; not task/model success",
     "T/U paused mouse carry rejected, V source-calibrated origin-only carry/full final pose passed; original anatomy and8mm tolerances retained",
     "W adds current actual hand/prop camera rays; three raw PNGs directly reviewed, destination hand now visible; S append-only visual review correction preserves the initial false V/W byte-equality assumption",
-    "R/T/U/V/W2146files114127963B ZIP17d1c680... PC CRC/all manifest SHA PASS, dense raw frames preserved on server"
+    "R/T/U/V/W2146files114127963B ZIP17d1c680... PC CRC/all manifest SHA PASS, dense raw frames preserved on server",
+    "S complete one prepare_first reference. Physical allocation human:laptop+mouse; robot:cable+dock+keyboard. Whole viewer and complete raw human view3960frames each CPU decoded,42phase checkpoints thumbnail-reviewed and5full-resolution actual views inspected. Author review, not independent native replay."
   ],
-  "current_candidate": "S full reference running with current mouse edge staging/case pinch/free carry tilt and strict final pose; W three source-calibrated paused mouse poses and raw PNG review passed.",
+  "current_candidate": "S108620003 complete:65.648native/3939ticks/3960video frames; all five releases/two real work ACKs/current terminal; authored primary only.",
   "remaining": [
-    "whole V6 episode with actual calibrated keyboard transport and opening withdraw",
-    "whole-video transition visual review",
-    "unmodified Qwen27B on V6",
-    "second human policy and other human allocations"
+    "Unmodified Qwen27B on V6 (CPU-only opt-in adapter, not executed)",
+    "Second human policy and other human allocations, especially full human keyboard/dock/cable transport",
+    "All-skin mesh/force/contact/real OS or electrical validation (outside current kinematic scope)"
   ],
   "not_claimed": [
     "dynamic finger force or skin vertex contact",
     "generalization or model improvement",
     "an optimal or unique complementary robot policy"
-  ]
+  ],
+  "combined_CPU_tests": 1511,
+  "primary_reference": {
+    "seed": 108620003,
+    "plan_sha256": "0386d7ad8e74edce4cc88769b1df7a2fbc80d3ae0315424c44fb05bcddf39383",
+    "native_seconds": 65.64799999999603,
+    "ticks": 3939,
+    "video_frames": 3960,
+    "model_calls": 0,
+    "Env_closed": true,
+    "parent_pid": 3176741,
+    "native_pid": 3176754,
+    "record": "workspace_v6_reference_s",
+    "archive_sha256": "8bd7e1d6a8cbc40e01e23f6c3ef5d9fb1af9b61a5c8771a62ed02d6b5b1384e3",
+    "archive_bytes": 147644396,
+    "payload_files": 578,
+    "transport": "reference_s_PC_verification.json",
+    "saved_consistency": "primary_s_saved_evidence_review.json",
+    "visual_review": "primary_s_visual_review.json",
+    "media_decode": "primary_s_media_decode.json"
+  }
 }

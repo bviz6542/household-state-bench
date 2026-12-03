@@ -1,0 +1,42 @@
+{
+  "source_commit_before_receipts": "ed703962233c0b35c85266eea377d3c44a685fe6",
+  "prior_published_main": "1d0d2f723fdf52fd5fcd3f004466e10b6b4cfda8",
+  "combined_CPU": {
+    "tests": 1646,
+    "expected_Windows_skips": 10,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 33.708,
+    "log_sha256": "39990ed6137d8eda1bed42b6e4f728218b30c943e2c83258b812a373f6dd3cab"
+  },
+  "authoring_validation": {
+    "status": "PASS",
+    "log_sha256": "7a5f29d421b72a586ebb8a4e583c804f6ead02c498ac9ebaf9a63ba497d2f052"
+  },
+  "actual_native_model": 0,
+  "training": false,
+  "hosted_CI_claimed": false,
+  "schema": "family_v21_main_integration_CPU_v1",
+  "author_commits": [
+    "6507321553488f5b2ab7aa106eb9009ab1c4e685",
+    "c8f0390d6b614a6444cdbb0fdc5b9a176f55cdd4"
+  ],
+  "peer_records": {
+    "family_v21_main_worker_independent_review_v1.json": {
+      "original_PC_sha256": "d78c6a93f2d544b24efcd5d65aa30596ea13b497d667b4c730995b2dc1cd6440",
+      "published_LF_copy_sha256": "d69bfb98164e57d6a2f2818a2eee07c0cb38370c32a12c24d1f53fb05e26dd86",
+      "normalization": "CRLF toLF only, original retained"
+    },
+    "family_v21_main_worker_independent_lineending_supplement_v2.json": {
+      "original_PC_sha256": "3266035564dba63c4f712ced6d2cc7830d77e513ed7ca0faf24b38f0838af377",
+      "published_LF_copy_sha256": "2ab955d2f7c3b19aa6fa0ea754e25b6d326d92881a8ddc5026a7bfc04121d8d9",
+      "normalization": "CRLF toLF only, original retained"
+    }
+  },
+  "source_readiness_sha256": "614ee3b3f21705b0b49e56fb0f413c9b9a9a75c0b3570b2cf3b7c4371960a865",
+  "readiness_status_interpretation": "Preserved pre-peer author snapshot status; final source peer and LF supplement plus this receipt establish CPU source readiness, not native/model qualification.",
+  "reference_reuse": "Exact32nonasset/20Python source pins matched combinedmain, noexceptions; existing V21 completecurrentstate/ownedexit/model0reference retained. No raw/media/CRC repeated.",
+  "legacy": "OldR19 worker bytes unchanged; evaluation default branch has same humanwork-vs-transport semantics through extracted method. OnlyexplicitV21 uses actualReturnToWork standby dispatch.",
+  "contract": "Static33commands/greedy192/thinkingfalse/64choices/1200native/threecurrentviews/ownlast8 unchanged. Private05 stays outside model input. No newRPC/repair/mask.",
+  "pending": "Fresh publishedmain Node/source-onlyNative39/CPUvalidate_plan/prospectivefreeze/manualGPUwindow before actual27B."
+}

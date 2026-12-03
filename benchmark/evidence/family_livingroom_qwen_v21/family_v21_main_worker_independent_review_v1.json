@@ -1,0 +1,142 @@
+{
+  "schema": "family_v21_main_worker_independent_source_review_v1",
+  "status": "PASS_CPU_SOURCE_SCOPE_NATIVE_PENDING",
+  "reviewer": "/root/progress_contract/family_v21_worker_guard_review",
+  "observed_utc": "2026-12-03T15:23:56.938712+00:00",
+  "worktree": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-v21-main-qwen",
+  "base_main": "1d0d2f723fdf52fd5fcd3f004466e10b6b4cfda8",
+  "source_sha256": {
+    "scripts/run_family_livingroom_qwen_v21.py": "2a02e873f77693362da77618d309824d812d843b98033d24602841d0f56625b9",
+    "src/household_state_bench/family_livingroom_qwen_evaluation.py": "90f6a524b78f253b0c7ee54a12b0232f40926d95a4038bb6c57fcb3e17c03959",
+    "tests/test_family_livingroom_qwen_v21.py": "1702fa8bd1c288c5d4741385be038897366c5360cf30d89f69b2cdfa3bb2ff81",
+    "docs/family_livingroom_qwen_v21.md": "d0ba8cee782410e7b8f589be7fb5cb1156e32016885206a7e2e6d8f76e1b70ee"
+  },
+  "readiness": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-v21-main-qwen\\benchmark\\evidence\\family_livingroom_qwen_v21\\source_readiness.json",
+    "sha256": "fdd93a845442a8ef0b27ed25b195515be263f664bbc17cc40bb5151e2fe208f0",
+    "status": "AUTHOR_CPU_READY_INDEPENDENT_REVIEW_PENDING_NOT_DEPLOYED",
+    "source_pins_exact": true
+  },
+  "findings": [],
+  "reviewed_contracts": [
+    "New opt-in worker uses existing main parent uniform --plan/--plan-sha256/--lock-fd; no new parent/server/RPC/planwriter/seed allocator.",
+    "Exact clean published-main/path checks reused from generic parent. V21 variant, private05, fixed64choices/1200native-second/greedy192/nonthinking/original27B controls reject mixed or trained modes before native binding.",
+    "Parent seed ledger binds seed/task/parent/native/main; actual direct-parent argv and group-plan SHA bind child worker/plan/output/main/port/seed/exit. Actual server PID/start/argv is tied to same repo, server script, port and model root.",
+    "Inherited FD dev/inode equals canonical lock and a distinct open-file-description probe must be blocked. No inherited unlock/reassignment or independent group ownership.",
+    "Three exact V21 reference raw-byte pins and separate complete-current-state/owned-closed observation are required. All32 nonasset files/20Python retain exact reference source bytes; runtime/SDK/canonical and executed asset paths remain pinned.",
+    "EvaluationMixin default job dispatch remains the prior human-work-versus-transport logic; only explicit EvaluationV21Mixin routes human ReturnToWork to the inherited actual standby method. Main factory defaults r19 and rejects unknown versions.",
+    "Model public transport remains existing RecordedLivingroomQwen/LocalLivingroomQwen: static33 action mission, same-tick bird/human/robot, actual own feedback[-8:], temperature0/top_p1/repetition_penalty1/max192/enable_thinkingFalse. No hidden plans/readiness/GT input or action mask added.",
+    "Run outcomes distinguish task complete/incomplete, native/API/HTTP interruption, actual responses/attempts, passive tail, current terminal and owned environment closure. Operator exit uses exclusive write even if lazy native binding fails before any output or Env.",
+    "Native3.9 interpreter/environment and GPU0UUID/free4GiB admission precede actual Env constructor; whole model/native lifetime remains generic-parent responsibility. Child guard is not claimed to run before parent model weights load."
+  ],
+  "resolved_delta": [
+    {
+      "issue": "Earlier candidate runtime_types binding was before try, leaving no operator exit on import/binding error.",
+      "resolution": "Final worker moves runtime_types inside try with world/driver/client None initialization; finally writes unscored operator exit and then raises. Parent reports new author lazy-binding boundary PASS; reviewer source-confirmed the final delta without rerunning author test."
+    },
+    {
+      "issue": "Server identity needed explicit endpoint/repository/model root relation.",
+      "resolution": "Final guard checks actual process_identity equality plus same serve_family_qwen.py and unique --port/--repo/--model-root values."
+    },
+    {
+      "issue": "Generation dictionary numeric values could compare equal to bool/int values.",
+      "resolution": "Final controls require all declared generation booleans to be actual bool and max_tokens to be actual int."
+    },
+    {
+      "issue": "Readiness source pins were stale during early authoring.",
+      "resolution": "Final readiness exact SHA fdd93a845442a8ef0b27ed25b195515be263f664bbc17cc40bb5151e2fe208f0 now matches all four final source pins; no source changes after declared READY."
+    }
+  ],
+  "independent_CPU_execution": {
+    "new_boundaries_executed": 1,
+    "author_or_old_suites_rerun": 0,
+    "boundary": "Actual EvaluationV21Mixin.run with a synthetic one-interval world and human ReturnToWork job whose key is empty.",
+    "result": "PASS",
+    "assertions": [
+      "Actual run dispatch called standby exactly once and transport zero times.",
+      "Empty-key standby did not enter payload transport.",
+      "Single fake clock interval advanced, standby job removed, current terminal and write_result reached.",
+      "No model choices or Habitat/Env/Simulator constructors were invoked."
+    ],
+    "execution_output": {
+      "status": "PASS_NEW_INDEPENDENT_ACTUAL_RUN_DISPATCH_BOUNDARY",
+      "tick": 1,
+      "standby_empty_key_transport_calls": 0,
+      "calls": [
+        [
+          "actual_dispatch_standby",
+          ""
+        ],
+        [
+          "write_result",
+          null
+        ]
+      ],
+      "model_calls": 0,
+      "native_environment_initializations": 0
+    },
+    "note": "This tests control-flow semantics through the actual method using fake adapters, not physical navigation or native success."
+  },
+  "source_only_checks": {
+    "native39_grammar": "Current worker/evaluation/new test parsed with Python ast feature_version=(3,9); this is not actual Native3.9 execution.",
+    "legacy_R19_worker_unchanged_sha256": "255967bd431138ba3a203bf40349b8bad017f1972f20b372716e0d918005c5e4",
+    "reference_pins": {
+      "plan": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_concurrency_v21_20261203\\closed\\episode\\prospective_plan_exact.json",
+        "sha256": "1127b15c6ac25ae4e1c34cdf3b6cac7715b182e746ee428b095c20d84130e5ce"
+      },
+      "result": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_concurrency_v21_20261203\\closed\\episode\\result.json",
+        "sha256": "d30ea1cbf67fd8dca6dd75e55cfdc486820e43ab5e475f85d6d26a4ade170e1b"
+      },
+      "completion": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\family_concurrency_v21_20261203\\closed\\control\\completion_observation.json",
+        "sha256": "b6c064a8f31aca19a7b92b3fc0f4aff711d39aae8d5d3f4e8944688d3682cc99"
+      }
+    },
+    "ref_movie_or_archive_reverified": false
+  },
+  "author_evidence_reused": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-v21-main-qwen\\build\\family_v21_new_CPU_final_v4.log",
+      "sha256": "d713423072258c10fe4c8ed5a665a7d4a812741b079ee4bc563acf626181e108",
+      "result": "Author final9 focused tests PASS0.140s; independently read/attributed, not rerun."
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-v21-main-qwen\\build\\family_v21_guard_delta_CPU_v3.log",
+      "sha256": "bc35e3fd717eed5e232f652da6149b4889a41fa4ebbd8923d19387676dd713ca",
+      "result": "Author changed3 boundaries PASS0.035s; not rerun."
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-v21-main-qwen\\build\\family_v21_new_CPU_v1.log",
+      "sha256": "80ab02f93b5bfda156c13f9bf12e5d387bf5fb7e3a48e4bf3a9d9b6fc7c88390",
+      "result": "Original7PASS/1Windows-fixture namespace error remains preserved; not a production/native failure."
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-v21-main-qwen\\build\\family_v21_parent_fixture_CPU_v2.log",
+      "sha256": "92b1c2e71fa0be08ce03ba85bcee38fc1307a1b969043935259ae55e7d432010",
+      "result": "Author corrected host-only parent fixture boundary1PASS0.031s; production namespaces unchanged."
+    }
+  ],
+  "remaining_required": [
+    "ROOT integrates reviewed source to main and verifies combined tree/actual Native3.9 preflight as appropriate.",
+    "ROOT prepares a separate fresh published-main source/evidence freeze and current resource/ownership gates; this review allocates no seed or operator plan.",
+    "Only a future actual V21 Qwen run can establish model behavior, full native completion, current video and actual parent/child exit proof.",
+    "Human waiting-bag/source-to-work branches remain physically unqualified beyond existing reference scope; preserve any unsupported actual branch as unscored without automatic fallback/retry."
+  ],
+  "operations": {
+    "source_edits": 0,
+    "real_plan_generation": 0,
+    "seed_reservations": 0,
+    "native": 0,
+    "model": 0,
+    "GPU": 0,
+    "SSH": 0,
+    "network": 0,
+    "archive_CRC": 0,
+    "ffmpeg": 0,
+    "old_tests_repeated": 0,
+    "commit": 0,
+    "push": 0
+  }
+}

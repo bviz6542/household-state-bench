@@ -1,0 +1,30 @@
+{
+  "status": "PASS_FORMATTING_ONLY_SOURCE_PINS_AND_JSON_EQUAL",
+  "reviewer": "/root/progress_contract/family_v21_worker_guard_review",
+  "content_commit": "6507321",
+  "formatting_commit": "c8f0390",
+  "previous_review": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\hri_task_improvement_20261203_v1\\family_v21_main_worker_independent_review_v1.json",
+    "sha256": "d78c6a93f2d544b24efcd5d65aa30596ea13b497d667b4c730995b2dc1cd6440"
+  },
+  "readiness_path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\family-v21-main-qwen\\benchmark\\evidence\\family_livingroom_qwen_v21\\source_readiness.json",
+  "old_readiness_sha256": "fdd93a845442a8ef0b27ed25b195515be263f664bbc17cc40bb5151e2fe208f0",
+  "new_readiness_sha256": "614ee3b3f21705b0b49e56fb0f413c9b9a9a75c0b3570b2cf3b7c4371960a865",
+  "source_sha256": {
+    "scripts/run_family_livingroom_qwen_v21.py": "2a02e873f77693362da77618d309824d812d843b98033d24602841d0f56625b9",
+    "src/household_state_bench/family_livingroom_qwen_evaluation.py": "90f6a524b78f253b0c7ee54a12b0232f40926d95a4038bb6c57fcb3e17c03959",
+    "tests/test_family_livingroom_qwen_v21.py": "1702fa8bd1c288c5d4741385be038897366c5360cf30d89f69b2cdfa3bb2ff81",
+    "docs/family_livingroom_qwen_v21.md": "d0ba8cee782410e7b8f589be7fb5cb1156e32016885206a7e2e6d8f76e1b70ee"
+  },
+  "four_source_pins_unchanged": true,
+  "parsed_JSON_equal": true,
+  "exact_CRLF_to_LF_only": true,
+  "previous_semantic_review_valid": true,
+  "operations": {
+    "CPU_tests_rerun": 0,
+    "native": 0,
+    "model": 0,
+    "SSH": 0,
+    "source_edits": 0
+  }
+}

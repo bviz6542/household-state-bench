@@ -344,7 +344,9 @@ def _execute(args):
             applied_only_to='prospective_dining_table_transport_targets',
             source_positions_changed=False,object_sizes_changed=False,planning_margin_m=.04,
             reservation_padding_m=.025,release_margin_m=.012,
-            semantic_task_changed=False,post_release_position_correction=False))
+            semantic_task_changed=False,new_post_release_position_correction_added=False,
+            inherited_robot_endpoint_actuation='kinematic_endpoint_assignment_after_desnap_or_place_apply',
+            shared_human_robot_physical_release_validated=False))
     source_offsets={'plate_1':(0,-.46),'plate_2':(0,.46),
                     'spoon_1':(-.12,-.18),'spoon_2':(-.12,.18),
                     'napkin_1':(.04,-.18),'napkin_2':(.04,.18),

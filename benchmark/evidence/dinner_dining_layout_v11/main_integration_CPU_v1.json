@@ -1,0 +1,47 @@
+{
+  "schema": "dinner_v11_main_integration_cpu_v1",
+  "status": "SOURCE_INTEGRATED_COMBINED_CPU_PASS_NOT_NEW_MODEL_QUALIFICATION",
+  "source_authors": [
+    "a78cb6b2dfd40d1416c0194797880101ee2b606c",
+    "0d55a93b3f2ce01172baafc1617db082c563a167"
+  ],
+  "base_published_main": "8424d8fbcc9f096096c89aaa1a8182f4fb7f6b0e",
+  "local_cherries": [
+    "45e5fef",
+    "8f0f020"
+  ],
+  "change": "Opt-in six setting-column X destinations plus or minus .23 to plus or minus .21; original_v9 default unchanged. Original seven by seven candidate grid, object sizes, planning/reservation/release guards and actuation retained.",
+  "scope_correction": "New audit labels say no NEW post-release repair; inherited robot kinematic endpoint assignment remains. Shared human/robot physical carry/lower and force contact are not established.",
+  "CPU_regression_limit": "110 ordered pairs uses the saved same bowl envelope for both candidates and translated setting AABBs at fixed rotations, not a new joint reservation algorithm or every-placement guarantee.",
+  "peer": {
+    "source": "install_logs/hri_task_improvement_20261203_v1/dinner_v11_root_source_review_v1.json",
+    "sha256": "e8813a1499d9c25be1dfbc8e38d7c67a24b441a852169aaf488f90496da3432a",
+    "supplement": "install_logs/hri_task_improvement_20261203_v1/dinner_v11_root_source_review_supplement_v2.json",
+    "supplement_sha256": "48024f62c08114b25b16db31d6d3bcb9c5b2be2f7b3f121a47d00ce0da85d67f",
+    "functional_blocking_findings": 0,
+    "disclosures": "P2 and P3 resolved in metadata/docs only; restoring the three audit keyword changes gives exactly the prior whole-module AST."
+  },
+  "combined_CPU": {
+    "tests": 1667,
+    "expected_windows_skips": 10,
+    "seconds": 36.498,
+    "failures": 0,
+    "errors": 0,
+    "log": "install_logs/hri_task_improvement_20261203_v1/combined_main_dinner_v11_scope_clarification_CPU_v1.log",
+    "sha256": "097ed32c0aab54ab5164cac21c192603b8d34cd2addcccf441827e3d62bd2954",
+    "tests_repeated_after_pure_added_lineending_fix": false,
+    "lineending_only_AST_parity": true
+  },
+  "development_native_reference": {
+    "source_author_commit": "0d55a93b3f2ce01172baafc1617db082c563a167",
+    "seed": 104740113,
+    "reported_current_success": true,
+    "native_seconds": 531.8,
+    "owned_closed": true,
+    "scope": "Private author checkout reference. Different metadata audit labels from this tree; not labeled a fresh published-main run. Original raw/source remains preserved by its owner."
+  },
+  "new_model_result": false,
+  "future_1024_call_adapter_included": false,
+  "training_steps": 0,
+  "hosted_CI": "Not claimed; local combined CPU evidence only."
+}

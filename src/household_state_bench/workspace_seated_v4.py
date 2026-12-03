@@ -49,6 +49,9 @@ class SeatedWorkspaceWorld(PriorWorld):
     PROFILE = PROFILE
     PROTOCOL = PROTOCOL
     VIEWER_TITLE = 'Workspace seated V4 | SCRIPTED REFERENCE'
+    FLOW_TYPE = SeatedWorkspaceWorkflow
+    WORK_COUNT = 3
+    PUBLIC_IDS = list(ITEMS)+['old_desk','new_desk','monitor','human','robot']
 
     def __init__(self,repo,runtime,out,seed,private_policy='prepare_first',*,controls,mode='reference'):
         assert mode=='reference', 'Validate complete new reference before model execution'
@@ -70,7 +73,7 @@ class SeatedWorkspaceWorld(PriorWorld):
         self.dt=float(profile['timing']['native_interval_seconds'])
         self.items['usb_dock']=self.context.pop('usb_dock')
         self.grip_anchors['usb_dock']=[0.,.015,0.]
-        self.flow=SeatedWorkspaceWorkflow(private_policy)
+        self.flow=self.FLOW_TYPE(private_policy)
         self.initial_ids={k:int(o.object_id)for k,o in self.items.items()};self.flow.bind(self.initial_ids)
         self.flow.time=float(self.sim.get_world_time())
         self.anchors=deepcopy(profile['anchors_world_xz_offsets'])
@@ -104,13 +107,13 @@ class SeatedWorkspaceWorld(PriorWorld):
         self.capture_views=partial(self.capture_views,camera_candidate_factory=candidates)
         self.write('seated_profile.json',profile);self.write('execution_controls.json',controls)
         self.write('seated_initial_geometry.json',dict(items=self.object_audit(),seats={k:v.tolist()for k,v in self.seats.items()},
-            logical_instances=10,unique_templates=8,new_task_movable=5,work_count=3,chair_contact_validated=False))
+            logical_instances=10,unique_templates=8,new_task_movable=5,work_count=self.WORK_COUNT,chair_contact_validated=False))
         layout=self.layout_audit();self.write('seated_initial_layout.json',layout)
         if layout['conservative_visual_AABB_overlaps']:raise RuntimeError('New initial tabletop geometry overlaps')
         config=json.loads((self.out/'run_config.json').read_text(encoding='utf-8'))
         config['constructor_lineage']={k:config.get(k)for k in('stage','runtime_version','pose_transition_implemented')}
         config.update(stage='NEW_SEATED_WORKSPACE_REFERENCE_V4',runtime_version=self.VERSION,controller='reference',
-            logical_instances=10,movable_instances=5,chair_instances=2,human_work_count=3,
+            logical_instances=10,movable_instances=5,chair_instances=2,human_work_count=self.WORK_COUNT,
             requested_native_interval=self.dt,video_fps=round(1/self.dt),pose_transition_implemented=True,native_ready=False)
         self.write('run_config.json',config)
         self._operator_heartbeat('IDLE')
@@ -303,6 +306,10 @@ class SeatedWorkspaceWorld(PriorWorld):
         return bool(self.flow.complete(self.observation())and not self.jobs and not self.interactions.items
             and not self.interactions.pending and self.transition is None and self.robot_pending is None)
 
+    def update_held(self, uid, key, job):
+        from .workspace_transport import held_update
+        return held_update(self, uid, key, job)
+
     def render(self,snapshot=None,record=True,final_hold=False,export_sample=False):
         from .family_visualization import make_model_inputs,caption_bird_identities
         views=self.capture_now();obs=self.observation()
@@ -313,13 +320,13 @@ class SeatedWorkspaceWorld(PriorWorld):
             packet=make_model_inputs(views,current);rows=[]
             for name in('bird','human','robot'):
                 image=packet['views'][name]
-                if name=='bird':image,_=caption_bird_identities(views,object_ids=list(ITEMS)+['old_desk','new_desk','monitor','human','robot'])
+                if name=='bird':image,_=caption_bird_identities(views,object_ids=self.PUBLIC_IDS)
                 p=directory/(name+'.png');image.save(p);rows.append(dict(view=name,path=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
             protocol=json.loads((self.repo/self.PROTOCOL).read_text(encoding='utf-8'));(directory/'prompt.txt').write_text(protocol['neutral_prompt'],encoding='utf-8')
             self.write(str(directory.relative_to(self.out)/'metadata.json'),dict(current,model_images=rows,cameras=views['cameras'],private_policy_supplied=False,viewer_progress_supplied=False))
         viewer=dict(current);viewer['captions']=['Save existing work; share device delivery; sit and resume; clear the old table.',
             'Seated FK and native motion; semantic dock/typing, no OS or contact-force simulation.',
-            'VIEWER ONLY: '+str(len(self.flow.completed_work))+'/3 work ACKs; cable '+str(obs['supports']['usb_cable'])]
+            'VIEWER ONLY: '+str(len(self.flow.completed_work))+'/'+str(self.WORK_COUNT)+' work ACKs; cable '+str(obs['supports']['usb_cable'])]
         image=self.compose(views,viewer,dict(both_hands_free=obs['both_hands_free']),size=(1600,1200),font_path=self.font,title=self.VIEWER_TITLE,mode='scripted_reference')
         if record:
             raw=[]
@@ -350,7 +357,7 @@ class SeatedWorkspaceWorld(PriorWorld):
         super().close(setup_only)
         p=self.out/'result.json'
         if p.exists():
-            row=json.loads(p.read_text(encoding='utf-8'));row.update(runtime_version=self.VERSION,model_calls=0,work_count=3,seated_work=True,native_ready=False)
+            row=json.loads(p.read_text(encoding='utf-8'));row.update(runtime_version=self.VERSION,model_calls=0,work_count=self.WORK_COUNT,seated_work=True,native_ready=False)
             self.write('result.json',row)
 
     def _plan(self, job, entry):
@@ -462,7 +469,7 @@ class SeatedWorkspaceWorld(PriorWorld):
             for uid, job in self.jobs.items():
                 if job.get('held'):
                     self.interactions.check_transport(uid, job['key'], int(self.items[job['key']].object_id), self.jobs)
-                    held_update(self, uid, job['key'], job)
+                    self.update_held(uid, job['key'], job)
             current = native_state(self)
             interval['current'] = current
             if self.transition is not None:

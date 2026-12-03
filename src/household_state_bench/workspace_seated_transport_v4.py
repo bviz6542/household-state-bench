@@ -17,7 +17,7 @@ def retime_reach(w,uid,plan):
         for i in range(n+1):
             if uid==0:a.arm_joint_pos=((1-i/n)*plan['start']+(i/n)*plan['end']).tolist();a.update()
             else:set_fraction(w,plan,i/n)
-            points.append(np.asarray(a.ee_transform(0).translation).tolist())
+            points.append(np.asarray(a.ee_transform(plan.get('active_hand',0) if uid==1 else 0).translation).tolist())
             if uid==1:rows.append(native_state(w))
         max_step=float(max(np.linalg.norm(np.diff(np.asarray(points),axis=0),axis=1)))
         assert max_step<=MAX_EE_STEP_M

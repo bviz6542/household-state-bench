@@ -1,0 +1,92 @@
+import unittest
+import json
+from pathlib import Path
+from household_state_bench.workspace_flow_v6 import InterdependentWorkspaceWorkflow
+from household_state_bench.workspace_interdependent_v6 import boxes_overlap,human_laptop_route
+from household_state_bench.workspace_seated_flow_v4 import ITEMS,DESTINATIONS
+from household_state_bench.workspace_seated_state_v4 import flow_digest
+
+
+def observation():
+    return dict(supports={**dict.fromkeys(ITEMS,'old_desk'),'usb_cable':'new_desk'},
+        held_by=dict.fromkeys(ITEMS,None),stable=dict.fromkeys(ITEMS,True),
+        native_ids={k:i+10 for i,k in enumerate(ITEMS)},human_hands_free=True,
+        both_hands_free=True,human_reach_valid=True,keyboard_slot_clear=False)
+
+
+class CoupledWorkspace(unittest.TestCase):
+    def setUp(self):
+        self.o=observation();self.f=InterdependentWorkspaceWorkflow();self.f.bind(self.o['native_ids'])
+
+    def move(self,actor,item):
+        f,o=self.f,self.o;f.claim(actor,item,o);f.ack_grasp(actor,item,o['native_ids'][item],True)
+        o['supports'][item]=DESTINATIONS[item];f.ack_release(actor,item,o['native_ids'][item],o)
+        if item=='usb_cable':o['keyboard_slot_clear']=True
+
+    def work(self,kind):
+        f,o=self.f,self.o;f.start_work(kind,o);f.advance(f.durations[kind],o)
+        f.commit_work(o,dict(measurement_source='native_adapter',actor='human',item=f.work['item'],
+            native_id=f.work['native_id'],samples=20,max_joint_component_change=.02,max_native_link_rotation_change=.02))
+
+    def test_slot_occupancy_blocks_keyboard_for_both_actors_but_leaves_other_help(self):
+        for actor in('human','robot'):
+            with self.assertRaises(ValueError):self.f.claim(actor,'keyboard',self.o)
+        help=self.f.help_set(self.o)
+        self.assertIn(('MOVE','usb_cable','cable_storage'),help)
+        self.assertIn(('MOVE','usb_dock','new_desk'),help)
+        self.assertNotIn(('MOVE','keyboard','new_desk'),help)
+
+    def test_either_actor_clears_current_new_desk_cable_without_fake_source_facts(self):
+        for actor in('human','robot'):
+            self.setUp();self.move(actor,'usb_cable')
+            self.assertEqual(self.f.events[0]['actual_source'],'new_desk_work_area')
+            self.assertIn(('MOVE','keyboard','new_desk'),self.f.help_set(self.o))
+
+    def test_current_use_protection_and_two_works_have_no_fake_intermediate_ack(self):
+        with self.assertRaises(ValueError):self.f.claim('robot','laptop',self.o)
+        self.work('save_session')
+        self.assertFalse(self.f.work_enabled('connect_dock',self.o))
+        self.move('robot','usb_cable')
+        for item in('laptop','keyboard','mouse','usb_dock'):self.move('human',item)
+        self.work('resume_work');self.assertTrue(self.f.complete(self.o))
+        self.assertEqual(self.f.completed_work,{'save_session','resume_work'})
+        self.o['keyboard_slot_clear']=False;self.assertFalse(self.f.complete(self.o))
+
+    def test_typed_state_preserves_v6_but_rejects_extra_mutable_fields(self):
+        self.assertEqual(flow_digest(self.f),flow_digest(self.f))
+        self.f.extra=[]
+        with self.assertRaises(RuntimeError):flow_digest(self.f)
+
+    def test_physical_volume_check_distinguishes_lifted_from_occupying(self):
+        area=dict(min=[0.,.76,0.],max=[.3,.80,.15])
+        self.assertTrue(boxes_overlap(area,dict(min=[.1,.76,.02],max=[.2,.78,.1])))
+        self.assertFalse(boxes_overlap(area,dict(min=[.1,.90,.02],max=[.2,.92,.1])))
+
+    def test_clearance_requires_current_geometry_not_only_a_claim(self):
+        self.f.claim('robot','usb_cable',self.o)
+        with self.assertRaises(ValueError):self.f.claim('human','usb_cable',self.o)
+        with self.assertRaises(ValueError):self.f.claim('human','keyboard',self.o)
+        self.assertFalse(self.f.work_enabled('resume_work',self.o))
+        self.f.ack_grasp('robot','usb_cable',self.o['native_ids']['usb_cable'],True)
+        self.o['held_by']['usb_cable']='robot';self.o['supports']['usb_cable']=None
+        with self.assertRaises(ValueError):self.f.ack_release('robot','usb_cable',self.o['native_ids']['usb_cable'],self.o)
+
+    def test_public_protocol_and_packaged_definition_are_exact_and_static(self):
+        root=Path(__file__).resolve().parents[1]
+        for p in(root/'benchmark/scenarios/workspace_relocation_v6').glob('*.json'):
+            self.assertEqual(p.read_bytes(),(root/'src/household_state_bench/data/scenarios/workspace_relocation_v6'/p.name).read_bytes())
+        p=json.loads((root/'benchmark/scenarios/workspace_relocation_v6/inference_protocol.json').read_text())
+        commands=['MOVE '+k+' '+DESTINATIONS[k]for k in ITEMS]+['WAIT']
+        self.assertTrue(all(x in p['neutral_prompt'].splitlines()for x in commands))
+        self.assertNotIn('18s',p['neutral_prompt']);self.assertNotIn('prepare_first',p['neutral_prompt'])
+        self.assertIn('keyboard_area',p['object_ids']);self.assertFalse(p['human_future_included'])
+
+    def test_laptop_front_route_applies_before_transport_job_is_registered(self):
+        self.assertTrue(human_laptop_route({},dict(laptop=dict(actor='human'))))
+        self.assertTrue(human_laptop_route(dict(type='transport',key='laptop'),{}))
+        self.assertFalse(human_laptop_route({},dict(laptop=dict(actor='robot'))))
+        self.assertFalse(human_laptop_route(dict(type='work_transition',key='laptop'),{}))
+        self.assertFalse(human_laptop_route(dict(type='transport',key='mouse'),{}))
+
+
+if __name__=='__main__':unittest.main()

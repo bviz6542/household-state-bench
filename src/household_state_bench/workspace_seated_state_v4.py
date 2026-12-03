@@ -81,7 +81,8 @@ def flow_digest(flow):
     policy, durations and complete event history are additionally fingerprinted.
     Generic set/opaque serialization is deliberately still unsupported.
     """
-    if type(flow) is not WorkspaceWorkflow or set(vars(flow)) != FLOW_FIELDS:
+    from .workspace_flow_v6 import InterdependentWorkspaceWorkflow
+    if type(flow) not in (WorkspaceWorkflow, InterdependentWorkspaceWorkflow) or set(vars(flow)) != FLOW_FIELDS:
         raise RuntimeError('Unknown workspace workflow type/field inventory')
     if type(flow.completed_work) is not set or any(type(kind) is not str for kind in flow.completed_work):
         raise RuntimeError('Explicit workspace completed-work set required')

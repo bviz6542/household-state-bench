@@ -203,7 +203,7 @@ def apply_reach(w,uid,plan,reverse=False):
         from .workspace_human_reach_v14 import set_fraction,check_readback
         set_fraction(w,plan,fraction)
         if 'planned_human_states'in plan:check_readback(w,plan,plan['steps']-plan['index']if reverse else plan['index'])
-    actual=w.np.asarray(a.ee_transform(0).translation,dtype=float)
+    actual=w.np.asarray(a.ee_transform(plan.get('active_hand',0) if uid==1 else 0).translation,dtype=float)
     delta=float(w.np.linalg.norm(actual-plan['previous_ee']))
     w.event('native_reach_sample',actor='human'if uid else 'robot',actual_ee=actual.tolist(),
             item=plan['item'],phase=plan['phase'],target=plan['target'].tolist(),delta_m=delta,reverse=reverse,alpha=alpha)

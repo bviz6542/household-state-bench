@@ -23,6 +23,7 @@ class NaturalCarryWorkspaceWorld(SeatedWorkspaceWorld):
     PROFILE = 'benchmark/scenarios/workspace_relocation_v5/definition.json'
     PROTOCOL = 'benchmark/scenarios/workspace_relocation_v5/inference_protocol.json'
     VIEWER_TITLE = 'Workspace natural carry V5 | SCRIPTED REFERENCE'
+    HUMAN_CARRY_HAND = 0
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -160,7 +161,7 @@ class NaturalCarryWorkspaceWorld(SeatedWorkspaceWorld):
             a = self.actor(1)
             from .native_family_pose import _link_position, _named_links
             names = _named_links(a)
-            hand = self.np.asarray(a.ee_transform(0).translation)
+            hand = self.np.asarray(a.ee_transform(self.HUMAN_CARRY_HAND).translation)
             head = self.np.asarray(_link_position(a, names['head']))
             row = dict(tick=self.tick, item=job['key'], hand=hand.tolist(), head=head.tolist(),
                        hand_above_base_m=float(hand[1]-a.base_pos[1]),

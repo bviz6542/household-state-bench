@@ -1,0 +1,44 @@
+{
+  "schema": "independent_cpu_source_review_v1",
+  "status": "PASS_CPU_SOURCE_SCOPE_NATIVE_PENDING",
+  "reviewer": "/root/hygiene_latest_main_qwen",
+  "reviewer_kind": "codex_assistant",
+  "scope": "Pure supplied-annotation evaluator; no native/render/model execution, byte-audit replay, historical result relabeling or producer visual-truth verification.",
+  "source_worktree": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\pcv1",
+  "files_sha256": {
+    "src/household_state_bench/assistance_evaluation.py": "68c44fddff632739894afafbc15023bd852f138beaea10984860ac41dd7d7587",
+    "tests/test_assistance_evaluation.py": "e746cb076f8337c5848badd00ad85b4309afe1c1870908b8236b5555578bda83",
+    "benchmark/evaluation/progress_assistance_v1.json": "d004ff6948167bd2d6ce68e22e59d871103162464eb15a122b2cdf02fa2599fb",
+    "src/household_state_bench/data/progress_assistance_v1.json": "d004ff6948167bd2d6ce68e22e59d871103162464eb15a122b2cdf02fa2599fb",
+    "docs/progress_assistance_evaluation.md": "95b484656d9c6fbc2fd1898fe2a3926c920bf644b1a4ed994ae615810b9430e8"
+  },
+  "blocking_findings": [],
+  "resolved_findings": [
+    {
+      "id": "CLOCK_CHRONOLOGY",
+      "original_scope": "Independent source inspection found increasing decision indices and distinct observation IDs could still admit backwards native clocks and a negative response delay.",
+      "resolution": "_model_rows now rejects decreasing supplied native ticks/times before aggregation; _record_assessment retains exact eligible input/decision tick and paused-time equality. Distinct IDs cannot legitimize older captures.",
+      "independent_actual_check": "Ran only new test_distinct_observation_ids_do_not_allow_a_negative_delay_from_backwards_clock on exact reviewed source: 1 test PASS. No prior tests rerun."
+    }
+  ],
+  "reviewed_contracts": [
+    "Private context requires model_input=false; no runtime or prompt import sites added by this module.",
+    "CPU_CONTRACT_ONLY and missing observation/information evidence cannot become score-eligible model decisions.",
+    "Useful and prefetch alternatives are non-exhaustive by default; unlisted actions stay UNKNOWN. Justified WAIT can coexist with preparation options.",
+    "Unknown non-exhaustive actions before a supported response yield null exact delay plus bounds, not an unsupported adaptation failure.",
+    "Fresh verified idle-robot observation opportunities start adaptation; robot inflight/reused captures/unknown cues do not. Human work alone does not exclude robot prefetch.",
+    "Semantic attempts, native execution status and evidence-backed actual disruption remain separate.",
+    "Completed same-ID human transports are verified lower bounds until an evidence-linked complete ledger is supplied; missing logs do not establish zero effort.",
+    "Workflow waiting requires qualified causal conditions and whole-interval coverage before reporting total wait; failed deadlines/partial elapsed time are excluded from successful completion time."
+  ],
+  "author_test_evidence_reused": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\hri_task_improvement_20261203_v1\\progress_contract_cpu_v3.log",
+    "attribution": "Author reports 20 synthetic CPU tests PASS; independent reviewer did not repeat this suite."
+  },
+  "actual_independent_test_count": 1,
+  "actual_native_or_model_runs": 0,
+  "limitations": [
+    "Input-evidence hashes and annotation cues are structurally checked only; producer/archive auditor must verify saved bytes and visual sufficiency.",
+    "Native adapters and actual matched observations remain pending."
+  ]
+}

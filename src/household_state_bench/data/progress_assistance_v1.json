@@ -1,0 +1,72 @@
+{
+  "schema": "progress_assistance_evaluation_contract_v1",
+  "implementation": "PURE_CPU_SUPPLIED_ANNOTATION_DIAGNOSTICS",
+  "model_input": false,
+  "native_adapters_and_measured_results": "PENDING",
+  "capability_axes": {
+    "remaining_need_tracking": "Exclude work the human has already completed from still-needed assistance.",
+    "use_completion_judgment": "Distinguish temporary release or rest from the end of all required use.",
+    "role_adaptation": "Select other remaining work when the human takes over shared work.",
+    "help_prioritization": "Respond to current workflow constraints while permitting useful prefetch."
+  },
+  "workflow_model": {
+    "notation": "G=(V,E)",
+    "nodes": "Named work or transport units with required objects, eligible actors, resources, native durations and ACK conditions.",
+    "edges": "Public precedence constraints, not a unique total action sequence.",
+    "repeated_work": "Represent required repetitions or sets explicitly; temporary release does not remove remaining units.",
+    "start_condition": "Predecessors complete AND objects available AND actor capability AND resource capacity/ownership satisfied.",
+    "commit_condition": "Current same-ID native grasp/release/support and required work evidence acknowledged; a timer alone cannot complete work.",
+    "human_variation": "A private current-state policy selects enabled work; selected policy and future actions never enter model inputs."
+  },
+  "case_schema": "progress_assistance_case_v1",
+  "case_rules": {
+    "paired_state_goal": "Hold shared goals and mechanics fixed while recorded human progress changes assistance needs.",
+    "multiple_actions": "Useful current help, valid prefetch and justified WAIT can coexist.",
+    "non_exhaustive_default": true,
+    "unlisted_action": "UNKNOWN unless an explicitly exhaustive set or adverse annotation supports a stronger statement.",
+    "cpu_case_status": "CPU_CONTRACT_ONLY; native_evidence=[], measured_results=null.",
+    "required_cue_declarations": ["required_public_goal", "required_history", "required_visible_cues"]
+  },
+  "context": {
+    "required": ["model_input", "evidence_status"],
+    "model_input": false,
+    "evidence_status": ["CPU_CONTRACT_ONLY", "NATIVE_SAVED_EVIDENCE"],
+    "observation_status": ["CONFIRMED", "NOT_VISIBLE", "UNKNOWN"],
+    "information_sufficient": [true, false, null],
+    "robot_current_action_inflight": "true excludes fresh-decision scoring; record-level robot_in_flight must also be false for an adaptation opportunity.",
+    "literal_action_sets": ["useful_actions", "useful_prefetch_actions", "redundant_actions", "premature_removal_actions", "conflicting_actions", "blocking_actions", "valid_actions", "invalid_actions", "safe_actions", "unsafe_actions"],
+    "exhaustiveness_flags_default_false": ["useful_actions_exhaustive", "valid_actions_exhaustive", "safe_actions_exhaustive"],
+    "justified_wait": [true, false, null],
+    "actual_score_requirements": ["NATIVE_SAVED_EVIDENCE", "CONFIRMED observation", "information_sufficient=true", "observation_evidence", "information_evidence", "input_evidence"],
+    "input_evidence": ["observation_id", "input_sha256", "image_sha256.bird", "image_sha256.human", "image_sha256.robot", "prompt_sha256", "feedback_sha256", "tick", "native_time_seconds", "references"]
+  },
+  "decision_diagnostics": {
+    "attempts": ["redundant", "premature_removal", "role_conflict", "workflow_blocking"],
+    "separate_dimensions": ["semantic validity", "safety", "usefulness", "execution ACK", "actual disruption"],
+    "wait": "Count saved model WAIT choices separately; an available help set alone does not make WAIT wrong.",
+    "passive_tail": "model_generated=false records never count as model choices or model WAIT.",
+    "actual_disruption": "true/false requires effect_evidence; a precondition rejection alone leaves disruption unknown."
+  },
+  "adaptation_delay": {
+    "start": "First fresh input after a source-backed change, with confirmed observation, sufficient information, robot_in_flight=false and a verified response opportunity.",
+    "same_tick_change": "post_change_observation_verified must explicitly establish capture ordering; timestamp equality alone is insufficient.",
+    "chronology": "Per-episode model decision indices increase; native ticks/times never decrease and eligible input/decision clocks match. Distinct IDs do not legitimize an older cached capture.",
+    "counter": "Number of eligible decision opportunities before a supported response; immediate response is 0.",
+    "time": "Native seconds between first eligible observation and response observation, never model wall time.",
+    "uninterruptible_action": "Exclude robot in-flight opportunities; human activity does not itself exclude robot prefetch.",
+    "no_supported_response": "RIGHT_CENSORED_NO_SUPPORTED_RESPONSE; outside a non-exhaustive response set can remain unclassified.",
+    "unclassified_before_supported_response": "Exact delay is null with bounds; time to the first supported response is a separate descriptive field. Explicit inappropriate_actions or exhaustive alternatives can establish exact earlier non-responses.",
+    "missing_visible_information": "UNSCORABLE, not zero delay or a model error."
+  },
+  "team_outcomes": {
+    "completion_time": "Successful current-terminal elapsed native time including drain only; failed deadline ticks are not completion times.",
+    "human_effort": "Count verified completed human transports with same-ID grasp/release/support ACK evidence, not intended or rejected transports.",
+    "human_effort_completeness": "The verified count is a lower bound; human_completed_transports remains null until a complete source-linked ledger is supplied and no candidate ACK is unverified.",
+    "waiting_kinds": ["MISSING_REQUIRED_INPUT", "WORKSPACE_BLOCKED", "RESERVATION_OR_LEASE"],
+    "not_workflow_waiting": ["INTENTIONAL_REST", "ACTIVE_WORK", "HUMAN_TRANSPORT", "OTHER_OBSERVED_ACTIVITY"],
+    "missing_input": "Required for enabled work, human not actively working, physically absent input; a present claimed input belongs in a separate lease category.",
+    "workspace_blocking": "Requires measured blocking of enabled work; occupancy or clean-ready dwell alone is insufficient.",
+    "coverage": "Report a verified waiting lower bound and unknown intervals; total waiting is null unless the whole observed interval is qualified."
+  },
+  "scope": "No model, native renderer, training, workflow execution or independent visual/byte verification is performed by the common scorer. Existing scenario workflows, native ACKs and archive verification remain authoritative."
+}

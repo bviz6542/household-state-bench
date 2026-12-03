@@ -1,0 +1,36 @@
+{
+  "status": "AUTHOR_21_CPU_BOUNDARY_TESTS_AND_INDEPENDENT_SOURCE_DELTA_REVIEWS_PASS_NATIVE_ADAPTERS_PENDING",
+  "base_main": "dd9c6309b874b158af5730837270e66416d6d492",
+  "python_author_version": "3.12.14",
+  "tests": 21,
+  "elapsed_test_seconds": 0.013,
+  "command": "python -B -m unittest discover -s tests -p test_assistance_evaluation.py -v",
+  "test_log_workspace_relative": "install_logs/hri_task_improvement_20261203_v1/progress_contract_cpu_v4.log",
+  "test_log_sha256": "a6ee13283b92d28b6e96268fc2792a6c47348ab504069fbbca98fbd874a63374",
+  "source_sha256": {
+    "src/household_state_bench/assistance_evaluation.py": "d9bdbc7b525daed93feecb6b272444e88f93066190ba220a92d09ba971f6b7e3",
+    "tests/test_assistance_evaluation.py": "712139b8724ef8f3b79f54810d9fefcb3d0fe500ed742e667fcd927b684f3b9f",
+    "docs/progress_assistance_evaluation.md": "c78626d9c145466605077015c475ec054d3933d75d01034e8a06bb8a61c3356b",
+    "benchmark/evaluation/progress_assistance_v1.json": "d11e216cfc341990d44569b3033dbeb3ce62c49412ef4897bc552e7b8cf6e5e7",
+    "src/household_state_bench/data/progress_assistance_v1.json": "d11e216cfc341990d44569b3033dbeb3ce62c49412ef4897bc552e7b8cf6e5e7"
+  },
+  "native39_grammar_check": "PASS AST feature_version=(3,9); no actual Native3.9 interpreter used in this author run",
+  "independent_reviews": [
+    {
+      "path": "benchmark/evidence/progress_assistance_contract_v1/independent_source_review_v1.json",
+      "sha256": "8a9907336d18b53631721ec85009dc15d6d9dc25dfd7b22a3c05a58e8e57b6c5"
+    },
+    {
+      "path": "benchmark/evidence/progress_assistance_contract_v1/independent_source_review_v2.json",
+      "sha256": "ed4e6f4b888fdbdb7d12b9d035cad3cdc234132c0900cf72c45d2030634827b6"
+    }
+  ],
+  "independent_tests_scope": "Only two new countertests were independently executed at their reviewed source boundaries; no independent full21 replay is claimed.",
+  "superseded_author20_validation_workspace_reference": "install_logs/hri_task_improvement_20261203_v1/progress_contract_author_cpu_validation_v1.json",
+  "model_calls": 0,
+  "native_environment_calls": 0,
+  "training": false,
+  "measured_benchmark_results": null,
+  "private_annotations_are_model_input": false,
+  "scope": "Synthetic evaluator boundary tests only; not a model result, native proof or visual recognition audit."
+}

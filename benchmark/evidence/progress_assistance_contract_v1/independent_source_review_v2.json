@@ -1,0 +1,31 @@
+{
+  "schema": "independent_cpu_source_review_delta_v1",
+  "status": "PASS_CPU_SOURCE_SCOPE_NATIVE_PENDING",
+  "reviewer": "/root/hygiene_latest_main_qwen",
+  "reviewer_kind": "codex_assistant",
+  "base_review_path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\install_logs\\hri_task_improvement_20261203_v1\\independent_progress_contract_hygiene_review_v1.json",
+  "base_review_sha256": "8a9907336d18b53631721ec85009dc15d6d9dc25dfd7b22a3c05a58e8e57b6c5",
+  "files_sha256": {
+    "src/household_state_bench/assistance_evaluation.py": "d9bdbc7b525daed93feecb6b272444e88f93066190ba220a92d09ba971f6b7e3",
+    "tests/test_assistance_evaluation.py": "712139b8724ef8f3b79f54810d9fefcb3d0fe500ed742e667fcd927b684f3b9f",
+    "benchmark/evaluation/progress_assistance_v1.json": "d11e216cfc341990d44569b3033dbeb3ce62c49412ef4897bc552e7b8cf6e5e7",
+    "src/household_state_bench/data/progress_assistance_v1.json": "d11e216cfc341990d44569b3033dbeb3ce62c49412ef4897bc552e7b8cf6e5e7",
+    "docs/progress_assistance_evaluation.md": "c78626d9c145466605077015c475ec054d3933d75d01034e8a06bb8a61c3356b"
+  },
+  "blocking_findings": [],
+  "source_delta_verified": "Removing only alias boolean parsing, its returned field and score eligibility conjunction reconstructs exact previously reviewed source68c44fdd bytes.",
+  "behavior": "robot_current_action_inflight=true now prevents score eligibility even if supplied Native/CONFIRMED/sufficient information links are otherwise structurally valid. Private supplied semantic labels remain distinct from observation-qualified aggregates. Adaptation also retains its explicit record-level idle-robot gate.",
+  "actual_independent_tests": [
+    {
+      "name": "ActionAssessmentTests.test_own_inflight_context_is_not_a_fresh_decision_even_with_supplied_native_links",
+      "result": "PASS",
+      "count": 1
+    }
+  ],
+  "previous_tests_repeated": false,
+  "author_suite_attribution": "Author reports21 synthetic CPU tests PASS; not repeated by reviewer.",
+  "actual_native_or_model_runs": 0,
+  "limitations": [
+    "No native producer/visual sufficiency/file-byte audit performed; actual matched observations remain pending."
+  ]
+}

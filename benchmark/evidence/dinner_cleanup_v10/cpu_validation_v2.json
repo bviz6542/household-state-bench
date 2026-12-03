@@ -1,0 +1,46 @@
+{
+  "status": "PASS_NEW_NATURAL_GRASP_BOUNDARY_PRIOR8_PRESERVED_NATIVE_PENDING",
+  "observed_utc": "2026-12-03T12:05:47.166583+00:00",
+  "reviewed_initial_commit": "317fb8a1641382a782d0c78efba6dc889346c2c7",
+  "prior_CPU_receipt": {
+    "path": "benchmark/evidence/dinner_cleanup_v10/cpu_validation_v1.json",
+    "sha256": "551f5f1ae8f98806bffdde0dc148b5e312e76c3e41b032f7729499176d8321d4",
+    "author_tests_passed": 8,
+    "independent_peer_tests_passed": 8,
+    "peer_elapsed_seconds": 0.06,
+    "repeated_by_author_for_this_delta": false
+  },
+  "peer_finding": "Natural-human pickup() queues facing/motion; actual snap occurs later in ready_to_grasp. The old new-profile guard was not yet rechecked at that exact later snap.",
+  "resolution": "Same V10-only current source/claim/support/ownership/pot guard is now called inside actual ready_to_grasp immediately before natural-human snap_to_obj. Robot immediate pickup remains guarded; default profile guard returns immediately.",
+  "new_CPU_boundary": {
+    "command": "python -B -m unittest discover -s tests -p test_dinner_cleanup_v10.py -k actual_natural_human_grasp_boundary -v",
+    "passed": 1,
+    "elapsed_seconds": 0.035,
+    "method": "Execute extracted exact actual source AST through fresh guard→snap boundary with synthetic callbacks. A rejecting guard yields zero snap calls; allowed guard yields exactly one. No native environment.",
+    "cumulative_distinct_new_tests": 9
+  },
+  "source_sha256": {
+    "scripts/run_dinner_reference.py": "5a924b39832d3df612df6b4495c8a9f525a4ae8f1e6fd05cc2e3471bde762237",
+    "src/household_state_bench/dinner_workflow.py": "89f4984b8c6f7e15f39d7fa454fffe6ef4cfca08715588913014941b71937d41",
+    "src/household_state_bench/native_dinner_reference.py": "d427467a65111acd0b91cd4404c4322c990b0289ddd18e4868b6b497f26df6f1",
+    "src/household_state_bench/dinner_cleanup_v10.py": "3853a9c7218c9107fad7b2dff20b926d434ebf22398a253cebec648db0ca0ee2",
+    "tests/test_dinner_cleanup_v10.py": "647de15eae67b3a77c13dd63f0017bc044e7deb16e07e22cbb2723b8c50ee736",
+    "benchmark/profiles/dinner_cleanup_v10/profile.json": "ea7ac58218ce67b49eb924b96cb394df0d4e83b50a98244820ddc990b522a4e4",
+    "src/household_state_bench/data/dinner_cleanup_v10.json": "ea7ac58218ce67b49eb924b96cb394df0d4e83b50a98244820ddc990b522a4e4",
+    "docs/dinner_cleanup_v10.md": "aa3a575e7f91ae117a149fc813d12729730a971edc632c71e2efee2d42310f78"
+  },
+  "source_delta": "One actual natural-human grasp guard call and one narrow boundary test; profile current receipt pointer updated. No thresholds, motions, timings, goals or old guards changed.",
+  "independent_delta_review": "PENDING",
+  "native_qualification": "PENDING",
+  "actual_matched_native_pairs": [],
+  "measured_results": null,
+  "operations": {
+    "Env": 0,
+    "Simulator": 0,
+    "GPU": 0,
+    "model": 0,
+    "SSH": 0,
+    "seeds": 0,
+    "remote_push": 0
+  }
+}

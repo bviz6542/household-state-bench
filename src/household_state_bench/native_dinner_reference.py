@@ -1555,6 +1555,7 @@ def _execute(args):
             if job['held']:update_transport_hold(uid,job)
             audit=motion.audit()
             if audit['ready_to_grasp']:
+                verify_v10_cleanup_source(job['event'])
                 original=mn.Matrix4(obj.transformation)
                 current_grasp.snap_to_obj(obj.object_id,force=True,keep_T=motion.keep_transform)
                 force_position=list(obj.translation);job['native_keep_transform']=motion.keep_transform;job['held']=True

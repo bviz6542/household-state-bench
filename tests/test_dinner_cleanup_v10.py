@@ -218,6 +218,34 @@ class DinnerCleanupV10Tests(unittest.TestCase):
         with patch.dict(os.environ, {'CUDA_VISIBLE_DEVICES': '0'}), self.assertRaisesRegex(ValueError, 'old frozen Qwen'):
             _execute(args)
 
+    def test_actual_natural_human_grasp_boundary_rechecks_before_any_snap(self):
+        source = ROOT/'src/household_state_bench/native_dinner_reference.py'
+        tree = ast.parse(source.read_text())
+        advance = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == 'advance')
+        boundary = next(n for n in ast.walk(advance) if isinstance(n, ast.If)
+                        and ast.unparse(n.test) == "audit['ready_to_grasp']")
+        snap = next(i for i, n in enumerate(boundary.body) if isinstance(n, ast.Expr)
+                    and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Attribute)
+                    and n.value.func.attr == 'snap_to_obj')
+        code = compile(ast.fix_missing_locations(ast.Module(body=boundary.body[:snap+1], type_ignores=[])),
+                       str(source), 'exec')
+        calls = []
+        def check(event):
+            calls.append('fresh_guard')
+            if event['source_support'] is False:
+                raise WorkflowError('changed current native support')
+        scope = dict(job={'event': {'source_support': False}}, verify_v10_cleanup_source=check,
+            mn=SimpleNamespace(Matrix4=lambda value: value),
+            obj=SimpleNamespace(transformation='unchanged', object_id=1091),
+            motion=SimpleNamespace(keep_transform='existing_motion_keep'),
+            current_grasp=SimpleNamespace(snap_to_obj=lambda *args, **kwargs: calls.append('snap')))
+        with self.assertRaisesRegex(WorkflowError, 'changed current native support'):
+            exec(code, scope)
+        self.assertEqual(calls, ['fresh_guard'])
+        calls.clear(); scope['job']['event']['source_support'] = True
+        exec(code, scope)
+        self.assertEqual(calls, ['fresh_guard', 'snap'])
+
     def test_packaged_public_rule_scope_and_default_hook_are_exact_and_Python39(self):
         author = ROOT/'benchmark/profiles/dinner_cleanup_v10/profile.json'
         packaged = ROOT/'src/household_state_bench/data/dinner_cleanup_v10.json'

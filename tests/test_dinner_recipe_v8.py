@@ -83,9 +83,12 @@ class DinnerRecipeV8Tests(unittest.TestCase):
             self.assertFalse(definition['model_evaluation']['previous_protocol_reusable_without_review'])
         self.assertFalse(definition['public_observation_contract']['dynamic_ready_progress_action_or_future_captions_allowed'])
 
-    def test_exact_five_packaged_files_and_historical_v7_goal_remains_separate(self):
+    def test_original_five_and_explicit_private_progress_files_are_packaged(self):
         names={p.relative_to(AUTHORING).as_posix() for p in AUTHORING.rglob('*.json')}
-        self.assertEqual(names, {'definition.json','checklist.json','motion_bindings.json','external_asset_manifest.json','private/human_variations.json'})
+        original={'definition.json','checklist.json','motion_bindings.json','external_asset_manifest.json','private/human_variations.json'}
+        progress={'private/human_progress_variations_v1.json','private/progress_assistance_profile_v1.json','private/progress_state_pairs_v1.json'}
+        self.assertEqual(names, original | progress)
+        self.assertEqual(names - progress, original)
         for name in names:self.assertEqual((AUTHORING/name).read_bytes(),(PACKAGED/name).read_bytes(),name)
         old=json.loads((ROOT/'benchmark/scenarios/dinner_preparation_v7/definition.json').read_text(encoding='utf-8'))
         self.assertIn('meal_pot',old['final_dining_object_ids'])

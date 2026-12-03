@@ -1,0 +1,134 @@
+{
+  "version": "workspace_human_dock_route_v7",
+  "task_id": "workspace_relocation_v7",
+  "stage": "CPU_AUTHORING",
+  "native_ready": false,
+  "ultimate_goal": "Free the shared table and start seated work at a usable dedicated desk; clear its occupied keyboard work area before installing the keyboard.",
+  "subgoals": [
+    "Human finishes current work at the old laptop; either partner clears the blocked destination area or prepares free peripherals.",
+    "After actual current work ACK, either partner can relocate the laptop and remaining devices.",
+    "Human sets up and starts seated work once all devices have arrived and the work area is usable; both finish empty handed."
+  ],
+  "current_terminal": [
+    "Five same-ID objects released at their destinations with original native support checks",
+    "Two actual human work ACKs: finish source work and start seated destination work",
+    "Keyboard work-area geometry clear of other items; no jobs/claims/held objects; final human seated"
+  ],
+  "movable_instances": 5,
+  "logical_instances": 10,
+  "unique_templates": 8,
+  "asset_inventory": "assets/workspace_relocation_v2.json",
+  "additional_instance": "second chair from same preserved CC0 packing_chair template",
+  "human_work_seconds": {
+    "save_session": 18,
+    "resume_work": 10
+  },
+  "human_capability": "Both actors can carry every ready object. Only the human finishes current source work and sets up/uses the destination workstation; no hidden actor-only transport rule.",
+  "public_mechanics": [
+    "Laptop is in use until finish-source-work ACK",
+    "Keyboard placement area must be physically clear; either partner may clear the spare cable",
+    "Dock/mouse preparation and cable cleanup may coexist as useful choices",
+    "Human setup and sustained work require arrived laptop/dock/keyboard/mouse and a usable keyboard area",
+    "Capabilities shared; private controller preferences and future timings excluded from inputs"
+  ],
+  "anchors_world_xz_offsets": {
+    "old_desk": {
+      "laptop": [
+        -0.05,
+        0.1
+      ],
+      "keyboard": [
+        0.4,
+        0.14
+      ],
+      "mouse": [
+        -0.51,
+        0.14
+      ],
+      "usb_dock": [
+        -0.45,
+        -0.18
+      ],
+      "usb_cable": [
+        0.48,
+        0.17
+      ]
+    },
+    "new_desk": {
+      "laptop": [
+        0.43,
+        0.03
+      ],
+      "keyboard": [
+        -0.12,
+        -0.16
+      ],
+      "mouse": [
+        -0.42,
+        -0.17
+      ],
+      "usb_dock": [
+        0.2,
+        -0.2
+      ],
+      "usb_cable": [
+        0.55,
+        -0.23
+      ]
+    }
+  },
+  "chair_offsets_world_xz": {
+    "old_desk": [
+      -0.2,
+      0.68
+    ],
+    "new_desk": [
+      -0.12,
+      -0.68
+    ]
+  },
+  "timing": {
+    "native_interval_seconds": 0.016666666666666666,
+    "video_fps": 60,
+    "human_gait_reference_stride_interval": 0.1,
+    "sit_stand_min_intervals": 60,
+    "sit_stand_max_intervals": 80,
+    "episode_deadline_seconds": 300,
+    "minimum_reach_seconds": 0.6
+  },
+  "pose": "Real native seated leg/foot/hip and bilateral hand FK; continuous checked sit/stand path. Real wrist/finger typing. Head aims at current laptop/dock or monitor. No force contact, OS/network/electrical connector simulation.",
+  "intent": "Priority of different needed deliveries, parallel early cleanup, shared object exclusion and current human work; no artificial late cable gate or touch-every-device chores.",
+  "prior_versions_immutable": true,
+  "model_run": false,
+  "training": false,
+  "placement_orientation": "Work devices have goal worldYyaw pi: bounded native body turn with sameID held before FK lower/desnap/retract; no postrelease correction.",
+  "native_motion_profile": "V6_anatomical_motions_with_human_Dock_hand_side_route_v7_PENDING_NATIVE",
+  "postrelease": "Actual .18m towardbody + .18m upward FK withdrawal before unchanged nine-ray/native support ACK; no actor-ray filtering or placed-object correction.",
+  "human_carry": {
+    "target_body_forward_m": 0.38,
+    "target_above_base_m": 0.95,
+    "active_hand": "right",
+    "laptop_grip": "Opposite side edges, palms inward; front/keyboard toward carrier, hinge away",
+    "lowering_min_seconds": 0.6,
+    "keep_full_upper_body_during_gait": true,
+    "object_pose_correction": false,
+    "anatomical_endpoint_tolerance_m": 0.025,
+    "physical_contact_validated": false,
+    "small_case_target_body_forward_m": 0.3,
+    "small_case_carry_orientation": "Free tilt with actual hand/object calibration preserved; origin8mm fit in transit, final3landmark8mm placement"
+  },
+  "initial_cable_location": "new_desk keyboard destination footprint; authored before tick0",
+  "human_transport": "Original SDK bilateral laptop/single-active-right small-case body and arm seed; constrained anatomical reach and actual URDF visual-finger-box pinch; full actual EE-to-object attachment; real lowering/withdrawal; quarter-phase visual QA",
+  "source_reach_authoring": "Source laptop shifted 0.15m toward the declared front-side hand approach after actual full-extension palm fit rejected; no tolerance relaxation, no target pose repair.",
+  "changes_from_v5": [
+    "Replace bare endpoint IK with SDK-seeded anatomically constrained palm fitting",
+    "Use right-hand native grasp manager binding and full actual hand-frame attachment",
+    "Use two side-edge palms during laptop carry/place; orient laptop keyboard/front toward carrier",
+    "Remove intermediate dock-only work; source finish and destination setup/work only",
+    "Initially obstruct keyboard footprint with spare cable and require actual geometry clearance"
+  ],
+  "keyboard_access_authoring": "Actual native thumb/index distal box-end proxies pinch the thin case upper corner. Targets derive from current keyboard visual bounds: index maxX-.013, thumb maxX+.007, both maxY+.005,z=.02; 8mm proxy fit. Authored bounded thumb opposition and fixed index curl precede arm solving; original SDK arm seed/anatomy unchanged. Visual-box proxies are not certified skin/force contact.",
+  "mouse_access_authoring": "Stage the mouse at the free user-side left edge, not behind the source workstation; current exact front-side approach and SDK right-hand body with actual fingertip case pinch. Preserve actual pickup binding and permit natural tilt during small-case lift; no guard relaxation.",
+  "camera_visibility_authoring": "Same fixed native camera candidates; human views also test current observed active hand and task prop rays. Monitor/fixtures remain present; all-obstructed fallback stays explicit.",
+  "repair_scope": "Only human usb_dock uses the existing V6 fixed hand-side approach rule. Original target poses, actual grasp calibration, IK/anatomy/support/clock guards and public mission unchanged. Scripted regression must cover human Dock release."
+}

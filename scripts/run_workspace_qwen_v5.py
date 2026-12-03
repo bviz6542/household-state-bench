@@ -49,7 +49,7 @@ def seed_binding(plan, timeout=10.):
     return dict(path=str(path), sha256=sha(path), parent_pid=os.getppid(), native_pid=os.getpid())
 
 
-def world_type(variant='v5'):
+def world_type(variant='v5', reference=False):
     """Fixed opt-in binding; the historical V5 entry point stays V5."""
     if variant=='v5':
         from household_state_bench.workspace_qwen_v5 import QwenWorkspaceV5World
@@ -57,17 +57,26 @@ def world_type(variant='v5'):
     if variant=='v6':
         from household_state_bench.workspace_qwen_v6 import QwenWorkspaceV6World
         return QwenWorkspaceV6World
+    if variant=='v7':
+        if reference:
+            from household_state_bench.workspace_dock_route_v7 import DockRouteReferenceWorld
+            return DockRouteReferenceWorld
+        from household_state_bench.workspace_qwen_v7 import QwenWorkspaceV7World
+        return QwenWorkspaceV7World
     raise ValueError('Unknown explicit workspace variant')
 
 
 def validate_variant(plan,variant):
-    if variant not in ('v5','v6'):
+    if variant not in ('v5','v6','v7'):
         raise ValueError('Unknown explicit workspace variant')
     if variant=='v6'and(plan.get('runtime_version')!='workspace_interdependent_anatomical_v6'
             or plan['controls'].get('version')!='workspace_interdependent_anatomical_v6'):
         raise ValueError('Explicit V6 world/plan binding required')
+    if variant=='v7'and(plan.get('runtime_version')!='workspace_human_dock_route_v7'
+            or plan['controls'].get('version')!='workspace_human_dock_route_v7'):
+        raise ValueError('Explicit V7 world/plan binding required')
     if variant=='v5'and(plan.get('runtime_version','workspace_natural_carry_v5')!='workspace_natural_carry_v5'
-            or plan.get('controls',{}).get('version')=='workspace_interdependent_anatomical_v6'):
+            or plan.get('controls',{}).get('version')in('workspace_interdependent_anatomical_v6','workspace_human_dock_route_v7')):
         raise ValueError('V5 entry cannot execute a V6 plan')
 
 
@@ -122,7 +131,7 @@ def main(*,variant='v5'):
         raise ValueError('Operator-owned worker-exit record required')
     reservation = seed_binding(plan)
     sys.path.insert(0, str(repo/'src'))
-    if variant=='v6':
+    if variant in ('v6','v7'):
         # Same preserved native source paths used by the completed V6 reference.
         for relative in ('vendor/prototypes/family_travel_packing_v1/source',
                          'vendor/prototypes/dinner_preparation_v3/source'):
@@ -132,7 +141,10 @@ def main(*,variant='v5'):
     if set(installed) != set(API_PINS) or any(sha(installed[key]) != value for key,value in API_PINS.items()):
         raise ValueError('Pinned installed native controller sources differ')
     from household_state_bench.public_scene_qwen import PublicSceneQwenClient
-    World=world_type(variant)
+    reference = variant=='v7' and plan.get('model_calls_planned')==0
+    if reference and plan['model_endpoint']!='':
+        raise ValueError('Reference must not attach a model endpoint')
+    World=world_type(variant, reference=reference)
     world = World.__new__(World)
     outcome = dict(status='UNSCORED_RUNTIME_INTERRUPTION', pid=os.getpid(),
         parent_pid=os.getppid(), seed=plan['seed'], main_commit=plan['main_commit'],
@@ -143,8 +155,12 @@ def main(*,variant='v5'):
     try:
         world.__init__(repo, plan['runtime'], plan['output'], plan['seed'],
             plan.get('private_policy','prepare_first'), controls=plan['controls'])
-        world.robot_client = PublicSceneQwenClient(plan['model_endpoint'], world.out/'policy_transport', max_tokens=192)
+        if not reference:
+            world.robot_client = PublicSceneQwenClient(plan['model_endpoint'], world.out/'policy_transport', max_tokens=192)
         world.run()
+        if reference:
+            from household_state_bench.workspace_dock_route_v7 import require_human_dock_coverage
+            require_human_dock_coverage(world)
         outcome.update(status='TASK_COMPLETE' if world.runtime_terminal() else 'TASK_INCOMPLETE',
             success=world.runtime_terminal())
     except BaseException as failure:

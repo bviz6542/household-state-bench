@@ -1,0 +1,337 @@
+{
+  "status": "SAVED_NATIVE_VISIBILITY_AND_PROSPECTIVE_PRIVATE_CAMERA_AABB_AUDIT_ONLY",
+  "actual_failed_seed": 107040017,
+  "actual_failed_tick": 1366,
+  "original_main_commit": "b750b2ec40b418f087b06d0a5476e1cd9a4db037",
+  "original_native_output": "/home/users/junwoojung/household-state-bench/task_worktrees/main-latest-qwen-20261203-v11/outputs/hygiene_v2_main_full_reference_v7",
+  "selected_raw_sha256": {
+    "artifacts\\hfr7\\case\\garment_qa\\000000\\front_rgb.npy": "0ed15edb9033527ca76ad928b9313f90c0bd489519a3400c16c3364ed23b5ef6",
+    "artifacts\\hfr7\\case\\garment_qa\\000000\\front_object_ids.npy": "7120c6e83966ee2ffc13231074d19d3310cb6a0220280f6f08af5fb46cd602d4",
+    "artifacts\\hfr7\\case\\garment_qa\\000000\\oblique_rgb.npy": "34314428a99ae81dbc64cf2cdb4a6f5a3b7556c57638cb6507f7643152e964ac",
+    "artifacts\\hfr7\\case\\garment_qa\\000000\\oblique_object_ids.npy": "c3d890d7ecd6813713738133d6832b225a8519a75ff3564ade880efecde99efd",
+    "artifacts\\hfr7\\case\\garment_qa\\000001\\front_rgb.npy": "1ed54c492eb0764bd4769963f014bdb3a6b6bf4fdb090786b976b63c995923b5",
+    "artifacts\\hfr7\\case\\garment_qa\\000001\\front_object_ids.npy": "8d8e6957e8c1d3ce0567fbc50dbc5125cf5e8da5bb3872c38fd0399284e1cfd2",
+    "artifacts\\hfr7\\case\\garment_qa\\000001\\oblique_rgb.npy": "15ffd3098187e47bcf036947f7b1e959c814d3ef523af3d1c7b13b0b4c7f6b00",
+    "artifacts\\hfr7\\case\\garment_qa\\000001\\oblique_object_ids.npy": "e233739d35c1c9366d952aa9a6b62ab852b3519c6fde92cc6134c997a3084cdb",
+    "artifacts\\hfr7\\case\\garment_qa\\000000\\metadata.json": "9d26bb08a9fd39ecc04ab44a6fcc73d13863e4bcbc5865cb0d6aa46657233284",
+    "artifacts\\hfr7\\case\\garment_qa\\000001\\metadata.json": "24ba2cbdeec75786bfa016b5a5166f97b320192a31632c4b08c65e33966968fe",
+    "artifacts\\hfr7\\case\\actual_furniture.json": "361a6a941bfc8cfd08618cb504f97050bc748084f49fa1243b6370161b89aa83",
+    "artifacts\\hfr7\\case\\actual_fixtures.json": "e6861ee8963531c1a092e9b4dc5d6c7675f9a78938ff650e14ec9a99e0623bc2",
+    "artifacts\\hfr7\\case\\task_plan.json": "6d79e8d05bc8bbb40441737dfa17cad8c9e0c7d9591c10971604793928eeae2e"
+  },
+  "exact_pixel_criterion": "AfterID==partNativeID AND BeforeID!=partNativeID AND max(abs(afterRGB-beforeRGB))>2; require>=4 in at least one unchanged paired view per part.",
+  "before_garment_ID_counts_all_zero": true,
+  "after_new_changed_pixel_counts": {
+    "front": {
+      "torso": 1062,
+      "left_upper_arm": 0,
+      "right_upper_arm": 4,
+      "left_thigh": 28,
+      "right_thigh": 49,
+      "left_shin": 97,
+      "right_shin": 104
+    },
+    "oblique": {
+      "torso": 763,
+      "left_upper_arm": 0,
+      "right_upper_arm": 0,
+      "left_thigh": 1,
+      "right_thigh": 32,
+      "left_shin": 64,
+      "right_shin": 111
+    }
+  },
+  "actual_failure": "left_upper_arm native390 has0 visible changed pixels in both fixed views; right_upper_arm391 has4 only in front.",
+  "independent_geometry_projection_proof": {
+    "path": "install_logs\\hygiene_route_repair_v1\\h017_garment_geometry_projection_readonly_v1.json",
+    "sha256": "f9ff9adfb8abcf4b8b7ba76155943aa47ee2cf18f54d3b740ddbe6879eb6491a",
+    "left_sleeve_world_AABB": {
+      "min": [
+        -1.4906775716120064,
+        1.1920077740345127,
+        2.17535404080388
+      ],
+      "max": [
+        -1.3154837250891944,
+        1.440131675609956,
+        2.3551992394410846
+      ]
+    }
+  },
+  "binding_and_frustum_limit": "All seven stored native matrices match bone_world times bone_from_visual to<=2.55e-7 and actual mesh vertices are in both view frusta. These do not prove shell outside full skinned avatar.",
+  "source_static_census": {
+    "path": "artifacts\\hgd4\\case\\native_scene_identity.json",
+    "sha256": "9c31e2379cc24cced8a03de00e8fac8d4ddcb800a24256882c2fb65da3666384",
+    "scope": "Prior closed HGD4 same base9502 scene; not a current H017 full-scene raycast or exact replay."
+  },
+  "rejected_CPU_mirror": {
+    "eye_world_m": [
+      0.011049962043762296,
+      1.427588552236557,
+      3.8346298217773436
+    ],
+    "eye_inside_prior_static_native_id": 207,
+    "target_segment_intersects_prior_static_native_id": 189,
+    "native_executed": false
+  },
+  "one_fixed_interior_derivation": {
+    "formula": "eyeX=priorActualCurtain189.min_world[0]-0.10m; retain all other camera values",
+    "prior_static_curtain_189": {
+      "kind": "RIGID_ROOT",
+      "native_id": 189,
+      "actual_handle": "04ed449bae4986d2fcf17340168a9bdfeeac5084_:0008",
+      "motion_type": "MotionType.STATIC",
+      "min_world": [
+        -0.43825507164001465,
+        0.0015000104904174805,
+        3.330850124359131
+      ],
+      "max_world": [
+        -0.053224727511405945,
+        2.6553802490234375,
+        4.491489410400391
+      ],
+      "raw_local_cumulative_min": [
+        -0.5803197622299194,
+        -1.3269401788711548,
+        -0.19251509010791779
+      ],
+      "raw_local_cumulative_max": [
+        0.5803197622299194,
+        1.3269401788711548,
+        0.19251509010791779
+      ],
+      "visual_bounds_degenerate": false,
+      "world_transform_rows": [
+        [
+          1.7881393432617188e-07,
+          0.0,
+          -0.9999999403953552,
+          -0.2457399070262909
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.3284401893615723
+        ],
+        [
+          0.9999999403953552,
+          0.0,
+          1.7881393432617188e-07,
+          3.9111697673797607
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds_scope": "CURRENT_SCENE_NODE_CUMULATIVE_VISUAL_EIGHT_CORNERS_NOT_COLLIDER",
+      "bounds_available": true
+    },
+    "prior_static_frame_207": {
+      "kind": "RIGID_ROOT",
+      "native_id": 207,
+      "actual_handle": "220-29_:0002",
+      "motion_type": "MotionType.STATIC",
+      "min_world": [
+        -0.018200170248746872,
+        0.01999962329864502,
+        3.5470104217529297
+      ],
+      "max_world": [
+        0.06180017814040184,
+        2.659999370574951,
+        5.627009391784668
+      ],
+      "raw_local_cumulative_min": [
+        -1.0399997234344482,
+        -1.3199999332427979,
+        -0.03999999538064003
+      ],
+      "raw_local_cumulative_max": [
+        1.0399997234344482,
+        1.3199999332427979,
+        0.03999999538064003
+      ],
+      "visual_bounds_degenerate": false,
+      "world_transform_rows": [
+        [
+          1.7881393432617188e-07,
+          0.0,
+          0.9999998211860657,
+          0.021800003945827484
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.3399995565414429
+        ],
+        [
+          -0.9999998211860657,
+          0.0,
+          1.7881393432617188e-07,
+          4.587009906768799
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds_scope": "CURRENT_SCENE_NODE_CUMULATIVE_VISUAL_EIGHT_CORNERS_NOT_COLLIDER",
+      "bounds_available": true
+    },
+    "new_eye_world_m": [
+      -0.5382550716400146,
+      1.427588552236557,
+      3.8346298217773436
+    ],
+    "checked_prior_static_AABBs": 231,
+    "checked_current_furniture_AABBs": 5,
+    "checked_current_fixture_AABBs": 8,
+    "eye_inside_available_environment_AABBs": [],
+    "left_sleeve_surface_AABB_segment_checks": [
+      {
+        "name": "corner0",
+        "world_m": [
+          -1.4906775716120064,
+          1.1920077740345127,
+          2.17535404080388
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "corner1",
+        "world_m": [
+          -1.4906775716120064,
+          1.1920077740345127,
+          2.3551992394410846
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "corner2",
+        "world_m": [
+          -1.4906775716120064,
+          1.440131675609956,
+          2.17535404080388
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "corner3",
+        "world_m": [
+          -1.4906775716120064,
+          1.440131675609956,
+          2.3551992394410846
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "corner4",
+        "world_m": [
+          -1.3154837250891944,
+          1.1920077740345127,
+          2.17535404080388
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "corner5",
+        "world_m": [
+          -1.3154837250891944,
+          1.1920077740345127,
+          2.3551992394410846
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "corner6",
+        "world_m": [
+          -1.3154837250891944,
+          1.440131675609956,
+          2.17535404080388
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "corner7",
+        "world_m": [
+          -1.3154837250891944,
+          1.440131675609956,
+          2.3551992394410846
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "face_0_min",
+        "world_m": [
+          -1.4906775716120064,
+          1.3160697248222344,
+          2.265276640122482
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "face_0_max",
+        "world_m": [
+          -1.3154837250891944,
+          1.3160697248222344,
+          2.265276640122482
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "face_1_min",
+        "world_m": [
+          -1.4030806483506004,
+          1.1920077740345127,
+          2.265276640122482
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "face_1_max",
+        "world_m": [
+          -1.4030806483506004,
+          1.440131675609956,
+          2.265276640122482
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "face_2_min",
+        "world_m": [
+          -1.4030806483506004,
+          1.3160697248222344,
+          2.17535404080388
+        ],
+        "environment_AABB_hits": []
+      },
+      {
+        "name": "face_2_max",
+        "world_m": [
+          -1.4030806483506004,
+          1.3160697248222344,
+          2.3551992394410846
+        ],
+        "environment_AABB_hits": []
+      }
+    ]
+  },
+  "limits": [
+    "This is one explicit boundary-based authoring declaration after rejecting the CPU mirror, not a height/pose/seed search.",
+    "Static AABBs are coarse prior/current visual bounds. No current native rays, stage triangle clearance, skinned-avatar depth or burial test was performed.",
+    "The current body/torso can still occlude the sleeve, or the sleeve may be buried inside the skinned avatar. No native visibility/pass or convincing full-pajama quality is inferred.",
+    "If the one complementary private view also fails, preserve it and require surface-backed asset investigation rather than camera/threshold success search."
+  ],
+  "new_Env": 0,
+  "new_model_calls": 0,
+  "new_native_rays": 0,
+  "source_geometry_or_threshold_changed": false
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "scenario_id": "after_work_hygiene_v2",
+  "kind": "PRIVATE_GARMENT_QA_COMPLEMENTARY_VIEW_AUTHORING_V2",
+  "status": "PROSPECTIVE_NATIVE_RENDER_RECHECK_PENDING",
+  "viewer_QA_only_not_model_input": true,
+  "changed_camera_path": "/garment_qa_cameras/oblique/eye/0",
+  "prior_garment_qa_cameras": {
+    "front": {
+      "eye": [
+        -1.5889500379562378,
+        1.427588552236557,
+        4.434629821777344
+      ],
+      "target": [
+        -1.5889500379562378,
+        1.077588552236557,
+        2.4346298217773437
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "resolution_hw": [
+        512,
+        512
+      ],
+      "hfov_degrees": 90
+    },
+    "oblique": {
+      "eye": [
+        -3.188950037956238,
+        1.427588552236557,
+        3.8346298217773436
+      ],
+      "target": [
+        -1.5889500379562378,
+        1.077588552236557,
+        2.4346298217773437
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "resolution_hw": [
+        512,
+        512
+      ],
+      "hfov_degrees": 90
+    }
+  },
+  "garment_qa_cameras": {
+    "front": {
+      "eye": [
+        -1.5889500379562378,
+        1.427588552236557,
+        4.434629821777344
+      ],
+      "target": [
+        -1.5889500379562378,
+        1.077588552236557,
+        2.4346298217773437
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "resolution_hw": [
+        512,
+        512
+      ],
+      "hfov_degrees": 90
+    },
+    "oblique": {
+      "eye": [
+        -0.5382550716400146,
+        1.427588552236557,
+        3.8346298217773436
+      ],
+      "target": [
+        -1.5889500379562378,
+        1.077588552236557,
+        2.4346298217773437
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "resolution_hw": [
+        512,
+        512
+      ],
+      "hfov_degrees": 90
+    }
+  },
+  "derivation": {
+    "formula": "native189.min_world[0]-fixed0.10m room-interior clearance",
+    "measured_min_x_m": -0.43825507164001465,
+    "fixed_interior_clearance_m": 0.1,
+    "source_scene_identity_sha256": "9c31e2379cc24cced8a03de00e8fac8d4ddcb800a24256882c2fb65da3666384",
+    "reason": "Both failed QA views are on the same X side of the actual left sleeve. Exact mirror is inside known window/frame geometry, so one declared interior boundary clamp is used.",
+    "evidence_path": "docs/evidence/hygiene_private_garment_qa_v2/actual_failed_visibility_and_camera_geometry_v1.json",
+    "evidence_sha256": "e257d2cecf8dda96e47ba4c8d5b66e9fbe5c61bd015a4ba49a4a4efa56f69b8e"
+  },
+  "unchanged": [
+    "front QA camera; oblique eyeY/eyeZ/target/up/resolution512x512/hfov90",
+    "Exactly two private QA views and the original minimum4 new changed object-ID/RGB pixels per part in their union",
+    "All seven garment meshes/scales/source markers/bone bindings/body/poses and avatar",
+    "All physical task objects/goals/timings/native guards and model bird/human/robot cameras/input protocol"
+  ],
+  "native_visibility_verified": false,
+  "full_skin_radial_clearance_verified": false,
+  "model_evaluated": false
+}

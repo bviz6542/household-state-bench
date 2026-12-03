@@ -13,6 +13,9 @@ SOURCE=Path(__file__).parents[1]/'src/household_state_bench/native_dinner_refere
 def runner_functions(names,context):
     tree=ast.parse(SOURCE.read_text(encoding='utf-8'))
     execute=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='_execute')
+    names=set(names)
+    if names.intersection({'start_native','pickup','advance'}):
+        names.add('verify_v10_cleanup_source')  # Actual dependency, not a no-op stand-in.
     nodes=[n for n in execute.body if isinstance(n,ast.FunctionDef)and n.name in names]
     if len(nodes)!=len(names):raise AssertionError('Runner transport closure missing')
     nonlocal_names=sorted({name for node in nodes for item in ast.walk(node)if isinstance(item,ast.Nonlocal)for name in item.names})
@@ -75,6 +78,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
         gm=SimpleNamespace(is_grasped=False,snap_to_obj=lambda *a,**k:self.fail('Premature native snap'))
         obj=SimpleNamespace(object_id=5,translation=Position([1.,1.,2.]),rotation=SimpleNamespace(vector=(0,0,0),scalar=1))
         context=runner_functions({'natural_human_transport','pickup'},dict(
+            cleanup_v10=False,
             args=SimpleNamespace(human_motion_profile='natural_v9'),objects={'plate_1':obj},actual={'plate_1':'dining_table'},
             sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(grasp_mgr=gm)}),
             mn=SimpleNamespace(Quaternion=lambda *a:'original_rotation'),
@@ -83,6 +87,17 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
         context['pickup'](1,job)
         self.assertEqual(job['phase'],'human_face_pick');self.assertEqual(job['human_pick_target'],[1.,1.,2.])
         self.assertFalse(gm.is_grasped)
+
+    def test_legacy_transport_fixture_uses_actual_disabled_V10_guard_dependency(self):
+        context=runner_functions({'pickup'},dict(cleanup_v10=False))
+        guard=context['verify_v10_cleanup_source']
+        self.assertEqual(guard.__code__.co_filename,str(SOURCE))
+        self.assertIn('verify_cleanup_pickup',guard.__code__.co_names)
+        # Even an actual cleanup tool returns on the real disabled branch before
+        # touching absent workflow/world dependencies; legacy tests do not stub
+        # away the new guard in production or enable its profile accidentally.
+        self.assertIsNone(guard({'object_id':'cutting_board'}))
+        self.assertFalse(context['cleanup_v10'])
 
     def test_natural_profile_does_not_enable_robot_or_legacy_path(self):
         context=runner_functions({'natural_human_transport'},dict(args=SimpleNamespace(human_motion_profile='natural_v9')))
@@ -195,6 +210,7 @@ class NaturalTransportIntegrationTests(unittest.TestCase):
         old_pose=SimpleNamespace(restore=Mock());env=object()
         context=runner_functions({'natural_human_transport','update_transport_hold','begin_upright_carry',
             'carry_after_native_pickup','start_native','advance'},dict(
+            cleanup_v10=False,
             __package__='household_state_bench',__name__='household_state_bench.native_recovery_closure_test',
             args=SimpleNamespace(human_motion_profile=profile),env=env,objects={'plate_1':obj},jobs={},pose=old_pose,
             sim=SimpleNamespace(agents_mgr={1:SimpleNamespace(articulated_agent=agent,grasp_mgr=gm),

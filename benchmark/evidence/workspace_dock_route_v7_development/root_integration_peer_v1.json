@@ -1,0 +1,83 @@
+{
+  "status": "PASS_ROOT_READ_ONLY_WORKSPACE_V7_INTEGRATION_PEER_NATIVE_PENDING",
+  "reviewer": "/root/h3_integration_peer",
+  "author_commit": "5dde93810821251f4b67791dc1b51d48eaa30ca1",
+  "base_and_target_main": "615c3079c1ae017cb550b426378790cd090dca78",
+  "changes": "13 additions and opt-in V7 routing in existing worker; all existing Workspace physical modules unchanged",
+  "changed_files": [
+    "A\tbenchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v1.json",
+    "A\tbenchmark/evidence/workspace_dock_route_v7_development/saved_failure_geometry_v1.json",
+    "A\tbenchmark/scenarios/workspace_relocation_v7/checklist.json",
+    "A\tbenchmark/scenarios/workspace_relocation_v7/definition.json",
+    "A\tbenchmark/scenarios/workspace_relocation_v7/inference_protocol.json",
+    "A\tdocs/workspace_dock_route_v7.md",
+    "M\tscripts/run_workspace_qwen_v5.py",
+    "A\tscripts/run_workspace_qwen_v7.py",
+    "A\tsrc/household_state_bench/data/scenarios/workspace_relocation_v7/checklist.json",
+    "A\tsrc/household_state_bench/data/scenarios/workspace_relocation_v7/definition.json",
+    "A\tsrc/household_state_bench/data/scenarios/workspace_relocation_v7/inference_protocol.json",
+    "A\tsrc/household_state_bench/workspace_dock_route_v7.py",
+    "A\tsrc/household_state_bench/workspace_qwen_v7.py",
+    "A\ttests/test_workspace_dock_route_v7.py"
+  ],
+  "all14_git_blob_sha256": {
+    "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v1.json": "c8cd49b4435f9a8a04edf4767ef017506ac5c7d51e15f1d18433b999025ecb3f",
+    "benchmark/evidence/workspace_dock_route_v7_development/saved_failure_geometry_v1.json": "f3e76b2c27975aa03083a5e83d63a6a9cb5852fe33b2d8715b256fcf64a06e28",
+    "benchmark/scenarios/workspace_relocation_v7/checklist.json": "96e4254422379ba40e10b6961a625e8dd50eae6245e88c50a9adba213c756467",
+    "benchmark/scenarios/workspace_relocation_v7/definition.json": "51fc0d531dca9be3c3e51546e7c65f8a17d16a758dfbcc9f15bb2d594d182516",
+    "benchmark/scenarios/workspace_relocation_v7/inference_protocol.json": "182f99d8ee4c6491b0ff1d043f58cb23610982a78aa6b65a4fe391236c454859",
+    "docs/workspace_dock_route_v7.md": "98653136c34d44288749d5e8d1282ef3ecdf1e8bc6da474d28615bc4a8208b46",
+    "scripts/run_workspace_qwen_v5.py": "463bee97e1039381beb8daaf10e3614179c9db062b7d01624f4bf2fc0e1231e0",
+    "scripts/run_workspace_qwen_v7.py": "2424d8c70c5375b88160f84421706e9fe27dc72b4a06524397e258a19f9cd38b",
+    "src/household_state_bench/data/scenarios/workspace_relocation_v7/checklist.json": "96e4254422379ba40e10b6961a625e8dd50eae6245e88c50a9adba213c756467",
+    "src/household_state_bench/data/scenarios/workspace_relocation_v7/definition.json": "51fc0d531dca9be3c3e51546e7c65f8a17d16a758dfbcc9f15bb2d594d182516",
+    "src/household_state_bench/data/scenarios/workspace_relocation_v7/inference_protocol.json": "182f99d8ee4c6491b0ff1d043f58cb23610982a78aa6b65a4fe391236c454859",
+    "src/household_state_bench/workspace_dock_route_v7.py": "54b27fd22a0aa703c1e9cda407132a659793f4395aa49bf656ef5437cb456ef0",
+    "src/household_state_bench/workspace_qwen_v7.py": "dd408fa3cfad6f2c175a953395edf538a588de7239e48d93f24910adf6478b38",
+    "tests/test_workspace_dock_route_v7.py": "d92b442a8d3f0f11c380a8604742a63b851064ef1f81a814d01369d79ccf231b"
+  },
+  "author_source_sha256": {
+    "src/household_state_bench/workspace_dock_route_v7.py": "54b27fd22a0aa703c1e9cda407132a659793f4395aa49bf656ef5437cb456ef0",
+    "src/household_state_bench/workspace_qwen_v7.py": "dd408fa3cfad6f2c175a953395edf538a588de7239e48d93f24910adf6478b38",
+    "scripts/run_workspace_qwen_v7.py": "2424d8c70c5375b88160f84421706e9fe27dc72b4a06524397e258a19f9cd38b",
+    "scripts/run_workspace_qwen_v5.py": "463bee97e1039381beb8daaf10e3614179c9db062b7d01624f4bf2fc0e1231e0",
+    "tests/test_workspace_dock_route_v7.py": "d92b442a8d3f0f11c380a8604742a63b851064ef1f81a814d01369d79ccf231b"
+  },
+  "retained_workspace_source_modules": 43,
+  "checks": [
+    "Only human usb_dock approach uses same existing V6 hand-side fixed .685m/.625m/.18m rule, before-job claim and live held job both detected; actual navmesh snap<=.04m and path existence required, no alternate pose/height/radius search",
+    "Qwen and reference route through same DockRouteWorkspaceWorld; inherited anatomy/8mm palm-landmark fit/25mm hand/foot/body/path/current-ID/support/goal gates remain unchanged",
+    "Original complete6command publicprompt/image_order/objects/1sWAIT matchV6; human/privatepolicy/GT not added to modelinputs; originalQwen greedy192/client remains inherited",
+    "Reference controller priority is a private preference, not a capability restriction; actual human Dock successful release AND whole currentterminal required before reference outcome can be TASK_COMPLETE",
+    "Worker explicitv7 runtime+controls variant, reference noendpoint/no client; oldv5/v6 remain oldclasses and oldconditions; errors remainUNSCORED and cleanup retainsnativeownedexit",
+    "Legacy V6 partial116600000 andsavedfailuregeometry preserved; newroute existence is not reach/native/visual success",
+    "Author/package scenario triple byte-identical; ultimate/subgoals/currentterminal/capability/anchors/chairs/timing/humancarry unchanged"
+  ],
+  "blocking_findings": [],
+  "nonblocking_limits": [
+    "Priority does not itself prove or force humanLaptop/Dock allocation; only actualhumanDockrelease pluswholeterminal is the mandatory measuredcoverage guard. Do not label broader allocation coverage until actual ACKs exist",
+    "Native route, hand fit, completevideo, visual QA and source-pinned original27B remain pending; CPU fixed-body bound is not task impossibility or causal success proof"
+  ],
+  "version_pin_coordination": {
+    "H3_plan_path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\h3cpu1\\snapshot\\control\\worker_plan.json",
+    "H3_source_pins": 479,
+    "H3_changed_path_overlap": [],
+    "Exercise_plan_path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exgpu2ref1\\control\\worker_plan.json",
+    "Exercise_source_pins": 580,
+    "Exercise_changed_path_overlap": [
+      "scripts/run_workspace_qwen_v5.py"
+    ],
+    "requirement": "Keep all live/qualified R615 immutable. New Workspace main changes scripts/run_workspace_qwen_v5.py in Exercise580sourceclosure, so future Exercise plans on newmain cannot silently reuse615exactsource reference; coordinate start/versioning or separately qualify, with no guard exception. H3 closure479 has no WS path overlap but any exactmain gate remains in force."
+  },
+  "validation_attribution": {
+    "author_new_tests": 6,
+    "author_focused_workspace_tests": 163,
+    "author_Python39_AST": 5,
+    "this_review_test_Native_model_SSH_query_execution": 0,
+    "source_edits": 0,
+    "commits": 0,
+    "tests_not_repeated": true
+  },
+  "next": "Root integration/sourcepin scheduling and one combinednewtree validation; owner fresh main-only reference/visual qualification then original27B, no live source mutation",
+  "unix": 1796328604.4173357
+}

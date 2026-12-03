@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "scenario_id": "home_exercise_v2",
-  "status": "RETARGET_V6_WIRED_MOTOR_CONTINUATION_V7_NATIVE_BAR_RETURN_OBSERVED_FULL_SESSION_PENDING",
+  "status": "RETARGET_V6_WIRED_BAR_V7_RETAINED_HELD_PLACEMENT_V9_CPU_VALIDATED_FULL_NATIVE_PENDING",
   "motion_module": "src/household_state_bench/exercise_session_motion_v6.py",
   "exercises": [
     {
@@ -60,27 +60,26 @@
   "completed_new_motion_validation": 0,
   "active_native_retarget_class": "NativeSessionRetargetV6",
   "native_worker": "scripts/run_exercise_session_native_v5.py",
-  "transport_module": "src/household_state_bench/exercise_session_bar_continuation_v7.py",
+  "transport_module": "src/household_state_bench/exercise_session_held_placement_v9.py",
   "historical_isolated_native_motion_attempts": 5,
   "latest_coordinated_reference": {
-    "main": "5d9f9d6c5a42ac5662bf8f568601f521dfb03962",
-    "seed": 107350003,
-    "native_ticks": 647,
-    "native_seconds": 64.69599999999924,
+    "main": "dd9c6309b874b158af5730837270e66416d6d492",
+    "seed": 107350004,
+    "native_ticks": 823,
+    "native_seconds": 82.2959999999995,
     "model_calls": 0,
-    "status": "UNSCORED_RUNTIME_INTERRUPTION_DECLARED_HAND_TOWEL_APPROACH_OFF_NAVMESH",
+    "status": "UNSCORED_RUNTIME_INTERRUPTION_REGULAR_TOWEL_PLACEMENT_ORIENTATION_FIT",
     "full_session_complete": false,
+    "completed_human_exercises": [
+      "ArmCurl",
+      "DeadliftSet",
+      "YogaSequence"
+    ],
+    "active_human_exercise": "GobletSquat",
     "original_deadlift_source_samples_passed": 169,
-    "original_deadlift_source_indices": "0..504 step3",
-    "bar_return": {
-      "tick": 646,
-      "same_native_id": 372,
-      "released": true,
-      "support_id": 378,
-      "accepted_support_rays": 9,
-      "position_FK_error_m": 6.032743840478361e-06,
-      "rotation_FK_error_frob": 9.250393153221605e-06
-    },
+    "native_bar_return_passed": true,
+    "native_towel_approach_and_grasp_passed": true,
+    "towel_placement_passed": false,
     "remaining_motion_and_cleanup_not_qualified": true
   }
 }

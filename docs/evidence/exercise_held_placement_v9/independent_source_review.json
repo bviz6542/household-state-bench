@@ -1,0 +1,65 @@
+{
+  "status": "INDEPENDENT_V9_SOURCE_TEN_CPU_TESTS_PASS_NATIVE_PENDING",
+  "time": 1796297051.045773,
+  "source_sha256": "ba4a8772a77a8b9a7242b89e7f751b5880c31dabe22f453b74cc9b06cb2c6cbf",
+  "test_sha256": "3204853f1384be737dedd523ca5644deecedddd45721d4ddce571fd24b4fe9d8",
+  "focused_tests": {
+    "count": 10,
+    "result": "PASS",
+    "exit_code": 0,
+    "seconds": 0.141,
+    "negative_boundaries": [
+      "stale/wrong held ID",
+      "foreign attachment manager/object ID",
+      "measured held guard fails before FK trials",
+      "invalid current joints without clamping",
+      "unreachable goal restores original arm and keeps original gates",
+      "mutatedK rejected not repaired",
+      "precisebar and unrelatedphase delegates unchanged"
+    ]
+  },
+  "algorithm": {
+    "original_regular_oriented_80DLS_loop_AST_identical": true,
+    "original_regular_final_acceptance_AST_identical": true,
+    "finally_first_arm_restore_AST_identical": true,
+    "additional_prepost_checks": "Native manager identity/native object ID/attachment manager and ID/check_held; originalK finite/unchanged; no repair",
+    "current_single_seed_only": true,
+    "canonical_target6DOF_same": true,
+    "regular_position_gate_m": 0.075,
+    "regular_rotation_gate_frobenius": 0.014,
+    "internal_gates": {
+      "position_m": 0.005,
+      "rotation_frobenius": 0.007
+    },
+    "same_ref_Qwen_implementation": true,
+    "precise_V7_delegated": true,
+    "no_object_type_specific_branch": true
+  },
+  "actual823_source_only_link": {
+    "exact_newmodule_source_hash": true,
+    "exact_raw_target_rotation_current_seed": true,
+    "actual_native375_K_and_body_equation_checked_before_after": true,
+    "fake_held_guard_scope_not_installed_native_manager": true,
+    "current_result_position_m": 0.0008857162796890545,
+    "current_result_rotation_frobenius": 0.006395631427352337,
+    "native_current_seed_release_success_not_claimed": true,
+    "old_midpoint_failure_reproduction_matches_actual_within1e6": true,
+    "old_comparison_and_newmodule_results_equal": true,
+    "author_solver_not_reexecuted_by_reviewer": true
+  },
+  "actionable_findings": [],
+  "wiring_metadata": "Root-owned worker/metadata not yet present at receipt time; supplementary source review required when ready.",
+  "remaining": "Actual integrated-main Native3.9 preflight, whole current reference with all retained contact/support/collision/current terminal/owned exit/uncut movie then stock27B. No source-only arithmetic certifies full release or task.",
+  "files": {
+    "src\\household_state_bench\\exercise_session_held_placement_v9.py": "ba4a8772a77a8b9a7242b89e7f751b5880c31dabe22f453b74cc9b06cb2c6cbf",
+    "tests\\test_exercise_session_held_placement_v9.py": "3204853f1384be737dedd523ca5644deecedddd45721d4ddce571fd24b4fe9d8",
+    "build\\exercise-placement-v9\\actual_v9_module_cpu\\report.json": "b423e2a809612654a7c40331033b56a1621505f614e26e289ccc9abd4fc4d02f",
+    "build\\exercise-placement-v9\\actual_v9_module_cpu\\robot_target_measurements.jsonl": "4119a6e886d71cf5affdfd2dc364819753da16404f64b2aeec153869e3cf52d3",
+    "build\\exercise-placement-v9\\actual_target_823_seed_comparison_cpu\\report.json": "db299af5cc1040f137a8e54e48dbb02b43ed45c7a07da05ab82682416a72a004",
+    "build\\exercise-placement-v9\\probe_actual_target_seed_comparison_cpu_v1.py": "454a592e40405098682dd15618046711b73ad4f2eb861a696f2df71df6aa4e46",
+    "build\\exercise-placement-v9\\probe_actual_v9_module_cpu_v1.py": "c535eb4e98b801e8cd64de35c7baa6d60acb02318ea7608a24094a962a81b0e4",
+    "build\\exercise-placement-v9\\author_readiness_v1.json": "320849fb552d272ff765a00f0010e7aee4bcb924e73361937cc13bee4daa2818",
+    "build\\exercise-placement-v9\\actual823_failure_independent_diagnosis_v1.json": "b4c9541f809579d7003a396e51326fcb36e031e044099297c15c1eca0487a965"
+  },
+  "reviewer_Env_native_GPU_model_SSH_runs": 0
+}

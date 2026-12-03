@@ -1,0 +1,29 @@
+{
+  "status": "SOURCE_ONLY_ACTUAL823_CURRENT_V9_PASS_NATIVE_PENDING",
+  "scope": "Actual source823goal/base/currentarm/limits plus actual measured375K and lastheldbody. Exact V9 source runs on installed-URDF NumPy FK. Fake check_held verifies unchanged measuredK/ID/body equation before/after restoration; does not rerun installed native manager/graph/contact checks.",
+  "source_sha256": "ba4a8772a77a8b9a7242b89e7f751b5880c31dabe22f453b74cc9b06cb2c6cbf",
+  "raw_inputs": {
+    "robot_target_measurements.jsonl": "8ee176e8558cc0001be91d16e56d609d79744480c3e9cf0ec1ae12a5b248bf66",
+    "attachment_held_measurements.jsonl": "84c3745488f17bca4ae9558548c68066ba19124a7c6fb5332cd980e1de2b54bf"
+  },
+  "target_exactly_preserved": true,
+  "actual_current_seed_exactly_preserved": true,
+  "original_arm_restored": true,
+  "measured_K_checks": [
+    {
+      "measured_K_unchanged": true,
+      "source_FK_body_residual_max": 2.434872765633145e-07
+    },
+    {
+      "measured_K_unchanged": true,
+      "source_FK_body_residual_max": 2.434872765633145e-07
+    }
+  ],
+  "position_error_m": 0.0008857162796890545,
+  "rotation_error_frob": 0.006395631427352337,
+  "regular_gates_unchanged": {
+    "position_m": 0.075,
+    "rotation_frob": 0.014
+  },
+  "native_model_Env_runs": 0
+}

@@ -3,6 +3,7 @@ import copy
 import hashlib
 import itertools
 import json
+import math
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -12,7 +13,7 @@ from household_state_bench.geometry_inspection import identity,multiply,trs_matr
 from household_state_bench.native_mesh_frames import native_rows,rigid_inverse
 from household_state_bench.hygiene_provisional_layout import source_pose
 from household_state_bench.hygiene_v2_garment_binding import (
-    ASSET_IDS,GarmentBindingBlocked,fixed_segment_source_pose,prepare_native_garment)
+    ASSET_IDS,GarmentBindingBlocked,fixed_segment_source_pose,prepare_native_garment,initial_stature_evidence)
 from household_state_bench.hygiene_v2_motions import GARMENT_PARTS,NativeGarmentRepresentation
 from household_state_bench.hygiene_v2_assets import definitions,read_glb_geometry
 from household_state_bench.hygiene_assets import glb
@@ -144,6 +145,35 @@ class GarmentBindingBoundaryTests(unittest.TestCase):
         w,c,spawned,unused,native=fixture();prepared=prepare_native_garment(w,c)
         w.actor=lambda uid:SimpleNamespace(sim_obj=SimpleNamespace(object_id=999))
         with self.assertRaisesRegex(GarmentBindingBlocked,'avatar identity changed'):prepared.readback_provider()
+
+    def test_rejected_initial_lean_preserves_actual_bone_fk_and_fixed_limits_before_raise(self):
+        w,c,spawned,saved,native=fixture()
+        original=native.get_link_scene_node
+        names={native.get_link_name(i):i for i in native.get_link_ids()}
+        def leaning(index):
+            if index==names['head']:
+                return SimpleNamespace(absolute_transformation=lambda:columns(trs_matrix([.25,1.7,0.])))
+            return original(index)
+        native.get_link_scene_node=leaning
+        with self.assertRaisesRegex(GarmentBindingBlocked,'not declared upright'):prepare_native_garment(w,c)
+        rows=[r for name,r in saved if name=='garment_binding_stature_preflight.json']
+        self.assertEqual(len(rows),1);row=rows[0]
+        self.assertEqual(row['stature_top']['world_m'],[.25,1.7,0.])
+        self.assertGreater(row['measured_lean_ratio'],.1)
+        self.assertEqual(row['declared_maximum_lean_ratio'],.1)
+        self.assertFalse(row['avatar_pose_changed_by_garment_binding']);self.assertFalse(spawned)
+
+    def test_new_initial_bind_criterion_accepts_natural_neutral_but_not_lying_sitting_or_excess_lean(self):
+        spec=json.loads((ROOT/'benchmark/scenarios/after_work_hygiene_v2/garment_authoring_v2.json').read_text(encoding='utf-8'))
+        bounds=spec['upright_reference'];self.assertAlmostEqual(bounds['maximum_lean_ratio'],math.tan(math.radians(10)),places=15)
+        natural=initial_stature_evidence([.0523610115,1.3809955269,-.1758284569],[0.,0.,0.],bounds)
+        self.assertTrue(natural['within_declared_vertical_span']);self.assertTrue(natural['within_declared_initial_lean'])
+        old=initial_stature_evidence([.0523610115,1.3809955269,-.1758284569],[0.,0.,0.],dict(bounds,maximum_lean_ratio=.1))
+        self.assertFalse(old['within_declared_initial_lean'])
+        for name,point in [('lying',[1.38,.1,0.]),('sitting',[0.,.8,0.]),('too_tall',[0.,2.1,0.])]:
+            with self.subTest(posture=name):self.assertFalse(initial_stature_evidence(point,[0.,0.,0.],bounds)['within_declared_vertical_span'])
+        self.assertFalse(initial_stature_evidence([.5,1.38,0.],[0.,0.,0.],bounds)['within_declared_initial_lean'])
+        self.assertEqual(natural['scope'],'INITIAL_GARMENT_BIND_ONLY_NOT_CARE_BED_FLOOR_OR_REACH_VALIDATION')
 
 
 if __name__=='__main__':unittest.main()

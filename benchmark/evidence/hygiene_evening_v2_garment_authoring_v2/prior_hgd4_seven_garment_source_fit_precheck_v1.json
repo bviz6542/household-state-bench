@@ -1,0 +1,584 @@
+{
+  "status": "SAVED_NATIVE_FK_AND_FIXED_SOURCE_MARKER_ARITHMETIC_NOT_NEW_NATIVE_FIT",
+  "source_native_FK": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hgd4\\case\\native_scene_identity.json",
+    "sha256": "9c31e2379cc24cced8a03de00e8fac8d4ddcb800a24256882c2fb65da3666384"
+  },
+  "old_binding_config": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\hyfm1\\reviewed_authoring\\garment_binding.authoring_candidate.json",
+    "sha256": "5621ca4c212ca02bba1d7ecc94c61ef905ccdc470550e28cfdd1d4454d747430"
+  },
+  "actual_inventory": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\hygiene-main-qwen-v3\\assets\\after_work_hygiene_v2.json",
+    "sha256": "d311364ef4033ff6f56c9837bf6eb042976a167429c874d14ebf18fe5dffceb1"
+  },
+  "parts": [
+    {
+      "part": "torso",
+      "source_length_m": 0.46,
+      "actual_saved_bone_span_m": 0.5213971404675714,
+      "coverage_ratio": 0.8822449612736417,
+      "fixed_limits": {
+        "coverage_fraction_range": [
+          0.75,
+          1.05
+        ],
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015
+      },
+      "source_markers": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\hygiene-main-qwen-v3\\assets\\payloads\\after_work_hygiene_v2\\night_clothes_torso_overlay\\source_markers.json",
+        "sha256": "7bd09a526ae7bcb16cbf88a587ed6669f70591278d3b3195b1f8545ff8bcac20"
+      },
+      "proximal_world_m": [
+        -10.516064643859863,
+        0.9906880557537079,
+        -8.175194263458252
+      ],
+      "distal_world_m": [
+        -10.498422622680664,
+        1.5105974674224854,
+        -8.210378646850586
+      ],
+      "status": "PURE_RIGID_FIT_PASS_FROM_SAVED_NATIVE_FK",
+      "fit": {
+        "source_world_candidate": [
+          [
+            -0.787879865956718,
+            0.033836052808763874,
+            0.6148987220269259,
+            -10.50684116302946
+          ],
+          [
+            -0.014928373726372752,
+            0.9971466494859182,
+            -0.07399799373559506,
+            0.9895780858476739
+          ],
+          [
+            -0.6156480004661022,
+            -0.0674809673117536,
+            -0.7851266512944012,
+            -8.186971163227668
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_length_m": 0.46,
+        "actual_bone_span_m": 0.5213971404675714,
+        "coverage_fraction": 0.8822449612736417,
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015,
+        "transformed_proximal_world": [
+          -10.50684116302946,
+          0.9895780858476739,
+          -8.186971163227668
+        ],
+        "transformed_distal_world": [
+          -10.491276578737429,
+          1.4482655446111963,
+          -8.218012408191074
+        ],
+        "distal_endpoint_gap_to_full_bone_m": 0.06139714046757133,
+        "source_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_worn_endpoint_fit_verified": false,
+        "orientation_basis": "Actual declared FK endpoints and observed front; one rigid candidate"
+      }
+    },
+    {
+      "part": "left_upper_arm",
+      "source_length_m": 0.22,
+      "actual_saved_bone_span_m": 0.271728689265588,
+      "coverage_ratio": 0.8096311088630457,
+      "fixed_limits": {
+        "coverage_fraction_range": [
+          0.75,
+          1.05
+        ],
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015
+      },
+      "source_markers": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\hygiene-main-qwen-v3\\assets\\payloads\\after_work_hygiene_v2\\night_clothes_left_upper_arm\\source_markers.json",
+        "sha256": "2b41902b921bd607544576d57ea3a982d092719c460c09f7194d6adf18f5626f"
+      },
+      "proximal_world_m": [
+        -10.642857551574707,
+        1.445589542388916,
+        -8.190074920654297
+      ],
+      "distal_world_m": [
+        -10.664521217346191,
+        1.1814607381820679,
+        -8.130048751831055
+      ],
+      "status": "PURE_RIGID_FIT_PASS_FROM_SAVED_NATIVE_FK",
+      "fit": {
+        "source_world_candidate": [
+          [
+            -0.7759977402341908,
+            0.62567673377075,
+            -0.07972535336638774,
+            -10.633472400568145
+          ],
+          [
+            -0.07857807355388581,
+            -0.22131548572069099,
+            -0.972031348330276,
+            1.4422698101031057
+          ],
+          [
+            -0.6258218544506011,
+            -0.7480294650601544,
+            0.22090478920528162,
+            -8.2012953626302
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_length_m": 0.22,
+        "actual_bone_span_m": 0.271728689265588,
+        "coverage_fraction": 0.8096311088630457,
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015,
+        "transformed_proximal_world": [
+          -10.633472400568145,
+          1.4422698101031057,
+          -8.2012953626302
+        ],
+        "transformed_distal_world": [
+          -10.65101197830875,
+          1.228422913470445,
+          -8.152696309005037
+        ],
+        "distal_endpoint_gap_to_full_bone_m": 0.05172868926558802,
+        "source_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_worn_endpoint_fit_verified": false,
+        "orientation_basis": "Actual declared FK endpoints and observed front; one rigid candidate"
+      }
+    },
+    {
+      "part": "right_upper_arm",
+      "source_length_m": 0.22,
+      "actual_saved_bone_span_m": 0.26087277250331486,
+      "coverage_ratio": 0.843322965018147,
+      "fixed_limits": {
+        "coverage_fraction_range": [
+          0.75,
+          1.05
+        ],
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015
+      },
+      "source_markers": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\hygiene-main-qwen-v3\\assets\\payloads\\after_work_hygiene_v2\\night_clothes_right_upper_arm\\source_markers.json",
+        "sha256": "04436aad7966eb743112029a275d4ffb0b084b8539f2a8a687ea2713d95496ee"
+      },
+      "proximal_world_m": [
+        -10.36313247680664,
+        1.4256761074066162,
+        -8.171209335327148
+      ],
+      "distal_world_m": [
+        -10.370854377746582,
+        1.169180989265442,
+        -8.124249458312988
+      ],
+      "status": "PURE_RIGID_FIT_PASS_FROM_SAVED_NATIVE_FK",
+      "fit": {
+        "source_world_candidate": [
+          [
+            -0.7731414867331723,
+            0.633542473963851,
+            -0.02960025634658092,
+            -10.353629339697182
+          ],
+          [
+            -0.09162351556630699,
+            -0.15775024636125043,
+            -0.9832191979249774,
+            1.4233098537111974
+          ],
+          [
+            -0.6275805708331728,
+            -0.7574554729201762,
+            0.18001064872940484,
+            -8.182571167420951
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_length_m": 0.22,
+        "actual_bone_span_m": 0.26087277250331486,
+        "coverage_fraction": 0.843322965018147,
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015,
+        "transformed_proximal_world": [
+          -10.353629339697182,
+          1.4233098537111974,
+          -8.182571167420951
+        ],
+        "transformed_distal_world": [
+          -10.36014139609343,
+          1.2070016301677025,
+          -8.142968824700482
+        ],
+        "distal_endpoint_gap_to_full_bone_m": 0.040872772503314864,
+        "source_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_worn_endpoint_fit_verified": false,
+        "orientation_basis": "Actual declared FK endpoints and observed front; one rigid candidate"
+      }
+    },
+    {
+      "part": "left_thigh",
+      "source_length_m": 0.34,
+      "actual_saved_bone_span_m": 0.36480325194220437,
+      "coverage_ratio": 0.9320092356355039,
+      "fixed_limits": {
+        "coverage_fraction_range": [
+          0.75,
+          1.05
+        ],
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015
+      },
+      "source_markers": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\hygiene-main-qwen-v3\\assets\\payloads\\after_work_hygiene_v2\\night_clothes_left_thigh\\source_markers.json",
+        "sha256": "c3e9db372e7cb8a42d6084ccee5aa03bc6e5cbec9fe95a70d9bb8df9210d35e3"
+      },
+      "proximal_world_m": [
+        -10.58067512512207,
+        0.9940295815467834,
+        -8.17586612701416
+      ],
+      "distal_world_m": [
+        -10.610971450805664,
+        0.6337363719940186,
+        -8.127365112304688
+      ],
+      "status": "PURE_RIGID_FIT_PASS_FROM_SAVED_NATIVE_FK",
+      "fit": {
+        "source_world_candidate": [
+          [
+            -0.787596526690736,
+            0.6105691400022774,
+            -0.08304839806744263,
+            -10.571516588022035
+          ],
+          [
+            -0.016691005948554022,
+            -0.15586679280200408,
+            -0.987637055411573,
+            0.9916915796547534
+          ],
+          [
+            -0.6159651950111421,
+            -0.7764733531670593,
+            0.13295115778506453,
+            -8.187513227311666
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_length_m": 0.34,
+        "actual_bone_span_m": 0.36480325194220437,
+        "coverage_fraction": 0.9320092356355039,
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015,
+        "transformed_proximal_world": [
+          -10.571516588022035,
+          0.9916915796547534,
+          -8.187513227311666
+        ],
+        "transformed_distal_world": [
+          -10.599753043364966,
+          0.6558949808148186,
+          -8.142309833664743
+        ],
+        "distal_endpoint_gap_to_full_bone_m": 0.02480325194220434,
+        "source_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_worn_endpoint_fit_verified": false,
+        "orientation_basis": "Actual declared FK endpoints and observed front; one rigid candidate"
+      }
+    },
+    {
+      "part": "right_thigh",
+      "source_length_m": 0.34,
+      "actual_saved_bone_span_m": 0.36029357201575807,
+      "coverage_ratio": 0.943674898493969,
+      "fixed_limits": {
+        "coverage_fraction_range": [
+          0.75,
+          1.05
+        ],
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015
+      },
+      "source_markers": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\hygiene-main-qwen-v3\\assets\\payloads\\after_work_hygiene_v2\\night_clothes_right_thigh\\source_markers.json",
+        "sha256": "6d85565770b6e792532b7c777822594a7768d3fce70979a546f3a7a812064705"
+      },
+      "proximal_world_m": [
+        -10.451454162597656,
+        0.9873465299606323,
+        -8.174522399902344
+      ],
+      "distal_world_m": [
+        -10.440536499023438,
+        0.627348780632019,
+        -8.164833068847656
+      ],
+      "status": "PURE_RIGID_FIT_PASS_FROM_SAVED_NATIVE_FK",
+      "fit": {
+        "source_world_candidate": [
+          [
+            -0.7835235490302881,
+            0.620622775023787,
+            0.030302132544682888,
+            -10.442144820972299
+          ],
+          [
+            -0.040450415353128766,
+            -0.0022825464717880985,
+            -0.999178939869813,
+            0.9873122917635555
+          ],
+          [
+            -0.6200440403816015,
+            -0.7841059629306348,
+            0.026892877939725553,
+            -8.186283989346304
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_length_m": 0.34,
+        "actual_bone_span_m": 0.36029357201575807,
+        "coverage_fraction": 0.943674898493969,
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015,
+        "transformed_proximal_world": [
+          -10.442144820972299,
+          0.9873122917635555,
+          -8.186283989346304
+        ],
+        "transformed_distal_world": [
+          -10.431842095907106,
+          0.647591452207819,
+          -8.177140410846798
+        ],
+        "distal_endpoint_gap_to_full_bone_m": 0.020293572015758043,
+        "source_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_worn_endpoint_fit_verified": false,
+        "orientation_basis": "Actual declared FK endpoints and observed front; one rigid candidate"
+      }
+    },
+    {
+      "part": "left_shin",
+      "source_length_m": 0.34,
+      "actual_saved_bone_span_m": 0.3670008466682114,
+      "coverage_ratio": 0.9264283804428887,
+      "fixed_limits": {
+        "coverage_fraction_range": [
+          0.75,
+          1.05
+        ],
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015
+      },
+      "source_markers": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\hygiene-main-qwen-v3\\assets\\payloads\\after_work_hygiene_v2\\night_clothes_left_shin\\source_markers.json",
+        "sha256": "0e6fd630f55ed77d09d644f75fa768179986c0015848142718ef4c4ef24f5232"
+      },
+      "proximal_world_m": [
+        -10.610971450805664,
+        0.6337363719940186,
+        -8.127365112304688
+      ],
+      "distal_world_m": [
+        -10.60311222076416,
+        0.2733479142189026,
+        -8.058459281921387
+      ],
+      "status": "PURE_RIGID_FIT_PASS_FROM_SAVED_NATIVE_FK",
+      "fit": {
+        "source_world_candidate": [
+          [
+            -0.7619153495423228,
+            0.6473224920938407,
+            0.021414746349642824,
+            -10.601261613424256
+          ],
+          [
+            -0.1376226661418006,
+            -0.12949945937892735,
+            -0.9819826331379736,
+            0.6317938801033346
+          ],
+          [
+            -0.6328862472007292,
+            -0.7511347956591978,
+            0.18775387307374627,
+            -8.138632134239575
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_length_m": 0.34,
+        "actual_bone_span_m": 0.3670008466682114,
+        "coverage_fraction": 0.9264283804428887,
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015,
+        "transformed_proximal_world": [
+          -10.601261613424256,
+          0.6317938801033346,
+          -8.138632134239575
+        ],
+        "transformed_distal_world": [
+          -10.593980599665377,
+          0.29791978483642356,
+          -8.074795817394502
+        ],
+        "distal_endpoint_gap_to_full_bone_m": 0.027000846668211398,
+        "source_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_worn_endpoint_fit_verified": false,
+        "orientation_basis": "Actual declared FK endpoints and observed front; one rigid candidate"
+      }
+    },
+    {
+      "part": "right_shin",
+      "source_length_m": 0.34,
+      "actual_saved_bone_span_m": 0.35856311637446725,
+      "coverage_ratio": 0.9482291526184731,
+      "fixed_limits": {
+        "coverage_fraction_range": [
+          0.75,
+          1.05
+        ],
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015
+      },
+      "source_markers": {
+        "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\hygiene-main-qwen-v3\\assets\\payloads\\after_work_hygiene_v2\\night_clothes_right_shin\\source_markers.json",
+        "sha256": "85778581adfffef2685a244bee1314bc2fb2cc8b076ca8e9235d75ffcc73b7ae"
+      },
+      "proximal_world_m": [
+        -10.440536499023438,
+        0.627348780632019,
+        -8.164833068847656
+      ],
+      "distal_world_m": [
+        -10.471757888793945,
+        0.2798384726047516,
+        -8.082193374633789
+      ],
+      "status": "PURE_RIGID_FIT_PASS_FROM_SAVED_NATIVE_FK",
+      "fit": {
+        "source_world_candidate": [
+          [
+            -0.7758788210939399,
+            0.6248441718388075,
+            -0.08707362342841084,
+            -10.431163836445855
+          ],
+          [
+            -0.07913463253278002,
+            -0.23331967649020885,
+            -0.969174720314354,
+            0.6238489854846659
+          ],
+          [
+            -0.6258991651310775,
+            -0.7450716002382448,
+            0.23047460946195591,
+            -8.17600914285123
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source_length_m": 0.34,
+        "actual_bone_span_m": 0.35856311637446725,
+        "coverage_fraction": 0.9482291526184731,
+        "maximum_overrun_m": 0.02,
+        "front_standoff_m": 0.015,
+        "transformed_proximal_world": [
+          -10.431163836445855,
+          0.6238489854846659,
+          -8.17600914285123
+        ],
+        "transformed_distal_world": [
+          -10.460768868411515,
+          0.2943295805777855,
+          -8.097647775634165
+        ],
+        "distal_endpoint_gap_to_full_bone_m": 0.018563116374467226,
+        "source_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_worn_endpoint_fit_verified": false,
+        "orientation_basis": "Actual declared FK endpoints and observed front; one rigid candidate"
+      }
+    }
+  ],
+  "pass_count": 7,
+  "part_count": 7,
+  "actual_new_Env": 0,
+  "new_bone_FK": false,
+  "new_mesh_or_size": false,
+  "garment_spawn_or_RENDER_QA": 0,
+  "not_exact_fullref2_replay": true
+}

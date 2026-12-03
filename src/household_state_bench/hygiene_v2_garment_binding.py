@@ -99,6 +99,26 @@ class PreparedNativeGarment:
     readback_provider: object
 
 
+def initial_stature_evidence(top_world,bottom_world,stature):
+    """Measure only the declared initial garment-bind pose, not care/bed support.
+
+    Pose acceptance follows the frozen authoring limits. The metric neither
+    changes a skeleton nor asserts skin fit, contact, balance or task success.
+    """
+    span=_sub(_vec(top_world),_vec(bottom_world));height=span[1]
+    limits=stature['head_to_ankle_span_bounds_m'];maximum=stature.get('maximum_lean_ratio')
+    lean=math.hypot(span[0],span[2])/height if height>0 else None
+    height_ok=(isinstance(limits,list) and len(limits)==2 and
+        all(type(x) in (int,float) and math.isfinite(x) for x in limits) and
+        0<limits[0]<=limits[1] and limits[0]<=height<=limits[1])
+    lean_ok=(lean is not None and type(maximum) in (int,float) and math.isfinite(maximum) and 0<=lean<=maximum)
+    return dict(head_minus_mean_ankle_world_m=span,measured_head_to_ankle_span_m=height,
+        measured_lean_ratio=lean,declared_head_to_ankle_span_bounds_m=copy.deepcopy(limits),
+        declared_maximum_lean_ratio=maximum,within_declared_vertical_span=bool(height_ok),
+        within_declared_initial_lean=bool(lean_ok),
+        scope='INITIAL_GARMENT_BIND_ONLY_NOT_CARE_BED_FLOOR_OR_REACH_VALIDATION')
+
+
 def prepare_native_garment(world,frozen_binding_config):
     """Spawn fixed seven visuals once, off scene, and return existing motion bindings.
 
@@ -144,14 +164,23 @@ def prepare_native_garment(world,frozen_binding_config):
         return dict(world_m=point,source='MEAN_OF_EXPLICIT_CURRENT_NATIVE_BONE_ORIGINS',bones=values)
     # Validate stature/front and every declaration/asset before creating a prop.
     stature=c['upright_reference'];top=anchor(stature['top_anchor']);bottom=anchor(stature['bottom_anchor'])
-    span=_sub(top['world_m'],bottom['world_m']);height=span[1];limits=stature['head_to_ankle_span_bounds_m']
-    _require(isinstance(limits,list) and len(limits)==2 and
-             all(type(x) in (int,float) and math.isfinite(x) for x in limits) and
-             0<limits[0]<=limits[1] and limits[0]<=height<=limits[1],
+    measured=initial_stature_evidence(top['world_m'],bottom['world_m'],stature)
+    height=measured['measured_head_to_ankle_span_m'];lean=measured['measured_lean_ratio']
+    # Preserve the actual pre-bind FK even when this first stature gate rejects.
+    # No corrective pose, alternative bone, scale or relaxed limit is tried.
+    preflight=dict(status='ACTUAL_INITIAL_STATURE_MEASURED_NOT_ACCEPTED',actor_native_id=actor_native_id,
+        tick=world.tick,read_native_time_seconds=clock,stature_top=top,stature_bottom=bottom,
+        **measured,
+        actual_native_joint_positions=list(native.joint_positions) if hasattr(native,'joint_positions') else None,
+        actual_native_joint_positions_available=hasattr(native,'joint_positions'),
+        avatar_pose_changed_by_garment_binding=False,garment_props_created=0,fit_search_attempts=0,
+        avatar_pose_scope='Current paused native FK and fixed declaration only; no worn-cloth/task success')
+    world.write('garment_binding_stature_preflight.json',preflight)
+    _require(measured['within_declared_vertical_span'],
              'Actual head-to-ankle vertical span outside declared garment binding range')
-    lean=math.hypot(span[0],span[2])/height
-    _require(type(stature.get('maximum_lean_ratio')) in (int,float) and
-             0<=lean<=stature['maximum_lean_ratio'],'Actual bind pose is not declared upright; no pose reset')
+    _require(measured['within_declared_initial_lean'],'Actual bind pose is not declared upright; no pose reset')
+    preflight['status']='ACTUAL_INITIAL_STATURE_WITHIN_DECLARED_LIMITS_NOT_WORN_FIT'
+    world.write('garment_binding_stature_preflight.json',preflight)
     front_tail=anchor(c['front_reference']['tail_anchor']);front_tip=anchor(c['front_reference']['tip_anchor'])
     forward=_sub(front_tip['world_m'],front_tail['world_m']);_unit(forward)
     declarations={};positions=[]

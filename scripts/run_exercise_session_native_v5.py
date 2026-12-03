@@ -92,7 +92,7 @@ def main():
         from household_state_bench.exercise_attachment_v2 import InstalledManagersV2
         from household_state_bench.exercise_session_world_v4 import ExerciseSessionWorldV4
         from household_state_bench.exercise_session_recording_v2 import SessionRecorderV2
-        from household_state_bench.exercise_session_bar_workspace_v5 import ExerciseSessionRuntimeV5, ExerciseSessionQwenV5
+        from household_state_bench.exercise_session_bar_lane_v6 import ExerciseSessionRuntimeV6, ExerciseSessionQwenV6
         from household_state_bench.public_scene_qwen import PublicSceneQwenClient
         for name in ("habitat.articulated_agents.mobile_manipulator", "habitat.articulated_agents.robots.spot_robot",
             "habitat.articulated_agents.manipulator", "habitat.articulated_agents.articulated_agent_base",
@@ -119,10 +119,10 @@ def main():
         else:
             if p["mode"] == "qwen":
                 client = PublicSceneQwenClient(p["model_endpoint"], out/"qwen_model", max_tokens=192)
-                trial = ExerciseSessionQwenV5(world, client, private_policy=p["private_policy"],
+                trial = ExerciseSessionQwenV6(world, client, private_policy=p["private_policy"],
                     max_seconds=p["max_native_seconds"], max_choices=p["max_choices"])
             else:
-                trial = ExerciseSessionRuntimeV5(world, private_policy=p["private_policy"],
+                trial = ExerciseSessionRuntimeV6(world, private_policy=p["private_policy"],
                     allocation=p["allocation"], max_seconds=p["max_native_seconds"])
             result.update(trial.run_session())
     except BaseException as error:

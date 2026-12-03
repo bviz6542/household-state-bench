@@ -1,0 +1,49 @@
+{
+  "status": "AUTHOR_FOCUSED_CPU_PASS_NATIVE_PENDING",
+  "profile": "FULL_BAR_FIXED_HEADING_STORAGE_TURN_LANE_V6",
+  "files": [
+    {
+      "path": "src/household_state_bench/exercise_session_bar_lane_v6.py",
+      "sha256": "98b0741088609d618f2aa503020ec0062f7abe7b80882b7eb613a0736e435271",
+      "bytes": 22581
+    },
+    {
+      "path": "tests/test_exercise_session_bar_lane_v6.py",
+      "sha256": "53571e0fa29d7704286be3acddca3289c9ad1c724b28961863864d4ca97e5ef0",
+      "bytes": 11986
+    }
+  ],
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "test_log": "build\\exercise-held-lane-v6\\author_focused_tests.txt",
+  "test_log_sha256": "62340776a345e165dc16370c9531975f9823b670aaf1a528690b8d54de9e6ffa",
+  "fixed_turnpoint": "Original declared barbell_storage robot approach",
+  "arc": "Reciprocal north unwrapped -pi to0 /0 to-pi; bothcomponent measured offset determines targetyaw",
+  "changes": [
+    "Fixed-source-yaw native translation tostorage lane and storage approach",
+    "Original robot_face via bounded intermediate headings, actual base/yaw/arm/K readbacks",
+    "Fixed actual-completed-target-yaw native translation to unchanged target; RETURN zero endpoint allowed",
+    "Fixed native straight legs with original3mm XZ/lineprecision andbody/partner capsule guards",
+    "Actual fullbody/root8corner turn diagnostics and conservative currentpartner guard; original native full2.2m sweep always retained"
+  ],
+  "unchanged": [
+    "World and all layout/source/home/goal poses",
+    "Asset dimensions/source-mesh bytes",
+    "V5 lift and source/destination .30clearance law",
+    "OriginalFK, measuredattachment, support, endpoint .08 andall native collision/sweep predicates",
+    "Humanpolicy/capabilities andQwenpublicinput/actionlanguage"
+  ],
+  "timing_note": "Actual translations limited by min(nominaldt,last measured nativeinterval). Turn4s activeconvergencebudget pauses only for currentpartnerWAIT; allwaiting time stays in unchanged globalnative taskclock/deadline.",
+  "native_or_model_claims": false,
+  "source_files_modified_by_author_only": [
+    "src/household_state_bench/exercise_session_bar_lane_v6.py",
+    "tests/test_exercise_session_bar_lane_v6.py"
+  ],
+  "Env": 0,
+  "GPU": 0,
+  "model": 0,
+  "SSH": 0,
+  "commits": 0,
+  "worker_wiring_by_author": false
+}

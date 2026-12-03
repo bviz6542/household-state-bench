@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "scenario_id": "home_exercise_v2",
-  "status": "CPU_AUTHORED_V5_PARTIAL_NATIVE_FAILURE_V6_UNWIRED_CANDIDATE",
-  "motion_module": "src/household_state_bench/exercise_session_motion_v5.py",
+  "status": "RETARGET_V6_WIRED_MOTOR_LANE_V6_CPU_VALIDATED_NATIVE_FULL_SESSION_PENDING",
+  "motion_module": "src/household_state_bench/exercise_session_motion_v6.py",
   "exercises": [
     {
       "id": "DeadliftSet",
@@ -55,8 +55,20 @@
   "original_deadlift_source_preserved": true,
   "old_frozen_v1_not_overwritten": true,
   "complete_native_motion_validation": false,
-  "new_native_exercise_runs": 5,
   "draft_deadlift_candidate_module": "src/household_state_bench/exercise_session_motion_v6.py",
-  "draft_deadlift_candidate_wired": false,
-  "completed_new_motion_validation": 0
+  "draft_deadlift_candidate_wired": true,
+  "completed_new_motion_validation": 0,
+  "active_native_retarget_class": "NativeSessionRetargetV6",
+  "native_worker": "scripts/run_exercise_session_native_v5.py",
+  "transport_module": "src/household_state_bench/exercise_session_bar_lane_v6.py",
+  "historical_isolated_native_motion_attempts": 5,
+  "latest_coordinated_reference": {
+    "main": "85cbb99c206056a3eb4abb27c1e7e93c74a62b0c",
+    "seed": 107320005,
+    "native_ticks": 64,
+    "native_seconds": 6.4,
+    "model_calls": 0,
+    "status": "UNSCORED_RUNTIME_INTERRUPTION_HELD_TURN_STAGE_COLLISION",
+    "full_session_complete": false
+  }
 }

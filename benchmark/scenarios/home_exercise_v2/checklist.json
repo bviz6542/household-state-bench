@@ -47,17 +47,19 @@
       "id": "native_scale_orientation_collision_and_support",
       "status": "FAIL",
       "evidence": [
-        "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json"
+        "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json",
+        "../../../docs/exercise_session_bar_turn_lane_v6.md"
       ],
-      "note": "Latest executed V3 layout02 failed ArmCurl floor support (existing house ID129); candidate V5 is CPU-only. Motion05 also stopped at source54 elbow posture. No full reference."
+      "note": "V7 actual reference107320005 passed15static floor rays and12bar envelope edges, then stopped at64ticks/6.4s during held-bar turn against stage0. V6 fixed-heading storage-lane controller is CPU-verified only. Whole169sample/four-exercise reference and Qwen remain pending."
     },
     {
       "id": "layout_reach_grasp_release_and_navigation",
       "status": "FAIL",
       "evidence": [
-        "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json"
+        "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json",
+        "../../../docs/exercise_session_bar_turn_lane_v6.md"
       ],
-      "note": "Latest executed V3 layout02 failed ArmCurl floor support (existing house ID129); candidate V5 is CPU-only. Motion05 also stopped at source54 elbow posture. No full reference."
+      "note": "V7 actual reference107320005 passed15static floor rays and12bar envelope edges, then stopped at64ticks/6.4s during held-bar turn against stage0. V6 fixed-heading storage-lane controller is CPU-verified only. Whole169sample/four-exercise reference and Qwen remain pending."
     },
     {
       "id": "finite_human_work_and_adaptive_available_item_policy",
@@ -165,12 +167,13 @@
       "evidence": []
     }
   ],
-  "new_execution_counts": {
+  "historical_checkpoint_execution_counts": {
     "native": 6,
     "old_scaffold_motion_probes": 5,
     "new_layout": 1,
     "completed_new_references": 0,
     "model": 0,
-    "training": 0
+    "training": 0,
+    "scope": "HISTORICAL_CHECKPOINT_SIX_ATTEMPTS_ONLY_NOT_CURRENT_TOTAL"
   }
 }

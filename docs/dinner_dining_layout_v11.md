@@ -30,3 +30,21 @@ Run the revised reference with `--dining-layout-profile inset_columns_v11`.
 Freeze that profile and a fresh seed in the normal owned GPU0 run. Preserve the
 earlier interruption. A complete native reference and its closed original movie
 remain pending until actual execution; no new model result is claimed here.
+
+## Separate full-horizon VLM condition
+
+`dinner_v11_full_horizon_qwen27b_v1` declares1024 choices and900 native seconds.
+It preserves the original public action vocabulary, three current images,
+last-eight own ACKs, greedy192-token non-thinking original27B inference, human
+policy and primitive timings. Its public mission states the larger choice
+guard. Existing64-choice input/worker conditions retain their original behavior.
+The larger guard allows waiting through human preparation without forcing the
+robot to stop making decisions after the early part of the task. Actual call
+count and any remaining guard censoring are still recorded.
+
+Layout and call-budget conditions both differ from the historical failed run;
+a future outcome difference is not a causal estimate of either change alone.
+The new worker requires an actually successful, closed V11 native reference,
+unchanged physical/task/calibration source hashes and scripted-reference-path
+AST parity where the model-only entry branches differ. Model-only code is
+explicitly identified; no historical reference is renamed as V11 evidence.

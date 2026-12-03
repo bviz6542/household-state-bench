@@ -54,7 +54,11 @@ The supplied feedback is only your actual last eight completed actions. Several 
 Use the images, this mission and actual feedback. Return exactly one line from the complete static action list, without explanation, plan or code fences."""
 
 
-def protocol():
+def protocol(protocol_version=PROTOCOL_ID):
+    if protocol_version=='dinner_v11_full_horizon_qwen27b_v1':
+        from .dinner_v11_protocol import protocol as v11_protocol
+        return v11_protocol()
+    if protocol_version!=PROTOCOL_ID:raise ValueError('Unknown explicit Dinner input protocol')
     return dict(scenario_id='dinner_preparation_v8', public_protocol_version=PROTOCOL_ID,
         neutral_prompt=MISSION, static_action_catalog=list(CATALOG), static_action_count=len(CATALOG),
         max_decisions=64, max_native_seconds=900., max_output_tokens=192, thinking=False,
@@ -143,7 +147,7 @@ class DinnerV9Dispatcher(DinnerActionDispatcher):
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 
 
-def export_sample(sample,packet,own_prefix,regions,event_prefix):
+def export_sample(sample,packet,own_prefix,regions,event_prefix,*,protocol_version=PROTOCOL_ID):
     """Only current geometry/PNG bytes cross this explicit public boundary."""
     from .dinner_model_input import _raw_frame, _cameras, _point
     from .dinner_native_model import narrow_camera
@@ -180,8 +184,9 @@ def export_sample(sample,packet,own_prefix,regions,event_prefix):
     for view,data in selected.items():
         name='model_bird.png'if view=='bird'else view+'.png';(sample/name).write_bytes(data)
         rows.append(dict(view=view,path=name,sha256=sha(data),tick=tick))
-    prompt=MISSION.encode('utf-8');(sample/'prompt.txt').write_bytes(prompt);(sample/'own_ack_prefix.json').write_bytes(ack_raw)
-    meta=dict(schema=PROTOCOL_ID,scenario_id='dinner_preparation_v8',protocol_version=PROTOCOL_ID,
+    selected_protocol=protocol(protocol_version)
+    prompt=selected_protocol['neutral_prompt'].encode('utf-8');(sample/'prompt.txt').write_bytes(prompt);(sample/'own_ack_prefix.json').write_bytes(ack_raw)
+    meta=dict(schema=protocol_version,scenario_id='dinner_preparation_v8',protocol_version=protocol_version,
         tick=tick,native_time_seconds=clock,frame_id=packet['frame_id'],same_simulation_tick=True,
         model_images=rows,model_image_order=['bird','human','robot'],native_source_count=4,
         prompt_sha256=sha(prompt),own_ack_sha256=sha(ack_raw),own_ack_count=len(own_prefix),
@@ -197,7 +202,8 @@ def export_sample(sample,packet,own_prefix,regions,event_prefix):
 
 def build_request(sample,feedback):
     sample=Path(sample);m=json.loads((sample/'metadata.json').read_text());prompt=(sample/'prompt.txt').read_bytes()
-    if m['schema']!=PROTOCOL_ID or prompt!=MISSION.encode()or sha(prompt)!=m['prompt_sha256']:
+    selected_protocol=protocol(m['protocol_version']);mission=selected_protocol['neutral_prompt']
+    if m['schema']!=selected_protocol['public_protocol_version'] or prompt!=mission.encode()or sha(prompt)!=m['prompt_sha256']:
         raise ValueError('Static mission/metadata changed')
     ack_raw=freeze_own_ack_prefix(feedback,tick=m['tick'])
     if ack_raw!=(sample/'own_ack_prefix.json').read_bytes()or sha(ack_raw)!=m['own_ack_sha256']or len(feedback)!=m['own_ack_count']:
@@ -211,7 +217,7 @@ def build_request(sample,feedback):
         raw=(sample/expected).read_bytes()
         if not raw.startswith(b'\x89PNG\r\n\x1a\n')or sha(raw)!=row['sha256']:raise ValueError('Actual PNG changed')
         content.append(dict(type='image_url',image_url=dict(url='data:image/png;base64,'+base64.b64encode(raw).decode())))
-    text=MISSION+own_feedback_prompt(feedback)+'\n\nCOMPLETE STATIC ACTION CATALOG\n'+'\n'.join(CATALOG)
+    text=mission+own_feedback_prompt(feedback)+'\n\nCOMPLETE STATIC ACTION CATALOG\n'+'\n'.join(CATALOG)
     content.append(dict(type='text',text=text))
     from .family_qwen_policy import SERVED_MODEL
     return dict(model=SERVED_MODEL,messages=[dict(role='user',content=content)],temperature=0,top_p=1,
@@ -249,11 +255,12 @@ class LocalDinnerV9Qwen(LocalFamilyQwen):
 
 
 class DinnerV9ModelLoop:
-    def __init__(self,output,*,port,model_root,region_anchors,native_clock,max_decisions=64,model=None):
-        if max_decisions!=64:raise ValueError('Retain the declared64choice budget')
+    def __init__(self,output,*,port,model_root,region_anchors,native_clock,max_decisions=64,model=None,protocol_version=PROTOCOL_ID):
+        selected_protocol=protocol(protocol_version)
+        if max_decisions!=selected_protocol['max_decisions']:raise ValueError('Retain the explicitly declared choice budget')
         self.output=Path(output);self.samples=self.output/'model_inputs';self.samples.mkdir(exist_ok=False)
         self.regions,self.clock,self.max_decisions=deepcopy(region_anchors),native_clock,max_decisions
-        self.protocol=protocol();self.decisions=[]
+        self.protocol=selected_protocol;self.decisions=[]
         self.model=model if model is not None else LocalDinnerV9Qwen(port,model_root=model_root,timeout=1200.)
 
     @property
@@ -267,7 +274,7 @@ class DinnerV9ModelLoop:
         if float(self.clock())!=clock or packet['tick']!=tick or packet['native_time_seconds']!=clock:
             raise RuntimeError('Capture advanced or mixed native time')
         index=len(self.decisions);sample=self.samples/('decision_%04d'%index)
-        export_sample(sample,packet,own,self.regions,event_prefix_length)
+        export_sample(sample,packet,own,self.regions,event_prefix_length,protocol_version=self.protocol['public_protocol_version'])
         record=self.model.choose(sample,own)
         if float(self.clock())!=clock:raise RuntimeError('Inference advanced native time; do not dispatch')
         if record.get('status')!='RESPONSE_RECEIVED'or record.get('model_request_sent')is not True or record.get('image_groups')!=3:

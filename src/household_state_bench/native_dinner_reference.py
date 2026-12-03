@@ -36,10 +36,15 @@ def _execute(args):
     robot_controller=getattr(args,'robot_controller','scripted_reference')
     if robot_controller not in ('scripted_reference','frozen_qwen27b','scripted_teacher','frozen_mlp_head'):
         raise ValueError('Explicit supported Dinner robot controller required')
-    latest_v9=(robot_controller=='frozen_qwen27b'and getattr(args,'protocol_version',None)=='dinner_full112_qwen27b_v1')
+    latest_v11=(robot_controller=='frozen_qwen27b'and getattr(args,'protocol_version',None)=='dinner_v11_full_horizon_qwen27b_v1')
+    latest_v9=(robot_controller=='frozen_qwen27b'and getattr(args,'protocol_version',None)in('dinner_full112_qwen27b_v1','dinner_v11_full_horizon_qwen27b_v1'))
     if latest_v9:
-        from .dinner_v9_qwen import validate_full112_args
-        validate_full112_args(args)
+        if latest_v11:
+            from .dinner_v11_protocol import validate_args
+            validate_args(args)
+        else:
+            from .dinner_v9_qwen import validate_full112_args
+            validate_full112_args(args)
         if getattr(args,'coordinate_binding_version',1)not in(1,2):raise ValueError('Known Dinner input numeric binding required')
     if expanded and robot_controller!='scripted_reference'and not latest_v9:
         raise ValueError('Expanded Dinner model input/action protocol is not yet validated; use a scripted native reference')
@@ -1876,7 +1881,7 @@ def _execute(args):
                     from .dinner_v9_qwen import DinnerV9ModelLoop
                 decision_loop=DinnerV9ModelLoop(out,port=args.port,model_root=args.model_root,
                     region_anchors=dict(public_stations,serving_counter=list(stations['serving_counter'])),
-                    native_clock=sim.get_world_time,max_decisions=args.max_decisions)
+                    native_clock=sim.get_world_time,max_decisions=args.max_decisions,protocol_version=args.protocol_version)
             else:
                 from .dinner_native_model import DinnerNativeModelLoop
                 decision_loop=DinnerNativeModelLoop(out,port=args.port,model_root=args.model_root,

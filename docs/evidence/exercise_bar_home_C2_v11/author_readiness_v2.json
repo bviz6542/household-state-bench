@@ -1,0 +1,50 @@
+{
+  "status": "AUTHOR_CPU_READY_NEW_V11_PROTOCOL_NATIVE_PENDING",
+  "time": 1796304977.9580898,
+  "files": {
+    "src/household_state_bench/exercise_session_human_bar_symmetry_v11.py": "19b2c306dbee8c8c0f3e10e486381248a8182b7eeb1ffbc55658e3200c202177",
+    "tests/test_exercise_session_human_bar_symmetry_v11.py": "ad611656419857fc7f8d6b584112227102f19ca12b33cc6e4c1f88990d7c534c",
+    "tests/fixtures/exercise_bar_home_C2_actual_v11.json": "999dfa93b275b23b508f3870090849e826691051ebb56ade0c37533029dcfd74",
+    "benchmark/scenarios/home_exercise_v2/barbell_storage_C2_equivalence_v11.json": "b972762e6d755d0d7d90c0654bc00ff014a50dbe49c75d9f2fe1c2794c1ca9c4",
+    "src/household_state_bench/data/scenarios/home_exercise_v2/barbell_storage_C2_equivalence_v11.json": "b972762e6d755d0d7d90c0654bc00ff014a50dbe49c75d9f2fe1c2794c1ca9c4",
+    "scripts/run_exercise_session_native_v5.py": "e24bc9cd60766f6b9f73094580927ff2977fcab34334b71d7ac6a6beff0d06c3",
+    "benchmark/scenarios/home_exercise_v2/definition.json": "849a757490ee5335ab39b4dbefd1fba65fd1e6ed7ed83cfd42cf2d0856f10fee",
+    "src/household_state_bench/data/scenarios/home_exercise_v2/definition.json": "849a757490ee5335ab39b4dbefd1fba65fd1e6ed7ed83cfd42cf2d0856f10fee",
+    "docs/exercise_session_human_bar_symmetry_v11.md": "06dedc73463c1c1a101ed91afc88c898cfbd8161f6d66645e53e1cb9065b4927",
+    "build/exercise-bar-home-C2-v11/actual_captured_job_C2_cpu_report_v1.json": "aad55263faaf7e4bb20df3f63d4190a3c9ae1ceb59dc6f6bc4c32e4f68f2a5a7",
+    "build/exercise-bar-home-C2-v11/actual_captured_job_C2_cpu_report_v2.json": "d19cfcb20d185fabffa3c1ca1feae269b100e200595230ba85082f47df5eb5aa",
+    "build/exercise-bar-home-C2-v11/actual_captured_job_C2_303_sample_rows_v1.json": "d6872cd54e29fad563db14448a56ed751a4ef307f19fbc9507a6e0713bd78fc7"
+  },
+  "focused_tests": {
+    "new_V11_motion_frame_binding_terminal_tests": 12,
+    "retained_repo_operator_gate_tests": 5,
+    "total_distinct": 17,
+    "status": "PASS",
+    "native_Env_model_runs": 0
+  },
+  "NEW_protocol_change": "Oldsinglecanonicalactuatorrepresentative -> fixedI/meshC2physicalorbit; new common current orientation minrawFrob2e-4gate for bothactors/ref/Qwen. Reuses oldV7number as strengthening, doesnotrelax oldmotor thresholds. Semanticdone+badnativeorientation abortsUNSCOREDbackend ratherthanmodeldeadline.",
+  "actuator_scope": "OnlyhumanbarRETURNhome binds closestmember onceafterface/beforefirstV10command; tiescanonical; nativefailure propagates/no alternativememberretry. Robot/SUPPLY retaincanonical. Rawgripcontacts/span/position/support/heldkeepTlaw/V10threephasemotor/profile/layout/source169/policy/11actions/publicinput unchanged.",
+  "provenance_scope": "V11 writes originalcanonical/selected/changeflag and fullunchangedFalse beforefirstcommand. Separatecontacts/posture/oldmotorgatesunchangedTrue. No oldrawrewrite.",
+  "frame_scope": "Existingretainedoperationalnumericmap originatesinprovisionalboundshelper. Runtimeactualw.framesusedwithsamenativeID, strictFRAME_BOUND/anchor/nativeauthorityFalse andnativeC2qualificationpending. No newstrictanchorclaim.",
+  "source_geometry_proof": "FixedoriginalCC0bar mesh1430vertices/2816triangles/11parts/pairedmaterials C2 residual8.27e-17m; computedSbodyconjugationtranslationexact0. CPUmeshdoesnotprovenativecollisionbackend/force/argmax.",
+  "actual_captured_job_CPU_metrics": {
+    "selected_member": 1,
+    "rotationdistances_rad": [
+      3.141592653589793,
+      0.0
+    ],
+    "phasefractions": 303,
+    "minimum_natural_hand_order_projection_m": 0.5966915727294803,
+    "max_span_error_m": 3.5565502987111586e-08,
+    "max_necessary_sphere_miss_m": 0.0,
+    "native_pose_or_complete_task_success": false
+  },
+  "history_preserved": "V9/V10failedrunsandconsumedseedsunchanged. OldC2reportv1/reviewv1/old39eaproofexactsnapshot retained, v2commonpredicate scope explicit. Low-barposture-only andapproachproposals remainunimplemented.",
+  "sourcefiles_not_edited": [
+    "exercise_session_human_bar_release_v10.py",
+    "exercise_session_transport_pose_v2.py",
+    "layout_candidate_v8.json",
+    "inference_protocol.json"
+  ],
+  "new_seed_consumed": false
+}

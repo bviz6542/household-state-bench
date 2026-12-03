@@ -1,0 +1,537 @@
+{
+  "status": "INDEPENDENT_SOURCE_GEOMETRY_HAND_CORRESPONDENCE_DIAGNOSIS_NO_NATIVE_FIX_PROOF",
+  "reviewed_utc": "2026-12-03T13:10:58.575601+00:00",
+  "scope": "New read-only diagnosis of natural bilateral hand ordering using actual V10 saved source/contacts/commands/native-link readbacks and fixed GLB geometry only. No rerun of prior semantic/transport/media audit. No source, pose, goal, threshold, native environment or policy changed.",
+  "observed_image": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exv10ref1\\encoded_117p2.png",
+    "sha256": "c4522e7bed6ff38d9bc1b18b4a1c7d247d819421d0bf5ae2009ac950ad97a0ae",
+    "native_tick": 1172,
+    "visual_observation": "Human tracking view shows forearms crossing while attempting the rack lowering; viewer image supports the numeric lateral-order diagnosis but is not independent contact/force proof."
+  },
+  "causal_sequence": {
+    "source_pickup": "At tick1114 human approaches +X-facing; fixed hand-to-shaft side choice yields left hand Z=-5.25, right hand Z=-4.65, matching anatomical right direction +Z. Actual body-local contact anchors then saved once from measured hands.",
+    "actual_contact_anchors_body": [
+      [
+        -0.298433780670166,
+        0.2311452329158783,
+        -0.0009822845458984375
+      ],
+      [
+        0.29825782775878906,
+        0.2298111766576767,
+        -0.0006732940673828125
+      ]
+    ],
+    "source_rule": "_bar_contacts uses mesh +/-0.30m and bar_hand_order chosen once from source shaft vs actual left/right hand vector; grasp then freezes measured actual_contact_body. No release-time hand reassignment.",
+    "carry_and_destination": "Human native facing changes to approximately -X at rack, preserving the carried contacts. At release start body rotation approximately +90deg Y, versus the fixed canonical destination approximately -90deg Y. Explicit V10 stage rotates the rigid held body by approximately180deg while human forward/lateral frame remains fixed.",
+    "fixed_human_forward": [
+      -0.9999999999999507,
+      0.0,
+      3.139164787117085e-07
+    ],
+    "start_carry_body": [
+      [
+        -1.311302071371756e-06,
+        -4.190940039450197e-09,
+        0.9999999403953552,
+        -5.738779067993164
+      ],
+      [
+        2.1886089385247942e-08,
+        1.0,
+        4.190969349338047e-09,
+        0.4448278248310089
+      ],
+      [
+        -0.9999998807907104,
+        2.188609826703214e-08,
+        -1.3113021850585938e-06,
+        -4.696229934692383
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "canonical_body": [
+      [
+        -1.1920928955078125e-07,
+        -0.0,
+        -0.9999999403953552,
+        -6.224999904632568
+      ],
+      [
+        0.0,
+        1.0,
+        -0.0,
+        0.35020002722740173
+      ],
+      [
+        0.9999999403953552,
+        0.0,
+        -1.1920928955078125e-07,
+        -4.699999809265137
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "measured_order": [
+      {
+        "tick": 1114,
+        "phase": "reach_grasp",
+        "left_right_desired_hands": [
+          [
+            -4.72499990463257,
+            0.22520003318786622,
+            -5.249999791383748
+          ],
+          [
+            -4.724999904632567,
+            0.22520003318786622,
+            -4.649999827146526
+          ]
+        ],
+        "nominal_left_right_shoulders": [
+          [
+            -4.633248415721706,
+            0.7955369605232135,
+            -5.077267510973858
+          ],
+          [
+            -4.660501107480984,
+            0.7924095109580283,
+            -4.797541489162856
+          ]
+        ],
+        "actual_left_right_shoulders": [
+          [
+            -4.634332180023193,
+            0.7877845168113708,
+            -5.079100608825684
+          ],
+          [
+            -4.661015510559082,
+            0.785775899887085,
+            -4.7964324951171875
+          ]
+        ],
+        "right_minus_left_hands": [
+          3.552713678800501e-15,
+          0.0,
+          0.599999964237222
+        ],
+        "right_minus_left_nominal_shoulders": [
+          -0.027252691759278136,
+          -0.003127449565185292,
+          0.27972602181100203
+        ],
+        "hand_vs_nominal_shoulder_axis_cosine": 0.9952259563728948,
+        "hand_vs_actual_shoulder_axis_cosine": 0.9955491455761525,
+        "all_native_pose_gates_pass": true
+      },
+      {
+        "tick": 1122,
+        "phase": "recover_source",
+        "left_right_desired_hands": [
+          [
+            -4.7481536865234375,
+            0.6708079800009727,
+            -5.252948045730591
+          ],
+          [
+            -4.748462677001953,
+            0.6694739237427711,
+            -4.656256437301636
+          ]
+        ],
+        "nominal_left_right_shoulders": [
+          [
+            -4.8050031661987305,
+            1.2203242778778076,
+            -5.077267646789551
+          ],
+          [
+            -4.823869705200195,
+            1.2004109621047974,
+            -4.797541618347168
+          ]
+        ],
+        "actual_left_right_shoulders": [
+          [
+            -4.805008888244629,
+            1.2201859951019287,
+            -5.077277660369873
+          ],
+          [
+            -4.823885917663574,
+            1.2002640962600708,
+            -4.797536373138428
+          ]
+        ],
+        "right_minus_left_hands": [
+          -0.000308990478515625,
+          -0.0013340562582015991,
+          0.5966916084289551
+        ],
+        "right_minus_left_nominal_shoulders": [
+          -0.018866539001464844,
+          -0.019913315773010254,
+          0.2797260284423828
+        ],
+        "hand_vs_nominal_shoulder_axis_cosine": 0.9954165189039095,
+        "hand_vs_actual_shoulder_axis_cosine": 0.9954124650570745,
+        "all_native_pose_gates_pass": true
+      },
+      {
+        "tick": 1154,
+        "phase": "bar_align_human",
+        "left_right_desired_hands": [
+          [
+            -5.696489042234547,
+            0.6854830022110703,
+            -4.4008060967390055
+          ],
+          [
+            -5.782681679042449,
+            0.6841489587636692,
+            -4.991239670061665
+          ]
+        ],
+        "nominal_left_right_shoulders": [
+          [
+            -5.7260313758746655,
+            1.204504459899384,
+            -4.5886092177304025
+          ],
+          [
+            -5.685579783224994,
+            1.1922325415803556,
+            -4.872004984983801
+          ]
+        ],
+        "actual_left_right_shoulders": [
+          [
+            -5.725926876068115,
+            1.2042638063430786,
+            -4.588637351989746
+          ],
+          [
+            -5.685508728027344,
+            1.1919163465499878,
+            -4.872010231018066
+          ]
+        ],
+        "right_minus_left_hands": [
+          -0.08619263680790201,
+          -0.0013340434474010676,
+          -0.5904335733226596
+        ],
+        "right_minus_left_nominal_shoulders": [
+          0.040451592649671575,
+          -0.012271918319028297,
+          -0.2833957672533982
+        ],
+        "hand_vs_nominal_shoulder_axis_cosine": 0.9583844554518237,
+        "hand_vs_actual_shoulder_axis_cosine": 0.9584035146928935,
+        "all_native_pose_gates_pass": true
+      },
+      {
+        "tick": 1161,
+        "phase": "bar_align_human",
+        "left_right_desired_hands": [
+          [
+            -5.737796747929735,
+            0.8813452422618866,
+            -4.994663697457412
+          ],
+          [
+            -5.7381058095210165,
+            0.880011186003685,
+            -4.397972124630883
+          ]
+        ],
+        "nominal_left_right_shoulders": [
+          [
+            -5.815270134818011,
+            0.998567463710003,
+            -4.588609189716886
+          ],
+          [
+            -5.7731043596880465,
+            1.0015638665228692,
+            -4.872004957508394
+          ]
+        ],
+        "actual_left_right_shoulders": [
+          [
+            -5.815256118774414,
+            0.998529851436615,
+            -4.58858060836792
+          ],
+          [
+            -5.773029327392578,
+            1.0014640092849731,
+            -4.871974468231201
+          ]
+        ],
+        "right_minus_left_hands": [
+          -0.000309061591281079,
+          -0.0013340562582015991,
+          0.5966915728265292
+        ],
+        "right_minus_left_nominal_shoulders": [
+          0.042165775129964445,
+          0.0029964028128661724,
+          -0.2833957677915082
+        ],
+        "hand_vs_nominal_shoulder_axis_cosine": -0.9891544917554832,
+        "hand_vs_actual_shoulder_axis_cosine": -0.9891251768709457,
+        "all_native_pose_gates_pass": true
+      },
+      {
+        "tick": 1169,
+        "phase": "bar_align_human",
+        "left_right_desired_hands": [
+          [
+            -6.22401758456914,
+            0.8813452422618866,
+            -4.998433572030166
+          ],
+          [
+            -6.224326646160421,
+            0.880011186003685,
+            -4.401741999203637
+          ]
+        ],
+        "nominal_left_right_shoulders": [
+          [
+            -5.815270134818011,
+            0.998567463710003,
+            -4.588609189716886
+          ],
+          [
+            -5.7731043596880465,
+            1.0015638665228692,
+            -4.872004957508394
+          ]
+        ],
+        "actual_left_right_shoulders": [
+          [
+            -5.821223735809326,
+            0.9981251358985901,
+            -4.578813552856445
+          ],
+          [
+            -5.824505805969238,
+            0.9925236105918884,
+            -4.865334987640381
+          ]
+        ],
+        "right_minus_left_hands": [
+          -0.000309061591281079,
+          -0.0013340562582015991,
+          0.5966915728265292
+        ],
+        "right_minus_left_nominal_shoulders": [
+          0.042165775129964445,
+          0.0029964028128661724,
+          -0.2833957677915082
+        ],
+        "hand_vs_nominal_shoulder_axis_cosine": -0.9891544917554832,
+        "hand_vs_actual_shoulder_axis_cosine": -0.9996911259272716,
+        "all_native_pose_gates_pass": true
+      },
+      {
+        "tick": 1173,
+        "phase": "bar_lower_human",
+        "left_right_desired_hands": [
+          [
+            -6.222106422100144,
+            0.7314619686666172,
+            -4.996879562314831
+          ],
+          [
+            -6.222415483686456,
+            0.7301279190758118,
+            -4.400187989473392
+          ]
+        ],
+        "nominal_left_right_shoulders": [
+          [
+            -5.837750021203271,
+            0.9336283550877074,
+            -4.588609182660078
+          ],
+          [
+            -5.796130743164016,
+            0.9410288155365181,
+            -4.872004950280032
+          ]
+        ],
+        "actual_left_right_shoulders": [
+          [
+            -5.846025466918945,
+            0.9306517839431763,
+            -4.579289436340332
+          ],
+          [
+            -5.8459601402282715,
+            0.9179568290710449,
+            -4.865034580230713
+          ]
+        ],
+        "right_minus_left_hands": [
+          -0.00030906158631172076,
+          -0.0013340495908054084,
+          0.596691572841439
+        ],
+        "right_minus_left_nominal_shoulders": [
+          0.04161927803925458,
+          0.007400460448810708,
+          -0.2833957676199539
+        ],
+        "hand_vs_nominal_shoulder_axis_cosine": -0.9891878670425324,
+        "hand_vs_actual_shoulder_axis_cosine": -0.998912786212748,
+        "all_native_pose_gates_pass": false
+      }
+    ],
+    "conclusion": "At stage1 end1161 the desired right-minus-left hand vector becomes +Z while both nominal and actual anatomical right-minus-left shoulder vectors point -Z. It remains reversed through1173. This is a lateral correspondence reversal from the extra canonical half-turn, not evidence that the initial two-hand grip was assigned wrongly."
+  },
+  "posture_only_candidate_limit": {
+    "actual_original_profile": "barbell_storage DEFAULT_DECLARED_REACH: pelvis0.24m/torso30deg; floor_bar branch only deadlift_station:0.35m/40deg",
+    "independent_limit": "More sagittal crouch can reduce target-distance demand but cannot reverse the lateral hand/shoulder ordering with unchanged rigid contacts, canonical rotation and fixed human forward. A smaller necessary-sphere miss is not a proof of natural noncrossing pose or native FK/contact/sweep success.",
+    "no_claim": "No replacement-profile native PASS or naturalness is claimed; saved V10 final FK failure remains unchanged."
+  },
+  "fixed_asset_symmetry": {
+    "license": "CC0-1.0 original procedural geometry; motion license is separate and not inferred CC0.",
+    "mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+    "length_m": 2.2,
+    "maximum_plate_diameter_m": 0.45,
+    "same_render_and_collision_asset": true,
+    "mesh_local_symmetry_matrix3": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "operation": "Single fixed mesh-local Y180deg end-for-end transformation, not arbitrary pose search. Original11cylinders/left-right pairs and paired PBR materials checked. Decoded fixed GLB POSITION+index buffers were mapped to opposite named part; no generator or asset rebuild was run.",
+    "parts": 11,
+    "vertices": 1430,
+    "triangles": 2816,
+    "maximum_nearest_vertex_residual_m": 8.266365924077638e-17,
+    "all_triangle_topologies_map": true,
+    "all_paired_materials_equal_except_names": true,
+    "images": 0,
+    "textures": 0,
+    "node_local_transforms_absent": true,
+    "precision_limit": "Analytic original design is symmetric; decoded finite mesh symmetry holds to stated floating residual, not a bitwise-equality/native collision-backend invariance claim."
+  },
+  "goal_semantics": {
+    "ultimate_goal_en": "Complete four exercises and observed recovery breaks, preserve equipment through unfinished sets, prepare future equipment and clear completed equipment concurrently when feasible, then leave all movable props currently released at their declared homes.",
+    "terminal_released_at": "barbell_storage",
+    "public_semantic_reading": "Author definition requires released supported barbell at declared storage with no pending ownership; no labelled end or front/back direction is stated. Current implementation nevertheless commands one exact layout quaternion via _destination_body. Public semantic absence does not authorize silent mutation of the already frozen goal.",
+    "current_run_status_unchanged": "UNSCORED_RUNTIME_INTERRUPTION; no retroactive success or coverage issue."
+  },
+  "legitimate_future_candidates": [
+    {
+      "id": "KEEP_EXACT_GOAL_REAUTHOR_NATURAL_DESTINATION_APPROACH",
+      "proposal": "Retain current exact canonical goal and immutable contacts. Author an approach/facing that puts the person on the opposite side of the rack so anatomical hand order is compatible with the canonical shaft direction, and use the existing one-time geometric pickup side rule.",
+      "constraints": "No specific new coordinate is asserted feasible. Must separately predeclare and validate actual saved-map footprint/route, partner clearance, posture, held sweep, release/support and all unchanged numeric gates. No actor-only capability restriction."
+    },
+    {
+      "id": "EXPLICIT_MESH_SYMMETRY_EQUIVALENT_GOAL_CLASS",
+      "proposal": "If authoring intent is physical bar storage rather than labelled-end orientation, prospectively declare the fixed I/Y180deg mesh symmetry orbit as a shared human/robot goal equivalence. Resolve a single deterministic orientation before transport using current contact/lateral order, without sampling alternative poses or swapping hands.",
+      "frame_requirement": "Apply symmetry in verified mesh/source frame and conjugate through source-to-native-body binding; do not blindly change an arbitrary quaternion/body frame. Preserve actual sameID contacts continuously, source motion169, target center/height/storage support/hand empty/current goals and original numeric fit/clearance gates.",
+      "authority_requirement": "New version/plan/validators must expose the same physical goal equivalence for both actors and reference/Qwen. No post-failure relabelling, hidden easier human goal or arbitrary tolerance widening."
+    }
+  ],
+  "rejected_shortcut": "Reversing actual_contact_body/hand indices at release without an actual release/regrasp would silently change the grip and is not a legitimate fix.",
+  "raw_files": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exv10ref1\\episode\\session_human_bar_release_v10_plan.jsonl",
+      "sha256": "7f8d125c7fc9318ab0f0f8e0f9cba61a6d3ee6be594b62eb861da4d40ca957b4"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exv10ref1\\episode\\session_human_transport_fit.jsonl",
+      "sha256": "73521bf5374f9517cee4cba54ce3f07b7fa83aa65dc68f84124e7df12eba8a42"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exv10ref1\\episode\\actual_events.json",
+      "sha256": "15e1df5291ac6c831aa2e2d152ddb2964585086c7e492400ce2e95d5f62a4095"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exv10ref1\\episode\\operator_source_freeze.json",
+      "sha256": "813947f655e74f63def0e838cab082f10bdd25703ccd844336df9700d0ddd1ad"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exv10ref1\\episode\\source_freeze.json",
+      "sha256": "d36d654e66c0edb2b91c226e95c5cf4a497b27eb2714fcbce5b20460740d1067"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exv10ref1\\episode\\session_runtime_layout.json",
+      "sha256": "9711ad57d8503edf74d239012b6788e42a154037fe1921f06d93ba9a67ac123e"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\artifacts\\exv10ref1\\episode\\private_workflow_audit.json",
+      "sha256": "8947490caf0f4b51cba18cde3bb2479f9d6904805f27321b1fb0b3926e985eeb"
+    }
+  ],
+  "asset_definition_operator_pins": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exercise-human-bar-return-v10\\assets\\payloads\\home_exercise_v1\\objects\\barbell\\mesh.glb",
+      "sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+      "actual_operator_freeze_match": true
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exercise-human-bar-return-v10\\assets\\payloads\\home_exercise_v1\\objects\\barbell\\barbell.object_config.json",
+      "sha256": "46b5a90b754b3c4565235de75bcf0197cc6836520037920c6ee172f3e85eee79",
+      "actual_operator_freeze_match": true
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exercise-human-bar-return-v10\\assets\\sources\\home_exercise_v1\\barbell.json",
+      "sha256": "0ecc920c2a22a02d43cc1793f02c01c04b9448c1275bc704bcdf8a2aa268e6ac",
+      "actual_operator_freeze_match": true
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exercise-human-bar-return-v10\\assets\\sources\\home_exercise_v1\\barbell\\LICENSE.txt",
+      "sha256": "82e6281ef5629e052e6e85cde5042bd1f6904596fbf1ddb416d400ad93bfa4f3",
+      "actual_operator_freeze_match": true
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exercise-human-bar-return-v10\\assets\\sources\\home_exercise_v1\\barbell\\build_barbell_asset_v1.py",
+      "sha256": "7a88750f17d75eb8101afd4fa9166c08deb80221dc7ea2c6ef8723dc26d8abd6",
+      "actual_operator_freeze_match": true
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exercise-human-bar-return-v10\\assets\\sources\\home_exercise_v1\\barbell\\geometry_spec.json",
+      "sha256": "2ee9887666d235617bb3012342451f4bc65de8da3dcf1086e5e27e4b9629a9c5",
+      "actual_operator_freeze_match": true
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exercise-human-bar-return-v10\\benchmark\\scenarios\\home_exercise_v2\\definition.json",
+      "sha256": "e16283259d2884958b63881a1e8026dba298dc267bb5018184bd5b191b95d36d",
+      "actual_operator_freeze_match": true
+    }
+  ],
+  "new_Env_native_model_GPU_SSH_runs": 0,
+  "source_edits": 0,
+  "goal_or_threshold_edits": 0,
+  "implementation_ready_or_native_success_claim": false
+}

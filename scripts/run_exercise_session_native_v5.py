@@ -88,6 +88,9 @@ def main():
     result = dict(status="UNSCORED_RUNTIME_INTERRUPTION", mode=p["mode"], seed=p["seed"],
         execution_main_commit=p["main_commit"], pid=os.getpid(), plan_sha256=args.plan_sha,
         model_calls=0, training=False, Env=0)
+    result["barbell_storage_physical_goal_equivalence"] = "FIXED_MESH_C2_IDENTITY_OR_Y_PI_SHARED_BY_BOTH_ACTORS"
+    result["human_bar_home_actuator"] = "ONE_CLOSEST_ROTATION_MEMBER_BOUND_AFTER_FACING_V11"
+    result["barbell_storage_final_orientation_protocol"] = "NEW_V11_COMMON_C2_RAW_ROTATION_FROB_0P0002_GATE"
     if p["mode"] == "reference":
         result["reference_controller"] = "CONTROLLED_SCRIPTED_REFERENCE_DEFER_BAR_RETURN_TO_HUMAN"
         result["reference_choice_filter_is_environment_or_model_action_mask"] = False
@@ -97,7 +100,7 @@ def main():
         from household_state_bench.exercise_attachment_v2 import InstalledManagersV2
         from household_state_bench.exercise_session_world_v4 import ExerciseSessionWorldV4
         from household_state_bench.exercise_session_recording_v2 import SessionRecorderV2
-        from household_state_bench.exercise_session_human_bar_release_v10 import ExerciseSessionCoverageReferenceV10, ExerciseSessionQwenV10
+        from household_state_bench.exercise_session_human_bar_symmetry_v11 import ExerciseSessionCoverageReferenceV11, ExerciseSessionQwenV11
         from household_state_bench.public_scene_qwen import PublicSceneQwenClient
         for name in ("habitat.articulated_agents.mobile_manipulator", "habitat.articulated_agents.robots.spot_robot",
             "habitat.articulated_agents.manipulator", "habitat.articulated_agents.articulated_agent_base",
@@ -124,10 +127,10 @@ def main():
         else:
             if p["mode"] == "qwen":
                 client = PublicSceneQwenClient(p["model_endpoint"], out/"qwen_model", max_tokens=192)
-                trial = ExerciseSessionQwenV10(world, client, private_policy=p["private_policy"],
+                trial = ExerciseSessionQwenV11(world, client, private_policy=p["private_policy"],
                     max_seconds=p["max_native_seconds"], max_choices=p["max_choices"])
             else:
-                trial = ExerciseSessionCoverageReferenceV10(world, private_policy=p["private_policy"],
+                trial = ExerciseSessionCoverageReferenceV11(world, private_policy=p["private_policy"],
                     allocation=p["allocation"], max_seconds=p["max_native_seconds"])
             result.update(trial.run_session())
     except BaseException as error:

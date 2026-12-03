@@ -1,0 +1,168 @@
+{
+  "schema": "fixed_bar_mesh_C2_equivalence_v11",
+  "status": "CPU_SOURCE_GEOMETRY_EQUIVALENCE_NATIVE_VALIDATION_PENDING",
+  "mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+  "independent_source_symmetry_proof_sha256": "81f0da1446cd25d4ceceb3b3b28f0dbc6617282c80a460730ccf82979acd5400",
+  "source_geometry": {
+    "license": "CC0-1.0 original procedural geometry; motion license is separate and not inferred CC0.",
+    "mesh_sha256": "a822f197ec1198e14a3061eda2901aa806cf21012830933895ae06ad3d1b7e9a",
+    "length_m": 2.2,
+    "maximum_plate_diameter_m": 0.45,
+    "same_render_and_collision_asset": true,
+    "mesh_local_symmetry_matrix3": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "operation": "Single fixed mesh-local Y180deg end-for-end transformation, not arbitrary pose search. Original11cylinders/left-right pairs and paired PBR materials checked. Decoded fixed GLB POSITION+index buffers were mapped to opposite named part; no generator or asset rebuild was run.",
+    "parts": 11,
+    "vertices": 1430,
+    "triangles": 2816,
+    "maximum_nearest_vertex_residual_m": 8.266365924077638e-17,
+    "all_triangle_topologies_map": true,
+    "all_paired_materials_equal_except_names": true,
+    "images": 0,
+    "textures": 0,
+    "node_local_transforms_absent": true,
+    "precision_limit": "Analytic original design is symmetric; decoded finite mesh symmetry holds to stated floating residual, not a bitwise-equality/native collision-backend invariance claim."
+  },
+  "existing_runtime_frame_raw_sha256": "f0abdca84e4250c4977112c0e6eff1acf7d4defca9573d663bae0f285aa7649b",
+  "existing_runtime_frame_json_path": "initial_geometry.json.native_template_frames.barbell",
+  "existing_runtime_frame": {
+    "body_from_mesh_rows": [
+      [
+        -1.1920930376163597e-07,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        -1.1920930376163597e-07,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "body_from_root_rows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "native_object_id": 372,
+    "operational_mapping_verified": true,
+    "frame_verified": false,
+    "FRAME_BOUND": false,
+    "anchor_ready": false,
+    "native_authority": false,
+    "semantic_anchor_validated": false,
+    "physical_contact_validated": false
+  },
+  "mesh_symmetry_matrix4": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "computed_S_body_equals_B_Smesh_inverseB": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      -2.0194839173657902e-28,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "body_symmetry_translation_exactly_zero": true,
+  "common_physical_goal": "Same supported released bar at barbell_storage; identity and fixed mesh-Ypi symmetric representatives are physically equivalent for both actors. Robot and SUPPLY retain authored canonical member; only human home RETURN binds closest member prospectively once after facing.",
+  "scope_limits": [
+    "Uses the existing runtime-declared operational body_from_mesh binding, not a promoted provisional candidate/FRAME_BOUND claim.",
+    "Decoded mesh topology/material equivalence is not an independent native collision-backend/force/argmax proof.",
+    "Old failed V9/V10 runs remain unscored and unchanged. New actuator representatives are prospective, not repaired old results."
+  ],
+  "new_V11_protocol_change": "FixedC2 actuator representative resolution plus a NEW common final orientation predicate for both actors/reference/Qwen. Previous terminal orientation was unchecked. Old failures/semantics not rewritten.",
+  "common_terminal_orientation_frob_tolerance": 0.0002,
+  "numeric_gate_source": "Existing V7 precisebar endpoint bound reused in a newly strengthened shared final predicate; no old numeric tolerance widened.",
+  "operational_map_origin": "Existing ExerciseWorldV2.calibrate_mesh_frame assigns a provisional bounds-consistent numeric candidate to w.frames. It is retained for this controller, not upgraded to strict FRAME_BOUND/anchor/native authority. Fresh native C2 qualification remains pending."
+}

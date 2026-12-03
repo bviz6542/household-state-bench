@@ -1,0 +1,162 @@
+{
+  "status": "INDEPENDENT_V11_COMMON_TERMINAL_PROVENANCE_3NEWCPU_PASS_NATIVE_PENDING",
+  "reviewed_utc": "2026-12-03T13:37:18.474318+00:00",
+  "scope": "Only new V11 terminal/provenance/protocol delta and final pins. Prior v1 nine-selector source review remains byte-preserved and scoped to f6c6 source. No old nine tests,303path generation, mesh extraction, native, Env, model, SSH or old run/transport/media audits repeated.",
+  "prior_review": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\build\\exercise-bar-home-C2-v11\\independent_source_geometry_review_v1.json",
+    "sha256": "bd544c0a1ed1d9a3376e01f6677a55ad08d6ea9bd6b607a430b20cc3cd30ba18",
+    "independent_selector_tests": 9,
+    "prior_source": "f6c6e1df18a6d989d434133ddce1e9a3339b77770c46e78e5dfc94a8c928f7e9"
+  },
+  "new_independent_tests": {
+    "tests": 3,
+    "elapsed_seconds": 0.125,
+    "failures": 0,
+    "errors": 0,
+    "names": [
+      "test_common_orientation_predicate_accepts_both_members_rejects_quarter_turn",
+      "test_common_terminal_keeps_position_release_and_other_flags",
+      "test_completed_wrong_orientation_is_unscored_backend_error_not_model_deadline"
+    ],
+    "scope": "These are the new three tests on final19b2/ad61 source. Distinct independent coverage totals9priorselector+3newterminal across documented versions; author reports whole final12+operator5 PASS separately."
+  },
+  "new_common_terminal": {
+    "protocol_addition": "Previous terminal orientation was unchecked; current orientation membership now strengthens the shared task predicate for both actors/reference/model. This is a NEW prospective protocol; no claim of identical old final predicate.",
+    "raw_readback": "Finite raw actual3x3 rotation entries compared directly against canonical and fixed meshC2 representative; no pose normalization/projection/edit.",
+    "metric": "minimum Frobenius norm of raw actualR minus either goalR",
+    "tolerance": 0.0002,
+    "numeric_source": "Reuses existing V7 precise endpoint number; applies it in new shared terminal criterion without increasing any original bound.",
+    "accepts": [
+      "canonical",
+      "meshC2 representative"
+    ],
+    "rejects": [
+      "quarter turn",
+      "wrong mesh pin",
+      "wrong native frame ID"
+    ],
+    "orthogonality_scope": "Small raw readback deviations remain represented in raw Frob residual; tests assert unmodified actual array.",
+    "predicate_composition": "barbell.at_final_target becomes previous position-membership AND new orientation. Current geometry/ownership and workflow-current/pass_current are recalculated. Original sameID/released/support/otherprops/emptyhands/pending/claims checks remain required.",
+    "failure_classification": "If semantic workflow completion exists but bar orientation is outside both representatives, save backend evidence and raise UNSCORED_NATIVE_BAR_HOME_C2_ORIENTATION_BACKEND_VIOLATION; do not run down model deadline or score semantic model failure. Nonterminal intermediate orientations simply keep pass_currentFalse."
+  },
+  "new_plan_provenance": {
+    "before_first_motor_command": true,
+    "recorded_separately": [
+      "original_authored_canonical_body",
+      "selected_physical_goal_body",
+      "canonical_actuator_representative_changed"
+    ],
+    "legacy_full_goal_unchanged_flag": false,
+    "separate_unchanged_flags": [
+      "source169_and_motion_asset_unchanged",
+      "immutable_contact_identity_unchanged",
+      "posture_profile_and_existing_motor_numeric_gates_unchanged"
+    ],
+    "mechanism": "V11 initializes and records bar_release_v10_plan once before delegating to unchanged V10. Inherited V10 absent-plan branch cannot overwrite it. No already-emitted raw plan is changed."
+  },
+  "retained_frame_authority_scope": {
+    "origin": "Existing provisional bounds-consistent numerical candidate retained by controller as w.frames operation map.",
+    "raw_snapshot_is_new_frame_proof": false,
+    "FRAME_BOUND_promoted": false,
+    "strict_anchor_or_native_authority_claimed": false,
+    "native_C2_qualification_pending": true,
+    "same_nativeID_operational_map_and_immutableB_guard": true,
+    "limits": "Source numerical conjugation and fixed mesh symmetry are not native drawable/wholecollision backend/force proof."
+  },
+  "factored_goal_math_parity": {
+    "single_fixed_fixture_function_check": true,
+    "same_prior_candidate_matrices_selected_member_rotation_distances": true,
+    "geometry_keys_compared": [
+      "actual_body_from_mesh",
+      "mesh_symmetry",
+      "body_symmetry",
+      "original_canonical_body",
+      "physical_goal_candidates",
+      "actual_held_body_at_binding",
+      "rotation_distances_rad",
+      "selected_member",
+      "selected_body"
+    ],
+    "previous303row_bytes_unchanged": true,
+    "report_v1_original_source_scope_preserved": true,
+    "report_v2_current_source_and_proof_links_match": true,
+    "new303path_or_mesh_run": false
+  },
+  "worker_metadata_doc": {
+    "worker_final_fields": [
+      "barbell_storage_physical_goal_equivalence",
+      "human_bar_home_actuator",
+      "barbell_storage_final_orientation_protocol"
+    ],
+    "reference_Qwen_sharedV11_and_no_policyactionchange": true,
+    "definition_proof_packaged_bytes_exact": true,
+    "new_protocol_strengthening_and_oldorientationunchecked_explicit": true,
+    "native_pending_and_historical_failures_preserved_explicit": true
+  },
+  "unchanged_motor_source_sha256": "557e75c1a6e415f9569d68f875626d393a8c6563ca73ee7d768aafc8edadb491",
+  "author_readiness": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\build\\exercise-bar-home-C2-v11\\author_readiness_v2.json",
+    "sha256": "0fae77f27fd0bc4066a3ae4d16b2a2e4e63ccb07aa08aa12fb5064264aab3ba5",
+    "all_declared_file_hashes_checked": true,
+    "author_test_count": {
+      "new_V11_motion_frame_binding_terminal_tests": 12,
+      "retained_repo_operator_gate_tests": 5,
+      "total_distinct": 17,
+      "status": "PASS",
+      "native_Env_model_runs": 0
+    }
+  },
+  "final_files": [
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\src\\household_state_bench\\exercise_session_human_bar_symmetry_v11.py",
+      "sha256": "19b2c306dbee8c8c0f3e10e486381248a8182b7eeb1ffbc55658e3200c202177"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\tests\\test_exercise_session_human_bar_symmetry_v11.py",
+      "sha256": "ad611656419857fc7f8d6b584112227102f19ca12b33cc6e4c1f88990d7c534c"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\tests\\fixtures\\exercise_bar_home_C2_actual_v11.json",
+      "sha256": "999dfa93b275b23b508f3870090849e826691051ebb56ade0c37533029dcfd74"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\benchmark\\scenarios\\home_exercise_v2\\barbell_storage_C2_equivalence_v11.json",
+      "sha256": "b972762e6d755d0d7d90c0654bc00ff014a50dbe49c75d9f2fe1c2794c1ca9c4"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\src\\household_state_bench\\data\\scenarios\\home_exercise_v2\\barbell_storage_C2_equivalence_v11.json",
+      "sha256": "b972762e6d755d0d7d90c0654bc00ff014a50dbe49c75d9f2fe1c2794c1ca9c4"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\scripts\\run_exercise_session_native_v5.py",
+      "sha256": "e24bc9cd60766f6b9f73094580927ff2977fcab34334b71d7ac6a6beff0d06c3"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\benchmark\\scenarios\\home_exercise_v2\\definition.json",
+      "sha256": "849a757490ee5335ab39b4dbefd1fba65fd1e6ed7ed83cfd42cf2d0856f10fee"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\src\\household_state_bench\\data\\scenarios\\home_exercise_v2\\definition.json",
+      "sha256": "849a757490ee5335ab39b4dbefd1fba65fd1e6ed7ed83cfd42cf2d0856f10fee"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\docs\\exercise_session_human_bar_symmetry_v11.md",
+      "sha256": "06dedc73463c1c1a101ed91afc88c898cfbd8161f6d66645e53e1cb9065b4927"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\build\\exercise-bar-home-C2-v11\\actual_captured_job_C2_cpu_report_v1.json",
+      "sha256": "aad55263faaf7e4bb20df3f63d4190a3c9ae1ceb59dc6f6bc4c32e4f68f2a5a7"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\build\\exercise-bar-home-C2-v11\\actual_captured_job_C2_cpu_report_v2.json",
+      "sha256": "d19cfcb20d185fabffa3c1ca1feae269b100e200595230ba85082f47df5eb5aa"
+    },
+    {
+      "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv11\\build\\exercise-bar-home-C2-v11\\actual_captured_job_C2_303_sample_rows_v1.json",
+      "sha256": "d6872cd54e29fad563db14448a56ed751a4ef307f19fbc9507a6e0713bd78fc7"
+    }
+  ],
+  "actionable_findings": [],
+  "reviewer_new_Env_native_model_GPU_SSH_runs": 0,
+  "remaining": "New controlled native fullreference with exact new main/plan, current selected representative/strict allgates/release/support/coverage/currentterminal evidence and root actual visual review. No Qwen result yet for this new version."
+}

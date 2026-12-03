@@ -216,5 +216,24 @@
   "human_bar_release_profile": "HUMAN_BILATERAL_BAR_ROTATE_THEN_TRANSLATE_RELEASE_V10",
   "human_bar_release_nominal_native_seconds": 2.4,
   "human_bar_release_added_nominal_native_seconds": 0.8,
-  "human_bar_release_validation": "CPU path/necessary-reach checks only; new native reference and model execution pending. Existing canonical goal, posture, contact anchors, native fitter/sweep/release gates and human policy/capability unchanged."
+  "human_bar_release_validation": "V10 three-phase motor and numerical gates unchanged. V11 human home RETURN selects one proven representative of the shared physical goal orbit declared below. New native reference, visual grip order and model execution remain pending.",
+  "barbell_storage_physical_goal_equivalence": {
+    "version": "FIXED_BAR_MESH_C2_PHYSICAL_GOAL_V11",
+    "proof": "barbell_storage_C2_equivalence_v11.json",
+    "actors": ["human", "robot"],
+    "members": ["AUTHORED_CANONICAL_BODY_GOAL", "CANONICAL_BODY_GOAL_TIMES_BODY_FROM_MESH_TIMES_MESH_Y_PI_TIMES_INVERSE_BODY_FROM_MESH"],
+    "original_position_support_release_and_other_current_terminal_requirements_preserved": true,
+    "new_V11_protocol_change": "Human home-return actuator selects one member of the fixed C2 orbit. Common final current-state predicate now requires bar orientation in that orbit; old terminal evidence did not check orientation.",
+    "common_final_orientation_gate": {
+      "actors_and_modes": ["human", "robot", "reference", "qwen"],
+      "minimum_rotation_matrix_error_frob": 0.0002,
+      "numeric_source": "Existing V7 precise bar endpoint bound, newly applied as a common terminal strengthening without relaxing a tolerance.",
+      "semantic_done_but_orientation_invalid": "UNSCORED native backend violation; never consume model deadline or call it semantic model failure."
+    },
+    "robot_and_supply_use_original_canonical_member": true,
+    "human_home_return_actuator_module": "src/household_state_bench/exercise_session_human_bar_symmetry_v11.py",
+    "human_home_return_selection": "One least-rotation equivalent member from actual held orientation, bound only after facing and before first V10 alignment; no contact swap, regrasp, teleport or later reselection.",
+    "historical_failures_relabelled": false,
+    "validation": "CPU mesh/frame/path evidence only; new native human return, visual grip order, support and full-task verification pending. Body orientation may differ by pi from the authored canonical representative while representing the same symmetric physical mesh goal."
+  }
 }

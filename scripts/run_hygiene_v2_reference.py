@@ -65,7 +65,7 @@ def validate_files(repo,path,digest,*,model_mode=False):
                     'spatial_standby_floor_world_m','overhead','actor_initial_yaw_radians',
                     'observation_condition','runtime','layout','asset_inventory','object_locations',
                     'predicate_source','descriptor_proof','asset_files','bed_geometry_proof',
-                    'garment_binding_config','garment_sensor_documents','garment_qa_cameras'):
+                    'garment_binding_config','garment_sensor_documents','garment_qa_cameras','bed_rest_profile'):
             if qualified_plan.get(key)!=p.get(key):
                 raise ValueError('Qualified reference and Qwen task/native setup differ: '+key)
         qualified_sources=qualification.get('source_sha256',{})

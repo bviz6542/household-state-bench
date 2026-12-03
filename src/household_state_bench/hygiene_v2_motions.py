@@ -534,7 +534,51 @@ def execute_change_clothes(driver,garment,*,sample_count,authorize_representatio
     validate_clothing_evidence(evidence);w.write('motion_v2_change_clothes.json',evidence);return evidence
 
 
+BED_EDGE_SEATED = 'bed_edge_seated_v1'
+
+
+def validate_seated_body(audit,contract):
+    """Measured seated body only; packing hand-target error is not this goal."""
+    legs=audit.get('legs',[]);floor=audit.get('floor_y')
+    if len(legs)!=2 or {x.get('side') for x in legs}!={'left','right'} or type(floor) not in (int,float) or not math.isfinite(floor):
+        raise UnsupportedMotion('Actual seated legs and floor required')
+    for leg in legs:
+        angle=leg.get('knee_angle_degrees');forward=leg.get('knee_forward_of_hip_m')
+        if (type(angle) not in (int,float) or type(forward) not in (int,float)
+                or not math.isfinite(angle) or not math.isfinite(forward)
+                or not 55<=angle<=135 or forward<.20
+                or abs(xyz(leg['hip_world'])[1]-xyz(leg['knee_world'])[1])>=.20):
+            raise UnsupportedMotion('Actual bent-knee seated body not verified')
+    feet=audit.get('foot_visual_world_bounds',[])
+    if not feet or min(xyz(f['min_world'])[1] for f in feet)<floor-.003:
+        raise UnsupportedMotion('Actual seated feet penetrate floor or geometry missing')
+    pelvis=xyz(audit['pelvis_world']);seat=xyz(contract['bed_sit_world'])
+    wanted=add(seat,(0,.10,0))
+    if max(abs(a-b) for a,b in zip(pelvis,wanted))>.045:
+        raise UnsupportedMotion('Actual seated pelvis is not at declared bed edge')
+    return dict(native_seated_body_verified=True,precise_hand_target_fit_required=False,
+        physical_contact_validated=False)
+
+
+def _validate_seated_bed_geometry(row,contract):
+    if row.get('same_native_state') is not True or row.get('hands_empty') is not True:
+        raise UnsupportedMotion('Current empty-handed seated state required')
+    if row.get('bed_rest_profile')!=BED_EDGE_SEATED:
+        raise UnsupportedMotion('Explicit actual bed-edge seated sample required')
+    validate_seated_body(row.get('seated_pose_audit',{}),contract)
+    pelvis=xyz(row['markers']['pelvis']);lo,hi=xyz(contract['bed_min_world']),xyz(contract['bed_max_world'])
+    if not lo[0]<=pelvis[0]<=hi[0] or not lo[2]<=pelvis[2]<=hi[2]:
+        raise UnsupportedMotion('Seated pelvis outside measured bed footprint')
+    hit=row.get('bed_ray_hits',{}).get('pelvis',{});distance=hit.get('distance_m')
+    if (type(hit.get('object_id')) is not int or hit['object_id'] not in contract['bed_support_native_ids']
+            or type(distance) not in (int,float) or not math.isfinite(distance)
+            or not 0<=distance<=contract['maximum_support_ray_gap_m']):
+        raise UnsupportedMotion('Actual seated pelvis lacks named bed support')
+
+
 def _validate_bed_geometry(row,contract):
+    if contract.get('bed_rest_profile')==BED_EDGE_SEATED:
+        return _validate_seated_bed_geometry(row,contract)
     raw_ids=contract['bed_support_native_ids']
     if any(type(i) is not int or i<0 for i in raw_ids):raise UnsupportedMotion('Actual nonnegative bed native IDs required')
     ids=set(raw_ids);lo=xyz(contract['bed_min_world']);hi=xyz(contract['bed_max_world'])
@@ -570,8 +614,11 @@ def validate_bed_samples(rows,contract):
     times=[r['native_time_seconds'] for r in rows]
     if any(type(t) not in (int,float) or not math.isfinite(t) or t<0 for t in times) or any(b<=a for a,b in zip(times,times[1:])):
         raise UnsupportedMotion('Strictly advancing measured native rest intervals required')
-    return dict(native_lying_pose_verified=True,actual_bed_support_verified=True,samples=len(rows),
+    seated=contract.get('bed_rest_profile')==BED_EDGE_SEATED
+    result=dict(native_lying_pose_verified=not seated,actual_bed_support_verified=True,samples=len(rows),
                 measured_rest_seconds=times[-1]-times[0],physiological_sleep_validated=False,physical_contact_validated=False)
+    if seated:result.update(native_seated_pose_verified=True,bed_rest_profile=BED_EDGE_SEATED)
+    return result
 
 
 def native_bed_sample(driver,contract):
@@ -599,10 +646,15 @@ def native_bed_sample(driver,contract):
         hits[key]=dict(object_id=int(first.object_id) if first else None,
             distance_m=float(first.ray_distance) if first else None,
             within_declared_gap=bool(first is not None and float(first.ray_distance)<=contract['maximum_support_ray_gap_m']))
-    return dict(tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),same_native_state=True,
+    result=dict(tick=w.tick,native_time_seconds=float(w.sim.get_world_time()),same_native_state=True,
                 hands_empty=all(not g.is_grasped for u,i,g in driver.all_grasps()),markers={k:v.tolist() for k,v in markers.items()},bed_ray_hits=hits,
                 raw_bed_ray_hits=raw_hits,excluded_native_ids=sorted(excluded),
                 actual_human_root_native_id=int(human.sim_obj.object_id),actual_human_link_native_ids=sorted(int(x) for x in link_ids))
+    if contract.get('bed_rest_profile')==BED_EDGE_SEATED:
+        seat=getattr(driver,'bed_seated_pose',None)
+        if seat is None or seat.human is not human:raise UnsupportedMotion('Actual current seated pose authority missing')
+        result.update(bed_rest_profile=BED_EDGE_SEATED,seated_pose_audit=seat.audit())
+    return result
 
 
 def lying_rotation(body_long_world,face_proxy_world,bed_long_world):
@@ -636,13 +688,25 @@ def fit_native_bed_waypoints(driver,contract):
     w,np=driver.w,driver.w.np;human=w.actor(1);original=GesturePose(w);clock=float(w.sim.get_world_time())
     result=[]
     try:
+        seated=contract.get('bed_rest_profile')==BED_EDGE_SEATED
+        controls=dict(hand_targets=contract['bed_sit_hand_targets_world'])
+        if seated:controls=dict(hand_targets=None,fit_hands=False)
         seat=set_seated_pose(w.env,1,contract['bed_sit_world'],contract['bed_sit_facing_target_world'],
-            hand_targets=contract['bed_sit_hand_targets_world'],floor_y=w.floor_at(human.base_pos),
-            urdf_path=w.runtime['humanoid_urdf'],hand_tolerance=.025,leg_iterations=70,arm_iterations=70)
+            floor_y=w.floor_at(human.base_pos),urdf_path=w.runtime['humanoid_urdf'],
+            hand_tolerance=.025,leg_iterations=70,arm_iterations=70,**controls)
         audit=seat.audit()
-        if not audit['packing_work_pose_fit']:raise UnsupportedMotion('Single declared bed-edge sitting candidate did not fit')
+        if seated:
+            w.write('private/native_v2_bed_seated_fit.json',dict(bed_rest_profile=BED_EDGE_SEATED,
+                not_model_input=True,contract=contract,endpoint_audit=audit,
+                candidate_pose=dict(joints=list(seat.joints),offset=native_rows(seat.offset),base=native_rows(seat.base)),
+                tick=w.tick,native_time_seconds=clock,workflow_committed_here=False))
+            validate_seated_body(audit,contract)
+        elif not audit['packing_work_pose_fit']:raise UnsupportedMotion('Single declared bed-edge sitting candidate did not fit')
         result.append(dict(kind='sit_on_bed',joints=list(seat.joints),offset=native_rows(seat.offset),base=native_rows(seat.base),
                            native_pose_fit_verified=True,endpoint_audit=audit,physical_contact=False))
+        if seated:
+            driver.bed_seated_pose=seat
+            return result
         original.restore();driver.sync_held()
         names=_named_links(human)
         required=('head','left_hip','right_hip','left_ankle','right_ankle')
@@ -684,7 +748,9 @@ def execute_bed_transition(driver,waypoints,contract,*,rest_samples,garment=None
     from .native_mesh_frames import native_rows
     w,np=driver.w,driver.w.np;human=w.actor(1)
     if garment is None or not garment.active:raise UnsupportedMotion('Current worn pajama visual binding required before bed')
-    if [x.get('kind') for x in waypoints]!=['sit_on_bed','recline_on_bed']:
+    seated=contract.get('bed_rest_profile')==BED_EDGE_SEATED
+    expected=['sit_on_bed'] if seated else ['sit_on_bed','recline_on_bed']
+    if [x.get('kind') for x in waypoints]!=expected:
         raise UnsupportedMotion('Explicit fitted sit and recline waypoints required')
     if type(rest_samples) is not int or rest_samples<3:raise ValueError('Three or more explicit rest samples required')
     if any(g.is_grasped for u,i,g in driver.all_grasps()):raise UnsupportedMotion('Both actors must release held tools before bed transition')
@@ -710,6 +776,7 @@ def execute_bed_transition(driver,waypoints,contract,*,rest_samples,garment=None
             if not np.isfinite(np.asarray(human.sim_obj.transformation)).all():raise RuntimeError('Nonfinite actual bed transition readback')
     rows=[]
     for unused in range(rest_samples):
-        driver.actions[1]='REST lying on bed';yield;garment.sync();rows.append(native_bed_sample(driver,contract))
+        driver.actions[1]='REST seated at bed edge' if seated else 'REST lying on bed'
+        yield;garment.sync();rows.append(native_bed_sample(driver,contract))
     result=validate_bed_samples(rows,contract);result['rows']=rows;result['workflow_committed_here']=False
     w.write('motion_v2_sleep.json',result);return result

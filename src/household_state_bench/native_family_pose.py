@@ -293,6 +293,7 @@ class SeatedPose:
                     "path": self.urdf_geometry["path"], "sha256": self.urdf_geometry["sha256"]},
                 "lowest_foot_visual_y": feet_min, "feet_nonpenetrating": bool(feet_clear),
                 "hands_world": [p.tolist() for p in hands],
+                "hand_fitting_requested": getattr(self,"hand_fitting_requested",True),
                 "hand_targets_world": [t.tolist() for t in self.hand_targets],
                 "hand_target_errors_m": hand_errors, "hand_target_distances_m": hand_errors,
                 "lower_body_fit": bool(lower_fit),
@@ -374,7 +375,7 @@ def refine_standing_reach(env, target, human_uid=1, hand=0, *, tolerance=.12,
 def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=None,
                     facing_yaw=None, floor_y=None, pelvis_above_seat=.10,
                     hand_tolerance=.08, leg_iterations=70, arm_iterations=65,
-                    urdf_path=None):
+                    urdf_path=None, fit_hands=True):
     """Author/apply a seated native pose and return apply/audit/restore object.
 
     seat_world is the actual seat-top centre, in world metres. floor_y defaults
@@ -387,6 +388,7 @@ def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=No
     """
     import numpy as np
     import magnum as mn
+    if type(fit_hands) is not bool:raise ValueError('Explicit hand-fitting switch required')
     seat, table = np.asarray(_xyz(seat_world, "seat_world")), np.asarray(_xyz(table_target, "table_target"))
     if not .02 <= float(pelvis_above_seat) <= .25 or not 0 < float(hand_tolerance) <= .25:
         raise ValueError("Invalid pelvis clearance or hand tolerance")
@@ -475,7 +477,7 @@ def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=No
                 pose.root_floor_correction = float(deficit)
                 pose.apply()
         body_joints = list(pose.joints)
-        for hand, side in enumerate(("left", "right")):
+        for hand, side in enumerate(("left", "right") if fit_hands else ()):
             groups = _arm_groups(human, pose.names, side)
             all_groups.extend(groups)
             measure = lambda index=hand: np.asarray(human.ee_transform(index).translation)
@@ -488,6 +490,7 @@ def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=No
         if any(pose.joints[i] != body_joints[i] for i in leg_indices):
             raise RuntimeError("Arm fitting unexpectedly changed seated leg joints")
         pose.joint_metadata = all_groups
+        pose.hand_fitting_requested = fit_hands
         pose.apply()
         return pose
     except BaseException:

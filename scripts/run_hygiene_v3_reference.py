@@ -51,6 +51,8 @@ def validate_reference_visual_review(p):
 def validate_reference_qualification(p):
     """A fresh closed H3 reference, not a renamed H2 or paused diagnostic."""
     qualification=read(pin(p['reference_qualification']))
+    if qualification.get('bed_rest_profile')!=p.get('bed_rest_profile'):
+        raise ValueError('Reference result and Qwen bed_rest_profile differ')
     terminal=qualification.get('current_terminal',{})
     if (qualification.get('full_reference_completed') is not True
             or qualification.get('model_calls')!=0
@@ -77,7 +79,7 @@ def validate_reference_qualification(p):
                 'observation_condition','runtime','layout','asset_inventory','object_locations',
                 'predicate_source','descriptor_proof','asset_files','bed_geometry_proof',
                 'garment_binding_config','garment_sensor_documents','garment_qa_cameras',
-                'wearing_state_profile','wearing_state_contract'):
+                'wearing_state_profile','wearing_state_contract','bed_rest_profile'):
         if qualified_plan.get(key)!=p.get(key):
             raise ValueError('Qualified H3 reference and Qwen setup differ: '+key)
     qualified_sources=qualification.get('source_sha256',{})
@@ -168,6 +170,8 @@ def main():
                 reference_visual_review=dict(status='PENDING_ACTUAL_VIDEO_REVIEW',
                     required_before_Qwen=True,graph_state_success_is_not_render_integrity_approval=True),
                 candidate_joint_fit='UNSUPPORTED_PRESERVED',natural_cloth_fit_qualified=False)
+    if p.get('bed_rest_profile') is not None:
+        result.update(bed_rest_profile=p['bed_rest_profile'],ultimate_rest_goal='BED_EDGE_SEATED_REST')
     try:
         EveningCareWorld.__init__(world,repo,p,p['output'],geometry_survey_mode=False)
         prepared=prepare_native_garment(world,read(pin(p['garment_binding_config'])))

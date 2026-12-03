@@ -7,7 +7,9 @@ from .hygiene_v2_workflow import ITEMS, MAP
 GRAMMAR = tuple(op+' '+item for op in ('SUPPLY_ITEM','RETURN_ITEM') for item in ITEMS)+('WAIT',)
 
 
-def prompt():
+def prompt(*, bed_rest_profile=None):
+    if bed_rest_profile not in (None, 'bed_edge_seated_v1'):
+        raise ValueError('Unknown explicitly versioned bed-rest goal')
     mission = (
         'Help the person finish evening personal care and rest in bed. At the basin they '
         'wash face with cleanser, shampoo/rinse hair, brush teeth with paste/brush/cup, '
@@ -25,6 +27,10 @@ def prompt():
         'There can be several useful actions or justified WAIT. Personal care, dressing '
         'and bed rest are authored motions/explicit state transitions, not biological '
         'cleanliness, cloth dynamics or physiological sleep.\n')
+    if bed_rest_profile == 'bed_edge_seated_v1':
+        mission = mission.replace('rest in bed', 'sit at the bed edge for seated rest').replace(
+            'night-clothes/bed-rest state', 'night clothes and verified seated bed-edge rest state')
+        mission += 'The final rest goal is sitting at the bed edge, not lying down or physiological sleep. '
     catalog = [dict(item=item,initial_home=MAP[item][0],use_location=MAP[item][1],
                     unused_return=MAP[item][0],used_return=MAP[item][2]) for item in ITEMS]
     return mission+json.dumps({'public_object_map':catalog},ensure_ascii=False,indent=2)+'\nReturn exactly one action line.'
@@ -36,11 +42,12 @@ def parse_action(text):
     return text.strip()
 
 
-def export_inputs(out, views, current, *, condition='identity_captioned', font_path=None):
+def export_inputs(out, views, current, *, condition='identity_captioned', font_path=None, bed_rest_profile=None):
     """Save actual captured images, never a viewer frame or private work ledger."""
     from .family_visualization import make_model_inputs, caption_bird_identities
     if condition not in ('identity_captioned','raw_vision','current_caption'):
         raise ValueError('Unknown separately declared observation condition')
+    text=prompt(bed_rest_profile=bed_rest_profile)
     for row in current.get('current_objects',[]):
         if set(row)-{'id','position','support','held_by','current_action'}:
             raise ValueError('Private progress/membership fields are not public observations')
@@ -54,7 +61,6 @@ def export_inputs(out, views, current, *, condition='identity_captioned', font_p
         regions=tuple(sorted({r for row in MAP.values() for r in row if r!='human_worn_semantic'}))
         bird,labels=caption_bird_identities(views,object_ids=ITEMS+regions+('human','robot'),font_path=font_path)
         bird.save(out/'model_bird.png',compress_level=1);files['bird']='model_bird.png'
-    text=prompt()
     if condition=='current_caption':
         text+='\nOBSERVED_CURRENT_FACTS\n'+json.dumps(clean['public_current'],ensure_ascii=False)
     (out/'prompt.txt').write_text(text,encoding='utf-8')
@@ -64,5 +70,7 @@ def export_inputs(out, views, current, *, condition='identity_captioned', font_p
         tick=current['tick'],native_time_seconds=current['native_time_seconds'],cameras=views.get('cameras',{}),
         hashes=hashes,identity_label_records=labels,model_request_sent=False,contains_private_future=False,
         viewer_overlay_is_model_input=False,limitation='Projected identities are not visibility or model-recognition proof')
+    if bed_rest_profile is not None:
+        record['bed_rest_profile']=bed_rest_profile
     (out/'metadata.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return record

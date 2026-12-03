@@ -1,0 +1,55 @@
+{
+  "status": "CPU_PUBLIC_SEATED_PROFILE_BOUNDARIES_PASS_NO_NATIVE",
+  "author": "/root/progress_contract",
+  "bed_rest_profile": "bed_edge_seated_v1",
+  "source_sha256": {
+    "src/household_state_bench/hygiene_v2_protocol.py": "4167707449b3e937be9730ef02611957edc1f4ac159274b26d01f1719b760b5a",
+    "src/household_state_bench/hygiene_v2_native_scene.py": "de48b627d02ea8264d3427a7d298a60d5363e7fa3801ac1b15c24a3e3f325755",
+    "src/household_state_bench/hygiene_v2_qwen_driver.py": "d5e3c9c9f0f381e1e3b7afcec8e22914d51d69770aa6b0c78e5086974582d1be",
+    "scripts/run_hygiene_v3_reference.py": "53a4d346cf0aa717601bd5f25df7e87e85f26c201c349cfc49d7202403416fe1",
+    "scripts/run_hygiene_v3_qwen.py": "4e9a7c55f2d4c8f6e05c96e5f4b7cd071f42961d2af1f3f5770989ec1cd397f2",
+    "scripts/run_hygiene_v2_reference.py": "53d52af74b929af93d0a16219896a24868156d06be1141a8976b55410bbdcd6c",
+    "tests/test_hygiene_bed_edge_public_profile.py": "462e054a14b4787709b36e23301a08f69e671b1bb20a179807139b78308c889d"
+  },
+  "legacy_prompt_sha256": "8c7f29ba97443c05acebcd6865729e6e13daa7f4c2ddc8161745bff2b20b3e53",
+  "changes": [
+    "Optional static public goal explicitly ends in bed-edge seated rest, not lying/sleep; legacy prompt exact bytes preserved.",
+    "Native three-view export metadata and Qwen neutral prompt forward the same optional plan profile; grammar19/ownfeedback/private boundary unchanged.",
+    "H3 qualification compares both actual result and reference task plan profile against model plan; reused V2 reference qualification also compares profile.",
+    "Both H3 worker results publish explicit goal metadata only for opt-in."
+  ],
+  "actual_CPU_results": {
+    "distinct_new_tests_passed": 6,
+    "first_new_module_execution": {
+      "run": 6,
+      "passed": 5,
+      "errors": 1,
+      "seconds": 0.176,
+      "error_scope": "New test AST selector chose qualification guard instead of result metadata guard; production tests5 passed."
+    },
+    "test_only_followup": {
+      "run": 1,
+      "passed": 1,
+      "seconds": 0.004,
+      "fix": "Selector now requires ast.IsNot; actual metadata if-block only. No production semantic change."
+    },
+    "old_tests_repeated": 0,
+    "full_suite": 0,
+    "diff_check": "PASS"
+  },
+  "new_boundaries": [
+    "Legacy prompt SHA / explicit opt-in / unknown public profile",
+    "Same three-view export and static profile metadata; private future absent",
+    "Actual native export and Qwen neutral expression use identical profile",
+    "Reference result and reference-plan mismatch reject; same profile succeeds",
+    "Actual backend validator accepts opt-in/legacy and rejects unknown",
+    "Actual H3 ref/model result metadata if-block opt-in only"
+  ],
+  "native": 0,
+  "model": 0,
+  "SDK_import": 0,
+  "GPU_query": 0,
+  "seed": 0,
+  "task_execution_status": "PENDING_NEW_REFERENCE_AND_QWEN",
+  "unix": 1796340758.744819
+}

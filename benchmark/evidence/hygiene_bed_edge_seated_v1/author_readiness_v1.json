@@ -1,0 +1,39 @@
+{
+  "status": "AUTHOR_BACKEND_AND_PUBLIC_CPU_PASS_NATIVE_REFERENCE_AND_QWEN_PENDING",
+  "base_main": "381e72e2f4c87f2ab6c73e62ed239eef792923cd",
+  "source_sha256": {
+    "src/household_state_bench/native_family_pose.py": "cd8f9b700ad9eca62eb97e6503944488e9515e71aa061c521fa392645ec84234",
+    "src/household_state_bench/hygiene_v2_motions.py": "026316836fb872ee5c91c565d4de4659ffe406c70745d07f8c8dde731cd085d9",
+    "src/household_state_bench/hygiene_v2_native_driver.py": "e556df3cd5379ef96ab76cb34d5b51ca02aec25fb9dab4265e600d9aeb8006d7",
+    "src/household_state_bench/hygiene_v3_native_driver.py": "f1147566ceccb9627c1710a0f99daf7097fcc9424047a2e0545b976f3e864d90",
+    "tests/test_hygiene_bed_edge_seated_v1.py": "9f951d7a1b27b0546c199d9f90cd8ef233bb11d62924f357399a123e44579b10"
+  },
+  "tests": 6,
+  "errors": 0,
+  "failures": 0,
+  "skips": 0,
+  "seconds": 0.648984432220459,
+  "log_sha256": "f81ef23730929e7c6023f184364de3c528dd1928467bf4e7dbda1568063be283",
+  "Python39_AST_files": 5,
+  "framework_modules_imported": [],
+  "old_tests_or_full_suite_repeated": 0,
+  "Native_model_SSH_GPU_seed_freeze_lock": 0,
+  "unix": 1796340250.4599435,
+  "suite_scope": "The tests/errors/failures/seconds fields describe the six new backend motion contracts only; separate public receipt records its distinct six boundaries and one test-only selector repair.",
+  "public_profile_CPU_receipt": {
+    "path": "benchmark/evidence/hygiene_bed_edge_seated_v1/public_profile_CPU_v1.json",
+    "sha256": "0f53a7f8e8fb1d69569161ad48af052a60384e74ebc19def6720a6d2085cb0da",
+    "original_CRLF_sha256": "717a0bbe35c8f21f9248ee2d6ee0180f20d93d891daf6760c0aeef2138193816",
+    "original_preserved_at": "install_logs/hri_task_improvement_20261203_v1/hygiene_bed_edge_public_profile_CPU_original_bytes_v1.json"
+  },
+  "independent_backend_peer": {
+    "path": "install_logs/hri_task_improvement_20261203_v1/hygiene_bed_edge_seated_backend_independent_peer_v1.json",
+    "sha256": "7faf035a03562f8bd2850bfc2ace5af2a8a01090d60cc0368ef84064fa9729b6",
+    "source_scope": "four backend runtime files; one additional fresh-current-body negative, no author-test repetition"
+  },
+  "native_reference": "PENDING_FRESH_OPTIONAL_PROFILE_RUN",
+  "Root_actual_video_review": "PENDING",
+  "stock_Qwen27B": "PENDING_QUALIFIED_NEW_REFERENCE",
+  "original_CRLF_test_log_sha256": "12754ebe8773d122873883ddde4f0d6350af8fe83f69d4b4426cc8b97e42d84a",
+  "original_CRLF_test_log_preserved_at": "install_logs/hri_task_improvement_20261203_v1/hygiene_bed_edge_backend_new_seated_author_CPU_v1.log.original_bytes"
+}

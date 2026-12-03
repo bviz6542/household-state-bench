@@ -25,7 +25,7 @@ from .hygiene_v2_motions import (BENT_PHASES, HELD_TOOLS, GARMENT_PARTS, CareCon
     UnsupportedMotion, bend_targets, enter_basin_bend, execute_care_phase,
     execute_change_clothes, execute_bed_transition, bed_motion_contract,
     fit_native_bed_waypoints, native_bed_sample, validate_bed_samples,
-    validate_clothing_evidence, _validate_bed_geometry)
+    validate_clothing_evidence, _validate_bed_geometry, BED_EDGE_SEATED)
 
 PROFILE = 'hygiene_evening_v2_native_driver_v1'
 REFERENCE_TRANSPORT_PREFERENCE = 'robot_supply_human_used_towel_return_v1'
@@ -44,6 +44,8 @@ def finite(value, name='native time'):
 
 
 def validate_driver_plan(plan,layout=None,*,model_mode=False):
+    if plan.get('bed_rest_profile') not in (None,BED_EDGE_SEATED):
+        raise ValueError('Unknown explicitly versioned bed-rest goal')
     expected='qwen' if model_mode else 'reference'
     if plan.get('native_driver_profile') != PROFILE or plan.get('mode') != expected:
         raise DriverBlocked('Explicit V2 driver mode/profile required; reference cannot silently run a model')
@@ -181,7 +183,7 @@ class EveningCareNativeDriver(HygieneTaskDriver):
         self.access = {0:None,1:None}; self.attachments = {}; self.pose_records = []
         self.motion_rows = {}; self.private_decisions = []; self.phase = None; self.finished = False
         self.phase_acks = []; self.work_acks = []; self.bend_acks = {}; self.bed_contract = None
-        self.bed_evidence = None; self.clothing_evidence = None; self.actual_work_clocks = []
+        self.bed_evidence = None; self.bed_seated_pose = None; self.clothing_evidence = None; self.actual_work_clocks = []
         self.model_count = 0; self.client = None; self.own_feedback = []; self._native_helpers()
         (world.out/'private').mkdir(exist_ok=True)
         self.spatial=EveningCareSpatialAccess(self)
@@ -416,6 +418,8 @@ class EveningCareNativeDriver(HygieneTaskDriver):
             geometry=self.w.resolved_layout['bed_geometry']
             entry=self.w.resolved_layout['stations']['bedroom_bed']['approaches']['1']['floor_request_world_m']
             self.bed_contract=bed_motion_contract(geometry,entry)
+            if self.w.plan.get('bed_rest_profile')==BED_EDGE_SEATED:
+                self.bed_contract['bed_rest_profile']=BED_EDGE_SEATED
             self.bed_contract['garment_native_ids']=[int(b['native_object'].object_id) for b in self.garment.bindings.values()]
             waypoints=fit_native_bed_waypoints(self,self.bed_contract)
             raw=yield from execute_bed_transition(self,waypoints,self.bed_contract,rest_samples=self.counts['sleep'],garment=self.garment)
@@ -436,6 +440,9 @@ class EveningCareNativeDriver(HygieneTaskDriver):
                  native_ids=evidence.native_ids,phases=list(PHASES[work]),current_support_checked=True,
                  workflow_acknowledged=True,adapter_work_evidence=asdict(evidence),
                  medical_cleanliness_or_physiological_sleep=False)
+        if work=='Sleep' and self.w.plan.get('bed_rest_profile')==BED_EDGE_SEATED:
+            row.update(bed_rest_profile=BED_EDGE_SEATED,ultimate_rest_goal='BED_EDGE_SEATED_REST',
+                lying_down_performed=False,physiological_sleep_validated=False)
         self.work_acks.append(row);self.event('native_v2_work_ack',evidence=row)
         self.w.write('native_v2_work_acks.json',self.work_acks)
 

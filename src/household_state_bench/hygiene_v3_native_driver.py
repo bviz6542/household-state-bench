@@ -3,7 +3,7 @@ import copy
 
 from .hygiene_v2_native_driver import EveningCareNativeDriver, DriverBlocked, ITEMS, MAP
 from .hygiene_v2_qwen_driver import EveningCareQwenDriver
-from .hygiene_v2_motions import native_bed_sample, _validate_bed_geometry
+from .hygiene_v2_motions import native_bed_sample, _validate_bed_geometry, BED_EDGE_SEATED
 from .hygiene_v3_wearing_state import (PROFILE, validate_h3_plan, collect_current_native,
     activation_baseline, assess_current_wearing, capture_current_observability, h3_terminal)
 
@@ -64,6 +64,8 @@ class EveningCareH3NativeDriver(EveningCareNativeDriver):
             activation_verified=self.h3_activation is not None,
             current_modeled_wearing=wearing, current_bed_rest_verified=rest)
         return dict(current_terminal_verified=passed, measurement_variant=PROFILE,
+            bed_rest_profile=self.w.plan.get('bed_rest_profile','legacy_lying_bed_v1'),
+            ultimate_rest_goal=('BED_EDGE_SEATED_REST' if self.w.plan.get('bed_rest_profile')==BED_EDGE_SEATED else 'LEGACY_LYING_BED_REST'),
             completed_works=sorted(self.flow.completed), current_supports=supports, native_ids=ids,
             all_native_slots_empty=empty, pending_jobs=list(self.jobs), access_leases=copy.deepcopy(self.access),
             spatial_idle=idle, current_bed_rest_verified=rest,

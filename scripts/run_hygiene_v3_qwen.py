@@ -59,6 +59,8 @@ def main():
         source_sha256=p['source_sha256'],
         wearing_state_profile=p['wearing_state_profile'],wearing_state_contract=p['wearing_state_contract'],
         candidate_joint_fit='UNSUPPORTED_PRESERVED',natural_cloth_fit_qualified=False)
+    if p.get('bed_rest_profile') is not None:
+        result.update(bed_rest_profile=p['bed_rest_profile'],ultimate_rest_goal='BED_EDGE_SEATED_REST')
     try:
         EveningCareWorld.__init__(world,repo,p,p['output'],geometry_survey_mode=False)
         prepared=prepare_native_garment(world,read(pin(p['garment_binding_config'])))

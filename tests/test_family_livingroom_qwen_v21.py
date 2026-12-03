@@ -82,18 +82,23 @@ class FamilyV21Boundaries(unittest.TestCase):
         return evidence['preserved_reference']['nonasset_source_sha256']
 
     def historical_reference_fixture(self, sources):
-        # The preserved reference predates the GPU2 opt-in adapter. Keep its
-        # actual bytes in a test-only checkout; production still rejects a
-        # changed physical source and needs a fresh qualified reference.
-        adapter = 'src/household_state_bench/native_runtime_adapter.py'
-        fixture = ROOT / 'benchmark/evidence/family_livingroom_qwen_v21/fixtures/native_runtime_adapter_reference_v21.py.gz'
-        old_adapter = gzip.decompress(fixture.read_bytes())
-        self.assertEqual(hashlib.sha256(old_adapter).hexdigest(), sources[adapter])
+        # Preserve exact historical adapter and seated-pose helper bytes only
+        # in this isolated test checkout. Current production sources still need
+        # a fresh qualified reference; their source guard has no exception.
+        fixtures = {
+            'src/household_state_bench/native_runtime_adapter.py': 'native_runtime_adapter_reference_v21.py.gz',
+            'src/household_state_bench/native_family_pose.py': 'native_family_pose_reference_v21.py.gz',
+        }
+        historical = {}
+        for rel, name in fixtures.items():
+            fixture = ROOT / 'benchmark/evidence/family_livingroom_qwen_v21/fixtures' / name
+            historical[rel] = gzip.decompress(fixture.read_bytes())
+            self.assertEqual(hashlib.sha256(historical[rel]).hexdigest(), sources[rel])
         repo = self.folder()
         for rel in set(sources) | worker.REQUIRED:
             path = repo / rel
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(old_adapter if rel == adapter else (ROOT / rel).read_bytes())
+            path.write_bytes(historical[rel] if rel in historical else (ROOT / rel).read_bytes())
         return repo
 
     def test_preserved_reference32_exact_sources_need_no_physical_exception(self):
@@ -121,6 +126,17 @@ class FamilyV21Boundaries(unittest.TestCase):
         ref = dict(source_files=[dict(path=k, sha256=v) for k, v in sources.items()])
         with self.assertRaisesRegex(ValueError, 'V21 reference source changed: ' + adapter):
             worker.reference_source_contract(dict(controls=dict(source_sha256=current)), ref, ROOT)
+
+    def test_current_pose_with_historical_adapter_cannot_reuse_preserved_reference32(self):
+        sources = self.preserved_reference_sources()
+        pose = 'src/household_state_bench/native_family_pose.py'
+        repo = self.historical_reference_fixture(sources)
+        (repo / pose).write_bytes((ROOT / pose).read_bytes())
+        self.assertNotEqual(worker.legacy.sha(repo / pose), sources[pose])
+        current = {rel: worker.legacy.sha(repo / rel) for rel in set(sources) | worker.REQUIRED}
+        ref = dict(source_files=[dict(path=k, sha256=v) for k, v in sources.items()])
+        with self.assertRaisesRegex(ValueError, 'V21 reference source changed: ' + pose):
+            worker.reference_source_contract(dict(controls=dict(source_sha256=current)), ref, repo)
 
     def group_fixture(self):
         base = self.folder()

@@ -85,7 +85,8 @@ class EveningCareQwenDriver(EveningCareNativeDriver):
         sample=model_sample(saved,self.w.out/'policy_inputs'/('%04d'%self.model_count))
         clock=float(self.w.sim.get_world_time());tick=self.w.tick
         result=self.client.choose(sample,self.own_feedback,
-            dict(neutral_prompt=prompt(),complete_static_grammar=list(GRAMMAR)))
+            dict(neutral_prompt=prompt(bed_rest_profile=self.w.plan.get('bed_rest_profile')),
+                complete_static_grammar=list(GRAMMAR)))
         if self.w.tick!=tick or float(self.w.sim.get_world_time())!=clock:
             raise RuntimeError('Native state advanced during paused V2 Qwen request')
         self.model_count+=1

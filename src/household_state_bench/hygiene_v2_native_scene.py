@@ -577,7 +577,8 @@ class EveningCareWorld(HygieneTaskWorld):
         self.camera_ray_log.write(json.dumps(numeric_json(dict(tick=self.tick,native_time_seconds=before,camera_profile='hygiene_v2_same_tick_current_head_hand_v1',
             selected={k:dict(candidate=v.get('candidate'),clear=v.get('clear'),visibility_attempts=v.get('visibility_attempts')) for k,v in views['cameras'].items()},checks=ray_records,human_framing=framing)))+'\n');self.camera_ray_log.flush()
         current=dict(tick=self.tick,native_time_seconds=before,robot_action=action,human_action=phase or 'observed idle',captions=[])
-        folder=self.out/'inputs'/('%06d'%self.tick);raw=export_inputs(folder,views,current,condition=self.plan['observation_condition'])
+        folder=self.out/'inputs'/('%06d'%self.tick);raw=export_inputs(folder,views,current,condition=self.plan['observation_condition'],
+            bed_rest_profile=self.plan.get('bed_rest_profile'))
         viewer=copy.deepcopy(current);viewer['captions']=['Authored kinematic care motion; no fluid/skin/oral/force proof.',
             'Observed work ACKs: '+', '.join(sorted(self.flow.completed)) if self.flow else 'INITIALIZATION INCOMPLETE']
         viewer_mode='model_evaluation' if self.plan['mode']=='qwen' and not self.geometry_survey_mode else 'scripted_reference'

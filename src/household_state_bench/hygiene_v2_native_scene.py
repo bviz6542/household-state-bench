@@ -171,7 +171,9 @@ def read_v2_native_range(value):
 def read_current_native_world_bounds(obj, record_callback, logical_id=None):
     """Union actual owned root/link node boxes through their world transforms.
 
-    Articulated scene links need not have geometry on the base root. Structural
+    Articulated scene links need not have geometry on the base root. A measured
+    zero-point articulated transform node is recorded but contributes no points;
+    actual positive owned link/visual geometry is still mandatory. Structural
     empty nodes contribute no points; missing/ambiguous/nonfinite measurements
     fail. No catalog/mesh-size/zero box is substituted for a native observation.
     Callback snapshots precede any propagated exception for per-object diagnosis.
@@ -180,12 +182,12 @@ def read_current_native_world_bounds(obj, record_callback, logical_id=None):
     from .native_mesh_frames import _json_safe, native_rows
     record=dict(logical_id=logical_id,native_id=int(obj.object_id),handle=obj.handle,
                 python_type=type(obj).__module__+'.'+type(obj).__qualname__,
-                status='BOUNDS_READ_STARTED',nodes=[],bounds_basis='CURRENT_OWNED_ROOT_AND_LINK_NODE_WORLD_UNION')
+                status='BOUNDS_READ_STARTED',nodes=[],bounds_basis='CURRENT_OWNED_ROOT_LINK_AND_VISUAL_NODE_WORLD_UNION')
     def emit():record_callback(_json_safe(copy.deepcopy(record)))
     emit()
     points=[]
-    def read_node(node,source,link=None):
-        row=dict(source=source,link_id=link,status='READ_STARTED')
+    def read_node(node,source,link=None,*,allow_zero_transform=False,visual_index=None):
+        row=dict(source=source,link_id=link,visual_index=visual_index,status='READ_STARTED')
         record['nodes'].append(row);emit()
         box=node.cumulative_bb;box=box() if callable(box) else box
         row['cached_range_before']=read_v2_native_range(box);emit()
@@ -211,10 +213,16 @@ def read_current_native_world_bounds(obj, record_callback, logical_id=None):
                 raise RuntimeError('Nonfinite native node transformed bounds')
             points.extend(values);row['transformed_corner_count']=len(values)
         elif row['range']['classification']!='STRUCTURAL_EMPTY':
-            raise RuntimeError('Unsupported actual native node range: '+source)
+            measured=row['computed_range']
+            zero_transform=(allow_zero_transform and measured.get('explicit_empty_API_available') is False
+                and measured.get('min')==[0.,0.,0.] and measured.get('max')==[0.,0.,0.])
+            if not zero_transform:raise RuntimeError('Unsupported actual native node range: '+source)
+            row.update(status='ZERO_POINT_ARTICULATED_TRANSFORM_SKIPPED_NOT_GEOMETRY',
+                transformed_corner_count=0,zero_point_is_not_geometry_or_empty_proof=True,
+                positive_owned_link_or_visual_geometry_still_required=True)
+            emit();return
         row['status']='READ_COMPLETE';emit()
     try:
-        read_node(obj.root_scene_node,'obj.root_scene_node')
         getter=getattr(obj,'get_link_ids',None)
         if getter is not None:
             if not callable(getter) or not callable(getattr(obj,'get_link_scene_node',None)):
@@ -224,7 +232,17 @@ def read_current_native_world_bounds(obj, record_callback, logical_id=None):
                 raise RuntimeError('Ambiguous native articulated link IDs')
             links=declared if -1 in declared else [-1]+declared
             record['link_ids_including_documented_base']=links;emit()
-            for link in links:read_node(obj.get_link_scene_node(link),'obj.get_link_scene_node',link)
+        read_node(obj.root_scene_node,'obj.root_scene_node',allow_zero_transform=getter is not None)
+        if getter is not None:
+            for link in links:read_node(obj.get_link_scene_node(link),'obj.get_link_scene_node',link,
+                                       allow_zero_transform=True)
+        # The installed documented property supplies only this object's owned
+        # render-asset nodes, not arbitrary scene children or catalog geometry.
+        visuals=getattr(obj,'visual_scene_nodes',None)
+        if visuals is not None:
+            if callable(visuals):raise RuntimeError('Actual visual_scene_nodes property expected')
+            visuals=list(visuals);record['owned_visual_node_count']=len(visuals);emit()
+            for index,node in enumerate(visuals):read_node(node,'obj.visual_scene_nodes',visual_index=index)
         if not points:raise RuntimeError('No actual geometry-bearing root or articulated link node')
         low=[min(p[i] for p in points) for i in range(3)];high=[max(p[i] for p in points) for i in range(3)]
         if not all(math.isfinite(v) for v in low+high) or any(a>b for a,b in zip(low,high)) or not any(a<b for a,b in zip(low,high)):

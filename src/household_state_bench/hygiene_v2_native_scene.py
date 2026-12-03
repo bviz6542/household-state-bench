@@ -370,9 +370,13 @@ class EveningCareWorld(HygieneTaskWorld):
         index=len(self.native_bounds_attempts);self.native_bounds_attempts.append({})
         def snapshot(row):
             self.native_bounds_attempts[index]=row
+        try:
+            low,high=read_current_native_world_bounds(obj,snapshot,logical_id)
+            return self.np.asarray(low,dtype=float),self.np.asarray(high,dtype=float)
+        finally:
+            # Keep every reader snapshot/exception prefix in memory, but write
+            # the same final history once per query, including failed queries.
             self.write('native_bounds_attempts.json',self.native_bounds_attempts)
-        low,high=read_current_native_world_bounds(obj,snapshot,logical_id)
-        return self.np.asarray(low,dtype=float),self.np.asarray(high,dtype=float)
 
     def native_identity(self,obj,logical_id=None):
         from .native_mesh_frames import native_rows

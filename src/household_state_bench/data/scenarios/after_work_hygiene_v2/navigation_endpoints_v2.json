@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "scenario_id": "after_work_hygiene_v2",
+  "status": "SAME_SHELF_OBSERVED_ENDPOINT_REUSE_CLOTHES_MOTOR_PENDING",
+  "native_ready": false,
+  "full_reference_completed": false,
+  "model_evaluated": false,
+  "scope": "One additional robot source-approach authoring cell; cumulative six offset cells differ from the original pre-navigation-v1 layout. Historical five-cell evidence remains scoped to its checkpoint.",
+  "baseline_layout_sha256": "4b9a1ff444eed1e32ae8624cf55dfe4bbabc0547be476fb76c3c460cc8533910",
+  "baseline_layout_canonical_sha256": "aa3bfc9c1095fc63f7bab7b1fae5046be875aa55c78038d114b00a004c339d54",
+  "protected_current_layout_except_one_offset_and_this_reference_sha256": "a1f893c431db97c2d36842c72bed8dbc50a935d5794760e73975777c9ea437f8",
+  "change": {
+    "layout_json_pointer": "/region_approach_offsets_world_m/night_clothes_storage/0",
+    "old_offset_world_m": [
+      0.35,
+      0,
+      -0.55
+    ],
+    "new_offset_world_m": [
+      0.06984901428222656,
+      0.0,
+      -0.5509433746337891
+    ],
+    "offset_basis": "Actual current native item grip passed to the existing nav primitive, not its visual centre",
+    "observed_grip_world_m": [
+      -5.869999885559082,
+      0.7365885376930237,
+      4.949999809265137
+    ],
+    "old_nominal_floor_world_m": [
+      -5.519999885559082,
+      0.177588552236557,
+      4.399999809265137
+    ],
+    "old_canonical_sdk_endpoint_world_m": [
+      -5.519999980926514,
+      0.177588552236557,
+      4.399999618530273
+    ],
+    "reused_towel_canonical_sdk_endpoint_world_m": [
+      -5.8001508712768555,
+      0.177588552236557,
+      4.399056434631348
+    ]
+  },
+  "evidence": {
+    "path": "docs/evidence/hygiene_clothes_approach_v2/actual_record_excerpt_v1.json",
+    "sha256": "33f712dabc1a73b4ce026cb3b06cd3236fa06888575a69c5d64911d7a48d2cd8"
+  },
+  "current_saved_point_clearance": {
+    "radius_m": 0.25,
+    "start_clear": true,
+    "old_endpoint_clear": false,
+    "reused_endpoint_clear": true,
+    "vanity_native_id": 378,
+    "coordinate_basis": "Exact saved native world AABBs and the existing conservative XZ rectangle test; not continuous native collision contact"
+  },
+  "unchanged_floor_xz_guard_m": 0.04,
+  "protected_scenario_files_sha256": {
+    "object_locations.json": "ab346c1f94d3e085bcf3aa1672bf759009ae563fec2ca512d0f2b35a110b7cdf",
+    "inference_protocol.json": "2ba5fb9e2d9af03a182b709c4bfd5746bd57457b9de887fbf92b5ad4956ceb77",
+    "motion_bindings.json": "bb5008744d8c811baf0e5cd21e0daad79c8389048513e4546947220fdb29112c",
+    "definition.json": "e74feedd4bb6a807e5bb3f4ff8385d28479709ff6a57cdcd0354483e7385bdfe",
+    "private_human_policies.json": "158fe18ee045d9d7fa7eb71e8a2c9e496b25d6c5d8573016962beb0b99441db3",
+    "reference_settings_draft.json": "97ce5955275fdca7e49a1330f827ecff1a2f4e2fd790f1e4e6c10659ef3c9c9c"
+  },
+  "limitations": [
+    "The reused endpoint had actual native routing and a successful robot towel pickup in the same closed case. Its different clothes pickup, new start-to-end route and complete task remain unverified.",
+    "No actor/item/fixture source or goal pose moves, and no alternate endpoint search, clearance, partner, grasp, FK or success rule is weakened.",
+    "The old case remains a failed runtime attempt. This is not a model result, performance gain, new native feasibility proof or substituted successful rollout.",
+    "The new nominal XZ is relative to the measured native grip, which differs from the bundle visual centre. The existing single SDK projection remains mandatory."
+  ]
+}

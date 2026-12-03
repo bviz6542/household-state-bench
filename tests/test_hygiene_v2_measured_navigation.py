@@ -19,9 +19,19 @@ class MeasuredEndpointConsistencyTests(unittest.TestCase):
     def setUp(self):
         self.config=read(SCENARIO/'navigation_endpoints_v1.json')
         self.layout=read(SCENARIO/'layout_candidate.json')
+        # The later clothes approach is one separately evidenced authoring
+        # delta. This test still protects the historical five-cell checkpoint.
+        revision=read(SCENARIO/'navigation_endpoints_v2.json')
+        self.v1_layout=copy.deepcopy(self.layout)
+        self.assertEqual(self.v1_layout['region_approach_offsets_world_m']['night_clothes_storage']['0'],
+                         revision['change']['new_offset_world_m'])
+        self.v1_layout['region_approach_offsets_world_m']['night_clothes_storage']['0']=revision['change']['old_offset_world_m']
+        self.v1_layout['source_references'].pop('clothes_source_approach_v2')
+        self.assertEqual(hashlib.sha256(json.dumps(self.v1_layout,sort_keys=True,separators=(',',':'),
+                        ensure_ascii=False,allow_nan=False).encode()).hexdigest(),revision['baseline_layout_canonical_sha256'])
 
     def test_only_exact_five_offset_cells_changed_other_layout_fields_are_preserved(self):
-        protected=copy.deepcopy(self.layout)
+        protected=copy.deepcopy(self.v1_layout)
         for uid in ('0','1'):protected['station_approach_offsets_world_m']['bedroom_change'].pop(uid)
         for region,uid in [('bedroom_change_stage','0'),('bedroom_change_stage','1'),('used_towel_receiver','0')]:
             protected['region_approach_offsets_world_m'][region].pop(uid)

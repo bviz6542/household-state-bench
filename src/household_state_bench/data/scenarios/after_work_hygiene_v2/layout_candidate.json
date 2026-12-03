@@ -38,6 +38,11 @@
     "measured_navigation_endpoints": {
       "path": "benchmark/scenarios/after_work_hygiene_v2/navigation_endpoints_v1.json",
       "scope": "Only declared station/transport/standby authoring points corrected from actual saved-map measurements. No object poses, physical thresholds or task/motion success changed."
+    },
+    "clothes_source_approach_v2": {
+      "path": "benchmark/scenarios/after_work_hygiene_v2/navigation_endpoints_v2.json",
+      "sha256": "d3c4d8379334fbd75dfc8a99f80f1a4bd86a37e9d8933871970ccb42b228d215",
+      "scope": "One additional source approach cell reusing the saved successful towel endpoint; new clothes motor and route pending"
     }
   },
   "existing_context": {
@@ -1023,9 +1028,9 @@
     },
     "night_clothes_storage": {
       "0": [
-        0.35,
-        0,
-        -0.55
+        0.06984901428222656,
+        0.0,
+        -0.5509433746337891
       ],
       "1": [
         -0.35,

@@ -1,0 +1,299 @@
+{
+  "status": "CLOSED_REFERENCE013_SELECTED_SAVED_RECORDS_NOT_REEXECUTED",
+  "source_main": "2c9f452f530894ce80dfb1f53f0ac386a53e0fd6",
+  "seed": 107040013,
+  "archive_sha256": "6d69fa6061cd369d4ab53f9282b0c1b818c80c69974720a28cfbaaa5e83b6f93",
+  "raw_payload_sha256": {
+    "events.json": "efae32326b56d19aefc0446f2ac30ccf32548040dfb7b7f137f1a5f508a059f3",
+    "fixture_support_audit.json": "00b689066cbf52f438c114263224fb987c32b0e6d6ce82cfd39b95ab5eca156e",
+    "initial_layout_audit.json": "c4826a68da6c671851b08819d3e70a1906bf66aba49c1d5c55ef79c6f3cd1e97",
+    "result.json": "495c31be93a46d822b1d2ab4c4489578d10ca41e2b3fcaf964c7bdd8994ad1ca",
+    "native_v2_partial_state.json": "2269baca545d25b23617c48439a5eee9130ff15aee04aa0464bb22d275df3fba",
+    "layout.json": "ff266deaa452944544801bf99aa16614c73af84e46962253644a3ee76ab2abf8",
+    "source_snapshot/benchmark/scenarios/after_work_hygiene_v2/layout_candidate.json": "4b9a1ff444eed1e32ae8624cf55dfe4bbabc0547be476fb76c3c460cc8533910"
+  },
+  "events": [
+    {
+      "source_event_index": 17,
+      "record": {
+        "kind": "native_named_approach_projection",
+        "tick": 0,
+        "native_time_seconds": 0.0,
+        "actor_uid": 0,
+        "region": "linen_storage",
+        "target_world": [
+          -6.150150775909424,
+          1.0065611600875854,
+          4.949056625366211
+        ],
+        "nominal_world": [
+          -5.800150775909424,
+          0.177588552236557,
+          4.399056625366211
+        ],
+        "canonical_sdk_endpoint_world": [
+          -5.8001508712768555,
+          0.177588552236557,
+          4.399056434631348
+        ],
+        "projection_delta_world": [
+          -9.536743128535363e-08,
+          0.0,
+          -1.9073486345888568e-07
+        ],
+        "projection_distance_m": 2.132480599880018e-07,
+        "projection_xz_distance_m": 2.132480599880018e-07,
+        "endpoint_semantics": "hygiene_spatial_access_v24",
+        "projection_calls": 1,
+        "alternate_endpoint_search": false,
+        "reachability_or_grasp_success_implied": false
+      }
+    },
+    {
+      "source_event_index": 74,
+      "record": {
+        "kind": "native_grasp_ack",
+        "tick": 162,
+        "native_time_seconds": 16.199999999999974,
+        "actor": "robot",
+        "item": "face_towel",
+        "operation": "SUPPLY_ITEM",
+        "native_id": 384,
+        "actual_grasp_id": 384,
+        "force_grasp": false,
+        "physical_contact_validated": false
+      }
+    },
+    {
+      "source_event_index": 116,
+      "record": {
+        "kind": "native_release_ack",
+        "tick": 480,
+        "native_time_seconds": 47.99999999999958,
+        "actor": "robot",
+        "item": "face_towel",
+        "operation": "SUPPLY_ITEM",
+        "native_id": 384,
+        "native_hand_empty_after": true,
+        "support": {
+          "verified": true,
+          "on_parent": true,
+          "predicate_info": {
+            "object_handles": "hygiene_task_face_towel_:0000",
+            "receptacle_handles": "9579bcb2634795d7cd256d9c9a7819513f7727e6_:0000"
+          },
+          "native_id": 384,
+          "region_id": "basin_towel_stage",
+          "measured_world_center": [
+            -9.974847384470682,
+            0.8417296904740281,
+            -8.731457734919118
+          ],
+          "region_world_anchor": [
+            -9.965589714050292,
+            0.8164979219436646,
+            -8.725079040527344
+          ],
+          "horizontal_error_m": 0.011242428730314485,
+          "declared_tolerance_m": 0.04,
+          "FRAME_BOUND": false,
+          "physical_contact_validated": false
+        },
+        "pose_correction_after_release": false
+      }
+    },
+    {
+      "source_event_index": 138,
+      "record": {
+        "kind": "native_named_approach_projection_raw",
+        "tick": 496,
+        "native_time_seconds": 49.59999999999955,
+        "actor_uid": 0,
+        "region": "night_clothes_storage",
+        "requested_world_from_object_height": [
+          -5.519999885559082,
+          0.7365885376930237,
+          4.399999809265137
+        ],
+        "nominal_world": [
+          -5.519999885559082,
+          0.177588552236557,
+          4.399999809265137
+        ],
+        "current_walking_island": 0,
+        "actual_actor_start_world": [
+          -9.312915802001953,
+          0.177588552236557,
+          -7.099999904632568
+        ],
+        "canonical_sdk_endpoint_world": [
+          -5.519999980926514,
+          0.177588552236557,
+          4.399999618530273
+        ],
+        "projection_calls": 1,
+        "motor_profile": "hygiene_spatial_access_v24"
+      }
+    },
+    {
+      "source_event_index": 139,
+      "record": {
+        "kind": "native_named_approach_projection",
+        "tick": 496,
+        "native_time_seconds": 49.59999999999955,
+        "actor_uid": 0,
+        "region": "night_clothes_storage",
+        "target_world": [
+          -5.869999885559082,
+          0.7365885376930237,
+          4.949999809265137
+        ],
+        "nominal_world": [
+          -5.519999885559082,
+          0.177588552236557,
+          4.399999809265137
+        ],
+        "canonical_sdk_endpoint_world": [
+          -5.519999980926514,
+          0.177588552236557,
+          4.399999618530273
+        ],
+        "projection_delta_world": [
+          -9.536743128535363e-08,
+          0.0,
+          -1.9073486345888568e-07
+        ],
+        "projection_distance_m": 2.132480599880018e-07,
+        "projection_xz_distance_m": 2.132480599880018e-07,
+        "endpoint_semantics": "hygiene_spatial_access_v24",
+        "projection_calls": 1,
+        "alternate_endpoint_search": false,
+        "reachability_or_grasp_success_implied": false
+      }
+    },
+    {
+      "source_event_index": 140,
+      "record": {
+        "kind": "native_added_fixture_clearance",
+        "tick": 496,
+        "native_time_seconds": 49.59999999999955,
+        "actor_uid": 0,
+        "region": "night_clothes_storage",
+        "boxes": [
+          {
+            "min_world": [
+              -6.300000011920929,
+              0.17958855628967285,
+              4.774999812245369
+            ],
+            "max_world": [
+              -5.699999988079071,
+              1.079588532447815,
+              5.1249998062849045
+            ]
+          },
+          {
+            "min_world": [
+              -3.2899999171495438,
+              0.17958855628967285,
+              -7.6249998062849045
+            ],
+            "max_world": [
+              -2.8899999111890793,
+              0.7795885801315308,
+              -7.274999812245369
+            ]
+          },
+          {
+            "min_world": [
+              -5.500000178813934,
+              0.17958855628967285,
+              3.925000101327896
+            ],
+            "max_world": [
+              -4.600000202655792,
+              0.9595885276794434,
+              4.375000089406967
+            ]
+          }
+        ],
+        "inflated_radius_m": 0.25,
+        "direct_route_clear": false
+      }
+    },
+    {
+      "source_event_index": 141,
+      "record": {
+        "kind": "native_fixed_fixture_detour",
+        "tick": 496,
+        "native_time_seconds": 49.59999999999955,
+        "actor_uid": 0,
+        "region": "night_clothes_storage",
+        "points": null,
+        "reason": "Fixed start or named goal inside added-fixture clearance",
+        "trials": []
+      }
+    }
+  ],
+  "floor_fixtures": {
+    "open_linen_shelf": {
+      "verified": true,
+      "floor_y": 0.177588552236557,
+      "bottom_gap_m": 0.0020000040531158447,
+      "native_id": 376,
+      "bounds_min": [
+        -6.300000011920929,
+        0.17958855628967285,
+        4.774999812245369
+      ],
+      "bounds_max": [
+        -5.699999988079071,
+        1.079588532447815,
+        5.1249998062849045
+      ],
+      "physical_contact_validated": false
+    },
+    "open_laundry_hamper": {
+      "verified": true,
+      "floor_y": 0.177588552236557,
+      "bottom_gap_m": 0.0020000040531158447,
+      "native_id": 377,
+      "bounds_min": [
+        -3.2899999171495438,
+        0.17958855628967285,
+        -7.6249998062849045
+      ],
+      "bounds_max": [
+        -2.8899999111890793,
+        0.7795885801315308,
+        -7.274999812245369
+      ],
+      "physical_contact_validated": false
+    },
+    "dry_vanity_table": {
+      "verified": true,
+      "floor_y": 0.177588552236557,
+      "bottom_gap_m": 0.0020000040531158447,
+      "native_id": 378,
+      "bounds_min": [
+        -5.500000178813934,
+        0.17958855628967285,
+        3.925000101327896
+      ],
+      "bounds_max": [
+        -4.600000202655792,
+        0.9595885276794434,
+        4.375000089406967
+      ],
+      "physical_contact_validated": false
+    }
+  },
+  "observed_final_work_completed": [
+    "ShampooHair",
+    "WashFace"
+  ],
+  "result_status": "V2_REFERENCE_BLOCKED_OR_EXECUTION_ERROR_NOT_MODEL_RESULT",
+  "actual_final_tick": 496,
+  "same_case_model_calls": 0,
+  "scope": "Selected exact saved raw events plus recorded fixture identities; no new native query, route search, body pose or simulated result"
+}

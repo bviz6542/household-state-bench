@@ -1,0 +1,25 @@
+{
+  "status": "PASS_COMBINED_MAIN_CPU_NATIVE_REFERENCE_PENDING",
+  "actual_execution_commit": "5c7f6e1b8a1a1b428d8d6f3798f8c62ab6ca2f39",
+  "source_commit_before_metadata": "5c7f6e1b8a1a1b428d8d6f3798f8c62ab6ca2f39",
+  "tested_source_tree": "63ea6b06a45e424ba6d21de09df58b68797cdff4",
+  "unit_tests": {
+    "tests": 1751,
+    "expected_Windows_skips": 10,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 35.34,
+    "log_sha256": "6e2bbb6d9a51a989e7be251bf4753580d820c69ab56cc2dbc15d5df56a2788e8"
+  },
+  "source_peer": "benchmark/evidence/workspace_dock_route_v7_development/root_integration_peer_v2.json",
+  "historical_case116710000": "ConsumedRuntimeGraspFailure40.464/model0/closedrawpreserved, notVLMfailure",
+  "new_reference116710001": "Unreserved; currentlegacypickuprestored/helddestinationonlynewroute",
+  "model116720000": "Unreserved; actualvalidwholehumanDockref+originalmovieQA required",
+  "hosted_CI": "Not claimed",
+  "CLI": "No historicalcatalogCLIrepeat forruntime-onlypatch",
+  "metadata_only_paths": [
+    "benchmark/evidence/workspace_dock_route_v7_development/root_integration_peer_v2.json",
+    "benchmark/evidence/workspace_dock_route_v7_development/main_integration_CPU_v2.json"
+  ],
+  "actual_new_native_or_model": 0
+}

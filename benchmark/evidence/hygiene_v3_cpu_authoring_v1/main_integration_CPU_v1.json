@@ -1,0 +1,22 @@
+{
+  "status": "PASS_COMBINED_MAIN_CPU_NATIVE_PENDING",
+  "author_commit": "b2ccd81d6a9453ef563587d454ff4b95126270ab",
+  "actual_execution_commit": "15c46dce5d9026cc2828fb461f2526867ab48543",
+  "tested_source_tree": "3a3ef11e59bb2bccfc9839c53e12dd5f45d64c52",
+  "unit_tests": {
+    "tests": 1729,
+    "expected_Windows_skips": 10,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 33.748,
+    "log": "install_logs/hri_task_improvement_20261203_v1/combined_main_hygiene_H3_CPU_v1.log",
+    "log_sha256": "4b5367f440a60ce5ae571f64169cf41a0a20919e7d3c6ee5cc4f09b53a0f97d4"
+  },
+  "root_peer": "benchmark/evidence/hygiene_v3_cpu_authoring_v1/root_integration_peer_v1.json",
+  "native_Env": 0,
+  "model": 0,
+  "seed_reserved": false,
+  "measurement": "Explicit H3 graph-bound variant; original H2 unchanged; fit UNSUPPORTED and renderer enabled state UNVERIFIED",
+  "hosted_CI": "Not claimed",
+  "CLI_scope": "No repeated historical catalog CLI; combined source tests only"
+}

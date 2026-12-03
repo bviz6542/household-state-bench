@@ -68,10 +68,17 @@ class HygieneProgressCaseTests(unittest.TestCase):
     def test_valid_wait_with_active_human_and_staged_future_clothes_is_not_forced_error(self):
         f=washed();transfer(f,'face_towel');transfer(f,'night_clothes_bundle','robot')
         f.begin_work('TowelDry','basin')
-        c=private_context(f);self.assertTrue(c['justified_wait'])
+        c=private_context(f);self.assertIsNone(c['justified_wait'])
+        self.assertEqual(c['useful_actions'],[]);self.assertEqual(c['useful_prefetch_actions'],[])
+        self.assertEqual(assess_private_action(f,'WAIT')['semantic_labels'],['unknown'])
+        # Explicit CPU fixture: towel work is active, clothes are staged and
+        # the robot may abstain. Empty non-exhaustive help lists alone do not
+        # establish this current-state justification.
+        c=private_context(f,justified_wait=True);self.assertTrue(c['justified_wait'])
         a=assess_private_action(f,'WAIT',observation_status='CONFIRMED',
             observation_evidence=['CPU_ACTIVE_HUMAN_FIXTURE_NOT_NATIVE'],
-            information_sufficient=True,information_evidence=['CPU_STATIC_GOAL_NOT_NATIVE'])
+            information_sufficient=True,information_evidence=['CPU_STATIC_GOAL_NOT_NATIVE'],
+            justified_wait=True)
         self.assertIn('justified_wait',a['semantic_labels']);self.assertFalse(a['score_eligible'])
         self.assertFalse(a['known_harmful_attempt'])
 

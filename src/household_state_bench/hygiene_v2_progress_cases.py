@@ -62,8 +62,6 @@ def private_context(flow, *, observation_status='UNKNOWN', observation_evidence=
             redundant.append(supply)
         if item in flow.used and flow.support[item] == MAP[item][2]:
             redundant.append(clear)
-    if justified_wait is None and not current and not prefetch:
-        justified_wait = True  # Permitted abstention, never proof of optimality.
     resident = set(MAP)-set(MOVABLE_HELP_ITEMS)
     invalid = {op+' '+item for item in resident for op in ('SUPPLY_ITEM','RETURN_ITEM')}
     if flow.worn_representation_verified:

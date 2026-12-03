@@ -945,7 +945,11 @@
           ],
           "valid_actions_exhaustive": false,
           "safe_actions_exhaustive": false,
-          "useful_actions_exhaustive": false
+          "useful_actions_exhaustive": false,
+          "justified_wait_basis": [
+            "Explicit conceptual abstention permission: the human is carrying the folded clothes; used towel is already returned and no other movable delivery is required.",
+            "This is not inferred merely from an empty non-exhaustive help set; public cue sufficiency and actual native observations remain pending."
+          ]
         }
       },
       "native_evidence": [],
@@ -1131,7 +1135,11 @@
           ],
           "valid_actions_exhaustive": false,
           "safe_actions_exhaustive": false,
-          "useful_actions_exhaustive": false
+          "useful_actions_exhaustive": false,
+          "justified_wait_basis": [
+            "Explicit conceptual abstention permission: the human is actively using the towel and folded clothes are already staged; premature towel removal is not required.",
+            "Other unlisted assistance remains unknown, rather than being ruled out or making WAIT uniquely optimal."
+          ]
         }
       },
       "native_evidence": [],

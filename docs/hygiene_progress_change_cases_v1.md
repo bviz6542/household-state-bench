@@ -32,6 +32,9 @@ While its own transport is running, the adapter emits unknown help annotations
 and an explicit in-flight flag, rather than treating that claim as a new human
 conflict or response opportunity. Unrelated native executor jobs are not inferred
 from the pure workflow.
+An empty non-exhaustive help list does not itself justify WAIT. Its default
+remains unknown; the two conceptual permitted-WAIT cases explicitly declare
+the current human activity and already prepared movable inputs as their basis.
 
 Every authored pair currently has `observation_status=UNKNOWN`, no native
 evidence and `measured_results=null`. In particular, the released-towel

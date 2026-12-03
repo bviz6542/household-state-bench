@@ -1,6 +1,8 @@
 """New V21/main-child boundaries, using CPU fixtures and no native constructors."""
 import importlib.util
 import io
+import gzip
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -75,22 +77,50 @@ class FamilyV21Boundaries(unittest.TestCase):
             with self.assertRaises(ValueError):
                 worker.validate_controls(dict(self.controls(), **changes))
 
-    def test_preserved_reference32_exact_sources_need_no_physical_exception(self):
+    def preserved_reference_sources(self):
         evidence = json.loads((ROOT / 'benchmark/evidence/family_livingroom_qwen_v21/source_readiness.json').read_text(encoding='utf-8'))
-        sources = evidence['preserved_reference']['nonasset_source_sha256']
+        return evidence['preserved_reference']['nonasset_source_sha256']
+
+    def historical_reference_fixture(self, sources):
+        # The preserved reference predates the GPU2 opt-in adapter. Keep its
+        # actual bytes in a test-only checkout; production still rejects a
+        # changed physical source and needs a fresh qualified reference.
+        adapter = 'src/household_state_bench/native_runtime_adapter.py'
+        fixture = ROOT / 'benchmark/evidence/family_livingroom_qwen_v21/fixtures/native_runtime_adapter_reference_v21.py.gz'
+        old_adapter = gzip.decompress(fixture.read_bytes())
+        self.assertEqual(hashlib.sha256(old_adapter).hexdigest(), sources[adapter])
+        repo = self.folder()
+        for rel in set(sources) | worker.REQUIRED:
+            path = repo / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(old_adapter if rel == adapter else (ROOT / rel).read_bytes())
+        return repo
+
+    def test_preserved_reference32_exact_sources_need_no_physical_exception(self):
+        sources = self.preserved_reference_sources()
+        repo = self.historical_reference_fixture(sources)
         current = dict(sources)
-        current.update({rel: worker.legacy.sha(ROOT / rel) for rel in worker.REQUIRED})
+        current.update({rel: worker.legacy.sha(repo / rel) for rel in worker.REQUIRED})
         plan = dict(controls=dict(source_sha256=current))
         ref = dict(source_files=[dict(path=k, sha256=v) for k, v in sources.items()])
-        verified = worker.reference_source_contract(plan, ref, ROOT)
+        verified = worker.reference_source_contract(plan, ref, repo)
         self.assertEqual(len(verified), 32)
         self.assertEqual(sum(k.endswith('.py') for k in verified), 20)
         bad = dict(current)
         bad['src/household_state_bench/native_family_livingroom.py'] = '0' * 64
         with self.assertRaisesRegex(ValueError, 'reference source changed'):
-            worker.reference_source_contract(dict(controls=dict(source_sha256=bad)), ref, ROOT)
+            worker.reference_source_contract(dict(controls=dict(source_sha256=bad)), ref, repo)
         self.assertEqual(worker.legacy.sha(ROOT / 'scripts/run_family_livingroom_qwen.py'),
                          '255967bd431138ba3a203bf40349b8bad017f1972f20b372716e0d918005c5e4')
+
+    def test_current_changed_adapter_cannot_reuse_preserved_reference32(self):
+        sources = self.preserved_reference_sources()
+        adapter = 'src/household_state_bench/native_runtime_adapter.py'
+        self.assertNotEqual(worker.legacy.sha(ROOT / adapter), sources[adapter])
+        current = {rel: worker.legacy.sha(ROOT / rel) for rel in set(sources) | worker.REQUIRED}
+        ref = dict(source_files=[dict(path=k, sha256=v) for k, v in sources.items()])
+        with self.assertRaisesRegex(ValueError, 'V21 reference source changed: ' + adapter):
+            worker.reference_source_contract(dict(controls=dict(source_sha256=current)), ref, ROOT)
 
     def group_fixture(self):
         base = self.folder()

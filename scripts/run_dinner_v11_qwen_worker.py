@@ -6,6 +6,7 @@ reference, seed, direct-parent/model identities and inherited flock validation.
 """
 import argparse
 import ast
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,17 +19,51 @@ import run_dinner_v9_qwen_worker_v1 as legacy
 PROTOCOL = 'dinner_v11_full_horizon_qwen27b_v1'
 MODEL_ONLY_FILES = {'src/household_state_bench/dinner_v9_qwen.py'}
 NATIVE_SOURCE = 'src/household_state_bench/native_dinner_reference.py'
+# Authored from the actual0d55 reference and reviewed7273+V11 model entry.
+# These literals are never derived from a candidate input during validation.
+REFERENCE_NATIVE_LF_SHA256 = 'c4046b8251e6982e8457bdf30c42a3eac2e72f67b581dc9a6f76599d725b4101'
+MODEL_NATIVE_LF_SHA256 = 'd44709637724abd7aad6687c48e8fa0643a955d490c2c4230346a7950cf2da91'
+RUNTIME_SHA256 = 'f17be7614a1e984bfdf961f27addf3678a6a811c2f5a0d15e3b5ca18c06bc81b'
+ASSET_MANIFEST_SHA256 = 'a1807445cf2e7ae844a43cbb52b0fb1856e667e877fada1eeb384acdce27b8b9'
+CALIBRATION_SHA256 = {
+    'portion_stance_plan':'30046413e3b461793f6df5e4cf5b1ee1b363b526905844a1577c31e92ac5d1b1',
+    'wash_stance_plan':'bbd9f64372db0bbfb35f70fdec8f92d41c134aad64f607455a9072e60bda0bdb'}
 
 
 class ScriptedReferencePath(ast.NodeTransformer):
     """These branches are false for the actual scripted_reference controller."""
+    def __init__(self):
+        self.in_execute=False
+        self.direct_assignments=set()
+
+    def visit_FunctionDef(self,node):
+        if self.in_execute:
+            return node  # Nested physical helpers must remain wholly exact.
+        if node.name!='_execute':
+            return self.generic_visit(node)
+        self.in_execute=True
+        self.direct_assignments={id(n)for n in node.body if isinstance(n,ast.Assign)}
+        try:return self.generic_visit(node)
+        finally:self.in_execute=False;self.direct_assignments=set()
+
     def visit_Assign(self, node):
-        if any(isinstance(t, ast.Name) and t.id in ('latest_v9','latest_v11') for t in node.targets):
+        targets=[t.id for t in node.targets if isinstance(t,ast.Name)]
+        if self.in_execute and id(node) in self.direct_assignments and any(t in ('latest_v9','latest_v11')for t in targets):
+            if len(node.targets)!=1 or len(targets)!=1:
+                raise ValueError('Unknown model-entry assignment shape')
+            expressions={
+                'latest_v9':[
+                    "robot_controller=='frozen_qwen27b'and getattr(args,'protocol_version',None)=='dinner_full112_qwen27b_v1'",
+                    "robot_controller=='frozen_qwen27b'and getattr(args,'protocol_version',None)in('dinner_full112_qwen27b_v1','dinner_v11_full_horizon_qwen27b_v1')"],
+                'latest_v11':["robot_controller=='frozen_qwen27b'and getattr(args,'protocol_version',None)=='dinner_v11_full_horizon_qwen27b_v1'"]}
+            allowed={ast.dump(ast.parse(s,mode='eval').body,include_attributes=False)for s in expressions[targets[0]]}
+            if ast.dump(node.value,include_attributes=False)not in allowed:
+                raise ValueError('Only known side-effect-free model-entry flag expressions may normalize')
             return None
         return self.generic_visit(node)
 
     def visit_If(self, node):
-        if isinstance(node.test, ast.Name) and node.test.id in ('latest_v9','latest_v11','neural_mode','teacher_mode'):
+        if self.in_execute and isinstance(node.test, ast.Name) and node.test.id in ('latest_v9','latest_v11','neural_mode','teacher_mode'):
             result=[]
             for child in node.orelse:
                 value=self.visit(child)
@@ -40,7 +75,7 @@ class ScriptedReferencePath(ast.NodeTransformer):
         node=self.generic_visit(node)
         # Independently reviewed7273 metadata correction. Keep every physical
         # and remaining audit expression exact; recognize only these literals.
-        if (isinstance(node.func,ast.Name) and node.func.id=='write' and node.args
+        if (self.in_execute and isinstance(node.func,ast.Name) and node.func.id=='write' and node.args
                 and isinstance(node.args[0],ast.Constant) and node.args[0].value=='dining_layout_profile_v11.json'):
             if len(node.args)!=2:raise ValueError('Unknown dining actuation audit call')
             value=node.args[1]
@@ -71,9 +106,19 @@ class ScriptedReferencePath(ast.NodeTransformer):
         return node
 
 
-def reference_path_ast(source):
+def native_source_fingerprint(source):
+    return hashlib.sha256(source.replace('\r\n','\n').encode('utf-8')).hexdigest()
+
+
+def _normalized_reference_ast(source):
     tree=ast.parse(source)
     return ast.dump(ScriptedReferencePath().visit(tree),include_attributes=False)
+
+
+def reference_path_ast(source):
+    if native_source_fingerprint(source) not in (REFERENCE_NATIVE_LF_SHA256,MODEL_NATIVE_LF_SHA256):
+        raise ValueError('Unreviewed whole native module; a new reference/source review is required')
+    return _normalized_reference_ast(source)
 
 
 def validate_reference(plan):
@@ -113,6 +158,25 @@ def validate_reference(plan):
             or freeze.get('portion_motion_profile')!='legacy'
             or freeze.get('timings')!=dict(wash=5.,chop=4.,cook=25.,control_dt=.1)):
         raise ValueError('Wrong actual V11 reference condition')
+    argv=freeze.get('argv',[])
+    def reference_argument(key):
+        if not isinstance(argv,list) or argv.count(key)!=1:
+            raise ValueError('Missing/duplicate actual reference physical argument: '+key)
+        return argv[argv.index(key)+1]
+    reference_repo=Path(reference_argument('--repo')).resolve()
+    for role,expected in CALIBRATION_SHA256.items():
+        supplied=Path(inputs[role]['path'])
+        relative=Path(reference_argument('--'+role.replace('_','-'))).resolve().relative_to(reference_repo).as_posix()
+        if freeze.get('source_sha256',{}).get(relative)!=expected or legacy.digest(supplied)!=expected:
+            raise ValueError('Actual calibration role differs from qualified reference: '+role)
+    runtime=Path(inputs['runtime']['path'])
+    if legacy.digest(runtime)!=RUNTIME_SHA256 or legacy.read(runtime)!=freeze.get('runtime'):
+        raise ValueError('Actual runtime role differs from qualified reference')
+    assets=Path(plan['assets']).resolve();manifest=Path(inputs['asset_manifest']['path']).resolve()
+    if (assets!=Path(reference_argument('--assets')).resolve() or manifest!=assets/'manifest.json'
+            or freeze.get('asset_manifest_sha256')!=ASSET_MANIFEST_SHA256
+            or legacy.digest(manifest)!=ASSET_MANIFEST_SHA256):
+        raise ValueError('Actual asset root/manifest differs from qualified reference')
     native_identity=closed.get('native_identity')
     if native_identity and Path('/proc/'+str(native_identity['pid'])).exists():
         raise ValueError('The reference native process is still present')
@@ -130,7 +194,11 @@ def validate_reference(plan):
         if legacy.digest(source)!=expected:
             raise ValueError('Reference source snapshot changed: '+rel)
         if rel==NATIVE_SOURCE:
-            if reference_path_ast(source.read_text(encoding='utf-8'))!=reference_path_ast((repo/relpath).read_text(encoding='utf-8')):
+            before=source.read_text(encoding='utf-8');after=(repo/relpath).read_text(encoding='utf-8')
+            if (native_source_fingerprint(before)!=REFERENCE_NATIVE_LF_SHA256
+                    or native_source_fingerprint(after)!=MODEL_NATIVE_LF_SHA256):
+                raise ValueError('Reference/actor native source pair differs from the exact approved protocol')
+            if reference_path_ast(before)!=reference_path_ast(after):
                 raise ValueError('Scripted physical execution changed beyond explicit model-only entry branches')
         elif rel in MODEL_ONLY_FILES:
             continue  # This client was not executed by the scripted reference.

@@ -24,6 +24,10 @@ def workspace_context(flow, observation):
     """Preserve shared transport and the V6 destination-clearance dependency."""
     flow.validate(observation)
     out = _context()
+    if ('robot' in observation['held_by'].values()
+            or any(claim['actor'] == 'robot' for claim in flow.claims.values())):
+        out['robot_current_action_inflight'] = True
+        return out
     useful = [' '.join(action) for action in flow.help_set(observation)
               if action != ('WAIT',)]
     out['useful_actions'] = useful
@@ -50,6 +54,10 @@ def exercise_context(flow):
     """A released prop can remain reserved across the real curl pause."""
     out = _context()
     audit = flow.private_audit()
+    if any(obj['held_by'] == 'robot' or obj['claim']
+           and obj['claim']['actor'] == 'robot' for obj in audit['objects'].values()):
+        out['robot_current_action_inflight'] = True
+        return out
     useful = [a for a in flow.private_helpful_actions() if a != 'WAIT']
     out['useful_actions'] = useful
     out['valid_actions'] = useful + ['WAIT']

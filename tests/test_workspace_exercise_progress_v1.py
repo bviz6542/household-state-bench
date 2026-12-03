@@ -29,6 +29,20 @@ def gym_evidence(key, **fields):
 
 
 class ProgressContextTests(unittest.TestCase):
+    def test_existing_robot_transport_is_not_a_second_decision_opportunity(self):
+        flow, obs = office()
+        flow.claim('robot', 'usb_dock', obs)
+        context = workspace_context(flow, obs)
+        self.assertTrue(context['robot_current_action_inflight'])
+        self.assertEqual(context['valid_actions'], [])
+        self.assertEqual(context['useful_actions'], [])
+        self.assertIsNone(context['justified_wait'])
+        gym = ExerciseSessionWorkflowV2()
+        gym.claim_transport('robot', 'SUPPLY_ITEM', 'water_bottle')
+        context = exercise_context(gym)
+        self.assertTrue(context['robot_current_action_inflight'])
+        self.assertEqual(context['useful_actions'], [])
+
     def test_private_pair_specs_are_not_observed_native_or_model_results(self):
         root = Path(__file__).resolve().parents[1]
         for scenario in ('workspace_relocation_v6', 'home_exercise_v2'):

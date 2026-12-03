@@ -1,0 +1,49 @@
+{
+  "schema": "dinner_v11_full_horizon_main_integration_CPU_v1",
+  "status": "FIXED_SOURCE_AND_INPUT_GUARDS_COMBINED_CPU_PASS_NOT_ACTUAL_MODEL_RESULT",
+  "source_commits": [
+    "5cb789c",
+    "8d920ce5b3a3fe34765193f3a2ddbbf5b160a58d",
+    "0f98687",
+    "188f263"
+  ],
+  "base": "7273ce980aa48e0ad0e64a0b1bceecc1ec2e4eb3",
+  "protocol": "dinner_v11_full_horizon_qwen27b_v1",
+  "condition": {
+    "max_choices": 1024,
+    "max_native_seconds": 900,
+    "model": "original Qwen27B",
+    "generation": "192 suffix tokens, greedy, nonthinking",
+    "observation": "three same-paused-tick public images, static mission/grammar and actual own last-eight feedback",
+    "legacy_64_condition_unchanged": true,
+    "new_output_repair_or_action_mask": false
+  },
+  "reference_relation": "Exact approved old/current LF-normalized native source pair, then scripted-reference AST correspondence; actual external calibration roles/runtime/assets linked to the preserved successful reference. Different outcome/physical inputs do not qualify via a declared hash alone.",
+  "independent_review": {
+    "initial_status": "CHANGES_REQUESTED",
+    "initial_sha256": "12953dc5ecb9c79cdf57980dbd5799b708de1d293d143e60cc05f203603eb74d",
+    "initial_path": "install_logs/hri_task_improvement_20261203_v1/dinner_v11_full_horizon_main_integration_peer_v1.json",
+    "fixed_status": "P1_AND_P2_RESOLVED_NO_NEW_BLOCKING_FINDING",
+    "fixed_sha256": "2095180392cbcfb4b27bc09d3aec5c149808bd307ce1409266ec1a30b2820fb5",
+    "fixed_path": "install_logs/hri_task_improvement_20261203_v1/dinner_v11_full_horizon_main_integration_peer_supplement_v2.json",
+    "prior_guards": "Preserved initial finding and failed-boundary interpretation, not a corrupted actual experiment."
+  },
+  "combined_CPU": {
+    "tests": 1678,
+    "expected_windows_skips": 10,
+    "seconds": 36.637,
+    "failures": 0,
+    "errors": 0,
+    "log": "install_logs/hri_task_improvement_20261203_v1/combined_main_dinner_v11_full_horizon_fixed_CPU_v1.log",
+    "log_sha256": "098ae21758453abae937826c06901deb2ef196d5a590d9ce00a8c0e8826f0496"
+  },
+  "execution_scope": {
+    "new_model": 0,
+    "new_native": 0,
+    "new_seed_reserved": false,
+    "requires": "Fresh published-main Node checkout, actual Native39 source/file qualification, exact CPU prospective plan and current owned-exit/GPU0 UUID/resource/kernel-flock gates before one manual group."
+  },
+  "interpretation": "One new layout and inference-budget condition. Do not causally attribute comparisons to a single changed factor, relabel old64 tails as further model decisions, or claim CPU tests establish native/visual/model performance.",
+  "private_information": "No human future order, private annotations or reference answer added to model input.",
+  "hosted_CI": "No hosted-CI claim."
+}

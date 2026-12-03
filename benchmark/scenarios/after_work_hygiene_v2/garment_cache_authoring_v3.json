@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "scenario_id": "after_work_hygiene_v2",
+  "kind": "INITIAL_GARMENT_PRIVATE_CACHE_AUTHORING_V3",
+  "status": "BOUNDED_PRIVATE_STAGING_DECLARED_NATIVE_RECHECK_PENDING",
+  "scope": "INITIAL_NONCOLLIDING_GARMENT_VISUAL_STAGING_ONLY_NOT_TASK_OBJECT_OR_WORN_POSE",
+  "private_cache_staging": {
+    "kind": "BOUNDED_BELOW_FLOOR_PRIVATE_CACHE_V1",
+    "bounds_world_m": {
+      "min": [
+        -16.0,
+        -16.0,
+        -16.0
+      ],
+      "max": [
+        16.0,
+        -6.0,
+        16.0
+      ]
+    },
+    "minimum_visual_top_below_floor_m": 5.0
+  },
+  "offscene_visual_bottom_center_world_m": {
+    "torso": [
+      -10.515589714050293,
+      -8.0,
+      -8.19507884979248
+    ],
+    "left_upper_arm": [
+      -10.515589714050293,
+      -9.0,
+      -8.19507884979248
+    ],
+    "right_upper_arm": [
+      -10.515589714050293,
+      -10.0,
+      -8.19507884979248
+    ],
+    "left_thigh": [
+      -10.515589714050293,
+      -11.0,
+      -8.19507884979248
+    ],
+    "right_thigh": [
+      -10.515589714050293,
+      -12.0,
+      -8.19507884979248
+    ],
+    "left_shin": [
+      -10.515589714050293,
+      -13.0,
+      -8.19507884979248
+    ],
+    "right_shin": [
+      -10.515589714050293,
+      -14.0,
+      -8.19507884979248
+    ]
+  },
+  "location_basis": "Stack beneath the already measured initial-human bathroom floor XZ rather than the old X0..6 outside-house line. One fixed declaration per part; no pose/height/seed search.",
+  "spacing_m": 1.0,
+  "pose_readback_maximum_absolute_error_UNCHANGED": 1e-05,
+  "rationale": "The old private Y=-1000 staging is unnecessary for a small indoor scene and poorly conditions float32 translation readback. Native full reference107040009 bound three parts before the fourth left-thigh readback rejected; failedpostassignmentmatrix was not recorded. Float32 precision is a consistent arithmetic hypothesis, not an independently recovered failed native matrix. Preserve the strict source/body pose gate and original failed run.",
+  "coordinate_conditioning": "All cache coordinates and fixed-size part centres remain near16m or less; private cache points are far below known house floor. Cached visual occlusion remains a native/render verification, not a proof from the plane alone.",
+  "unchanged": [
+    "Actual task tool/fixture/actor poses and all goals/timings/actions",
+    "Ten-degree INITIAL bind authoring criterion and1.2..1.9m span",
+    "All seven original meshes/scales/source markers/bone fit/coverage limits",
+    "Native source/body readback1e-5, navigation/reach/support/ray/bed gates",
+    "Existing actual dressing/release/worn activation sequence"
+  ],
+  "new_native_fit_verified": false,
+  "model_evaluated": false,
+  "previous_failed_run_relabelled": false
+}

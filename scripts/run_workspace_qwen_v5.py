@@ -49,7 +49,26 @@ def seed_binding(plan, timeout=10.):
     return dict(path=str(path), sha256=sha(path), parent_pid=os.getppid(), native_pid=os.getpid())
 
 
-def main():
+def world_type(variant='v5'):
+    """Fixed opt-in binding; the historical V5 entry point stays V5."""
+    if variant=='v5':
+        from household_state_bench.workspace_qwen_v5 import QwenWorkspaceV5World
+        return QwenWorkspaceV5World
+    if variant=='v6':
+        from household_state_bench.workspace_qwen_v6 import QwenWorkspaceV6World
+        return QwenWorkspaceV6World
+    raise ValueError('Unknown explicit workspace variant')
+
+
+def validate_variant(plan,variant):
+    if variant not in ('v5','v6'):
+        raise ValueError('Unknown explicit workspace variant')
+    if variant=='v6'and(plan.get('runtime_version')!='workspace_interdependent_anatomical_v6'
+            or plan['controls'].get('version')!='workspace_interdependent_anatomical_v6'):
+        raise ValueError('Explicit V6 world/plan binding required')
+
+
+def main(*,variant='v5'):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--plan', required=True)
     ap.add_argument('--plan-sha256', required=True)
@@ -58,6 +77,7 @@ def main():
     if sha(args.plan) != args.plan_sha256:
         raise ValueError('Frozen plan SHA differs')
     plan = json.loads(Path(args.plan).read_text(encoding='utf-8'))
+    validate_variant(plan,variant)
     repo = Path(plan['repo']).resolve()
     if repo.parent != SHARED/'task_worktrees':
         raise ValueError('Exact execution repository must be in task_worktrees')
@@ -73,7 +93,7 @@ def main():
             or os.environ.get('PYTHONNOUSERSITE') != '1'):
         raise RuntimeError('Pinned Native3.9 interpreter/libraries required')
     if plan.get('max_native_seconds') != 300 or plan.get('max_decisions') != 64:
-        raise ValueError('Frozen V5 300-native-second/64-choice pilot required')
+        raise ValueError('Frozen '+variant.upper()+' 300-native-second/64-choice pilot required')
     import fcntl
     actual, expected = os.fstat(args.lock_fd), (SHARED/'outputs/operator_records/pro6000_gpu0.lock').stat()
     if (actual.st_dev, actual.st_ino) != (expected.st_dev, expected.st_ino):
@@ -99,13 +119,18 @@ def main():
         raise ValueError('Operator-owned worker-exit record required')
     reservation = seed_binding(plan)
     sys.path.insert(0, str(repo/'src'))
+    if variant=='v6':
+        # Same preserved native source paths used by the completed V6 reference.
+        for relative in ('vendor/prototypes/family_travel_packing_v1/source',
+                         'vendor/prototypes/dinner_preparation_v3/source'):
+            sys.path.insert(0,str(repo/relative))
     from household_state_bench.workspace_transition_world import API_PINS
     installed = plan['controls']['installed_transition_sources']
     if set(installed) != set(API_PINS) or any(sha(installed[key]) != value for key,value in API_PINS.items()):
         raise ValueError('Pinned installed native controller sources differ')
-    from household_state_bench.workspace_qwen_v5 import QwenWorkspaceV5World
     from household_state_bench.public_scene_qwen import PublicSceneQwenClient
-    world = QwenWorkspaceV5World.__new__(QwenWorkspaceV5World)
+    World=world_type(variant)
+    world = World.__new__(World)
     outcome = dict(status='UNSCORED_RUNTIME_INTERRUPTION', pid=os.getpid(),
         parent_pid=os.getppid(), seed=plan['seed'], main_commit=plan['main_commit'],
         seed_reservation=reservation,

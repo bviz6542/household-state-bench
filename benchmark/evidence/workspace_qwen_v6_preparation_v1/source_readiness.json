@@ -1,0 +1,43 @@
+{
+  "status": "AUTHOR_CPU_READY_REVIEW_PENDING_NOT_DEPLOYED",
+  "base_main": "702c49af8eb39ab421e44203282132f20665b758",
+  "source_sha256": {
+    "scripts/run_workspace_qwen_v5.py": "399ab328396832461a02a78717f8bc9f1da98d3c70c07075cfe7f2054b02e23a",
+    "scripts/run_workspace_qwen_v6.py": "43e52ba8de4f48b92b12e32d2857ac488f172e575e246074cd8b7baa97b71e69",
+    "tests/test_workspace_qwen_v6_worker.py": "34b97ce87bc5c0efd40ef1b8cdafe5ff48df82f0b4ceb224f555d11ff52277b5"
+  },
+  "change": "ExplicitV6 wrapper selects existing QwenWorkspaceV6World through default-preserving ownedV5 worker; native vendor source paths and exact V6 plan version guard added. Common group/modelserver unchanged.",
+  "CPU": {
+    "workspace_tests": 157,
+    "combined_utf8": 1616,
+    "expected_skips": 10,
+    "combined_log_sha256": "cb74e918d826476d76ee6f91120710566df7e856598a00f31cebf158136e3aa0",
+    "prior_default_locale_failure": "cp949 read_text in two existing DinnerV10 tests; original log retained; no production/task source changed to suppress"
+  },
+  "reference": {
+    "S_seed": 108620003,
+    "native_seconds": 65.648,
+    "critical_core_published_SHA_matches": 26,
+    "whole_reference_reexecution": 0
+  },
+  "prospective": {
+    "candidate_seed": 116600000,
+    "seed_reserved": false,
+    "group": "existing run_main_qwen_task_group_v1.py",
+    "worker": "scripts/run_workspace_qwen_v6.py",
+    "model": "Original Qwen/Qwen3.8-27B pinned1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "max_decisions": 64,
+    "max_native_seconds": 300,
+    "max_suffix_tokens": 192,
+    "static_actions": 6,
+    "WAIT_nominal_native_seconds": 1,
+    "own_feedback_limit": 8,
+    "training": false
+  },
+  "actual_native_or_model": 0,
+  "remaining": [
+    "ROOT independent source review and main integration",
+    "Clean latestmain stage +actualNative39 source-only preflight",
+    "Fresh prospective group freeze then ROOT GPU window approval"
+  ]
+}

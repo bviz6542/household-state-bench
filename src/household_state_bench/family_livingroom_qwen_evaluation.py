@@ -138,6 +138,12 @@ class EvaluationMixin:
     def _current_goal(self):
         return self.flow.current_progress()['complete'] and not self.jobs
 
+    def advance_evaluation_job(self, uid, job):
+        """Preserve the historical dispatch unless a version explicitly opts in."""
+        return (self.advance_human_work(job)
+                if uid == 1 and job['kind'] in ('PackItem', 'FinishBag')
+                else self.advance_transport(uid, job))
+
     def run(self):
         """R19 tick body unchanged; incomplete evaluation is a bounded outcome.
 
@@ -154,9 +160,7 @@ class EvaluationMixin:
                 for uid, job in list(self.jobs.items()):
                     if job['kind'] == 'Wait':
                         continue
-                    done = (self.advance_human_work(job)
-                            if uid == 1 and job['kind'] in ('PackItem', 'FinishBag')
-                            else self.advance_transport(uid, job))
+                    done = self.advance_evaluation_job(uid, job)
                     if done:
                         if uid == 0:
                             self.feedback(job.get('public_action', job['kind'] + ' ' + job['key']),
@@ -247,7 +251,18 @@ class EvaluationMixin:
             known_unvalidated_branches='Human waiting-bag pickup and source-to-work body reach; preserve as unscored runtime interruptions, no automatic fallback or retry.'))
 
 
-def native_driver_class():
+class EvaluationV21Mixin(EvaluationMixin):
+    """Only the explicit V21 entry follows V21's non-transport standby walk."""
+    def advance_evaluation_job(self, uid, job):
+        if uid == 1 and job['kind'] == 'ReturnToWork':
+            return self.advance_human_work_standby(job)
+        return super().advance_evaluation_job(uid, job)
+
+
+def native_driver_class(*, version='r19'):
     """Lazy import keeps CPU planning/tests independent of Habitat imports."""
+    if version not in ('r19', 'v21'):
+        raise ValueError('Explicit known Family evaluation version required')
     from .native_family_livingroom import LivingroomReference
-    return type('FamilyLivingroomQwenEvaluation', (EvaluationMixin, LivingroomReference), {})
+    mixin = EvaluationV21Mixin if version == 'v21' else EvaluationMixin
+    return type('FamilyLivingroomQwenEvaluation', (mixin, LivingroomReference), {})

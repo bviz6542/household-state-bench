@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "scenario_id": "home_exercise_v2",
-  "task_version": "2.1-v13-pregrasp-contract",
+  "task_version": "2.2-v14-water-upright-heading-free",
   "stage": "CPU_CONTRACT_TESTED",
   "native_ready": false,
   "title_ko": "운동 중 다음 기구 준비, 세트 사용권 보존과 기구 정리",
@@ -296,5 +296,18 @@
       "goal-family or role/capability restriction"
     ],
     "validation": "Author synthetic CPU guards only; actual cancellation and subsequent human transport/DrinkWater/final return, complete native reference and Qwen remain pending. Closed V12 failure is not relabelled."
+  },
+  "water_bottle_upright_home_goal_v14": {
+    "spec": "water_bottle_upright_goal_v14.json",
+    "version": "V14_PROSPECTIVE_GOAL_SET_EXPANSION_AND_COMMON_TERMINAL_STRENGTHENING",
+    "module": "src/household_state_bench/exercise_session_water_upright_v14.py",
+    "profile": "water_upright_v14_layout_v8_world_v4",
+    "public_notice": "Return the water bottle upright to bottle_home; its heading around world vertical is unrestricted.",
+    "old_fixed_6D_actuator_goal_expanded": true,
+    "new_shared_actual_upright_terminal_strengthening": true,
+    "native_ready": false,
+    "old009_result_relabelled": false,
+    "numeric_goalset_and_frame_limits": "See goal spec; canonical-operative up is not verified native mesh-up authority. Existing V9 solver/V11C2/V12basket/V13failure, native8cm/currentsupport/ID/hands/jobs remain.",
+    "validation": "Single prospective saved1726 robotgoal CPU evidence only; fresh native reference/current support/terminal/actor motion and Qwen pending."
   }
 }

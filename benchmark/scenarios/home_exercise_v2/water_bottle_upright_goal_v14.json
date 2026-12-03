@@ -1,0 +1,58 @@
+{
+  "schema": "water_home_upright_goal_v14",
+  "profile": "water_upright_v14_layout_v8_world_v4",
+  "version": "V14_PROSPECTIVE_GOAL_SET_EXPANSION_AND_COMMON_TERMINAL_STRENGTHENING",
+  "scope": {
+    "object": "water_bottle",
+    "action": "RETURN_ITEM",
+    "target": "bottle_home",
+    "actors": [
+      "human",
+      "robot"
+    ],
+    "modes": [
+      "reference",
+      "Qwen"
+    ]
+  },
+  "family": "G(theta)=[Ry_world(theta)@Rcanonical, pcanonical], theta continuous; original canonicaltheta0 remains an exact member. LEFT world yaw, never RIGHT body yaw.",
+  "semantic_not_mesh_symmetry": true,
+  "upright_reference": "u_nom=Rcanonical.T@worldY is canonical-operative body up. Declared meshY-up is author evidence; actual strict native mesh/body up binding remains UNKNOWN/provisional. Do not assume nativebodyY equals verifiedmeshup.",
+  "selection": {
+    "once_after_existing_facing_completes_before_first_fit": true,
+    "M": "Rheld@Rcanonical.T",
+    "a": "M00+M22",
+    "b": "M02-M20",
+    "theta": "atan2(b,a) unless hypot(a,b)<=1e-12, when canonicaltheta0 is bound before fit",
+    "IEEE_tie_threshold": 1e-12,
+    "tie_is_not_physical_tolerance": true,
+    "no_failure_reselection_grid_seed_or_fallback": true
+  },
+  "original_position_exactly_preserved": true,
+  "height_proof_scope": "worldY.T@Ry_world(theta)@Rcanonical@B@p equals worldY.T@Rcanonical@B@p for any fixedB/p. XZ/support/native collision remain separately checked.",
+  "numeric_protocol": {
+    "common_actual_native_upright_minimum_Frobenius_max": 0.014,
+    "numeric_origin": "Existing regular motor rotation acceptance, newly a shared terminal requirement",
+    "regular_FK_acceptance_position_m": 0.075,
+    "regular_FK_acceptance_rotation_frob": 0.014,
+    "native_final_body_position_membership_m": 0.08,
+    "pending_job_drain_and_other_strict_conditions_unchanged": true
+  },
+  "attachment_scope": {
+    "robot": "Exact original attachmentK, unchanged V9 numeric solver/gates",
+    "human": "Original measured bodycontacts and existing native_keep_T law; not an all-actor constantK claim"
+  },
+  "new_protocol_notice": "Return the water bottle upright to bottle_home; its heading around world vertical is unrestricted.",
+  "flags": {
+    "FRAME_BOUND": false,
+    "native_authority": false,
+    "strict_native_binding_unknown": true,
+    "native_ready": false
+  },
+  "historical009_failure_relabelled": false,
+  "CPU_evidence": {
+    "single_approved_call_result_raw_sha256": "59373ea238da625a150ac7d16f41d5ea144b9254e1d5a12de48378d18bbcf171",
+    "scope": "One prospective robot goal from saved1726 q/base/K passed unchanged V9; NOT an actual native placement/ref/model result"
+  },
+  "native_validation": "PENDING_FRESH_FULL_REFERENCE_AND_CURRENT_SUPPORT_TERMINAL"
+}

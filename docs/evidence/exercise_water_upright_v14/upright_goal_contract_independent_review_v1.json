@@ -1,0 +1,125 @@
+{
+  "status": "INDEPENDENT_V14_PROSPECTIVE_UPRIGHT_GOAL_CPU_CONTRACT_PASS_NOT_IMPLEMENTATION",
+  "independent": true,
+  "reviewed_utc": "2026-12-03T17:49:56.068788+00:00",
+  "review_scope": "Read-only finalv2 source/semantic/geometric contract. Reuses supplied asset/frame note and author numeric report; no new numeric decomposition/IK/FK/angle sweep/test/native or production edit.",
+  "contract": {
+    "path": ".worktrees\\exv13\\build\\exercise-held-regular-v14\\water_home_heading_family_contract_v14_v2.json",
+    "raw_sha256": "fa6f6d33479ed7d73095add821f0936681f69a6ebd1c4579719794ac6669f996",
+    "LF_sha256": "06d10ace0e988e964300350b60701dae5585a768f80b92bdd5af33541273167c",
+    "raw_bytes_preserved": true
+  },
+  "asset_frame_note_reused": {
+    "path": "artifacts\\exercise_bottle_upright_yaw_asset_frame_contract_note_v1.json",
+    "raw_sha256": "e17ca701aadcecd433f6fff279d91ae27889b99bd4f5520f48482f552f0b5700",
+    "LF_sha256": "7be20bb523cd26844e6165369540ade9372baf19f6f6d05d69cd2561cb549357",
+    "raw_bytes_preserved": true
+  },
+  "contract_version": "V14_WATER_HOME_UPRIGHT_WORLD_Y_HEADING_FREE_CONTRACT_V2_PROSPECTIVE",
+  "checklist": [
+    {
+      "id": "PUBLIC_TASK_SCOPE",
+      "status": "PASS_CONTRACT",
+      "interpretation": "Current public final bottle_home/released goal has no printed-face/quaternion requirement. The old actuator still used one authored6DOF pose; absence of a public heading requirement does not silently alter that frozen motor."
+    },
+    {
+      "id": "EXPLICIT_NEW_PROTOCOL",
+      "status": "PASS_CONTRACT",
+      "interpretation": "The new bottle-home endpoint orbit is an EXPANSION of accepted motor goals, while the new common raw bottle upright terminal is a STRENGTHENING of the old unchecked rotation predicate. These changes require a new prospective version; old009 remains failed/unscored."
+    },
+    {
+      "id": "LEFT_WORLD_Y_ORBIT",
+      "status": "PASS_CONTRACT",
+      "interpretation": "G(theta) uses Ry_world(theta)@Rc at unchanged canonical body translation. A RIGHT body-yaw multiplication is not substituted."
+    },
+    {
+      "id": "CLOSEST_SINGLE_HEADING",
+      "status": "PASS_CONTRACT",
+      "interpretation": "For M=Ractual@Rc.T, trace maximization gives a=M00+M22,b=M02-M20 and theta=atan2(b,a). Bind after existing facing and before first fit, once only. No grid, multistart, failed-fit reselection or canonical retry."
+    },
+    {
+      "id": "EXPLICIT_NUMERIC_TIE",
+      "status": "PASS_CONTRACT",
+      "interpretation": "Finite/matrix validity first; rho<=1e-12 chooses theta0 as a prospectively declared numerical tie. The threshold is dimensionless roundoff policy, not an upright/IK tolerance or recovery after failure."
+    },
+    {
+      "id": "NOMINAL_UP_NOT_FRAME_AUTHORITY",
+      "status": "PASS_CONTRACT",
+      "interpretation": "u_nom=Rc.T*worldY is a canonical-operative nominal body axis. Author meshY-up evidence is separate from the retained provisional native map. FRAME_BOUND/anchor/native/contact/semantic authority stayFalse; no bodyY==verifiedmeshup claim."
+    },
+    {
+      "id": "CANONICAL_MEMBER",
+      "status": "PASS_CONTRACT",
+      "interpretation": "theta0 includes the original canonical member. Before the new once-binding, the original canonical actuator goal is untouched. Existing measuredK/contacts/base/limits are retained."
+    },
+    {
+      "id": "DISTINCT_NUMERIC_GATES",
+      "status": "PASS_CONTRACT",
+      "interpretation": "Regular FK position0.075m and final native position0.08m are distinct and preserved. Regular FK orientation0.014Frob remains; new final min-orbit0.014Frob uses actual current native orientation and is ANDed with all original release/support/ID/hands/jobs/claims/lease and V11barC2 conditions."
+    },
+    {
+      "id": "RAW_NATIVE_READBACK",
+      "status": "PASS_CONTRACT",
+      "interpretation": "Terminal must use raw current readback, not predicted FK or a repaired/projected/normalized observed rotation. The report quaternion normalization is explicitly CPU decomposition of a command only; it did not alter rawstate/oldtarget."
+    },
+    {
+      "id": "HEIGHT_SCOPE_ONLY",
+      "status": "PASS_CONTRACT",
+      "interpretation": "worldY.T@Ry=worldY.T proves canonical world-point heights unchanged for any fixed body/source mapB and unchanged body origin. This does not prove native visual upright, XZ footprint, fixture/partner clearance, tablecoverage, support, contact or IK."
+    },
+    {
+      "id": "PUBLIC_AND_ACTOR_PARITY",
+      "status": "PASS_CONTRACT",
+      "interpretation": "The exact added upright/heading-free sentence must update repository+packaged prompt/definition/hash before fresh trials, for reference/Qwen and both actors. Public11 strings stay unchanged; no private future/order/desired action is exposed."
+    },
+    {
+      "id": "NO_RETROACTIVE_FEASIBILITY",
+      "status": "PASS_CONTRACT",
+      "interpretation": "The single actual-matrix decomposition and prior failed4x20 continuation are reused as authored interpretation/history only. No new goal has been fitted, placed or accepted as native state; old009/error/time remain immutable."
+    }
+  ],
+  "blocking_findings": [],
+  "CPU_contract_PASS": true,
+  "approved_scope": "Contract is sufficiently explicit to ask ROOT/main for a separately authorized one-goal prospective CPU feasibility check. This review itself authorizes no solver/native/production execution.",
+  "source_or_operator_READY": false,
+  "solver_feasibility_PASS": false,
+  "actual_native_state_PASS": false,
+  "new_goal_success": false,
+  "mathematical_review": {
+    "closest_orientation_derivation": "||Ractual-Ry(theta)Rc||F^2 has theta-dependent cross term -2*(a*cos(theta)+b*sin(theta)); minimizing uses the declared atan2, with separate nearzero tie policy. No matrix values were recomputed here.",
+    "world_vertical_height_identity": "For fixedB,p and canonical translationt: worldY.T*(t+Ry(theta)*Rc*B*p)=worldY.T*(t+Rc*B*p). This identity is not a native/collider/support/frame binding assertion.",
+    "world_left_vs_body_right": "Rc@Ry_body(theta) generally has different axis/height effects; only the explicitly declared LEFT world-Y family is approved as a contract."
+  },
+  "retained_limits": {
+    "source_asset_up": "Procedural asset/manifest/config author meshY+, not a newly certified native body-up.",
+    "native_mapping": "Retained operational/provisional numeric map only; strict authority flagsFalse.",
+    "selection": "once after facing, before first fit; preserve actual K/contact identities; no postfailure member retry.",
+    "terminal": "new actual-native min-orbit Frob0.014 plus all original conditions, not FK prediction alone.",
+    "historical": "009 remains UNSCORED_RUNTIME_INTERRUPTION at1726/172.6 stop-time; not completion-time/performance or a repaired success."
+  },
+  "implementation_requirements_not_yet_qualified": [
+    "ROOT/main must explicitly approve the new version and any single CPU goal probe before execution.",
+    "Before production, bind exact source/profile/raw matrix-validity policy, shared prompt/packaged hashes, immutableK/contacts/position and observed-terminal provenance; no native observed-rotation repair.",
+    "Actual same-ID visual base-to-mouth upright, operational-map/native instance qualification, held-path/fixture/partner clearance, support/release and whole current terminal must be measured prospectively.",
+    "Any future source/goal implementation and fullreference/Qwen require their own source review/freeze/owner gates; this JSON is not an execution-readiness receipt."
+  ],
+  "execution": {
+    "new_IK": 0,
+    "new_FK": 0,
+    "angle_grid": 0,
+    "new_actual_matrix_calculation": 0,
+    "tests": 0,
+    "old_four_boundaries_rerun": 0,
+    "old_raw_or_CRC_media_audits": 0,
+    "native": 0,
+    "Env": 0,
+    "model": 0,
+    "production_source_edits": 0,
+    "prompt_edits": 0,
+    "frame_authority_edits": 0,
+    "seed_reservation": 0,
+    "SSH": 0,
+    "GPU": 0
+  },
+  "newline_policy": "This review is LF-only; input raw and LF SHA are both recorded without changing original contract or asset note."
+}

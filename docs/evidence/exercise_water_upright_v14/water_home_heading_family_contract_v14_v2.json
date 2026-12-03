@@ -1,0 +1,359 @@
+{
+  "status": "PROSPECTIVE_V14_FIXED_NUMERIC_GOAL_CONTRACT_V2_NO_IK_OR_PRODUCTION",
+  "old_failure": "Reference009/source8424/tick1726 remains a failed unscored native return under its original fixed canonical6D motor goal; never relabelled.",
+  "public_source_review": {
+    "definition_path": "benchmark/scenarios/home_exercise_v2/definition.json",
+    "ultimate_goal_en": "Complete four exercises and observed recovery breaks, preserve equipment through unfinished sets, prepare future equipment and clear completed equipment concurrently when feasible, then leave all movable props currently released at their declared homes.",
+    "bottle_role": "water_bottle initial/final bottle_home, staging recovery_station; public neutral prompt names location and released tidy goal, no printed-face/heading/quaternion requirement found.",
+    "existing_terminal": "NativeSessionFlowBridge._position_membership uses8cm body-position tolerance and rotation_not_checked_here=True; support/release/ID/claims/hands/jobs still required. Only bar has V11 additional C2 orientation membership.",
+    "opposition_if_any": "No public fixed bottle heading requirement found. The layout/motor has a fixed authored quaternion, so expanding it is an explicit new protocol, not claiming the old motor was already heading-free."
+  },
+  "formal_prospective_goal": {
+    "version": "V14_WATER_HOME_UPRIGHT_WORLD_Y_HEADING_FREE_CONTRACT_V2_PROSPECTIVE",
+    "actors_and_modes": [
+      "human",
+      "robot",
+      "reference",
+      "Qwen"
+    ],
+    "scope": "water_bottle RETURN to bottle_home final goal; other objects/goals and supply motor are not silently expanded.",
+    "set": "G(theta)=(Ry_world(theta)@Rcanonical, pcanonical), theta in[-pi,pi); theta0 retains original canonical member. This is a semantic set of acceptable upright placements, NOT a mesh/texture/collision symmetry proof.",
+    "operational_body_up": "u_body=Rcanonical.T@world_Y; for a proper canonical matrix Rcanonical@u_body=world_Y. Never assume native bodyY equals meshup.",
+    "upright_terminal": "For BOTH actors and reference/Qwen, measure the actual current native bottle orientation. Compute its closest LEFT-world-Y yaw relative to original canonicalR; require min_theta Frobenius norm(Ractual-Ry_world(theta)@Rcanonical)<=.014 AND every existing same-ID/native body-position.08/current support/released/empty-hands/no-pending-jobs/claims/use-leases requirement. V11 bar C2 remains unchanged.",
+    "upright_numeric_gate": {
+      "maximum_minimum_rotation_Frobenius": 0.014,
+      "numeric_source": "Existing regular motor final rotation acceptance; NEW common bottle terminal strengthens the old position-only predicate, not a relaxed actuator threshold.",
+      "native_final_position_membership_m": 0.08,
+      "native_position_source": "Existing NativeSessionFlowBridge._position_membership",
+      "regular_FK_acceptance_position_m": 0.075,
+      "regular_FK_acceptance_rotation_Frobenius": 0.014,
+      "position_thresholds_are_distinct_and_preserved": true,
+      "current_native_not_predicted_FK_required_for_terminal": true
+    },
+    "selection": "After existing facing completes and before first fit, choose closest world-Y yaw to actual heldR ONCE by the closed form below; retain originalK/human body contacts and continuous motor. No regrasp/teleport, candidate grid, failed-fit reselection or canonical fallback retry.",
+    "degenerate_policy": {
+      "a": "M00+M22",
+      "b": "M02-M20",
+      "M": "Ractual@Rcanonical.T",
+      "rho": "hypot(a,b)",
+      "finite_and_matrix_validity_first": true,
+      "theta_if_rho_le_1e_minus12": 0.0,
+      "otherwise": "atan2(b,a)",
+      "threshold": 1e-12,
+      "threshold_scope": "IEEE numerical tie convention, dimensionless; NOT physical upright/IK/goal tolerance.",
+      "selection_timing": "Bind the one result after existing facing and before the first fit; canonicaltheta0 is chosen prospectively on a numerical tie, never as a retry after a failed nonzero-angle fit.",
+      "no_grid_multistart_reselection_or_outcome_based_choice": true
+    },
+    "public_notice": {
+      "exact_added_sentence": "Return the water bottle upright to bottle_home; its heading around world vertical is unrestricted.",
+      "prospective_change": true,
+      "same_for": [
+        "reference base mission",
+        "Qwen base mission",
+        "repository inference_protocol.json",
+        "packaged inference protocol resource"
+      ],
+      "before_fresh_trial": "Update prompt bytes/hash/package/definition together after Rootmain approval; no runtime-only append.",
+      "complete_static_grammar_changes": false,
+      "future_private_human_order_or_desired_action_exposed": false
+    },
+    "orientation_reference_authority": {
+      "canonical_operational_body_axis": "u_nom=Rcanonical.T@world_Y",
+      "canonical_contains_theta0_exact_original_member": true,
+      "mesh_declared_up": "Source authoring/manifest/config declare meshY up and bottle long axis+Y.",
+      "actual_native_binding": "UNKNOWN_STRICT_BINDING; retained operational/provisional map only. Do not equate nativebodyY with verifiedmeshup.",
+      "FRAME_BOUND_native_authority_semantic_anchor_flags": "RemainFalse; no status promotion by this contract."
+    }
+  },
+  "single_actual_matrix_decomposition": {
+    "actual_held_tick": 1726,
+    "native_object_id": 377,
+    "actual_held_R": [
+      [
+        0.9999919533729553,
+        3.1268100428860635e-05,
+        -0.004011210985481739
+      ],
+      [
+        -3.070582533837296e-05,
+        0.9999998807907104,
+        0.00014023737458046526
+      ],
+      [
+        0.004011216107755899,
+        -0.00014011307212058455,
+        0.9999918937683105
+      ]
+    ],
+    "canonical_recorded_quaternion_xyzw": [
+      0.0,
+      -0.7071068286895752,
+      0.0,
+      0.7071067094802856
+    ],
+    "recorded_quaternion_norm": 0.9999999828857326,
+    "canonical_R_source_only_from_recorded_unit_quaternion": [
+      [
+        -1.685873969314855e-07,
+        -0.0,
+        -0.9999999999999858
+      ],
+      [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      [
+        0.9999999999999858,
+        0.0,
+        -1.685873969314855e-07
+      ]
+    ],
+    "canonical_conversion_scope": "Standard normalized quaternion->SO3 conversion for this CPU numeric decomposition only; original recorded quaternion/actuator bytes unchanged, no new goal used by IK.",
+    "relative_M_Ractual_Rcanonical_T": [
+      [
+        0.00401104239944131,
+        3.1268100428860635e-05,
+        0.9999919540491807
+      ],
+      [
+        -0.0001402373694038481,
+        0.9999998807907104,
+        -3.070584898062646e-05
+      ],
+      [
+        -0.9999918944445368,
+        -0.00014011307212058455,
+        0.004011047521725519
+      ]
+    ],
+    "A_M00_plus_M22": 0.00802208992116683,
+    "B_M02_minus_M20": 1.9999838484937176,
+    "rho": 1.9999999370406103,
+    "closed_form_theta_radians": 1.5667852709526973,
+    "closed_form_theta_degrees": 89.77018342885069,
+    "world_Y_rotation": [
+      [
+        0.0040110450868499166,
+        0.0,
+        0.9999919557263005
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -0.9999919557263005,
+        0.0,
+        0.0040110450868499166
+      ]
+    ],
+    "closest_family_R": [
+      [
+        0.9999919550500747,
+        0.0,
+        -0.004011213672890627
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.004011213672890628,
+        0.0,
+        0.9999919550500747
+      ]
+    ],
+    "upright_family_residual_Frobenius": 0.00020302402322065885,
+    "residual_matrix": [
+      [
+        -1.677119332299526e-09,
+        3.1268100428860635e-05,
+        2.687408888306375e-09
+      ],
+      [
+        -3.070582533837296e-05,
+        -1.1920928955078125e-07,
+        0.00014023737458046526
+      ],
+      [
+        2.434865271211395e-09,
+        -0.00014011307212058455,
+        -6.128176410769015e-08
+      ]
+    ],
+    "operational_body_up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "actual_R_times_operational_up": [
+      3.1268100428860635e-05,
+      0.9999998807907104,
+      -0.00014011307212058455
+    ],
+    "Rcanonical_times_operational_up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "selected_vs_canonical_world_Y_row_maxdelta": 0.0,
+    "no_threshold_pass_claim": true,
+    "calculation_reused_without_rerun": true,
+    "selection_is_formula_not_result_optimization": "The recorded89.770183degree value is the unique analytic formula output on savedactualR, not an angle chosen by fit success or a parameter search."
+  },
+  "asset_and_frame_provenance": {
+    "manifest_water_entry": {
+      "source_type": "procedural_original",
+      "license": "CC0-1.0",
+      "mesh_sha256_reused": "92a5677d6a4e7f5b4c94a68458263082acdafd2bb42cfdffbd9bae08e6e089cf",
+      "up_axis": "Y",
+      "landmarks_long_axis": [
+        0,
+        1,
+        0
+      ],
+      "config_sha256": "410bdf286da43afb9641ae5e8635e42b5a77269097c641f4fbcf337653c8a41d"
+    },
+    "on_disk_config": {
+      "render_asset": "mesh.glb",
+      "collision_asset": "collision.obj",
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "front": [
+        1,
+        0,
+        0
+      ],
+      "requires_lighting": true,
+      "mass": 0.45,
+      "margin": 0.001,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "COM": [
+        0,
+        0,
+        0
+      ]
+    },
+    "native_observed_id": 377,
+    "captured_template_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "provisional_numeric_body_from_source": [
+      [
+        -1.1920930376163597e-07,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        -1.1920930376163597e-07,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "provisional_mapped_mesh_up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "canonical_times_provisional_mapped_mesh_up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "flags_preserved": {
+      "status": "PROVISIONAL_BOUNDS_CONSISTENT_CANDIDATE",
+      "FRAME_BOUND": false,
+      "anchor_ready": false,
+      "native_authority": false,
+      "action_authority": false,
+      "native_ready": false,
+      "physical_contact_validated": false,
+      "semantic_anchor_validated": false,
+      "live_drawable_membership_verified": false
+    },
+    "canonical_rest_pose_actual_setup": {
+      "object_id": "water_bottle",
+      "desired_bottom": [
+        -5.42,
+        0.46020003318786623,
+        -1.4
+      ],
+      "actual_bottom": [
+        -5.420000076293945,
+        0.4602000415325165,
+        -1.399999976158142
+      ],
+      "max_error_m": 7.629394538355427e-08,
+      "body_pose": {
+        "position": [
+          -5.420000076293945,
+          0.4602000415325165,
+          -1.399999976158142
+        ],
+        "rotation_xyzw": [
+          0.0,
+          -0.7071068286895752,
+          0.0,
+          0.7071067094802856
+        ]
+      },
+      "source_pose_convention": "oriented AABB bottom centre"
+    },
+    "limits": "initial_geometry.native_template_frames does not contain later-added water_bottle. Source calibrate_mesh_frame uses this provisional numeric candidate as an operational map and leaves strict flagsFalse; do not promote candidate to authoritative binding. Loaded water orient_up/front were not separately persisted; only on-disk config, capturedscale, observed candidate and actual initial bottom placement are linked. Upright physical binding remains subject to native qualification."
+  },
+  "height_and_XZ_contract": {
+    "mathematical_scope": "For EVERY canonical world point relative to unchanged body origin, left multiplying by worldY yaw preserves its worldY coordinate, whatever the body/mesh map B. Thus family height bounds are invariant mathematically; this is not a native collision/support proof.",
+    "XZ_scope": "No claim that changed heading preserves footprint, texture, support or contacts. Existing actual current XZ/support/release and all collision gates remain mandatory for each selected pose.",
+    "position": "Original canonical native body position unchanged; no fit/snap/source/body-height correction.",
+    "formal_height_identity": "world_Y.T@Ry_world(theta)@Rcanonical@B@p = world_Y.T@Rcanonical@B@p for every fixedB/p. Add unchanged canonical bodytranslation; all canonical-world point heights remain unchanged. RIGHT-body yaw has no such general guarantee."
+  },
+  "input_SHA256": {
+    "artifacts\\exv13ref1\\episode\\attachment_held_measurements.jsonl": "c758e968f7bae54019d3172abda136d54db22e71871767612d615808dce3523a",
+    "artifacts\\exv13ref1\\episode\\session_runtime_layout.json": "9711ad57d8503edf74d239012b6788e42a154037fe1921f06d93ba9a67ac123e",
+    "artifacts\\exv13ref1\\episode\\session_asset_manifest.frozen.json": "115b536f503bd0409360ad0dff548bf8775c977ddd8bdd500bc2b370bef2bf84",
+    "artifacts\\exv13ref1\\episode\\session_initial_geometry.json": "bd436372a4ec7e3f658800febab822dd290a1f85fe199b93e6364244689ef5d9",
+    "artifacts\\exv13ref1\\episode\\template_frame_diagnostics.json": "273b7d0d058a3a03f060eeb551a00679905b64e70d3976487e777e69a5226b7e",
+    ".worktrees\\exv13\\assets\\payloads\\home_exercise_v2\\objects\\water_bottle_open\\water_bottle_open.object_config.json": "410bdf286da43afb9641ae5e8635e42b5a77269097c641f4fbcf337653c8a41d",
+    ".worktrees\\exv13\\benchmark\\scenarios\\home_exercise_v2\\definition.json": "ba274d0e8ee56bad8170119bf3b78205d5473a56a2e3543ecd1cb3c4fa6fb363",
+    ".worktrees\\exv13\\benchmark\\scenarios\\home_exercise_v2\\inference_protocol.json": "44cbb1aea37058d017950e870354dce6ab865b6c824e855bc4367b622a8be0c0",
+    ".worktrees\\exv13\\src\\household_state_bench\\exercise_session_native_evidence_v2.py": "15c5ebe9ecf533082b662cf64951e58a03f228dcb76c663331fcd38906f586ac"
+  },
+  "new_IK_FK_native_model_pose_search_or_production_calls": 0,
+  "previous_contract": {
+    "path": "build\\exercise-held-regular-v14\\water_home_heading_family_contract_v14_draft_v1.json",
+    "sha256": "849078b0d1eeafb8045750bc4c3cfec2c6d72bdc2d85465505d54ef449041c57",
+    "original_bytes_preserved": true
+  },
+  "independent_asset_frame_note": {
+    "path": "artifacts\\exercise_bottle_upright_yaw_asset_frame_contract_note_v1.json",
+    "sha256": "e17ca701aadcecd433f6fff279d91ae27889b99bd4f5520f48482f552f0b5700",
+    "scope": "Author meshY-up evidence distinct from retained provisional Nativeframe; no mesh-symmetry claim."
+  },
+  "approved_this_stage": "CPU contract metadata only. No further FK/IK/angle calculation, native query, production edit, prompt edit, seed reservation or model execution."
+}

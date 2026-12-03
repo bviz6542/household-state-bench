@@ -1,0 +1,180 @@
+{
+  "status": "INDEPENDENT_V12_PRODUCTION_SOURCE_11BOUNDARY_CPU_PASS_NATIVE_PENDING",
+  "reviewed_utc": "2026-12-03T14:38:43.902576+00:00",
+  "scope": "Final production/worker/metadata/guard delta only. Prior isolated-law24CPU check reused; no second24fit/probe or oldV11semantic/CRC/media audit.",
+  "prior_law_review": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv12\\build\\exercise-basket-v12\\bound_aware_canonical_independent_cpu_review_v1.json",
+    "sha256": "0cdccfdaee3a690cc972af103c96c6d2ab27433491c719e6ec377d7a5b75a13a"
+  },
+  "independent_new_boundary_checks": {
+    "count": 11,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 0.122,
+    "names": [
+      "test_saturated_axis_residual_is_redistributed_to_free_axis",
+      "test_all_axes_fixed_remain_feasible_without_new_seed",
+      "test_current_infeasible_or_nonfinite_system_is_rejected",
+      "test_precise_goal_single_current_seed_and_arm_K_restoration",
+      "test_stale_or_wrong_held_id_rejected_before_measurement",
+      "test_measured_held_gate_runs_before_pose_trials",
+      "test_unreachable_goal_remains_failure_and_restores_original_arm_K",
+      "test_attachment_K_is_never_repaired_or_retuned",
+      "test_nonbasket_bar_regular_unheld_otherobject_and_action_delegate",
+      "test_invalid_current_joints_fail_without_seed_clamping",
+      "test_reference_and_model_share_one_low_level_implementation"
+    ],
+    "author_final_full_focused_and_operator_counts": {
+      "new_focused": 14,
+      "existing_worker_operator": 5,
+      "total_distinct": 19,
+      "all_passed": true
+    },
+    "scope": "Author14+operator5 distinctPASS is separately reported. Reviewer ran11 selected new-production boundaries, not authorwhole19."
+  },
+  "production_law_review": {
+    "meaning": "One actual current seed plus bound-feasible residual-redistributed DLS update. This is an explicit new solver law, not initializer-only or global/KKT box-QP optimality.",
+    "core_math_matches_prior_review": "Fix violating free dq axes at original lower-current/upper-current bounds, re-solve remaining e-J_fixed*dq_fixed on free axes with same0.025damping; add-only active set.",
+    "retained_outer_constants": {
+      "outer": 80,
+      "orientation_residual_weight": 0.25,
+      "finite_difference": 0.006,
+      "damping": 0.025,
+      "step_norm_max": 0.18,
+      "backtracking": [
+        1.0,
+        0.5,
+        0.25
+      ],
+      "improvement": 1e-10,
+      "early_position": 2e-05,
+      "early_rotation": 2e-05,
+      "final_position": 0.0002,
+      "final_rotation": 0.0002
+    },
+    "new_input_checks": "Finite matrix/vector sizes, step bounds containing zero, finite actual current arm within original native limits. No current-seed clamp/repair.",
+    "trial_checks": "Residual step already feasible; native trial remains within original limits±1e-12, then only floating overshoot removed.",
+    "caps": "At most n joint fixes/n+1inner records,80outer and3backtrackfractions; no active-axis release, multi-start, seed retry or fallback."
+  },
+  "dispatch_and_actual_state_guards": {
+    "only": "preciseTrue + nonnullorientation + robot job exact RETURN_ITEM hand_towel→used_towel_home in the three original BASKET_PHASES",
+    "before_FK": "Exact native heldID + original attachment manager identity/objectID + actual check_held + finite original4x4K and current arm/limits checks.",
+    "after_success_or_failure": "finally restores original actual native arm, checks K exact unchanged and rechecks held identity. K is not repaired if mutation detected.",
+    "delegates": "Nonbasket/barbell/regular/otherobject/otheraction/otherdestination/otherphase/noorientation retain superclass motor. Human motor unchanged.",
+    "shared": "RuntimeV12/QwenV12/CoverageReferenceV12 use identical method. V11 native_terminal is inherited without modification."
+  },
+  "production_evidence_link_only_no_fit_rerun": {
+    "production_report_source_and_fixture_hash_match": true,
+    "production24log_targets_originals_histories_endvectors_active_records_match_reviewed_law24": true,
+    "production_metadata_profile_and_solver_law_explicit": true,
+    "guard_checks": 48,
+    "max_position_error_m": 8.359600950486338e-06,
+    "max_rotation_error_frob": 1.993160466237639e-05,
+    "final_position_error_m": 3.7678764379617873e-07,
+    "final_rotation_error_frob": 1.2718728374688369e-06,
+    "limits": "NumPy installed-URDF+fake manager identity/K; no current native grasp-manager, object pose/contact/whole-sweep/support/Env/fulltask guarantee."
+  },
+  "fixture_and_negative_history": {
+    "actual1214_closed_raw_and_measuredK_exact": true,
+    "five_raw_input_hashes_linked": true,
+    "preserved_current_only_and_negative_files": 13,
+    "all_preserved_hashes_match_manifest": true,
+    "negative_results_relabelled": false
+  },
+  "worker_definition_package_doc": {
+    "worker_bindings": "Both Qwen and controlled reference construct V12. Resultrecords explicit current+newbound-law profile and canonical/gatespreserved.",
+    "definition": "robot_basket_motor explicitly new solver law, original fixedtargets/limits/K/parameters/three0.8phases/guards; new goal-family not adopted; native/fulltask/Qwen pending.",
+    "definition_package_exact_bytes": true,
+    "no_initializer_only_globalQP_or_success_overclaim": true,
+    "private_policy_public11_actor_transport_capabilities_unchanged": true
+  },
+  "retained_sources": [
+    {
+      "path": "src/household_state_bench/exercise_session_human_bar_symmetry_v11.py",
+      "sha256": "19b2c306dbee8c8c0f3e10e486381248a8182b7eeb1ffbc55658e3200c202177",
+      "unchanged_from_702c49af": true
+    },
+    {
+      "path": "src/household_state_bench/exercise_session_human_bar_release_v10.py",
+      "sha256": "557e75c1a6e415f9569d68f875626d393a8c6563ca73ee7d768aafc8edadb491",
+      "unchanged_from_702c49af": true
+    },
+    {
+      "path": "src/household_state_bench/exercise_session_held_placement_v9.py",
+      "sha256": "ba4a8772a77a8b9a7242b89e7f751b5880c31dabe22f453b74cc9b06cb2c6cbf",
+      "unchanged_from_702c49af": true
+    },
+    {
+      "path": "src/household_state_bench/exercise_session_bar_continuation_v7.py",
+      "sha256": "4cdff553931f3f8a2b456d7d26080bf68c72837de6853abb194b560c37d96761",
+      "unchanged_from_702c49af": true
+    },
+    {
+      "path": "src/household_state_bench/exercise_session_runtime_v2.py",
+      "sha256": "6f3455e132f655640fa4e57113cac41d3a93b72fe5f19f86d8257dc7eeb90d67",
+      "unchanged_from_702c49af": true
+    },
+    {
+      "path": "src/household_state_bench/exercise_reference_v2.py",
+      "sha256": "5479f4e84fc0b45bfdffa967d5aa058f5c096adef4708ec2e291ac99acef7788",
+      "unchanged_from_702c49af": true
+    },
+    {
+      "path": "src/household_state_bench/exercise_session_world_v4.py",
+      "sha256": "39a9c4ca3f8da6d72708c02583fb6b01dbef541c1c792069a6fb9b6eaf96d6fb",
+      "unchanged_from_702c49af": true
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v2/layout_candidate_v8.json",
+      "sha256": "9a3e7f700680b62308a97aa0f6d55aa9bfb73c508d0c3935b7496bf19fa5720c",
+      "unchanged_from_702c49af": true
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v2/inference_protocol.json",
+      "sha256": "44cbb1aea37058d017950e870354dce6ab865b6c824e855bc4367b622a8be0c0",
+      "unchanged_from_702c49af": true
+    }
+  ],
+  "final_files": [
+    {
+      "path": "src/household_state_bench/exercise_session_basket_continuation_v12.py",
+      "sha256": "59e0b0da8b8815944f828eeecece274abdbceb1f7f206fdc3f63f81762cb345b"
+    },
+    {
+      "path": "tests/test_exercise_session_basket_continuation_v12.py",
+      "sha256": "736983843b7635a5daab644eeb52345296f0855b50cab8fc3a11a8ac4b5e2ba9"
+    },
+    {
+      "path": "tests/fixtures/exercise_basket_actual_1214_v12.json",
+      "sha256": "8860b7f4b0c712187f6257d2f9f829cdb638f9ba3c67d297ffa81f5171f3e0d5"
+    },
+    {
+      "path": "scripts/run_exercise_session_native_v5.py",
+      "sha256": "36e5ab24ea20b60e36d2d3daadc5610bfd1d3eb570604ac1c4d40d1e6f6e845c"
+    },
+    {
+      "path": "benchmark/scenarios/home_exercise_v2/definition.json",
+      "sha256": "a4f8a076d724b75cee1ae407c989815e8a4130ca59f1f22540f279b6ca99b5e2"
+    },
+    {
+      "path": "src/household_state_bench/data/scenarios/home_exercise_v2/definition.json",
+      "sha256": "a4f8a076d724b75cee1ae407c989815e8a4130ca59f1f22540f279b6ca99b5e2"
+    },
+    {
+      "path": "docs/exercise_session_basket_continuation_v12.md",
+      "sha256": "d670b46f60321a41b1f4b6894bd1cdbfb44479e27c9a92fef397a3069f93054c"
+    }
+  ],
+  "author_readiness_sha256": "e77e18216d1c741243cecb3420c2b3b56c9d5b2373b836c92f94cb28cef18596",
+  "production_report": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv12\\build\\exercise-basket-v12\\bound_production_canonical_cpu_report_v12.json",
+    "sha256": "7534370f33ee190c8f9a7d95c2e811cbdebdefd09f2fb8883335b36a6e34486d"
+  },
+  "production_log": {
+    "path": "C:\\Users\\mraz9\\Documents\\ChatGPT\\HRI\\.worktrees\\exv12\\build\\exercise-basket-v12\\bound_production_canonical_path\\robot_target_measurements.jsonl",
+    "sha256": "fe08074968f83bde2144cbc2002a791568455b0c19ee7ae132cf7636606eb016"
+  },
+  "actionable_findings": [],
+  "new_native_Env_model_GPU_SSH_runs": 0,
+  "remaining": "Source author commit/main integration and root actualmain/source/seed/owner gates, then one fresh full native reference with all original strict gates and current terminal+visual review before27B. No native/model readiness or task success inferred from CPU checks."
+}

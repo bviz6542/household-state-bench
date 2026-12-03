@@ -235,5 +235,39 @@
     "human_home_return_selection": "One least-rotation equivalent member from actual held orientation, bound only after facing and before first V10 alignment; no contact swap, regrasp, teleport or later reselection.",
     "historical_failures_relabelled": false,
     "validation": "CPU mesh/frame/path evidence only; new native human return, visual grip order, support and full-task verification pending. Body orientation may differ by pi from the authored canonical representative while representing the same symmetric physical mesh goal."
+  },
+  "robot_basket_motor": {
+    "module": "src/household_state_bench/exercise_session_basket_continuation_v12.py",
+    "profile": "PRECISE_HELD_TOWEL_BASKET_BOUND_FEASIBLE_RESIDUAL_DLS_V12",
+    "scope": "Only robot actually holding the exact original hand_towel ID for RETURN_ITEM to used_towel_home in basket_raise_clear, basket_align_above or basket_vertical_lower; same Runtime/Qwen/Coverage method.",
+    "explicit_new_motor_solver_law": "One actual-current initial pose AND add-only bound-feasible regularized DLS steps; violated axes fixed at their original step bounds, remaining residual re-solved on free axes. Not an initializer-only change or a globally optimal QP/KKT solver.",
+    "original_parameters": {
+      "outer_iterations": 80,
+      "finite_difference": 0.006,
+      "damping": 0.025,
+      "maximum_step_norm": 0.18,
+      "backtrack_fractions": [
+        1.0,
+        0.5,
+        0.25
+      ],
+      "early_position_m": 2e-05,
+      "early_rotation_frob": 2e-05,
+      "final_position_m": 0.0002,
+      "final_rotation_frob": 0.0002
+    },
+    "unchanged": [
+      "original canonical body and EE goals",
+      "original base, layout and full object geometry",
+      "actual joint limits and measured attachment K",
+      "three original0.8-second phases",
+      "all existing basket/rim/fixture/whole-footprint/release/support gates",
+      "V11 common bar C2 terminal",
+      "human contacts/keep_T law",
+      "human transport permissions and all11 model commands"
+    ],
+    "no_fallback_multistart_or_failure_retry": true,
+    "goal_family_change_adopted": false,
+    "validation": "CPU installed-URDF FK on exact saved1202..1214 goals and fixed unexecuted canonical1215..1225 remainder passed24 targets. Native basket continuation, release/support, full terminal and Qwen result remain pending. Historical closed failures and rejected current-only/retained-R candidates are preserved without relabelling."
   }
 }

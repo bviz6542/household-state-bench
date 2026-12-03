@@ -96,5 +96,14 @@ class CurrentV2ModelBoundaries(unittest.TestCase):
         self.assertNotIn('face_hair_teeth',seen[0]['neutral_prompt'])
         self.assertEqual(len(seen[0]['complete_static_grammar']),19)
 
+    def test_exact_budget_boundary_uses_actual_current_terminal_not_stale_finished_flag(self):
+        d=driver();d.budget=d.w.tick;d.finished=False
+        d.w._world=SimpleNamespace(current_terminal_verified=False)
+        d.terminal_snapshot=lambda:dict(current_terminal_verified=True)
+        d.preserve_evidence=lambda:None
+        result=d.run()
+        self.assertEqual(result['status'],'CURRENT_TERMINAL_VERIFIED_PENDING_CLEANUP')
+        self.assertTrue(d.w._world.current_terminal_verified)
+
 
 if __name__=='__main__':unittest.main()

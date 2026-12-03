@@ -123,6 +123,7 @@ class EveningCareQwenDriver(EveningCareNativeDriver):
                 self.spatial.record_step()
                 self.w.capture_frame(self.actions[0],self.phase or self.actions[1])
             terminal=self.terminal_snapshot()
+            self.finished=bool(terminal['current_terminal_verified'])
             terminal['status']='CURRENT_TERMINAL_VERIFIED_PENDING_CLEANUP' if self.finished else 'MODEL_RESOURCE_BUDGET_INCOMPLETE'
             terminal['resource_budget_is_not_task_deadline']=True
             self.w._world.current_terminal_verified=bool(self.finished and terminal['current_terminal_verified'])

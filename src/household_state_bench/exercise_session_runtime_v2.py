@@ -356,6 +356,22 @@ class _SessionRuntimeCoreV2(ExerciseAllHeadingRuntimeV9):
             self._fit_carried_hands(job)
         return result
 
+    def validate_session_pose_profile(self, pose):
+        """Bind the runtime's selected class to that class's own source profile.
+
+        No string whitelist admits a different retargeter. This only checks
+        version identity; all measured FK/feet/hand gates still run unchanged.
+        """
+        import importlib
+        from .exercise_session_motion_v5 import NativeSessionRetargetV5
+        selected = getattr(self, "session_retarget_class", NativeSessionRetargetV5)
+        expected = getattr(importlib.import_module(selected.__module__), "PROFILE", None)
+        self.require(type(pose) is selected and isinstance(expected, str) and
+            getattr(pose, "profile", None) == expected and
+            getattr(pose, "native_metadata", {}).get("motion_profile") == expected,
+            "Human motion must match the explicitly selected session retarget class and profile")
+        return expected
+
     def session_pose(self, floor_zone=None):
         from .exercise_session_motion_v5 import NativeSessionRetargetV5
         w = self.w

@@ -154,8 +154,7 @@ class HumanWorkMixin:
                 self.event('human_work_item_changed_during_actual_approach',object_id=key,work=kind)
                 self.human_job=None;self.human_state='next';return
         w.stand();pose=self.session_pose(None if kind=='Rest'else kind)
-        from .exercise_session_motion_v5 import PROFILE
-        self.require(pose.profile==PROFILE,'Explicit fixed-spine-root V5 human motion required')
+        self.validate_session_pose_profile(pose)
         job.update(pose=pose,start_hands=self._hands(),phase='initial_pose',phase_started=self._clock())
         w.write('session_work_%03d_initial_native_metadata.json'%job['serial'],pose.native_metadata)
         self._fit_work_pose(job,job['start_hands'])

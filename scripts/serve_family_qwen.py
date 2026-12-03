@@ -1,7 +1,7 @@
-"""Frozen Transformers Qwen27B loopback server on Pro6000 physical GPU0.
+"""Frozen Qwen27B server: default Pro6000 GPU0; explicit Exercise GPU2 opt-in.
 
 Explicit launcher only: no imports of Torch/Transformers until main. No model
-download, adapter, optimizer, other GPU, CPU offload, action mask or output repair.
+download, adapter, optimizer, unselected GPU, CPU offload, mask or output repair.
 Wire format follows the preserved household Qwen OpenAI-compatible client.
 """
 import argparse
@@ -9,6 +9,7 @@ import base64
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -56,17 +57,37 @@ def decode_messages(payload, served_model):
     return [{'role':'user','content':converted}],images
 
 
+def gpu_profile_module():
+    path = Path(__file__).resolve().parents[1] / 'src/household_state_bench/pro6000_gpu_profile_v1.py'
+    spec = importlib.util.spec_from_file_location('server_gpu_profile', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def server_gpu_gate(name=None):
+    route = None if name is None else gpu_profile_module().selected_profile(name)
+    index, expected, visible = (0, 'GPU-87736b57-143b-db07-62c0-3ab60b4165d8', '0') if route is None else (
+        route['physical_gpu'], route['gpu_uuid'], route['gpu_uuid'])
+    if os.environ.get('CUDA_VISIBLE_DEVICES') != visible:
+        raise RuntimeError('Physical GPU0 only' if route is None else 'Explicit GPU2 UUID visibility required')
+    if route is not None and os.environ.get('HSB_PRO6000_GPU_PROFILE') != route['name']:
+        raise RuntimeError('GPU2 server CLI and parent profile disagree')
+    raw=subprocess.check_output(['nvidia-smi','-i',str(index),'--query-gpu=uuid,memory.free','--format=csv,noheader,nounits'],text=True)
+    actual,free=[v.strip() for v in raw.strip().split(',')]
+    if actual != expected or int(free) < 60000:
+        raise RuntimeError('Pinned Pro6000 GPU0/free-memory gate failed' if route is None else 'Pinned Pro6000 GPU2/free-memory gate failed')
+    return route, actual
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo',required=True);parser.add_argument('--model-root',required=True)
     parser.add_argument('--port',type=int,required=True);parser.add_argument('--startup-record',required=True)
     parser.add_argument('--max-image-pixels',type=int,default=1048576)
+    parser.add_argument('--gpu-profile',default=None)
     args=parser.parse_args()
-    if os.environ.get('CUDA_VISIBLE_DEVICES')!='0':raise RuntimeError('Physical GPU0 only')
-    gpu=subprocess.check_output(['nvidia-smi','-i','0','--query-gpu=uuid,memory.free','--format=csv,noheader,nounits'],text=True)
-    uuid,free=[v.strip()for v in gpu.strip().split(',')]
-    if uuid!='GPU-87736b57-143b-db07-62c0-3ab60b4165d8' or int(free)<60000:
-        raise RuntimeError('Pinned Pro6000 GPU0/free-memory gate failed')
+    route, uuid = server_gpu_gate(args.gpu_profile)
     if Path(args.startup_record).exists():raise FileExistsError('Preserve previous server startup record')
     sys.path.insert(0,str(Path(args.repo).resolve()/'src'))
     from household_state_bench.family_qwen_policy import MODEL_ID, MODEL_REVISION, SERVED_MODEL, write_new
@@ -83,6 +104,7 @@ def main():
     import transformers
     from transformers import AutoModelForImageTextToText, AutoProcessor
     if not torch.cuda.is_available()or torch.cuda.device_count()!=1:raise RuntimeError('Exactly one visible GPU required')
+    actual_torch_gpu = None if route is None else gpu_profile_module().torch_visible_uuid(torch, route)
     torch.cuda.set_device(0);torch.set_num_threads(4)
     processor=AutoProcessor.from_pretrained(root,local_files_only=True,min_pixels=65536,max_pixels=args.max_image_pixels)
     started=time.monotonic()
@@ -92,7 +114,7 @@ def main():
     if {str(p.device)for p in model.parameters()}!={'cuda:0'}:raise RuntimeError('Offload/other GPU forbidden')
     if getattr(model.config,'model_type',None)!='qwen3_5':raise RuntimeError('Unexpected pinned checkpoint architecture')
     record=dict(status='MODEL_READY',model=MODEL_ID,revision=MODEL_REVISION,model_root=str(root),
-                served_model=SERVED_MODEL,physical_gpu=0,gpu_uuid=uuid,pid=os.getpid(),
+                served_model=SERVED_MODEL,physical_gpu=0 if route is None else 2,gpu_uuid=uuid,pid=os.getpid(),
                 torch_version=torch.__version__,transformers_version=transformers.__version__,
                 model_class=type(model).__name__,processor_class=type(processor).__name__,
                 model_type=model.config.model_type,dtype='bfloat16',training=False,optimizer_steps=0,
@@ -101,6 +123,9 @@ def main():
                 load_wall_seconds=time.monotonic()-started,shards=shards,
                 config_sha256=hashlib.sha256((root/'config.json').read_bytes()).hexdigest(),
                 source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    if route is not None:
+        record.update(gpu_profile=route['name'], cuda_visible_devices=route['gpu_uuid'],
+                      torch_logical_device=0, actual_torch_gpu=actual_torch_gpu)
     write_new(args.startup_record,record)
     lock=threading.Lock();counts={'requests':0,'errors':0}
     class Handler(BaseHTTPRequestHandler):

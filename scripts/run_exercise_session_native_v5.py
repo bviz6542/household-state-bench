@@ -1,7 +1,8 @@
-"""One latest-main session layout/reference/Qwen child; ROOT owns GPU0 parent."""
+"""One latest-main child; default GPU0 or explicit reviewed Exercise GPU2 parent."""
 import argparse
 import hashlib
 import importlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -21,10 +22,32 @@ def write(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
 
 
+def gpu_profile_module():
+    path = Path(__file__).resolve().parents[1] / 'src/household_state_bench/pro6000_gpu_profile_v1.py'
+    spec = importlib.util.spec_from_file_location('exercise_gpu_profile', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def gpu_profile_for_plan(p):
+    if p.get('gpu_profile') is None:
+        return None
+    module = gpu_profile_module(); route = module.selected_profile(p['gpu_profile'])
+    assert p['gpu_uuid'] == route['gpu_uuid'] and p['shared_lock'] == route['lock']
+    helper = 'src/household_state_bench/pro6000_gpu_profile_v1.py'
+    assert any(row['path'] == helper and row['sha256'] == sha(Path(p['repo'])/helper)
+               for row in p['source_files']), 'GPU2 helper source must be pinned'
+    proof = p['gpu2_mapping_proof']
+    module.verified_mapping_proof(proof['path'], proof['sha256'])
+    return route
+
+
 def validate_plan(path, digest):
     if not __debug__ or sys.flags.optimize or sha(path) != digest:
         raise ValueError("Exact plan and enabled native guards required")
     p = read(path)
+    gpu_profile_for_plan(p)
     assert p["schema"] == "exercise_session_native_v5" and p["training"] is False
     assert p["mode"] in ("layout", "reference", "qwen")
     assert 0 < p["max_native_seconds"] <= 600
@@ -70,16 +93,22 @@ def main():
     parser.add_argument("--parent-pid", type=int, default=None)
     args = parser.parse_args()
     p = validate_plan(args.plan, args.plan_sha)
+    route = gpu_profile_for_plan(p)
     assert sys.version_info[:2] == (3, 9) and (args.parent_pid is None or os.getppid() == args.parent_pid)
     assert Path(sys.executable).resolve() == Path(p["native_python"]).resolve()
-    assert os.environ.get("CUDA_VISIBLE_DEVICES") == "0" and os.environ.get("LD_LIBRARY_PATH") == p["native_lib"]
+    visible = "0" if route is None else route['gpu_uuid']
+    assert os.environ.get("CUDA_VISIBLE_DEVICES") == visible and os.environ.get("LD_LIBRARY_PATH") == p["native_lib"]
+    if route is not None:
+        assert os.environ.get('HSB_PRO6000_GPU_PROFILE') == route['name']
+        assert os.environ.get('HSB_GPU2_MAPPING_PROOF') == p['gpu2_mapping_proof']['path']
+        assert os.environ.get('HSB_GPU2_MAPPING_SHA256') == p['gpu2_mapping_proof']['sha256']
     assert not any(os.environ.get(k) for k in ("PYTHONPATH", "PYTHONHOME", "PYTHONUSERBASE", "PYTHONOPTIMIZE"))
     root, out, records = (Path(p[k]) for k in ("repo", "output", "records"))
     assert not out.exists() and records.is_dir()
     actual, expected = os.fstat(args.parent_lock_fd), Path(p["shared_lock"]).stat()
     assert (actual.st_dev, actual.st_ino) == (expected.st_dev, expected.st_ino)
     fcntl.flock(args.parent_lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    uuid, free = [v.strip() for v in subprocess.check_output(["nvidia-smi", "-i", "0", "--query-gpu=uuid,memory.free",
+    uuid, free = [v.strip() for v in subprocess.check_output(["nvidia-smi", "-i", "0" if route is None else str(route["physical_gpu"]), "--query-gpu=uuid,memory.free",
         "--format=csv,noheader,nounits"], text=True).strip().split(",")]
     assert uuid == p["gpu_uuid"] and int(free) >= 4096
     with Path(p["seed_ledger"]).open("x", encoding="utf-8") as stream:
@@ -88,6 +117,10 @@ def main():
     result = dict(status="UNSCORED_RUNTIME_INTERRUPTION", mode=p["mode"], seed=p["seed"],
         execution_main_commit=p["main_commit"], pid=os.getpid(), plan_sha256=args.plan_sha,
         model_calls=0, training=False, Env=0)
+    if route is not None:
+        result.update(gpu_profile=route['name'], physical_gpu=2, gpu_uuid=route['gpu_uuid'],
+                      cuda_visible_devices=visible, torch_logical_device=0,
+                      gpu2_mapping_proof=p['gpu2_mapping_proof'])
     result["barbell_storage_physical_goal_equivalence"] = "FIXED_MESH_C2_IDENTITY_OR_Y_PI_SHARED_BY_BOTH_ACTORS"
     result["human_bar_home_actuator"] = "ONE_CLOSEST_ROTATION_MEMBER_BOUND_AFTER_FACING_V11"
     result["barbell_storage_final_orientation_protocol"] = "NEW_V11_COMMON_C2_RAW_ROTATION_FROB_0P0002_GATE"
@@ -126,6 +159,12 @@ def main():
         world.descriptor_binding, world.manager_contract = binding, managers
         world.floor_cover_provenance, world.execution_mode = p["floor_cover_source"], "qwen" if p["mode"] == "qwen" else "reference"
         world.__init__(root, p["runtime"]["path"], root/p["layout"], out, p["seed"])
+        if route is not None:
+            selected = world.init_audit['gpu2_execution']
+            assert selected['mapping_proof']['gpu_uuid'] == route['gpu_uuid']
+            assert selected['actual_process_cuda_visible_devices'] == route['gpu_uuid']
+            assert selected['actual_habitat_config_gpu_device_id'] == 0
+            result['native_gpu2_execution'] = selected
         if p["mode"] == "layout":
             recorder = SessionRecorderV2(world, read(root/"benchmark/scenarios/home_exercise_v2/inference_protocol.json"))
             objects = [dict(id=k, position=[float(x) for x in world.items[k].translation],

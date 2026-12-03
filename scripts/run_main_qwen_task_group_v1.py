@@ -1,6 +1,6 @@
 """One manual Qwen27B task from a clean, explicitly pinned main checkout.
 
-The parent owns GPU0's flock through model/native closure. No model downloads,
+The parent owns the selected GPU flock through model/native closure (default0). No model downloads,
 training, task retries, external server adoption, or arbitrary process signals.
 """
 import argparse
@@ -75,32 +75,77 @@ def main_checkout(repo, expected):
     return dict(commit=expected, tree=git('rev-parse', 'HEAD^{tree}'), tracked_clean=True, branch='main')
 
 
-def model_environment(native=False):
+def gpu_profile_module():
+    path = Path(__file__).resolve().parents[1] / 'src/household_state_bench/pro6000_gpu_profile_v1.py'
+    spec = importlib.util.spec_from_file_location('main_gpu_profile', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def gpu_profile(name=None):
+    return None if name is None else gpu_profile_module().selected_profile(name)
+
+
+def validate_gpu_route(p, child):
+    route = gpu_profile(p.get('gpu_profile'))
+    require(child.get('gpu_profile') == p.get('gpu_profile'), 'Parent/child GPU profiles differ')
+    if route is None:
+        require(p.get('gpu_uuid', GPU) == GPU and child.get('gpu_uuid', GPU) == GPU,
+                'A nondefault UUID requires its explicit GPU2 profile; no GPU0 fallback')
+    if route is not None:
+        require(p['task_id'] == 'exercise' and child['schema'] == 'exercise_session_native_v5',
+                'Temporary GPU2 override is Exercise-only')
+        require(p['gpu_uuid'] == route['gpu_uuid'] == child['gpu_uuid'], 'Pinned GPU2 UUID mismatch')
+        require(child['shared_lock'] == route['lock'], 'GPU2 child must inherit the GPU2 lock')
+        helper = str(Path(p['repo']) / 'src/household_state_bench/pro6000_gpu_profile_v1.py')
+        require(helper in p['pinned_files'], 'GPU2 profile source is not pinned')
+        proof = p['gpu2_mapping_proof']
+        require(proof == child['gpu2_mapping_proof'] and proof['path'] in p['pinned_files'],
+                'Parent/child GPU2 mapping proof differs or is not pinned')
+        gpu_profile_module().verified_mapping_proof(proof['path'], proof['sha256'])
+    return route
+
+
+def model_environment(native=False, route=None, mapping_proof=None):
     env = os.environ.copy()
     for key in ('PYTHONPATH', 'PYTHONHOME', 'PYTHONUSERBASE', 'PYTHONOPTIMIZE', 'LD_LIBRARY_PATH'):
         env.pop(key, None)
     env.update(CUDA_VISIBLE_DEVICES='0', PYTHONNOUSERSITE='1', PYTHONDONTWRITEBYTECODE='1',
                HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', TOKENIZERS_PARALLELISM='false')
+    for key in ('HSB_PRO6000_GPU_PROFILE', 'HSB_GPU2_MAPPING_PROOF', 'HSB_GPU2_MAPPING_SHA256'):
+        env.pop(key, None)
+    if route is not None:
+        env.update(CUDA_VISIBLE_DEVICES=route['gpu_uuid'], HSB_PRO6000_GPU_PROFILE=route['name'])
+    if native and route is not None:
+        require(mapping_proof is not None, 'GPU2 Native requires its frozen driver mapping proof')
+        env.update(HSB_GPU2_MAPPING_PROOF=mapping_proof['path'], HSB_GPU2_MAPPING_SHA256=mapping_proof['sha256'])
     if native:
         env.update(LD_LIBRARY_PATH=NATIVE_LIB,
                    __EGL_VENDOR_LIBRARY_FILENAMES='/usr/share/glvnd/egl_vendor.d/10_nvidia.json')
     return env
 
 
-def gpu_gate(minimum):
-    raw = subprocess.check_output(['nvidia-smi', '-i', '0', '--query-gpu=uuid,memory.free',
+def gpu_gate(minimum, route=None):
+    index, expected_uuid = (0, GPU) if route is None else (route['physical_gpu'], route['gpu_uuid'])
+    raw = subprocess.check_output(['nvidia-smi', '-i', str(index), '--query-gpu=uuid,memory.free',
                                    '--format=csv,noheader,nounits'], text=True)
     uuid, free = [v.strip() for v in raw.strip().split(',')]
-    require(uuid == GPU and int(free) >= minimum, 'Fixed GPU0 admission failed')
+    require(uuid == expected_uuid and int(free) >= minimum, 'Fixed GPU0 admission failed' if route is None else 'Fixed GPU2 admission failed')
     return dict(uuid=uuid, free_mib=int(free), minimum_mib=minimum, unix=time.time())
 
 
-def health_check(port, identity):
+def health_check(port, identity, route=None):
     with urlopen('http://127.0.0.1:%d/health' % port, timeout=3) as response:
         h = json.load(response)
     require(h['status'] == 'MODEL_READY' and h['pid'] == identity['pid'], 'Health is not our owned model')
-    require(h['gpu_uuid'] == GPU and h['physical_gpu'] == 0 and h['model'] == MODEL
+    index, expected_uuid = (0, GPU) if route is None else (route['physical_gpu'], route['gpu_uuid'])
+    require(h['gpu_uuid'] == expected_uuid and h['physical_gpu'] == index and h['model'] == MODEL
             and h['revision'] == REVISION and h['model_root'] == str(MODEL_ROOT), 'Different model/device')
+    if route is not None:
+        require(h['gpu_profile'] == route['name'] and h['cuda_visible_devices'] == route['gpu_uuid']
+                and h['actual_torch_gpu']['gpu_uuid'] == route['gpu_uuid']
+                and h['actual_torch_gpu']['torch_logical_device'] == 0, 'GPU2 actual Torch UUID evidence differs')
     require(h['training'] is False and h['optimizer_steps'] == 0 and h['trainable_parameters'] == 0,
             'Original inference-only model required')
     return h
@@ -123,6 +168,7 @@ def validate_plan(p):
         require(not within(path, MODEL_ROOT), 'Do not repeat model-payload hashing')
         require(sha(path) == digest, 'Pinned source/evidence changed: ' + path)
     child = read(p['worker_plan'])
+    validate_gpu_route(p, child)
     for key in ('repo', 'output', 'seed', 'main_commit'):
         require(child[key] == p[key], 'Child/group mismatch: ' + key)
     endpoint = 'http://127.0.0.1:' + str(p['port']) if p['with_model'] else ''
@@ -160,6 +206,9 @@ def main(argv=None):
     p = read(a.plan)
     source, ledger = validate_plan(p)
     repo, records = Path(p['repo']), Path(p['records'])
+    route = gpu_profile(p.get('gpu_profile'))
+    gpu_index, gpu_uuid = (0, GPU) if route is None else (route['physical_gpu'], route['gpu_uuid'])
+    lock_path, owner_path = (LOCK, OWNER) if route is None else (Path(route['lock']), Path(route['owner']))
     records.mkdir(parents=True, exist_ok=False)
     write(records / 'launch.json', dict(parent_pid=os.getpid(), plan_sha256=a.plan_sha256,
           source=source, manual_once=True, automatic_retry=False, unix=time.time()), fresh=True)
@@ -167,7 +216,7 @@ def main(argv=None):
     owned = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(owned)
     import fcntl
-    lock = LOCK.open('a+')
+    lock = lock_path.open('a+')
     server = native = server_id = native_id = None
     acquired = False
     error = None
@@ -178,7 +227,7 @@ def main(argv=None):
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         acquired = True
-        prior = read(OWNER) if OWNER.is_file() else {}
+        prior = read(owner_path) if owner_path.is_file() else {}
         for key in ('pid', 'parent_pid', 'server_pid', 'native_pid', 'parent', 'server', 'native'):
             identity = prior.get(key)
             pid = identity.get('pid') if isinstance(identity, dict) else identity
@@ -186,24 +235,26 @@ def main(argv=None):
                     'Prior recorded owner remains live; never signal/adopt')
         parent = owned.process(os.getpid())
         if p['with_model']:
-            write(records / 'model_admission.json', gpu_gate(60000), fresh=True)
+            write(records / 'model_admission.json', gpu_gate(60000, route), fresh=True)
             with socket.socket() as sock:
                 sock.bind(('127.0.0.1', p['port']))
             cmd = [str(MODEL_PYTHON), '-B', str(repo / 'scripts/serve_family_qwen.py'), '--repo', str(repo),
                    '--model-root', str(MODEL_ROOT), '--port', str(p['port']),
                    '--startup-record', str(records / 'server_startup.json')]
+            if route is not None:
+                cmd += ['--gpu-profile', route['name']]
             with (records / 'server.log').open('xb') as log:
-                server = subprocess.Popen(cmd, cwd=repo, env=model_environment(), stdin=subprocess.DEVNULL,
+                server = subprocess.Popen(cmd, cwd=repo, env=model_environment(route=route), stdin=subprocess.DEVNULL,
                                           stdout=log, stderr=subprocess.STDOUT, pass_fds=(lock.fileno(),), start_new_session=True)
             server_id = owned.wait_child_identity(server, cmd)
             write(records / 'server_launch.json', server_id, fresh=True)
-            write(OWNER, dict(status='MAIN_QWEN_MODEL_LOADING', parent=parent, server=server_id,
-                             native=None, gpu_lock_held=True, physical_gpu=0, gpu_uuid=GPU, records=str(records)))
+            write(owner_path, dict(status='MAIN_QWEN_MODEL_LOADING', parent=parent, server=server_id,
+                             native=None, gpu_lock_held=True, physical_gpu=gpu_index, gpu_uuid=gpu_uuid, records=str(records)))
             deadline = time.monotonic() + 600
             while True:
                 require(server.poll() is None and time.monotonic() < deadline, 'Owned model load failed/timed out; no reload')
                 try:
-                    h = health_check(p['port'], server_id)
+                    h = health_check(p['port'], server_id, route)
                     break
                 except OSError:
                     time.sleep(.5)
@@ -213,24 +264,24 @@ def main(argv=None):
             write(records / 'native_only.json', dict(model_constructor_calls=0, model_queries=0,
                   training=False, source=source), fresh=True)
         main_checkout(repo, p['main_commit'])
-        write(records / 'native_admission.json', gpu_gate(4096), fresh=True)
+        write(records / 'native_admission.json', gpu_gate(4096, route), fresh=True)
         require(not ledger.exists() and not Path(p['output']).exists(), 'Preserve prior seed/output')
         cmd = [str(NATIVE_PYTHON), '-B', p['worker'], '--plan', p['worker_plan'],
                '--plan-sha256', p['worker_plan_sha256'], '--lock-fd', str(lock.fileno())]
         with (records / 'native.log').open('xb') as log:
-            native = subprocess.Popen(cmd, cwd=repo, env=model_environment(native=True), stdin=subprocess.DEVNULL,
+            native = subprocess.Popen(cmd, cwd=repo, env=model_environment(native=True, route=route, mapping_proof=p.get('gpu2_mapping_proof')), stdin=subprocess.DEVNULL,
                                       stdout=log, stderr=subprocess.STDOUT, pass_fds=(lock.fileno(),), start_new_session=True)
         ledger.parent.mkdir(parents=True, exist_ok=True)
         write(ledger, dict(seed=p['seed'], task=p['task_id'], main_commit=p['main_commit'],
                           group_plan_sha256=a.plan_sha256, parent_pid=os.getpid(), native_pid=native.pid), fresh=True)
         native_id = owned.wait_child_identity(native, cmd)
         write(records / 'native_launch.json', native_id, fresh=True)
-        write(OWNER, dict(status='MAIN_QWEN_NATIVE_' + p['task_id'], parent=parent, server=server_id,
-                         native=native_id, gpu_lock_held=True, physical_gpu=0, gpu_uuid=GPU, records=str(records)))
+        write(owner_path, dict(status='MAIN_QWEN_NATIVE_' + p['task_id'], parent=parent, server=server_id,
+                         native=native_id, gpu_lock_held=True, physical_gpu=gpu_index, gpu_uuid=gpu_uuid, records=str(records)))
         code = native.wait()  # Do not kill/retry a healthy native worker.
         require(owned.process(native.pid) is None, 'Owned native remains live')
         end = read(p['worker_exit']) if Path(p['worker_exit']).is_file() else {}
-        final_health = health_check(p['port'], server_id) if server is not None else None
+        final_health = health_check(p['port'], server_id, route) if server is not None else None
         require(end.get('owned_environment_closed') is True, 'Native closure evidence missing')
         require(final_health is None or final_health['counts']['errors'] == 0, 'Owned model HTTP error; preserve interruption')
         write(records / 'native_closed.json', dict(returncode=code, exit=end, health=final_health,
@@ -256,11 +307,14 @@ def main(argv=None):
                        native_pid_absent=native is None or native.poll() is not None, cleanup_errors=cleanup,
                        task=p['task_id'], seed=p['seed'], source=source, training=False, optimizer_steps=0,
                        task_success_not_inferred_from_process_exit=True, closed_unix=time.time())
+        if route is not None:
+            summary.update(physical_gpu=gpu_index, gpu_uuid=gpu_uuid, gpu_profile=route['name'],
+                           gpu2_mapping_proof=p['gpu2_mapping_proof'], torch_logical_device=0)
         write(records / 'group_result.json', summary, fresh=True)
         if acquired:
-            write(OWNER, dict(status='RELEASED_MAIN_QWEN' if not cleanup else 'CLEANUP_INCOMPLETE',
+            write(owner_path, dict(status='RELEASED_MAIN_QWEN' if not cleanup else 'CLEANUP_INCOMPLETE',
                              pid=None if not cleanup else os.getpid(), last_parent_pid=os.getpid(),
-                             records=str(records), gpu_lock_held=bool(cleanup), physical_gpu=0, gpu_uuid=GPU))
+                             records=str(records), gpu_lock_held=bool(cleanup), physical_gpu=gpu_index, gpu_uuid=gpu_uuid))
         lock.close()  # No LOCK_UN; owned children inherit the same open-file description.
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     return 0 if summary['status'] == 'OWNED_TASK_CLOSED' else 1

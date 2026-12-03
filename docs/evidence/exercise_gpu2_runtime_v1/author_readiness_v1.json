@@ -1,0 +1,109 @@
+{
+  "status": "AUTHOR_SOURCE_CPU_READY_INDEPENDENT_REVIEW_PENDING_NATIVE_NOT_READY",
+  "created_utc": "2026-12-03T19:22:14.390277+00:00",
+  "base_main": "274af61129ae3a31220971fdec4c6c1aea61edeb",
+  "worktree": ".worktrees/exgpu2",
+  "profile": "pro6000_exercise_gpu2_v1",
+  "physical_gpu": 2,
+  "gpu_uuid": "GPU-74dbc330-da69-2693-0d8c-f9776046f6d8",
+  "authorization": "User direct GPU2 until revoked; replaces prior GPU0 restriction for this explicit route only",
+  "files": [
+    {
+      "path": "scripts/run_main_qwen_task_group_v1.py",
+      "bytes": 19016,
+      "raw_sha256": "b4802497e2689473a4baaa43fe737c2fdf391c61e100135e9960cb56ee27abca",
+      "LF_sha256": "b4802497e2689473a4baaa43fe737c2fdf391c61e100135e9960cb56ee27abca"
+    },
+    {
+      "path": "scripts/run_exercise_session_native_v5.py",
+      "bytes": 13048,
+      "raw_sha256": "5642798fd1052f92d9575813d7df3193e7da9da00d9b7631f3bda636b7c4e673",
+      "LF_sha256": "5642798fd1052f92d9575813d7df3193e7da9da00d9b7631f3bda636b7c4e673"
+    },
+    {
+      "path": "scripts/serve_family_qwen.py",
+      "bytes": 11301,
+      "raw_sha256": "0af0cf768bfd2ed991781f1f624493ad691458658359793a24dda258febc8688",
+      "LF_sha256": "0af0cf768bfd2ed991781f1f624493ad691458658359793a24dda258febc8688"
+    },
+    {
+      "path": "src/household_state_bench/native_runtime_adapter.py",
+      "bytes": 14579,
+      "raw_sha256": "f7bba5c7c1c56ba4ab49fcfbba2a39eb46a0263e6cc9ac6accdf1b1ce4908b6d",
+      "LF_sha256": "f7bba5c7c1c56ba4ab49fcfbba2a39eb46a0263e6cc9ac6accdf1b1ce4908b6d"
+    },
+    {
+      "path": "src/household_state_bench/pro6000_gpu_profile_v1.py",
+      "bytes": 4425,
+      "raw_sha256": "45c708cd219d82c0d20ca268a2979f2bd755ab1a83aa3cc293da381a889e8d15",
+      "LF_sha256": "45c708cd219d82c0d20ca268a2979f2bd755ab1a83aa3cc293da381a889e8d15"
+    },
+    {
+      "path": "tests/test_pro6000_exercise_gpu2_v1.py",
+      "bytes": 11122,
+      "raw_sha256": "7bdab22aefd75bde8e0c9b201ea61d094f20ca6c073930a363274ba265a71d98",
+      "LF_sha256": "7bdab22aefd75bde8e0c9b201ea61d094f20ca6c073930a363274ba265a71d98"
+    },
+    {
+      "path": "docs/exercise_pro6000_gpu2_v1.md",
+      "bytes": 2796,
+      "raw_sha256": "11f3008f0a6da61f3d051827d8aeeeacfbc0bab84fea378abd1662714d9fedb2",
+      "LF_sha256": "11f3008f0a6da61f3d051827d8aeeeacfbc0bab84fea378abd1662714d9fedb2"
+    }
+  ],
+  "test": {
+    "count": 11,
+    "exit_code": 0,
+    "seconds": 0.008,
+    "command": "python -X utf8 -B -m unittest discover -s tests -p test_pro6000_exercise_gpu2_v1.py -v",
+    "log": {
+      "path": "docs/evidence/exercise_gpu2_runtime_v1/focused_CPU_v1.log",
+      "bytes": 2079,
+      "raw_sha256": "1df106fb48231cff879a627a4677f9a3056cfe3de6bb100c1035a003b5b5e73d",
+      "LF_sha256": "1df106fb48231cff879a627a4677f9a3056cfe3de6bb100c1035a003b5b5e73d"
+    },
+    "scope": "Fake GPU/proof/env/health only. No real GPU query, Native/model import, network, or production Popen.",
+    "actual_test_runs": 1,
+    "full_suite_runs": 0
+  },
+  "GPU0_default": {
+    "lock_owner_constants_unchanged": true,
+    "no_new_server_CLI_arguments": true,
+    "model_native_CVD_default": "0",
+    "existing_admission_thresholds_and_logical0_unchanged": true,
+    "no_live_GPU0_process_or_source_worktree_modified": true,
+    "extra_GPU2_result_fields_only_when_opted_in": true
+  },
+  "GPU2_contract": {
+    "group_and_worker_gpu_profile_equal": true,
+    "exercise_only_parent_scope": true,
+    "UUID_pin_and_dedicated_lock_owner": true,
+    "lifetime_inherited_lock_and_owned_cleanup_unchanged": true,
+    "model_actual_torch_properties_UUID_required": true,
+    "UUID_uint8_list_or_exact_text_no_repr_search": true,
+    "native_computation_CPU_no_added_Torch_CUDA_query": true,
+    "native_exact_UUID_env_and_reviewed_driver_proof_and_actual_Habitat_config_required": true,
+    "no_blind_Habitat_device2_override": true,
+    "mapping_proof_path_digest_frozen_same_in_both_plans": true,
+    "global_seed_ledger_no_retry_preserved": true
+  },
+  "driver_mapping": {
+    "status": "UNSUPPORTED_V1_PENDING_SEPARATE_REVIEWED_V2",
+    "source": "Parent callback: single GPU2 metadata query matched CUDA logical0 UUID+PCI but EGL CUDA0 handle had NULL DRM render node; no successful normalized proof issued",
+    "raw_remote_path": "outputs/operator_records/exercise_gpu2_mapping_preflight_v1/actual_GPU2_CUDA_EGL_identity_v1.json",
+    "raw_independently_read_here": false,
+    "positive_CPU_test_proof_is_fake_not_runtime_evidence": true,
+    "successful_proof_not_assumed": true
+  },
+  "native_ready": false,
+  "model_ready": false,
+  "Native": 0,
+  "Env": 0,
+  "model_loads": 0,
+  "production_Popen_calls": 0,
+  "model_downloads": 0,
+  "seed_reservations": 0,
+  "signals": 0,
+  "remote_push": false,
+  "independent_production_review": "PENDING"
+}

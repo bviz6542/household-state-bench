@@ -125,7 +125,7 @@ def resolve_asset_reference(reference, repository_root, upstream_handoff_root):
 
 def initialize_native_scene(runtime, survey_dataset, episode_id, seed, output, create_executor=False,
                             initialization_audit=None):
-    """Initialize ONE native environment with explicit paths and physical GPU0.
+    """Initialize ONE scene: default GPU0 or separately qualified explicit GPU2.
 
     This function imports Habitat/Torch, so callers must pass the launch gate
     before invoking it. It never launches a subprocess, samples a policy, steps
@@ -139,6 +139,16 @@ def initialize_native_scene(runtime, survey_dataset, episode_id, seed, output, c
     if os.environ.get("PYTHONPATH") or os.environ.get("PYTHONHOME"):
         raise ValueError("Native PYTHONPATH/PYTHONHOME must remain clear of system overlays")
     visible = os.environ.get("CUDA_VISIBLE_DEVICES")
+    gpu2_execution = None
+    if os.environ.get('HSB_PRO6000_GPU_PROFILE') is not None:
+        from .pro6000_gpu_profile_v1 import (profile_from_environment, verified_mapping_proof,
+                                            MAPPING_PATH_ENV, MAPPING_SHA_ENV)
+        route = profile_from_environment()
+        proof = verified_mapping_proof(os.environ[MAPPING_PATH_ENV], os.environ[MAPPING_SHA_ENV])
+        gpu2_execution = dict(profile=route['name'], physical_gpu=2, gpu_uuid=route['gpu_uuid'],
+            actual_process_cuda_visible_devices=visible, mapping_proof=proof,
+            torch_computation_device='cpu', native_Torch_CUDA_context_requested=False,
+            identity_scope='Exact UUID visibility plus separately qualified driver EGL/CUDA mapping; not guessed from ordinal')
     if visible != "0" and not (isinstance(visible, str) and re.fullmatch(r"GPU-[0-9a-fA-F-]+", visible)):
         raise ValueError("Exactly physical GPU0 (or its reviewed single UUID) must be visible")
     if not Path(sys.executable).resolve().samefile(Path(runtime["native_python"]).resolve()):
@@ -166,6 +176,8 @@ def initialize_native_scene(runtime, survey_dataset, episode_id, seed, output, c
     audit = initialization_audit if initialization_audit is not None else {}
     audit["scene_config_binding"] = {"source_episode_field": source_scene,
         "actual_resolved_path": str(scene_file), "sha256": digest(scene_file)}
+    if gpu2_execution is not None:
+        audit["gpu2_execution"] = gpu2_execution
     audit["native_imports_started"] = True
     import torch
     import habitat
@@ -198,6 +210,11 @@ def initialize_native_scene(runtime, survey_dataset, episode_id, seed, output, c
         config.habitat.environment.max_episode_steps = 20000
         config.habitat.simulator.additional_object_paths = [str(Path(p).resolve()) for p in runtime.get("object_template_dirs", [])]
     config = setup_config(config, seed)
+    if gpu2_execution is not None:
+        actual_gpu_id = int(config.habitat.simulator.habitat_sim_v0.gpu_device_id)
+        if actual_gpu_id != 0:
+            raise ValueError('GPU2 UUID-visible EGL route must retain qualified CUDA logical zero')
+        gpu2_execution['actual_habitat_config_gpu_device_id'] = actual_gpu_id
     register_sensors(config)
     register_actions(config)
     register_measures(config)

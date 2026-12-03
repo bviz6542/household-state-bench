@@ -119,5 +119,25 @@ class CoupledWorkspace(unittest.TestCase):
         p=Path(__file__).resolve().parent/'fixtures/workspace_finger_proxy.urdf'
         self.assertEqual(box_end(str(p),'right_index3'),(-.02,0.,0.))
 
+    def test_premature_keyboard_choice_is_feedback_not_runtime_failure(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from household_state_bench.workspace_qwen_v6 import QwenWorkspaceV6World
+        from household_state_bench.workspace_qwen_v5 import QwenWorkspaceV5World
+        w=QwenWorkspaceV6World.__new__(QwenWorkspaceV6World)
+        w.jobs={};w.robot_pending=None;w.decisions=[];w.max_decisions=64
+        w.robot_client=SimpleNamespace(choose=lambda *a:dict(valid=True,action='MOVE keyboard new_desk'))
+        w.sim=SimpleNamespace(get_world_time=lambda:0.);w.tick=w.frames=w.policy_requests=0
+        w.events=[];w.out=Path('unused_no_files_written');w.flow=self.f;w.robot_feedback=[]
+        w.capture_now=lambda:None;w._operator_heartbeat=lambda *a:None;w.write=lambda *a:None
+        w.start_transport=lambda uid,key:self.f.claim('robot',key,self.o)
+        w.wait_intervals=60
+        with patch('household_state_bench.workspace_qwen_v5.export_input',return_value=({'model_images':[]},{})):
+            w._schedule_robot()
+        self.assertEqual(w.robot_pending['outcome'],'REJECTED_PRECONDITION')
+        self.assertFalse(w.robot_pending['success']);self.assertEqual(w.robot_pending['remaining'],60)
+        self.assertEqual(self.f.claims,{})
+        self.assertNotIn('Work area occupied: clear the keyboard footprint before delivery',QwenWorkspaceV5World.REJECTED_PRECONDITIONS)
+
 
 if __name__=='__main__':unittest.main()

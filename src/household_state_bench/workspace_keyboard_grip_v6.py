@@ -1,6 +1,6 @@
 """Authored thin-case pinch using actual native finger-box end proxies.
 
-The URDF collision boxes are presentation proxies, not certified skin contact
+The URDF visual boxes are presentation proxies, not certified skin contact
 or force closure. No object, root, bone length or anatomical arm guard changes.
 """
 import math

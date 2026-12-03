@@ -58,6 +58,11 @@ def export_input(world, directory, views, current):
 class QwenWorkspaceV5World(NaturalCarryWorkspaceWorld):
     """Same native V5 mechanics with only the robot controller replaced."""
     VIEWER_TITLE = 'Workspace natural carry V5 | QWEN27B MODEL EVALUATION'
+    REJECTED_PRECONDITIONS = frozenset({'Actor busy', 'Actor/item already owned',
+        'Actor already holding a task object', 'Human busy',
+        'Transport precondition not met', 'Object held or leased for human work'})
+    INVALID_WAIT_DETAIL = 'Literal output rejected; ten actual native control intervals, no repair'
+    WAIT_DETAIL = 'Ten actual V5 control intervals; measured native time retained'
 
     def __init__(self, *args, **kwargs):
         # Keep the qualified reference constructor and its original mode gate.
@@ -114,11 +119,11 @@ class QwenWorkspaceV5World(NaturalCarryWorkspaceWorld):
         start = self.tick
         if action not in GRAMMAR:
             self._wait(str(raw), start, 'INVALID_OUTPUT', False,
-                'Literal output rejected; ten actual native control intervals, no repair')
+                self.INVALID_WAIT_DETAIL)
             return
         if action == 'WAIT':
             self._wait(action, start, 'WAIT_COMPLETED', True,
-                'Ten actual V5 control intervals; measured native time retained')
+                self.WAIT_DETAIL)
             return
         _, key, destination = action.split()
         if DESTINATIONS[key] != destination:
@@ -129,10 +134,7 @@ class QwenWorkspaceV5World(NaturalCarryWorkspaceWorld):
         except (ValueError, RuntimeError) as error:
             if self.flow.claims != claims_before or set(self.jobs) != jobs_before:
                 raise
-            expected = {'Actor busy', 'Actor/item already owned',
-                'Actor already holding a task object', 'Human busy',
-                'Transport precondition not met', 'Object held or leased for human work'}
-            if str(error) not in expected and not str(error).startswith('BUSY:'):
+            if str(error) not in self.REJECTED_PRECONDITIONS and not str(error).startswith('BUSY:'):
                 # SDK/geometry/implementation faults are unscored runtime
                 # interruptions, not negative model-action feedback.
                 raise

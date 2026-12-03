@@ -1,0 +1,34 @@
+{
+  "stage": "PAUSED_POSES_AUTHOR_VISUAL_REVIEW_PASS",
+  "seed": 108610010,
+  "plan_sha256": "8635061d1379dec06fdf03d6e49b12e179fc2d37cad54e05cf8719ef735f872a",
+  "phases": [
+    {
+      "phase": "grasp",
+      "anatomical_fit": true,
+      "actual_finger_proxy_max_error_m": 0.0010719826826407282
+    },
+    {
+      "phase": "carry",
+      "anatomical_fit": true,
+      "actual_finger_proxy_max_error_m": 0.0010152447929128654
+    },
+    {
+      "phase": "place",
+      "anatomical_fit": true,
+      "actual_finger_proxy_max_error_m": 0.0017507317545717932
+    }
+  ],
+  "actual_motor_intervals": 0,
+  "task_acknowledgements": 0,
+  "Env_closed": true,
+  "object_time_restoration": true,
+  "reviewed_images": [
+    "diagnostic_grasp_human.png",
+    "diagnostic_carry_human.png",
+    "diagnostic_place_human.png"
+  ],
+  "finding": "Compared with numeric-only K: case-corner pinch replaces floating open palm; no obvious prior vertical finger/table clipping in these three raw views. Full motion and skin/force closure unverified.",
+  "source_archive": "closed_kmq_v1.zip",
+  "transport_receipt": "closed_kmq_PC_verification.json"
+}

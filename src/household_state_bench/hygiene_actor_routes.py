@@ -118,6 +118,7 @@ def plan_static_nav_route(driver,start,goal,added):
         raise ValueError('Finite native start and canonical goal required')
     result=dict(status=None,reason=None,raw_find_path=None,raw_points=None,path=None,points=None,
         start=begin,requested_body_start=begin,canonical_floor_start=None,current_walking_island=None,
+        raw_start_representation=None,
         canonical_goal=end,direct_fixture_clear=None,fixed_fixture_route=None,
         fixture_radius_m=CONTROLS['added_fixture_clearance_m'],actual_native_seconds=clock)
     def finish(status,reason=None):
@@ -144,8 +145,10 @@ def plan_static_nav_route(driver,start,goal,added):
     raw=finite_path(native.points)
     if raw is None:return finish('BAD_NATIVE_ROUTE','Empty, malformed or nonfinite native polyline')
     result['raw_points']=raw
-    if raw[0]!=floor or raw[-1]!=end:
-        return finish('BAD_NATIVE_ROUTE','Native polyline endpoints differ from exact current floor start or canonical goal')
+    result['raw_start_representation']=('BODY_AND_FLOOR' if raw[0]==begin==floor else
+        'BODY' if raw[0]==begin else 'CURRENT_ISLAND_FLOOR' if raw[0]==floor else 'UNSUPPORTED')
+    if result['raw_start_representation']=='UNSUPPORTED' or raw[-1]!=end:
+        return finish('BAD_NATIVE_ROUTE','Native polyline endpoints differ from exact body/current floor start or canonical goal')
     selected=[begin]+raw[1:]
     result['direct_fixture_clear']=path_clear(selected,added,radius=CONTROLS['added_fixture_clearance_m'])
     if not result['direct_fixture_clear']:

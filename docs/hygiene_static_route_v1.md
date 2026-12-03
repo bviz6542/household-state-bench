@@ -27,7 +27,11 @@ floor path began 2.9802322387695312e-08 m below the actual body base, with exact
 XZ and goal. The current floor-boundary revision uses the existing
 `connected_floor_approach` API for one read-only current-island start-floor
 query. The floor must have exactly the body's XZ and the same walking island;
-the raw route must begin exactly there and end at the exact canonical goal.
+Case24 then showed the second actual SDK branch: a nonzero route began exactly
+at the requested body base instead. The raw route must begin at exactly one of
+those two measured representations (body or its verified current-island floor)
+and end at the exact canonical goal. The private assessment records which
+representation was returned; an unrelated third start is rejected.
 The selected motor/clearance polyline remains `[actual body base] + raw[1:]`,
 as in the old motor. No body pose, goal, standby, numeric tolerance or alternate
 route candidate is changed. Nonfinite, unsupported or horizontally shifted
@@ -61,10 +65,12 @@ generator driven by a fake clock. Two older spatial tests only update their
 test-double seam from boolean to typed assessment; their assertions remain.
 They were not rerun by the author. Existing route helpers were AST-compared,
 and the dynamic motor tail was compared after newline normalization.
-The subsequent floor-boundary revision adds four new CPU tests, including the
-saved coordinate delta and the real robot-nav generator with a fake clock.
-It does not repeat the prior ten tests or a full suite. Actual native
-qualification of the revised boundary remains pending.
+The floor-boundary revision adds four focused CPU tests, including the saved
+coordinate delta and the real robot-nav generator with a fake clock. Its small
+successor updates those four to include both observed case23/case24 branches
+and a truly unsupported third Y. Only these changed four are run once; the
+prior ten and full suite are not repeated by the author. Actual native
+qualification of this two-representation boundary remains pending.
 
 This explicit callgraph and those measured test fields are not a universal SDK
 mutation trap, actual native route replay, whole reference, model result or

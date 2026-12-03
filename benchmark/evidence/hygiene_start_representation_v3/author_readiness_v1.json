@@ -1,0 +1,33 @@
+{
+  "status": "AUTHOR_CHANGED_FOCUSED_CPU_PASS_INDEPENDENT_REVIEW_PENDING",
+  "base_main": "67e0462a03e15998ec5ce7e7941d160d4b549e15",
+  "source_sha256": {
+    "src/household_state_bench/hygiene_actor_routes.py": "d95a03bee0464adbbeca110a672401a459c79b05af816c87fa2fe2af4076f34e",
+    "tests/test_hygiene_floor_route_v2.py": "a9aff0c0393f57bb7e681522c7456244bec5504708a1a0b24249fbbfa4e7c4dd",
+    "docs/hygiene_static_route_v1.md": "ff3cbcac759712a0b214a2729bb3c85b2a04c594b62929dd700eae72441cac58"
+  },
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "seconds": 0.6643185615539551,
+  "log_sha256": "251c3c6743123b5ca8994f344793bbbe433b7af3afe8f69b6f36858338bbd23c",
+  "Python39_AST_files": 2,
+  "unchanged_route_function_AST_exact": [
+    "actor_motion_state",
+    "connected_floor_approach",
+    "native_visibility_route",
+    "static_fixture_route",
+    "segment_clear",
+    "route_geometry",
+    "detour_vertices",
+    "plan_actor_detour"
+  ],
+  "task_driver_spatial_access_runtime_bytes_unchanged_from_base": true,
+  "framework_modules_imported": [],
+  "old10_or_full_suite_repeated": 0,
+  "changed_focused4_runs": 1,
+  "Native_model_SSH_GPU_seed_freeze_lock": 0,
+  "fixture_scope": "Case23 FLOOR and case24 BODY exact coordinates supplied by Root from actual saved events; CPU boundary replay only",
+  "unix": 1796336180.3317363
+}

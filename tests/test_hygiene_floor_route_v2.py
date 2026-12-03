@@ -11,6 +11,7 @@ from test_hygiene_static_route_v1 import world,snapshot
 
 BODY=[-10.515589714050293,0.1775885820388794,-8.19507884979248]
 FLOOR=[-10.515589714050293,0.177588552236557,-8.19507884979248]
+CASE24_GOAL=[-10.21558952331543,0.177588552236557,-8.165079116821289]
 
 
 def observed_floor(d):
@@ -24,23 +25,26 @@ def observed_floor(d):
 
 
 class CurrentFloorStartBoundaries(unittest.TestCase):
-    def test_saved_case23_floor_y_is_accepted_without_body_or_goal_change(self):
-        def query(path):
-            path.points=[np.asarray(FLOOR,dtype=np.float32),path.requested_end]
-            return True
-        d,s,t,a,c,queries,events,nav=world(start=BODY,goal=FLOOR,find=query)
-        snaps=observed_floor(d);before=snapshot(d,a,c)
-        row=plan_static_nav_route(d,a[1].base_pos,t.goal,[])
-        self.assertEqual(row['status'],'PASS_STATIC_ROUTE')
-        self.assertEqual(row['requested_body_start'],BODY)
-        self.assertEqual(row['canonical_floor_start'],FLOOR)
-        self.assertEqual(row['canonical_goal'],FLOOR)
-        self.assertEqual(row['raw_points'],[FLOOR,FLOOR])
-        self.assertEqual(row['path'],[BODY,FLOOR])
-        self.assertEqual(row['points'],[FLOOR])
-        self.assertEqual(queries,[(BODY,FLOOR)])
-        self.assertEqual(snaps,[(BODY,0)])
-        self.assertEqual(snapshot(d,a,c),before);self.assertEqual(nav,[])
+    def test_saved_case23_floor_and_case24_body_starts_keep_exact_physical_endpoints(self):
+        for first,goal,representation in ((FLOOR,FLOOR,'CURRENT_ISLAND_FLOOR'),(BODY,CASE24_GOAL,'BODY')):
+            with self.subTest(representation=representation):
+                def query(path):
+                    path.points=[np.asarray(first,dtype=np.float32),path.requested_end]
+                    return True
+                d,s,t,a,c,queries,events,nav=world(start=BODY,goal=goal,find=query)
+                snaps=observed_floor(d);before=snapshot(d,a,c)
+                row=plan_static_nav_route(d,a[1].base_pos,t.goal,[])
+                self.assertEqual(row['status'],'PASS_STATIC_ROUTE')
+                self.assertEqual(row['raw_start_representation'],representation)
+                self.assertEqual(row['requested_body_start'],BODY)
+                self.assertEqual(row['canonical_floor_start'],FLOOR)
+                self.assertEqual(row['canonical_goal'],goal)
+                self.assertEqual(row['raw_points'],[first,goal])
+                self.assertEqual(row['path'],[BODY,goal])
+                self.assertEqual(row['points'],[goal])
+                self.assertEqual(queries,[(BODY,goal)])
+                self.assertEqual(snaps,[(BODY,0)])
+                self.assertEqual(snapshot(d,a,c),before);self.assertEqual(nav,[])
 
     def test_unsupported_or_horizontal_floor_start_fails_before_path_query(self):
         for mode in ('nonfinite','wrong_island','no_island','horizontal_shift'):
@@ -57,12 +61,12 @@ class CurrentFloorStartBoundaries(unittest.TestCase):
                 self.assertEqual(queries,[]);self.assertEqual(nav,[]);self.assertFalse(s.clear_jobs)
                 self.assertFalse(t.granted);self.assertEqual(snapshot(d,a,c),before)
 
-    def test_raw_start_and_canonical_goal_still_require_exact_floor_coordinates(self):
-        for mode in ('body_y_instead_of_floor','different_start_xz','different_goal_y'):
+    def test_third_start_or_wrong_canonical_goal_still_fails_exact_membership(self):
+        for mode in ('unsupported_third_y','different_start_xz','different_goal_y'):
             with self.subTest(mode=mode):
                 def query(path):
                     first=copy.deepcopy(FLOOR);last=copy.deepcopy(FLOOR)
-                    if mode=='body_y_instead_of_floor':first=copy.deepcopy(BODY)
+                    if mode=='unsupported_third_y':first[1]=float(np.nextafter(np.float32(BODY[1]),np.float32(float('inf'))))
                     elif mode=='different_start_xz':first[0]+=.01
                     else:last[1]=BODY[1]
                     path.points=[first,last];return True

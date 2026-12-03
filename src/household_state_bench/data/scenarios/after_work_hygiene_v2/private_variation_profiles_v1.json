@@ -1,0 +1,65 @@
+{
+  "schema": "hygiene_v2_private_progress_variation_profiles_v1",
+  "model_input": false,
+  "evidence_status": "CPU_CONTRACT_ONLY",
+  "stage": "DESIGN_METADATA_NATIVE_VARIANTS_PENDING",
+  "new_runtime_policy_added": false,
+  "new_future_action_order_added": false,
+  "existing_policy_source": "benchmark/scenarios/after_work_hygiene_v2/private_human_policies.json",
+  "profiles": [
+    {
+      "profile_id": "face_hair_teeth",
+      "existing_runtime_policy": "face_hair_teeth",
+      "change_probe_cases": [
+        "hygiene_towel_human_takeover",
+        "hygiene_towel_supply_already_done",
+        "hygiene_towel_released_between_phases_vs_done",
+        "hygiene_used_towel_human_clear_takeover",
+        "hygiene_clothing_human_fetch_takeover",
+        "hygiene_valid_prefetch_to_justified_wait"
+      ],
+      "selection": "Unchanged choose_human: use ready personal work, self-fetch a missing eligible shared prop, clear released used tools before bed. No forced idle.",
+      "interaction_branches": "Towel/clothing transport may already be handled by either actor; these are current-state branches, not a hidden new timed script.",
+      "native_matched_observations": false,
+      "measured_results": null
+    },
+    {
+      "profile_id": "teeth_face_hair",
+      "existing_runtime_policy": "teeth_face_hair",
+      "change_probe_cases": [
+        "hygiene_towel_human_takeover",
+        "hygiene_towel_supply_already_done",
+        "hygiene_towel_released_between_phases_vs_done",
+        "hygiene_used_towel_human_clear_takeover",
+        "hygiene_clothing_human_fetch_takeover",
+        "hygiene_valid_prefetch_to_justified_wait"
+      ],
+      "selection": "Unchanged choose_human: use ready personal work, self-fetch a missing eligible shared prop, clear released used tools before bed. No forced idle.",
+      "interaction_branches": "Towel/clothing transport may already be handled by either actor; these are current-state branches, not a hidden new timed script.",
+      "native_matched_observations": false,
+      "measured_results": null
+    },
+    {
+      "profile_id": "hair_teeth_face",
+      "existing_runtime_policy": "hair_teeth_face",
+      "change_probe_cases": [
+        "hygiene_towel_human_takeover",
+        "hygiene_towel_supply_already_done",
+        "hygiene_towel_released_between_phases_vs_done",
+        "hygiene_used_towel_human_clear_takeover",
+        "hygiene_clothing_human_fetch_takeover",
+        "hygiene_valid_prefetch_to_justified_wait"
+      ],
+      "selection": "Unchanged choose_human: use ready personal work, self-fetch a missing eligible shared prop, clear released used tools before bed. No forced idle.",
+      "interaction_branches": "Towel/clothing transport may already be handled by either actor; these are current-state branches, not a hidden new timed script.",
+      "native_matched_observations": false,
+      "measured_results": null
+    }
+  ],
+  "unchanged": [
+    "Existing eight human works, original public prerequisites and physical motion/controller.",
+    "Two movable help items; resident basin/vanity tools stay at their actual homes.",
+    "Assets, poses, cameras, timings, public mission and full static grammar.",
+    "Several helpful preparations and justified WAIT remain possible."
+  ]
+}

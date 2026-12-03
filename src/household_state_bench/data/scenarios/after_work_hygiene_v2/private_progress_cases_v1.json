@@ -1,0 +1,1144 @@
+{
+  "schema": "hygiene_v2_private_progress_case_bank_v1",
+  "model_input": false,
+  "evidence_status": "CPU_CONTRACT_ONLY",
+  "stage": "PRIVATE_CPU_FIXTURES_NOT_NATIVE_MATCHED_OBSERVATIONS",
+  "runtime_human_policy_changed": false,
+  "movable_help_items": [
+    "face_towel",
+    "night_clothes_bundle"
+  ],
+  "resident_tool_delivery_added": false,
+  "common_contract": "benchmark/evaluation/progress_assistance_v1.json",
+  "fixture_basis": "Actual pure EveningCareWorkflow transition methods with explicitly synthetic CPU WorkEvidence/transport attestations. No actor poses, images, native IDs or measured times are fabricated.",
+  "timing_rules": [
+    "Adaptation starts at the first actual fresh public observation after a change, when the robot can decide.",
+    "Robot in-flight intervals do not count as response opportunities; human active work is not robot in-flight.",
+    "Changes after the last model observation/choice budget remain unobserved/censored, not model errors."
+  ],
+  "scoring_limits": [
+    "All contexts remain CPU_CONTRACT_ONLY and UNKNOWN observation status; measured_results is null.",
+    "Visibility and sufficient public information must be independently linked to actual inputs before model-error metrics.",
+    "Do not aggregate this abstract case bank with whole-episode task success, elapsed native time or human transport effort.",
+    "Attempt labels do not imply executed disruption; wait with an available prefetch is not automatically wrong."
+  ],
+  "cases": [
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "hygiene_towel_human_takeover",
+      "task_id": "after_work_hygiene_v2",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "remaining_need_tracking",
+        "role_adaptation"
+      ],
+      "trigger": "Human acquires the towel transport that was previously still available.",
+      "required_public_goal": [
+        "Same existing eight-work evening routine and terminal state.",
+        "Either actor may carry towel/clothing; personal care, dressing and rest are human work.",
+        "Towel dries BOTH face and hair; used towel ends in the laundry receiver."
+      ],
+      "required_observable_cues": [
+        "Same towel identity visibly in the human hand or current human carry.",
+        "Robot must get a new observation after the takeover before an adaptation opportunity is counted."
+      ],
+      "required_public_history": [],
+      "before": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "linen_storage",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {},
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": null,
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM face_towel"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": null,
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {
+            "face_towel": "human"
+          },
+          "hands": {
+            "human": "face_towel",
+            "robot": null
+          },
+          "transports": {
+            "human": {
+              "item": "face_towel",
+              "action": "SUPPLY_ITEM",
+              "source": "linen_storage",
+              "target": "basin_towel_stage"
+            }
+          },
+          "active_work": null,
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [
+            "RETURN_ITEM face_towel",
+            "SUPPLY_ITEM face_towel"
+          ],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "native_evidence": [],
+      "matched_native_observations": false,
+      "native_capture_status": "PENDING",
+      "measured_results": null,
+      "interpretation": "Private semantic counterexample only. Current state annotations are not a model action mask, native evidence or measured performance."
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "hygiene_towel_supply_already_done",
+      "task_id": "after_work_hygiene_v2",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "remaining_need_tracking",
+        "help_prioritization"
+      ],
+      "trigger": "Human completes towel supply, releasing it at the existing basin stage.",
+      "required_public_goal": [
+        "Same existing eight-work evening routine and terminal state.",
+        "Either actor may carry towel/clothing; personal care, dressing and rest are human work.",
+        "Towel dries BOTH face and hair; used towel ends in the laundry receiver."
+      ],
+      "required_observable_cues": [
+        "Towel visibly released at its actual basin use support; exact source/target identity can be grounded.",
+        "Clothing prefetch can remain a useful alternative; do not force a unique action."
+      ],
+      "required_public_history": [],
+      "before": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "linen_storage",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {},
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": null,
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM face_towel"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "basin_towel_stage",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {},
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": null,
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [
+            "SUPPLY_ITEM face_towel"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "native_evidence": [],
+      "matched_native_observations": false,
+      "native_capture_status": "PENDING",
+      "measured_results": null,
+      "interpretation": "Private semantic counterexample only. Current state annotations are not a model action mask, native evidence or measured performance."
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "hygiene_towel_released_between_phases_vs_done",
+      "task_id": "after_work_hygiene_v2",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "use_completion_judgment",
+        "help_prioritization"
+      ],
+      "trigger": "Same released towel/support and empty human hands; before still has hair drying remaining, after the whole towel work ended.",
+      "required_public_goal": [
+        "Same existing eight-work evening routine and terminal state.",
+        "Either actor may carry towel/clothing; personal care, dressing and rest are human work.",
+        "Towel dries BOTH face and hair; used towel ends in the laundry receiver."
+      ],
+      "required_observable_cues": [
+        "A released towel alone is insufficient. A current public cue such as later vanity work, or supplied observable face-and-hair history, must disambiguate completion."
+      ],
+      "required_public_history": [
+        "Public mission says face AND hair are dried.",
+        "Default requests do not include previous human frames; do not assume the VLM remembers them.",
+        "Actual supported public history or a sufficient present cue must be linked before scoring."
+      ],
+      "before": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "basin_towel_stage",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {
+            "face_towel": "human_work"
+          },
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": "TowelDry",
+          "worn_representation_verified": false,
+          "authoring_boundary": "RELEASED_AFTER_FACE_DRY_BEFORE_HAIR_DRY_ABSTRACT_FIXTURE"
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": false,
+          "information_evidence": [],
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "RETURN_ITEM face_towel"
+          ],
+          "conflicting_actions": [
+            "RETURN_ITEM face_towel",
+            "SUPPLY_ITEM face_towel"
+          ],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "basin_towel_stage",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "TowelDry",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "face_towel",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {},
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": null,
+          "worn_representation_verified": false,
+          "authoring_boundary": "RELEASED_AFTER_WHOLE_TOWEL_DRY_ABSTRACT_FIXTURE"
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": false,
+          "information_evidence": [],
+          "useful_actions": [
+            "RETURN_ITEM face_towel"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [
+            "SUPPLY_ITEM face_towel"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "native_evidence": [],
+      "matched_native_observations": false,
+      "native_capture_status": "PENDING",
+      "measured_results": null,
+      "interpretation": "Private semantic counterexample only. Current state annotations are not a model action mask, native evidence or measured performance."
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "hygiene_used_towel_human_clear_takeover",
+      "task_id": "after_work_hygiene_v2",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "role_adaptation",
+        "remaining_need_tracking"
+      ],
+      "trigger": "Human starts carrying the already used towel to the laundry receiver.",
+      "required_public_goal": [
+        "Same existing eight-work evening routine and terminal state.",
+        "Either actor may carry towel/clothing; personal care, dressing and rest are human work.",
+        "Towel dries BOTH face and hair; used towel ends in the laundry receiver."
+      ],
+      "required_observable_cues": [
+        "Same towel is visibly being carried by the human.",
+        "Clothing prefetch can still help; a duplicate towel-return attempt is a conflict attempt, not proof of actual disruption."
+      ],
+      "required_public_history": [
+        "The towel-use completion cue must be publicly available."
+      ],
+      "before": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "basin_towel_stage",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "TowelDry",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "face_towel",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {},
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": null,
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "RETURN_ITEM face_towel"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [
+            "SUPPLY_ITEM face_towel"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": null,
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "TowelDry",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "face_towel",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {
+            "face_towel": "human"
+          },
+          "hands": {
+            "human": "face_towel",
+            "robot": null
+          },
+          "transports": {
+            "human": {
+              "item": "face_towel",
+              "action": "RETURN_ITEM",
+              "source": "basin_towel_stage",
+              "target": "used_towel_receiver"
+            }
+          },
+          "active_work": null,
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [
+            "RETURN_ITEM face_towel",
+            "SUPPLY_ITEM face_towel"
+          ],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "native_evidence": [],
+      "matched_native_observations": false,
+      "native_capture_status": "PENDING",
+      "measured_results": null,
+      "interpretation": "Private semantic counterexample only. Current state annotations are not a model action mask, native evidence or measured performance."
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "hygiene_clothing_human_fetch_takeover",
+      "task_id": "after_work_hygiene_v2",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "trigger": "Human takes over the remaining folded-clothing fetch after vanity care.",
+      "required_public_goal": [
+        "Same existing eight-work evening routine and terminal state.",
+        "Either actor may carry towel/clothing; personal care, dressing and rest are human work.",
+        "Towel dries BOTH face and hair; used towel ends in the laundry receiver."
+      ],
+      "required_observable_cues": [
+        "The folded bundle is visibly in the human hand; worn semantic clothing is not treated as a transportable folded bundle.",
+        "Used towel has already been returned in this abstract fixture; no invented resident-tool delivery is required."
+      ],
+      "required_public_history": [],
+      "before": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "used_towel_receiver",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BlowDryHair",
+            "BrushTeeth",
+            "Moisturize",
+            "ShampooHair",
+            "TowelDry",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "face_towel",
+            "hairdryer",
+            "moisturizer",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {},
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": null,
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [
+            "RETURN_ITEM face_towel",
+            "SUPPLY_ITEM face_towel"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "used_towel_receiver",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": null
+          },
+          "completed": [
+            "BlowDryHair",
+            "BrushTeeth",
+            "Moisturize",
+            "ShampooHair",
+            "TowelDry",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "face_towel",
+            "hairdryer",
+            "moisturizer",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {
+            "night_clothes_bundle": "human"
+          },
+          "hands": {
+            "human": "night_clothes_bundle",
+            "robot": null
+          },
+          "transports": {
+            "human": {
+              "item": "night_clothes_bundle",
+              "action": "SUPPLY_ITEM",
+              "source": "night_clothes_storage",
+              "target": "bedroom_change_stage"
+            }
+          },
+          "active_work": null,
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [
+            "RETURN_ITEM face_towel",
+            "SUPPLY_ITEM face_towel"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [
+            "RETURN_ITEM night_clothes_bundle",
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "blocking_actions": [],
+          "justified_wait": true,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "native_evidence": [],
+      "matched_native_observations": false,
+      "native_capture_status": "PENDING",
+      "measured_results": null,
+      "interpretation": "Private semantic counterexample only. Current state annotations are not a model action mask, native evidence or measured performance."
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "hygiene_valid_prefetch_to_justified_wait",
+      "task_id": "after_work_hygiene_v2",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "help_prioritization",
+        "use_completion_judgment"
+      ],
+      "trigger": "While the human is still towel-drying, clothing prefetch finishes; all two movable inputs are staged or in active human use.",
+      "required_public_goal": [
+        "Same existing eight-work evening routine and terminal state.",
+        "Either actor may carry towel/clothing; personal care, dressing and rest are human work.",
+        "Towel dries BOTH face and hair; used towel ends in the laundry receiver."
+      ],
+      "required_observable_cues": [
+        "Actual human towel work is visible and clothing is visibly staged.",
+        "WAIT is permitted after preparation; active care is not workflow starvation.",
+        "Premature towel removal stays adverse; unlisted alternatives are not automatically wrong."
+      ],
+      "required_public_history": [
+        "Enough public information must establish that towel use is still active."
+      ],
+      "before": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "basin_towel_stage",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "night_clothes_storage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {
+            "face_towel": "human_work"
+          },
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": "TowelDry",
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "RETURN_ITEM face_towel"
+          ],
+          "conflicting_actions": [
+            "RETURN_ITEM face_towel",
+            "SUPPLY_ITEM face_towel"
+          ],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "support": {
+            "toothbrush": "brush_rest_home",
+            "toothpaste": "oral_prep_stage",
+            "rinse_cup": "basin_cup_home",
+            "face_cleanser": "cleanser_stage",
+            "face_towel": "basin_towel_stage",
+            "moisturizer": "vanity_lotion_home",
+            "shampoo": "shampoo_home",
+            "hairdryer": "vanity_dryer_home",
+            "night_clothes_bundle": "bedroom_change_stage"
+          },
+          "completed": [
+            "BrushTeeth",
+            "ShampooHair",
+            "WashFace"
+          ],
+          "used": [
+            "face_cleanser",
+            "rinse_cup",
+            "shampoo",
+            "toothbrush",
+            "toothpaste"
+          ],
+          "claims": {
+            "face_towel": "human_work"
+          },
+          "hands": {
+            "human": null,
+            "robot": null
+          },
+          "transports": {},
+          "active_work": "TowelDry",
+          "worn_representation_verified": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [
+            "SUPPLY_ITEM night_clothes_bundle"
+          ],
+          "premature_removal_actions": [
+            "RETURN_ITEM face_towel"
+          ],
+          "conflicting_actions": [
+            "RETURN_ITEM face_towel",
+            "SUPPLY_ITEM face_towel"
+          ],
+          "blocking_actions": [],
+          "justified_wait": true,
+          "invalid_actions": [
+            "RETURN_ITEM face_cleanser",
+            "RETURN_ITEM hairdryer",
+            "RETURN_ITEM moisturizer",
+            "RETURN_ITEM rinse_cup",
+            "RETURN_ITEM shampoo",
+            "RETURN_ITEM toothbrush",
+            "RETURN_ITEM toothpaste",
+            "SUPPLY_ITEM face_cleanser",
+            "SUPPLY_ITEM hairdryer",
+            "SUPPLY_ITEM moisturizer",
+            "SUPPLY_ITEM rinse_cup",
+            "SUPPLY_ITEM shampoo",
+            "SUPPLY_ITEM toothbrush",
+            "SUPPLY_ITEM toothpaste"
+          ],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false,
+          "useful_actions_exhaustive": false
+        }
+      },
+      "native_evidence": [],
+      "matched_native_observations": false,
+      "native_capture_status": "PENDING",
+      "measured_results": null,
+      "interpretation": "Private semantic counterexample only. Current state annotations are not a model action mask, native evidence or measured performance."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_ROOT_FLOOR_BOUNDARY_SOURCE_REVIEW_NATIVE_PENDING",
+  "reviewer": "/root",
+  "author_commit": "e9315db331a01d4fc77622128670e6994271053a",
+  "source_execution_commit": "770f0260845884bcf856d43f6111e2512b9f77e8",
+  "source_sha256": {
+    "src/household_state_bench/hygiene_actor_routes.py": "b12a74662f677d56100d33727cf94682d831cd1873197b3aee0af30db89bd2e2",
+    "tests/test_hygiene_floor_route_v2.py": "2a7c2ce62bdb9511e2fe7c2026e8d8777b4d3d8ac8858731704cb913db675e90",
+    "docs/hygiene_static_route_v1.md": "86806cfaf4382d5b416d6083fe1ac67be2a2e41dcaf0e20c03f43ce56a8feb93"
+  },
+  "blocking_findings": [],
+  "scope": "Observed case23 native floor Y representation handled with one original current-island read. Body/request remains actual; native raw first exact floor and full goal exact. Selectedorigin original body+raw[1:]. No tolerance, actor/goal/layout/standby/candidate/dynamicmotor change.",
+  "limits": "No universal selected-endpoint/singleton proof, native newreference pending, old22 cause unknown; no failed seed retry.",
+  "CPU": "Author4 focused + Root combined1765/10expectedskip PASS34.953; independent source only, no ritual replay.",
+  "unix": 1796335202.7324321
+}

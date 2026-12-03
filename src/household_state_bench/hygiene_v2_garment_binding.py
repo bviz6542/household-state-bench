@@ -119,6 +119,34 @@ def initial_stature_evidence(top_world,bottom_world,stature):
         scope='INITIAL_GARMENT_BIND_ONLY_NOT_CARE_BED_FLOOR_OR_REACH_VALIDATION')
 
 
+def offscene_cache_evidence(point,profile,*,floor_y=None,visual_height=None,rotation=None):
+    """Check one explicit private cache request; never repair a failed pose.
+
+    Legacy files retain their original absolute-Y declaration. The new bounded
+    cache keeps float32 coordinates small while requiring the entire visual
+    envelope to remain five metres below the actual current scene floor.
+    """
+    point=_vec(point)
+    if profile is None:
+        _require(point[1]<=-100.,'Initial garment props must be explicitly off scene, not worn')
+        return dict(profile='LEGACY_EXPLICIT_ABSOLUTE_Y_CACHE',declared_visual_bottom_world_m=point,
+                    private_staging_only=True,not_a_task_pose_or_worn_fit=True)
+    _require(profile==dict(kind='BOUNDED_BELOW_FLOOR_PRIVATE_CACHE_V1',
+        bounds_world_m=dict(min=[-16.,-16.,-16.],max=[16.,-6.,16.]),
+        minimum_visual_top_below_floor_m=5.),'Exact reviewed bounded private cache profile required')
+    _require(rotation==[0,0,0,1],'Bounded cache uses the declared identity source orientation')
+    _require(type(floor_y) in (int,float) and math.isfinite(floor_y) and
+             type(visual_height) in (int,float) and math.isfinite(visual_height) and visual_height>0,
+             'Actual floor and hashed source visual height required for bounded cache')
+    low,high=profile['bounds_world_m']['min'],profile['bounds_world_m']['max']
+    _require(all(low[i]<=point[i]<=high[i] for i in range(3)),'Private cache request outside bounded volume')
+    top=point[1]+visual_height;gap=floor_y-top
+    _require(gap>=profile['minimum_visual_top_below_floor_m'],'Whole cached visual must remain below current floor')
+    return dict(profile=profile['kind'],declared_visual_bottom_world_m=point,source_visual_height_m=visual_height,
+        declared_visual_top_y_world_m=top,current_floor_y_world_m=floor_y,
+        visual_top_below_floor_m=gap,private_staging_only=True,not_a_task_pose_or_worn_fit=True)
+
+
 def prepare_native_garment(world,frozen_binding_config):
     """Spawn fixed seven visuals once, off scene, and return existing motion bindings.
 
@@ -208,12 +236,20 @@ def prepare_native_garment(world,frozen_binding_config):
             coverage_fraction_range=spec['coverage_fraction_range'],maximum_overrun_m=spec['maximum_overrun_m'],
             front_standoff_m=spec['front_standoff_m'])
         off=_vec(spec['offscene_visual_bottom_center_world_m']);positions.append(off)
-        _require(off[1]<=-100.,'Initial garment props must be explicitly off scene, not worn')
         rotation=spec['initial_source_rotation_xyzw']
         _require(isinstance(rotation,list) and len(rotation)==4 and all(type(v) in (int,float) and math.isfinite(v) for v in rotation)
                  and abs(sum(v*v for v in rotation)-1.)<=1e-6,'Explicit unit source off-scene rotation required')
+        cache_profile=c.get('private_cache_staging');height=None
+        if cache_profile is not None:
+            from .native_mesh_frames import _source_geometry
+            geometry,unused=_source_geometry(Path(pins['mesh']['path']).read_bytes())
+            points=[p for primitive in geometry['primitive_bounds'] for p in primitive['points']]
+            height=max(p[1] for p in points)-min(p[1] for p in points)
+        cache=offscene_cache_evidence(off,cache_profile,floor_y=getattr(world,'floor_y',None),
+                                     visual_height=height,rotation=rotation)
         declarations[part]=dict(asset_id=key,bone=bound,proximal=p,distal=q,fit=fit,source_pins=pins,
-                                offscene_world_m=off,initial_source_rotation_xyzw=rotation,markers=markers)
+                                offscene_world_m=off,initial_source_rotation_xyzw=rotation,markers=markers,
+                                private_cache_evidence=cache)
     _require(all(math.dist(a,b)>.5 for i,a in enumerate(positions) for b in positions[i+1:]),
              'Off-scene part staging positions must be distinct')
     report=dict(status='PRELOADING_OFFSCENE_NOT_ACTIVE',asset_inventory=inventory_pin,actor_native_id=int(native.object_id),

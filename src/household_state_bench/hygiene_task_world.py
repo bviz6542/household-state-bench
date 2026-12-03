@@ -23,6 +23,17 @@ CLOCK_PROFILE = 'hygiene_measured_native_intervals_v3'
 CAMERA_PROFILE = 'hygiene_current_head_hand_center_v6'
 
 
+def initial_pose_readback_evidence(expected,actual):
+    """Keep the exact existing 1e-5 gate and expose its measured matrix error."""
+    values=[float(matrix[r][c]) for matrix in (expected,actual) for r in range(4) for c in range(4)]
+    finite=all(math.isfinite(value) for value in values)
+    errors=[[abs(float(actual[r][c])-float(expected[r][c])) for c in range(4)] for r in range(4)]
+    maximum=max(value for row in errors for value in row) if finite else None
+    return dict(actual_readback_finite=finite,absolute_matrix_element_errors=errors,
+        maximum_absolute_matrix_error=maximum,unchanged_maximum_absolute_error=1e-5,
+        verified=finite and maximum<=1e-5,pose_correction_or_retry=False)
+
+
 def camera_ray_clear(distance,hits,allowed_ids):
     if not math.isfinite(float(distance)) or distance<1e-8:return False
     for hit in hits:
@@ -237,7 +248,11 @@ class HygieneTaskWorld(HygieneWorld):
         A=source_pose(points,rotation,target);body=initial_body_pose(candidate,A)
         obj.transformation=self.mn.Matrix4([[body[r][c] for r in range(4)] for c in range(4)])
         actual=native_rows(obj.transformation)
-        if max(abs(actual[r][c]-body[r][c]) for r in range(4) for c in range(4))>1e-5:raise RuntimeError('Initial source/body pose readback failed')
+        readback=initial_pose_readback_evidence(body,actual)
+        self.frame_diagnostics[key].update(initial_source_pose=A,expected_initial_body=body,
+            actual_initial_body=actual,initial_pose_readback=readback)
+        self.write('task_geometry_hypotheses.json',self.frame_diagnostics)
+        if not readback['verified']:raise RuntimeError('Initial source/body pose readback failed')
         self.authored_sources[key]=A;self.frame_bindings[key]=candidate
         post=collect_native_mesh_observation(obj,descriptor_binding=self.mesh_frame_sdk_binding)
         self.frame_diagnostics[key].update(initial_source_pose=A,actual_initial_body=actual,positive_bounds=positive_world_boxes(post))

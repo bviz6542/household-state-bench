@@ -122,10 +122,12 @@ class FamilyV21Boundaries(unittest.TestCase):
         sources = self.preserved_reference_sources()
         adapter = 'src/household_state_bench/native_runtime_adapter.py'
         self.assertNotEqual(worker.legacy.sha(ROOT / adapter), sources[adapter])
-        current = {rel: worker.legacy.sha(ROOT / rel) for rel in set(sources) | worker.REQUIRED}
+        repo = self.historical_reference_fixture(sources)
+        (repo / adapter).write_bytes((ROOT / adapter).read_bytes())
+        current = {rel: worker.legacy.sha(repo / rel) for rel in set(sources) | worker.REQUIRED}
         ref = dict(source_files=[dict(path=k, sha256=v) for k, v in sources.items()])
         with self.assertRaisesRegex(ValueError, 'V21 reference source changed: ' + adapter):
-            worker.reference_source_contract(dict(controls=dict(source_sha256=current)), ref, ROOT)
+            worker.reference_source_contract(dict(controls=dict(source_sha256=current)), ref, repo)
 
     def test_current_pose_with_historical_adapter_cannot_reuse_preserved_reference32(self):
         sources = self.preserved_reference_sources()

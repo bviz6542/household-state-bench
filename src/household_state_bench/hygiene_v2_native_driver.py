@@ -345,6 +345,11 @@ class EveningCareNativeDriver(HygieneTaskDriver):
                 yield from self.nav(1,w.region[MAP[supported_item][1]]['anchor'],MAP[supported_item][1])
             if phase in BENT_PHASES and not hasattr(self,'_v2_bend_goal'):
                 yield from self._station_nav('basin')
+                from .hygiene_standing_care import prepare_standing_care
+                # The factory stop pose has raised visual feet.  Execute the
+                # existing bounded floor anchoring before declaring head/torso
+                # targets, and preserve that actual anchored start during bend.
+                yield from prepare_standing_care(self)
                 from .hygiene_v2_motions import _head_markers
                 before_markers=_head_markers(w);context=self._context(phase,item)
                 targets=bend_targets(before_markers[0],before_markers[2],context.forward_world,context.basin_world)

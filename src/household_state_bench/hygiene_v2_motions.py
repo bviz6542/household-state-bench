@@ -192,12 +192,19 @@ def _bend_groups(human):
 
 
 def enter_basin_bend(driver, targets):
-    """Fit head/eye proxy/upper torso, then execute original measured intervals."""
+    """Bend from the actual floor-anchored standing posture, without resetting it."""
     from .hygiene_gestures import GesturePose
-    from .native_family_pose import _solve_fk
-    from .hygiene_reference import CONTROLS
+    from .native_family_pose import _solve_fk,_named_links,_feet_geometry,_urdf_visual_boxes
+    from .hygiene_reference import CONTROLS,standing_visual_feet_valid
     w,np=driver.w,driver.w.np; human=w.actor(1)
-    yield from driver.return_to_standing()
+    # return_to_standing here would undo prepare_standing_care's measured floor
+    # offset.  Spine/neck/head FK cannot repair that inherited foot displacement.
+    floor=w.floor_at(human.base_pos)
+    feet=_feet_geometry(human,_named_links(human),_urdf_visual_boxes(w.runtime['humanoid_urdf']))
+    driver._reach_record(dict(stage='V2_BASIN_ANCHORED_START',measured_floor_y=floor,feet=feet,
+        static_standing_gate=standing_visual_feet_valid(feet,floor),physical_foot_contact=False))
+    if not standing_visual_feet_valid(feet,floor):
+        raise UnsupportedMotion('Basin bend requires the original standing foot gate before FK')
     pose=GesturePose(w); clock=float(w.sim.get_world_time()); before=_head_markers(w)
     head=np.asarray(xyz(targets['head_world'])); torso=np.asarray(xyz(targets['upper_torso_world']))
     look=np.asarray(xyz(targets['look_proxy_target_world'])); length=float(np.linalg.norm(before[1]-before[0]))
@@ -223,6 +230,33 @@ def enter_basin_bend(driver, targets):
                 fit=fit,rendered_gaze_validated=False,physical_contact_validated=False)
 
 
+def _require_current_care_gate(driver,phase,index,goal,actual,feet,floor,*,stage,fit):
+    """Retain original gates and preserve the actual rejected sample before raise."""
+    from .hygiene_reference import CONTROLS,standing_visual_feet_valid
+    w,np=driver.w,driver.w.np
+    error=float(np.max(np.linalg.norm((np.asarray(actual)-goal).reshape(-1,3),axis=1)))
+    target_ok=math.isfinite(error) and error<=CONTROLS['fit_tolerance_m']
+    feet_ok=standing_visual_feet_valid(feet,floor)
+    if not target_ok or not feet_ok:
+        row=dict(stage=stage,phase=phase,index=index,tick=w.tick,
+            native_time_seconds=float(w.sim.get_world_time()),target=goal.tolist(),
+            actual=np.asarray(actual).tolist(),error_m=error,fit=fit,feet=feet,
+            measured_floor_y=floor,target_gate=target_ok,standing_foot_gate=feet_ok,
+            target_tolerance_m=CONTROLS['fit_tolerance_m'],
+            standing_foot_limits_world_y=[floor-.005,floor+.04],workflow_committed=False)
+        try:row['actual_human_pose']=driver._human_pose_measurement(goal)
+        except BaseException as read_error:row['actual_human_pose_read_error']=repr(read_error)
+        try:
+            driver._reach_record(row)
+        except BaseException as logging_error:
+            # A secondary log failure must not replace the measured gate failure.
+            w.events.append(dict(kind='care_rejection_logging_error',error=repr(logging_error),
+                phase=phase,index=index,target_gate=target_ok,standing_foot_gate=feet_ok))
+        raise UnsupportedMotion('Actual care path exceeded original target/foot gate' if stage=='V2_PHASE_GATE_FAILED_BEFORE_YIELD'
+                                else 'Post-step care target/foot gate failed')
+    return error
+
+
 def execute_care_phase(driver, phase, context=None, *, item=None, sample_count=None):
     """Run one phase, return measured evidence, never grant a workflow ACK.
 
@@ -234,7 +268,7 @@ def execute_care_phase(driver, phase, context=None, *, item=None, sample_count=N
     if context is None: raise ValueError('Explicit actual care context required')
     from .hygiene_gestures import GesturePose,validate_motion_rows
     from .native_family_pose import _named_links,_arm_groups,_solve_fk,_feet_geometry,_urdf_visual_boxes
-    from .hygiene_reference import CONTROLS,standing_visual_feet_valid
+    from .hygiene_reference import CONTROLS
     w,np=driver.w,driver.w.np; human=w.actor(1); names=_named_links(human)
     if phase in BENT_PHASES and not hasattr(driver,'_v2_bend_goal'):
         raise UnsupportedMotion('Measured basin bend must precede bent care')
@@ -288,10 +322,10 @@ def execute_care_phase(driver, phase, context=None, *, item=None, sample_count=N
         if index==0: yield from driver._body_transition(pose,*end,'ENTER_V2_'+phase.upper())
         else:
             pose.joints,pose.offset,pose.base=end;pose.apply();driver.sync_held()
-        actual=np.asarray(measure(sample)); err=float(np.max(np.linalg.norm((actual-goal).reshape(-1,3),axis=1)))
+        actual=np.asarray(measure(sample))
         feet=_feet_geometry(human,names,urdf)
-        if not math.isfinite(err) or err>CONTROLS['fit_tolerance_m'] or not standing_visual_feet_valid(feet,floor):
-            raise UnsupportedMotion('Actual care path exceeded original target/foot gate')
+        err=_require_current_care_gate(driver,phase,index,goal,actual,feet,floor,
+            stage='V2_PHASE_GATE_FAILED_BEFORE_YIELD',fit=fit)
         yield
         driver.sync_held();require_grasp();actual=np.asarray(measure(sample))
         err=float(np.max(np.linalg.norm((actual-goal).reshape(-1,3),axis=1)))
@@ -299,8 +333,8 @@ def execute_care_phase(driver, phase, context=None, *, item=None, sample_count=N
                          hands_world=[hand(0).tolist(),hand(1).tolist()],native_id=int(w.items[item].object_id) if required else None,
                          same_id_held=bool(required),error_m=err))
         w.write('motion_v2_'+phase+'_partial.json',dict(status='RUNNING_NOT_COMMITTED',phase=phase,rows=rows))
-        if err>CONTROLS['fit_tolerance_m'] or not standing_visual_feet_valid(_feet_geometry(human,names,urdf),floor):
-            raise UnsupportedMotion('Post-step care target/foot gate failed')
+        _require_current_care_gate(driver,phase,index,goal,actual,_feet_geometry(human,names,urdf),floor,
+            stage='V2_PHASE_GATE_FAILED_AFTER_INTERVAL',fit=fit)
         if np.max(np.abs(np.asarray(human.base_transformation)-base))>1e-5: raise RuntimeError('Care moved fixed base')
     metrics=validate_motion_rows(rows,CONTROLS['fit_tolerance_m']);driver.phase=None
     evidence=dict(phase=phase,measurement_source='native_adapter',actor='human',samples=len(rows),rows=rows,**metrics,

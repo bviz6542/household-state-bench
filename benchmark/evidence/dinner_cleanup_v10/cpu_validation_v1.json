@@ -1,0 +1,52 @@
+{
+  "status": "PASS_8_NEW_CPU_CONTRACT_TESTS_NATIVE_PENDING",
+  "observed_utc": "2026-12-03T12:01:18.886790+00:00",
+  "base_commit": "970904bbccda89706625998fc52fe8cafe45fd04",
+  "author": "/root/hygiene_route_repair",
+  "validation": {
+    "command": "python -B -m unittest discover -s tests -p test_dinner_cleanup_v10.py -v",
+    "tests_passed": 8,
+    "elapsed_seconds": 0.076,
+    "old_test_suites_rerun": false,
+    "whitespace_check": "PASS",
+    "Python39_AST_parse": "PASS",
+    "author_packaged_profile_byte_identity": true
+  },
+  "source_sha256": {
+    "scripts/run_dinner_reference.py": "5a924b39832d3df612df6b4495c8a9f525a4ae8f1e6fd05cc2e3471bde762237",
+    "src/household_state_bench/dinner_workflow.py": "89f4984b8c6f7e15f39d7fa454fffe6ef4cfca08715588913014941b71937d41",
+    "src/household_state_bench/native_dinner_reference.py": "90a5fdd71671d6651651d5f525ca960423b9611ced6326caf377fed43bd6bc70",
+    "src/household_state_bench/dinner_cleanup_v10.py": "3853a9c7218c9107fad7b2dff20b926d434ebf22398a253cebec648db0ca0ee2",
+    "tests/test_dinner_cleanup_v10.py": "268e65de416836eb2313541fee354cdb6830693af2f680823d82b71da7fea4a7",
+    "benchmark/profiles/dinner_cleanup_v10/profile.json": "29b08ab9cee23cd4f5a5a5f7eefc018189920ca371a33071c60fcb462f74bcd3",
+    "src/household_state_bench/data/dinner_cleanup_v10.json": "29b08ab9cee23cd4f5a5a5f7eefc018189920ca371a33071c60fcb462f74bcd3",
+    "docs/dinner_cleanup_v10.md": "aa3a575e7f91ae117a149fc813d12729730a971edc632c71e2efee2d42310f78"
+  },
+  "changes": [
+    "One legacy hook preserves meal_ready; three stage call sites share it",
+    "Explicit V10 subclass opens after actual pure-FSM wash/chop/add/pot facts and completed last chop/tool release; no timer-only completion",
+    "Native V10 cleanup approach/pickup require current matching transport claim, same native ID/source/support, selected tool released, retained ingredients and same stove pot; raw checked evidence saved before failure",
+    "Existing scripted/native motion, actor ownership, release/support/ACK and terminal criteria preserved",
+    "Old model protocol/profile rejected in direct entry before repo/native import; scripted entry profile validation precedes GPU/output/seed admission",
+    "Separate static public profile and packaged resource; no dynamic readiness or future answer in model input"
+  ],
+  "independent_review": "PENDING",
+  "native_qualification": "PENDING",
+  "actual_matched_native_pairs": [],
+  "measured_results": null,
+  "operations": {
+    "Env": 0,
+    "Simulator": 0,
+    "GPU": 0,
+    "model": 0,
+    "SSH": 0,
+    "seeds_reserved": 0,
+    "native_runs": 0,
+    "remote_push": 0
+  },
+  "limits": [
+    "Synthetic CPU attestations exercise the actual pure FSM; they do not independently establish Habitat source support/geometry/visibility or concurrent transport clearance.",
+    "No actual efficiency/model failure or task success is inferred.",
+    "ROOT must integrate/revalidate combined main and perform a separately frozen full reference under existing whole-group GPU0 flock before native readiness."
+  ]
+}

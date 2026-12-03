@@ -43,6 +43,9 @@ def main():
     parser.add_argument('--chop-seconds', type=float, default=4.)
     parser.add_argument('--cook-seconds', type=float, default=None)
     parser.add_argument('--scenario-version',default='v4',choices=['v4','v5','v6','v7','v8'])
+    parser.add_argument('--cleanup-readiness-profile',default='after_cooking_v8',
+                        choices=['after_cooking_v8','after_all_prep_v10'],
+                        help='Explicit scripted-only V10 prep-complete cleanup; old references stay unchanged')
     parser.add_argument('--setup-only', action='store_true')
     parser.add_argument('--tool-geometry-qa',action='store_true',help='Save actual drawable/body frames and skeleton setup for operator inspection')
     parser.add_argument('--bird-camera', default='original', choices=['original', 'fixed_public_v1'],
@@ -94,6 +97,10 @@ def main():
     if args.cook_seconds is None:
         args.cook_seconds=25. if args.scenario_version in('v5','v6','v7','v8') else 8.
     scenario_id='dinner_preparation_'+args.scenario_version
+    if args.cleanup_readiness_profile!='after_cooking_v8':
+        sys.path.insert(0,str(Path(args.repo).resolve()/'src'))
+        from household_state_bench.dinner_cleanup_v10 import workflow_class_for_profile
+        workflow_class_for_profile(args)  # Before kernel lock, GPU, output or seed admission.
     if args.scenario_version=='v8'and not args.setup_only and not args.portion_stance_plan:
         raise ValueError('Full V8 reference requires the validated native serving-stance calibration')
     if args.scenario_version in('v5','v6','v7','v8')and args.robot_controller!='scripted_reference':
@@ -150,6 +157,9 @@ def main():
         source_paths += [repo/'vendor/prototypes/family_travel_packing_v1'/name for name in(
             'source/partnr_bridge/dinner_visuals.py','SOURCE_MANIFEST.json')]
     source_paths += sorted((repo / 'benchmark/scenarios'/scenario_id).rglob('*.json'))
+    if args.cleanup_readiness_profile=='after_all_prep_v10':
+        source_paths += [repo/'benchmark/profiles/dinner_cleanup_v10/profile.json',
+                         repo/'src/household_state_bench/data/dinner_cleanup_v10.json']
     source_paths += sorted((repo / 'vendor/prototypes/dinner_preparation_v3').rglob('*.py'))
     source_paths += [repo / 'vendor/prototypes/dinner_preparation_v3/SOURCE_MANIFEST.json']
     if args.robot_controller=='scripted_teacher':
@@ -183,6 +193,11 @@ def main():
         pid=os.getpid(), implementation='scripted_current_gt_teacher_no_model'if args.robot_controller=='scripted_teacher'else'scripted_kinematic_native_reference',
         robot_controller=args.robot_controller,protocol_version=args.protocol_version,max_decisions=args.max_decisions,
         teacher_perturbation=args.teacher_perturbation)
+    if args.cleanup_readiness_profile=='after_all_prep_v10':
+        from household_state_bench.dinner_cleanup_v10 import PUBLIC_RULE
+        freeze['cleanup_readiness_profile']=dict(id=args.cleanup_readiness_profile,
+            public_rule=PUBLIC_RULE,native_qualification='PENDING_BEFORE_THIS_RUN',
+            old_Qwen_protocol_reused=False)
     (out / 'execution_freeze.json').write_text(json.dumps(freeze, indent=2))
     sys.path.insert(0, str(repo / 'src'))
     try:

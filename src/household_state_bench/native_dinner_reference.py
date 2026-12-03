@@ -19,6 +19,9 @@ def _execute(args):
     """Execute a separately frozen version; archived v3 sources stay immutable."""
     if os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
         raise RuntimeError('Use physical GPU 0 only: CUDA_VISIBLE_DEVICES=0')
+    from .dinner_cleanup_v10 import workflow_class_for_profile
+    workflow_type = workflow_class_for_profile(args)
+    cleanup_v10 = getattr(args,'cleanup_readiness_profile','after_cooking_v8')=='after_all_prep_v10'
     root = Path(args.repo).resolve()
     scenario_version=getattr(args,'scenario_version','v4')
     if scenario_version not in('v4','v5','v6','v7','v8'):
@@ -696,7 +699,7 @@ def _execute(args):
         workflow.ack_grasp(name,'human',dict(object_id=name,actor='human',native_object_id=int(obj.object_id),
             same_id_verified=True,grasp_verified=True))
 
-    workflow=DinnerWorkflow(DinnerConfig(ingredients=ingredients,table_settings=settings,
+    workflow=workflow_type(DinnerConfig(ingredients=ingredients,table_settings=settings,
         wash_seconds=args.wash_seconds,chop_seconds=args.chop_seconds,cook_seconds=args.cook_seconds,
         require_human_stir=expanded,stir_after_each_add_seconds=4. if interleaved else 0.,
         human_can_supply_ingredients=interleaved,chop_uses_tool_grasp=interleaved,
@@ -743,10 +746,24 @@ def _execute(args):
         if grounded and source=='serving_counter'and name=='meal_pot':
             return native_support(name,'serving_counter')
         if soups and source in('serving_counter','chopping_board'):
-            if latest_v9 and name=='cutting_board'and source=='chopping_board':
+            if (latest_v9 or cleanup_v10)and name=='cutting_board'and source=='chopping_board':
                 return bool(SimBasedPredicates.is_on_top(sim,[obj.handle],[board_f['handle']]).is_satisfied)
             return native_support(name,source)
         return False
+
+    def verify_v10_cleanup_source(event):
+        name=event['object_id']
+        if not cleanup_v10 or name not in ('kitchen_knife','cutting_board'):return
+        from .dinner_cleanup_v10 import verify_cleanup_pickup
+        evidence=dict(actor=event['actor'],transport_id=event['transport_id'],
+            source=event['source'],actual_location=actual[name],
+            same_id=int(objects[name].object_id)==initial_native_ids[name],
+            source_supported=native_at_source(name,event['source']),
+            native_holders={actor:native_holder(actor)for actor in('robot','human')},
+            ingredients_retained=all(key in hidden_membership for key in ingredients),
+            pot_on_stove=bool(SimBasedPredicates.is_on_top(sim,[pot.handle],[stove['handle']]).is_satisfied))
+        log('v10_cleanup_current_native_precondition_observed',object_id=name,**evidence)
+        verify_cleanup_pickup(workflow,name,**evidence)
 
     def transport_evidence(uid,job,destination,human_holds):
         e=job['event'];name=e['object_id'];obj=objects[name]
@@ -1456,6 +1473,7 @@ def _execute(args):
 
     def start_native(event):
         nonlocal pose
+        verify_v10_cleanup_source(event)
         uid=0 if event['actor']=='robot' else 1
         if uid in jobs:raise RuntimeError('Actor busy')
         obj=objects[event['object_id']]
@@ -1481,6 +1499,7 @@ def _execute(args):
 
     def pickup(uid,job):
         name=job['event']['object_id'];obj=objects[name]
+        verify_v10_cleanup_source(job['event'])
         if name=='meal_pot':
             if soups:raise RuntimeError('V8 pot stays on the stove; transport filled bowls instead')
             permitted=workflow.meal_ready and(uid==0 or grounded and uid==1 and job['event']['destination']=='serving_counter')

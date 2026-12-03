@@ -279,7 +279,7 @@ class DinnerWorkflow:
                                    and self.locations[object_id] in ("serving_counter", "held_robot")))
             _need(human_handoff or robot_delivery, "Cooked pot needs human handoff when configured, then robot dining delivery")
         elif object_id in self._cleanup_ids:
-            _need((actor == "human" or self.config.shared_postcook_tasks) and destination == self._cleanup_destination and self.meal_ready
+            _need((actor == "human" or self.config.shared_postcook_tasks) and destination == self._cleanup_destination and self.cleanup_stage_ready()
                   and (not self.config.require_serving_handoff or self.handoff_complete)
                   and object_id not in self.cleanup_done, "Human cleanup follows cooked-pot handoff")
         elif object_id in self._bowl_ids:
@@ -395,6 +395,10 @@ class DinnerWorkflow:
         del self._containers[key]
         self._change()
 
+    def cleanup_stage_ready(self):
+        """Legacy cleanup stage; versioned opt-ins override this one gate."""
+        return self.meal_ready
+
     def _pot_complete(self):
         return all(k in self.washed and k in self.chopped and k in self.added
                    and self.locations[k] == "pot" and not self._busy_object(k) for k in self.config.ingredients)
@@ -442,7 +446,7 @@ class DinnerWorkflow:
                     actions.append(dict(kind="PORTION_MEAL", object_id=key, destination="serving_counter"))
             elif self.locations[key] == "serving_counter" or self._held[key] == "human":
                 actions.append(dict(kind="DELIVER_FILLED_BOWL", object_id=key, destination="dining_table"))
-        if (self.config.require_postcook_cleanup and self.meal_ready
+        if (self.config.require_postcook_cleanup and self.cleanup_stage_ready()
                 and (not self.config.require_serving_handoff or self.handoff_complete)):
             _need(bool(self._cleanup_ids), "Bind actual cleanup tools before postcook work")
             for key, kind in zip(CLEANUP_TOOLS, ("CLEAR_USED_KNIFE", "CLEAR_USED_BOARD")):
@@ -834,7 +838,7 @@ class DinnerWorkflow:
                 result.append(dict(verb="transport", actor="robot", object_id=key, destination="serving_counter"))
             elif key in self.filled_bowls and (self.locations[key] == "serving_counter" or self._held[key] == "robot"):
                 result.append(dict(verb="transport", actor="robot", object_id=key, destination="dining_table"))
-        if self.config.shared_postcook_tasks and self.meal_ready:
+        if self.config.shared_postcook_tasks and self.cleanup_stage_ready():
             for key in self._cleanup_ids:
                 if key not in self.cleanup_done and self.locations[key] is not None and not self._busy_object(key) and held in (None, key) and self._held[key] in (None, "robot"):
                     result.append(dict(verb="transport", actor="robot", object_id=key, destination=self._cleanup_destination))

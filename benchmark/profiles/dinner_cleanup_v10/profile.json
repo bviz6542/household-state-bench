@@ -1,0 +1,66 @@
+{
+  "profile_id": "after_all_prep_v10",
+  "profile_version": "dinner_cleanup_v10",
+  "base_scenario": "dinner_preparation_v8",
+  "base_human_motion": "natural_v9",
+  "status": "CPU_CONTRACT_TESTED_NATIVE_QUALIFICATION_PENDING",
+  "native_ready": false,
+  "native_runs": 0,
+  "model_runs": 0,
+  "actual_matched_input_pairs": [],
+  "public_rule": "After all five recipe ingredients have been washed, chopped and added to meal_pot, and the last chopping operation has ended with the knife released, either partner may carry a released, unclaimed kitchen_knife or cutting_board from chopping_board to sink, including while the human stirs the soup. Do not take any tool still held or in use. Ladle stirring and bowl portioning remain human-only and do not require these two tools. All final soup, setting, tool, support, release and ownership requirements are unchanged.",
+  "ultimate_goal_unchanged": "Two filled soup bowls and all seven settings released/supported on dining_table; knife/board released at sink; same pot at stove; sources closed; both hands free; no active jobs.",
+  "changed_only": "Knife/board cleanup stage opens after all required preparation/addition with actual last-chop release, rather than waiting for final cooking.",
+  "unchanged": [
+    "One public five-ingredient soup recipe",
+    "Objects, assets, poses and destinations",
+    "Human-only wash/chop/add/stir/portion",
+    "5s wash,4s chop,4s stir after each add,25s final cook,12s per bowl",
+    "Same-ID grasp/release/source-support/claim/held/container/native ACK gates",
+    "Final current-state success and actual terminal evidence",
+    "Existing V8/V9 defaults and all historical references"
+  ],
+  "current_gate": [
+    "All five recipe ingredients washed and chopped",
+    "All five added to the same pot and currently observed by the existing FSM at pot, without active ingredient claim",
+    "No active wash/chop and last knife work release acknowledged",
+    "For each selected tool: current native source support; released/unclaimed/nonmoving; actor availability; existing grasp/transport/release ACKs"
+  ],
+  "stage_vs_per_tool": "The stage predicate is shared by FSM start_transport, human opportunities, robot opportunities and evaluator cleanup_opportunities. Per-tool current support and ownership remain native dispatcher/transport attestations, not independent geometry proved by the pure FSM.",
+  "independent_work": "Knife/board are not the ladle; human stirring and portioning do not require them. A human already stirring cannot abandon that active work to clear; an idle robot may clear. Both can clear when independently available.",
+  "public_protocol": {
+    "static_rule_required": true,
+    "dynamic_ready_captions_allowed": false,
+    "old_frozen_qwen_protocol_reusable": false,
+    "Qwen27B_new_public_protocol_status": "PENDING",
+    "future_order_or_answers_in_input": false
+  },
+  "execution": {
+    "opt_in_flag": "--cleanup-readiness-profile after_all_prep_v10",
+    "supported_controller": "scripted_reference",
+    "setup_only": false,
+    "old_profile_default": "after_cooking_v8",
+    "GPU_policy": "ROOT coordinated Pro6000 physical GPU0 existing whole-group kernel flock only",
+    "new_seed_frozen": false,
+    "execution_requested_by_this_profile": false
+  },
+  "information_sufficiency": "UNKNOWN until exact same-tick public views and relevant actual history are preserved and reviewed; private all-added state is not automatically perceptually identifiable.",
+  "checklist": {
+    "CPU_FSM_regression_and_boundary_tests": "PASS",
+    "independent_source_review": "PENDING",
+    "native_safe_concurrent_cleanup": "PENDING",
+    "complete_uncut_scripted_reference": "PENDING",
+    "same_tick_three_views_and_public_prompt": "PENDING",
+    "Qwen27B_run": "PENDING"
+  },
+  "evidence": {
+    "Env": 0,
+    "Simulator": 0,
+    "GPU": 0,
+    "models": 0,
+    "seeds": 0,
+    "native_evidence": [],
+    "measured_results": null
+  },
+  "CPU_validation_receipt": "benchmark/evidence/dinner_cleanup_v10/cpu_validation_v1.json"
+}

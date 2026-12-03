@@ -2,7 +2,7 @@
   "schema_version": 1,
   "template_id": "household_task_authoring_checklist_v1",
   "task_id": "workspace_relocation_v7",
-  "task_version": "7",
+  "task_version": "7b",
   "stage": "CPU_CONTRACT_TESTED",
   "allowed_stages": [
     "DEFINITION_ONLY",
@@ -25,7 +25,7 @@
       "id": "believable_goal_and_exact_current_terminal_state",
       "status": "PASS",
       "evidence": [
-        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v1.json"
+        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v2.json"
       ],
       "note": "CPU definition/source contracts and inherited asset provenance only; new human Dock native execution pending."
     },
@@ -33,7 +33,7 @@
       "id": "logical_object_template_and_file_inventory",
       "status": "PASS",
       "evidence": [
-        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v1.json"
+        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v2.json"
       ],
       "note": "CPU definition/source contracts and inherited asset provenance only; new human Dock native execution pending."
     },
@@ -41,7 +41,7 @@
       "id": "asset_source_license_original_and_prepared_hashes",
       "status": "PASS",
       "evidence": [
-        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v1.json"
+        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v2.json"
       ],
       "note": "CPU definition/source contracts and inherited asset provenance only; new human Dock native execution pending."
     },
@@ -85,7 +85,7 @@
       "id": "public_goal_static_actions_and_private_future_boundary",
       "status": "PASS",
       "evidence": [
-        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v1.json"
+        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v2.json"
       ],
       "note": "CPU definition/source contracts and inherited asset provenance only; new human Dock native execution pending."
     },
@@ -105,7 +105,7 @@
       "id": "pure_contract_tests",
       "status": "PASS",
       "evidence": [
-        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v1.json"
+        "benchmark/evidence/workspace_dock_route_v7_development/author_cpu_readiness_v2.json"
       ],
       "note": "CPU definition/source contracts and inherited asset provenance only; new human Dock native execution pending."
     },

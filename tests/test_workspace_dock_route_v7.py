@@ -7,7 +7,7 @@ import unittest
 
 from household_state_bench.workspace_dock_route_v7 import (
     DockRouteWorkspaceWorld, DockRouteReferenceWorld, dock_approach,
-    human_dock_job, require_human_dock_coverage)
+    human_dock_job, dock_destination_job, require_human_dock_coverage)
 from household_state_bench.workspace_interdependent_v6 import InterdependentWorkspaceWorld
 from household_state_bench.workspace_qwen_v7 import QwenWorkspaceV7World
 from household_state_bench.workspace_qwen_v6 import QwenWorkspaceV6World
@@ -26,6 +26,12 @@ class DockRouteV7(unittest.TestCase):
     def test_existing_fixed_side_rule_source_and_destination(self):
         self.assertEqual(dock_approach([2, 0, 3], [4, 0, 5], 3, False), [2.685, .18, 5.625])
         self.assertEqual(dock_approach([2, 0, 3], [4, 0, 5], 1, True), [1.315, .18, 4.375])
+
+    def test_qualified_legacy_source_is_retained_destination_only_repaired(self):
+        self.assertFalse(dock_destination_job({}, {'usb_dock': {'actor': 'human'}}))
+        self.assertFalse(dock_destination_job(dict(type='transport', key='usb_dock', held=False), {}))
+        self.assertTrue(dock_destination_job(dict(type='transport', key='usb_dock', held=True), {}))
+        self.assertFalse(dock_destination_job(dict(type='transport', key='mouse', held=True), {}))
 
     def test_runtime_and_qwen_inherit_same_repair_and_original_guards(self):
         self.assertIs(QwenWorkspaceV7World.route, DockRouteWorkspaceWorld.route)

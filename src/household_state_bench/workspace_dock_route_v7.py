@@ -14,15 +14,20 @@ def dock_approach(seat, center, grip_x, held):
     return [seat[0] + side * .685, .18, center[2] + (-.625 if held else .625)]
 
 
+def dock_destination_job(job, claims):
+    # V6's original source pickup actually passed. Only its destination failed.
+    return bool(job.get('held')) and human_dock_job(job, claims)
+
+
 class DockRouteWorkspaceWorld(InterdependentWorkspaceWorld):
-    VERSION = 'workspace_human_dock_route_v7'
+    VERSION = 'workspace_human_dock_route_v7b'
     PROFILE = 'benchmark/scenarios/workspace_relocation_v7/definition.json'
     PROTOCOL = 'benchmark/scenarios/workspace_relocation_v7/inference_protocol.json'
-    VIEWER_TITLE = 'Workspace dock approach V7 | SCRIPTED REFERENCE'
+    VIEWER_TITLE = 'Workspace dock approach V7b | SCRIPTED REFERENCE'
 
     def route(self, uid, target):
         job = self.jobs.get(1, {})
-        if uid != 1 or not human_dock_job(job, self.flow.claims):
+        if uid != 1 or not dock_destination_job(job, self.flow.claims):
             return super().route(uid, target)
         held = bool(job.get('held'))
         station = 'new_desk' if held else 'old_desk'

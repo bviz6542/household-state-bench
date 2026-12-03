@@ -1,5 +1,5 @@
 {
-  "version": "workspace_human_dock_route_v7",
+  "version": "workspace_human_dock_route_v7b",
   "task_id": "workspace_relocation_v7",
   "stage": "CPU_AUTHORING",
   "native_ready": false,
@@ -102,7 +102,7 @@
   "model_run": false,
   "training": false,
   "placement_orientation": "Work devices have goal worldYyaw pi: bounded native body turn with sameID held before FK lower/desnap/retract; no postrelease correction.",
-  "native_motion_profile": "V6_anatomical_motions_with_human_Dock_hand_side_route_v7_PENDING_NATIVE",
+  "native_motion_profile": "V6_anatomical_motions_with_human_Dock_destination_only_hand_side_route_v7b_PENDING_NATIVE",
   "postrelease": "Actual .18m towardbody + .18m upward FK withdrawal before unchanged nine-ray/native support ACK; no actor-ray filtering or placed-object correction.",
   "human_carry": {
     "target_body_forward_m": 0.38,
@@ -130,5 +130,5 @@
   "keyboard_access_authoring": "Actual native thumb/index distal box-end proxies pinch the thin case upper corner. Targets derive from current keyboard visual bounds: index maxX-.013, thumb maxX+.007, both maxY+.005,z=.02; 8mm proxy fit. Authored bounded thumb opposition and fixed index curl precede arm solving; original SDK arm seed/anatomy unchanged. Visual-box proxies are not certified skin/force contact.",
   "mouse_access_authoring": "Stage the mouse at the free user-side left edge, not behind the source workstation; current exact front-side approach and SDK right-hand body with actual fingertip case pinch. Preserve actual pickup binding and permit natural tilt during small-case lift; no guard relaxation.",
   "camera_visibility_authoring": "Same fixed native camera candidates; human views also test current observed active hand and task prop rays. Monitor/fixtures remain present; all-obstructed fallback stays explicit.",
-  "repair_scope": "Only human usb_dock uses the existing V6 fixed hand-side approach rule. Original target poses, actual grasp calibration, IK/anatomy/support/clock guards and public mission unchanged. Scripted regression must cover human Dock release."
+  "repair_scope": "Retain the actually qualified V6 legacy Dock source pickup. Only held human Dock destination uses the V6 hand-side approach. All goals/poses/grasp calibration/IK/anatomy/support/clock guards unchanged. Reference runs the existing zero-tick restored Dock pose preflight, then must actually release human Dock and reach current terminal."
 }

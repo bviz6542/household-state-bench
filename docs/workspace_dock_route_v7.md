@@ -1,5 +1,20 @@
 # Workspace human Dock approach repair V7
 
+## V7b superseding narrow repair
+
+V7 reference116710000 stopped at40.464native seconds before Dock pickup:
+applying the new side approach to the previously qualified source was a
+regression (right EE error95.34mm; two pinch landmarks37.24/56.77mm).
+That actual run and its source/seed remain immutable. V7b retains V6's actually
+qualified legacy Dock source approach and changes ONLY the held Dock's
+destination approach. No target, height, anatomical tolerance or support rule
+changes. A new reference first uses the existing restored, zero-motor Dock
+grasp/carry/place pose preflight, then must complete real motor execution,
+human Dock release and the full original task. Paused candidates are not ACKs
+or a task result. Original-Qwen inputs and capabilities remain unchanged.
+
+The text below records the initial V7 proposal; its pickup change is superseded.
+
 The original27B V6 pilot116600000 closed UNSCORED at52.6native seconds:
 human Dock placement could not satisfy the unchanged anatomical/held-frame fit.
 Nineteen model responses completed. The last native action ACK was pending.

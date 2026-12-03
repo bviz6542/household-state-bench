@@ -72,11 +72,11 @@ def validate_variant(plan,variant):
     if variant=='v6'and(plan.get('runtime_version')!='workspace_interdependent_anatomical_v6'
             or plan['controls'].get('version')!='workspace_interdependent_anatomical_v6'):
         raise ValueError('Explicit V6 world/plan binding required')
-    if variant=='v7'and(plan.get('runtime_version')!='workspace_human_dock_route_v7'
-            or plan['controls'].get('version')!='workspace_human_dock_route_v7'):
+    if variant=='v7'and(plan.get('runtime_version')!='workspace_human_dock_route_v7b'
+            or plan['controls'].get('version')!='workspace_human_dock_route_v7b'):
         raise ValueError('Explicit V7 world/plan binding required')
     if variant=='v5'and(plan.get('runtime_version','workspace_natural_carry_v5')!='workspace_natural_carry_v5'
-            or plan.get('controls',{}).get('version')in('workspace_interdependent_anatomical_v6','workspace_human_dock_route_v7')):
+            or plan.get('controls',{}).get('version')in('workspace_interdependent_anatomical_v6','workspace_human_dock_route_v7','workspace_human_dock_route_v7b')):
         raise ValueError('V5 entry cannot execute a V6 plan')
 
 
@@ -157,6 +157,15 @@ def main(*,variant='v5'):
             plan.get('private_policy','prepare_first'), controls=plan['controls'])
         if not reference:
             world.robot_client = PublicSceneQwenClient(plan['model_endpoint'], world.out/'policy_transport', max_tokens=192)
+        else:
+            # The existing paused helper checks this NEW Dock endpoint chain
+            # and restores the complete scene/controller state before motors.
+            from run_workspace_interdependent_v6 import component
+            title=world.VIEWER_TITLE
+            try:
+                component(world,'usb_dock')
+            finally:
+                world.VIEWER_TITLE=title
         world.run()
         if reference:
             from household_state_bench.workspace_dock_route_v7 import require_human_dock_coverage

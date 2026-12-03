@@ -94,7 +94,9 @@ def family_context(state):
     for key in ITEM_BAG:
         supply, returned = 'SUPPLY_ITEM ' + key, 'RETURN_ITEM ' + key
         if not unavailable(key, supply):
-            if key in packed or loc[key] != 'source_' + key:
+            if loc[key] is None:
+                pass  # A lost/unobserved location is not completed human work.
+            elif key in packed or loc[key] != 'source_' + key:
                 c['redundant_actions'].append(supply)
             elif free:
                 c['valid_actions'].append(supply)
@@ -119,7 +121,9 @@ def family_context(state):
     for key in BAG_MEMBERS:
         supply, delivery = 'SUPPLY_BAG ' + key, 'DELIVER_READY_BAG ' + key
         if not unavailable(key, supply):
-            if key in finished or loc[key] not in ('source_' + key, WAITING_BAG_SLOT):
+            if loc[key] is None:
+                pass
+            elif key in finished or loc[key] not in ('source_' + key, WAITING_BAG_SLOT):
                 c['redundant_actions'].append(supply)
             elif (loc[key] == WAITING_BAG_SLOT and slots[BAG_SLOT] is None
                   or loc[key] == 'source_' + key and any(slots[x] is None for x in (BAG_SLOT, WAITING_BAG_SLOT))):
@@ -128,7 +132,9 @@ def family_context(state):
             else:
                 c['invalid_actions'].append(supply)
         if not unavailable(key, delivery):
-            if key in finished and loc[key] == BAG_SLOT and bag == key:
+            if loc[key] is None:
+                pass
+            elif key in finished and loc[key] == BAG_SLOT and bag == key:
                 c['valid_actions'].append(delivery); c['useful_actions'].append(delivery)
             elif loc[key] == 'entrance':
                 c['redundant_actions'].append(delivery)
@@ -165,6 +171,8 @@ def dinner_context(state):
         action = prefix + key
         if key in held or key in claims:
             c['conflicting_actions'].append(action)
+        elif loc[key] is None:
+            continue
         elif (key in INGREDIENT_IDS and (key in s['added'] or loc[key] != 'fridge')
               or key in TABLE_SETTING_IDS and loc[key] == 'dining_table'):
             c['redundant_actions'].append(action)
@@ -175,6 +183,8 @@ def dinner_context(state):
         action = 'DELIVER_FILLED_BOWL ' + key
         if key in held or key in claims or s.get('portioning_bowl') == key:
             c['conflicting_actions'].append(action)
+        elif loc[key] is None:
+            continue
         elif key in s['filled_bowls'] and loc[key] == 'serving_counter':
             c['valid_actions'].append(action); c['useful_actions'].append(action)
         elif loc[key] == 'dining_table':
@@ -185,6 +195,8 @@ def dinner_context(state):
         action = 'CLEAR_USED_TOOL ' + key
         if key in held or key in claims or (key == 'kitchen_knife' and s.get('chopping_tool_held')):
             c['conflicting_actions'].append(action)
+        elif loc[key] is None:
+            continue
         elif key in s['cleanup_done']:
             c['redundant_actions'].append(action)
         elif s['meal_ready']:

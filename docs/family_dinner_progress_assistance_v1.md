@@ -39,6 +39,8 @@ redundant, premature-removal, conflict and blocking sets to the shared
 `assistance_evaluation.assess_action` API. Sets are deliberately non-exhaustive;
 an unlisted action is unknown rather than automatically wrong. Current semantic
 opportunities do not establish physical reach, camera visibility or optimality.
+An unowned object with an unknown location stays unclassified; disappearance
+does not establish that the person supplied, packed or used it successfully.
 
 Every case is `model_input:false`, `CPU_CONTRACT_ONLY`, with empty native/input
 evidence and `information_sufficient:null`. It declares the public goal, visible

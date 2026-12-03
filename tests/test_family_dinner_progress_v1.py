@@ -92,6 +92,14 @@ class ProgressCaseBankTests(unittest.TestCase):
                  information_evidence=['synthetic cue'], observation_evidence=['synthetic observation'])
         self.assertFalse(assess_action('SUPPLY_ITEM hand_towel', c)['score_eligible'])
 
+    def test_unowned_unknown_location_is_not_relabelled_as_completed_human_work(self):
+        f = deepcopy(resource(FAMILY, 'progress_state_pairs_v1.json')['cases'][0]['before']['state'])
+        f['object_locations']['hand_towel'] = None
+        self.assertEqual(assess_action('SUPPLY_ITEM hand_towel', family_context(f))['semantic_labels'], ['unknown'])
+        d = deepcopy(resource(DINNER, 'progress_state_pairs_v1.json')['cases'][0]['before']['state'])
+        d['locations']['potato'] = None
+        self.assertEqual(assess_action('SUPPLY_INGREDIENT potato', dinner_context(d))['semantic_labels'], ['unknown'])
+
 
 class CurrentWorkflowAdapterTests(unittest.TestCase):
     def test_two_by_two_human_variations_change_preferences_not_capabilities(self):

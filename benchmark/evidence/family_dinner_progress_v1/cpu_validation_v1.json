@@ -1,26 +1,26 @@
 {
   "status": "PASS_CPU_CONTRACT_ONLY_NATIVE_AND_PERCEPTUAL_CHECKS_PENDING",
-  "observed_utc": "2026-12-03T11:38:48.225426+00:00",
+  "observed_utc": "2026-12-03T11:40:41.235454+00:00",
   "base_main_commit": "dd9c6309b874b158af5730837270e66416d6d492",
   "tests": {
     "command": "python -B with actual shared assistance_evaluation source imported, unittest discover -s tests -p test_family_dinner_progress_v1.py -v",
-    "passed": 10,
+    "passed": 11,
     "failed": 0,
     "errors": 0,
     "skipped": 0,
-    "output": "test_current_noninterruptible_work_and_current_claims_are_preserved (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_current_noninterruptible_work_and_current_claims_are_preserved) ... ok\ntest_current_robot_claim_does_not_create_a_second_response_opportunity (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_current_robot_claim_does_not_create_a_second_response_opportunity) ... ok\ntest_fetch_preference_can_change_a_ready_pack_decision_without_mutation (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_fetch_preference_can_change_a_ready_pack_decision_without_mutation) ... ok\ntest_real_pure_dinner_first_bowl_releases_while_second_is_busy (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_real_pure_dinner_first_bowl_releases_while_second_is_busy) ... ok\ntest_two_by_two_human_variations_change_preferences_not_capabilities (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_two_by_two_human_variations_change_preferences_not_capabilities) ... ok\ntest_annotation_literals_remain_in_the_unchanged_public_catalogs (test_family_dinner_progress_v1.ProgressCaseBankTests.test_annotation_literals_remain_in_the_unchanged_public_catalogs) ... ok\ntest_author_packaged_identity_and_explicit_unmeasured_scope (test_family_dinner_progress_v1.ProgressCaseBankTests.test_author_packaged_identity_and_explicit_unmeasured_scope) ... ok\ntest_current_state_adapters_and_shared_assessor_agree_for_all_pairs (test_family_dinner_progress_v1.ProgressCaseBankTests.test_current_state_adapters_and_shared_assessor_agree_for_all_pairs) ... ok\ntest_hidden_pack_membership_cannot_turn_into_measured_model_error (test_family_dinner_progress_v1.ProgressCaseBankTests.test_hidden_pack_membership_cannot_turn_into_measured_model_error) ... ok\ntest_multiple_prefetches_are_not_reduced_to_current_bag_only (test_family_dinner_progress_v1.ProgressCaseBankTests.test_multiple_prefetches_are_not_reduced_to_current_bag_only) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.143s\n\nOK\n"
+    "output": "test_current_noninterruptible_work_and_current_claims_are_preserved (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_current_noninterruptible_work_and_current_claims_are_preserved) ... ok\ntest_current_robot_claim_does_not_create_a_second_response_opportunity (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_current_robot_claim_does_not_create_a_second_response_opportunity) ... ok\ntest_fetch_preference_can_change_a_ready_pack_decision_without_mutation (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_fetch_preference_can_change_a_ready_pack_decision_without_mutation) ... ok\ntest_real_pure_dinner_first_bowl_releases_while_second_is_busy (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_real_pure_dinner_first_bowl_releases_while_second_is_busy) ... ok\ntest_two_by_two_human_variations_change_preferences_not_capabilities (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_two_by_two_human_variations_change_preferences_not_capabilities) ... ok\ntest_annotation_literals_remain_in_the_unchanged_public_catalogs (test_family_dinner_progress_v1.ProgressCaseBankTests.test_annotation_literals_remain_in_the_unchanged_public_catalogs) ... ok\ntest_author_packaged_identity_and_explicit_unmeasured_scope (test_family_dinner_progress_v1.ProgressCaseBankTests.test_author_packaged_identity_and_explicit_unmeasured_scope) ... ok\ntest_current_state_adapters_and_shared_assessor_agree_for_all_pairs (test_family_dinner_progress_v1.ProgressCaseBankTests.test_current_state_adapters_and_shared_assessor_agree_for_all_pairs) ... ok\ntest_hidden_pack_membership_cannot_turn_into_measured_model_error (test_family_dinner_progress_v1.ProgressCaseBankTests.test_hidden_pack_membership_cannot_turn_into_measured_model_error) ... ok\ntest_multiple_prefetches_are_not_reduced_to_current_bag_only (test_family_dinner_progress_v1.ProgressCaseBankTests.test_multiple_prefetches_are_not_reduced_to_current_bag_only) ... ok\ntest_unowned_unknown_location_is_not_relabelled_as_completed_human_work (test_family_dinner_progress_v1.ProgressCaseBankTests.test_unowned_unknown_location_is_not_relabelled_as_completed_human_work) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.129s\n\nOK\n"
   },
   "shared_assessor_dependency": {
     "path": "src/household_state_bench/assistance_evaluation.py",
-    "actual_tested_source_sha256": "c5db8fb44e8bf20af28ef16e4d0a8a424c873380a8966a5116d1ea3efb6d4502",
+    "actual_tested_source_sha256": "45d6e562218a077e7fa0bdeabb92d043223b2ab3df9ecc150b29a4a8ede6297d",
     "provided_by": "/root/progress_contract",
     "copied_or_modified_by_task": false,
     "integration_requirement": "Common module commit must be integrated with this task before ordinary test discovery."
   },
   "source_sha256": {
-    "src/household_state_bench/family_dinner_progress_v1.py": "5e6455bbcc32db6313e3a181a9fd6546ca9397e0c3e947e491c216c105a9034c",
-    "tests/test_family_dinner_progress_v1.py": "72377d2eb37fb121165fd711953e805911e9bddee09a5608093676a5bd7e8388",
-    "docs/family_dinner_progress_assistance_v1.md": "d99879a80483ffdda0351a1078dc9b6d7f85feeb2d5916c0d24a43a958bd77d2",
+    "src/household_state_bench/family_dinner_progress_v1.py": "9cd47255cb76f502fcef7c92fb461bf91590df7839f4045af97138ece006c99c",
+    "tests/test_family_dinner_progress_v1.py": "9a32e6d4ee5d46802c186804583de8eba9e477356947e144e64ef43339387bfa",
+    "docs/family_dinner_progress_assistance_v1.md": "f9d2fe0c7d28fd45246199c179195f8f6d1741212fe38717b46200f99cc9e2ca",
     "benchmark/scenarios/family_travel_livingroom_v3/private/progress_assistance_profile_v1.json": "8214cbf37ca492eb74435277913d6ee0eef6ef3ef9fa200ba2caefa7d9758a5c",
     "benchmark/scenarios/family_travel_livingroom_v3/private/progress_state_pairs_v1.json": "faaab338bd1e5b91352b79b0fd8812d6baf346fbfdd7a8c93237a06536b650ad",
     "benchmark/scenarios/family_travel_livingroom_v3/private/human_progress_variations_v1.json": "98c27951a8cf95034694ab8f4af043f81afc7397f169e0f2764789d18fc3663a",

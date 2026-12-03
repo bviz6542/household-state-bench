@@ -452,11 +452,15 @@ class EveningCareNativeDriver(HygieneTaskDriver):
             self.private_decisions.append(dict(tick=self.w.tick,actor='human',selected=list(choice) if choice else None,
                                                private_policy=self.policy,private_not_model_input=True))
             if choice and choice[0]=='HUMAN_WORK':
-                if choice[1]=='Sleep' and (0 in self.jobs or 0 in self.spatial.clear_jobs or self.flow.transports
+                robot_access=getattr(self,'access',{}).get(0) or {}
+                robot_busy=0 in self.jobs and robot_access.get('operation')!='WAIT'
+                if choice[1]=='Sleep' and (robot_busy or 0 in self.spatial.clear_jobs or self.flow.transports
                         or any(g.is_grasped for u,i,g in self.all_grasps())):
                     # The fixed bed-motion bridge requires empty hands for both
                     # actors. Let the current real cleanup finish; do not abort
                     # or pretend an idle interval is bed-rest work.
+                    # A literal WAIT (also the explicit rejection cooldown) is
+                    # not partner transport and must not prevent going to bed.
                     self.actions[1]='WAIT current partner transport before bed transition'
                     return
                 self.jobs[1]=self.spatial.queue_work(choice[1]);self.access[1]=dict(operation='human_work',work=choice[1],physical_grant_pending=True)

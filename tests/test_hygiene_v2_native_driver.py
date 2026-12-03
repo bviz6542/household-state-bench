@@ -124,6 +124,35 @@ class DriverBoundaryTests(unittest.TestCase):
         # Both actors still pass the identical public current transport guards.
         self.assertEqual(f.begin_transport('robot','RETURN_ITEM','face_towel'),'used_towel_receiver')
 
+    def test_robot_wait_does_not_artificially_delay_ready_bed_transition(self):
+        for action in ('WAIT','WAIT after rejected model command','WAIT after invalid model output'):
+            f=flow();f.completed=set(WORKS)-{'Sleep'};f.worn_representation_verified=True
+            f.support['night_clothes_bundle']='human_worn_semantic';f.used=set(ITEMS)
+            f.support['face_towel']='used_towel_receiver'
+            d=EveningCareNativeDriver.__new__(EveningCareNativeDriver)
+            d.flow=f;d.policy='face_hair_teeth';d.w=SimpleNamespace(tick=5)
+            d.jobs={0:iter(())};d.access={0:dict(operation='WAIT')}
+            d.actions={0:action,1:'WAIT'};d.private_decisions=[]
+            d.spatial=SimpleNamespace(clear_jobs={},queue_work=lambda work:iter(()))
+            d.all_grasps=lambda:[]
+            d.schedule_human()
+            self.assertIn(1,d.jobs)
+            self.assertEqual(d.access[1]['work'],'Sleep')
+
+    def test_wait_does_not_override_physical_clearance_or_held_object_guards(self):
+        for obstacle in ('clearance','held'):
+            f=flow();f.completed=set(WORKS)-{'Sleep'};f.worn_representation_verified=True
+            f.support['night_clothes_bundle']='human_worn_semantic';f.used=set(ITEMS)
+            f.support['face_towel']='used_towel_receiver'
+            d=EveningCareNativeDriver.__new__(EveningCareNativeDriver)
+            d.flow=f;d.policy='face_hair_teeth';d.w=SimpleNamespace(tick=5)
+            d.jobs={0:iter(())};d.access={0:dict(operation='WAIT')}
+            d.actions={0:'WAIT',1:'WAIT'};d.private_decisions=[]
+            d.spatial=SimpleNamespace(clear_jobs={0:iter(())} if obstacle=='clearance' else {})
+            d.all_grasps=lambda:[(0,0,SimpleNamespace(is_grasped=obstacle=='held'))]
+            d.schedule_human()
+            self.assertNotIn(1,d.jobs)
+
     def test_change_clothes_count_three_and_missing_local_standby_are_rejected(self):
         p=plan();p['phase_sample_counts']['change_clothes']=3
         with self.assertRaisesRegex(ValueError,'four'):validate_driver_plan(p)

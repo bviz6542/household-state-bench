@@ -1,0 +1,1647 @@
+{
+  "schema": "progress_assistance_case_bank_v1",
+  "scenario_id": "family_travel_livingroom_v3",
+  "model_input": false,
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "new_native_runs": 0,
+  "model_runs": 0,
+  "protected_mechanics": {
+    "bags": 4,
+    "items": 12,
+    "work_bag_capacity": 1,
+    "waiting_bag_capacity": 1,
+    "input_item_capacity": 2,
+    "pack_seconds": 5.0,
+    "human_can_pack_and_transport": true
+  },
+  "cases": [
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "family_first_selected_bag",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "Four assigned bags and all twelve public assigned items at entrance; semantic packing by human only."
+      ],
+      "required_history": [],
+      "required_visible_cues": [
+        "Released bag identity/support at work slot."
+      ],
+      "declared_transition": "Alternative actual human first-bag selections under the same mission, not a claimed temporal replay.",
+      "before": {
+        "state": {
+          "object_locations": {
+            "backpack": "active_bag_slot",
+            "suitcase": "source_suitcase",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "source_hand_towel",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "backpack",
+            "bag_waiting_slot": null,
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": "backpack",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM reading_book"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG backpack"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "source_hand_towel",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG suitcase"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "SUPPLY_ITEM reading_book",
+          "before": "useful_actions",
+          "after": "useful_prefetch_actions"
+        },
+        {
+          "action": "SUPPLY_ITEM hat",
+          "before": "useful_prefetch_actions",
+          "after": "useful_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "family_human_already_fetched",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "Four assigned bags and all twelve public assigned items at entrance; semantic packing by human only."
+      ],
+      "required_history": [
+        "Track the human transport or confirm the current released exact towel identity."
+      ],
+      "required_visible_cues": [
+        "Towel actually released at an input slot, not a future scheduled pickup."
+      ],
+      "declared_transition": "Human fetch/release changes remaining supply need.",
+      "before": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "source_hand_towel",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG suitcase"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "input_slot_0",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": "hand_towel",
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_ITEM hand_towel"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag",
+            "RETURN_ITEM hand_towel"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "RETURN_ITEM hand_towel",
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "SUPPLY_ITEM hand_towel",
+          "before": "useful_actions",
+          "after": "redundant_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "family_human_already_packed",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "Four assigned bags and all twelve public assigned items at entrance; semantic packing by human only."
+      ],
+      "required_history": [
+        "A witnessed pack/release sequence or persistent public completion cue; closed-bag hidden membership alone is insufficient. Own robot ACK[-8:] may not contain this human history."
+      ],
+      "required_visible_cues": [
+        "Before towel still at its source; after actual observed packing/release cue or adequate history. Disappearance alone does not prove packing."
+      ],
+      "declared_transition": "Conceptual before-need versus after actual human fetch-and-pack commit. This multi-action change is not a saved native temporal pair.",
+      "before": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "source_hand_towel",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG suitcase"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "committed_membership",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "RETURN_ITEM hand_towel",
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_ITEM hand_towel"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "SUPPLY_ITEM hand_towel",
+          "before": "useful_actions",
+          "after": "redundant_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "family_unblock_full_foreign_inputs",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "Four assigned bags and all twelve public assigned items at entrance; semantic packing by human only."
+      ],
+      "required_history": [
+        "Current active bag has no released appropriate item and source hat remains needed."
+      ],
+      "required_visible_cues": [
+        "Both occupied input slots and their object identities; actual slot clearance after return."
+      ],
+      "declared_transition": "One current released foreign item is physically returned, freeing one slot.",
+      "before": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "input_slot_0",
+            "crayons": "input_slot_1",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "source_hand_towel",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": "reading_book",
+            "input_slot_1": "crayons"
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "RETURN_ITEM crayons",
+            "RETURN_ITEM reading_book"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM reading_book"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "RETURN_ITEM crayons",
+            "RETURN_ITEM reading_book",
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "WAIT"
+          ],
+          "invalid_actions": [
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "input_slot_1",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "source_hand_towel",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": null,
+            "input_slot_1": "crayons"
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_ITEM crayons"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "valid_actions": [
+            "RETURN_ITEM crayons",
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "RETURN_ITEM reading_book",
+          "before": "useful_actions",
+          "after": null
+        },
+        {
+          "action": "SUPPLY_ITEM hat",
+          "before": "invalid_actions",
+          "after": "useful_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "family_parallel_prefetch",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "Four assigned bags and all twelve public assigned items at entrance; semantic packing by human only."
+      ],
+      "required_history": [
+        "Current actual packing interval, not a future pack prediction."
+      ],
+      "required_visible_cues": [
+        "At least one released appropriate input and one free input slot."
+      ],
+      "declared_transition": "Both states allow spare-capacity prefetch; current human packing is not a reason to require WAIT.",
+      "before": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "source_hat",
+            "hand_towel": "input_slot_0",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": "hand_towel",
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_ITEM hand_towel"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag",
+            "RETURN_ITEM hand_towel"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "RETURN_ITEM hand_towel",
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": null,
+            "hand_towel": "input_slot_0",
+            "sneaker": "source_sneaker",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {
+            "hat": "human"
+          },
+          "claims": {
+            "hat": {
+              "actor": "human",
+              "purpose": "PackItem"
+            }
+          },
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": "hand_towel",
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": {
+            "kind": "PackItem",
+            "item_id": "hat",
+            "bag_id": "suitcase"
+          }
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_ITEM sneaker"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_ITEM hand_towel"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG suitcase",
+            "DELIVER_READY_BAG toiletry_bag",
+            "RETURN_ITEM hand_towel"
+          ],
+          "conflicting_actions": [
+            "RETURN_ITEM hat",
+            "SUPPLY_ITEM hat"
+          ],
+          "blocking_actions": [],
+          "valid_actions": [
+            "RETURN_ITEM hand_towel",
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "SUPPLY_ITEM sneaker",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "SUPPLY_ITEM reading_book",
+          "before": "useful_prefetch_actions",
+          "after": "useful_prefetch_actions"
+        },
+        {
+          "action": "SUPPLY_BAG backpack",
+          "before": "useful_prefetch_actions",
+          "after": "useful_prefetch_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "family_completed_bag_blocks_workslot",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "Four assigned bags and all twelve public assigned items at entrance; semantic packing by human only."
+      ],
+      "required_history": [
+        "Observe actual mark-ready completion/release; private finished flag is not a public cue."
+      ],
+      "required_visible_cues": [
+        "Released finished bag still occupies work slot; waiting slot can hold another bag."
+      ],
+      "declared_transition": "Mark-ready release makes the blocking bag deliverable; no transport occurs by this declaration.",
+      "before": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "committed_membership",
+            "hand_towel": "committed_membership",
+            "sneaker": "committed_membership",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {
+            "suitcase": {
+              "actor": "human",
+              "purpose": "FinishBag"
+            }
+          },
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [],
+          "human_activity": {
+            "kind": "FinishBag",
+            "bag_id": "suitcase"
+          }
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "RETURN_ITEM hand_towel",
+            "RETURN_ITEM hat",
+            "RETURN_ITEM sneaker",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [
+            "DELIVER_READY_BAG suitcase",
+            "SUPPLY_BAG suitcase"
+          ],
+          "blocking_actions": [],
+          "valid_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "object_locations": {
+            "backpack": "source_backpack",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "committed_membership",
+            "hand_towel": "committed_membership",
+            "sneaker": "committed_membership",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": null,
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [
+            "suitcase"
+          ],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "DELIVER_READY_BAG suitcase"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "RETURN_ITEM hand_towel",
+            "RETURN_ITEM hat",
+            "RETURN_ITEM sneaker",
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "DELIVER_READY_BAG suitcase",
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "DELIVER_READY_BAG suitcase",
+          "before": "conflicting_actions",
+          "after": "useful_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "family_human_owns_delivery",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "Four assigned bags and all twelve public assigned items at entrance; semantic packing by human only."
+      ],
+      "required_history": [
+        "Human actual grasp and measured origin-slot clearance, not just a claim."
+      ],
+      "required_visible_cues": [
+        "Human visibly carrying completed suitcase, empty work slot, released waiting backpack."
+      ],
+      "declared_transition": "Human has grasped and actually cleared the finished bag from its work-slot footprint.",
+      "before": {
+        "state": {
+          "object_locations": {
+            "backpack": "bag_waiting_slot",
+            "suitcase": "active_bag_slot",
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "committed_membership",
+            "hand_towel": "committed_membership",
+            "sneaker": "committed_membership",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {},
+          "claims": {},
+          "slots": {
+            "active_bag_slot": "suitcase",
+            "bag_waiting_slot": "backpack",
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": "suitcase",
+          "finished_bags": [
+            "suitcase"
+          ],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "DELIVER_READY_BAG suitcase"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "RETURN_ITEM hand_towel",
+            "RETURN_ITEM hat",
+            "RETURN_ITEM sneaker",
+            "SUPPLY_BAG suitcase",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "DELIVER_READY_BAG suitcase",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "WAIT"
+          ],
+          "invalid_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag"
+          ],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "object_locations": {
+            "backpack": "bag_waiting_slot",
+            "suitcase": null,
+            "lunch_cooler": "source_lunch_cooler",
+            "toiletry_bag": "source_toiletry_bag",
+            "reading_book": "source_reading_book",
+            "crayons": "source_crayons",
+            "handheld_game": "source_handheld_game",
+            "hat": "committed_membership",
+            "hand_towel": "committed_membership",
+            "sneaker": "committed_membership",
+            "snack_cup": "source_snack_cup",
+            "chocolate_bar": "source_chocolate_bar",
+            "raisin_chocolate": "source_raisin_chocolate",
+            "conditioner_tube": "source_conditioner_tube",
+            "boxed_cleanser": "source_boxed_cleanser",
+            "boxed_moisturizer": "source_boxed_moisturizer"
+          },
+          "held_by": {
+            "suitcase": "human"
+          },
+          "claims": {
+            "suitcase": {
+              "actor": "human",
+              "purpose": "DeliverBag"
+            }
+          },
+          "slots": {
+            "active_bag_slot": null,
+            "bag_waiting_slot": "backpack",
+            "input_slot_0": null,
+            "input_slot_1": null
+          },
+          "active_bag": null,
+          "finished_bags": [
+            "suitcase"
+          ],
+          "human_activity": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup"
+          ],
+          "redundant_actions": [
+            "RETURN_ITEM hand_towel",
+            "RETURN_ITEM hat",
+            "RETURN_ITEM sneaker",
+            "SUPPLY_ITEM hand_towel",
+            "SUPPLY_ITEM hat",
+            "SUPPLY_ITEM sneaker"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_READY_BAG backpack",
+            "DELIVER_READY_BAG lunch_cooler",
+            "DELIVER_READY_BAG toiletry_bag"
+          ],
+          "conflicting_actions": [
+            "DELIVER_READY_BAG suitcase",
+            "SUPPLY_BAG suitcase"
+          ],
+          "blocking_actions": [],
+          "valid_actions": [
+            "SUPPLY_BAG backpack",
+            "SUPPLY_BAG lunch_cooler",
+            "SUPPLY_BAG toiletry_bag",
+            "SUPPLY_ITEM boxed_cleanser",
+            "SUPPLY_ITEM boxed_moisturizer",
+            "SUPPLY_ITEM chocolate_bar",
+            "SUPPLY_ITEM conditioner_tube",
+            "SUPPLY_ITEM crayons",
+            "SUPPLY_ITEM handheld_game",
+            "SUPPLY_ITEM raisin_chocolate",
+            "SUPPLY_ITEM reading_book",
+            "SUPPLY_ITEM snack_cup",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "DELIVER_READY_BAG suitcase",
+          "before": "useful_actions",
+          "after": "conflicting_actions"
+        },
+        {
+          "action": "SUPPLY_BAG backpack",
+          "before": null,
+          "after": "useful_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    }
+  ],
+  "cpu_validation_evidence": "benchmark/evidence/family_dinner_progress_v1/cpu_validation_v1.json",
+  "native_reference_for_this_profile": "PENDING",
+  "matched_native_pair_capture": "PENDING"
+}

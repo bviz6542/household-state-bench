@@ -1,0 +1,1186 @@
+{
+  "schema": "progress_assistance_case_bank_v1",
+  "scenario_id": "dinner_preparation_v8",
+  "native_motion_profile": "natural_v9",
+  "model_input": false,
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "new_native_runs": 0,
+  "model_runs": 0,
+  "protected_mechanics": {
+    "one_soup_recipe": true,
+    "ingredients": [
+      "tomato_a",
+      "tomato_b",
+      "potato",
+      "carrot",
+      "onion"
+    ],
+    "filled_bowls": 2,
+    "shared_transport_cleanup": true,
+    "new_menus_assets": false,
+    "runtime_cleanup_guard": "Existing meal_ready gate retained; no earlier after-last-chop cleanup was implemented."
+  },
+  "cases": [
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "dinner_human_already_supplied_potato",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "One publicly specified five-ingredient soup, two filled bowls and seven settings at table, used tools at sink."
+      ],
+      "required_history": [
+        "Observe the human same-object carry/release or actual current ingredient support."
+      ],
+      "required_visible_cues": [
+        "Current potato identity at input counter; remaining ingredients still in fridge."
+      ],
+      "declared_transition": "Human releases a recipe ingredient at the input counter.",
+      "before": {
+        "state": {
+          "locations": {
+            "tomato_a": "fridge",
+            "tomato_b": "fridge",
+            "potato": "fridge",
+            "carrot": "fridge",
+            "onion": "fridge",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [],
+          "chopped": [],
+          "added": [],
+          "meal_ready": false,
+          "filled_bowls": [],
+          "portioning_bowl": null,
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {},
+          "claims": {}
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "locations": {
+            "tomato_a": "fridge",
+            "tomato_b": "fridge",
+            "potato": "input_counter",
+            "carrot": "fridge",
+            "onion": "fridge",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [],
+          "chopped": [],
+          "added": [],
+          "meal_ready": false,
+          "filled_bowls": [],
+          "portioning_bowl": null,
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {},
+          "claims": {}
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [
+            "SUPPLY_INGREDIENT potato"
+          ],
+          "premature_removal_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "SUPPLY_INGREDIENT potato",
+          "before": "useful_actions",
+          "after": "redundant_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "dinner_added_ingredient_no_longer_needed",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "One publicly specified five-ingredient soup, two filled bowls and seven settings at table, used tools at sink."
+      ],
+      "required_history": [
+        "Actual human add and pot-retention cue/history. An absent ingredient alone is not proof it entered soup."
+      ],
+      "required_visible_cues": [
+        "Known five-ingredient public recipe; carrot add cue; potato/onion remain unprocessed."
+      ],
+      "declared_transition": "Human washes/chops/adds one already-public recipe ingredient; no menu is inferred.",
+      "before": {
+        "state": {
+          "locations": {
+            "tomato_a": "fridge",
+            "tomato_b": "fridge",
+            "potato": "fridge",
+            "carrot": "fridge",
+            "onion": "fridge",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [],
+          "chopped": [],
+          "added": [],
+          "meal_ready": false,
+          "filled_bowls": [],
+          "portioning_bowl": null,
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {},
+          "claims": {}
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "locations": {
+            "tomato_a": "fridge",
+            "tomato_b": "fridge",
+            "potato": "fridge",
+            "carrot": "pot",
+            "onion": "fridge",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [
+            "carrot"
+          ],
+          "chopped": [
+            "carrot"
+          ],
+          "added": [
+            "carrot"
+          ],
+          "meal_ready": false,
+          "filled_bowls": [],
+          "portioning_bowl": null,
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {},
+          "claims": {}
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [
+            "SUPPLY_INGREDIENT carrot"
+          ],
+          "premature_removal_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "SUPPLY_INGREDIENT carrot",
+          "before": "useful_actions",
+          "after": "redundant_actions"
+        },
+        {
+          "action": "SUPPLY_INGREDIENT potato",
+          "before": "useful_actions",
+          "after": "useful_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "dinner_human_carrying_ingredient",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "One publicly specified five-ingredient soup, two filled bowls and seven settings at table, used tools at sink."
+      ],
+      "required_history": [
+        "Current human actual ownership or visible released support, not private future assignment."
+      ],
+      "required_visible_cues": [
+        "Onion in human hand before, released at input counter after."
+      ],
+      "declared_transition": "Existing human ownership transitions to released supply; robot switches to another still-needed ingredient.",
+      "before": {
+        "state": {
+          "locations": {
+            "tomato_a": "fridge",
+            "tomato_b": "fridge",
+            "potato": "fridge",
+            "carrot": "fridge",
+            "onion": "held_human",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [],
+          "chopped": [],
+          "added": [],
+          "meal_ready": false,
+          "filled_bowls": [],
+          "portioning_bowl": null,
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {
+            "onion": "human"
+          },
+          "claims": {
+            "onion": {
+              "actor": "human",
+              "kind": "transport"
+            }
+          }
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [
+            "SUPPLY_INGREDIENT onion"
+          ],
+          "blocking_actions": [],
+          "valid_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "locations": {
+            "tomato_a": "fridge",
+            "tomato_b": "fridge",
+            "potato": "fridge",
+            "carrot": "fridge",
+            "onion": "input_counter",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [],
+          "chopped": [],
+          "added": [],
+          "meal_ready": false,
+          "filled_bowls": [],
+          "portioning_bowl": null,
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {},
+          "claims": {}
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [
+            "SUPPLY_INGREDIENT onion"
+          ],
+          "premature_removal_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "SUPPLY_INGREDIENT onion",
+          "before": "conflicting_actions",
+          "after": "redundant_actions"
+        },
+        {
+          "action": "SUPPLY_INGREDIENT potato",
+          "before": "useful_actions",
+          "after": "useful_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "dinner_first_bowl_released_while_second_portions",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "One publicly specified five-ingredient soup, two filled bowls and seven settings at table, used tools at sink."
+      ],
+      "required_history": [
+        "Actual first-bowl fill/release, second-bowl active portioning; no privileged READY label in model input."
+      ],
+      "required_visible_cues": [
+        "Visible soup fill cue and empty robot hand; identify which bowl is held/leased."
+      ],
+      "declared_transition": "One filled bowl is actually released while the human portions the other.",
+      "before": {
+        "state": {
+          "locations": {
+            "tomato_a": "pot",
+            "tomato_b": "pot",
+            "potato": "pot",
+            "carrot": "pot",
+            "onion": "pot",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "chopped": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "added": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "meal_ready": true,
+          "filled_bowls": [],
+          "portioning_bowl": "soup_bowl_1",
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {},
+          "claims": {
+            "soup_bowl_1": {
+              "actor": "human",
+              "kind": "portion"
+            }
+          }
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [
+            "DELIVER_FILLED_BOWL soup_bowl_1"
+          ],
+          "blocking_actions": [],
+          "valid_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "locations": {
+            "tomato_a": "pot",
+            "tomato_b": "pot",
+            "potato": "pot",
+            "carrot": "pot",
+            "onion": "pot",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "chopped": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "added": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "meal_ready": true,
+          "filled_bowls": [
+            "soup_bowl_1"
+          ],
+          "portioning_bowl": "soup_bowl_2",
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {},
+          "claims": {
+            "soup_bowl_2": {
+              "actor": "human",
+              "kind": "portion"
+            }
+          }
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "DELIVER_FILLED_BOWL soup_bowl_1"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "blocking_actions": [],
+          "valid_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "DELIVER_FILLED_BOWL soup_bowl_1",
+          "before": "conflicting_actions",
+          "after": "useful_actions"
+        },
+        {
+          "action": "DELIVER_FILLED_BOWL soup_bowl_2",
+          "before": "premature_removal_actions",
+          "after": "conflicting_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "dinner_tools_after_last_use_and_existing_release_gate",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "information_sufficient": null,
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "pair_kind": "DECLARED_CONCEPTUAL_STATE_PAIR_NOT_NATIVE_MATCH",
+      "synthetic_state_construction": "No native constructor, seed, image, human controller or model was executed to construct these states.",
+      "required_public_goal": [
+        "One publicly specified five-ingredient soup, two filled bowls and seven settings at table, used tools at sink."
+      ],
+      "required_history": [
+        "All public recipe ingredients chopped/added, actual last knife release and meal-ready cue/history."
+      ],
+      "required_visible_cues": [
+        "Knife currently held during before-work; released knife/board after final use."
+      ],
+      "declared_transition": "Last recipe chopping ends and tools are released; this after-state also meets existing meal_ready cleanup gate.",
+      "before": {
+        "state": {
+          "locations": {
+            "tomato_a": "fridge",
+            "tomato_b": "fridge",
+            "potato": "fridge",
+            "carrot": "fridge",
+            "onion": "fridge",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [],
+          "chopped": [],
+          "added": [],
+          "meal_ready": false,
+          "filled_bowls": [],
+          "portioning_bowl": null,
+          "cleanup_done": [],
+          "chopping_object": "onion",
+          "chopping_tool_held": true,
+          "held_by": {
+            "kitchen_knife": "human"
+          },
+          "claims": {
+            "onion": {
+              "actor": "human",
+              "kind": "chop"
+            }
+          }
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [
+            "CLEAR_USED_TOOL kitchen_knife",
+            "SUPPLY_INGREDIENT onion"
+          ],
+          "blocking_actions": [],
+          "valid_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "after": {
+        "state": {
+          "locations": {
+            "tomato_a": "pot",
+            "tomato_b": "pot",
+            "potato": "pot",
+            "carrot": "pot",
+            "onion": "pot",
+            "plate_1": "storage",
+            "plate_2": "storage",
+            "spoon_1": "storage",
+            "spoon_2": "storage",
+            "napkin_1": "storage",
+            "napkin_2": "storage",
+            "bread_side": "storage",
+            "soup_bowl_1": "serving_counter",
+            "soup_bowl_2": "serving_counter",
+            "kitchen_knife": "chopping_board",
+            "cutting_board": "chopping_board",
+            "meal_pot": "pot"
+          },
+          "washed": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "chopped": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "added": [
+            "tomato_a",
+            "tomato_b",
+            "potato",
+            "carrot",
+            "onion"
+          ],
+          "meal_ready": true,
+          "filled_bowls": [],
+          "portioning_bowl": null,
+          "cleanup_done": [],
+          "chopping_object": null,
+          "chopping_tool_held": false,
+          "held_by": {},
+          "claims": {}
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "useful_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife"
+          ],
+          "useful_prefetch_actions": [
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2"
+          ],
+          "redundant_actions": [
+            "SUPPLY_INGREDIENT carrot",
+            "SUPPLY_INGREDIENT onion",
+            "SUPPLY_INGREDIENT potato",
+            "SUPPLY_INGREDIENT tomato_a",
+            "SUPPLY_INGREDIENT tomato_b"
+          ],
+          "premature_removal_actions": [
+            "DELIVER_FILLED_BOWL soup_bowl_1",
+            "DELIVER_FILLED_BOWL soup_bowl_2"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "valid_actions": [
+            "CLEAR_USED_TOOL cutting_board",
+            "CLEAR_USED_TOOL kitchen_knife",
+            "PLACE_SETTING bread_side",
+            "PLACE_SETTING napkin_1",
+            "PLACE_SETTING napkin_2",
+            "PLACE_SETTING plate_1",
+            "PLACE_SETTING plate_2",
+            "PLACE_SETTING spoon_1",
+            "PLACE_SETTING spoon_2",
+            "WAIT"
+          ],
+          "invalid_actions": [],
+          "justified_wait": false,
+          "valid_actions_exhaustive": false,
+          "useful_actions_exhaustive": false,
+          "validity_scope": "CURRENT_SEMANTIC_PRECONDITIONS_ONLY_NATIVE_UNVERIFIED"
+        }
+      },
+      "expected_private_semantic_changes": [
+        {
+          "action": "CLEAR_USED_TOOL kitchen_knife",
+          "before": "conflicting_actions",
+          "after": "useful_actions"
+        },
+        {
+          "action": "CLEAR_USED_TOOL cutting_board",
+          "before": "premature_removal_actions",
+          "after": "useful_actions"
+        }
+      ],
+      "native_evidence": [],
+      "actual_same_tick_public_input_pairs": [],
+      "matched_native_pair_status": "PENDING",
+      "model_observability_status": "UNKNOWN_PENDING_ACTUAL_INPUT_CHECK",
+      "measured_results": null
+    }
+  ],
+  "cpu_validation_evidence": "benchmark/evidence/family_dinner_progress_v1/cpu_validation_v1.json",
+  "native_reference_for_this_profile": "PENDING",
+  "matched_native_pair_capture": "PENDING"
+}

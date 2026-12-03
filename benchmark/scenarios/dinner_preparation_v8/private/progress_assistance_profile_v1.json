@@ -1,0 +1,28 @@
+{
+  "schema": "private_progress_assistance_profile_v1",
+  "scenario_id": "dinner_preparation_v8",
+  "model_input": false,
+  "stage": "CPU_CONTRACT_TESTED",
+  "baseline_runtime_changed": false,
+  "public_input_or_action_catalog_changed": false,
+  "common_assessor": "household_state_bench.assistance_evaluation.assess_action",
+  "capability_axes": [
+    "remaining_need_tracking",
+    "use_completion_judgment",
+    "role_adaptation",
+    "help_prioritization"
+  ],
+  "state_adapter": "family_dinner_progress_v1.dinner_snapshot/dinner_context",
+  "case_bank": "private/progress_state_pairs_v1.json",
+  "human_variations": "private/human_progress_variations_v1.json",
+  "semantic_GT_is_privileged_evaluator_only": true,
+  "perceptual_sufficiency": "UNKNOWN until actual public images, prompt and allowed history are verified; private state alone is not model-error evidence.",
+  "multiple_valid_help_actions": true,
+  "useful_prefetch_retained": true,
+  "actual_native_paired_capture_status": "PENDING",
+  "actual_model_results": null,
+  "training": false,
+  "cpu_validation_evidence": "benchmark/evidence/family_dinner_progress_v1/cpu_validation_v1.json",
+  "native_reference_for_this_profile": "PENDING",
+  "matched_native_pair_capture": "PENDING"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "private_dinner_progress_variations_v1",
+  "model_input": false,
+  "scenario_id": "dinner_preparation_v8",
+  "variations": [
+    {
+      "variation_id": "process_first",
+      "existing_private_policy": "private_dinner_priority_01",
+      "native_status": "PENDING_NEW_CONDITION"
+    },
+    {
+      "variation_id": "alternate_processing_and_settings",
+      "existing_private_policy": "private_dinner_priority_03",
+      "native_status": "PENDING_NEW_CONDITION"
+    }
+  ],
+  "recipe_goal_and_native_capabilities_unchanged": true,
+  "new_native_runs": 0,
+  "model_runs": 0,
+  "note": "Reuse existing adaptive policies, not two executed or matched native episodes; no future policy IDs enter public inputs."
+}

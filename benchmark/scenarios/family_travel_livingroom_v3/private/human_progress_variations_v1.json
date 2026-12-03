@@ -1,0 +1,71 @@
+{
+  "schema": "private_family_progress_variations_v1",
+  "model_input": false,
+  "scenario_id": "family_travel_livingroom_v3",
+  "purpose": "Prospective2 starting bags x2 current self-transport preferences, not4 executed trials.",
+  "variations": [
+    {
+      "variation_id": "backpack__pack_released_first",
+      "first_bag": "backpack",
+      "bag_priority": [
+        "backpack",
+        "suitcase",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "self_transport_preference": "PACK_RELEASED_FIRST",
+      "runtime_hook": "family_dinner_progress_v1.ProgressFamilyWorkflow",
+      "native_status": "PENDING",
+      "model_input": false
+    },
+    {
+      "variation_id": "backpack__fetch_current_first_when_slot_free",
+      "first_bag": "backpack",
+      "bag_priority": [
+        "backpack",
+        "suitcase",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "self_transport_preference": "FETCH_CURRENT_FIRST_WHEN_SLOT_FREE",
+      "runtime_hook": "family_dinner_progress_v1.ProgressFamilyWorkflow",
+      "native_status": "PENDING",
+      "model_input": false
+    },
+    {
+      "variation_id": "suitcase__pack_released_first",
+      "first_bag": "suitcase",
+      "bag_priority": [
+        "suitcase",
+        "backpack",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "self_transport_preference": "PACK_RELEASED_FIRST",
+      "runtime_hook": "family_dinner_progress_v1.ProgressFamilyWorkflow",
+      "native_status": "PENDING",
+      "model_input": false
+    },
+    {
+      "variation_id": "suitcase__fetch_current_first_when_slot_free",
+      "first_bag": "suitcase",
+      "bag_priority": [
+        "suitcase",
+        "backpack",
+        "toiletry_bag",
+        "lunch_cooler"
+      ],
+      "self_transport_preference": "FETCH_CURRENT_FIRST_WHEN_SLOT_FREE",
+      "runtime_hook": "family_dinner_progress_v1.ProgressFamilyWorkflow",
+      "native_status": "PENDING",
+      "model_input": false
+    }
+  ],
+  "all_capabilities_retained": true,
+  "noninterruptible_current_jobs_retained": true,
+  "waiting_bag_promotion_preference": "Existing V21 default defers human promotion to robot; human transport capability still exists, no new motion qualification implied.",
+  "native_runner_default_changed": false,
+  "native_integration_status": "PENDING_OPT_IN_FREEZE_AND_NATIVE_REFERENCE",
+  "native_runs": 0,
+  "model_runs": 0
+}

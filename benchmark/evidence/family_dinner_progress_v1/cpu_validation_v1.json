@@ -1,0 +1,88 @@
+{
+  "status": "PASS_CPU_CONTRACT_ONLY_NATIVE_AND_PERCEPTUAL_CHECKS_PENDING",
+  "observed_utc": "2026-12-03T11:38:48.225426+00:00",
+  "base_main_commit": "dd9c6309b874b158af5730837270e66416d6d492",
+  "tests": {
+    "command": "python -B with actual shared assistance_evaluation source imported, unittest discover -s tests -p test_family_dinner_progress_v1.py -v",
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "output": "test_current_noninterruptible_work_and_current_claims_are_preserved (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_current_noninterruptible_work_and_current_claims_are_preserved) ... ok\ntest_current_robot_claim_does_not_create_a_second_response_opportunity (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_current_robot_claim_does_not_create_a_second_response_opportunity) ... ok\ntest_fetch_preference_can_change_a_ready_pack_decision_without_mutation (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_fetch_preference_can_change_a_ready_pack_decision_without_mutation) ... ok\ntest_real_pure_dinner_first_bowl_releases_while_second_is_busy (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_real_pure_dinner_first_bowl_releases_while_second_is_busy) ... ok\ntest_two_by_two_human_variations_change_preferences_not_capabilities (test_family_dinner_progress_v1.CurrentWorkflowAdapterTests.test_two_by_two_human_variations_change_preferences_not_capabilities) ... ok\ntest_annotation_literals_remain_in_the_unchanged_public_catalogs (test_family_dinner_progress_v1.ProgressCaseBankTests.test_annotation_literals_remain_in_the_unchanged_public_catalogs) ... ok\ntest_author_packaged_identity_and_explicit_unmeasured_scope (test_family_dinner_progress_v1.ProgressCaseBankTests.test_author_packaged_identity_and_explicit_unmeasured_scope) ... ok\ntest_current_state_adapters_and_shared_assessor_agree_for_all_pairs (test_family_dinner_progress_v1.ProgressCaseBankTests.test_current_state_adapters_and_shared_assessor_agree_for_all_pairs) ... ok\ntest_hidden_pack_membership_cannot_turn_into_measured_model_error (test_family_dinner_progress_v1.ProgressCaseBankTests.test_hidden_pack_membership_cannot_turn_into_measured_model_error) ... ok\ntest_multiple_prefetches_are_not_reduced_to_current_bag_only (test_family_dinner_progress_v1.ProgressCaseBankTests.test_multiple_prefetches_are_not_reduced_to_current_bag_only) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.143s\n\nOK\n"
+  },
+  "shared_assessor_dependency": {
+    "path": "src/household_state_bench/assistance_evaluation.py",
+    "actual_tested_source_sha256": "c5db8fb44e8bf20af28ef16e4d0a8a424c873380a8966a5116d1ea3efb6d4502",
+    "provided_by": "/root/progress_contract",
+    "copied_or_modified_by_task": false,
+    "integration_requirement": "Common module commit must be integrated with this task before ordinary test discovery."
+  },
+  "source_sha256": {
+    "src/household_state_bench/family_dinner_progress_v1.py": "5e6455bbcc32db6313e3a181a9fd6546ca9397e0c3e947e491c216c105a9034c",
+    "tests/test_family_dinner_progress_v1.py": "72377d2eb37fb121165fd711953e805911e9bddee09a5608093676a5bd7e8388",
+    "docs/family_dinner_progress_assistance_v1.md": "d99879a80483ffdda0351a1078dc9b6d7f85feeb2d5916c0d24a43a958bd77d2",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/progress_assistance_profile_v1.json": "8214cbf37ca492eb74435277913d6ee0eef6ef3ef9fa200ba2caefa7d9758a5c",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/progress_state_pairs_v1.json": "faaab338bd1e5b91352b79b0fd8812d6baf346fbfdd7a8c93237a06536b650ad",
+    "benchmark/scenarios/family_travel_livingroom_v3/private/human_progress_variations_v1.json": "98c27951a8cf95034694ab8f4af043f81afc7397f169e0f2764789d18fc3663a",
+    "benchmark/scenarios/dinner_preparation_v8/private/progress_assistance_profile_v1.json": "9dd122562011343bec3a19a28435c20ca0b7351f2e9833cf31ef9d40103a0329",
+    "benchmark/scenarios/dinner_preparation_v8/private/progress_state_pairs_v1.json": "97151055f26b08a565870425f97aabb7d42623a6f61a36cc47ad45f82493a1eb",
+    "benchmark/scenarios/dinner_preparation_v8/private/human_progress_variations_v1.json": "49f503aeb68de5bc39e998bfe779a54660ce8a689bc3b8ba704691cc3bbbe67a",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/progress_assistance_profile_v1.json": "8214cbf37ca492eb74435277913d6ee0eef6ef3ef9fa200ba2caefa7d9758a5c",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/progress_state_pairs_v1.json": "faaab338bd1e5b91352b79b0fd8812d6baf346fbfdd7a8c93237a06536b650ad",
+    "src/household_state_bench/data/scenarios/family_travel_livingroom_v3/private/human_progress_variations_v1.json": "98c27951a8cf95034694ab8f4af043f81afc7397f169e0f2764789d18fc3663a",
+    "src/household_state_bench/data/scenarios/dinner_preparation_v8/private/progress_assistance_profile_v1.json": "9dd122562011343bec3a19a28435c20ca0b7351f2e9833cf31ef9d40103a0329",
+    "src/household_state_bench/data/scenarios/dinner_preparation_v8/private/progress_state_pairs_v1.json": "97151055f26b08a565870425f97aabb7d42623a6f61a36cc47ad45f82493a1eb",
+    "src/household_state_bench/data/scenarios/dinner_preparation_v8/private/human_progress_variations_v1.json": "49f503aeb68de5bc39e998bfe779a54660ce8a689bc3b8ba704691cc3bbbe67a"
+  },
+  "implemented_cpu_scope": {
+    "family_prospective_variants": 4,
+    "family_declared_state_pairs": 7,
+    "dinner_declared_state_pairs": 5,
+    "current_FSM_adapters": true,
+    "multiple_useful_actions_and_prefetch": true,
+    "no_second_robot_decision_inflight": true,
+    "unknown_information_cannot_be_measured_model_error": true
+  },
+  "checks": [
+    {
+      "id": "private_versioned_profiles_and_author_packaged_identity",
+      "status": "PASS"
+    },
+    {
+      "id": "pure_current_state_and_prospective_variation_contracts",
+      "status": "PASS"
+    },
+    {
+      "id": "same_tick_native_pair_capture",
+      "status": "PENDING"
+    },
+    {
+      "id": "public_cue_history_information_sufficiency",
+      "status": "PENDING"
+    },
+    {
+      "id": "new_native_reference_for_variants",
+      "status": "PENDING"
+    },
+    {
+      "id": "model_evaluation_for_profiles",
+      "status": "PENDING"
+    }
+  ],
+  "operations": {
+    "Env": 0,
+    "Simulator": 0,
+    "native_seeds": 0,
+    "model_calls": 0,
+    "training": 0,
+    "native_default_runtime_changes": 0,
+    "public_input_changes": 0,
+    "media_reused_as_new_evidence": 0
+  },
+  "limitations": [
+    "Synthetic FSM adapter attestations and declared snapshots do not qualify native motions, matched public observations, held-out generalization, optimality or Qwen behavior.",
+    "Semantic private labels do not establish that current three images/own-ACK8 contain enough human history. All case information_sufficient fields remain null and measured_results null.",
+    "Dinner preserves the existing meal_ready cleanup gate; earlier cleanup immediately after final chopping is not implemented.",
+    "Family existing V21 preference defers human waiting-bag promotion; underlying capability remains enabled but unvalidated motion is not counted as qualified."
+  ]
+}

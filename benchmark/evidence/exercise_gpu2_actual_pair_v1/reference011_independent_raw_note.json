@@ -1,0 +1,619 @@
+{
+  "schema": "exercise_GPU2_reference011_independent_note_v1",
+  "status": "ACTUAL_CLOSED_SCRIPTED_REFERENCE_RAW_CONSISTENCY_PASS",
+  "created_utc": "2026-12-03T20:10:30.488778+00:00",
+  "reviewer": "exercise_checkpoint_review",
+  "failures": [],
+  "scope": "One new completed native scripted coverage reference, read-only raw consistency. No source/runtime/CPU/IK audit repeated; no model result or video-quality judgement.",
+  "seed": 107350011,
+  "main_commit": "615c3079c1ae017cb550b426378790cd090dca78",
+  "current_terminal": {
+    "control_ticks": 1734,
+    "native_seconds": 173.400000000004,
+    "all_six_current_targets_and_released_support": true,
+    "both_hands_empty": true,
+    "no_pending_jobs_or_claims_or_use_leases": true,
+    "current_not_ever_latch": true,
+    "objects": [
+      {
+        "object_id": "barbell",
+        "native_id": 372,
+        "released": true,
+        "held_by": null,
+        "supported": true,
+        "at_final_target": true,
+        "position_error_m": 0.0005608086341124045,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "object_id": "dumbbell",
+        "native_id": 373,
+        "released": true,
+        "held_by": null,
+        "supported": true,
+        "at_final_target": true,
+        "position_error_m": 0.0011488768562701436,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "object_id": "kettlebell",
+        "native_id": 376,
+        "released": true,
+        "held_by": null,
+        "supported": true,
+        "at_final_target": true,
+        "position_error_m": 0.000500388344903251,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "object_id": "hand_towel",
+        "native_id": 375,
+        "released": true,
+        "held_by": null,
+        "supported": true,
+        "at_final_target": true,
+        "position_error_m": 4.805480091749757e-07,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "object_id": "water_bottle",
+        "native_id": 377,
+        "released": true,
+        "held_by": null,
+        "supported": true,
+        "at_final_target": true,
+        "position_error_m": 0.0010608786683797581,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "object_id": "yoga_mat",
+        "native_id": 374,
+        "released": true,
+        "held_by": null,
+        "supported": true,
+        "at_final_target": true,
+        "position_error_m": 0.0,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      }
+    ]
+  },
+  "closure": {
+    "parent_pid": 3615744,
+    "native_pid": 3615773,
+    "parent_absent": true,
+    "native_absent": true,
+    "environment_closed": true,
+    "cleanup_errors": [],
+    "group_status": "OWNED_TASK_CLOSED",
+    "native_returncode": 0,
+    "kernel_lock_free": true,
+    "owner_released": true,
+    "recorded_source_after_checks": 580,
+    "all_recorded_expected_actual_digests_match": true,
+    "source_payload_rehash_by_reviewer": false
+  },
+  "GPU2_actual": {
+    "fixed_uuid": "GPU-74dbc330-da69-2693-0d8c-f9776046f6d8",
+    "process_env_CUDA_VISIBLE_DEVICES": "GPU-74dbc330-da69-2693-0d8c-f9776046f6d8",
+    "physical_GPU2_xml_same_native_PID": 3615773,
+    "graphics_type": "G",
+    "recorded_memory": "527 MiB",
+    "scope": "One initial actual GPU2 renderer/PID observation, not continuous monitoring or model CUDA allocation.",
+    "native_Torch_computation_device": "cpu",
+    "actual_Habitat_config_gpu_device_id": 0,
+    "no_context_mapping_proof": {
+      "path": "/home/users/junwoojung/household-state-bench/outputs/operator_records/exercise_gpu2_mapping_preflight_v2/gpu2_mapping_proof.normalized_v1.json",
+      "sha256": "bc933cab1deb67abfc2d971d20b8441b6465e952c4346b631d7bcb3481a4ac52"
+    }
+  },
+  "human_bar_actual": {
+    "native_id": 372,
+    "bind_tick": 1154,
+    "selected_C2_member": 1,
+    "selection_count": 1,
+    "three_phase_samples": 24,
+    "phase_fit_counts": {
+      "bar_align_human": 16,
+      "bar_lower_human": 8
+    },
+    "max_hand_error_m": 0.0027376990109082323,
+    "max_body_target_error_m": 0.001168125349691904,
+    "all_saved_pose_feet_elbow_transverse_checks": true,
+    "stage_transition_ticks": [
+      1161,
+      1169
+    ],
+    "release_completion_tick": 1185,
+    "same_ID_release_ACK_support_rays": 9,
+    "terminal_C2_minimum_Frobenius": 3.375038995832446e-07,
+    "terminal_C2_tolerance": 0.0002,
+    "strict_frame_native_anchor_or_force_authority_promoted": false
+  },
+  "robot_basket_actual": {
+    "native_id": 375,
+    "precise_current_pose_V12_fit_count": 24,
+    "phase_readback_counts": {
+      "basket_raise_clear": 8,
+      "basket_align_above": 8,
+      "basket_vertical_lower": 8
+    },
+    "all_saved_precise_FK_errors_within_position_0p2mm_rotation_0p0002Frob": true,
+    "all_24_readbacks_same_held_ID_and_accepted_AABB": true,
+    "release_completion_tick": 1225,
+    "release_ACK_support_accepted_rays": 7,
+    "release_ACK_support_total_rays": 9,
+    "terminal_later_support_accepted_rays": 9,
+    "terminal_later_support_total_rays": 9,
+    "final_saved_FK_position_error_m": 4.805480102731963e-07,
+    "final_saved_FK_rotation_error": 8.432003468748992e-07,
+    "continuous_or_force_collision_validation": false
+  },
+  "pregrasp_failure_and_recovery": {
+    "actual_failure_count": 1,
+    "failed_robot_macro": {
+      "action": "SUPPLY_ITEM",
+      "object_id": "water_bottle",
+      "native_id": 377,
+      "start_tick": 1226,
+      "end_tick": 1323,
+      "native_elapsed_seconds": 9.696000000000438,
+      "outcome": "PHYSICAL_APPROACH_BLOCKED",
+      "success": false
+    },
+    "only_workflow_field_changed": "claim",
+    "source_matrix_bitwise_JSON_exact": true,
+    "both_actual_native_GMs_empty": true,
+    "actual_holder": null,
+    "release_ACK_issued": false,
+    "actual_dynamic_route_block_partner_idle_evidence_recorded": true,
+    "next_tick_human_existing_transport_start": 1324,
+    "human_supply_completed_tick": 1432,
+    "DrinkWater_committed_native_seconds": 150.8000000000021,
+    "failure_preserved_not_relabelled_success": true,
+    "no_same_tick_restart": true
+  },
+  "water_return_actual": {
+    "native_id": 377,
+    "actor": "robot",
+    "one_binding_tick": 1726,
+    "after_facing": true,
+    "selection_count": 1,
+    "no_second_binding_record": true,
+    "world_LEFT_Ry_times_canonical_matrix_max_numeric_difference": 0.0,
+    "canonical_translation_preserved": true,
+    "original_robot_K_binding_equals_adapter": true,
+    "selected_goal_adapter_record_count": 1,
+    "regular_solver_profile": "REGULAR_ORIENTED_HELD_PLACEMENT_CURRENT_POSE_V9",
+    "actual_current_joint_seed": true,
+    "saved_FK_position_error_m": 0.0005544240120798349,
+    "saved_FK_rotation_Frobenius": 0.006740515650680358,
+    "regular_FK_gates": {
+      "position_m": 0.075,
+      "rotation_Frobenius": 0.014
+    },
+    "release_tick": 1734,
+    "same_ID_release_ACK_support_accepted_rays": 9,
+    "terminal_position_error_m": 0.0010608786683797581,
+    "terminal_common_upright_Frobenius": 0.006740497561810352,
+    "terminal_common_upright_tolerance": 0.014,
+    "old_fixed6D_goal_unchanged": false,
+    "legacy_V9_true_flag_limited_to_numerical_solver_supplied_target_and_gates": true,
+    "new_V14_goal_orbit_expansion_and_common_upright_strengthening_explicit": true,
+    "strict_native_mesh_body_up_authority": false
+  },
+  "workflow": {
+    "completed_four_exercises": [
+      "ArmCurl",
+      "DeadliftSet",
+      "GobletSquat",
+      "YogaSequence"
+    ],
+    "actual_committed_order": [
+      {
+        "event": "exercise_committed",
+        "name": "YogaSequence",
+        "native_seconds": 18.799999999999965
+      },
+      {
+        "event": "recovery_committed",
+        "name": "Rest",
+        "native_seconds": 23.29599999999995
+      },
+      {
+        "event": "exercise_committed",
+        "name": "DeadliftSet",
+        "native_seconds": 44.895999999999646
+      },
+      {
+        "event": "recovery_committed",
+        "name": "Rest",
+        "native_seconds": 49.39999999999955
+      },
+      {
+        "event": "exercise_committed",
+        "name": "ArmCurl",
+        "native_seconds": 72.09599999999935
+      },
+      {
+        "event": "recovery_committed",
+        "name": "Rest",
+        "native_seconds": 76.49599999999941
+      },
+      {
+        "event": "recovery_committed",
+        "name": "TowelWipe",
+        "native_seconds": 86.89599999999956
+      },
+      {
+        "event": "exercise_committed",
+        "name": "GobletSquat",
+        "native_seconds": 104.79999999999981
+      },
+      {
+        "event": "recovery_committed",
+        "name": "DrinkWater",
+        "native_seconds": 150.8000000000021
+      }
+    ],
+    "recovery_counts": {
+      "Rest": 3,
+      "DrinkWater": 1,
+      "TowelWipe": 1
+    },
+    "human_transports": [
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "barbell",
+        "source": "deadlift_station",
+        "target": "barbell_storage",
+        "tick": 1185,
+        "native_seconds": 118.49600000000001
+      },
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "kettlebell",
+        "source": "squat_station",
+        "target": "kettlebell_storage",
+        "tick": 1323,
+        "native_seconds": 132.2960000000005
+      },
+      {
+        "actor": "human",
+        "action": "SUPPLY_ITEM",
+        "object_id": "water_bottle",
+        "source": "bottle_home",
+        "target": "recovery_station",
+        "tick": 1432,
+        "native_seconds": 143.20000000000144
+      }
+    ],
+    "robot_transports": [
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "barbell",
+        "source": "barbell_storage",
+        "target": "deadlift_station",
+        "tick": 88,
+        "native_seconds": 8.800000000000002
+      },
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "dumbbell",
+        "source": "dumbbell_storage",
+        "target": "curl_station",
+        "tick": 250,
+        "native_seconds": 24.999999999999943
+      },
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "kettlebell",
+        "source": "kettlebell_storage",
+        "target": "squat_station",
+        "tick": 494,
+        "native_seconds": 49.39999999999955
+      },
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "hand_towel",
+        "source": "clean_towel_home",
+        "target": "recovery_station",
+        "tick": 742,
+        "native_seconds": 74.19999999999938
+      },
+      {
+        "action": "RETURN_ITEM",
+        "key": "dumbbell",
+        "source": "curl_station",
+        "target": "dumbbell_storage",
+        "tick": 883,
+        "native_seconds": 88.29599999999958
+      },
+      {
+        "action": "RETURN_ITEM",
+        "key": "hand_towel",
+        "source": "recovery_station",
+        "target": "used_towel_home",
+        "tick": 1225,
+        "native_seconds": 122.49600000000007
+      },
+      {
+        "action": "RETURN_ITEM",
+        "key": "water_bottle",
+        "source": "recovery_station",
+        "target": "bottle_home",
+        "tick": 1734,
+        "native_seconds": 173.400000000004
+      }
+    ],
+    "transport_counts": {
+      "human": 3,
+      "robot": 7
+    },
+    "native_grasp_ACK_count": 16,
+    "native_transport_release_ACK_count": 10,
+    "transport_release_summaries": [
+      {
+        "actor": "robot",
+        "object_id": "barbell",
+        "native_id": 372,
+        "zone": "deadlift_station",
+        "position_error_m": 8.09065816432132e-07,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "robot",
+        "object_id": "dumbbell",
+        "native_id": 373,
+        "zone": "curl_station",
+        "position_error_m": 0.003168171182982962,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "robot",
+        "object_id": "kettlebell",
+        "native_id": 376,
+        "zone": "squat_station",
+        "position_error_m": 0.0010855908233029748,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "robot",
+        "object_id": "hand_towel",
+        "native_id": 375,
+        "zone": "recovery_station",
+        "position_error_m": 3.373264826181981e-05,
+        "support": {
+          "accepted": 8,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "robot",
+        "object_id": "dumbbell",
+        "native_id": 373,
+        "zone": "dumbbell_storage",
+        "position_error_m": 0.0011488768562701436,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "human",
+        "object_id": "barbell",
+        "native_id": 372,
+        "zone": "barbell_storage",
+        "position_error_m": 0.0005608086341124045,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "robot",
+        "object_id": "hand_towel",
+        "native_id": 375,
+        "zone": "used_towel_home",
+        "position_error_m": 4.805480091749757e-07,
+        "support": {
+          "accepted": 7,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "human",
+        "object_id": "kettlebell",
+        "native_id": 376,
+        "zone": "kettlebell_storage",
+        "position_error_m": 0.000500388344903251,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "human",
+        "object_id": "water_bottle",
+        "native_id": 377,
+        "zone": "recovery_station",
+        "position_error_m": 0.0005556724934998254,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      },
+      {
+        "actor": "robot",
+        "object_id": "water_bottle",
+        "native_id": 377,
+        "zone": "bottle_home",
+        "position_error_m": 0.0010608786683797581,
+        "support": {
+          "accepted": 9,
+          "total": 9,
+          "verified": true
+        }
+      }
+    ],
+    "failed_transport_macro_count": 1,
+    "semantic_early_clear_attempt_count": 0,
+    "human_self_transport_allowed": true
+  },
+  "reused_root_transport_and_media_evidence": {
+    "PC_receipt": "install_logs/exercise_complete_v3/GPU2_reference011_PC_verification_v1.json",
+    "PC_status": "PC_CLOSED_ARCHIVE_CRC_ALL335_MANIFEST_SHA_PASS_MEDIA_PENDING",
+    "archive_SHA256": "a2850de52989586eff7e852011ecfbd9b8ffdab739aec562083249286a6d0eb4",
+    "archive_bytes": 106356509,
+    "payload_files": 335,
+    "CRC_and_all335SHA_not_repeated": true,
+    "decode_receipt": "artifacts/exgpu2ref1/analysis/full_video_CPU_decode_v1.json",
+    "whole_software_decode_exit": 0,
+    "decoded_frames": 1735,
+    "video_sha256": "14f6a063feb9ec643ce41b7a689e4ce51523648e6aec543093003a1768a44abe",
+    "video_decode_or_video_rehash_by_reviewer": false,
+    "viewer_visual_quality_and_public_input_review": "ROOT_SEPARATE_PENDING"
+  },
+  "preserved_metadata_limits": [
+    "Source snapshot runtime fields native_C2_qualification_pending/recording CAPTURED_NOT_YET_DECODED/source export source_580_postrun_rehash_performed false are historical scoped metadata. Separate new source-after580/owned-exit/whole-decode receipts provide their own explicit later evidence; originals unchanged.",
+    "Not optimal GT: controlled reference omits barbell RETURN from robot scripted choices to cover existing human fallback. Environment/model capabilities are not masked.",
+    "Actual work starts with YogaSequence despite saved private_policy label strength_then_yoga; committed raw order is recorded explicitly rather than inferred from label.",
+    "Sampled kinematics/support rays and semantic DrinkWater do not verify contact-force/liquid/biomechanical physics.",
+    "One house, one declared private human policy, one native reference seed. No Qwen call, training, heldout/generalization or comparative performance evidence."
+  ],
+  "model_calls": 0,
+  "training": false,
+  "independent_actions": {
+    "new_native": 0,
+    "GPU_or_EGL_query": 0,
+    "model_or_IK_execution": 0,
+    "source_peer_or_old_case_reaudit": 0,
+    "archive_CRC_or_all335_hash_verification": 0,
+    "video_decode": 0
+  },
+  "evidence": [
+    {
+      "path": "artifacts/exgpu2ref1/episode/result.json",
+      "sha256": "d1bcc8c322db6114b244133ac90f9f4154cad393b7e46d03c954281a315019db"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/terminal_current_state.json",
+      "sha256": "2c82f13132d32a123315d460a27f62d1a55e77658e4852bc1d8468a371f0af93"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/session_stop.json",
+      "sha256": "ee4e9d73b0427610a6d8799ca1c4921020242a480a58a533632d608a4cbffda2"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/private_workflow_audit.json",
+      "sha256": "6b302508e2ae80b06aea10b1cde28524302fa5bda461749b354900caaa58ea71"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/native_evidence_ack_readbacks.json",
+      "sha256": "b8c771c83d76c2e9f8bd240eda55f3107b9194119426b2512a1ce48a5f1bd4bf"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/actual_events.json",
+      "sha256": "982b8400cd60ed74f27426a7e9cbadfcc979c0da92088c0ff3e9007a656203ea"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/session_human_bar_home_C2_binding_v11.jsonl",
+      "sha256": "abe58ed13c79e1aa72406f5c0943e872929850167b41eb1ca7a2a1f8cbd01441"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/session_human_bar_release_v10_plan.jsonl",
+      "sha256": "f42ca4ab0dbc59a262eed22c374783bf2716fb4286df747c97d4b2dbb8aee14d"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/session_human_transport_fit.jsonl",
+      "sha256": "1989995a26f42d5e5d842651c82245f97966d36f904ff7a883b67176d7c05e70"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/robot_target_measurements.jsonl",
+      "sha256": "0180197630b838e0982de9510111ea03fb9b4e6bf8d8b2071c28a9db56f13e36"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/basket_return_actual_readbacks.jsonl",
+      "sha256": "d38d894236d132b056bddfaefa7f9b085d459c832cbd1d90e6900fc260740682"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/pregrasp_failure_acks_v13.jsonl",
+      "sha256": "5cd06d3c9b3f27f3a61ba709de7a0f3331dc2a6df4c19ce114d3c310fcee123c"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/water_upright_goal_binding_v14.jsonl",
+      "sha256": "7ed23a9126aa1643663aa3e2c859e4d5f706246b9adac6a45b8ce82b5b075312"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/water_upright_robot_goal_adapter_v14.jsonl",
+      "sha256": "0a90a8ccd3e21b1e58a21acb52599352ef05b660fef99d4be590292c646657c3"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/operator/reference_actual_owned_exit_v1.json",
+      "sha256": "c00666aa90433ef4fa0f5e179b8ea5da4eb994a97060a1b61a07a50695ae1957"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/operator/reference_source_after_SHA580_v1.json",
+      "sha256": "9517c0f07ca45b761ad6a328cbec00f6f86ecf69beb9eb0adc7cc2d9a0b7ff53"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/operator/actual_GPU2_native_renderer_initial_v1.json",
+      "sha256": "3c9bdd981664466191102e0596071624d7b91160ce8613321a7abe215976d18a"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/operator/actual_GPU2_native_renderer_initial_v1.xml",
+      "sha256": "4d3ee23eeda6f924072f7027b5526d07595a9aeb5e4e0dfb9d1aa356661202ea"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/analysis/full_video_CPU_decode_v1.json",
+      "sha256": "9642257153d6f8be9efc1330bf630432a08f3ae661e2b075b2e80d247c5112fc"
+    },
+    {
+      "path": "artifacts/exgpu2ref1/episode/recording_manifest.json",
+      "sha256": "2b2117b8981d62beb497683f33fb9fb05643e3640267f452fc3c6c7c271cd6cf"
+    }
+  ]
+}

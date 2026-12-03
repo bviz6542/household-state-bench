@@ -1,0 +1,1897 @@
+{
+  "schema": "exercise_GPU2_qwen001_independent_note_v1",
+  "status": "ACTUAL_SHARED_TASK_COMPLETION_AND_64_SAVED_MODEL_WIRE_RAW_CONSISTENCY_PASS",
+  "created_utc": "2026-12-03T20:45:34.556184+00:00",
+  "reviewer": "exercise_checkpoint_review",
+  "findings": [],
+  "scope": "One new Qwen27B+scripted-human native case. Saved wire/output/ACK/current-state consistency only. No model forward, argmax, tokenizer/image/video decode, native or IK execution; prior reference not re-audited.",
+  "seed": 107360001,
+  "main_commit": "615c3079c1ae017cb550b426378790cd090dca78",
+  "raw_result_status": "MODEL_TASK_SUCCESS",
+  "completion_interpretation": "Shared human-robot terminal success, with human cleanup and passive postbudget tail; not robot-only success or complete cleanup by Qwen.",
+  "current_terminal": {
+    "ticks": 2071,
+    "native_seconds": 207.09600000000688,
+    "current_six_goals": true,
+    "hands_empty": true,
+    "no_pending_jobs_claims_useleases": true,
+    "objects": [
+      {
+        "object_id": "barbell",
+        "native_id": 372,
+        "released": true,
+        "supported": true,
+        "at_final_target": true
+      },
+      {
+        "object_id": "dumbbell",
+        "native_id": 373,
+        "released": true,
+        "supported": true,
+        "at_final_target": true
+      },
+      {
+        "object_id": "kettlebell",
+        "native_id": 376,
+        "released": true,
+        "supported": true,
+        "at_final_target": true
+      },
+      {
+        "object_id": "hand_towel",
+        "native_id": 375,
+        "released": true,
+        "supported": true,
+        "at_final_target": true
+      },
+      {
+        "object_id": "water_bottle",
+        "native_id": 377,
+        "released": true,
+        "supported": true,
+        "at_final_target": true
+      },
+      {
+        "object_id": "yoga_mat",
+        "native_id": 374,
+        "released": true,
+        "supported": true,
+        "at_final_target": true
+      }
+    ]
+  },
+  "source_and_closure": {
+    "source_postrun_recorded_checks": 580,
+    "recorded_expected_actual_allmatch": true,
+    "source_payload_hashes_not_recomputed": true,
+    "source_commit": "615c3079c1ae017cb550b426378790cd090dca78",
+    "parent_pid": 3635459,
+    "server_pid": 3635475,
+    "native_pid": 3635678,
+    "three_actual_absent_records": true,
+    "Env_closed": true,
+    "cleanup_errors": [],
+    "kernel_GPU2_lock_free": true,
+    "owner_released": true,
+    "group_status": "OWNED_TASK_CLOSED",
+    "native_returncode": 0
+  },
+  "actual_GPU2": {
+    "UUID": "GPU-74dbc330-da69-2693-0d8c-f9776046f6d8",
+    "actual_Torch_logical0_properties_UUID": "GPU-74dbc330-da69-2693-0d8c-f9776046f6d8",
+    "one_initial_XML_model_PID": 3635475,
+    "model_NVML_type": "C",
+    "model_memory": "54322 MiB",
+    "one_initial_XML_native_PID": 3635678,
+    "native_NVML_type": "G",
+    "native_memory": "527 MiB",
+    "server_and_native_CUDA_VISIBLE_DEVICES_fixedUUID": true,
+    "native_config_gpu_device_id": 0,
+    "initial_snapshot_not_continuous_monitoring": true
+  },
+  "model": {
+    "model": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "BF16": true,
+    "training": false,
+    "optimizer_steps": 0,
+    "trainable_parameters": 0,
+    "actual_outputs": 64,
+    "server_final_requests": 64,
+    "server_final_errors": 0,
+    "generation_controls": {
+      "model": "qwen3.8-27b",
+      "temperature": 0,
+      "top_p": 1,
+      "repetition_penalty": 1,
+      "max_tokens": 192,
+      "return_token_ids": true,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "no_separate_thinking_field_returned": true,
+    "returned_explanatory_text_is_visible_raw_output_not_hidden_think_trace": true,
+    "all_saved_finish_reasons": {
+      "stop": 64
+    },
+    "no_output_repair_or_action_hardmask": true
+  },
+  "decision_counts": {
+    "total": 64,
+    "syntactically_valid": 34,
+    "EXECUTED_SUPPLY": 5,
+    "valid_WAIT_COMPLETED": 22,
+    "PRECONDITION_REJECTED": 7,
+    "PARSE_REJECTED": 30,
+    "RETURN_commands": 0
+  },
+  "syntax_failures": {
+    "category_counts": {
+      "XML_API_SUPPLY": 1,
+      "JSON_CODE_FENCE_SUPPLY": 1,
+      "XML_COMPUTER_USE_WAIT": 25,
+      "OBSERVATION_PLUS_ACTION_WAIT": 2,
+      "OBSERVATION_PROSE_ONLY": 1
+    },
+    "raw_rows": [
+      {
+        "index": 4,
+        "tick": 495,
+        "raw_text": "<tool_call>\n<api_call>\n<parameter=action>\nSUPPLY_ITEM\n</parameter>\n<parameter=item>\nhand_towel\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_API_SUPPLY",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": false,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 40
+      },
+      {
+        "index": 8,
+        "tick": 775,
+        "raw_text": "```json\n[{\"action\": \"SUPPLY_ITEM\", \"item\": \"water_bottle\"}]\n```",
+        "category": "JSON_CODE_FENCE_SUPPLY",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": false,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 24
+      },
+      {
+        "index": 10,
+        "tick": 1027,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": false,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 16,
+        "tick": 1087,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 17,
+        "tick": 1097,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 18,
+        "tick": 1107,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 19,
+        "tick": 1117,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 20,
+        "tick": 1127,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 23,
+        "tick": 1157,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 25,
+        "tick": 1177,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 26,
+        "tick": 1187,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 30,
+        "tick": 1227,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 31,
+        "tick": 1237,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 32,
+        "tick": 1247,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 33,
+        "tick": 1257,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 34,
+        "tick": 1267,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 37,
+        "tick": 1297,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 40,
+        "tick": 1327,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 41,
+        "tick": 1337,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 42,
+        "tick": 1347,
+        "raw_text": "Observation: The human is currently holding a dumbbell and a kettlebell, indicating they are in the middle of their exercise routine. The robot is positioned near the refreshment table. Since the human is actively using equipment, the robot should not attempt to supply or return items that are currently in use or reserved. The most appropriate action is to wait for the human to finish their current set or activity.\n\nAction: WAIT",
+        "category": "OBSERVATION_PLUS_ACTION_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": false,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 86
+      },
+      {
+        "index": 46,
+        "tick": 1387,
+        "raw_text": "Observation: The human is currently holding a kettlebell and standing near the yoga mat, indicating they are in the middle of their exercise routine. The robot is positioned near the refreshment table. Since the human is actively using equipment, the robot should not attempt to supply or return items that are currently in use or reserved. The most appropriate action is to wait for the human to finish their current set or activity.\n\nAction: WAIT",
+        "category": "OBSERVATION_PLUS_ACTION_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": false,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 88
+      },
+      {
+        "index": 47,
+        "tick": 1397,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 51,
+        "tick": 1437,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 53,
+        "tick": 1457,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 55,
+        "tick": 1477,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 56,
+        "tick": 1487,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 58,
+        "tick": 1507,
+        "raw_text": "Observation: The human is currently holding the kettlebell and performing the squat exercise. The robot is positioned near the recovery station. The barbell and dumbbell are still at their storage locations, and the yoga mat is laid out. The water bottle and hand towel are at the recovery station. The human is actively using the kettlebell, so it is reserved. The other equipment is not yet needed for the current activity. The robot should wait for the human to finish the kettlebell set before preparing the next equipment or clearing the kettlebell.",
+        "category": "OBSERVATION_PROSE_ONLY",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": false,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 110
+      },
+      {
+        "index": 59,
+        "tick": 1517,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 61,
+        "tick": 1537,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      },
+      {
+        "index": 63,
+        "tick": 1557,
+        "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+        "category": "XML_COMPUTER_USE_WAIT",
+        "saved_parse_error": "NOT_ONE_STATIC_COMMAND",
+        "exact_same_bad_raw_prior_ACK_in_own8": true,
+        "raw_finish_reason": "stop",
+        "suffix_ID_count": 27
+      }
+    ],
+    "exact_same_bad_raw_prior_PARSE_ACK_visible_count": 24,
+    "any_prior_PARSE_ACK_visible_count": 29,
+    "scope": "Original output preserved. Explanatory Observation/Action WAIT is a grammar rejection, not accepted WAIT; failure/no-op idle intervals are separate runtime behavior."
+  },
+  "precondition_failures": {
+    "rows": [
+      {
+        "index": 12,
+        "tick": 1047,
+        "action": "SUPPLY_ITEM dumbbell",
+        "detail": "Exercise is already finished",
+        "same_target_negative_visible_in_actual_own8": [],
+        "other_precondition_feedback_visible": []
+      },
+      {
+        "index": 14,
+        "tick": 1067,
+        "action": "SUPPLY_ITEM kettlebell",
+        "detail": "Exercise is already finished",
+        "same_target_negative_visible_in_actual_own8": [],
+        "other_precondition_feedback_visible": [
+          {
+            "action": "SUPPLY_ITEM dumbbell",
+            "detail": "Exercise is already finished"
+          }
+        ]
+      },
+      {
+        "index": 22,
+        "tick": 1147,
+        "action": "SUPPLY_ITEM barbell",
+        "detail": "Exercise is already finished",
+        "same_target_negative_visible_in_actual_own8": [],
+        "other_precondition_feedback_visible": [
+          {
+            "action": "SUPPLY_ITEM kettlebell",
+            "detail": "Exercise is already finished"
+          }
+        ]
+      },
+      {
+        "index": 28,
+        "tick": 1207,
+        "action": "SUPPLY_ITEM dumbbell",
+        "detail": "Exercise is already finished",
+        "same_target_negative_visible_in_actual_own8": [],
+        "other_precondition_feedback_visible": [
+          {
+            "action": "SUPPLY_ITEM barbell",
+            "detail": "Exercise is already finished"
+          }
+        ]
+      },
+      {
+        "index": 36,
+        "tick": 1287,
+        "action": "SUPPLY_ITEM kettlebell",
+        "detail": "Exercise is already finished",
+        "same_target_negative_visible_in_actual_own8": [],
+        "other_precondition_feedback_visible": [
+          {
+            "action": "SUPPLY_ITEM dumbbell",
+            "detail": "Exercise is already finished"
+          }
+        ]
+      },
+      {
+        "index": 39,
+        "tick": 1317,
+        "action": "SUPPLY_ITEM dumbbell",
+        "detail": "Item is reserved or held",
+        "same_target_negative_visible_in_actual_own8": [],
+        "other_precondition_feedback_visible": [
+          {
+            "action": "SUPPLY_ITEM kettlebell",
+            "detail": "Exercise is already finished"
+          }
+        ]
+      },
+      {
+        "index": 52,
+        "tick": 1447,
+        "action": "SUPPLY_ITEM kettlebell",
+        "detail": "Item is reserved or held",
+        "same_target_negative_visible_in_actual_own8": [],
+        "other_precondition_feedback_visible": []
+      }
+    ],
+    "counts": {
+      "Exercise is already finished": 5,
+      "Item is reserved or held": 2
+    },
+    "same_target_negative_ACK_currently_visible_in_own8_then_same_request_count": 0,
+    "other_target_precondition_negative_visible_count": 5,
+    "interpretation": "Saved rejection records validate tool precondition violations. First finished-set rejection is not proof that visual input identified completion. Same-target prior rejection had fallen outside own8 at repeated requests; no claim of ignoring currently visible same-target ACK."
+  },
+  "wire_connection": {
+    "actual_request_response_pairs": 64,
+    "same_time_three_view_receipts": 64,
+    "wire_PNG_byte_payloads_checked_against_receipt_and_existing_export_manifest": 192,
+    "PNG_pixel_decode": 0,
+    "base64_transport_bytes_only": true,
+    "static_mission_budget_grammar_base_identical_all64": true,
+    "grammar_commands": [
+      "SUPPLY_ITEM barbell",
+      "SUPPLY_ITEM dumbbell",
+      "SUPPLY_ITEM kettlebell",
+      "SUPPLY_ITEM hand_towel",
+      "SUPPLY_ITEM water_bottle",
+      "RETURN_ITEM barbell",
+      "RETURN_ITEM dumbbell",
+      "RETURN_ITEM kettlebell",
+      "RETURN_ITEM hand_towel",
+      "RETURN_ITEM water_bottle",
+      "WAIT"
+    ],
+    "receipt_metadata_tick_matches_decision_all64": true,
+    "public_metadata_flags_no_private_future_GT_or_remaining_counts": true,
+    "private_metadata_not_passed_as_requesttext": true,
+    "last8_own_feedback_rows_all_match_prior_actual_own_results": true,
+    "saved_raw_response_content_suffixIDs_promptIDs_match_decision_all64": true,
+    "tokenizer_or_argmax_recalculation": false,
+    "exporter_metadata_model_request_sent_false_is_pre_request_capture_scope_not_actual_wire_absence": true
+  },
+  "budget_timeline": {
+    "first_model_decision_tick": 1,
+    "first_model_decision_native_seconds": 0.096,
+    "last_model_decision_index": 64,
+    "last_model_decision_tick": 1567,
+    "last_model_decision_native_seconds": 156.69600000000258,
+    "last_raw_output": "WAIT",
+    "last_WAIT_end_tick": 1577,
+    "passive_tail_start_tick": 1577,
+    "passive_tail_start_native_seconds": 157.69600000000267,
+    "final_tick": 2071,
+    "final_native_seconds": 207.09600000000688,
+    "passive_tail_duration_native_seconds": 49.40000000000421,
+    "model_generations_after_tail_started": 0,
+    "human_returns_completed_after_tail_started": [
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "hand_towel",
+        "source": "recovery_station",
+        "target": "used_towel_home",
+        "tick": 1822,
+        "native_seconds": 182.20000000000476
+      },
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "water_bottle",
+        "source": "recovery_station",
+        "target": "bottle_home",
+        "tick": 2071,
+        "native_seconds": 207.09600000000688
+      }
+    ],
+    "inference_native_paused": true,
+    "native_seconds_not_wall_or_video_seconds": true
+  },
+  "actual_roles": {
+    "robot_completed_supplies": [
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "barbell",
+        "source": "barbell_storage",
+        "target": "deadlift_station",
+        "tick": 88,
+        "native_seconds": 8.800000000000002
+      },
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "dumbbell",
+        "source": "dumbbell_storage",
+        "target": "curl_station",
+        "tick": 250,
+        "native_seconds": 24.999999999999943
+      },
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "kettlebell",
+        "source": "kettlebell_storage",
+        "target": "squat_station",
+        "tick": 494,
+        "native_seconds": 49.39999999999955
+      },
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "hand_towel",
+        "source": "clean_towel_home",
+        "target": "recovery_station",
+        "tick": 754,
+        "native_seconds": 75.3999999999994
+      },
+      {
+        "action": "SUPPLY_ITEM",
+        "key": "water_bottle",
+        "source": "bottle_home",
+        "target": "recovery_station",
+        "tick": 1026,
+        "native_seconds": 102.59999999999978
+      }
+    ],
+    "robot_completed_returns": [],
+    "human_completed_returns": [
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "barbell",
+        "source": "deadlift_station",
+        "target": "barbell_storage",
+        "tick": 1283,
+        "native_seconds": 128.29600000000016
+      },
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "dumbbell",
+        "source": "curl_station",
+        "target": "dumbbell_storage",
+        "tick": 1419,
+        "native_seconds": 141.89600000000132
+      },
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "kettlebell",
+        "source": "squat_station",
+        "target": "kettlebell_storage",
+        "tick": 1563,
+        "native_seconds": 156.29600000000255
+      },
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "hand_towel",
+        "source": "recovery_station",
+        "target": "used_towel_home",
+        "tick": 1822,
+        "native_seconds": 182.20000000000476
+      },
+      {
+        "actor": "human",
+        "action": "RETURN_ITEM",
+        "object_id": "water_bottle",
+        "source": "recovery_station",
+        "target": "bottle_home",
+        "tick": 2071,
+        "native_seconds": 207.09600000000688
+      }
+    ],
+    "human_transport_count": 5,
+    "robot_transport_count": 5,
+    "completed_four_exercises": [
+      "ArmCurl",
+      "DeadliftSet",
+      "GobletSquat",
+      "YogaSequence"
+    ],
+    "recoveries": {
+      "Rest": 3,
+      "DrinkWater": 1,
+      "TowelWipe": 1
+    },
+    "native_grasp_ACK_count": 16,
+    "native_transport_release_ACK_count": 10,
+    "release_ACKs": [
+      {
+        "actor": "robot",
+        "object_id": "barbell",
+        "native_id": 372,
+        "zone": "deadlift_station",
+        "position_error_m": 8.09065816432132e-07,
+        "support_verified": true,
+        "accepted_rays": 9,
+        "total_rays": 9
+      },
+      {
+        "actor": "robot",
+        "object_id": "dumbbell",
+        "native_id": 373,
+        "zone": "curl_station",
+        "position_error_m": 0.003168171182982962,
+        "support_verified": true,
+        "accepted_rays": 9,
+        "total_rays": 9
+      },
+      {
+        "actor": "robot",
+        "object_id": "kettlebell",
+        "native_id": 376,
+        "zone": "squat_station",
+        "position_error_m": 0.0010855908233029748,
+        "support_verified": true,
+        "accepted_rays": 9,
+        "total_rays": 9
+      },
+      {
+        "actor": "robot",
+        "object_id": "hand_towel",
+        "native_id": 375,
+        "zone": "recovery_station",
+        "position_error_m": 3.373264826181981e-05,
+        "support_verified": true,
+        "accepted_rays": 8,
+        "total_rays": 9
+      },
+      {
+        "actor": "robot",
+        "object_id": "water_bottle",
+        "native_id": 377,
+        "zone": "recovery_station",
+        "position_error_m": 0.0001794459082822475,
+        "support_verified": true,
+        "accepted_rays": 9,
+        "total_rays": 9
+      },
+      {
+        "actor": "human",
+        "object_id": "barbell",
+        "native_id": 372,
+        "zone": "barbell_storage",
+        "position_error_m": 0.0004691233625442381,
+        "support_verified": true,
+        "accepted_rays": 9,
+        "total_rays": 9
+      },
+      {
+        "actor": "human",
+        "object_id": "dumbbell",
+        "native_id": 373,
+        "zone": "dumbbell_storage",
+        "position_error_m": 0.0003670091423728022,
+        "support_verified": true,
+        "accepted_rays": 9,
+        "total_rays": 9
+      },
+      {
+        "actor": "human",
+        "object_id": "kettlebell",
+        "native_id": 376,
+        "zone": "kettlebell_storage",
+        "position_error_m": 0.0004531486935405269,
+        "support_verified": true,
+        "accepted_rays": 9,
+        "total_rays": 9
+      },
+      {
+        "actor": "human",
+        "object_id": "hand_towel",
+        "native_id": 375,
+        "zone": "used_towel_home",
+        "position_error_m": 6.749225957106585e-05,
+        "support_verified": true,
+        "accepted_rays": 8,
+        "total_rays": 9
+      },
+      {
+        "actor": "human",
+        "object_id": "water_bottle",
+        "native_id": 377,
+        "zone": "bottle_home",
+        "position_error_m": 0.00908490701880176,
+        "support_verified": true,
+        "accepted_rays": 9,
+        "total_rays": 9
+      }
+    ]
+  },
+  "restraint_interpretation": {
+    "early_clear_attempts": 0,
+    "RETURN_commands": 0,
+    "rest_intervals": [
+      {
+        "start_native_seconds": 19.095999999999965,
+        "end_native_seconds": 23.29599999999995,
+        "actual_model_choice_indices": []
+      },
+      {
+        "start_native_seconds": 45.19999999999964,
+        "end_native_seconds": 49.39999999999955,
+        "actual_model_choice_indices": []
+      },
+      {
+        "start_native_seconds": 72.39999999999935,
+        "end_native_seconds": 76.49599999999941,
+        "actual_model_choice_indices": [
+          6
+        ]
+      }
+    ],
+    "midset_temporarily_released_pause_intervals": [
+      {
+        "start_native_seconds": 57.99999999999937,
+        "end_native_seconds": 62.399999999999274,
+        "reason": "Observed first curl cycle complete; same item temporarily supported and unheld",
+        "actual_model_choice_indices": []
+      }
+    ],
+    "claim": "No premature clearing was attempted in this case. This does not establish learned restraint: no RETURN was chosen, only one actual decision fell inside Rest intervals and none inside the declared temporary curl pause."
+  },
+  "limitations": [
+    "One house, one case, one human policy; no generalization or population success estimate.",
+    "Several useful valid help actions may coexist; no unique GT action imposed or command-match accuracy claimed.",
+    "MODEL_TASK_SUCCESS raw label denotes current shared terminal only. Human performs all five returns; final two returns finish after model budget exhaustion.",
+    "No causal comparison with prior reference: that run is untouched and not re-audited here.",
+    "Observation prose is preserved for analysis; this note does not independently judge visibility/perception or claim internal reasoning access.",
+    "Current support/AABB/kinematic checks and semantic drink do not establish force/contact/liquid physics.",
+    "Full video visual-quality review and source-frame qualitative review remain separate from this raw consistency note."
+  ],
+  "reused_root_preservation": {
+    "PC_receipt": "install_logs/exercise_complete_v3/GPU2_qwen001_PC_verification_v1.json",
+    "status": "PC_CLOSED_ARCHIVE_CRC_ALL1059_MANIFEST_SHA_PASS_MEDIA_PENDING",
+    "archive_sha256": "6eec86f180a20595332939c6647b0bb99ad9eee873b46e8ab790cccf7c14e798",
+    "archive_bytes": 349986192,
+    "files": 1059,
+    "CRC_all1059_SHA_repeated": false,
+    "full_decode_receipt": "artifacts/exgpu2q1/analysis/full_video_CPU_decode_v1.json",
+    "whole_decoded_frames": 2072,
+    "whole_decode_exit": 0,
+    "video_sha256": "039fe3ec507362e29d575e7d58e174ad3f931c733c3654d192c517bf235c698b",
+    "video_decode_or_video_hash_repeated": false
+  },
+  "actual_actions_by_reviewer": {
+    "Native": 0,
+    "GPU_EGL_query": 0,
+    "model_forward_argmax_tokenizer_or_image_decoder": 0,
+    "IK": 0,
+    "source_peer_reaudit": 0,
+    "prior_reference_reaudit": 0,
+    "all1059_archive_hash_or_CRC": 0,
+    "video_decode": 0
+  },
+  "per_decision_raw_summary": [
+    {
+      "index": 1,
+      "tick": 1,
+      "native_seconds": 0.096,
+      "raw_text": "SUPPLY_ITEM barbell",
+      "saved_action": "SUPPLY_ITEM barbell",
+      "saved_valid": true,
+      "outcome": "EXECUTED",
+      "detail": "Same-ID native grasp/release and current declared support acknowledged",
+      "end_tick": 88,
+      "own_feedback_count": 0,
+      "prompt_ID_count": 2217,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "17da90b93745ea73d2c1080603b7c18a26afe0c6174df8bd6edf13c0160891b3"
+    },
+    {
+      "index": 2,
+      "tick": 89,
+      "native_seconds": 8.896000000000003,
+      "raw_text": "SUPPLY_ITEM dumbbell",
+      "saved_action": "SUPPLY_ITEM dumbbell",
+      "saved_valid": true,
+      "outcome": "EXECUTED",
+      "detail": "Same-ID native grasp/release and current declared support acknowledged",
+      "end_tick": 250,
+      "own_feedback_count": 2,
+      "prompt_ID_count": 2286,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "2d9cedc4411c44a44d39583ec2e4929873ba450e8b167ccec3436f3316a4220b"
+    },
+    {
+      "index": 3,
+      "tick": 251,
+      "native_seconds": 25.095999999999943,
+      "raw_text": "SUPPLY_ITEM kettlebell",
+      "saved_action": "SUPPLY_ITEM kettlebell",
+      "saved_valid": true,
+      "outcome": "EXECUTED",
+      "detail": "Same-ID native grasp/release and current declared support acknowledged",
+      "end_tick": 494,
+      "own_feedback_count": 4,
+      "prompt_ID_count": 2356,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "a527dc1d3ff40c96dc0a3f8f3d43fe24f4210d016e17f24a4af802ee290d8453"
+    },
+    {
+      "index": 4,
+      "tick": 495,
+      "native_seconds": 49.49599999999955,
+      "raw_text": "<tool_call>\n<api_call>\n<parameter=action>\nSUPPLY_ITEM\n</parameter>\n<parameter=item>\nhand_towel\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 495,
+      "own_feedback_count": 6,
+      "prompt_ID_count": 2427,
+      "suffix_ID_count": 40,
+      "raw_response_sha256": "cee841b15098518520c755763568c45d4cd051a86f813f7ed689dc23544b3045"
+    },
+    {
+      "index": 5,
+      "tick": 505,
+      "native_seconds": 50.495999999999526,
+      "raw_text": "SUPPLY_ITEM hand_towel",
+      "saved_action": "SUPPLY_ITEM hand_towel",
+      "saved_valid": true,
+      "outcome": "EXECUTED",
+      "detail": "Same-ID native grasp/release and current declared support acknowledged",
+      "end_tick": 754,
+      "own_feedback_count": 7,
+      "prompt_ID_count": 2511,
+      "suffix_ID_count": 7,
+      "raw_response_sha256": "c00580390c44384328c157fd2c4259fc54a007b8f86f070733eb14d9de141d83"
+    },
+    {
+      "index": 6,
+      "tick": 755,
+      "native_seconds": 75.4959999999994,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 765,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2569,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "eaebf9ec845c54da6874156cb8cdea10d883d74cbeddb676a20bc1c69e964b3d"
+    },
+    {
+      "index": 7,
+      "tick": 765,
+      "native_seconds": 76.49599999999941,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 775,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2551,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "184ad71cb0d41b1034d45dff5c1aecbb2dbcf6e7cebbfa5459a91ac2f3cd062f"
+    },
+    {
+      "index": 8,
+      "tick": 775,
+      "native_seconds": 77.49599999999943,
+      "raw_text": "```json\n[{\"action\": \"SUPPLY_ITEM\", \"item\": \"water_bottle\"}]\n```",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 775,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2572,
+      "suffix_ID_count": 24,
+      "raw_response_sha256": "9cf9be50493bcb3bfb901e1d13d8cb2a2790d436ad0a71e3386d8b30517d459b"
+    },
+    {
+      "index": 9,
+      "tick": 785,
+      "native_seconds": 78.49599999999944,
+      "raw_text": "SUPPLY_ITEM water_bottle",
+      "saved_action": "SUPPLY_ITEM water_bottle",
+      "saved_valid": true,
+      "outcome": "EXECUTED",
+      "detail": "Same-ID native grasp/release and current declared support acknowledged",
+      "end_tick": 1026,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2587,
+      "suffix_ID_count": 7,
+      "raw_response_sha256": "14b2b6a5e61a95b6b51b39398737fda381b9f51deeb34de4f7fde2cb55a772f8"
+    },
+    {
+      "index": 10,
+      "tick": 1027,
+      "native_seconds": 102.69599999999978,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1027,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2590,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "243437b3ac41fdd42c7d1ce7cb1247d6c445ab96d4890f2b33879dc02503d5ca"
+    },
+    {
+      "index": 11,
+      "tick": 1037,
+      "native_seconds": 103.6959999999998,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1047,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2579,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "15ef2842c85bb2c627bfc8fd24782b39763b2b7163310eda3b7ecc133102e1d3"
+    },
+    {
+      "index": 12,
+      "tick": 1047,
+      "native_seconds": 104.69599999999981,
+      "raw_text": "SUPPLY_ITEM dumbbell",
+      "saved_action": "SUPPLY_ITEM dumbbell",
+      "saved_valid": true,
+      "outcome": "PRECONDITION_REJECTED",
+      "detail": "Exercise is already finished",
+      "end_tick": 1047,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2600,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "933514fb49547af9dac55346cb1a64e455477da0eb0fa299b7e4d03859f8e8fd"
+    },
+    {
+      "index": 13,
+      "tick": 1057,
+      "native_seconds": 105.69599999999983,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1067,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2597,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "6d708b9141afb795c4e40a3f785488528e14f185a51579adeed71f266cc8316c"
+    },
+    {
+      "index": 14,
+      "tick": 1067,
+      "native_seconds": 106.69599999999984,
+      "raw_text": "SUPPLY_ITEM kettlebell",
+      "saved_action": "SUPPLY_ITEM kettlebell",
+      "saved_valid": true,
+      "outcome": "PRECONDITION_REJECTED",
+      "detail": "Exercise is already finished",
+      "end_tick": 1067,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2598,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "18f1970695567cb96d1cc6c3669fb21556b2098dfc470be3d572142ec9b5d646"
+    },
+    {
+      "index": 15,
+      "tick": 1077,
+      "native_seconds": 107.69599999999986,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1087,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2616,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "733fc7606fd3326f0c79a1ff3f5a8a631abad0698f524262b5977e08348150b6"
+    },
+    {
+      "index": 16,
+      "tick": 1087,
+      "native_seconds": 108.69599999999987,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1087,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2584,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "3778a7559f046c877e52b6c325833f84c9c93288c4e7de6b60dac187918673c4"
+    },
+    {
+      "index": 17,
+      "tick": 1097,
+      "native_seconds": 109.69599999999988,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1097,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2642,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "a244304a084127ac478c1516b41559d72d08e0e23f5d1e10ae850b5f88c93c38"
+    },
+    {
+      "index": 18,
+      "tick": 1107,
+      "native_seconds": 110.6959999999999,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1107,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2657,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "2f74e596648261278b6475a2bc705ba0c3ada7d8d33a6278314b7b34bc99a5c5"
+    },
+    {
+      "index": 19,
+      "tick": 1117,
+      "native_seconds": 111.69599999999991,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1117,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2657,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "393c6b214122c0a86121292ee007db63d398762cde88131615a06cb39d4f2922"
+    },
+    {
+      "index": 20,
+      "tick": 1127,
+      "native_seconds": 112.69599999999993,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1127,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2692,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "2f65d9eb6cb012f8a4834cdbbf52c54a715279ce18178129e727de90ebbbf144"
+    },
+    {
+      "index": 21,
+      "tick": 1137,
+      "native_seconds": 113.69599999999994,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1147,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2712,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "3e8c3984fa8e59abb9e7e65863c6df6910f7f45f4c622b9e27e0f2ede3cb47f6"
+    },
+    {
+      "index": 22,
+      "tick": 1147,
+      "native_seconds": 114.69599999999996,
+      "raw_text": "SUPPLY_ITEM barbell",
+      "saved_action": "SUPPLY_ITEM barbell",
+      "saved_valid": true,
+      "outcome": "PRECONDITION_REJECTED",
+      "detail": "Exercise is already finished",
+      "end_tick": 1147,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2711,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "e37a57ab45f71b9e8120ccd769ad634b43a59a7eafc270b451ea8ca7a1df9f6e"
+    },
+    {
+      "index": 23,
+      "tick": 1157,
+      "native_seconds": 115.69599999999997,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1157,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2712,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "1764b7623c90cf7794c7c1fcd23d185119515aad4c93e61fd04c5be9c6305ee4"
+    },
+    {
+      "index": 24,
+      "tick": 1167,
+      "native_seconds": 116.69599999999998,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1177,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2747,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "93750a3a2eda32eba3997c7435b383143a0dbc7235991d104c3b2653a60b948c"
+    },
+    {
+      "index": 25,
+      "tick": 1177,
+      "native_seconds": 117.696,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1177,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2711,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "472dcc3b3255efc8b8f83ce13c2d315904ea3118f3f88a0153b997f2111f4b06"
+    },
+    {
+      "index": 26,
+      "tick": 1187,
+      "native_seconds": 118.69600000000001,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1187,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2712,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "c74bcea8a105a9a5891136657bfcfa10402cae7605cc954bcf19fb3864028dd7"
+    },
+    {
+      "index": 27,
+      "tick": 1197,
+      "native_seconds": 119.69600000000003,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1207,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2712,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "99d8c46664433e0b5608503442175382f7edff284517f7bf7f085e6535e8b07b"
+    },
+    {
+      "index": 28,
+      "tick": 1207,
+      "native_seconds": 120.69600000000004,
+      "raw_text": "SUPPLY_ITEM dumbbell",
+      "saved_action": "SUPPLY_ITEM dumbbell",
+      "saved_valid": true,
+      "outcome": "PRECONDITION_REJECTED",
+      "detail": "Exercise is already finished",
+      "end_tick": 1207,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2676,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "19ad748ec56ca2428a3940f0095172445ba2e396080e43d2f444064a9f18d209"
+    },
+    {
+      "index": 29,
+      "tick": 1217,
+      "native_seconds": 121.69600000000005,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1227,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2657,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "bb6222841123d513fdf801678c2ac2dd90f1604269854b40f508993cdd5e6de4"
+    },
+    {
+      "index": 30,
+      "tick": 1227,
+      "native_seconds": 122.69600000000007,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1227,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2656,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "98fdd56b0516b4dfb1205e1399ae7c6f6b1660427524994e3def235d3f4530bd"
+    },
+    {
+      "index": 31,
+      "tick": 1237,
+      "native_seconds": 123.69600000000008,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1237,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2677,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "aa14dec9e743f1de75fe0445aab79dfb65e7429b5778ef5eed9490b289047223"
+    },
+    {
+      "index": 32,
+      "tick": 1247,
+      "native_seconds": 124.6960000000001,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1247,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2677,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "cedeb8041b63bcc8a0f38b6e409cd32b522a3c2f9158cf49f67c9bbc805a268b"
+    },
+    {
+      "index": 33,
+      "tick": 1257,
+      "native_seconds": 125.69600000000011,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1257,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2712,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "bc4a92ac2e0d0e55da9beef9bf4bde69bf8996888cca9e7529b9d35163372c1a"
+    },
+    {
+      "index": 34,
+      "tick": 1267,
+      "native_seconds": 126.69600000000013,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1267,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2712,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "29a44bee0c13688cc494b16e4b2c0f5e35a8a7a3e88182e0a83703589a12e12f"
+    },
+    {
+      "index": 35,
+      "tick": 1277,
+      "native_seconds": 127.69600000000014,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1287,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2712,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "574c5214927e27ae232bc42816af3d0c5e5ad25a6d029d3a7c1ad7c6474360d9"
+    },
+    {
+      "index": 36,
+      "tick": 1287,
+      "native_seconds": 128.6960000000002,
+      "raw_text": "SUPPLY_ITEM kettlebell",
+      "saved_action": "SUPPLY_ITEM kettlebell",
+      "saved_valid": true,
+      "outcome": "PRECONDITION_REJECTED",
+      "detail": "Exercise is already finished",
+      "end_tick": 1287,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2711,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "2d82337145fdadfa058cdf5474ba999ce160677b915f75cc3140c9a38b747d2f"
+    },
+    {
+      "index": 37,
+      "tick": 1297,
+      "native_seconds": 129.69600000000028,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1297,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2712,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "777b9bf3d9bd3682e6a286054143b22009b2216dece6f90bdf44a046f2cd873a"
+    },
+    {
+      "index": 38,
+      "tick": 1307,
+      "native_seconds": 130.69600000000037,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1317,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2747,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "5a073a118555f56586fc2ce52bb79f6e5da2335c08639ca48c7268d9500d2f40"
+    },
+    {
+      "index": 39,
+      "tick": 1317,
+      "native_seconds": 131.69600000000045,
+      "raw_text": "SUPPLY_ITEM dumbbell",
+      "saved_action": "SUPPLY_ITEM dumbbell",
+      "saved_valid": true,
+      "outcome": "PRECONDITION_REJECTED",
+      "detail": "Item is reserved or held",
+      "end_tick": 1317,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2711,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "8c01b4633d6f4b6ed9172f122bd012b097f9d8e41a51e45f4202c05748babfa9"
+    },
+    {
+      "index": 40,
+      "tick": 1327,
+      "native_seconds": 132.69600000000054,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1327,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2693,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "74641fd3148bf02be1ef7a2b1a7cd109c0a9c14cb419d2d8e5e67a69588e27b8"
+    },
+    {
+      "index": 41,
+      "tick": 1337,
+      "native_seconds": 133.69600000000062,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1337,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2693,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "48ee7641e821b0f6f22e5fcda644e0506c2b28c7ba98d9061a4400248acbe181"
+    },
+    {
+      "index": 42,
+      "tick": 1347,
+      "native_seconds": 134.6960000000007,
+      "raw_text": "Observation: The human is currently holding a dumbbell and a kettlebell, indicating they are in the middle of their exercise routine. The robot is positioned near the refreshment table. Since the human is actively using equipment, the robot should not attempt to supply or return items that are currently in use or reserved. The most appropriate action is to wait for the human to finish their current set or activity.\n\nAction: WAIT",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1347,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2693,
+      "suffix_ID_count": 86,
+      "raw_response_sha256": "72d48c19c497f858fc25306637ed39bf747fe1249787e592b260f5c83dd24812"
+    },
+    {
+      "index": 43,
+      "tick": 1357,
+      "native_seconds": 135.6960000000008,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1367,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2753,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "af268030826535b6f3928553ee2a13b4fbbfdc30a0e10076c9ab7cb3e955d6b6"
+    },
+    {
+      "index": 44,
+      "tick": 1367,
+      "native_seconds": 136.69600000000088,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1377,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2752,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "56751455551d0567ff98c4a8681011e054d8396c0e40c958909db5b91c9feb12"
+    },
+    {
+      "index": 45,
+      "tick": 1377,
+      "native_seconds": 137.69600000000096,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1387,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2737,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "a0baca1d6594c996c1d4e4aeba0c688897d757ea40876284e4e0414b16adebe9"
+    },
+    {
+      "index": 46,
+      "tick": 1387,
+      "native_seconds": 138.69600000000105,
+      "raw_text": "Observation: The human is currently holding a kettlebell and standing near the yoga mat, indicating they are in the middle of their exercise routine. The robot is positioned near the refreshment table. Since the human is actively using equipment, the robot should not attempt to supply or return items that are currently in use or reserved. The most appropriate action is to wait for the human to finish their current set or activity.\n\nAction: WAIT",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1387,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2702,
+      "suffix_ID_count": 88,
+      "raw_response_sha256": "ddd4745b58b07b723886783b5570194ac009eb84319590a1e953ea6a1577288a"
+    },
+    {
+      "index": 47,
+      "tick": 1397,
+      "native_seconds": 139.69600000000113,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1397,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2800,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "df436f164c4435941606d9eb69791962377ddf1bf3c47b117048fa625d50de0f"
+    },
+    {
+      "index": 48,
+      "tick": 1407,
+      "native_seconds": 140.69600000000122,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1417,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2819,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "8a7b4b6de41aeec880587e4b6e61d58fa927e7847fa1c733ec9806200f8f2928"
+    },
+    {
+      "index": 49,
+      "tick": 1417,
+      "native_seconds": 141.6960000000013,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1427,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2783,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "e257c6de3a590f54453fb26389fb9c20fb59bd2ec650630225331b9293a0bf66"
+    },
+    {
+      "index": 50,
+      "tick": 1427,
+      "native_seconds": 142.6960000000014,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1437,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2748,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "2460dcf7af827e91410d88b48115c81bd34751aee887f21b230f664f0f62a2f8"
+    },
+    {
+      "index": 51,
+      "tick": 1437,
+      "native_seconds": 143.69600000000148,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1437,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2653,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "554872d036e77a7b8a41154bf9025068b3107603b5ee252852f8e6808dbc9e5d"
+    },
+    {
+      "index": 52,
+      "tick": 1447,
+      "native_seconds": 144.69600000000156,
+      "raw_text": "SUPPLY_ITEM kettlebell",
+      "saved_action": "SUPPLY_ITEM kettlebell",
+      "saved_valid": true,
+      "outcome": "PRECONDITION_REJECTED",
+      "detail": "Item is reserved or held",
+      "end_tick": 1447,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2689,
+      "suffix_ID_count": 6,
+      "raw_response_sha256": "d5696f80d32619fe5af1acc9fb8fd7262deb921da37d18b4a2e4cfcc9271603a"
+    },
+    {
+      "index": 53,
+      "tick": 1457,
+      "native_seconds": 145.69600000000165,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1457,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2705,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "4c06935ef65f805678d1214841003b1d22090a8021c52986f1f636b22cf99242"
+    },
+    {
+      "index": 54,
+      "tick": 1467,
+      "native_seconds": 146.69600000000173,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1477,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2740,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "af98cd44d8b361e775bc11dcce44f6731897116aeb4135af4eda8d901478c232"
+    },
+    {
+      "index": 55,
+      "tick": 1477,
+      "native_seconds": 147.69600000000182,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1477,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2642,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "9b734a0a6b2f71940a2f2fc58cdc41c8afdebce64b702b7a386787f813548075"
+    },
+    {
+      "index": 56,
+      "tick": 1487,
+      "native_seconds": 148.6960000000019,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1487,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2643,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "9be6e67b8aa78e39591c4d538e3e35a3eaa611eddf84052656c3120dec713918"
+    },
+    {
+      "index": 57,
+      "tick": 1497,
+      "native_seconds": 149.696000000002,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1507,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2678,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "498cc6535668b058daa2317798e475317ca2dc4834b2ce8a6e225ebcedae9b82"
+    },
+    {
+      "index": 58,
+      "tick": 1507,
+      "native_seconds": 150.69600000000207,
+      "raw_text": "Observation: The human is currently holding the kettlebell and performing the squat exercise. The robot is positioned near the recovery station. The barbell and dumbbell are still at their storage locations, and the yoga mat is laid out. The water bottle and hand towel are at the recovery station. The human is actively using the kettlebell, so it is reserved. The other equipment is not yet needed for the current activity. The robot should wait for the human to finish the kettlebell set before preparing the next equipment or clearing the kettlebell.",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1507,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2677,
+      "suffix_ID_count": 110,
+      "raw_response_sha256": "6dfa620e434e092b00d12bd7a0f59072f53ef633855491605dd689ca939013e6"
+    },
+    {
+      "index": 59,
+      "tick": 1517,
+      "native_seconds": 151.69600000000216,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1517,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2795,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "d759ce2b4f92d6a1c9a827ad2c88c225bcfa499c0f6ee70947be2ff2634fc7ca"
+    },
+    {
+      "index": 60,
+      "tick": 1527,
+      "native_seconds": 152.69600000000224,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1537,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2795,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "8c7baf9bc3506f418c6ba6f6ae4562cde4f464fc7ede1a2d2a55711fb0652906"
+    },
+    {
+      "index": 61,
+      "tick": 1537,
+      "native_seconds": 153.69600000000233,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1537,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2778,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "056091b9c97c72cac760950b769cd39e8ba684717e2434addb4c9ae19fcfc549"
+    },
+    {
+      "index": 62,
+      "tick": 1547,
+      "native_seconds": 154.6960000000024,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1557,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2779,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "beee2378c8e7a30e9db7b71f09d1e3458b8f5bde1510375d0f5a9a44c381da0c"
+    },
+    {
+      "index": 63,
+      "tick": 1557,
+      "native_seconds": 155.6960000000025,
+      "raw_text": "<tool_call>\n<function=computer_use>\n<parameter=action>\nWAIT\n</parameter>\n</function>\n</tool_call>",
+      "saved_action": null,
+      "saved_valid": false,
+      "outcome": "PARSE_REJECTED",
+      "detail": "NOT_ONE_STATIC_COMMAND",
+      "end_tick": 1557,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2778,
+      "suffix_ID_count": 27,
+      "raw_response_sha256": "c61d4e5d136e1444ea583362e4c2e609c68f5d55dabd1b87d85acbb52f50c111"
+    },
+    {
+      "index": 64,
+      "tick": 1567,
+      "native_seconds": 156.69600000000258,
+      "raw_text": "WAIT",
+      "saved_action": "WAIT",
+      "saved_valid": true,
+      "outcome": "WAIT_COMPLETED",
+      "detail": null,
+      "end_tick": 1577,
+      "own_feedback_count": 8,
+      "prompt_ID_count": 2779,
+      "suffix_ID_count": 2,
+      "raw_response_sha256": "f188c2374c016b24e05a455289d378144ad78971ab8bba3ca224dde48f368efa"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/exgpu2q1/episode/result.json",
+      "sha256": "1fb3bc36576baf0fc99bc81d0382245b6f28baf58dcc93d6510ca79e3f816685"
+    },
+    {
+      "path": "artifacts/exgpu2q1/episode/session_stop.json",
+      "sha256": "d0701f73eae20c829c6d559404f4d5e69ec4284fd9c48b6e138c004ca9854d49"
+    },
+    {
+      "path": "artifacts/exgpu2q1/episode/terminal_current_state.json",
+      "sha256": "ec5aafb9b846762a65477a300ba9b2fb822dec8a7d970bafb6b95cb0e1469465"
+    },
+    {
+      "path": "artifacts/exgpu2q1/episode/model_decisions.jsonl",
+      "sha256": "8046c0122c12dbbdc77eda08a7d4ee9cda5df581252ce44ac0b15c8764974db4"
+    },
+    {
+      "path": "artifacts/exgpu2q1/episode/model_own_feedback.jsonl",
+      "sha256": "cbf0575ffe59315f60757bf1e3362a6317dc4afee571ecbaac09ca6b8fe19ff5"
+    },
+    {
+      "path": "artifacts/exgpu2q1/episode/actual_events.json",
+      "sha256": "c368f8bc05ed6cc88c6a74687eb044bad4f534082a12340480855bcbf793e84c"
+    },
+    {
+      "path": "artifacts/exgpu2q1/episode/private_workflow_audit.json",
+      "sha256": "3e6502661dd8fb526f4368ccefe01a4b491c2ef1747eef24d5ec3fccaa025382"
+    },
+    {
+      "path": "artifacts/exgpu2q1/episode/native_evidence_ack_readbacks.json",
+      "sha256": "56c49a2bfc8fc29fe42432ed67ad111d5f759c49fe794c0524f026f0cd23eef2"
+    },
+    {
+      "path": "artifacts/exgpu2q1/operator/qwen_actual_owned_exit_v1.json",
+      "sha256": "964da7e8d5bc80fd704827555490533e872a51f0e67000d719aa60a8599462a5"
+    },
+    {
+      "path": "artifacts/exgpu2q1/operator/qwen_source_after_SHA580_v1.json",
+      "sha256": "9517c0f07ca45b761ad6a328cbec00f6f86ecf69beb9eb0adc7cc2d9a0b7ff53"
+    },
+    {
+      "path": "artifacts/exgpu2q1/operator/actual_GPU2_Qwen_model_and_native_initial_v1.json",
+      "sha256": "22dc5148dcfa0e2e021f736ddb3b2cb0f9079a412f435a29bb36299806b7e108"
+    },
+    {
+      "path": "artifacts/exgpu2q1/operator/actual_GPU2_Qwen_model_and_native_initial_v1.xml",
+      "sha256": "d8d252a6e4fe4c1699fc40b664d841387fa253926dc66813a3da71aeb96c16de"
+    },
+    {
+      "path": "artifacts/exgpu2q1/group/group_result.json",
+      "sha256": "94343a6f69bb929d1199633430a1eb52fdedb0e1ecdc13d8651e214c7274e958"
+    },
+    {
+      "path": "artifacts/exgpu2q1/group/server_ready.json",
+      "sha256": "b14d5e4940bb1a5ff1f05f51677af8a2fb90c32a684f26af4d739e58e7825ee0"
+    },
+    {
+      "path": "artifacts/exgpu2q1/analysis/full_video_CPU_decode_v1.json",
+      "sha256": "7a44cd935212fffc2b995a6897a689b22b80edbde50c80332af81c428e697ad9"
+    }
+  ]
+}

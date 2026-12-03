@@ -1,0 +1,114 @@
+{
+  "schema": "exercise_gpu2_actual_pair_development_evidence_v1",
+  "recorded_utc": "2026-12-03T20:49:20.012531+00:00",
+  "scope": "One actual closed scripted reference and one unmodified27B run of four-exercise development scenario; not benchmark-wide success rate or causal/generalization estimate",
+  "execution_main_commit": "615c3079c1ae017cb550b426378790cd090dca78",
+  "physical_gpu": 2,
+  "gpu_uuid": "GPU-74dbc330-da69-2693-0d8c-f9776046f6d8",
+  "human_authorization": "Temporary physicalGPU2 until user revokes; both groups now closed/resources released",
+  "model": {
+    "id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "dtype": "bfloat16",
+    "trainable_parameters": 0,
+    "optimizer_steps": 0,
+    "learning_used": false,
+    "output_repair": false,
+    "hardmask": false
+  },
+  "reference": {
+    "seed": 107350011,
+    "current_native_terminal": true,
+    "native_ticks": 1734,
+    "native_seconds": 173.400000000004,
+    "movie_frames": 1735,
+    "robot_transports": 7,
+    "human_transports": 3,
+    "reference_controller": "CONTROLLED_SCRIPTED_REFERENCE_DEFER_BAR_RETURN_TO_HUMAN",
+    "not_unique_or_optimal_GT": true,
+    "video_sha256": "14f6a063feb9ec643ce41b7a689e4ce51523648e6aec543093003a1768a44abe",
+    "archive_sha256": "a2850de52989586eff7e852011ecfbd9b8ffdab739aec562083249286a6d0eb4",
+    "archive_bytes": 106356509,
+    "archive_payloads": 335
+  },
+  "qwen": {
+    "seed": 107360001,
+    "raw_status": "MODEL_TASK_SUCCESS",
+    "interpretation": "Shared team goal completed; not autonomous robot completion",
+    "current_native_terminal": true,
+    "native_ticks": 2071,
+    "native_seconds": 207.09600000000688,
+    "movie_frames": 2072,
+    "actual_model_requests": 64,
+    "returned_outputs": 64,
+    "unreturned": 0,
+    "outcomes": {
+      "EXECUTED": 5,
+      "PARSE_REJECTED": 30,
+      "PRECONDITION_REJECTED": 7,
+      "WAIT_COMPLETED": 22
+    },
+    "robot_supply_transports": 5,
+    "robot_return_transports": 0,
+    "human_return_transports": 5,
+    "last_model_output_tick": 1567,
+    "last_model_output_native_seconds": 156.696,
+    "budget_tail_tick": 1577,
+    "budget_tail_native_seconds": 157.696,
+    "subsequent_human_completion_tail_native_seconds": 49.4,
+    "video_sha256": "039fe3ec507362e29d575e7d58e174ad3f931c733c3654d192c517bf235c698b",
+    "archive_sha256": "6eec86f180a20595332939c6647b0bb99ad9eee873b46e8ab790cccf7c14e798",
+    "archive_bytes": 349986192,
+    "archive_payloads": 1059
+  },
+  "validation": {
+    "reference_all_manifest_SHA_CRC": true,
+    "qwen_all_manifest_SHA_CRC": true,
+    "whole_original_software_video_decode_frames": [
+      1735,
+      2072
+    ],
+    "postrun_source580_equal_each": true,
+    "owned_PID_absence_and_GPU2_lock_free_each": true,
+    "actual_server_Torch_properties_and_GPU2_compute_PID": true,
+    "actual_native_GPU2_graphics_PID_each": true,
+    "initial_tick0_threePNG_and_grammar_byte_equal": true,
+    "actual_first_Qwen_request_tick": 1,
+    "actual_first_Qwen_request_native_seconds": 0.096,
+    "actual_wire_images_checked": 192,
+    "no_runtimepixel_encoder_forward_argmax_replay": true
+  },
+  "diagnosis": {
+    "output_form_counts": {
+      "static_command": 34,
+      "XML": 26,
+      "JSON_or_fenced": 1,
+      "Observation": 3
+    },
+    "format_rejections_with_prior_parse_ACK_visible": 29,
+    "format_rejections": 30,
+    "information_sufficient_first_precondition_error_not_assumed": true,
+    "same_target_supply_negative_ACK_still_visible_retry_count": 0,
+    "middle_exercise_pause_model_decision_opportunities": 0,
+    "restraint_not_validated_by_zero_early_clear_or_no_return_commands": true,
+    "late_cleanup_performed_by_human_not_further_model_reasoning": true,
+    "inference_interface": "Three public images plus public mission/static11 commands and actual own last8 feedback; free-form output, not formal tools schema",
+    "improvement_hypotheses_not_tested": [
+      "Use an explicit structured tool-call schema to isolate format errors",
+      "Maintain explicit observable item state/history without private human future",
+      "Sample decisions during predeclared ambiguous mid-exercise pauses; current run lacks such a choice"
+    ]
+  },
+  "evidence_notes": {
+    "qwen001_independent_raw_note.json": "a9edfdcdfeebfe70cb1f6add91cd84383dc99ea40b8d91dcb387fa15d2bbfd5e",
+    "reference011_independent_raw_note.json": "c899dc3c25b4c6612fb5ec8cebbd014c10798eb9df4d2102d14985230c5de66d"
+  },
+  "external_PC_artifacts": {
+    "reference": "artifacts/exgpu2ref1",
+    "qwen": "artifacts/exgpu2q1",
+    "paired_video_and_clickable_raw_timeline": "artifacts/exgpu2q1/paired_run_readout_v1.html",
+    "literal_action_CSV": "artifacts/exgpu2q1/actual_action_timeline_v1.csv"
+  },
+  "raw_video_files_are_external_not_committed": true,
+  "other_tasks_or_historical_training_results_not_pooled": true
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "task_id": "after_work_hygiene_v2",
+  "measurement_variant": "hygiene_v3_kinematic7_current_wearing_v1",
+  "stage": "CPU_CONTRACT_TESTED",
+  "native_ready": false,
+  "model_runs": 0,
+  "rule": "CPU source/doubles only; old H2/019/020 are not H3 qualification.",
+  "checks": [
+    {
+      "id": "explicit_graph_state_and_separate_unverified_rendering_contract",
+      "status": "PASS",
+      "scope": "Root-approved source contract; not native evidence",
+      "evidence": [
+        "../../evidence/hygiene_v3_cpu_authoring_v1/readiness_v1.json"
+      ]
+    },
+    {
+      "id": "unchanged_H2_activation_eight_work_motion_and_terminal_other_ANDs",
+      "status": "PASS",
+      "scope": "Source preservation and new CPU boundary checks only",
+      "evidence": [
+        "../../evidence/hygiene_v3_cpu_authoring_v1/readiness_v1.json"
+      ]
+    },
+    {
+      "id": "current_native_registry_source_bone_graph_reads",
+      "status": "PASS",
+      "scope": "CPU doubles cover missing/stale/removed/replaced/offbone/detached/zero-scale; installed runtime pending",
+      "evidence": [
+        "../../evidence/hygiene_v3_cpu_authoring_v1/readiness_v1.json"
+      ]
+    },
+    {
+      "id": "private_contract_package_copies_and_no_new_model_input",
+      "status": "PASS",
+      "scope": "Source/package inspection; no runtime model payload captured",
+      "evidence": [
+        "../../evidence/hygiene_v3_cpu_authoring_v1/readiness_v1.json"
+      ]
+    },
+    {
+      "id": "installed_native_getter_behavior_and_graph_identity",
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "complete_fresh_H3_reference_and_uncut_video",
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "Root_ChangeClothes_Sleep_visual_integrity_admission",
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "original_Qwen27B_same_H3_run",
+      "status": "PENDING",
+      "evidence": []
+    },
+    {
+      "id": "natural_continuous_garment_fit",
+      "status": "BLOCKED",
+      "note": "C2 fit UNSUPPORTED; segmented appearance is declared, not claimed natural."
+    }
+  ],
+  "training_steps": 0,
+  "seed_reserved": false
+}

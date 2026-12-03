@@ -1,0 +1,33 @@
+{
+  "schema": "hygiene_v3_wearing_contract_v1",
+  "profile": "hygiene_v3_kinematic7_current_wearing_v1",
+  "stage": "CPU_IMPLEMENTATION_NATIVE_PENDING",
+  "representation": "kinematic seven-segment nighttime outfit on the same original human",
+  "fit_status": "UNSUPPORTED",
+  "natural_continuous_clothing_or_cloth_force_claim": false,
+  "activation_rule": "UNCHANGED_H2_REAL_BUNDLE_USE_RELEASE_POSE_AND_7_PART_PIXEL_EVIDENCE",
+  "activation_minimum_pixels": 4,
+  "subsequent_current_rule": "MODELED_WEARING_GRAPH_BOUND",
+  "current_pixel_visibility_required_for_modeled_state": false,
+  "current_observability_separate": true,
+  "unknown_current_native_readback_is_pass": false,
+  "all_H2_work_supports_empties_jobs_claims_leases_and_bed_gates_remain_AND": true,
+  "C2_mesh_sha256": {
+    "torso": "211f1156d350e72c3cc4abe1f51de0393d1e81fdf2b5ba2083b7d68ebdfd2488",
+    "left_upper_arm": "e68c46eaf304edda1329f3671a1029edcaf802df895dcbc26346801a4001d3eb",
+    "right_upper_arm": "da9f60cad4ed2214e234f2f0589fb494db1c54d6ee22260ac0398475dee02c81",
+    "left_thigh": "d7636cca7afc768c8ac11525d8f863a2a058216e160b7853b007a1d837e71772",
+    "right_thigh": "d7636cca7afc768c8ac11525d8f863a2a058216e160b7853b007a1d837e71772",
+    "left_shin": "aefe4800b7c182b5e8d9ee8781df1c3a82e31740d37ff9fc24845778807f6acc",
+    "right_shin": "aefe4800b7c182b5e8d9ee8781df1c3a82e31740d37ff9fc24845778807f6acc"
+  },
+  "private_evaluator_only": true,
+  "model_public_mission_grammar_views_own_feedback": "UNCHANGED_H2",
+  "H2_019_020_relabelled": false,
+  "native_reference_or_model_success": false,
+  "approved_proposal": "install_logs/hygiene_runtime_repair_v4/h3_wearing_contract_v1/contract_proposal_v3.json",
+  "approved_proposal_sha256": "9ebb1b14672a6dea4898a443cf230775ba8f270e03794067ac1e2a3e1ee4c7fd",
+  "drawable_group_enabled_renderability": "UNVERIFIED_SEPARATE_FROM_GRAPH_STATE",
+  "reference_visual_review_required_before_Qwen": true,
+  "explicit_contract_revision": "ROOT_APPROVED_GRAPH_STATE_NOT_DRAWABLE_ENABLED_OR_NATURAL_FIT"
+}

@@ -1,0 +1,40 @@
+{
+  "status": "H3_CPU_SOURCE_AND_INDEPENDENT_REVIEW_PASS_NATIVE_AND_MODEL_PENDING",
+  "base_main": "7273ce980aa48e0ad0e64a0b1bceecc1ec2e4eb3",
+  "measurement_variant": "hygiene_v3_kinematic7_current_wearing_v1",
+  "author_readiness_sha256": "47d06b3459491d3131fa43b7079f8e9abceed255d8d9a77b384698551e460a22",
+  "independent_review": "independent_source_review_v1.json",
+  "independent_review_sha256": "919f81472100b9f0396682fff9dc445f3a451cca6125d1db0e6a680a7916cd59",
+  "source_sha256": {
+    "src/household_state_bench/hygiene_v3_wearing_state.py": "79520314316e6fc6e4982814b2367f4f757cc651f7fbfeaa433e61142e86e834",
+    "src/household_state_bench/hygiene_v3_native_driver.py": "6d6adf3c19dd3a75cf9bfe4b91382fd4111fc4f30635600fa6ff08def5478720",
+    "scripts/run_hygiene_v3_reference.py": "1f04684da5dc3e2bce0444fd117cb523065217cf612bfdd736baf1f363c2eab2",
+    "scripts/run_hygiene_v3_qwen.py": "c046f80fe590a74f606dad45d267112b5ee8ecaedeb26e659b5fc98c04df4f70",
+    "tests/test_hygiene_v3_wearing_state.py": "a32d42d380a539b29bced6955be8d93de200f1518bba9c80c1b7d3e5be085be2",
+    "tests/test_hygiene_v3_workers.py": "946b53275da3177316c12d6bd4447bc886826a2c3f8ce6761a8961fe1e1fb961",
+    "docs/hygiene_wearing_state_v3.md": "da44a2cda82b36dd2b5336b00bcf912d0c947542e42063ade287c97d7f57aaf3",
+    "benchmark/scenarios/after_work_hygiene_v3/checklist.json": "515b6265f098d1696f5a74ae605caa11729e5efbc4ec118350b8ed9a4db6008b",
+    "benchmark/scenarios/after_work_hygiene_v3/README.md": "b9b0602502593aa85f64579281f935d98229701d2a9f6b90ae2ab2c9ceb3f6af",
+    "benchmark/scenarios/after_work_hygiene_v3/wearing_state_contract.json": "262dc7b0f48703f508739b122168a9d0fc24fd4ef4291394f3ae0afd588dbfb6",
+    "src/household_state_bench/data/scenarios/after_work_hygiene_v3/checklist.json": "515b6265f098d1696f5a74ae605caa11729e5efbc4ec118350b8ed9a4db6008b",
+    "src/household_state_bench/data/scenarios/after_work_hygiene_v3/wearing_state_contract.json": "262dc7b0f48703f508739b122168a9d0fc24fd4ef4291394f3ae0afd588dbfb6"
+  },
+  "new_CPU_tests": 32,
+  "failures": 0,
+  "errors": 0,
+  "Python39_AST_files": 6,
+  "author_test_scope": "Only new H3 CPU doubles/source tests; actual imported Torch/SDK/model modules[]",
+  "resolved_findings": [
+    "Graph attachment is distinct from UNVERIFIED actual drawable/enabled/renderability; separate actual-video visual admission required.",
+    "Activation receipt immediate state/binding digest and ID-specific part/bone/source map are linked.",
+    "Completed-work unknown native state and runtime interruption are UNSCORED with task_success null."
+  ],
+  "H2_defaults_sources_and_old_results_changed": false,
+  "C2_mesh_shape_color_or_bytes_changed": false,
+  "native_ready": false,
+  "actual_H3_Native_Env_Simulator_model_seed": 0,
+  "candidate_full_seed_107040021": "Not reserved; ROOT fresh prospective plan only.",
+  "next_actions": "ROOT integrate/publish main, actual Native39 source/preflight and fresh full reference under coordinated GPU0 owner lock, preserve/inspect full ChangeClothes+Sleep video, then separately qualify original27B with the same H3 mechanics/protocol.",
+  "unsupported": "Natural continuous clothing/fit/cloth force, actual drawable renderer enabled/group proof and current visual information sufficiency are not established by graph PASS.",
+  "unix": 1796325349.924658
+}

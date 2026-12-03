@@ -24,13 +24,15 @@ def pin(row):
     if not p.is_file() or sha(p)!=row['sha256']:raise ValueError('Frozen file changed: '+str(p))
     return p
 
-def validate_files(repo,path,digest):
+def validate_files(repo,path,digest,*,model_mode=False):
     if sha(path)!=digest:raise ValueError('Exact frozen reference plan required')
     p=read(path)
-    if (p.get('kind')!='HYGIENE_V2_FULL_SCRIPTED_REFERENCE' or p.get('mode')!='reference'
+    mode='qwen' if model_mode else 'reference'
+    kind='HYGIENE_V2_QWEN27B_EPISODE' if model_mode else 'HYGIENE_V2_FULL_SCRIPTED_REFERENCE'
+    if (p.get('kind')!=kind or p.get('mode')!=mode
             or p.get('geometry_survey_mode') is not False or p.get('training') is not False
             or p.get('physical_gpu')!=0 or p.get('gpu_uuid')!=UUID):
-        raise ValueError('Only a new model-free full reference on physical GPU0')
+        raise ValueError('Exact declared V2 reference/model scope on physical GPU0 required')
     output=Path(p['output']).resolve()
     if not output.is_relative_to(repo/'outputs') or output.exists():raise ValueError('Fresh owned output required')
     if type(p.get('seed')) is not int or p['seed']<0:raise ValueError('Explicit nonnegative seed required')
@@ -45,6 +47,33 @@ def validate_files(repo,path,digest):
         'scripts/run_hygiene_v2_reference.py','scripts/run_hygiene_v2_scene_probe.py')
     if not all(x in p['source_sha256'] for x in required_paths):
         raise ValueError('Complete V2 source closure required')
+    if model_mode:
+        for rel in ('scripts/run_hygiene_v2_qwen.py','src/household_state_bench/hygiene_v2_qwen_driver.py',
+                    'src/household_state_bench/public_scene_qwen.py'):
+            if rel not in p['source_sha256']:raise ValueError('Qwen source closure incomplete: '+rel)
+        qualification=read(pin(p['reference_qualification']))
+        if (qualification.get('full_reference_completed') is not True
+                or qualification.get('model_calls')!=0
+                or qualification.get('status')!='V2_CURRENT_TERMINAL_AND_OWNED_ENV_CLOSE_VERIFIED'
+                or qualification.get('cleanup',{}).get('owned_environment_closed') is not True
+                or qualification.get('cleanup',{}).get('errors')):
+            raise ValueError('Actual complete closed V2 reference qualification required')
+        qualified_plan=read(pin(p['reference_task_plan']))
+        if qualified_plan.get('mode')!='reference' or qualified_plan.get('output')!=str(Path(p['reference_qualification']['path']).resolve().parent):
+            raise ValueError('Reference plan does not belong to the pinned actual reference result')
+        for key in ('profile','native_driver_profile','private_policy','phase_sample_counts',
+                    'spatial_standby_floor_world_m','overhead','actor_initial_yaw_radians',
+                    'observation_condition','runtime','layout','asset_inventory','object_locations',
+                    'predicate_source','descriptor_proof','asset_files','bed_geometry_proof',
+                    'garment_binding_config','garment_sensor_documents','garment_qa_cameras'):
+            if qualified_plan.get(key)!=p.get(key):
+                raise ValueError('Qualified reference and Qwen task/native setup differ: '+key)
+        qualified_sources=qualification.get('source_sha256',{})
+        if qualified_sources!=qualified_plan.get('source_sha256'):
+            raise ValueError('Reference result source hashes differ from its actual task plan')
+        for rel,digest in qualified_sources.items():
+            if p['source_sha256'].get(rel)!=digest:
+                raise ValueError('Reference and Qwen native mechanics differ: '+rel)
     for k in ('runtime','layout','asset_inventory','object_locations','predicate_source',
               'bed_geometry_proof','garment_binding_config','garment_sensor_documents'):
         pin(p[k])
@@ -55,7 +84,7 @@ def validate_files(repo,path,digest):
         if not str(a.get('status','')).startswith('PASS'):raise ValueError('Source review not PASS')
     from household_state_bench.hygiene_v2_native_scene import validate_scene_inputs
     from household_state_bench.hygiene_v2_native_driver import validate_driver_plan
-    validate_scene_inputs(repo,p,False);validate_driver_plan(p)
+    validate_scene_inputs(repo,p,False);validate_driver_plan(p,model_mode=model_mode)
     return p
 
 def main():

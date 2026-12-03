@@ -157,15 +157,6 @@ def main(*,variant='v5'):
             plan.get('private_policy','prepare_first'), controls=plan['controls'])
         if not reference:
             world.robot_client = PublicSceneQwenClient(plan['model_endpoint'], world.out/'policy_transport', max_tokens=192)
-        else:
-            # The existing paused helper checks this NEW Dock endpoint chain
-            # and restores the complete scene/controller state before motors.
-            from run_workspace_interdependent_v6 import component
-            title=world.VIEWER_TITLE
-            try:
-                component(world,'usb_dock')
-            finally:
-                world.VIEWER_TITLE=title
         world.run()
         if reference:
             from household_state_bench.workspace_dock_route_v7 import require_human_dock_coverage

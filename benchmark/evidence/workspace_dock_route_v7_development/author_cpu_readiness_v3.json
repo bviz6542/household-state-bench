@@ -1,0 +1,27 @@
+{
+  "status": "AUTHOR_V7B_NARROW_DELTA_READY_PEER_AND_NATIVE_PENDING",
+  "supersedes": "v2 new component-preflight insertion removed following peer findings; original V6 helper not changed",
+  "focused_tests": 164,
+  "errors": 0,
+  "failures": 0,
+  "test_seconds": 1.282,
+  "source_sha256": {
+    "src/household_state_bench/workspace_dock_route_v7.py": "30e96cb2a4313138874c586124d9c26023b7eb8fcda7754f6be0ca8ac7e87f9a",
+    "src/household_state_bench/workspace_qwen_v7.py": "a0e63a618031bce63dffdb914e19d42d1d57403383247a13695de126eb77adc3",
+    "scripts/run_workspace_qwen_v7.py": "2424d8c70c5375b88160f84421706e9fe27dc72b4a06524397e258a19f9cd38b",
+    "scripts/run_workspace_qwen_v5.py": "8789b78aa2384ffc8c3cca1a06928226f5a5372abcaae9e3daa605b6e5385fd9",
+    "tests/test_workspace_dock_route_v7.py": "11b8bbb005a071b700e8c9b70eb062562c266f650f76b266f747f7642bb80f42"
+  },
+  "old_reference_seed_consumed": 116710000,
+  "old_reference_result": "UNSCORED_RUNTIME_INTERRUPTION Dock/grasp40.464s model0",
+  "new_reference_seed_candidate": 116710001,
+  "model_seed_candidate": 116720000,
+  "new_seeds_reserved": false,
+  "route_scope": "Only held human Dock destination uses hand-side; original V6 source pickup kept",
+  "new_reference_preflight": "NONE. Whole actual regression must cover human Dock successful release AND original current terminal",
+  "new_native_or_model": 0,
+  "focused_tests_reused": 164,
+  "changed_delta_tests": 7,
+  "changed_delta_tests_status": "7 PASS 0.018s",
+  "no_full_suite_repeated": true
+}

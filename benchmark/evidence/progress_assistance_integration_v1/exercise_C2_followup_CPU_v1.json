@@ -1,0 +1,32 @@
+{
+  "schema": "cpu_integration_followup_v1",
+  "source_commit_before_receipt": "f71a467a673bebe642cfe91cc3c9a6212a06bd10",
+  "author_content_commit": "d583688b669ed6840ed041f244fdfbcc380ba0ba",
+  "prior_main": "e8c498715265eaf2171c794d0d159237a08ec6a3",
+  "new_protocol": "V11 expands the actuation endpoint singleton to a fixed C2 orbit and ADDS a common final raw orientation-membership gate",
+  "household_semantic_goal_preserved": true,
+  "native_terminal_acceptance_contract_unchanged": false,
+  "all_actors_reference_and_Qwen_same_C2_terminal_gate": true,
+  "old_motor_position_support_grasp_numeric_gates_changed": false,
+  "frame_authority": "Retained operational provisional map, not new strict native drawable/body authority",
+  "unit_tests": {
+    "tests": 1613,
+    "expected_Windows_skips": 10,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 32.031,
+    "log_sha256": "99d41ab4969b05c0462d393a35ec66a777ca45b4c4f880a050132be635c80e12"
+  },
+  "task_authoring_validate": {
+    "exit_code": 0,
+    "log_sha256": "7a5f29d421b72a586ebb8a4e583c804f6ead02c498ac9ebaf9a63ba497d2f052"
+  },
+  "protocol_peer_sha256": "65529770a523a1a1ddb6b9c19acbae59f80ded2126b3519e16dce69dc4fa3f6b",
+  "source_geometry_or_old_raw_recomputed_by_integration": false,
+  "native_C2_qualification": "PENDING_NEW_CONTROLLED_REFERENCE",
+  "new_model_run": "NOT_STARTED",
+  "old_failures_relabelled": false,
+  "native_failed_target_fallback_or_search": false,
+  "training": false,
+  "hosted_CI_claimed": false
+}

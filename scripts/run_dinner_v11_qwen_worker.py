@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 import traceback
 
 import run_dinner_v9_qwen_worker_v1 as legacy
@@ -34,6 +35,40 @@ class ScriptedReferencePath(ast.NodeTransformer):
                 result.extend(value if isinstance(value,list) else [] if value is None else [value])
             return result
         return self.generic_visit(node)
+
+    def visit_Call(self, node):
+        node=self.generic_visit(node)
+        # Independently reviewed7273 metadata correction. Keep every physical
+        # and remaining audit expression exact; recognize only these literals.
+        if (isinstance(node.func,ast.Name) and node.func.id=='write' and node.args
+                and isinstance(node.args[0],ast.Constant) and node.args[0].value=='dining_layout_profile_v11.json'):
+            if len(node.args)!=2:raise ValueError('Unknown dining actuation audit call')
+            value=node.args[1]
+            if not isinstance(value,ast.Call) or not isinstance(value.func,ast.Name) or value.func.id!='dict':
+                raise ValueError('Unknown dining audit representation')
+            fields={k.arg:k.value for k in value.keywords}
+            newer={'new_post_release_position_correction_added':False,
+                   'inherited_robot_endpoint_actuation':'kinematic_endpoint_assignment_after_desnap_or_place_apply',
+                   'shared_human_robot_physical_release_validated':False}
+            present=set(newer).intersection(fields)
+            if present:
+                if present!=set(newer) or 'post_release_position_correction' in fields:
+                    raise ValueError('Unknown mixture of dining actuation audit fields')
+                for key,expected in newer.items():
+                    v=fields[key]
+                    if not isinstance(v,ast.Constant) or type(v.value) is not type(expected) or v.value!=expected:
+                        raise ValueError('Unreviewed dining actuation audit value')
+                keywords=[]
+                for keyword in value.keywords:
+                    if keyword.arg=='new_post_release_position_correction_added':
+                        keywords.append(ast.keyword(arg='post_release_position_correction',value=ast.Constant(False)))
+                    elif keyword.arg not in newer:
+                        keywords.append(keyword)
+                value.keywords=keywords
+            elif (not isinstance(fields.get('post_release_position_correction'),ast.Constant)
+                    or fields['post_release_position_correction'].value is not False):
+                raise ValueError('Unknown legacy dining actuation audit field')
+        return node
 
 
 def reference_path_ast(source):
@@ -107,12 +142,83 @@ def validate_reference(plan):
                 scripted_reference_path_ast_equal=True,reference_not_model_score=True)
 
 
+def inherited_main_group(plan,plan_path,plan_sha,fd):
+    """Actual main-parent PID/ledger/server/source/FD binding, before Env import."""
+    import fcntl
+    import stat
+    import run_main_qwen_task_group_v1 as main_group
+    base=main_group.BASE
+    ledger=base/'outputs/operator_records/three_task_seed_reservations'/(str(plan['seed'])+'.json')
+    deadline=time.monotonic()+10
+    while True:
+        try:row=legacy.read(ledger);break
+        except (FileNotFoundError,json.JSONDecodeError):
+            if time.monotonic()>=deadline or not Path('/proc/'+str(os.getppid())).exists():
+                raise ValueError('Actual main-parent seed ledger missing')
+            time.sleep(.02)
+    if (row.get('task')!='dinner' or row.get('seed')!=plan['seed']
+            or row.get('parent_pid')!=os.getppid() or row.get('native_pid')!=os.getpid()
+            or row.get('main_commit')!=plan['main_commit']):
+        raise ValueError('Actual main-parent/native/seed/source binding differs')
+    parent=legacy.process_identity(os.getppid())
+    def argument(argv,key):
+        if argv.count(key)!=1:raise ValueError('Missing/duplicate actual process argument: '+key)
+        return argv[argv.index(key)+1]
+    if str(Path(plan['repo'])/'scripts/run_main_qwen_task_group_v1.py') not in parent['argv'] or '--execute' not in parent['argv']:
+        raise ValueError('Direct genuine main task-group parent required')
+    group_path=argument(parent['argv'],'--plan');group_sha=argument(parent['argv'],'--plan-sha256')
+    if legacy.digest(group_path)!=group_sha or row['group_plan_sha256']!=group_sha:
+        raise ValueError('Actual main group plan SHA differs')
+    group=legacy.read(group_path)
+    if (group['schema']!='main_qwen27b_single_task_group_v1' or group['with_model'] is not True
+            or group['task_id']!='dinner' or group['repo']!=plan['repo']
+            or group['main_commit']!=plan['main_commit'] or group['seed']!=plan['seed']
+            or group['worker']!=str(Path(__file__).resolve())
+            or Path(group['worker_plan']).resolve()!=Path(plan_path).resolve()
+            or group['worker_plan_sha256']!=plan_sha or group['worker_exit']!=plan['worker_exit']
+            or group['output']!=plan['output'] or group['port']!=plan['port'] or group['training'] is not False):
+        raise ValueError('Main parent/child task contract differs')
+    source=main_group.main_checkout(plan['repo'],plan['main_commit'])
+    if (plan.get('actor_source_commit')!=plan['main_commit'] or plan.get('source_branch')!='main'
+            or plan.get('published_main_claim') is not True
+            or plan['model_endpoint']!='http://127.0.0.1:'+str(plan['port'])):
+        raise ValueError('Truthful main-source and owned-loopback model provenance required')
+    records=Path(group['records']);launch=legacy.read(records/'launch.json')
+    if launch['parent_pid']!=parent['pid'] or launch['plan_sha256']!=group_sha or launch['source']['commit']!=plan['main_commit']:
+        raise ValueError('Actual main launch receipt differs')
+    saved_server=legacy.read(records/'server_launch.json');server=legacy.process_identity(saved_server['pid'])
+    if any(server[key]!=saved_server[key] for key in ('pid','start_tick','argv')) or server['ppid']!=parent['pid']:
+        raise ValueError('Original owned model process identity differs')
+    if (str(Path(plan['repo'])/'scripts/serve_family_qwen.py') not in server['argv']
+            or argument(server['argv'],'--port')!=str(plan['port'])
+            or argument(server['argv'],'--repo')!=plan['repo']
+            or argument(server['argv'],'--model-root')!=plan['model_root']):
+        raise ValueError('Owned original model source/port/resource differs')
+    canonical=base/'outputs/operator_records/pro6000_gpu0.lock';named=canonical.stat();actual=os.fstat(fd)
+    if fd<3 or not stat.S_ISREG(actual.st_mode) or (actual.st_dev,actual.st_ino)!=(named.st_dev,named.st_ino):
+        raise ValueError('Inherited canonical GPU0 lock descriptor required')
+    with canonical.open('a+') as probe:
+        try:fcntl.flock(probe,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:pass
+        else:raise ValueError('Main parent lifetime kernel lease is not held')
+    h=legacy.read(plan['external']['prior_hygiene_group_result']['path'])
+    if (h.get('task')!='hygiene' or h.get('seed')!=107040020 or h.get('native_pid_absent') is not True
+            or h.get('server_pid_absent') is not True or h.get('cleanup_errors')
+            or h.get('native_exit',{}).get('owned_environment_closed') is not True
+            or Path('/proc/'+str(h['parent_pid'])).exists()):
+        raise ValueError('Coordinated hygiene diagnostic needs actual owned closure')
+    return dict(schema='main_owned_dinner_v11_proof_v1',parent_identity=parent,server_identity=server,
+                group_plan_sha256=group_sha,source=source,port=plan['port'],
+                endpoint=plan['model_endpoint'],lock=dict(path=str(canonical),fd=fd,
+                st_dev=named.st_dev,st_ino=named.st_ino),inherited_fd_unchanged=True,separate_probe_blocked=True)
+
+
 def execute(args):
     if os.name!='posix' or os.environ.get('CUDA_VISIBLE_DEVICES')!='0':
         raise RuntimeError('Authorized Pro6000 physicalGPU0 required')
     if any(os.environ.get(k) for k in ('PYTHONPATH','PYTHONHOME','PYTHONUSERBASE')):
         raise RuntimeError('Isolated Native3.9 without inherited overlays required')
-    if sys.version_info[:2]!=(3,9) or legacy.digest(args.plan)!=args.plan_sha:
+    if sys.version_info[:2]!=(3,9) or legacy.digest(args.plan)!=args.plan_sha256:
         raise ValueError('Pinned prospective plan and Native3.9 required')
     plan=legacy.read(args.plan)
     if plan['schema']!='dinner_v11_full_horizon_qwen_plan_v1' or plan['model']!=legacy.MODEL or plan['revision']!=legacy.REVISION:
@@ -130,7 +236,7 @@ def execute(args):
         if legacy.digest(row['path'])!=row['sha256']:
             raise ValueError('External reference/input pin changed')
     contract=validate_reference(plan)
-    proof=legacy.verify_group(args.group_binding,args.group_binding_sha,args.parent_lock_fd)
+    proof=inherited_main_group(plan,args.plan,args.plan_sha256,args.lock_fd)
     if not out.is_relative_to(repo/'outputs') or out.exists():
         raise ValueError('Fresh task-owned output required')
     controls=dict(plan['native_controls'],repo=str(repo),out=str(out),runtime=plan['external']['runtime']['path'],
@@ -141,15 +247,15 @@ def execute(args):
     from household_state_bench.dinner_v11_protocol import validate_args, protocol
     native=argparse.Namespace(**controls);validate_args(native)
     seeds=Path(proof['lock']['path']).parent/'dinner_seeds';seeds.mkdir(exist_ok=True)
-    legacy.write_new(seeds/(str(plan['seed'])+'.json'),dict(seed=plan['seed'],pid=os.getpid(),out=str(out),plan_sha256=args.plan_sha))
+    legacy.write_new(seeds/(str(plan['seed'])+'.json'),dict(seed=plan['seed'],pid=os.getpid(),out=str(out),plan_sha256=args.plan_sha256))
     out.mkdir(parents=True,exist_ok=False)
     legacy.write_new(out/'group_binding_verification.json',proof)
     legacy.write_new(out/'reference_physical_source_contract.json',contract)
     snapshot=out/'source_snapshot';snapshot.mkdir()
     for rel in plan['source_sha256']:
         target=snapshot/rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((repo/rel).read_bytes())
-    legacy.write_new(out/'execution_freeze.json',dict(plan=plan,plan_sha256=args.plan_sha,worker_pid=os.getpid(),
-                     native_python=sys.executable,group_binding_sha256=args.group_binding_sha,model_requests_at_launch=0))
+    legacy.write_new(out/'execution_freeze.json',dict(plan=plan,plan_sha256=args.plan_sha256,worker_pid=os.getpid(),
+                     native_python=sys.executable,group_plan_sha256=proof['group_plan_sha256'],model_requests_at_launch=0))
     legacy.write_new(out/'actuation_scope_v11.json',dict(
         new_post_release_position_repair_added_by_layout=False,
         inherited_robot_legacy_placement='desnap_then_kinematic_endpoint_assignment_preserved',
@@ -175,26 +281,25 @@ def execute(args):
         current=legacy.closed_current_terminal(raw,error,closed)
         classification=('UNSCORED_RUNTIME_INTERRUPTION' if error or not closed else
                         'CURRENT_TERMINAL_REACHED' if current else 'BOUNDED_TASK_INCOMPLETE')
-        legacy.write_new(out/'end_result.json',dict(classification=classification,model_calls=len(responses),
+        end=dict(classification=classification,model_calls=len(responses),
             dispatched_choices=len(choices),owned_environment_closed=closed,inflight_http=len(requests)>len(responses),
             http_error=bool(errors),error=error,current_terminal=current,raw_status=None if raw is None else raw.get('status'),
             raw_result='result.json' if raw else None,max_decisions=1024,max_native_seconds=900.,
             passive_tail_not_model_samples=True,model_budget_exhausted=bool(raw and raw.get('model_budget_exhausted')),
-            training_steps=0,worker_pid=os.getpid(),parent_lock_never_unlocked=True))
-        os.close(args.parent_lock_fd)
+            training_steps=0,worker_pid=os.getpid(),parent_lock_never_unlocked=True)
+        legacy.write_new(out/'end_result.json',end)
+        legacy.write_new(Path(plan['worker_exit']),end)
+        os.close(args.lock_fd)
     if error or not closed:
         raise RuntimeError(error or 'Owned environment closure missing')
 
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    for name in ('plan','plan-sha','group-binding','group-binding-sha'):
+    for name in ('plan','plan-sha256'):
         ap.add_argument('--'+name,required=True)
-    ap.add_argument('--parent-lock-fd',type=int,required=True)
-    ap.add_argument('--execute',action='store_true')
+    ap.add_argument('--lock-fd',type=int,required=True)
     args=ap.parse_args()
-    if not args.execute:
-        raise ValueError('Explicit manual group execution required')
     execute(args)
 
 

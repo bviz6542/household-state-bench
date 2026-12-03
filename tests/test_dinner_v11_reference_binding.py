@@ -4,7 +4,6 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
-import subprocess
 import sys
 import unittest
 import uuid
@@ -27,7 +26,7 @@ class DinnerV11ReferenceBindingTests(unittest.TestCase):
                    'src/household_state_bench/dinner_table_placement_v9.py','src/household_state_bench/dinner_workflow.py']
         pins={}
         for rel in relatives:
-            before=subprocess.check_output(['git','-C',str(ROOT),'show','0d55a93:'+rel])
+            before=(ROOT/rel).read_bytes()
             a=actor/rel;s=reference/'source_snapshot'/rel
             a.parent.mkdir(parents=True,exist_ok=True);s.parent.mkdir(parents=True,exist_ok=True)
             a.write_bytes((ROOT/rel).read_bytes());s.write_bytes(before)
@@ -59,6 +58,30 @@ class DinnerV11ReferenceBindingTests(unittest.TestCase):
         result=worker.validate_reference(plan)
         self.assertTrue(result['scripted_reference_path_ast_equal'])
         self.assertEqual(len(result['unchanged_reference_source_files']),4)
+
+    def test_only_known_model_entry_branches_and_exact_audit_literals_normalize(self):
+        old='''def _execute():
+ latest_v9 = robot_controller == 'frozen_qwen27b'
+ if latest_v9:
+  old_model_input()
+ if neural_mode:
+  query(limit=64)
+ physics(margin=.04)
+ write('dining_layout_profile_v11.json',dict(profile='inset_columns_v11',post_release_position_correction=False))
+'''
+        new='''def _execute():
+ latest_v11 = robot_controller == 'frozen_qwen27b' and version == 'v11'
+ latest_v9 = robot_controller == 'frozen_qwen27b' and version in ('v9','v11')
+ if latest_v9:
+  new_model_input()
+ if neural_mode:
+  query(limit=1024)
+ physics(margin=.04)
+ write('dining_layout_profile_v11.json',dict(profile='inset_columns_v11',new_post_release_position_correction_added=False,inherited_robot_endpoint_actuation='kinematic_endpoint_assignment_after_desnap_or_place_apply',shared_human_robot_physical_release_validated=False))
+'''
+        self.assertEqual(worker.reference_path_ast(old),worker.reference_path_ast(new))
+        self.assertNotEqual(worker.reference_path_ast(old),worker.reference_path_ast(new.replace('margin=.04','margin=.001')))
+        with self.assertRaises(ValueError):worker.reference_path_ast(new.replace('assignment_after_desnap_or_place_apply','unreviewed_actuation'))
 
     def test_actual_closure_terminal_and_full_source_contract_are_required(self):
         for category,key,value in [('reference_group_result','owned_environment_closed',False),

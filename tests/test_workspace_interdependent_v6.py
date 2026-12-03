@@ -86,7 +86,8 @@ class CoupledWorkspace(unittest.TestCase):
         self.assertTrue(human_laptop_route(dict(type='transport',key='laptop'),{}))
         self.assertFalse(human_laptop_route({},dict(laptop=dict(actor='robot'))))
         self.assertFalse(human_laptop_route(dict(type='work_transition',key='laptop'),{}))
-        self.assertFalse(human_laptop_route(dict(type='transport',key='mouse'),{}))
+        self.assertTrue(human_laptop_route(dict(type='transport',key='mouse'),{}))
+        self.assertFalse(human_laptop_route(dict(type='transport',key='usb_dock'),{}))
         self.assertTrue(human_laptop_route({},dict(keyboard=dict(actor='human'))))
 
     def test_opt_in_qwen_v6_uses_its_protocol_and_robot_controller(self):
@@ -138,6 +139,30 @@ class CoupledWorkspace(unittest.TestCase):
         self.assertFalse(w.robot_pending['success']);self.assertEqual(w.robot_pending['remaining'],60)
         self.assertEqual(self.f.claims,{})
         self.assertNotIn('Work area occupied: clear the keyboard footprint before delivery',QwenWorkspaceV5World.REJECTED_PRECONDITIONS)
+
+    def test_clear_torso_does_not_hide_a_monitor_in_front_of_the_hand(self):
+        import numpy as np
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from household_state_bench.workspace_interdependent_v6 import InterdependentWorkspaceWorld
+        from household_state_bench.workspace_natural_carry_v5 import NaturalCarryWorkspaceWorld
+        w=InterdependentWorkspaceWorld.__new__(InterdependentWorkspaceWorld)
+        w.np=np;w.mn=SimpleNamespace(Vector3=lambda p:p)
+        w.hs=SimpleNamespace(geo=SimpleNamespace(Ray=lambda eye,direction:(eye,direction)))
+        w.items={'mouse':SimpleNamespace(object_id=30,translation=[1.,1.,0.])}
+        w.jobs={1:dict(type='transport',key='mouse')}
+        w.actor=lambda uid:SimpleNamespace(sim_obj=SimpleNamespace(object_id=10,link_object_ids={12:0}),
+            ee_transform=lambda h:SimpleNamespace(translation=[1.,1.,0.]))
+        hit=SimpleNamespace(object_id=99,ray_distance=.5)
+        w.sim=SimpleNamespace(cast_ray=lambda *a,**k:SimpleNamespace(hits=[hit]))
+        with patch.object(NaturalCarryWorkspaceWorld,'camera_clear',return_value=True):
+            self.assertFalse(w.camera_clear([0.,0.,0.],[0.,1.,0.],'human'))
+            hit.object_id=30
+            self.assertTrue(w.camera_clear([0.,0.,0.],[0.,1.,0.],'human'))
+            hit.object_id=12
+            self.assertTrue(w.camera_clear([0.,0.,0.],[0.,1.,0.],'human'))
+            hit.object_id=99;w.jobs={}
+            self.assertTrue(w.camera_clear([0.,0.,0.],[0.,1.,0.],'human'))
 
 
 if __name__=='__main__':unittest.main()

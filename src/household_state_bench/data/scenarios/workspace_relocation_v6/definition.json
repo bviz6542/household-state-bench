@@ -42,8 +42,8 @@
         0.14
       ],
       "mouse": [
-        0.51,
-        -0.22
+        -0.51,
+        0.14
       ],
       "usb_dock": [
         -0.45,
@@ -113,17 +113,21 @@
     "keep_full_upper_body_during_gait": true,
     "object_pose_correction": false,
     "anatomical_endpoint_tolerance_m": 0.025,
-    "physical_contact_validated": false
+    "physical_contact_validated": false,
+    "small_case_target_body_forward_m": 0.3,
+    "small_case_carry_orientation": "Free tilt with actual hand/object calibration preserved; origin8mm fit in transit, final3landmark8mm placement"
   },
   "initial_cable_location": "new_desk keyboard destination footprint; authored before tick0",
-  "human_transport": "SDK bilateral body/arm seed; constrained anatomical palm/edge reach; full actual EE-to-object transform; real lowering/withdrawal; dedicated quarter-phase frames for visual QA",
+  "human_transport": "Original SDK bilateral laptop/single-active-right small-case body and arm seed; constrained anatomical reach and actual URDF visual-finger-box pinch; full actual EE-to-object attachment; real lowering/withdrawal; quarter-phase visual QA",
   "source_reach_authoring": "Source laptop shifted 0.15m toward the declared front-side hand approach after actual full-extension palm fit rejected; no tolerance relaxation, no target pose repair.",
   "changes_from_v5": [
     "Replace bare endpoint IK with SDK-seeded anatomically constrained palm fitting",
     "Use right-hand native grasp manager binding and full actual hand-frame attachment",
-    "Use two side-edge palms during laptop carry/place; orient keyboard toward carrier",
+    "Use two side-edge palms during laptop carry/place; orient laptop keyboard/front toward carrier",
     "Remove intermediate dock-only work; source finish and destination setup/work only",
     "Initially obstruct keyboard footprint with spare cable and require actual geometry clearance"
   ],
-  "keyboard_access_authoring": "Actual native thumb/index distal box-end proxies pinch the thin case upper corner. Targets derive from current keyboard visual bounds: index maxX-.013, thumb maxX+.007, both maxY+.005,z=.02; 8mm proxy fit. Authored bounded thumb opposition and fixed index curl precede arm solving; original SDK arm seed/anatomy unchanged. Collision-box proxies are not certified skin/force contact."
+  "keyboard_access_authoring": "Actual native thumb/index distal box-end proxies pinch the thin case upper corner. Targets derive from current keyboard visual bounds: index maxX-.013, thumb maxX+.007, both maxY+.005,z=.02; 8mm proxy fit. Authored bounded thumb opposition and fixed index curl precede arm solving; original SDK arm seed/anatomy unchanged. Visual-box proxies are not certified skin/force contact.",
+  "mouse_access_authoring": "Stage the mouse at the free user-side left edge, not behind the source workstation; current exact front-side approach and SDK right-hand body with actual fingertip case pinch. Preserve actual pickup binding and permit natural tilt during small-case lift; no guard relaxation.",
+  "camera_visibility_authoring": "Same fixed native camera candidates; human views also test current observed active hand and task prop rays. Monitor/fixtures remain present; all-obstructed fallback stays explicit."
 }

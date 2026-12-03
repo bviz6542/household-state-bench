@@ -15,8 +15,8 @@ def human_laptop_route(job,claims):
     # start_transport acquires the current claim BEFORE evaluating the route
     # expression that constructs its job. Do not accidentally use the legacy
     # back-of-table route during this real construction boundary.
-    if job:return job.get('type')=='transport'and job.get('key')in('laptop','keyboard')
-    return any(claims.get(k,{}).get('actor')=='human'for k in('laptop','keyboard'))
+    if job:return job.get('type')=='transport'and job.get('key')in('laptop','keyboard','mouse')
+    return any(claims.get(k,{}).get('actor')=='human'for k in('laptop','keyboard','mouse'))
 
 
 def contribution_from_events(events,joint_success):
@@ -50,6 +50,9 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
         self.human_grips={'laptop':[.205,.035,.04],
             'keyboard':[float(kb.max[0])-.003,float(kb.max[1])+.005,.02],
             'mouse':[0.,.038,0.],'usb_dock':[0.,.03,0.],'usb_cable':[0.,.012,.08]}
+        from .workspace_keyboard_grip_v6 import targets_local
+        for key in('keyboard','mouse','usb_dock','usb_cable'):
+            self.human_grips[key]=self.np.mean(targets_local(self,key),axis=0).tolist()
         gm=self.grasp(1)
         if gm.is_grasped:raise RuntimeError('Cannot select a hand with a live grasp')
         gm.ee_index=1
@@ -104,7 +107,7 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
         job=self.jobs.get(1,{})if hasattr(self,'jobs')else{}
         if (getattr(self,'v6_ready',False)and uid==1
                 and human_laptop_route(job,self.flow.claims)):
-            key=job.get('key')or next(k for k in('laptop','keyboard')if self.flow.claims.get(k,{}).get('actor')=='human')
+            key=job.get('key')or next(k for k in('laptop','keyboard','mouse')if self.flow.claims.get(k,{}).get('actor')=='human')
             station='new_desk'if job.get('held')else'old_desk'
             seat=self.seats[station];c=self.centers[station]
             grip_x=(self.destination_root(key)[0]-self.human_grips[key][0]if station=='new_desk'
@@ -224,6 +227,23 @@ class InterdependentWorkspaceWorld(NaturalCarryWorkspaceWorld):
         self.visualizers=views['visualizers']
         if float(self.sim.get_world_time())!=clock:raise RuntimeError('Capture advanced native time')
         return views
+
+    def camera_clear(self,eye,target,actor_name):
+        if not super().camera_clear(eye,target,actor_name):return False
+        job=getattr(self,'jobs',{}).get(1,{})
+        if actor_name!='human'or job.get('key')not in self.items:return True
+        # A clear torso ray did not establish visible hands: the destination
+        # monitor hid the mouse/place pose in V. Use the same fixed camera
+        # candidates, with additional CURRENT hand/prop rays only.
+        obj=self.items[job['key']];human=self.actor(1).sim_obj
+        excluded={int(human.object_id),int(obj.object_id)}|{int(x)for x in human.link_object_ids}
+        eye=self.np.asarray(eye)
+        for point in(obj.translation,self.actor(1).ee_transform(self.HUMAN_CARRY_HAND).translation):
+            d=self.np.asarray(point)-eye;length=float(self.np.linalg.norm(d))
+            if length<1e-6:continue
+            hits=self.sim.cast_ray(self.hs.geo.Ray(self.mn.Vector3(eye),self.mn.Vector3(d/length)),max_distance=length).hits
+            if any(int(h.object_id)not in excluded and float(h.ray_distance)<length-.03 for h in hits):return False
+        return True
 
     def after_interval(self,elapsed):
         clear=self.observation()['keyboard_slot_clear']

@@ -29,12 +29,13 @@ def tip(w,pose,name):
     return w.np.asarray(_world(node).transform_point(w.mn.Vector3(box_end(w.runtime['humanoid_urdf'],name))))
 
 
-def targets_local(w):
-    b=w.items['keyboard'].aabb;x=float(b.max[0]);y=float(b.max[1])+.005
-    return [[x-.013,y,.02],[x+.007,y,.02]]
+def targets_local(w,key="keyboard"):
+    b=w.items[key].aabb;x=float(b.max[0]);y=float(b.max[1])+.005
+    z=max(float(b.min[2])+.005,min(.02,float(b.max[2])-.005))
+    return [[x-.013,y,z],[x+.007,y,z]]
 
 
-def authored_fingers(w,pose):
+def authored_fingers(w,pose,key="keyboard"):
     from .dinner_arm_pose_v9 import _names,urdf_hand_axes,_axis_q,_qm,_q,bounded_thumb_opposition,natural_palm_frame
     np=w.np;a=pose.human;obj=a.sim_obj;names=_names(a)
     axes=urdf_hand_axes(w.runtime['humanoid_urdf'],'right')
@@ -78,7 +79,7 @@ def authored_fingers(w,pose):
         thumb_joint_caps_radians=list(caps),physical_skin_or_force_contact=False,
         index_box_end_world=tip(w,pose,'right_index3').tolist(),thumb_box_end_world=tip(w,pose,'right_thumb3').tolist(),
         target_thumb_box_end_world=goal.tolist(),paused_finger_seed_only=True)
-    w.write('keyboard_pinch_finger_seed_latest.json',receipt)
+    w.write(key+'_pinch_finger_seed_latest.json',receipt)
     if abs(gap-.020)>.016:raise RuntimeError('Authored thumb/index proxy gap '+str(gap)+' cannot meet original8mm paired targets')
     return receipt
 
@@ -103,11 +104,11 @@ def open_fingers(w,pose):
     pose.apply()
 
 
-def attachment_specs(w,pose,desired):
+def attachment_specs(w,pose,desired,key="keyboard"):
     from .dinner_cooking_motion import alignment_rotation
     np=w.np;E=pose.human.ee_transform(1);inverse=E.inverted()
     actual=[tip(w,pose,n)for n in('right_index3','right_thumb3')]
-    wanted=[np.asarray(desired.transform_point(w.mn.Vector3(p)))for p in targets_local(w)]
+    wanted=[np.asarray(desired.transform_point(w.mn.Vector3(p)))for p in targets_local(w,key)]
     R=np.asarray(alignment_rotation(actual[1]-actual[0],wanted[1]-wanted[0]))
     target=np.mean(wanted,axis=0)-R@(np.mean(actual,axis=0)-np.asarray(E.translation))
     specs=[dict(local_point=list(inverse.transform_point(w.mn.Vector3(a))),target_world=b.tolist(),

@@ -3,8 +3,8 @@
   "native_ready": false,
   "primary_reference_ready": false,
   "stage": "CPU_CONTRACT_TESTED",
-  "CPU_workspace_tests": 145,
-  "new_V6_contracts": 12,
+  "CPU_workspace_tests": 147,
+  "new_V6_contracts": 14,
   "historical_combined_CPU": {
     "count": 1419,
     "expected_skips": 10,
@@ -20,9 +20,13 @@
     "K numeric arm pose PASS but ROOT visual NOT_QUALIFIED, therefore not a valid full-reference prerequisite",
     "M source palm-down pose rejected under original arm guards",
     "Q seed108610010 Env closed/return0; grasp/carry/place paused endpoints PASS, actual task ACK and motor0",
-    "K/M/Q206-file closed archive CRC/all manifest SHA PASS; no independent native replay"
+    "K/M/Q206-file closed archive CRC/all manifest SHA PASS; no independent native replay",
+    "R actual full run closed at tick2455/native40.912 before human mouse grasp; not task/model success",
+    "T/U paused mouse carry rejected, V source-calibrated origin-only carry/full final pose passed; original anatomy and8mm tolerances retained",
+    "W adds current actual hand/prop camera rays; three raw PNGs directly reviewed, destination hand now visible; S append-only visual review correction preserves the initial false V/W byte-equality assumption",
+    "R/T/U/V/W2146files114127963B ZIP17d1c680... PC CRC/all manifest SHA PASS, dense raw frames preserved on server"
   ],
-  "current_candidate": "Q three paused keyboard poses: actual URDF fingertip FK pinch, natural arm guards and ROOT PNG review PASS. R whole-reference manually started, not yet complete.",
+  "current_candidate": "S full reference running with current mouse edge staging/case pinch/free carry tilt and strict final pose; W three source-calibrated paused mouse poses and raw PNG review passed.",
   "remaining": [
     "whole V6 episode with actual calibrated keyboard transport and opening withdraw",
     "whole-video transition visual review",

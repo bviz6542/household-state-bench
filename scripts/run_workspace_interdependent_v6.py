@@ -10,7 +10,7 @@ def component(world,key='laptop'):
     from household_state_bench.workspace_human_reach_v14 import set_fraction
     w=world;w.VIEWER_TITLE='V6 PAUSED POSE DIAGNOSTIC | NOT A TASK EXECUTION'
     pins=sensor_nodes(w);initial=PlanningSnapshot(w);initial._sensor_node_keepalive=pins
-    assert key in('laptop','keyboard')
+    assert key in('laptop','keyboard','mouse','usb_dock','usb_cable')
     w.jobs[1]=dict(type='transport',key=key,phase='approach',held=False,points=[])
     point=w.route(1,w.items[key].translation)[-1]
     w.set_ground(1,point,w.items[key].translation)
@@ -21,7 +21,7 @@ def component(world,key='laptop'):
             if phase=='place':
                 w.jobs[1]['held']=True
                 point=w.route(1,w.destination_root(key))[-1]
-                w.set_ground(1,point,w.destination_root(key));w.jobs[1]['held']=False
+                w.set_ground(1,point,w.destination_root(key))
                 desired=object_matrix(w,w.destination_root(key),3.141592653589793)
             else:desired=w.mn.Matrix4(w.items[key].transformation)if phase=='grasp'else carry_object_matrix(w,key)
             plan=plan_palm_reach(w,w.jobs[1],desired,phase,support_other=phase!='grasp')
@@ -31,19 +31,28 @@ def component(world,key='laptop'):
             pins=sensor_nodes(w);saved=PlanningSnapshot(w);saved._sensor_node_keepalive=pins
             try:
                 set_fraction(w,plan,1.)
+                if phase=='grasp':
+                    hypothetical_calibration=w.actor(1).ee_transform(w.HUMAN_CARRY_HAND).inverted()@w.items[key].transformation
                 # Hypothetical pose-only visual placement, never a grasp/action ACK.
-                if phase!='grasp':w.items[key].transformation=desired
+                if phase!='grasp':
+                    w.items[key].transformation=(w.actor(1).ee_transform(w.HUMAN_CARRY_HAND)@w.jobs[1]['hand_to_object']
+                        if key!='laptop'and phase=='carry'else desired)
                 views=w.capture_now();name='diagnostic_'+phase
                 for v in('bird','human','robot'):views['frames'][v].save(w.out/'snapshots'/(name+'_'+v+'.png'))
                 w.render(name,record=False)
                 rows.append(dict(phase=phase,native_time=float(w.sim.get_world_time()),
                     anatomical_receipt=plan['anatomical_receipt'],hypothetical_object_pose=phase!='grasp',
+                    hypothetical_grasp_frame_calibration=phase!='grasp',native_grasp_called=False,
                     task_ACKs=0,motor_intervals=0))
             finally:
                 for k,o in w.items.items():o.transformation=original[k]
                 saved.restore(PlanningClock(w._plan_event))
             if phase=='grasp'and plan.get('finger_seed'):
                 w.jobs[1]['finger_pose']=dict(plan['finger_seed'])
+            if phase=='grasp':
+                # Paused pose preflight also constrains later poses by this
+                # source hand/object calibration. This is not a native grasp.
+                w.jobs[1].update(held=True,hand_to_object=hypothetical_calibration)
     finally:
         for k,o in w.items.items():o.transformation=original[k]
         w.jobs.clear();clock=PlanningClock(w._plan_event)

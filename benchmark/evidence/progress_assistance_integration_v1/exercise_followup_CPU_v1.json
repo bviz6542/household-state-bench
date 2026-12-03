@@ -1,0 +1,26 @@
+{
+  "schema": "cpu_integration_followup_v1",
+  "source_commit_before_receipt": "b29a757b5bd6112aaad91575702d5c7440193d89",
+  "source_change": "Separate bilateral human bar release rotation, translation and original lowering; add actual reference branch-coverage gate before model",
+  "author_source_commit": "508a32ad434bea13badc7d0a04a96dd7a8c3a337",
+  "previous_published_main": "c68a888b25ec33525d09a37fe3faf6468da5c534",
+  "unit_tests": {
+    "tests": 1601,
+    "expected_Windows_skips": 10,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 34.666,
+    "log_sha256": "afaf0548bc90c8f50307df0dc66f2286766b7f041693c28f3709f7f5b9531adf"
+  },
+  "task_authoring_validate": {
+    "exit_code": 0,
+    "log_sha256": "7a5f29d421b72a586ebb8a4e583c804f6ead02c498ac9ebaf9a63ba497d2f052"
+  },
+  "prior_case_inventory_changed": false,
+  "private_human_future_in_model_inputs_added": false,
+  "independent_source_and_coverage_review": "docs/evidence/exercise_human_bar_release_v10/coverage_independent_supplement_v1.json",
+  "new_native_execution": "PENDING_AFTER_PUBLISH",
+  "new_Qwen27B": "PENDING_ACTUAL_CONTROLLED_REFERENCE_HUMAN_BAR_COVERAGE_AND_TERMINAL_GATE",
+  "training": false,
+  "hosted_CI_claimed": false
+}

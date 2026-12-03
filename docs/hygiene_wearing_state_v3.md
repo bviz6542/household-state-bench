@@ -2,7 +2,8 @@
 
 H3 is an explicit graph-bound measurement variant of the same eight-work evening-care
 task. It reuses the H2 physical world, motions, public mission, static grammar,
-three same-tick model images and own-feedback boundary. H2 remains unchanged.
+three same-tick model images and own-feedback boundary. H2's goals and physical
+motion sequence remain unchanged.
 The new worker kinds and pinned private contract prevent an old H2 result from
 being presented as an H3 result.
 
@@ -11,6 +12,16 @@ existing C2 mesh bytes. Its fit is `UNSUPPORTED`: the seams are discontinuous,
 and this is not naturally fitted clothing, cloth dynamics or force/contact
 validation. The H019 failure and the consumed 107040020 paused-pose diagnostic
 retain their original meaning. Neither is a successful dressing/reference run.
+
+The first actual H3 reference (seed 107040021, published main 615c3079) stopped
+after six work ACKs at native tick 1366. Its visibility probe already returned
+the `part` label, while the shared representation tried to add that keyword
+again. This raised a Python `TypeError`; it was not a VLM result or a measured
+garment-visibility failure. A subsequent shared metadata correction accepts an
+already matching label, rejects mismatched labels, and copies the row without
+changing the probe. Native-ID, visibility, pixel, motion and goal checks remain
+in force. The failed source, seed and raw episode are preserved; this correction
+does not relabel that episode as completed or authorize its repetition.
 
 ## What is preserved
 

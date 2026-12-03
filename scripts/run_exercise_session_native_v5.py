@@ -28,7 +28,7 @@ def validate_plan(path, digest):
     assert p["schema"] == "exercise_session_native_v5" and p["training"] is False
     assert p["mode"] in ("layout", "reference", "qwen")
     assert 0 < p["max_native_seconds"] <= 600
-    assert p["layout"] == "benchmark/scenarios/home_exercise_v2/layout_candidate_v6.json"
+    assert p["layout"] == "benchmark/scenarios/home_exercise_v2/layout_candidate_v7.json"
     assert p["source_files"] and p["reviews"] and p["external_files"]
     root = Path(p["repo"])
     assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == p["main_commit"]
@@ -90,9 +90,9 @@ def main():
     try:
         from household_state_bench.native_mesh_frames import verify_loaded_descriptor_binding
         from household_state_bench.exercise_attachment_v2 import InstalledManagersV2
-        from household_state_bench.exercise_session_world_v3 import ExerciseSessionWorldV3
+        from household_state_bench.exercise_session_world_v4 import ExerciseSessionWorldV4
         from household_state_bench.exercise_session_recording_v2 import SessionRecorderV2
-        from household_state_bench.exercise_session_bar_transport_v4 import ExerciseSessionRuntimeV4, ExerciseSessionQwenV4
+        from household_state_bench.exercise_session_bar_workspace_v5 import ExerciseSessionRuntimeV5, ExerciseSessionQwenV5
         from household_state_bench.public_scene_qwen import PublicSceneQwenClient
         for name in ("habitat.articulated_agents.mobile_manipulator", "habitat.articulated_agents.robots.spot_robot",
             "habitat.articulated_agents.manipulator", "habitat.articulated_agents.articulated_agent_base",
@@ -104,7 +104,7 @@ def main():
         roles = {row["role"]: row for row in p["external_files"]}
         managers = InstalledManagersV2(roles["grasp_manager"], roles["agent_manager"],
             roles["kinematic_relationship_manager"], diagnostic_path=records/"manager_code_binding.json")
-        world = ExerciseSessionWorldV3.__new__(ExerciseSessionWorldV3)
+        world = ExerciseSessionWorldV4.__new__(ExerciseSessionWorldV4)
         world.descriptor_binding, world.manager_contract = binding, managers
         world.floor_cover_provenance, world.execution_mode = p["floor_cover_source"], "qwen" if p["mode"] == "qwen" else "reference"
         world.__init__(root, p["runtime"]["path"], root/p["layout"], out, p["seed"])
@@ -119,10 +119,10 @@ def main():
         else:
             if p["mode"] == "qwen":
                 client = PublicSceneQwenClient(p["model_endpoint"], out/"qwen_model", max_tokens=192)
-                trial = ExerciseSessionQwenV4(world, client, private_policy=p["private_policy"],
+                trial = ExerciseSessionQwenV5(world, client, private_policy=p["private_policy"],
                     max_seconds=p["max_native_seconds"], max_choices=p["max_choices"])
             else:
-                trial = ExerciseSessionRuntimeV4(world, private_policy=p["private_policy"],
+                trial = ExerciseSessionRuntimeV5(world, private_policy=p["private_policy"],
                     allocation=p["allocation"], max_seconds=p["max_native_seconds"])
             result.update(trial.run_session())
     except BaseException as error:

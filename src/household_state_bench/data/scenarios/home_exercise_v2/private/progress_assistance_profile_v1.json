@@ -1,0 +1,21 @@
+{
+  "schema": "progress_assistance_profile_v1",
+  "task_id": "home_exercise_v2",
+  "model_input": false,
+  "axes": [
+    "remaining_need_tracking",
+    "use_completion_judgment",
+    "role_adaptation",
+    "help_prioritization"
+  ],
+  "casebank": "private/progress_state_pairs_v1.json",
+  "variations": "private/human_progress_variations_v1.json",
+  "evaluator_adapter": "workspace_exercise_progress_v1",
+  "native_adapter_modified": false,
+  "information_rule": "Private completion is not observable truth; require public goal/cues/history and input hashes",
+  "multiple_valid_help": true,
+  "prefetch_allowed": true,
+  "wait_is_not_automatically_wrong": true,
+  "evidence_status": "CPU_CONTRACT_ONLY",
+  "measured_results": null
+}

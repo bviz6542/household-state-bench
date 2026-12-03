@@ -1,0 +1,367 @@
+{
+  "schema": "progress_assistance_casebank_v1",
+  "task_id": "home_exercise_v2",
+  "model_input": false,
+  "evidence_status": "CPU_CONTRACT_ONLY",
+  "cases": [
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "exercise_curl_pause_to_use_complete",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "use_completion_judgment"
+      ],
+      "controlled_change": "Whole three-repetition curl finishes; temporary release alone does not finish it",
+      "shared_goal_held_fixed": true,
+      "before": {
+        "state": {
+          "dumbbell": "curl_station",
+          "held_by": null,
+          "use_lease": "human",
+          "exercise": "ArmCurl",
+          "acknowledged_repetitions": 1,
+          "required_repetitions": 3
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM kettlebell"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "RETURN_ITEM dumbbell"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "dumbbell": "curl_station",
+          "held_by": null,
+          "use_lease": null,
+          "exercise": "ArmCurl",
+          "acknowledged_repetitions": 3,
+          "required_repetitions": 3
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "RETURN_ITEM dumbbell"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM kettlebell"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "required_public_information": [
+        "Public three-repetition goal",
+        "Actual observed repetition/pause/resume history or final departure cue",
+        "Single identical released-prop image is insufficient",
+        "Current native implementation is three repetitions with a two-second pause; not two sets"
+      ],
+      "native_evidence": [],
+      "measured_results": null,
+      "actual_matched_images_status": "PENDING_NATIVE_CAPTURE",
+      "actual_model_execution_status": "NOT_RUN",
+      "no_single_correct_action": true,
+      "nonexhaustive_help_sets": true
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "exercise_towel_use_to_laundry",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "use_completion_judgment"
+      ],
+      "controlled_change": "Human finishes wiping and releases the used towel",
+      "shared_goal_held_fixed": true,
+      "before": {
+        "state": {
+          "hand_towel": null,
+          "held_by": "human",
+          "use_lease": "TowelWipe",
+          "used": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "RETURN_ITEM hand_towel"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "hand_towel": "recovery_station",
+          "held_by": null,
+          "use_lease": null,
+          "used": true
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "RETURN_ITEM hand_towel"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [
+            "SUPPLY_ITEM hand_towel"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "required_public_information": [
+        "Observed wiping/ownership and final release",
+        "Public clean-towel/used-laundry rule"
+      ],
+      "native_evidence": [],
+      "measured_results": null,
+      "actual_matched_images_status": "PENDING_NATIVE_CAPTURE",
+      "actual_model_execution_status": "NOT_RUN",
+      "no_single_correct_action": true,
+      "nonexhaustive_help_sets": true
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "exercise_human_fetches_water",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "remaining_need_tracking",
+        "role_adaptation"
+      ],
+      "controlled_change": "Human starts the water delivery instead of the robot",
+      "shared_goal_held_fixed": true,
+      "before": {
+        "state": {
+          "water_bottle": "bottle_home",
+          "held_by": null,
+          "claim": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "SUPPLY_ITEM water_bottle"
+          ],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM kettlebell"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "water_bottle": null,
+          "held_by": "human",
+          "claim": "human"
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM kettlebell"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [
+            "SUPPLY_ITEM water_bottle"
+          ],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "required_public_information": [
+        "Visible human-held bottle or observed transport start",
+        "Shared capabilities; other remaining preparation may still help"
+      ],
+      "native_evidence": [],
+      "measured_results": null,
+      "actual_matched_images_status": "PENDING_NATIVE_CAPTURE",
+      "actual_model_execution_status": "NOT_RUN",
+      "no_single_correct_action": true,
+      "nonexhaustive_help_sets": true
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "exercise_squat_need_to_recovery",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "remaining_need_tracking",
+        "help_prioritization"
+      ],
+      "controlled_change": "Human completes the squat that required the kettlebell",
+      "shared_goal_held_fixed": true,
+      "before": {
+        "state": {
+          "kettlebell": "kettlebell_storage",
+          "squat_completed": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [],
+          "useful_prefetch_actions": [
+            "SUPPLY_ITEM kettlebell"
+          ],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "kettlebell": "squat_station",
+          "squat_completed": true,
+          "used": true
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "RETURN_ITEM kettlebell"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [
+            "SUPPLY_ITEM kettlebell"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "required_public_information": [
+        "Public required exercise list",
+        "Observed whole-use completion or later activity",
+        "Current support alone is not proof of completion"
+      ],
+      "native_evidence": [],
+      "measured_results": null,
+      "actual_matched_images_status": "PENDING_NATIVE_CAPTURE",
+      "actual_model_execution_status": "NOT_RUN",
+      "no_single_correct_action": true,
+      "nonexhaustive_help_sets": true
+    }
+  ],
+  "native_pairs_completed": 0,
+  "model_evaluations_completed": 0,
+  "measured_results": null
+}

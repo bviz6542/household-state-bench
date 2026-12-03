@@ -1,0 +1,26 @@
+{
+  "schema": "human_progress_variations_v1",
+  "task_id": "workspace_relocation_v6",
+  "model_input": false,
+  "prospective": true,
+  "profiles": [
+    {
+      "id": "prepare_first",
+      "controller_field": "private_policy",
+      "selector_implemented": true,
+      "native_status": "ONE_EXISTING_PREPARE_FIRST_REFERENCE_ONLY",
+      "effect": "Finish current source work; select currently enabled work/transport"
+    },
+    {
+      "id": "available_peripheral",
+      "controller_field": "private_policy",
+      "selector_implemented": true,
+      "native_status": "PENDING_THIS_VARIATION",
+      "effect": "When free, prefer available dock/keyboard/mouse before laptop/cable; preserve all capabilities"
+    }
+  ],
+  "selected_profile_hidden": true,
+  "capabilities_shared": true,
+  "no_future_sequence_in_model_input": true,
+  "measured_results": null
+}

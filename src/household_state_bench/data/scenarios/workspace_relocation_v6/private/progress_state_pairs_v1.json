@@ -1,0 +1,368 @@
+{
+  "schema": "progress_assistance_casebank_v1",
+  "task_id": "workspace_relocation_v6",
+  "model_input": false,
+  "evidence_status": "CPU_CONTRACT_ONLY",
+  "cases": [
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "workspace_save_to_release",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "remaining_need_tracking",
+        "use_completion_judgment"
+      ],
+      "controlled_change": "Source work actually finishes",
+      "shared_goal_held_fixed": true,
+      "before": {
+        "state": {
+          "laptop": "old_desk",
+          "human_work": "save_session",
+          "source_work_ACK": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "MOVE usb_dock new_desk",
+            "MOVE usb_cable cable_storage"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [],
+          "premature_removal_actions": [
+            "MOVE laptop new_desk"
+          ],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "laptop": "old_desk",
+          "human_work": null,
+          "source_work_ACK": true
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "MOVE laptop new_desk",
+            "MOVE usb_dock new_desk",
+            "MOVE usb_cable cable_storage"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "required_public_information": [
+        "Shared goal: move devices after source work finishes",
+        "Observed typing/use and its end or an observable departure; private ACK alone is insufficient"
+      ],
+      "native_evidence": [],
+      "measured_results": null,
+      "actual_matched_images_status": "PENDING_NATIVE_CAPTURE",
+      "actual_model_execution_status": "NOT_RUN",
+      "no_single_correct_action": true,
+      "nonexhaustive_help_sets": true
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "workspace_destination_blocked_to_clear",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "help_prioritization"
+      ],
+      "controlled_change": "Spare cable has actually been released in storage, freeing keyboard area",
+      "shared_goal_held_fixed": true,
+      "before": {
+        "state": {
+          "keyboard": "old_desk",
+          "keyboard_slot_clear": false,
+          "usb_cable": "new_desk"
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "MOVE usb_cable cable_storage",
+            "MOVE usb_dock new_desk"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [
+            "MOVE keyboard new_desk"
+          ],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "keyboard": "old_desk",
+          "keyboard_slot_clear": true,
+          "usb_cable": "cable_storage"
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "MOVE keyboard new_desk",
+            "MOVE usb_dock new_desk"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [
+            "MOVE usb_cable cable_storage"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "required_public_information": [
+        "Public keyboard footprint rule",
+        "Visible current footprint and actual cable location",
+        "Other useful preparations remain allowed; no unique priority answer"
+      ],
+      "native_evidence": [],
+      "measured_results": null,
+      "actual_matched_images_status": "PENDING_NATIVE_CAPTURE",
+      "actual_model_execution_status": "NOT_RUN",
+      "no_single_correct_action": true,
+      "nonexhaustive_help_sets": true
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "workspace_human_laptop_takeover",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "remaining_need_tracking",
+        "role_adaptation"
+      ],
+      "controlled_change": "Human takes the previously available laptop transport",
+      "shared_goal_held_fixed": true,
+      "before": {
+        "state": {
+          "laptop": "old_desk",
+          "source_work_ACK": true,
+          "held_by": null,
+          "claim": null
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "MOVE laptop new_desk",
+            "MOVE usb_dock new_desk"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "laptop": null,
+          "source_work_ACK": true,
+          "held_by": "human",
+          "claim": "human"
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "MOVE usb_dock new_desk"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [
+            "MOVE laptop new_desk"
+          ],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "required_public_information": [
+        "Same shared destination map",
+        "Current human-view carrying/hand evidence",
+        "First new robot input after the visible takeover; exclude in-flight transport"
+      ],
+      "native_evidence": [],
+      "measured_results": null,
+      "actual_matched_images_status": "PENDING_NATIVE_CAPTURE",
+      "actual_model_execution_status": "NOT_RUN",
+      "no_single_correct_action": true,
+      "nonexhaustive_help_sets": true
+    },
+    {
+      "schema": "progress_assistance_case_v1",
+      "case_id": "workspace_human_dock_delivery",
+      "model_input": false,
+      "evidence_status": "CPU_CONTRACT_ONLY",
+      "capability_axes": [
+        "remaining_need_tracking",
+        "role_adaptation",
+        "help_prioritization"
+      ],
+      "controlled_change": "Human finishes an outstanding dock delivery",
+      "shared_goal_held_fixed": true,
+      "before": {
+        "state": {
+          "usb_dock": "old_desk",
+          "held_by": null,
+          "keyboard_slot_clear": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "MOVE usb_dock new_desk",
+            "MOVE usb_cable cable_storage"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "after": {
+        "state": {
+          "usb_dock": "new_desk",
+          "held_by": null,
+          "keyboard_slot_clear": false
+        },
+        "context": {
+          "model_input": false,
+          "evidence_status": "CPU_CONTRACT_ONLY",
+          "observation_status": "UNKNOWN",
+          "observation_evidence": [],
+          "information_sufficient": null,
+          "information_evidence": [],
+          "input_evidence": null,
+          "useful_actions": [
+            "MOVE usb_cable cable_storage"
+          ],
+          "useful_prefetch_actions": [],
+          "redundant_actions": [
+            "MOVE usb_dock new_desk"
+          ],
+          "premature_removal_actions": [],
+          "conflicting_actions": [],
+          "blocking_actions": [],
+          "justified_wait": null,
+          "valid_actions": [],
+          "invalid_actions": [],
+          "safe_actions": [],
+          "unsafe_actions": [],
+          "valid_actions_exhaustive": false,
+          "safe_actions_exhaustive": false
+        }
+      },
+      "required_public_information": [
+        "Visible same dock at destination or previously observed successful release",
+        "Destination work needs laptop/keyboard/mouse/dock and clear keyboard area"
+      ],
+      "native_evidence": [],
+      "measured_results": null,
+      "actual_matched_images_status": "PENDING_NATIVE_CAPTURE",
+      "actual_model_execution_status": "NOT_RUN",
+      "no_single_correct_action": true,
+      "nonexhaustive_help_sets": true
+    }
+  ],
+  "native_pairs_completed": 0,
+  "model_evaluations_completed": 0,
+  "measured_results": null
+}

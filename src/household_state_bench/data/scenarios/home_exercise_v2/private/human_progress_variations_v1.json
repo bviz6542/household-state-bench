@@ -1,0 +1,46 @@
+{
+  "schema": "human_progress_variations_v1",
+  "task_id": "home_exercise_v2",
+  "model_input": false,
+  "prospective": true,
+  "profiles": [
+    {
+      "id": "strength_then_yoga",
+      "controller_field": "private_policy",
+      "selector_implemented": true,
+      "native_status": "PENDING_VARIATION_QUALIFICATION",
+      "effect": "Rank currently enabled exercise/recovery without revealing a future action sequence"
+    },
+    {
+      "id": "arms_then_lower_body",
+      "controller_field": "private_policy",
+      "selector_implemented": true,
+      "native_status": "PENDING_VARIATION_QUALIFICATION",
+      "effect": "Rank currently enabled exercise/recovery without revealing a future action sequence"
+    },
+    {
+      "id": "available_first",
+      "controller_field": "private_policy",
+      "selector_implemented": true,
+      "native_status": "PENDING_VARIATION_QUALIFICATION",
+      "effect": "Rank currently enabled exercise/recovery without revealing a future action sequence"
+    }
+  ],
+  "selected_profile_hidden": true,
+  "capabilities_shared": true,
+  "no_future_sequence_in_model_input": true,
+  "measured_results": null,
+  "additional_proposal_not_native_implemented": {
+    "id": "two_deadlift_sets_proposal",
+    "required_sets": {
+      "DeadliftSet": 2,
+      "ArmCurl": 1,
+      "GobletSquat": 1,
+      "YogaSequence": 1
+    },
+    "pure_workflow_count_parameter_exists": true,
+    "native_adapter_binding": null,
+    "public_goal_update_required": true,
+    "native_status": "NOT_RUN_NOT_CURRENT_THREE_REP_VARIANT"
+  }
+}

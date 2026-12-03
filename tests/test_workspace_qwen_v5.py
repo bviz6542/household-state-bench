@@ -66,6 +66,10 @@ class WorkspaceQwenV5Boundaries(unittest.TestCase):
         row['native_pid']=module.os.getpid()
         with patch.object(module.Path,'exists',return_value=True),patch.object(module.Path,'read_text',return_value=json.dumps(row)),patch.object(module,'sha',return_value='c'*64):
             self.assertEqual(module.seed_binding(plan)['native_pid'],module.os.getpid())
+        # Parent's fresh file can become visible before its JSON is complete.
+        with patch.object(module.Path,'exists',return_value=True),patch.object(module.Path,'read_text',side_effect=['{',json.dumps(row)]),patch.object(module,'sha',return_value='c'*64),patch.object(module.time,'sleep') as pause:
+            self.assertEqual(module.seed_binding(plan)['native_pid'],module.os.getpid())
+            pause.assert_called_once_with(.02)
 
     def sampled(self, reply):
         world=self.fake();world.sim=SimpleNamespace(get_world_time=lambda:2.)

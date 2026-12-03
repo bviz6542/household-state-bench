@@ -33,11 +33,14 @@ def seed_binding(plan, timeout=10.):
     """Parent publishes fresh reservation after Popen; no Env before it matches."""
     path = SHARED/'outputs/operator_records/three_task_seed_reservations'/(str(plan['seed'])+'.json')
     end = time.monotonic()+timeout
-    while not path.exists():
-        if not Path('/proc/'+str(os.getppid())).exists() or time.monotonic() >= end:
-            raise RuntimeError('Live parent seed reservation missing')
-        time.sleep(.02)
-    row = json.loads(path.read_text(encoding='utf-8'))
+    while True:
+        try:
+            row = json.loads(path.read_text(encoding='utf-8'))
+            break
+        except (FileNotFoundError, json.JSONDecodeError):
+            if not Path('/proc/'+str(os.getppid())).exists() or time.monotonic() >= end:
+                raise RuntimeError('Live parent seed reservation missing')
+            time.sleep(.02)
     if (row.get('seed') != plan['seed'] or row.get('task') != 'workspace'
             or row.get('parent_pid') != os.getppid() or row.get('native_pid') != os.getpid()
             or row.get('main_commit') != plan['main_commit']

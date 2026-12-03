@@ -14,6 +14,11 @@ def runner_functions(names,context):
     tree=ast.parse(SOURCE.read_text(encoding='utf-8'))
     execute=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='_execute')
     names=set(names)
+    if 'place'in names:
+        from household_state_bench.dinner_dining_layout_v11 import dining_offset, ORIGINAL
+        profile=getattr(context.get('args'),'dining_layout_profile',ORIGINAL)
+        context['dining_offsets']={name:dining_offset(name,value,profile)
+                                  for name,value in context['offsets'].items()}
     if names.intersection({'start_native','pickup','advance'}):
         names.add('verify_v10_cleanup_source')  # Actual dependency, not a no-op stand-in.
     nodes=[n for n in execute.body if isinstance(n,ast.FunctionDef)and n.name in names]
@@ -50,6 +55,19 @@ class Vector(list):
 
 
 class NaturalTransportIntegrationTests(unittest.TestCase):
+    def test_v11_target_is_dining_only_with_no_preview_object_movement(self):
+        obj=SimpleNamespace(translation=(9.,9.,9.),collision_shape_aabb=SimpleNamespace(min=(0.,-.03,0.)))
+        context=runner_functions({'place'},dict(stations={'dining_table':[1.,.8,2.],'storage':[3.,.8,4.]},
+            grounded=True,soups=False,natural_motion=False,args=SimpleNamespace(dining_layout_profile='inset_columns_v11'),
+            offsets={'plate_1':(-.23,-.18)},source_offsets={'plate_1':(0.,-.46)},last_placed={},
+            mn=SimpleNamespace(Vector3=lambda p:tuple(p))))
+        dining=context['place'](obj,'dining_table','plate_1',apply=False)
+        storage=context['place'](obj,'storage','plate_1',apply=False)
+        self.assertAlmostEqual(dining[0],.79)
+        self.assertAlmostEqual(storage[0],3.)
+        self.assertAlmostEqual(storage[2],3.54)
+        self.assertEqual(obj.translation,(9.,9.,9.));self.assertEqual(context['last_placed'],{})
+
     def test_destination_preview_does_not_move_object_or_commit_last_placed(self):
         obj=SimpleNamespace(translation=(9.,9.,9.),collision_shape_aabb=SimpleNamespace(min=(0.,-.03,0.)))
         context=runner_functions({'place'},dict(stations={'dining_table':[1.,.8,2.]},grounded=True,soups=False,natural_motion=False,

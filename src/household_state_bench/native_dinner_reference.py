@@ -334,6 +334,17 @@ def _execute(args):
     if expanded:
         from .dinner_recipe_v5 import INGREDIENT_OFFSETS
         offsets.update(INGREDIENT_OFFSETS)
+    from .dinner_dining_layout_v11 import dining_offset, ORIGINAL as ORIGINAL_DINING_LAYOUT
+    dining_profile=getattr(args,'dining_layout_profile',ORIGINAL_DINING_LAYOUT)
+    dining_offsets={name:dining_offset(name,value,dining_profile)for name,value in offsets.items()}
+    if dining_profile!=ORIGINAL_DINING_LAYOUT:
+        write('dining_layout_profile_v11.json',dict(profile=dining_profile,
+            original_offsets={name:list(value)for name,value in offsets.items()},
+            dining_offsets={name:list(value)for name,value in dining_offsets.items()},
+            applied_only_to='prospective_dining_table_transport_targets',
+            source_positions_changed=False,object_sizes_changed=False,planning_margin_m=.04,
+            reservation_padding_m=.025,release_margin_m=.012,
+            semantic_task_changed=False,post_release_position_correction=False))
     source_offsets={'plate_1':(0,-.46),'plate_2':(0,.46),
                     'spoon_1':(-.12,-.18),'spoon_2':(-.12,.18),
                     'napkin_1':(.04,-.18),'napkin_2':(.04,.18),
@@ -350,7 +361,7 @@ def _execute(args):
         elif soups and station=='serving_counter'and name in soup_bowls:
             p[2]+=-.17 if name==soup_bowls[0] else .17
         elif station in ('fridge','storage','dining_table','input_counter','sink'):
-            ox,oz=offsets[name]
+            ox,oz=(dining_offsets if station=='dining_table'else offsets)[name]
             if station=='sink': ox,oz=(.20, offsets[name][0])
             if station=='storage':ox,oz=source_offsets[name]
             p[0]+=ox;p[2]+=oz

@@ -61,6 +61,9 @@ def main():
     parser.add_argument('--portion-stance-plan',help='Native-validated fixed-layout V8 human stance calibration JSON')
     parser.add_argument('--wash-stance-plan',help='Measured natural_v9 wash approach proposal; the full run must walk and revalidate it')
     parser.add_argument('--human-motion-profile',default='legacy',choices=['legacy','natural_v9'])
+    parser.add_argument('--dining-layout-profile',default='original_v9',
+                        choices=['original_v9','inset_columns_v11'],
+                        help='Explicit V11 scene layout: move the two setting columns 2cm inward; sizes and bowl clearance guards unchanged')
     parser.add_argument('--portion-motion-profile',default='match_human',choices=['match_human','legacy'],
                         help='A full revised-preparation reference can retain validated legacy serving motions')
     parser.add_argument('--motion-showcase',action='store_true',help='Operator-only bounded human motion engineering render, not a task trial')
@@ -73,6 +76,8 @@ def main():
     args = parser.parse_args()
     if args.human_motion_profile!='legacy'and args.scenario_version!='v8':
         raise ValueError('Natural human motion currently binds the unchanged V8 task only')
+    if args.dining_layout_profile!='original_v9'and(args.scenario_version!='v8'or args.human_motion_profile!='natural_v9'):
+        raise ValueError('V11 layout requires the existing V8 dinner task and natural_v9 transport')
     if args.wash_stance_plan and(args.human_motion_profile!='natural_v9'or args.setup_only):
         raise ValueError('A wash approach proposal belongs to a full natural_v9 reference')
     if args.human_motion_profile=='natural_v9'and not args.setup_only and not args.wash_stance_plan:
@@ -187,6 +192,7 @@ def main():
         tool_geometry_qa=args.tool_geometry_qa,human_motion_profile=args.human_motion_profile,motion_showcase=args.motion_showcase,
         wash_stance_plan=args.wash_stance_plan,
         portion_motion_profile=args.portion_motion_profile,
+        dining_layout_profile=args.dining_layout_profile,
         motion_showcase_stage=args.motion_showcase_stage,
         natural_portion_calibration=args.natural_portion_calibration,
         max_native_seconds=args.seconds, argv=list(sys.argv), native_python=sys.executable,

@@ -23,6 +23,7 @@ from .family_livingroom_config import PACK_SECONDS,PACK_VISIBLE_HOLD_SECONDS,PAC
 from .native_family_livingroom_putdown import PROFILE as HUMAN_TABLE_PUTDOWN_PROFILE,WALK_PROFILE as HUMAN_WALK_PROFILE,HumanHeldTablePutdown,BODY_LEAN_SPEC,declared_body_reach
 
 VERSION='family_livingroom_table10_r17_single_heading_constrained_half_step'
+SCHEDULER_PROFILE='CURRENT_WORK_PIPELINE_AND_REAL_STANDBY_V20'
 GOAL_SEMANTICS='VISUAL_TOP_PACKING_PROXY_NOT_PHYSICAL_INSIDE'
 GRASP_PROFILE='PROPS12_VISUAL_AABB_TOP_CENTER_BAGS4_ORIGINAL_70_PERCENT'
 PACK_START_PROFILE='KINEMATIC_SEATED_PACK_START_NO_CONTACT_OR_REACH'
@@ -332,6 +333,7 @@ class LivingroomReference(FamilyReference):
         self.max_seconds=float(max_seconds);self.native_start=float(world.sim.get_world_time())
         if not math.isfinite(self.max_seconds) or self.max_seconds<=0:raise ValueError('Explicit finite positive native deadline required')
         self.jobs={};self.events=[];self.pose_records=[];self.static_references=[];self.frame_records=[];self.walk_samples=[];self.idle_seated_pose=None;self.current_seated_cache=None
+        self.human_standby_settled=False;self.scheduler_profile=SCHEDULER_PROFILE
         self.packed=set();self.finished=set();self.delivered=set();self.supplied=set();self.member_ids={b:[] for b in BAG_MEMBERS}
         self.work_target=None;self.last_frame=None;self.input_samples=set();self.error=None;self.terminal_native=None
         self.source_surface=world.source_surfaces;self.protocol=load_protocol();self.robot_client=None;self.robot_feedback=[];self.decisions=[];self.model_requests=0
@@ -393,6 +395,7 @@ class LivingroomReference(FamilyReference):
         return not points
 
     def start_transport_for(self,uid,kind,key):
+        if uid==1:self.human_standby_settled=False
         claim=self.flow.claim_transport(key,kind,'human' if uid else 'robot')
         self.jobs[uid]=dict(kind=kind,key=key,phase='approach',held=False,destination=claim['destination'],origin_slot=claim['origin_slot'],origin_cleared=claim['origin_cleared'],start_tick=self.w.tick,points=self.route(uid,self.grip_world(key)))
         self.event('actor_transport_started',actor_uid=uid,object_id=key,kind=kind,destination=claim['destination'])
@@ -832,6 +835,33 @@ class LivingroomReference(FamilyReference):
     def _reference_robot_choice(self):
         return self.flow.choose_robot_reference()
 
+    def start_human_work_standby(self):
+        """Return by a real route while idle; never claim a task or move a prop."""
+        if getattr(self,'human_standby_settled',False) or self.flow.current_progress()['complete']:
+            return False
+        if self.idle_seated_pose is not None:
+            self.human_standby_settled=True
+            return False
+        w=self.w
+        self.require(not w.grasp(1).is_grasped,'Idle work return requires an actually empty human hand')
+        points=self.route(1,w.seat_world)
+        position=w.np.asarray(w.actor(1).base_pos,dtype=float)
+        if not any(float(w.np.linalg.norm(w.np.asarray(p)-position))>1e-6 for p in points):
+            self.human_standby_settled=True
+            return False
+        self.jobs[1]=dict(kind='ReturnToWork',key='',phase='walk_to_work_standby',held=False,
+            points=points,start_tick=w.tick)
+        self.event('HUMAN_RETURN_TO_WORK_STARTED',start_position=position.tolist(),
+            actual_route=[w.np.asarray(p).tolist() for p in points],task_claim=False,task_work_credit=False)
+        return True
+
+    def advance_human_work_standby(self,job):
+        if not self.move(1,job['points']):return False
+        self.standing_reset();self.human_standby_settled=True
+        self.event('HUMAN_RETURN_TO_WORK_COMPLETED',actual_position=list(self.w.actor(1).base_pos),
+            task_claim=False,task_work_credit=False)
+        return True
+
     def _robot_choice(self):
         if self.robot_client is None:return self._reference_robot_choice()
         if self.model_requests>=128:raise RuntimeError('MODEL_DECISION_BUDGET_EXHAUSTED: no silent human-only completion')
@@ -859,6 +889,14 @@ class LivingroomReference(FamilyReference):
         self.w.write('robot_feedback.json',self.robot_feedback)
 
     def schedule(self):
+        # A return-to-work walk has no semantic lease and may yield immediately
+        # to newly available work. It must not serialize the other actor.
+        if self.jobs.get(1,{}).get('kind')=='ReturnToWork':
+            next_human=self.flow.private_next_step()
+            if next_human['kind']!='Wait':
+                del self.jobs[1]
+                self.event('HUMAN_RETURN_TO_WORK_INTERRUPTED_FOR_CURRENT_WORK',
+                    current_choice=next_human['kind'],actual_position=list(self.w.actor(1).base_pos))
         # Give the robot its actual current-state decision before the private
         # human fallback claims bags. This order is identical in both arms.
         if 0 not in self.jobs or 1 not in self.jobs:self.event('dispatch_order',actor_order=['robot','human'],same_rule_reference_qwen=True)
@@ -883,6 +921,7 @@ class LivingroomReference(FamilyReference):
             elif kind=='FinishBag':
                 self.jobs[1]=dict(kind='FinishBag',key=choice['bag_id'],bag=choice['bag_id'],phase='to_seat',held=False,
                     points=[] if self.idle_seated_pose is not None else self.route(1,self.w.seat_world))
+            elif kind=='Wait':self.start_human_work_standby()
 
     def capture(self,snapshot=None,final_hold=False,record=True):
         from .family_livingroom_inputs import export_input
@@ -922,7 +961,8 @@ class LivingroomReference(FamilyReference):
                 self.schedule()
                 for uid,job in list(self.jobs.items()):
                     if job['kind']=='Wait':continue
-                    done=self.advance_human_work(job) if uid==1 and job['kind'] in ('PackItem','FinishBag') else self.advance_transport(uid,job)
+                    if uid==1 and job['kind']=='ReturnToWork':done=self.advance_human_work_standby(job)
+                    else:done=self.advance_human_work(job) if uid==1 and job['kind'] in ('PackItem','FinishBag') else self.advance_transport(uid,job)
                     if done:
                         if uid==0:self.feedback(job.get('public_action',job['kind']+' '+job['key']),'SUCCESS',True,job['start_tick'],'Current same-ID native release and destination support ACK')
                         del self.jobs[uid]
@@ -1221,6 +1261,7 @@ class LivingroomReference(FamilyReference):
         scalar_job_fields={'kind','key','bag','phase','held','destination','origin_slot','origin_cleared','start_tick','hold_started','lower_started','putdown_started','putdown_finished','remaining','start_native_time','public_action','wait_outcome','wait_success','wait_detail'}
         self.w.write('result.json',dict(version=VERSION,status='ERROR' if self.error else self.probe_result['status'] if self.probe_result else 'CURRENT_TERMINAL_PENDING_OWNED_CLOSE' if self.terminal_native else 'INCOMPLETE',
             error=self.error,controller='qwen27b' if self.robot_client else 'scripted_reference',model_calls=self.model_requests if self.robot_client else 0,
+            scheduler_profile=getattr(self,'scheduler_profile','LEGACY_REFERENCE'),
             tick=self.w.tick,native_time_seconds=float(self.w.sim.get_world_time()),frame_count=len(self.frame_records),private_progress=self.flow.current_progress(),pending_jobs={str(u):{k:v for k,v in j.items() if k in scalar_job_fields} for u,j in self.jobs.items()},
             native_ready=False,physical_bag_interior_or_force=False,arm_interpolation='PACK_LEFT_ARM_AND_HELD_HUMAN_TABLE_FULL_BODY',semantic_pack_seconds=PACK_SECONDS,finish_in_place_seconds=FINISH_SECONDS,
             pack_start_profile=PACK_START_PROFILE,pack_start_standing_pick_reach=False,stay_seated_between_work=True,same_bag_pose_reuse='KNOWN_AIR_AND_LOWER_ENDPOINTS',

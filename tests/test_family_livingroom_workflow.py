@@ -109,6 +109,96 @@ class Harness:
 
 
 class LivingRoomWorkflowContracts(unittest.TestCase):
+    def test_inflight_current_item_is_not_treated_as_completed_for_human_prefetch(self):
+        h=Harness('private_priority_05')
+        h.transport('backpack','SupplyBag');h.transport('suitcase','SupplyBag')
+        for item in ('crayons','handheld_game'):
+            h.transport(item,'SupplyItem');h.pack(item,'backpack')
+        h.flow.claim_transport('reading_book','SupplyItem','robot')
+        self.assertEqual(h.flow._missing_source_items('backpack'),[])
+        self.assertEqual(h.flow._unpacked_current_items('backpack'),['reading_book'])
+        self.assertEqual(h.flow._incoming_current_items('backpack'),['reading_book'])
+        self.assertTrue(any(c['kind']=='SupplyItem' and c['object_id']=='boxed_cleanser'
+                            for c in h.flow.enabled_human_choices()))
+        before=deepcopy(h.flow.__dict__)
+        self.assertEqual(h.flow.private_next_step(),
+                         {'kind':'Wait','reason':'current_item_transport_in_progress'})
+        self.assertEqual(h.flow.__dict__,before)
+
+    def test_matching_input_waits_for_current_promotion_instead_of_future_bag_trip(self):
+        h=self._waiting_with_empty_work('private_priority_05','suitcase')
+        h.transport('hand_towel','SupplyItem')
+        claim=h.flow.claim_transport('suitcase','SupplyBag','robot')
+        h.flow.ack_grasp('suitcase','robot',h.ev('suitcase','robot',grasp_verified=True))
+        h.clear_origin('suitcase','robot',claim['origin_slot'])
+        self.assertTrue(any(c['kind']=='SupplyBag' and c['destination']==WAITING_BAG_SLOT
+                            for c in h.flow.enabled_human_choices()))
+        before=deepcopy(h.flow.__dict__)
+        self.assertEqual(h.flow.private_next_step(),
+                         {'kind':'Wait','reason':'current_bag_transport_in_progress'})
+        self.assertEqual(h.flow.__dict__,before)
+
+    def test_private05_promotes_released_waiting_bag_while_robot_carries_item(self):
+        h=self._waiting_with_empty_work('private_priority_05','suitcase')
+        h.flow.claim_transport('hand_towel','SupplyItem','robot')
+        promotion={'kind':'SupplyBag','object_id':'suitcase','destination':BAG_SLOT}
+        self.assertIn(promotion,h.flow.enabled_human_choices())
+        before=deepcopy(h.flow.__dict__)
+        self.assertEqual(h.flow.private_next_step(),promotion)
+        self.assertEqual(h.flow.__dict__,before)
+        self.assertEqual(h.transport('suitcase','SupplyBag','human')['origin_slot'],WAITING_BAG_SLOT)
+
+    def test_private05_supplies_missing_current_item_before_fetching_future_bag(self):
+        h=Harness('private_priority_05');h.transport('suitcase','SupplyBag')
+        h.transport('hand_towel','SupplyItem');h.pack('hand_towel','suitcase')
+        h.flow.claim_transport('hat','SupplyItem','robot')
+        future=[c for c in h.flow.enabled_human_choices()
+                if c['kind']=='SupplyBag' and c['destination']==WAITING_BAG_SLOT]
+        self.assertTrue(future)  # The capability is not removed or masked.
+        self.assertEqual(h.flow._incoming_current_items('suitcase'),['hat'])
+        self.assertEqual(h.flow._missing_source_items('suitcase'),['sneaker'])
+        before=deepcopy(h.flow.__dict__)
+        self.assertEqual(h.flow.private_next_step(),
+                         {'kind':'SupplyItem','object_id':'sneaker','destination':'input_slot_1'})
+        self.assertEqual(h.flow.__dict__,before)
+
+    def test_robot_clears_wrong_full_input_before_person_claims_matching_input(self):
+        h=Harness();h.transport('backpack','SupplyBag')
+        h.transport('suitcase','SupplyBag')
+        h.transport('reading_book','SupplyItem');h.transport('hat','SupplyItem')
+        self.assertEqual(h.flow._released_current_inputs('backpack'),['reading_book'])
+        self.assertEqual(set(h.flow._missing_source_items('backpack')),{'crayons','handheld_game'})
+        before=deepcopy(h.flow.__dict__)
+        self.assertEqual(h.flow.choose_robot_reference(),
+                         {'kind':'ReturnItem','object_id':'hat','destination':'source_hat'})
+        self.assertEqual(h.flow.__dict__,before)
+        self.assertTrue(all(h.flow.current_progress()['slots'][s] is not None for s in ITEM_SLOTS))
+
+    def test_robot_prepares_waiting_bag_during_human_finished_bag_delivery(self):
+        h=Harness();h.transport('backpack','SupplyBag');h.transport('suitcase','SupplyBag')
+        for item in BAG_MEMBERS['backpack']:
+            h.transport(item,'SupplyItem');h.pack(item,'backpack')
+        h.finish('backpack');h.flow.claim_transport('backpack','DeliverBag','human')
+        before=deepcopy(h.flow.__dict__)
+        chosen=h.flow.choose_robot_reference()
+        self.assertEqual(chosen['kind'],'SupplyItem')
+        self.assertIn(chosen['object_id'],BAG_MEMBERS['suitcase'])
+        self.assertIn(chosen,h.flow.transport_choices('robot'))
+        self.assertEqual(h.flow.__dict__,before)
+
+    def test_human_future_item_prefetch_targets_actual_waiting_bag_only(self):
+        h=Harness('private_priority_02')
+        h.transport('backpack','SupplyBag');h.transport('suitcase','SupplyBag')
+        for item in ('crayons','handheld_game'):
+            h.transport(item,'SupplyItem');h.pack(item,'backpack')
+        h.transport('reading_book','SupplyItem')
+        enabled=h.flow.enabled_human_choices()
+        self.assertTrue(any(c['kind']=='SupplyItem' and c['object_id']=='boxed_cleanser' for c in enabled))
+        before=deepcopy(h.flow.__dict__);chosen=h.flow.private_next_step()
+        self.assertEqual(chosen['kind'],'SupplyItem')
+        self.assertIn(chosen['object_id'],BAG_MEMBERS['suitcase'])
+        self.assertEqual(h.flow.__dict__,before)
+
     def test_r19_private05_respects_released_or_reserved_queue_without_masking_capabilities(self):
         for source_bag in BAG_MEMBERS:
             other=[bag for bag in BAG_MEMBERS if bag!=source_bag]
@@ -130,8 +220,14 @@ class LivingRoomWorkflowContracts(unittest.TestCase):
         self.assertEqual(h.flow.private_next_step()['destination'],BAG_SLOT)  # No queue.
         h.transport('backpack','SupplyBag')
         selected=h.flow.private_next_step()
-        self.assertEqual((selected['kind'],selected['destination']),('SupplyBag',WAITING_BAG_SLOT))
-        h.transport(selected['object_id'],'SupplyBag','human')  # Source-to-waiting remains legal/preferred.
+        self.assertEqual((selected['kind'],selected['destination']),('SupplyItem','input_slot_0'))
+        self.assertIn(selected['object_id'],BAG_MEMBERS['backpack'])
+        waiting_choice=next(c for c in h.flow.enabled_human_choices()
+                            if c['kind']=='SupplyBag' and c['destination']==WAITING_BAG_SLOT)
+        h.transport(waiting_choice['object_id'],'SupplyBag','human')  # Still a legal capability.
+        initial=Harness('private_priority_05');initial.flow.claim_transport('backpack','SupplyBag','robot')
+        initial_choice=initial.flow.private_next_step()
+        self.assertEqual((initial_choice['kind'],initial_choice['destination']),('SupplyBag',WAITING_BAG_SLOT))
         old=self._waiting_with_empty_work('private_priority_04','suitcase')
         self.assertEqual(old.flow.private_next_step(),{'kind':'SupplyBag','object_id':'toiletry_bag','destination':BAG_SLOT})
 

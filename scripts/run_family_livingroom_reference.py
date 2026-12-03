@@ -153,16 +153,17 @@ def live_owner_pids(owner):
             and Path('/proc/'+str(int(value))).exists()]
 
 
-def execute(plan, plan_sha):
+def execute(plan, plan_sha, wait_for_gpu0=False):
     import fcntl
     if sys.version_info[:2] != (3,9) or os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
         raise RuntimeError('Use the existing native Python3.9 with physical GPU0 only')
     records = SHARED/'outputs/operator_records'
     lock = (records/'pro6000_gpu0.lock').open('a+')
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait_for_gpu0 else fcntl.LOCK_NB))
     owner_path = records/'gpu0_current_owner.json'
     old = json.loads(owner_path.read_text()) if owner_path.exists() else {}
-    # No wait, automatic retry, adoption or signal. Fail before Env/seed use.
+    # Only an explicitly queued invocation waits for the kernel lock. There is
+    # still one Env/seed attempt, no automatic retry, adoption or signal.
     if live_owner_pids(old):
         raise RuntimeError('An informational previous owner is still alive')
     gpu = subprocess.check_output(['nvidia-smi','-i','0','--query-gpu=uuid,memory.free',
@@ -246,6 +247,8 @@ def main():
     parser.add_argument('--plan', required=True)
     parser.add_argument('--plan-sha', required=True)
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--wait-for-gpu0', action='store_true',
+                        help='Queue this single manual invocation before Env/seed use; never retry it')
     probes = parser.add_mutually_exclusive_group()
     probes.add_argument('--visual-pose-probe-only', action='store_true',
                         help='Require a separate frozen geometry/motion probe; no task-success claim')
@@ -258,7 +261,7 @@ def main():
     if not args.execute:
         print(json.dumps(dict(status='CPU_PLAN_VERIFIED_NO_EXECUTION', seed=plan['seed'])))
         return
-    execute(plan, args.plan_sha)
+    execute(plan, args.plan_sha, wait_for_gpu0=args.wait_for_gpu0)
 
 
 if __name__ == '__main__':

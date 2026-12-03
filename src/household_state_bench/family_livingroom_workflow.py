@@ -491,6 +491,16 @@ class LivingRoomFamilyWorkflow:
                 and self._objects[item]["zone"] == "source_" + item
                 and self._objects[item]["claim"] is None and self._objects[item]["held_by"] is None]
 
+    def _unpacked_current_items(self, bag):
+        """Outstanding work includes supplies already claimed or in transit."""
+        return [] if bag is None or bag in self._finished else [
+            item for item in BAG_MEMBERS[bag] if not self._packed(item)]
+
+    def _incoming_current_items(self, bag):
+        return [item for item in self._unpacked_current_items(bag)
+                if (self._objects[item]["claim"] or {}).get("purpose") == "SupplyItem"
+                and (self._objects[item]["claim"] or {}).get("destination") in ITEM_SLOTS]
+
     def _released_current_inputs(self, bag):
         return [] if bag is None else [item for item in BAG_MEMBERS[bag]
             if self._objects[item]["zone"] in ITEM_SLOTS and self._objects[item]["claim"] is None
@@ -514,7 +524,14 @@ class LivingRoomFamilyWorkflow:
                       and self._objects[c["object_id"]]["zone"] == WAITING_BAG_SLOT]
             return pick(staged) or pick([c for c in choices if c["kind"] == "SupplyBag"])
         if bag in self._finished:
-            return pick([c for c in choices if c["kind"] == "DeliverBag" and c["object_id"] == bag])
+            delivery = pick([c for c in choices if c["kind"] == "DeliverBag" and c["object_id"] == bag])
+            if delivery:return delivery
+            # The person can already own delivery while the finished bag still
+            # overlaps its original slot. Use free item capacity for the actual
+            # waiting bag rather than idling until that delivery ends.
+            waiting = self._slots[WAITING_BAG_SLOT]
+            return pick([c for c in choices if c["kind"] == "SupplyItem"
+                         and self._item_bag[c["object_id"]] == waiting])
         staged = [c for c in choices if c["kind"] == "SupplyBag" and c["object_id"] != bag]
         current_pack = (self._activity is not None and self._activity["kind"] == "PackItem"
                         and self._activity["bag_id"] == bag)
@@ -525,14 +542,17 @@ class LivingRoomFamilyWorkflow:
         missing = self._missing_source_items(bag)
         needed = [c for c in choices if c["kind"] == "SupplyItem" and c["object_id"] in missing]
         if needed:return pick(needed)
-        if missing and not self._released_current_inputs(bag) and all(self._slots[s] is not None for s in ITEM_SLOTS):
+        if missing and all(self._slots[s] is not None for s in ITEM_SLOTS):
             returned = [c for c in choices if c["kind"] == "ReturnItem" and self._item_bag[c["object_id"]] != bag]
             if returned:return pick(returned)
         if staged:return pick(staged)
         if not missing:
-            future = [c for c in choices if c["kind"] == "SupplyItem" and self._item_bag[c["object_id"]] != bag]
             waiting = self._slots[WAITING_BAG_SLOT]
-            return pick([c for c in future if self._item_bag[c["object_id"]] == waiting]) or pick(future)
+            # No unclaimed source item does not mean current packing is done:
+            # another actor may be carrying it. Only use spare capacity for the
+            # actual waiting bag, never an unrelated later bag.
+            return pick([c for c in choices if c["kind"] == "SupplyItem"
+                         and self._item_bag[c["object_id"]] == waiting])
         return None
 
     def private_next_step(self):
@@ -545,21 +565,47 @@ class LivingRoomFamilyWorkflow:
         choices = self.enabled_human_choices()
         bag = self._active_bag or self._slots[BAG_SLOT]
         next_bag = next((b for b in self._priority if b not in self._finished), None)
+        waiting = self._slots[WAITING_BAG_SLOT]
+        focus_bag = bag or waiting or next_bag
+        released = self._released_current_inputs(bag)
+        incoming = self._incoming_current_items(bag)
+        bag_claim = {} if bag is None else self._objects[bag]["claim"] or {}
+        bag_arriving = (bag_claim.get("purpose") == "SupplyBag"
+                        and bag_claim.get("destination") == BAG_SLOT)
+        # Do not start a long future fetch in the one- or few-tick gap before
+        # an already incoming current bag/item enables packing. These are
+        # current reservations, not access to the partner's future plan.
+        if bag_arriving and released:
+            return {"kind": "Wait", "reason": "current_bag_transport_in_progress"}
+        if incoming and not released and not self._missing_source_items(bag):
+            return {"kind": "Wait", "reason": "current_item_transport_in_progress"}
         candidates = []
         for choice in choices:
             kind, obj = choice["kind"], choice.get("object_id")
+            if (self._policy == "private_priority_05" and kind == "SupplyBag"
+                    and obj != bag and self._active_bag == bag
+                    and self._unpacked_current_items(bag)):
+                # Once a bag is actually ready for packing, use available
+                # current supplies (or wait for them) before a long future-bag
+                # fetch. Initial parallel bag staging and robot prefetch stay
+                # available; this only changes the human reference preference.
+                continue
             if (self._policy in {"private_priority_04", "private_priority_05"} and kind == "SupplyBag"
-                    and self._objects[obj]["zone"] == WAITING_BAG_SLOT):
-                # Uniform preference, not a capability/precondition mask or
-                # failure-triggered fallback. Other current help remains valid.
+                    and self._objects[obj]["zone"] == WAITING_BAG_SLOT
+                    and (self._policy == "private_priority_04" or not self._busy("robot"))):
+                # Keep the declared robot-first preference when it is free,
+                # but private05 can promote while the robot is already busy.
                 continue
             if (self._policy == "private_priority_05" and kind == "SupplyBag"
-                    and choice["destination"] == BAG_SLOT and self._slots[WAITING_BAG_SLOT] is not None):
+                    and choice["destination"] == BAG_SLOT and waiting is not None
+                    and self._objects[obj]["zone"] != WAITING_BAG_SLOT):
                 # Respect the current waiting reservation/occupant before
                 # preferring a fresh source bag for the empty work slot.
                 continue
-            if kind == "SupplyItem" and self._item_bag[obj] != (bag or next_bag) and (bag is None or self._missing_source_items(bag)):
-                continue
+            if kind == "SupplyItem" and self._item_bag[obj] != focus_bag:
+                if (waiting is None or self._item_bag[obj] != waiting
+                        or self._missing_source_items(bag) or incoming):
+                    continue
             if kind == "ReturnItem" and (self._item_bag[obj] == bag or not self._missing_source_items(bag)
                     or self._released_current_inputs(bag) or any(self._slots[s] is None for s in ITEM_SLOTS)):
                 continue

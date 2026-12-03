@@ -397,6 +397,7 @@ class LivingroomAdapterBoundaries(unittest.TestCase):
     def test_robot_dispatch_precedes_adaptive_human_claims(self):
         ref=LivingroomReference.__new__(LivingroomReference);order=[];ref.jobs={};ref.w=NS(tick=0)
         ref.event=lambda *args,**kwargs:None;ref.robot_client=None
+        ref.start_human_work_standby=lambda:False
         ref._robot_choice=lambda:order.append('robot') or dict(kind='SupplyBag',object_id='backpack')
         ref.start_transport_for=lambda uid,kind,key:ref.jobs.update({uid:dict(kind=kind,key=key)})
         ref.flow=NS(private_audit_log=lambda:{},private_next_step=lambda:order.append('human') or dict(kind='Wait'))

@@ -1,0 +1,42 @@
+{
+  "status": "PASS_INDEPENDENT_BED_EDGE_SEATED_BACKEND_SOURCE_AND_ONE_CPU_NEGATIVE_PUBLIC_PLUMBING_PENDING_NATIVE_PENDING",
+  "reviewer": "/root/h3_route_cpu_contracts",
+  "author_commit": "b2c8a1d1c8613cb63d9fbf8928ceea7c1a9c77aa",
+  "author_tree": "7c7b60154e5c62aa8bff25bb13c0f4c4ae46f458",
+  "base_main": "381e72e2f4c87f2ab6c73e62ed239eef792923cd",
+  "source_sha256": {
+    "src/household_state_bench/native_family_pose.py": "cd8f9b700ad9eca62eb97e6503944488e9515e71aa061c521fa392645ec84234",
+    "src/household_state_bench/hygiene_v2_motions.py": "026316836fb872ee5c91c565d4de4659ffe406c70745d07f8c8dde731cd085d9",
+    "src/household_state_bench/hygiene_v2_native_driver.py": "e556df3cd5379ef96ab76cb34d5b51ca02aec25fb9dab4265e600d9aeb8006d7",
+    "src/household_state_bench/hygiene_v3_native_driver.py": "f1147566ceccb9627c1710a0f99daf7097fcc9424047a2e0545b976f3e864d90"
+  },
+  "blocking_findings": [],
+  "reviewed_scope": [
+    "Explicit optional bed_edge_seated_v1 profile implements human-updated goal; absent profile retains prior lying/packing semantics.",
+    "New profile does not require precise hand placement or recline; default generic fitter fit_hands=True remains unchanged for other tasks.",
+    "Fresh measured bent knees/foot geometry/pelvis at declared edge, actual named bed pelvis ray and empty native hands remain required; at least three advancing rest samples and no workflow commit in fitter.",
+    "Candidate audit is privately saved before body-gate failure; existing finally restores source pose. Actual transition applies one seated waypoint; current terminal rereads actual same-human seat.audit and named support with all existing H3 work/garment/ownership/jobs/leases guards."
+  ],
+  "independent_CPU": {
+    "count": 1,
+    "name": "real_native_bed_sample_rereads_actual_body_instead_of_cached_seated_candidate",
+    "method": "Fake native marker/ray provider; real native_bed_sample and seated validation; first valid seated sample then changed current actual audit standing while same bed support/hands stay valid.",
+    "actual_audit_calls": [
+      false,
+      true
+    ],
+    "second_result": "REJECTED",
+    "rejection": "Actual bent-knee seated body not verified",
+    "poses_or_clock_advanced": false,
+    "elapsed_seconds": 0.0
+  },
+  "pending": [
+    "Root-owned public mission/action-profile matching and truthful compatibility Sleep identifier labeling must be integrated before model admission. This is backend review only.",
+    "New full native reference, actual seated body/video/support/clothing integrity and original27B evaluation remain unqualified; no old case relabeling.",
+    "Authored kinematic/body support criteria are not cloth-fit, skin contact, force validation or physiological sleep."
+  ],
+  "author_six_old_or_full_suite_repeated": 0,
+  "forbidden_framework_imports": [],
+  "SSH_SDK_Env_model_GPU_seed_Git_production_testtree_edits": 0,
+  "unix": 1796340487.486033
+}

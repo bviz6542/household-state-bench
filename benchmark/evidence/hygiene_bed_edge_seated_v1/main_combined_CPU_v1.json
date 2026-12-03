@@ -1,0 +1,14 @@
+{
+  "status": "PASS_LOCAL_COMBINED_MAIN_CPU_NATIVE_PENDING",
+  "tested_commit": "94748b5702f2b3b0bb7de76c91556e2f4d8f7f37",
+  "tested_tree": "be623875ca993d6f25c4de397faf3da61bfb9131",
+  "tests": 1778,
+  "expected_skips": 10,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 38.035,
+  "log_sha256": "b5c997042b00067e8e89078435835ac9b7f76d048d96632033663379953eeb44",
+  "initial_attempt": "CPU_v1 1778/onehistoricaltestisolationfailure; newposeguard correctlyfailedbeforeadapter. Testonly94748b5 isolatesoldpose+currentadapter; v2fullsuitepass, no productionguard weakening.",
+  "metadata_after_test": "Only4source-peer/combinedJSON",
+  "newNative_model": 0
+}

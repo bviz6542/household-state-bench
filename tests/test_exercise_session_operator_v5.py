@@ -26,7 +26,9 @@ class NativePlan(unittest.TestCase):
 
     def reference(self):
         return dict(current_native_terminal_pass=True, environment_closed=True, execution_main_commit="b"*40,
-                    mode="reference", model_calls=0)
+                    mode="reference", model_calls=0,
+                    reference_controller="CONTROLLED_SCRIPTED_REFERENCE_DEFER_BAR_RETURN_TO_HUMAN",
+                    controlled_reference_human_bar_return_covered=True)
 
     def check(self, plan, reference=None, branch="main", dirty="", external_bad=False):
         def read(path):
@@ -66,6 +68,17 @@ class NativePlan(unittest.TestCase):
             plan = self.plan(); plan[key] = []
             with self.subTest(key=key), self.assertRaises(AssertionError):
                 self.check(plan)
+
+    def test_missing_false_or_other_controller_human_branch_coverage_rejects(self):
+        for field in ("reference_controller", "controlled_reference_human_bar_return_covered"):
+            reference = self.reference(); reference.pop(field)
+            with self.subTest(missing=field), self.assertRaises(KeyError):
+                self.check(self.plan(), reference)
+        for field,value in (("reference_controller", "DEFAULT_REFERENCE"),
+                            ("controlled_reference_human_bar_return_covered", False)):
+            reference = self.reference(); reference[field] = value
+            with self.subTest(field=field,value=value), self.assertRaises(AssertionError):
+                self.check(self.plan(), reference)
 
 
 if __name__ == "__main__": unittest.main()

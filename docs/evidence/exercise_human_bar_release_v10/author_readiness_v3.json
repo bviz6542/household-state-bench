@@ -1,0 +1,69 @@
+{
+  "status": "AUTHOR_CPU_READY_CONTROLLED_REFERENCE_COVERAGE_NATIVE_PENDING",
+  "time": 1796301223.9071848,
+  "files": {
+    "src/household_state_bench/exercise_session_human_bar_release_v10.py": "557e75c1a6e415f9569d68f875626d393a8c6563ca73ee7d768aafc8edadb491",
+    "tests/test_exercise_session_human_bar_release_v10.py": "a3df2df8d8ce5d09d66daf6985a20b103c3b6c34455329e3055010bfb54d34a0",
+    "tests/fixtures/exercise_human_bar_release_actual1151_v1.json": "11e13cb22130009e59d6a8a3b7313546ea4a0dc2f9d9d16be3647c216745b739",
+    "scripts/run_exercise_session_native_v5.py": "9b5eaae523f6b918734bf14d5188fb671ce1990d6f1f019db2fa156a612685a1",
+    "benchmark/scenarios/home_exercise_v2/definition.json": "e16283259d2884958b63881a1e8026dba298dc267bb5018184bd5b191b95d36d",
+    "src/household_state_bench/data/scenarios/home_exercise_v2/definition.json": "e16283259d2884958b63881a1e8026dba298dc267bb5018184bd5b191b95d36d",
+    "docs/exercise_session_human_bar_release_v10.md": "172b7b7efd02b916bb75b509514beb720b0dc102629239fd39147fb6219a86e5",
+    "build/exercise-human-bar-return-v10/diagnose_actual_bilateral_release_cpu_v1.py": "8da17491fe3c1dd5b5e3830da36f96eca07d3ae0d0736d68ea6519aade497b10",
+    "build/exercise-human-bar-return-v10/actual_bilateral_release_geometry_diagnosis_v1.json": "400ed8f894ec3a56aecc77a660248e1704b9ec70017a6156f0c5bc10c69ac9ab",
+    "build/exercise-human-bar-return-v10/actual_bilateral_release_geometry_sample_rows_v1.json": "38d28a50716f593b296f4885363f0e70b5eb4d9f3e78a863460d5713debcb284",
+    "tests/test_exercise_session_operator_v5.py": "7cd9bbadec2970e212928d0250b93f54879a6672ac41cf974cd58030eb5c1971"
+  },
+  "focused_tests": {
+    "file": "tests/test_exercise_session_human_bar_release_v10.py",
+    "count": 11,
+    "status": "PASS",
+    "exit_code": 0
+  },
+  "actual_failure": {
+    "tick": 1151,
+    "right_shoulder_to_hand_m": 0.7120758472524661,
+    "nominal_maximum_m": 0.5777699172516974,
+    "miss_m": 0.13430593000076874,
+    "unchanged_necessary_envelope_m": 0.12,
+    "before_new_native_fit": true
+  },
+  "source_only_fixed_path": {
+    "each_stage_analytic_fraction_samples": 101,
+    "rotation_max_miss_m": 0.0,
+    "translation_max_miss_m": 0.04744640523216059,
+    "original_lower_max_miss_m": 0.09800541995118006,
+    "actual_torso_command_reconstruction_validated_against_1147_to1150": true,
+    "actual_failed_hand_targets_reconstructed_under1microm": true,
+    "is_not_native_IK_foot_yaw_contact_sweep_or_full_task_pass": true
+  },
+  "scope": "Generic human bilateral bar release only: rotate/rise at originalcarryXZ .8s, translate unchangedcanonicalabove .8s, delegate originalvertical lower .8s. Exactoriginalhuman contacts/posture/goals/above clearance/limits/source169/humanpermissions/privatepolicy/actions/cameras/publicinput and robotV9 unchanged. Reference/model share same lowlevel method. Existinghuman Keep_T recomputation law preserved, no addedoffsetretune.",
+  "native_runs": 0,
+  "model_runs": 0,
+  "new_seed_consumed": false,
+  "added_nominal_native_seconds_per_human_bar_release": 0.8,
+  "known_risks": "Necessary sphere pass does not prove native IK/feet/yaw/contact/collision/whole2.2m sweep. Source oldvalidalternate-order motor risks remain preserved and unrestricted.",
+  "supersedes": "author_readiness_v2.json only to include repo operator gate fixture/negative synchronization",
+  "reference_only_control": {
+    "class": "ExerciseSessionCoverageReferenceV10",
+    "profile": "CONTROLLED_SCRIPTED_REFERENCE_DEFER_BAR_RETURN_TO_HUMAN",
+    "filter": "Remove only RETURN_ITEM barbell from robot scripted ordered choices; human ordering/RuntimeV10default/QwenV10/full11publiccommands unchanged",
+    "observed_coverage_required": "Normal terminal plus actual human object_id barbell RETURN completion and both new0->1/1->2 transitions plus original final lower fraction1 inside matching attempt-to-completion ticks",
+    "not_optimal_GT_or_old_default_reference_policy": true,
+    "controlled_reference_execution_pending": true
+  },
+  "exact_pre_coverage_motor_source_preserved": {
+    "path": "build\\exercise-human-bar-return-v10\\pre_coverage_snapshot_v1\\exercise_session_human_bar_release_v10.py",
+    "sha256": "496dc1e8ca4d8b112bb80d89868e0c9b0839c597e705978a1023067cbd5cabfc",
+    "equals_reviewed496d": true
+  },
+  "preserved_author_v1_sha256": "b5f40b6e34bfd0690531350bda1e5de790dffd5d1e44544368024681b31c59fd",
+  "operator_tests": {
+    "file": "tests/test_exercise_session_operator_v5.py",
+    "count": 5,
+    "status": "PASS",
+    "exit_code": 0,
+    "scope": "Same worker2coveragefields in validmock, missing/false/othercontrollerreject without gate relaxation"
+  },
+  "total_distinct_focused_CPU_tests": 16
+}

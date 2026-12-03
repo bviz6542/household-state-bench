@@ -211,5 +211,10 @@
   "checklist": "checklist.json",
   "checkpoint_evidence": "../../../docs/evidence/exercise_session_v2_checkpoint/actual_attempts.json",
   "transport_module": "src/household_state_bench/exercise_session_held_placement_v9.py",
-  "transport_profile": "REGULAR_ORIENTED_HELD_PLACEMENT_CURRENT_POSE_V9"
+  "transport_profile": "REGULAR_ORIENTED_HELD_PLACEMENT_CURRENT_POSE_V9",
+  "human_bar_release_module": "src/household_state_bench/exercise_session_human_bar_release_v10.py",
+  "human_bar_release_profile": "HUMAN_BILATERAL_BAR_ROTATE_THEN_TRANSLATE_RELEASE_V10",
+  "human_bar_release_nominal_native_seconds": 2.4,
+  "human_bar_release_added_nominal_native_seconds": 0.8,
+  "human_bar_release_validation": "CPU path/necessary-reach checks only; new native reference and model execution pending. Existing canonical goal, posture, contact anchors, native fitter/sweep/release gates and human policy/capability unchanged."
 }

@@ -775,7 +775,7 @@ def execute_bed_transition(driver,waypoints,contract,*,rest_samples,garment=None
             u=frame/count;O=np.eye(4);B=np.eye(4)
             O[:3,:3]=rotation_matrix(slerp(qo0,qo1,u));B[:3,:3]=rotation_matrix(slerp(qb0,qb1,u))
             O[:3,3]=O0[:3,3]*(1-u)+O1[:3,3]*u;B[:3,3]=B0[:3,3]*(1-u)+B1[:3,3]*u
-            pose.joints=interpolate_joints(startj,endj,groups,u).tolist()
+            pose.joints=interpolate_joints(startj,endj,groups,u)
             pose.offset=w.mn.Matrix4([[O[r,c] for r in range(4)] for c in range(4)]);pose.base=w.mn.Matrix4([[B[r,c] for r in range(4)] for c in range(4)])
             pose.apply();driver.sync_held();garment.sync();driver.actions[1]='BED '+end['kind'];yield
             if not np.isfinite(np.asarray(human.sim_obj.transformation)).all():raise RuntimeError('Nonfinite actual bed transition readback')

@@ -1,0 +1,42 @@
+test_current_rest_body_failure_after_valid_transition_is_not_written_as_success (test_hygiene_bed_transition_list_boundary.BedTransitionListBoundary.test_current_rest_body_failure_after_valid_transition_is_not_written_as_success) ... ERROR
+test_real_list_interpolation_executes_entire_seated_generator_and_measured_hold (test_hygiene_bed_transition_list_boundary.BedTransitionListBoundary.test_real_list_interpolation_executes_entire_seated_generator_and_measured_hold) ... ERROR
+
+======================================================================
+ERROR: test_current_rest_body_failure_after_valid_transition_is_not_written_as_success (test_hygiene_bed_transition_list_boundary.BedTransitionListBoundary.test_current_rest_body_failure_after_valid_transition_is_not_written_as_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\mraz9\Documents\ChatGPT\HRI\.worktrees\h3-bed-edge-seated-v1\tests\test_hygiene_bed_transition_list_boundary.py", line 89, in test_current_rest_body_failure_after_valid_transition_is_not_written_as_success
+    self._advance(d,c,end,g)
+  File "C:\Users\mraz9\Documents\ChatGPT\HRI\.worktrees\h3-bed-edge-seated-v1\tests\test_hygiene_bed_transition_list_boundary.py", line 66, in _advance
+    try:next(job)
+        ^^^^^^^^^
+  File "C:\Users\mraz9\Documents\ChatGPT\HRI\.worktrees\h3-bed-edge-seated-v1\src\household_state_bench\hygiene_v2_motions.py", line 785, in execute_bed_transition
+    yield;garment.sync();rows.append(native_bed_sample(driver,contract))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mraz9\Documents\ChatGPT\HRI\.worktrees\h3-bed-edge-seated-v1\src\household_state_bench\hygiene_v2_motions.py", line 642, in native_bed_sample
+    raw=w.sim.cast_ray(w.hs.geo.Ray(w.mn.Vector3(p+np.asarray([0,.02,0])),w.mn.Vector3(0,-1,0))).hits
+                                                                          ^^^^^^^^^^^^^^^^^^^^
+TypeError: setup.<locals>.<lambda>() takes 1 positional argument but 3 were given
+
+======================================================================
+ERROR: test_real_list_interpolation_executes_entire_seated_generator_and_measured_hold (test_hygiene_bed_transition_list_boundary.BedTransitionListBoundary.test_real_list_interpolation_executes_entire_seated_generator_and_measured_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\mraz9\Documents\ChatGPT\HRI\.worktrees\h3-bed-edge-seated-v1\tests\test_hygiene_bed_transition_list_boundary.py", line 74, in test_real_list_interpolation_executes_entire_seated_generator_and_measured_hold
+    result,yields=self._advance(d,c,end,g)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mraz9\Documents\ChatGPT\HRI\.worktrees\h3-bed-edge-seated-v1\tests\test_hygiene_bed_transition_list_boundary.py", line 66, in _advance
+    try:next(job)
+        ^^^^^^^^^
+  File "C:\Users\mraz9\Documents\ChatGPT\HRI\.worktrees\h3-bed-edge-seated-v1\src\household_state_bench\hygiene_v2_motions.py", line 785, in execute_bed_transition
+    yield;garment.sync();rows.append(native_bed_sample(driver,contract))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mraz9\Documents\ChatGPT\HRI\.worktrees\h3-bed-edge-seated-v1\src\household_state_bench\hygiene_v2_motions.py", line 642, in native_bed_sample
+    raw=w.sim.cast_ray(w.hs.geo.Ray(w.mn.Vector3(p+np.asarray([0,.02,0])),w.mn.Vector3(0,-1,0))).hits
+                                                                          ^^^^^^^^^^^^^^^^^^^^
+TypeError: setup.<locals>.<lambda>() takes 1 positional argument but 3 were given
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
+
+FAILED (errors=2)

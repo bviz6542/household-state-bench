@@ -55,3 +55,13 @@ bytes nevertheless changed, so the historical Family32 reference cannot
 qualify a run from this new main tree. Exact old bytes belong only in that
 historical CPU fixture; the production source guard remains strict and a
 fresh latest-source Family qualification remains pending.
+
+The preserved case26 attempt measured knees at 146.55/142.42 degrees while
+the shared fitter anchored the ankles to the floor below this high mattress.
+The new explicit seated profile instead uses each actual measured thigh/shin
+length: a horizontal thigh and vertical lower leg, allowing dangling feet.
+It faces the outward normal of the same declared entry-side edge; seat,
+mattress, entry and all body/support thresholds stay unchanged. This mode
+does not apply a root-floor height correction. The Family/default floor-foot
+policy is retained. Four new target contracts passed; actual native fit and
+Root video review are still pending, and case26 is not relabeled or retried.

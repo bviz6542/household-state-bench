@@ -76,6 +76,18 @@ def _joint_groups(human, links):
     return groups
 
 
+def dangling_leg_targets(hip, thigh_length, shin_length, forward):
+    """One measured-length seated target: horizontal thigh, vertical lower leg."""
+    import numpy as np
+    hip=np.asarray(_xyz(hip,'hip'));direction=np.asarray(_xyz(forward,'forward'))
+    upper,lower=float(thigh_length),float(shin_length)
+    if (not all(math.isfinite(x) and x>0 for x in (upper,lower))
+            or direction[1]!=0 or np.linalg.norm(direction)==0):
+        raise ValueError('Measured positive leg lengths and horizontal facing required')
+    knee=hip+direction/np.linalg.norm(direction)*upper
+    return knee,knee+np.asarray([0.,-lower,0.])
+
+
 def reachable_knee_target(hip, ankle, thigh_length, shin_length, forward):
     """Exact two-link knee, selecting the forward-bending sphere intersection.
 
@@ -294,6 +306,7 @@ class SeatedPose:
                 "lowest_foot_visual_y": feet_min, "feet_nonpenetrating": bool(feet_clear),
                 "hands_world": [p.tolist() for p in hands],
                 "hand_fitting_requested": getattr(self,"hand_fitting_requested",True),
+                "foot_support_mode": getattr(self,"foot_support_mode",'floor'),
                 "hand_targets_world": [t.tolist() for t in self.hand_targets],
                 "hand_target_errors_m": hand_errors, "hand_target_distances_m": hand_errors,
                 "lower_body_fit": bool(lower_fit),
@@ -375,7 +388,7 @@ def refine_standing_reach(env, target, human_uid=1, hand=0, *, tolerance=.12,
 def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=None,
                     facing_yaw=None, floor_y=None, pelvis_above_seat=.10,
                     hand_tolerance=.08, leg_iterations=70, arm_iterations=65,
-                    urdf_path=None, fit_hands=True):
+                    urdf_path=None, fit_hands=True, foot_support='floor'):
     """Author/apply a seated native pose and return apply/audit/restore object.
 
     seat_world is the actual seat-top centre, in world metres. floor_y defaults
@@ -389,6 +402,7 @@ def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=No
     import numpy as np
     import magnum as mn
     if type(fit_hands) is not bool:raise ValueError('Explicit hand-fitting switch required')
+    if foot_support not in ('floor','dangling'):raise ValueError('Unknown seated foot-support mode')
     seat, table = np.asarray(_xyz(seat_world, "seat_world")), np.asarray(_xyz(table_target, "table_target"))
     if not .02 <= float(pelvis_above_seat) <= .25 or not 0 < float(hand_tolerance) <= .25:
         raise ValueError("Invalid pelvis clearance or hand tolerance")
@@ -403,6 +417,7 @@ def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=No
         raise ValueError("floor_y must be finite")
     pose.seat_world, pose.pelvis_above_seat = seat, float(pelvis_above_seat)
     pose.hand_tolerance, pose.root_floor_correction, pose.fitting = float(hand_tolerance), 0., []
+    pose.foot_support_mode=foot_support
     try:
         if urdf_path is None:
             config = getattr(sim, "habitat_config", None)
@@ -448,10 +463,13 @@ def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=No
             thigh, shin = np.linalg.norm(knee-hip), np.linalg.norm(ankle-knee)
             foot_rows = [x for x in _feet_geometry(human, pose.names, pose.urdf_geometry) if side in x["link"]]
             sole_offset = (ankle[1]-min(x["min_world"][1] for x in foot_rows)) if foot_rows else .085
-            ankle_y = pose.floor_y+.004+max(.025, float(sole_offset))
-            ankle_target = hip+pose.forward*(thigh*.90)
-            ankle_target[1] = ankle_y
-            knee_target = reachable_knee_target(hip, ankle_target, thigh, shin, pose.forward)
+            if foot_support=='dangling':
+                knee_target,ankle_target=dangling_leg_targets(hip,thigh,shin,pose.forward)
+            else:
+                ankle_y = pose.floor_y+.004+max(.025, float(sole_offset))
+                ankle_target = hip+pose.forward*(thigh*.90)
+                ankle_target[1] = ankle_y
+                knee_target = reachable_knee_target(hip, ankle_target, thigh, shin, pose.forward)
             observed_links, goals = [leg["knee"], leg["ankle"]], [knee_target, ankle_target]
             if leg["foot"] is not None:
                 foot = _link_position(human, leg["foot"])
@@ -465,10 +483,12 @@ def set_seated_pose(env, human_uid, seat_world, table_target, *, hand_targets=No
             all_groups.extend(groups)
             measure = lambda links=observed_links: np.concatenate([_link_position(human, x) for x in links])
             fit = _solve_fk(pose, groups, measure, np.concatenate(goals), iterations=leg_iterations, tolerance=.02)
-            fit.update(side=side, stage="seated_leg_fit", target_links=observed_links)
+            fit.update(side=side, stage="seated_leg_fit", target_links=observed_links,
+                       foot_support_mode=foot_support,measured_thigh_m=float(thigh),measured_shin_m=float(shin),
+                       fixed_knee_target_world=knee_target.tolist(),fixed_ankle_target_world=ankle_target.tolist())
             pose.fitting.append(fit)
         feet = _feet_geometry(human, pose.names, pose.urdf_geometry)
-        if feet:
+        if feet and foot_support=='floor':
             deficit = pose.floor_y+.002-min(x["min_world"][1] for x in feet)
             # A small render-geometry clearance adjustment is explicit and audited.
             # Large errors remain failed-fit evidence; do not float the whole body.

@@ -417,9 +417,7 @@ class EveningCareNativeDriver(HygieneTaskDriver):
         elif work == 'Sleep':
             geometry=self.w.resolved_layout['bed_geometry']
             entry=self.w.resolved_layout['stations']['bedroom_bed']['approaches']['1']['floor_request_world_m']
-            self.bed_contract=bed_motion_contract(geometry,entry)
-            if self.w.plan.get('bed_rest_profile')==BED_EDGE_SEATED:
-                self.bed_contract['bed_rest_profile']=BED_EDGE_SEATED
+            self.bed_contract=bed_motion_contract(geometry,entry,bed_rest_profile=self.w.plan.get('bed_rest_profile'))
             self.bed_contract['garment_native_ids']=[int(b['native_object'].object_id) for b in self.garment.bindings.values()]
             waypoints=fit_native_bed_waypoints(self,self.bed_contract)
             raw=yield from execute_bed_transition(self,waypoints,self.bed_contract,rest_samples=self.counts['sleep'],garment=self.garment)

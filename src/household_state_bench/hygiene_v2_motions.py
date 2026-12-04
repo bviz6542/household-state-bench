@@ -371,8 +371,9 @@ def validate_clothing_evidence(evidence):
     return True
 
 
-def bed_motion_contract(geometry,entry_floor_world,*,sit_inset_m=.12,pelvis_above_mattress_m=.10):
+def bed_motion_contract(geometry,entry_floor_world,*,sit_inset_m=.12,pelvis_above_mattress_m=.10,bed_rest_profile=None):
     """Declare one bed-edge/center candidate from measured mattress, never COM."""
+    if bed_rest_profile not in (None,BED_EDGE_SEATED):raise ValueError('Unknown bed-rest goal')
     support=xyz(geometry['mattress_support_world_m']);bounds=geometry['mattress_usable_world_bounds']
     lo,hi=xyz(bounds['min']),xyz(bounds['max']);entry=xyz(entry_floor_world)
     head=unit((xyz(geometry['head_direction_world'])[0],0.,xyz(geometry['head_direction_world'])[2]))
@@ -388,12 +389,16 @@ def bed_motion_contract(geometry,entry_floor_world,*,sit_inset_m=.12,pelvis_abov
     side=scale(right,sign);sit=add(center,scale(side,halfwidth-sit_inset_m));inward=scale(side,-1)
     person_right=(-inward[2],0.,inward[0])
     hands=[add(sit,scale(person_right,-.13),scale(inward,.16),(0,.025,0)),add(sit,scale(person_right,.13),scale(inward,.16),(0,.025,0))]
-    return dict(bed_support_native_ids=[geometry['native_id']],bed_handle=geometry['handle'],bed_min_world=lo,bed_max_world=hi,
+    result=dict(bed_support_native_ids=[geometry['native_id']],bed_handle=geometry['handle'],bed_min_world=lo,bed_max_world=hi,
         mattress_surface_y_m=support[1],
         bed_sit_world=sit,bed_sit_facing_target_world=add(sit,scale(inward,.45)),bed_sit_hand_targets_world=hands,
         bed_pelvis_world=add(center,(0,pelvis_above_mattress_m,0)),bed_long_axis_world=head,
         bed_entry_floor_world=entry,maximum_head_pelvis_height_difference_m=.25,maximum_support_ray_gap_m=.40,
         candidate_source='Single declared offsets from actual mattress support/footprint; body COM is not used',native_validated=False)
+    if bed_rest_profile==BED_EDGE_SEATED:
+        result.update(bed_rest_profile=BED_EDGE_SEATED,bed_sit_facing_target_world=add(sit,scale(side,.45)),
+            seated_facing_policy='OUTWARD_NORMAL_OF_SAME_DECLARED_ENTRY_EDGE',seated_foot_support='dangling')
+    return result
 
 
 class NativeGarmentRepresentation:
@@ -690,7 +695,7 @@ def fit_native_bed_waypoints(driver,contract):
     try:
         seated=contract.get('bed_rest_profile')==BED_EDGE_SEATED
         controls=dict(hand_targets=contract['bed_sit_hand_targets_world'])
-        if seated:controls=dict(hand_targets=None,fit_hands=False)
+        if seated:controls=dict(hand_targets=None,fit_hands=False,foot_support='dangling')
         seat=set_seated_pose(w.env,1,contract['bed_sit_world'],contract['bed_sit_facing_target_world'],
             floor_y=w.floor_at(human.base_pos),urdf_path=w.runtime['humanoid_urdf'],
             hand_tolerance=.025,leg_iterations=70,arm_iterations=70,**controls)

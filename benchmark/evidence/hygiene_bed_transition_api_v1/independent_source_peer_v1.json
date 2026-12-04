@@ -1,0 +1,19 @@
+{
+  "status": "PASS_INDEPENDENT_BED_TRANSITION_LIST_API_SOURCE_PEER_NATIVE_PENDING",
+  "reviewer": "/root/h3_route_cpu_contracts",
+  "author_commit": "000b6e980272f5e404c27a929800d76b72f42283",
+  "author_tree": "6ced9264142dde80a76650275f92980af32006d6",
+  "source_sha256": {
+    "src/household_state_bench/hygiene_v2_motions.py": "e4c0f6afeb02739aacf4dacbec0a3ed8e6427192f61e3e13bea2d525443bfa77"
+  },
+  "blocking_findings": [],
+  "reviewed_delta": "One runtime line removes .tolist() from real workspace_transitions.interpolate_joints, whose source returns result.tolist() already. GesturePose.apply accepts list(self.joints). No posture/geometry/goal/timing/threshold/interpolation algorithm change.",
+  "nearby_type_review": "Other loop operations deliberately use NumPy rigid/quaternion/slerp matrices and explicit native Matrix4 columns; native_rows reads native matrices. No additional obvious list/array mismatch found in this reviewed transition callgraph; real SDK execution remains unqualified.",
+  "author_test_scope": "Reused new2 actual generator contracts, with real interpolation/GesturePose/math/native_bed_sample/validation. Only native matrix/actor/link/ray/time/audit getters doubled. Positive whole transition+3advancing holds and late fresh-body rejection. Initial false Vector3 double signature failed; corrected test double and only those failed2 rerun, original failure preserved. Reviewer runs0.",
+  "limits": "Real Native endpoint application/render/body support/current garments/full reference and original27B still pending. Case27 original failure retained and consumed seed not reused. Fake getters are not physical/native fit proof.",
+  "tests_run": 0,
+  "old_geometry_author_or_full_suite_repeated": 0,
+  "runtime_SDK_imports": 0,
+  "SSH_Env_model_GPU_seed_freeze_Git_production_edits": 0,
+  "unix": 1796345197.504219
+}

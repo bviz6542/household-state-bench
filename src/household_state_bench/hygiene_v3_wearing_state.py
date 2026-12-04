@@ -253,7 +253,7 @@ def capture_current_observability(capture, expected_ids):
     activation, so an old RGB pose is not reused as a current change comparison.
     This function is never the modeled-wearing success predicate.
     """
-    from .hygiene_v2_garment_evidence import _load_view
+    from .hygiene_v2_garment_evidence import _view as _load_view
     sample = capture.capture('H3_CURRENT_OBSERVABILITY_NOT_WEARING_GATE')
     views = [_load_view(v) for v in sample['views']]
     counts = {part: [int((v['ids'] == identity).sum()) for v in views]

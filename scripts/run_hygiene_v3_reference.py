@@ -79,7 +79,7 @@ def validate_reference_qualification(p):
                 'observation_condition','runtime','layout','asset_inventory','object_locations',
                 'predicate_source','descriptor_proof','asset_files','bed_geometry_proof',
                 'garment_binding_config','garment_sensor_documents','garment_qa_cameras',
-                'wearing_state_profile','wearing_state_contract','bed_rest_profile'):
+                'wearing_state_profile','wearing_state_contract','bed_rest_profile','robot_towel_release_profile'):
         if qualified_plan.get(key)!=p.get(key):
             raise ValueError('Qualified H3 reference and Qwen setup differ: '+key)
     qualified_sources=qualification.get('source_sha256',{})
@@ -115,6 +115,8 @@ def validate_files(repo,path,digest,*,model_mode=False):
     required_paths=tuple('src/household_state_bench/'+x+'.py' for x in required)+(
         'scripts/run_hygiene_v2_reference.py','scripts/run_hygiene_v2_scene_probe.py',
         'scripts/run_hygiene_v2_qwen.py')+H3_SOURCE_PATHS
+    if p.get('robot_towel_release_profile') is not None:
+        required_paths += ('src/household_state_bench/hygiene_v3_robot_towel_release.py',)
     if not all(x in p['source_sha256'] for x in required_paths):
         raise ValueError('Complete H2 mechanics plus explicit H3 source/contract closure required')
     if model_mode:

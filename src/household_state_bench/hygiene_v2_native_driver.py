@@ -44,6 +44,9 @@ def finite(value, name='native time'):
 
 
 def validate_driver_plan(plan,layout=None,*,model_mode=False):
+    from .hygiene_v3_robot_towel_release import PROFILE as TOWEL_RELEASE_PROFILE
+    if plan.get('robot_towel_release_profile') not in (None,TOWEL_RELEASE_PROFILE):
+        raise ValueError('Unknown explicitly versioned robot towel release profile')
     if plan.get('bed_rest_profile') not in (None,BED_EDGE_SEATED):
         raise ValueError('Unknown explicitly versioned bed-rest goal')
     expected='qwen' if model_mode else 'reference'
@@ -309,8 +312,19 @@ class EveningCareNativeDriver(HygieneTaskDriver):
         yield from HygieneTaskDriver.nav(self,uid,target,region)
 
     def transport(self, uid, action, item, target):
-        # This primitive reads current source and measured native transforms, and
-        # delegates ACKs to the V2 overrides above. No old workflow is called.
+        from .hygiene_v3_robot_towel_release import PROFILE as TOWEL_RELEASE_PROFILE, place_towel_bottom_center
+        if (uid,action,item,target)==(0,'RETURN_ITEM','face_towel','used_towel_receiver') and getattr(self.w,'plan',{}).get('robot_towel_release_profile')==TOWEL_RELEASE_PROFILE:
+            # Same source navigation, grip, grasp and destination approach. Only
+            # the final towel placement objective releases an unnecessary fixed
+            # orientation; all original release/support guards remain active.
+            yield from self.nav(0,self.grip(item),self.flow.support[item])
+            self.actions[0]='REACH '+item
+            yield from self.reach(0,self.grip(item));self.acquire(0,item,action)
+            yield from self.nav(0,self.w.region[target]['anchor'],target)
+            yield from place_towel_bottom_center(self,item,target)
+            yield from self.nav(0,self.w.work_center,'internal_robot_initial_park')
+            return
+        # Legacy motor behavior is unchanged unless the new profile is explicit.
         yield from HygieneReference.transport(self,uid,action,item,target)
 
     def _station_nav(self, station):
@@ -456,6 +470,9 @@ class EveningCareNativeDriver(HygieneTaskDriver):
             # for the robot. The human may return the used towel; public robot
             # RETURN and the unchanged same-ID/support primitive remain available.
             choice=next((x for x in options if x[0]=='SUPPLY_ITEM' and x[1] in MOVABLE),None)
+            from .hygiene_v3_robot_towel_release import PROFILE as TOWEL_RELEASE_PROFILE
+            if choice is None and getattr(self.w,'plan',{}).get('robot_towel_release_profile')==TOWEL_RELEASE_PROFILE:
+                choice=next((x for x in options if x==('RETURN_ITEM','face_towel')),None)
             self.private_decisions.append(dict(tick=self.w.tick,actor='robot',available_alternatives=[list(x) for x in options],
                 selected=list(choice) if choice else None,reference_transport_preference=REFERENCE_TRANSPORT_PREFERENCE,
                 private_not_model_input=True,not_unique_or_optimal_GT=True,public_capability_and_grammar_unchanged=True))

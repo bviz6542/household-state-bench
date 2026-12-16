@@ -474,7 +474,7 @@ class EveningCareNativeDriver(HygieneTaskDriver):
             if choice is None and getattr(self.w,'plan',{}).get('robot_towel_release_profile')==TOWEL_RELEASE_PROFILE:
                 choice=next((x for x in options if x==('RETURN_ITEM','face_towel')),None)
             self.private_decisions.append(dict(tick=self.w.tick,actor='robot',available_alternatives=[list(x) for x in options],
-                selected=list(choice) if choice else None,reference_transport_preference=REFERENCE_TRANSPORT_PREFERENCE,
+                selected=list(choice) if choice else None,reference_transport_preference=(getattr(self.w,'plan',{}).get('robot_towel_release_profile') or REFERENCE_TRANSPORT_PREFERENCE),
                 private_not_model_input=True,not_unique_or_optimal_GT=True,public_capability_and_grammar_unchanged=True))
             if choice:self.start_transport(0,*choice)
 
@@ -527,7 +527,7 @@ class EveningCareNativeDriver(HygieneTaskDriver):
             support=dict(self.flow.support),claims=dict(self.flow.claims),hands=dict(self.flow.hands),transports=dict(self.flow.transports)))
         (self.w.out/'private').mkdir(exist_ok=True)
         self.w.write('private/native_v2_reference_decisions.json',dict(policy=self.policy,decisions=self.private_decisions,
-            reference_transport_preference=REFERENCE_TRANSPORT_PREFERENCE,
+            reference_transport_preference=(getattr(self.w,'plan',{}).get('robot_towel_release_profile') or REFERENCE_TRANSPORT_PREFERENCE),
             private_not_model_input=True,not_unique_or_optimal_GT=True,public_capability_and_grammar_unchanged=True))
 
     def run(self):

@@ -7,9 +7,9 @@ running download/isolated-runtime preparations and run exactly three episodes.
 No model/native process is started by importing the script or preparing its config.
 
 The [primary run08 reference](family_native_reference.md) is now independently
-validated. The [actual v4 baseline](family_qwen_pilot_v4_results.md) subsequently
+validated. The [actual v4 baseline](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/family_qwen_pilot_v4_results.md) subsequently
 completed three episodes and 192 model calls, with zero task successes and zero
-training. A [separate v3 current-state diagnostic](family_native_state_diagnostic.md)
+training. A [separate v3 current-state diagnostic](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/family_native_state_diagnostic.md)
 is prepared but has not run. Never restart a preserved v1–v4 output directory.
 
 The initial three model pilots used the **v2 public-input baseline**:

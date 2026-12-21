@@ -42,7 +42,7 @@ the recorded terminal state and time, then compares every field to the
 published CSV. No GPU, model, network, or Habitat installation is required.
 
 The [reduced records](records/) retain the events required by the scoring
-predicates, the simulator's terminal fields, compressed waiting intervals
+predicates, the simulator's terminal fields, compressed human waiting intervals
 and normalized robot commands with feedback. The original source-file
 [SHA-256 digests](source_sha256.json) refer to externally stored inputs,
 not the reduced JSON. Each reviewed interval and set of acceptable actions

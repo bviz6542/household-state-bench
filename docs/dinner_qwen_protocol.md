@@ -1,7 +1,7 @@
 # Dinner Qwen input/client v1: CPU preparation
 
 V1 below is the preserved authoring contract. The separate [v2 composite/native
-pipeline](dinner_qwen_v2_pilot.md) has now completed its [first actual pilot](dinner_qwen_pilot_v1_results.md).
+pipeline](dinner_qwen_v2_pilot.md) has now completed its [first actual pilot](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/dinner_qwen_pilot_v1_results.md).
 V1's authoring counters and input definition are not rewritten to describe v2.
 
 This is **not ready for model evaluation**. The new public protocol and client

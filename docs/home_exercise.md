@@ -42,18 +42,18 @@ copy21XYZ markers into native quaternion slots or resize anatomy/equipment.
 현재 정리 위치·받침·빈손·남은 작업 없음까지 통과했다. 원본은 56.4초,
 564프레임이며 전체 디코딩·원시 정합성과 주요 화면을 ROOT가 확인했다.
 [완료 증거와 원본 영상 위치](exercise_reference_r28.md)를 참조한다.
-이후 [v6 사람 직접 공급 점검](exercise_human_supply_repairs_v4_v6.md)은 원래 초기
+이후 [v6 사람 직접 공급 점검](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_human_supply_repairs_v4_v6.md)은 원래 초기
 배치에서 블록 집기·운반·지지 해제까지 통과했다. 이를 사용한 [Qwen27B v6 파일럿](exercise_qwen_low_source_v6.md)은
 실행기 오류 없이 48회 선택 예산으로 끝났지만, 사람의 세 운동 뒤 기구 세 개의 정리가
 남아 현재 과제는 미완료였다. 로봇은 수건을 한 번 공급했고 정리 명령은 선택하지 않았다.
-[과거 17응답 파일럿](exercise_qwen_pilot_v2.md)의 source reach 중단과
-[이전 실패 진단](exercise_source_pickup_repairs.md)은 별도의 unscored 개발 기록으로 보존한다.
+[과거 17응답 파일럿](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_qwen_pilot_v2.md)의 source reach 중단과
+[이전 실패 진단](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_source_pickup_repairs.md)은 별도의 unscored 개발 기록으로 보존한다.
 나머지 인간 선호 변형과 모든 합법적 동작 분기는 미검증이므로 global `native_ready`는
 여전히 false다. R28 참조와 v6 한 사례를 일반 성공률이나 같은 seed의 효율 비교로 해석하지 않으며,
 합법적 인간 직접 운반을 숨기거나 금지하지 않는다.
 
 The current root-operated entry point and measured ground/frame corrections are
-documented in [exercise_reference_v2.md](exercise_reference_v2.md). Older launch
+documented in [https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_reference_v2.md](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_reference_v2.md). Older launch
 interfaces below are retained as development history.
 
 The current prospective v1.1 motion contract retains the original bar path/time,

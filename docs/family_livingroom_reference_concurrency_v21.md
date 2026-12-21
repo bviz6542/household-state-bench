@@ -103,7 +103,7 @@ human putdown pose is visually awkward. General native readiness stays false.
 
 Actual run source was frozen from local commit `d61fe05` before its unchanged
 patches were rebased onto newer main. Raw result, terminal, cleanup and derived
-comparison records are in [the evidence directory](evidence/family_reference_concurrency_v21).
+comparison records are in [the evidence directory](https://github.com/bviz6542/household-state-bench/tree/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/family_reference_concurrency_v21).
 The full exported MP4 is a local research artifact, not a tracked Git asset.
 
 Reproduce the saved-log comparison with:

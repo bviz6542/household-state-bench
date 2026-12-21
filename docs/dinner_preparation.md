@@ -159,7 +159,7 @@ tick0부터의 프레임 수·세 카메라 metadata·명시적 마지막 화면
 이 여섯 engineering 실행을 인간 정책 6종이나 모델 성공률로 세지 않는다.
 
 최신 run03(seed104620006)은 같은 79.8초 작업·전체 829프레임으로 다시 완료했고
-[독립 검사 10개](evidence/dinner_v4_camera_run03/independent_audit.json)를 통과했다.
+[독립 검사 10개](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/dinner_v4_camera_run03/independent_audit.json)를 통과했다.
 칼질 카메라는 실제 양손·음식·머리 위치를 함께 프레임에 넣고, 몸통이 재료/손을 가리는
 후보를 실제 ray 검사로 제외한다. 실제 칼질 120프레임이 새 framing/ray 조건을 만족했다.
 싱크대 자세는 기존 카메라 fallback을 유지하며 모든 프레임의 가시성·접촉을 인증하지 않는다.
@@ -167,6 +167,6 @@ tick0부터의 프레임 수·세 카메라 metadata·명시적 마지막 화면
 
 최신 전체 영상은 외부 `outputs/dinner_v4_reference_run03/dinner_reference.mp4`이며,
 다운로드 폴더의 `hri-dinner-v4-reference-20261201-v1.mp4`와 SHA가 일치한다.
-[세 프레임 시각 검토·전달 영수증](evidence/dinner_v4_camera_run03/visual_qa_and_delivery.json)을 남겼다.
+[세 프레임 시각 검토·전달 영수증](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/dinner_v4_camera_run03/visual_qa_and_delivery.json)을 남겼다.
 카메라 개선은 모델 입력 프로토콜 전체의 검증이 아니므로 `native_ready=false`와 나머지
 두 인간 정책·모델 평가 보류 상태는 유지한다. 저녁상 Qwen 실행과 학습은 여전히 0회다.

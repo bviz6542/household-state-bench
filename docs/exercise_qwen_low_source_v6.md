@@ -26,7 +26,7 @@ bird/human/robot 세 이미지, 공개 임무와 전체 여섯 행동 문법, �
 새 seed107200006, parent1629601/server1629604/native1629828,
 계획 `41e68e304a6cb88c483878c5191caa7165ce95364e15a6f5ce6ec4191423dd34`.
 모든 owned PID 종료와 Env close를 확인했다. 사람 직접 집기 경로는
-[별도 원래-init 점검](exercise_human_supply_repairs_v4_v6.md)을 통과한 뒤
+[별도 원래-init 점검](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_human_supply_repairs_v4_v6.md)을 통과한 뒤
 사용했다. 이전 중단 파일럿의17응답은 별도의 unscored 기록으로 유지했다.
 
 | 실제 응답 | 횟수 | 실행 결과 |
@@ -88,6 +88,6 @@ PC `artifacts/exercise_qwen_low_source_v6/`에 생략 없는 실제 영상
 원문·suffix ID·tick, 현재 terminal, 전체558프레임 CPU decode를 확인했다.
 선택한 실제6프레임을 시각 검토했다. 전 프레임 시각 검토, GPU encoder/
 logits/argmax 재계산, 접촉력 검증이나 독립 peer audit로 부르지 않는다.
-[정확한 원시 사본 manifest](evidence/exercise_qwen_low_source_v6/manifest.json)에
+[정확한 원시 사본 manifest](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/exercise_qwen_low_source_v6/manifest.json)에
 원본 PC 경로와 해시가 있다. 매 tick의 원시3뷰 PNG는 Pro6000에도 보존된다.
 다른 미검증 human 분기를 숨기지 않으며 global native_ready는 그대로 false다.

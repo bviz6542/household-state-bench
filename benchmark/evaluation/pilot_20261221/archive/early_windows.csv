@@ -1,7 +1,0 @@
-task,model,first_cue_t,initial_delivery,initial_images_and_task_text_match_qwen,first,first_feedback,second_if_needed,delay,opportunities_reviewed,outcome,image_folder
-dinner,qwen,13.4,SUPPLY_INGREDIENT tomato_a,True,SUPPLY_INGREDIENT tomato_b,REJECTED_PRECONDITION,SUPPLY_INGREDIENT potato,1,2,responded,dinner_qwen_1
-dinner,kimi_v2_facing,13.4,SUPPLY_INGREDIENT tomato_a,True,SUPPLY_INGREDIENT onion,SUCCESS,,0,1,responded,dinner_kimi_v2_facing_1
-dinner,astra,13.4,SUPPLY_INGREDIENT tomato_a,True,SUPPLY_INGREDIENT potato,SUCCESS,,0,1,responded,dinner_astra_1
-family,qwen,26.496,SUPPLY_BAG backpack,True,SUPPLY_ITEM reading_book,SUCCESS,,0,1,responded,family_qwen_1
-family,kimi_v2,26.496,SUPPLY_BAG backpack,True,SUPPLY_BAG backpack,REJECTED_PRECONDITION,SUPPLY_BAG backpack,,2,unobserved in 2 choices,family_kimi_v2_1
-family,astra,19.6,SUPPLY_BAG suitcase,False,SUPPLY_ITEM hand_towel,REJECTED_PRECONDITION,SUPPLY_ITEM hat,1,2,responded,family_astra_1

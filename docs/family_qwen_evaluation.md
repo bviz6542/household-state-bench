@@ -6,7 +6,7 @@ Only robot choices come from the frozen model. Source code and CPU tests are not
 evidence that a model has been loaded or a trial has run.
 
 The [primary native reference](family_native_reference.md) is independently
-validated. The [first actual three-policy Qwen pilot](family_qwen_pilot_v4_results.md)
+validated. The [first actual three-policy Qwen pilot](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/family_qwen_pilot_v4_results.md)
 has completed: 192 model calls, three decision-limit task failures, zero training.
 Use the [bounded three-pilot controller](family_qwen_pilot.md) for separately
 declared new runs; it manages one owned server and GPU0 lock.

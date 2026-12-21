@@ -218,8 +218,8 @@ subpredicate before rejection. It does not reapply the pose to hide drift.
 The new reference requires a fresh seed and a free GPU0 window; no successor
 native result or VLM performance is claimed by these source checks.
 
-See [first-attempt consistency](../benchmark/evidence/family_livingroom_v3/actual_reference01_consistency_v1.json)
-and [successor CPU evidence](../benchmark/evidence/family_livingroom_v3/cpu_evidence_v2.json).
+See [first-attempt consistency](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/benchmark/evidence/family_livingroom_v3/actual_reference01_consistency_v1.json)
+and [successor CPU evidence](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/benchmark/evidence/family_livingroom_v3/cpu_evidence_v2.json).
 
 
 ## Reference02 and the prospective top-envelope interaction proxy
@@ -320,7 +320,7 @@ search was added. The complete R6 primary-policy reference linked above provides
 The frozen R6 execution payload remains unchanged in the raw archive: source
 `200724fd...`, definition`dcbde58a...`, layout`59d900e3...`, prospective plan
 `2033297e...`. Later readiness fields in the current declaration/checklist are
-post-validation metadata; their [explicit semantic-delta receipt](../benchmark/evidence/family_livingroom_v3/reference06/post_validation_metadata_delta_v1.json) preserves the
+post-validation metadata; their [explicit semantic-delta receipt](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/benchmark/evidence/family_livingroom_v3/reference06/post_validation_metadata_delta_v1.json) preserves the
 original hashes and confirms that goals, assets, poses, mechanics, grammar and
 private policies were not changed.
 

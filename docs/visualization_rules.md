@@ -120,7 +120,7 @@ screens or the display-only progress panel.
 
 The default helpers above keep three native views. A versioned condition may
 instead use three model images from more than three native cameras, as in the
-[Dinner v2 composite](dinner_qwen_v2_pilot.md). Record both counts explicitly.
+[Dinner v2 composite](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/dinner_qwen_v2_pilot.md). Record both counts explicitly.
 Keep every raw source, actual camera matrix, equal native capture time and SHA;
 store the composite separately with panel rectangles and resize/crop transforms.
 Never call a composite raw bird or assign one world projection to all panels.
@@ -129,7 +129,7 @@ progress, future human plans and recommended actions remain excluded.
 
 Freeze public setup camera/crop rules independently of readiness. Validate the
 final model-processed pixels as well as the raw camera geometry. Assistant
-readability is not proof of VLM recognition: [Dinner's four-question probe](dinner_surface_probe_v1_results.md)
+readability is not proof of VLM recognition: [Dinner's four-question probe](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/dinner_surface_probe_v1_results.md)
 did not distinguish the selected coloured-piece inputs. A new crop condition
 needs a new schema and separate evidence, not an overwrite of prior inputs.
 

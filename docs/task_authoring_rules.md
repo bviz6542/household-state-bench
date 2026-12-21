@@ -154,10 +154,10 @@ For a small observation diagnostic, freeze source PNG/ACK/event boundaries and
 independent annotations before reading the new responses. State whether the
 reference was inspected by an assistant or a person. Keep strict output-format
 failures, qualitative raw claims and task outcomes separate. The
-[family selected-frame probe](family_observation_probe_plan.md) is a worked
+[family selected-frame probe](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/family_observation_probe_plan.md) is a worked
 example, not a task-performance score or a template for revealing hidden GT.
 For changing appearances, preserve actual raw pre/post images as well as the
-full video; [dinner's current gate](dinner_meal_cue_run04.md) illustrates why a
+full video; [dinner's current gate](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/dinner_meal_cue_run04.md) illustrates why a
 successful scripted rollout does not establish cue readability.
 
 ## Animate the actual manipulation boundaries

@@ -53,7 +53,7 @@ the pictures. The previous 64-choice/one-second-WAIT budget must also be reviewe
 for this longer task; a reference movie alone does not establish that budget's
 fairness. Neither historical score is transferred to V8.
 
-The [actual historical Qwen-input review](dinner_qwen_caption_input_review.md)
+The [actual historical Qwen-input review](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/dinner_qwen_caption_input_review.md)
 found no large presentation panel in the inspected original model requests.
 It did find crowded object/region ID labels in the selected bird inputs.
 Consequently, large video-caption overlap is not an established cause of WAIT,

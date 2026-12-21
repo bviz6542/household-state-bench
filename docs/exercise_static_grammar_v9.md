@@ -44,7 +44,7 @@ WAIT
 FK·손·발·발바닥·1e-5 검사는 그대로다. 측정 행렬의 정규화나 기준 완화는
 없다. 따라서 두 조건을 같은 실행기의 decoder-only 인과 비교로 쓰지 않는다.
 자세한 사전 선언과 v7/v8 통합 오류 보존은
-[프로토콜](exercise_static_grammar_v7_protocol.md)에 있다.
+[프로토콜](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_static_grammar_v7_protocol.md)에 있다.
 
 ## 실제 결과
 
@@ -112,6 +112,6 @@ PC `artifacts/exercise_static_grammar_v9/`에 생략 없는
 서버에 남아 있다. 이 확인은 작성자 검사이며 독립 재실행 감사가 아니다.
 
 정확한 작은 증거 사본과 원본 SHA는
-[preserved_manifest.json](evidence/exercise_static_grammar_v9/preserved_manifest.json),
+[preserved_manifest.json](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/exercise_static_grammar_v9/preserved_manifest.json),
 [실제 결과](evidence/exercise_static_grammar_v9/v9_closed_native_result.json),
 [현재 상태·ACK 확인](evidence/exercise_static_grammar_v9/v9_current_ACK_checks.json)에 있다.

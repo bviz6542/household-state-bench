@@ -3,7 +3,7 @@
 The [reader](../scripts/read_workspace_saved_navmesh_geometry_v1.py) completed
 one fixed-file read after source and frozen-plan review. It extracted 1,008
 finite vertices and 336 triangles from the saved mesh. The input bytes matched
-before and after. The [actual evidence packet](evidence/workspace_saved_navmesh_reader_actual_v1/)
+before and after. The [actual evidence packet](https://github.com/bviz6542/household-state-bench/tree/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/workspace_saved_navmesh_reader_actual_v1)
 records the run, transport checks, independent consistency note and actual exit.
 The earlier source-only checkpoint is retained separately.
 
@@ -36,5 +36,5 @@ at the old desk, and the transport path preserves the grasped orientation.
 There was no new environment, scene, renderer, episode seed, snap/path query,
 actor movement, task video or model call in this reader or diagram. Extracting
 the saved triangulation does not validate a changed layout or complete the
-workspace task. See the [source packet](evidence/workspace_saved_navmesh_reader_source_v1/)
-and the [original five measurements](workspace_front_routes.md).
+workspace task. See the [source packet](https://github.com/bviz6542/household-state-bench/tree/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/workspace_saved_navmesh_reader_source_v1)
+and the [original five measurements](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/workspace_front_routes.md).

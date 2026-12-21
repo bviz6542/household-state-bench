@@ -116,7 +116,7 @@ A combined post-integration CPU receipt records 96 passing contract tests,
 zero skipped tests and no SDK/model imports. It predates the latest narrow range
 helper revision. Source review and CPU tests do not establish native layout,
 rendered motion, complete video or VLM performance. Current records are linked
-from the [checkpoint manifest](../benchmark/evidence/hygiene_evening_v2_authoring_v1/manifest.json)
+from the [checkpoint manifest](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/benchmark/evidence/hygiene_evening_v2_authoring_v1/manifest.json)
 and [checklist](../benchmark/scenarios/after_work_hygiene_v2/checklist.json).
 
 ## Inputs and remaining validation

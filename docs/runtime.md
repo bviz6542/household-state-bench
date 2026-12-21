@@ -1,17 +1,13 @@
-# Native runtime integration status
+# Native runtime
 
-Current 9501 is now the [four-bag human packing declaration](family_travel_packing.md).
-Its seated pose/private human scheduler and scripted native reference are implemented;
-the [primary reference](family_native_reference.md) passed independent decoded audit.
-The experimental [Qwen adapter](family_qwen_evaluation.md) and
-[pilot controller](family_qwen_pilot.md) are source-available, with zero actual model
-evaluations registered. Preserved final-state worker code below is historical and does not
-execute the corrected family definition. The old two-bin 9501 requires `--legacy`.
+The [December pilot](../benchmark/evaluation/pilot_20261221/) records executions
+in five Habitat activities. [CPU rescoring](../benchmark/evaluation/pilot_20261221/rescore.py)
+uses the reduced records directly. The native scene and model environments are
+external. See the [pilot operator notes](../benchmark/evaluation/pilot_20261221/operators/)
+for run-specific dependencies.
 
-The repository provides five revised **design blueprints** and the actual
-historical native/Qwen implementation source. It does not yet provide authored
-native episodes for the revised asset layouts. CPU validation is usable now;
-fresh revised-suite native results are pending.
+The preflight checks below cover preserved source components and the legacy
+case compiler. They do not launch the pilot or certify new scene layouts.
 
 ## Check source integrity now
 

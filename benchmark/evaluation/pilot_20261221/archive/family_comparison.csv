@@ -1,5 +1,0 @@
-model,condition,result,completion_s,elapsed_s,bags_at_entrance,total_items_packed,human_moves,robot_moves,workflow_wait_s,first_changed_tick,actual_suitcase_placement_s,robot_choices,replayed_choices,native_source
-qwen,original,deadline,,1200.0,1,3,6,2,1038.2,,,64,0,observed_slim\family\qwen
-qwen,post_budget_human_transfer_and_approach,complete,459.296,459.296,4,12,19,2,0,1279,130.296,64,64,tail_v2_slim\family\qwen_tail
-kimi_v2,original,deadline,,1200.0,1,3,7,1,1019.904,,,64,0,rerun_slim\family\kimi_v2
-kimi_v2,post_budget_human_transfer_and_approach,complete,482.496,482.496,4,12,20,1,0,1120,119.696,64,64,tail_v2_slim\family\kimi_tail

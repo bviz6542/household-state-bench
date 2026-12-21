@@ -62,7 +62,7 @@ evaluation readiness and native readiness remain false until primitive coverage
 is resolved. A subsequent user-requested Qwen27B development pilot made one
 valid toothpaste-supply choice, then stopped on a different unvalidated robot
 pickup FK path. It is an unscored runtime interruption, not a VLM task failure;
-see [the pilot analysis](personal_hygiene_qwen_pilot_v1.md).
+see [the pilot analysis](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/personal_hygiene_qwen_pilot_v1.md).
 
 ## Motor and visual scope
 

@@ -31,11 +31,11 @@
 
 [scope.json](evidence/exercise_reference_native_r28/scope.json)에 계획·출처·
 영상·전체 백업의 해시와 검증 범위를 기록했다.
-[현재 종료 원시](evidence/exercise_reference_native_r28/terminal_current_state.json),
+[현재 종료 원시](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/exercise_reference_native_r28/terminal_current_state.json),
 [실제 이벤트](evidence/exercise_reference_native_r28/actual_events.json),
-[계획](evidence/exercise_reference_native_r28/plan_r28.json),
-[ROOT 원시 정합성 검사](evidence/exercise_reference_native_r28/ROOT_full_reference_raw_review_v1.json),
-[화면 검토](evidence/exercise_reference_native_r28/ROOT_visual_review_v1.json)를 함께 보존한다.
+[계획](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/exercise_reference_native_r28/plan_r28.json),
+[ROOT 원시 정합성 검사](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/exercise_reference_native_r28/ROOT_full_reference_raw_review_v1.json),
+[화면 검토](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/exercise_reference_native_r28/ROOT_visual_review_v1.json)를 함께 보존한다.
 
 - PC 원본 영상: `artifacts/exercise_r28/episode/exercise_reference.mp4`
 - PC 전체 원시: `artifacts/exercise_r28/full_reference_r28_v1.zip`
@@ -55,11 +55,11 @@ pending-audit 필드는 수정하지 않았다. 저장소의 새 준비 상태�
 
 이 R28에서 실제 통과한 것은 `block_first`와 참조 로봇 순서 하나다.
 `towel_first`, `available_first`와 모든 합법적 동작 분기는 아직 검증하지 않았다.
-후속 [v6 사람 직접 공급 점검](exercise_human_supply_repairs_v4_v6.md)은 원래 초기
+후속 [v6 사람 직접 공급 점검](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_human_supply_repairs_v4_v6.md)은 원래 초기
 배치에서 블록 집기·운반·지지 해제까지 통과했다. 이 수리를 사용한 별도
 [Qwen27B v6 파일럿](exercise_qwen_low_source_v6.md)은 실행기 오류 없이 48선택 예산으로
 끝났지만, 사람의 세 운동 뒤 세 물건의 정리가 남아 과제 미완료였다. 한 seed의 개발 결과이며
-R28과 짝지은 효율 비교나 일반 성공률은 아니다. 과거 [17응답 파일럿](exercise_qwen_pilot_v2.md)은
+R28과 짝지은 효율 비교나 일반 성공률은 아니다. 과거 [17응답 파일럿](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/exercise_qwen_pilot_v2.md)은
 인간 source reach 런타임 오류로 중단된 unscored 기록으로 보존한다.
 Global `native_ready`는 여전히 false다. 학습·SFT·RL·8B 실행은 하지 않았다.
 

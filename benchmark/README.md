@@ -1,4 +1,11 @@
-# Benchmark definitions
+# Benchmark
+
+The [December pilot](evaluation/pilot_20261221/) contains the five evaluated
+activities, selected records, replay controls and scoring code. Start there to
+reproduce the results. The authoring status files describe individual frozen
+blueprints separately from the pilot.
+
+## Definition compiler
 
 `scenarios/index.json` identifies current task authoring versions. Current 9501
 is `scenarios/family_travel_packing_v2/definition.json`, with its checklist,

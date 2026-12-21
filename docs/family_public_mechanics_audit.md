@@ -97,10 +97,10 @@ and server exited and its kernel lock was released. Its owned model server
 loaded in 6.40 seconds. First actual saved model responses and the first
 exported request were inspected: v4 `identity_captioned`, three image groups,
 both public rules present, no native-state text, `privileged_current_state=false`.
-The [original launch manifest](evidence/family_public_rules_v1_launch/launch_evidence_manifest.json)
+The [original launch manifest](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/evidence/family_public_rules_v1_launch/launch_evidence_manifest.json)
 binds eight copied config/source/startup/input metadata files. PNGs and raw
 requests remain external. These files establish launch rather than task success.
 The batch subsequently completed 192 actual calls and 0/3 tasks, with
 WAIT60/55/54 and rejections1/7/8, no invalid output. See the
-[separate result and limitations](family_public_rules_v1_results.md).
+[separate result and limitations](https://github.com/bviz6542/household-state-bench/blob/8e76aff9750cb93fbddabe14c3698bf3c060340d/docs/family_public_rules_v1_results.md).
 Original launch and authoring snapshots remain unchanged.

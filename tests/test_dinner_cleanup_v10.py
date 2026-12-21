@@ -220,7 +220,7 @@ class DinnerCleanupV10Tests(unittest.TestCase):
 
     def test_actual_natural_human_grasp_boundary_rechecks_before_any_snap(self):
         source = ROOT/'src/household_state_bench/native_dinner_reference.py'
-        tree = ast.parse(source.read_text())
+        tree = ast.parse(source.read_text(encoding='utf-8'))
         advance = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == 'advance')
         boundary = next(n for n in ast.walk(advance) if isinstance(n, ast.If)
                         and ast.unparse(n.test) == "audit['ready_to_grasp']")
@@ -255,11 +255,11 @@ class DinnerCleanupV10Tests(unittest.TestCase):
         self.assertFalse(profile['native_ready'])
         self.assertEqual(profile['native_runs'], 0)
         self.assertEqual(profile['model_runs'], 0)
-        tree = ast.parse((ROOT/'src/household_state_bench/dinner_workflow.py').read_text(), feature_version=(3, 9))
+        tree = ast.parse((ROOT/'src/household_state_bench/dinner_workflow.py').read_text(encoding='utf-8'), feature_version=(3, 9))
         hook = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == 'cleanup_stage_ready')
         self.assertEqual(ast.dump(hook.body[-1]), ast.dump(ast.Return(ast.Attribute(ast.Name('self', ast.Load()), 'meal_ready', ast.Load()))))
         for rel in ('dinner_cleanup_v10.py', 'native_dinner_reference.py'):
-            ast.parse((ROOT/'src/household_state_bench'/rel).read_text(), feature_version=(3, 9))
+            ast.parse((ROOT/'src/household_state_bench'/rel).read_text(encoding='utf-8'), feature_version=(3, 9))
 
 
 if __name__ == '__main__':

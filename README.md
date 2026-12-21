@@ -1,5 +1,7 @@
 # Household State Bench
 
+[**December 21 pilot**](benchmark/evaluation/pilot_20261221/README.md) · Five tasks, three VLMs, eight measures and CPU rescoring.
+
 **Current objective:** benchmark unmodified pretrained VLMs, diagnose their
 collaboration failures, and improve observation/memory/planning at inference
 time without SFT/RL or weight training. See [research scope](docs/research_scope.md)

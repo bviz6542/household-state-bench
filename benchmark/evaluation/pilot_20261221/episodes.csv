@@ -1,0 +1,16 @@
+activity,controller,success,completion_s,human_moves,workflow_wait_s,redundant,premature,conflict,delay_at_cue,cue_status,reviewed_choices,robot_moves,decisions
+dinner,Qwen 27B,1,602.496,7,0,709,0,45,,unobserved,86,9,1024
+dinner,Kimi-VL,1,852.096,14,0,1022,0,0,,budget before cue,,2,1024
+dinner,GPT-6 Astra,1,532.2,4,0,2,1,3,0,responded,1,12,278
+family,Qwen 27B,1,459.296,19,0,4,0,4,,unobserved,15,2,64
+family,Kimi-VL,1,482.496,20,0,33,30,13,,budget before cue,,1,64
+family,GPT-6 Astra,1,318.0,13,38.096,1,0,4,0,responded,1,15,64
+exercise,Qwen 27B,1,207.096,5,0,7,0,2,1,responded,2,5,64
+exercise,Kimi-VL,1,274.096,8,24.904,22,15,23,,unobserved,2,18,51
+exercise,GPT-6 Astra,1,168.696,3,0,1,0,2,0,responded,1,7,39
+workspace,Qwen 27B,1,65.48,2,0,13,0,15,,unobserved,11,3,31
+workspace,Kimi-VL,1,116.016,5,0,0,0,0,,unobserved,7,0,64
+workspace,GPT-6 Astra,1,66.096,2,0,0,0,1,0,responded,1,3,29
+hygiene,Qwen 27B,1,169.696,3,1.6,4,0,0,,unobserved,7,0,64
+hygiene,Kimi-VL,1,169.696,3,1.6,64,0,0,,unobserved,7,0,64
+hygiene,GPT-6 Astra,1,138.896,0,18.2,1,1,2,3,responded,4,3,31

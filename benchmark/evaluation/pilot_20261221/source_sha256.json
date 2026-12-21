@@ -1,0 +1,169 @@
+{
+  "dinner/astra": {
+    "events.json": "e5200c652e3904a6e8d1d75fdb87e8c22d9ea3d96f272f824f03abc47f65b846",
+    "frame_metadata.jsonl": "42e824b2cf2f786e682683a03ac2c19ec8f3861382a248e60810b0535d7220b9",
+    "model_decisions.json": "06b38666565ede7cc7c08083b0ef53373cff6c2f13cae65647eb5cdf6284aaed",
+    "progress.json": "da547beec360841e66d5952fe1402041d40d11550eaeb494c5b68380d8e147c5",
+    "result.json": "710bc621146d6ca48505d60409a5fc80dd0f2cf252fe1f515e74abaec6fee1ae",
+    "robot_feedback.json": "b9b049b50d967bed43d77c02ca3bd0c0f92eb46c6c2ae4265427ec80d297a13f",
+    "terminal_native_evidence.json": "ae0ffbe29221bbd060b94ce8ad1b6576f74085a9fec5a5a9c521b655c7ad7de2"
+  },
+  "dinner/kimi_v2_facing": {
+    "dining_placement_audit_v9.json": "86dc25ca97c3c2afd1a28287c335e86ff03e3d7a1d290477fb0b0cefc7cf81ec",
+    "events.json": "dd6fd20fe8a2c876e715d2618adb721bde4d21fb3af7bfe7385d46975675a9f2",
+    "frame_metadata.jsonl": "54082e31e903cf64d544ec4e901ed9381956c2456f22d9bf45cedba98032e0e5",
+    "guard.json": "191f3f98a9e9eaf78c1594bda84886f981e70de8016c0db591604665d88b16ae",
+    "model_decisions.json": "7dd3aee20a7a6a38f445668566a6fbf4f10242e63b6733a5cff6b719aafdc6cb",
+    "progress.json": "06fbce69cf3b8ece74ecf08a7279b2362a293d2abb72e5aa8ed62181740cac66",
+    "result.json": "4a16a0c8733e1d4bbeefbe757454fce5adc1f62dc234793a3c7821a4184caf1e",
+    "robot_feedback.json": "1702bb1718156ebaa2ac23e88aad6ddfd97a2c6b40c5bee679ef9ff8778338ff",
+    "runner.json": "a495348594398114d467ccecf665e57636ac0e3b0f613395823feaa155c07245",
+    "terminal_native_evidence.json": "b545d7b33556a6c29788f507927abd66bb4776ca93fcbc0ef35b84938e698e9b"
+  },
+  "dinner/qwen": {
+    "events.json": "8d219be27ce970fe6ca31f19acb51aad8faa89c01c8492013cb125184acea621",
+    "frame_metadata.jsonl": "c146aa44a80aed66fa3ba0ff0693d044ef8707045e5987fb759ceada79fae809",
+    "model_decisions.json": "c8db7d3c7b25d225fad3e0cc0c09255cf43f4bde4b351260f1db306963e8dcad",
+    "progress.json": "04d186ec5ab081540ba8a316fe168a0011c23effe674d25c68777ca027e1c919",
+    "result.json": "5b74376387b35ad23b9b54b647c74af167a50368fee3ee63c84a57f75028a590",
+    "robot_feedback.json": "4ee3efbb062b36dae4ce73a4c62d6ef969ce9585288b7941d7a323080d742d83",
+    "terminal_native_evidence.json": "ae0ffbe29221bbd060b94ce8ad1b6576f74085a9fec5a5a9c521b655c7ad7de2"
+  },
+  "exercise/astra": {
+    "actual_events.json": "83d2e6b6bc93539561ee9db89f137d794d6e74fdaad4fc0461955119d1728ced",
+    "frame_metadata.jsonl": "9c7c739e0d3429420f21194330bee2cf68f892776d605729f2c773e0b5384e04",
+    "model_decisions.jsonl": "6f95a266342158de712feb26c87bf062305c09b5d118f3010726eda076d9ccd6",
+    "model_own_feedback.jsonl": "00694ad4495466903a3a53c572adebb452d75664352369797df7658dfba8d5d9",
+    "pilot_progress.json": "93687f514a7bd5ffc5bcfce6a36b6dea47f262f92f3898cd085fe56f27a8b0c7",
+    "private_workflow_audit.json": "6f583c64d5ac6da4448c69ed88fc5d291e2468fb36b5f80994a75390988ebfe5",
+    "terminal_current_state.json": "eac129202a4f58bc9c03dc5f4f562b723dcd96658b89950ccfd19c3723368c61"
+  },
+  "exercise/kimi_v2": {
+    "actual_events.json": "bc56ac85e9b53304c44ab2fc3a8eeab1025df07c6bc4d2dac4199ae73562d08b",
+    "frame_metadata.jsonl": "ce1084df56562c6722b326f1376f09497c7eb7681b015e6e343f41207b651dd7",
+    "guard.json": "f6276bf030e6f6c1b7f55b24a671038b300e6f0e957881d68884cab7835fb283",
+    "model_decisions.jsonl": "ab49ecc80ddf7df9ef1db30fd2e887dde30ea64ae4de8b4353e74a7673128ef5",
+    "model_own_feedback.jsonl": "460105f23c0b3bc9b57fc1c96d803114087d187cf072e7afb4a29f1b3267500d",
+    "pilot_progress.json": "db45e5e9ca0c8e36f9880023d2e6ae566f6abaa7598c9926874528944cb31dc3",
+    "private_workflow_audit.json": "2b8b243ad8df73fb46973fa18fdd1f40abc64c92e685d3ce0bffb6415efc1423",
+    "runner.json": "c55a2d28fe194d3f8b3e2d5c0eb6eba9c44e77a651e49b2f3dc79f24ff5b12ad",
+    "terminal_current_state.json": "ef74cdca80070a1274a72a0be2639a3c3abc132327fe836a0f0ccb1f8b2b4463"
+  },
+  "exercise/qwen": {
+    "actual_events.json": "c368f8bc05ed6cc88c6a74687eb044bad4f534082a12340480855bcbf793e84c",
+    "frame_metadata.jsonl": "88209b5171649beed7c939cc3a2bb7766176dfe94f3346c87d54a8a0203c50ac",
+    "model_decisions.jsonl": "8046c0122c12dbbdc77eda08a7d4ee9cda5df581252ce44ac0b15c8764974db4",
+    "model_own_feedback.jsonl": "cbf0575ffe59315f60757bf1e3362a6317dc4afee571ecbaac09ca6b8fe19ff5",
+    "pilot_progress.json": "b09ab0f7b6e85eda51a5ecdca3340a16ccf872db0448fb37c2b88f83b5c88b34",
+    "private_workflow_audit.json": "3e6502661dd8fb526f4368ccefe01a4b491c2ef1747eef24d5ec3fccaa025382",
+    "result.json": "1fb3bc36576baf0fc99bc81d0382245b6f28baf58dcc93d6510ca79e3f816685",
+    "terminal_current_state.json": "ec5aafb9b846762a65477a300ba9b2fb822dec8a7d970bafb6b95cb0e1469465"
+  },
+  "family/astra": {
+    "evaluation_result.json": "eada6f204afdbd97c7b06d7017b1f4fc0a276365689cc021624d4986e344c7b9",
+    "events.json": "63cad8fef55d59ff22fc80254438acaf41a3182964b87c9a3388aa02312a6018",
+    "frame_metadata.jsonl": "2b7609eacfbb6cf8c8796431bde4cb5d4e7e6c95948b4017476bb587a18deec0",
+    "model_decisions.json": "980f430637214e54785babeb0aa2a02dc86bc748784704b6e8648c4f9ccc5c05",
+    "private_actual_sequence.json": "791776dd7ad391434f07e9fcc4b044f78f63338a3e171fbe47240957d5693df7",
+    "progress.json": "b3922cb2319f2b67055425808b7ed281fbcd0770353ecda3be1e40525c6e1e32",
+    "result.json": "103dc611a25bd26c8ab7252140ca75933801d4d78a1ace9ea6c33637c04acc48",
+    "robot_feedback.json": "69cb3282f17bace1a08e0b3b9413ef394b40235b139d5286936c1ee46107456c"
+  },
+  "family/kimi_tail": {
+    "changes.json": "81c9b94f0e88efbb1b6a90ba50f8541346430bf060ca2f9750aad67423b044a8",
+    "closed.json": "e11486210b45fdd6d180186473468d3c86361c3cfe153d1cde0e8f59740249b8",
+    "evaluation_current_native_before_cleanup.json": "f8841c6af913f59328b72196fe5b8bc4fb063c08c3027a401157e18128f2f85d",
+    "evaluation_result.json": "fdfe01b37f3294c07ad301228c912029ed85504429456d55f9235e5aff50077c",
+    "events.json": "ba13673b5249d2677ce8c8dbd3583ab110738351775bed5cbed52e2cb9175e15",
+    "frame_metadata.jsonl": "6055a62f939ed6043f2d0cfb013214dd4ae8d58d95b2732a4532c8a8bdf1f114",
+    "input_checks.json": "f598d064ef1e6b6b4d5f152116553adac53c76723106db234be00248e9436350",
+    "model_decisions.json": "033dd36279b12d33fe903c5098f2b1668b3350ed57f51603f466230ef9789375",
+    "plan.json": "06ed1bec93c5e3085c2df307d69c6af05f11bb42b00f77ce5fde8910dd71078b",
+    "private_actual_sequence.json": "b488e149ecb6ced100f0d1e735d77e87afae57e6ef50fb5506246d2ac79edd85",
+    "progress.json": "2f3deb787c7173435f4a1ba18d4e026e824a644143dd6920c0049b209b223960",
+    "result.json": "90ef91a58580fd7d45c362fba9156c6c9a0359eb209509124e88b909d93bd455",
+    "robot_feedback.json": "350351d159b5345f90729465e69bd7274c1f4004318a727510afa5a2fd454984",
+    "runner.json": "5e18b80faf8478e5ef2e3e71e91cf3af919a2d225823546d1d0354e9dfb97471",
+    "terminal_native_audit.json": "f8841c6af913f59328b72196fe5b8bc4fb063c08c3027a401157e18128f2f85d"
+  },
+  "family/qwen_tail": {
+    "changes.json": "99ca110ec4369108abe7bf739dfce10e61a23038e6fa6451384b86c6f402b29d",
+    "closed.json": "e11486210b45fdd6d180186473468d3c86361c3cfe153d1cde0e8f59740249b8",
+    "evaluation_current_native_before_cleanup.json": "4bf7424e7d1ff607211abef4fcc518c251f6776a663b041be09a43d3468277d3",
+    "evaluation_result.json": "5661bc98a5b3131d02050222509de6525475bde732ee454339e68863e7b963e9",
+    "events.json": "cc5e49051e5606102a56dde6b3f95401179f4c5b92b4debe3faeba538742af3d",
+    "frame_metadata.jsonl": "7126e98b718cb0fc2083627efce71306ea5216c4ba5dfc8a9d2bb199493ba02b",
+    "input_checks.json": "0ab18d81cc3e862d152fe9aa8c0c96be21eaa633d700acd1412d375b99be6eec",
+    "model_decisions.json": "644758c9c127846b7c3776b0ab993d9c0dedd7e60b776f1e25a4ff1ae24b1b9a",
+    "plan.json": "06ed1bec93c5e3085c2df307d69c6af05f11bb42b00f77ce5fde8910dd71078b",
+    "private_actual_sequence.json": "1ea6fa4f0bb8395319120198b00a1fa857b49429aef348dd23507f01ec04c969",
+    "progress.json": "69ebf1d973ae309f75a2c607015c2e9a7ad7f37e20ab0552e82063f557cfd28c",
+    "result.json": "4cc002f6877f3d74506970cc6e44fa7c0966bed99d80ed99591a88aa37c3ec5d",
+    "robot_feedback.json": "c58fb68f90c2c573d4683ff023f07d3a51e55b4fb37d1a2d0c7a7aba71cee926",
+    "runner.json": "9422576f71f7a8b5382361a46207a1c9d4b297ed8cf60e9192b54b8ccc7b9140",
+    "terminal_native_audit.json": "4bf7424e7d1ff607211abef4fcc518c251f6776a663b041be09a43d3468277d3"
+  },
+  "hygiene/astra": {
+    "events.json": "26ff22ad724157f66ba650128ef60c05ee8fc828e5732efc33190707a08f35d2",
+    "frame_metadata.jsonl": "728668411de799ff64f647e327554290ce94d2bf5a8774a655058b297556a33a",
+    "model_action_timeline.json": "eaea711f5d0414385133e6d0a233114a5fe343957cc8908a0a2a5fc41f962c7c",
+    "native_v2_model_terminal.json": "31986419daa1ef57d263b78d4010e0afc361eb143776ee84c8f1a0c16a2df4ca",
+    "policy_own_feedback.json": "425fb2696dd1c38b393b1392c7cf502d35b6d2d4a885014a1d0a12b7a17f049f",
+    "workflow_v2_events.json": "217c45b9f39069aacdd1518f1f6f3436ab8a1ca9f04c9726e741b34c4a36bf75"
+  },
+  "hygiene/kimi_v2": {
+    "events.json": "61577040b01c88363fc8d3c16e86d1e61b580fdb5fa47a5ae9fa0921fcddaf4c",
+    "frame_metadata.jsonl": "767c5f30a868755f8634a7d7314c253005fc333205be3f77c16a3b53fef78def",
+    "guard.json": "bf59ea0f72136c08c049ff378e309162cf3a3d4e5fa675733a8e49317c1f31e3",
+    "model_action_timeline.json": "b895f5ba37715d3157d1d7cb60fb7489dae1bf1763e1cbd78251ab607e3aada7",
+    "native_v2_model_terminal.json": "d22fabd4ea8a3cd1c6b19ecb1e73195292eeaea3f4c8e21d10dad0388691dca8",
+    "policy_own_feedback.json": "168d828c1de9cb7440e3062b59d389decea81f67a809b699c222a8be0341d8b3",
+    "runner.json": "176dd4a362d81975c07001ee10af84954bafa433806dd9b918218f2f605ad301",
+    "workflow_v2_events.json": "479270e21fcb460f13790911bcec7075830575dcb92e7697151dcc8e178aa6a8"
+  },
+  "hygiene/qwen": {
+    "events.json": "d11360a58d20cf401d01df539d9f0c7c0d3659dc16e02303a3493efee7ce040b",
+    "frame_metadata.jsonl": "58d923b1dfc01bcc4f3ee9e459baf9ec8dead5ec38cc3852dcff33c28386f1ee",
+    "model_action_timeline.json": "74f1768840f4a7bdece927b846726bca6623df82b1dda232aff12309dd31afd3",
+    "native_v2_model_terminal.json": "da3e03dbfc8dc5f91daf14b5cd602648cf5b516d1a667448db6c11b6060bf009",
+    "policy_own_feedback.json": "d82b6a5418d2babd7ca54bc574a050f402ad175a2f4078a8bf829d94553b1e16",
+    "workflow_v2_events.json": "479270e21fcb460f13790911bcec7075830575dcb92e7697151dcc8e178aa6a8"
+  },
+  "workspace/astra": {
+    "events.json": "f5c1f2d90531b920f026233b46085ab6c74e849fb7cf1de438377ad67747655a",
+    "frame_metadata.jsonl": "b6234afb2f4e18a0239a8cec00a6184120011586ec1d157f8eae88579c818600",
+    "model_decisions.json": "7abb7112ccb4b551e900fc19eaf6b308912973e30896c91674bd72026a9e2d75",
+    "private_workflow_events.json": "1e03c8866ef92ef0c8636f8bae76ea52e1ad4120ee479e4050fa14da0a164ea9",
+    "progress.json": "5a59b7802455a0e4c191cbe19b288a6f2407e8bc4bd0db183d522097cafc290c",
+    "result.json": "bc1fb50471134501d7dd288eaf67b2e0b1a0dbb61b654aaff103b5895e812145",
+    "robot_feedback.json": "1a195686c52e32a80f6fa80c5c56fee9fd9de90eaee1e3b15ad3ce5ca36904ce"
+  },
+  "workspace/kimi_v2_cable": {
+    "cable_orientation.json": "e1cdc5ec5e6ee7dd546b2a3cd5d91ae1cab43a43176e5e77013b78c718bc72be",
+    "dock_solver_passes.json": "fc599330ab241359eefa23caf1c29607dc9059835a43179107dc8fc9cb4ec286",
+    "events.json": "9b19ecab55b05b7a937614445ab87acb4ca104534bb8eec03f7e0baaa16ba353",
+    "frame_metadata.jsonl": "4c3d8e2ce43880e28dac35d075baf667f3b853e64b3e5b46a124f0dedb31303e",
+    "guard.json": "2c191151e9be308cb943ef7be90f78706ddf2bb1851d1b8a42654348f380cab3",
+    "human_anatomical_keyboard_place_latest.json": "d25884b3bac5ae800dfb16fdbbd86727a6033912e73f7b8605c67141b02e161c",
+    "human_anatomical_usb_cable_place_latest.json": "9b4637cc54bca877daf3165062668c6fc9d8a7cd9fcf9330df0c494994de29e2",
+    "human_anatomical_usb_dock_place_latest.json": "a204de4016d28bea9077deaea962578d4828087479ede91c42eb8e528fe8f74c",
+    "model_decisions.json": "d1744ab3d2e51aa1ac91b3611c2741e579f7f6e81969e6cc5d9d783261a2c7c4",
+    "private_workflow_events.json": "85689e70694eae51d23f5e881e99dc675033cd1d8ae765bed8eae74b26f36e10",
+    "progress.json": "e85a54f3a1291b7c60238707551908f62ca110d0f0a0c45dc7c83db7de4bcfa0",
+    "recovery_keyboard.json": "5e92c5f567739179ff9f04cc4cae1f74704bad53bb2bec8c9e9427639705e46e",
+    "recovery_usb_cable.json": "7417511ffdf347bb274faba81c8af24a6e1065ac0e31eeffab2907d4ca66e4e6",
+    "result.json": "069bc0409bdd9e491ebea760fb4bd4a2cea083f8c941cc5c258d89aba553bf12",
+    "robot_feedback.json": "fa20d4ebe6899136e36f68bde41ded5bb65b26b5a6924dbb0c6343d21cabe1cb",
+    "runner.json": "dc3cdf39489f3952812785a8306053e5b991e7e7d007e72a7ddcba8abeec8ce3",
+    "validated_seed_keyboard.json": "14d05b4d4cc15b2685e72ada9db27bd34afbcda80a4ae76547d09bc22361b323"
+  },
+  "workspace/qwen": {
+    "events.json": "facfb63fc1dc25a6ff0694d496e52e36483822903bfaa938755d26e8e09d7f7c",
+    "frame_metadata.jsonl": "365ed942b18566f8a77b7acf24ed6592bc103efd8be254c0f394a3ab037c0a70",
+    "model_decisions.json": "d1e76bcda2515925faf4f2b4567065f64a124c77b609f97de13f7adc307a7200",
+    "private_workflow_events.json": "151933932ab6f536865b672310691093b929858a9fe38f8f1a0224c0dc0a8c58",
+    "progress.json": "ad7b622a502ad326cd8fe134ca4bc44eb94179e01fe67fa6613f8fff72e8c9d3",
+    "result.json": "43a892527d3c61f54c52863ee634eefc710a6190c3165913103e538c024c0d54",
+    "robot_feedback.json": "e0c84c8ecaa8e4a9c5be460342af3279044a25321fb7a8ca6fe65de5f5b9fd07"
+  }
+}

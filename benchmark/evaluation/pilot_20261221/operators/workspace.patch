@@ -1,0 +1,96 @@
+--- a/src/household_state_bench/workspace_arm_transport_v6.py
++++ b/src/household_state_bench/workspace_arm_transport_v6.py
+@@ -45,6 +45,51 @@
+ 
+ 
+ def plan_palm_reach(w, job, desired_object, phase, *, support_other=False):
++    if not (phase=='place' and job['key']=='usb_cable'):
++        return _fixed_orientation(w,job,desired_object,phase,support_other=support_other)
++    tick=w.tick
++    # Never change the target center. Plan with the same physical cable and in-hand transform.
++    trials=[]
++    for i,deg in enumerate((180,0,90,-90,135,-135,45,-45,160,-160,20,-20,70,-70,110,-110)):
++        candidate=desired_object if not i else object_matrix(w,desired_object.translation,math.radians(deg))
++        assert w.tick==tick and float(w.np.linalg.norm(w.np.asarray(candidate.translation)-w.np.asarray(desired_object.translation)))<1.e-6
++        for seed in ((0.,0.,0.),(.08,-.06,0.),(.10,-.03,.09),(.10,-.03,-.09)):
++            try:
++                plan=_plan_sample(w,job,candidate,phase,support_other=support_other,sample=seed)
++            except RuntimeError as e:
++                if not str(e).startswith('Declared anatomical palm reach failed:'):raise
++                trials.append([deg,list(seed)]);continue
++            r=plan['anatomical_receipt']
++            w.write('cable_orientation.json',dict(yaw_degrees=deg,seed=seed,tick=tick,rejected_plans=trials,
++             center=list(candidate.translation),same_center=True,arm_valid=r['natural_arm_pose_valid'],
++             errors_m=r['attachment_target_errors_m']))
++            return plan
++    raise RuntimeError('No supported in-plane cable pose reached from current base')
++
++def _fixed_orientation(w,job,desired_object,phase,*,support_other=False):
++    # The original path and the same checks run first. Only the mocap
++    # sampling seed varies when a small object cannot be set down.
++    last=None
++    seeds=[(0.,0.,0.)]
++    if phase=='place' and job['key']!='laptop':
++        seeds += [(.08,-.06,0.),(.14,-.06,0.),(.12,.04,0.),(.10,-.03,.09),
++                  (.10,-.03,-.09),(.06,-.13,0.),(-.06,-.04,0.),(0.,0.,.14),(0.,0.,-.14)]
++    tick=w.tick
++    for i,sample in enumerate(seeds):
++        if tick!=w.tick:raise RuntimeError('Pose search advanced clock')
++        try:
++            plan=_plan_sample(w,job,desired_object,phase,support_other=support_other,sample=sample)
++            if i:
++                w.write('validated_seed_'+job['key']+'.json',dict(seed=sample,phase=phase,tick=tick,
++                    errors=plan['anatomical_receipt']['attachment_target_errors_m'],
++                    natural_pose=plan['anatomical_receipt']['natural_arm_pose_valid']))
++            return plan
++        except RuntimeError as e:
++            if not str(e).startswith('Declared anatomical palm reach failed:'):raise
++            last=e
++    raise last
++
++def _plan_sample(w,job,desired_object,phase,*,support_other=False,sample):
+     from .dinner_work_motion_v9 import _prepare,_raw_seed
+     from .dinner_arm_pose_v9 import refine_natural_arms
+     from .workspace_human_reach_v14 import validate_path
+@@ -71,7 +116,14 @@
+             # Retain the SDK's original RIGHT-hand reach body instead; do not
+             # move the admitted ground point or loosen the arm/fit guards.
+             c=pose.controller;c.reset(pose.base);c.calculate_stop_pose()
+-            c.calculate_reach_pose(w.mn.Vector3(grip),index_hand=hand)
++            seed_grip=grip.copy()
++            if any(sample):
++                forward=grip-np.asarray(a.base_pos,dtype=float)
++                forward[1]=0.; forward/=max(float(np.linalg.norm(forward)),1e-8)
++                shift=sample[0]*forward+np.array([0.,sample[1],0.])+sample[2]*np.array([-forward[2],0.,forward[0]])
++                assert np.linalg.norm(shift)<=.20
++                seed_grip=grip+shift
++            c.calculate_reach_pose(w.mn.Vector3(seed_grip),index_hand=hand)
+             pose.joints=list(c.joint_pose);pose.offset=w.mn.Matrix4(c.obj_transform_offset)
+             pose._v9_body_seed=list(pose.joints);pose.apply()
+             body_seed='original_SDK_active_right_hand_body'
+@@ -132,6 +184,25 @@
+                 other:'open'if support_other else'preserve'},
+             urdf_path=w.runtime['humanoid_urdf'],iterations=80,tolerance=.025,
+             attachment_targets=attachments,strict=False)
++        if key!='laptop' and phase=='place' and not receipt['natural_arm_pose_valid']:
++            # Extend convergence only. The anatomy, SDK regularizer, grasp,
++            # 8 mm attachment limits and independent route checks are unchanged.
++            passes=[]
++            def record_fit(r):
++                passes.append(dict(errors_m=r['attachment_target_errors_m'],
++                    anatomy_ok=r['anatomy_valid'],ee_ok=r['hand_target_fit'],
++                    pass_ok=r['natural_arm_pose_valid'],warm_start=r.get('warm_start_used')))
++            record_fit(receipt)
++            for _ in range(5 if key=='usb_dock' else 2):
++                if receipt['natural_arm_pose_valid']:break
++                if not receipt['anatomy_valid']:break
++                receipt=refine_natural_arms(pose,ee_targets,seed_joints=sdk_seed,
++                    finger_modes={hand:'preserve',other:'open'if support_other else'preserve'},
++                    urdf_path=w.runtime['humanoid_urdf'],iterations=100,tolerance=.025,
++                    attachment_targets=attachments,strict=False,initial_joints=list(pose.joints))
++                record_fit(receipt)
++            receipt['dock_warm_passes']=passes
++            w.write(('dock_solver_passes.json' if key=='usb_dock' else 'recovery_'+key+'.json'),dict(at_tick=w.tick,stages=passes))
+         receipt['SDK_body_seed']=body_seed
+         receipt['small_case_carry_orientation_free']=key!='laptop'and phase=='carry'
+         if key!='laptop':receipt['authored_finger_pinch']=pinch_receipt or dict(reused_from_actual_grasp=bool(job.get('finger_pose')),opening_after_release=phase=='withdraw')

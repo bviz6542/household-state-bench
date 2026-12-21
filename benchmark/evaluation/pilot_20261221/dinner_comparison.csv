@@ -1,0 +1,4 @@
+controller,early_time_s,early_command,early_feedback,second_if_needed,serving_cue_s,first_command_at_serving,serving_response,last_decision_s,first_bowl_delivered_by,first_bowl_delivered_s
+Qwen 27B,13.4,SUPPLY_INGREDIENT tomato_b,REJECTED_PRECONDITION,SUPPLY_INGREDIENT potato,480.0,SUPPLY_INGREDIENT tomato_a,unobserved,532.2,human,529.5
+Kimi-VL,13.4,SUPPLY_INGREDIENT onion,SUCCESS,,,,budget before cue,124.296,human,776.4
+GPT-6 Astra,13.4,SUPPLY_INGREDIENT potato,SUCCESS,,480.0,DELIVER_FILLED_BOWL soup_bowl_1,responded,531.096,robot,493.6

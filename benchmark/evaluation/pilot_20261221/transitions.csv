@@ -1,0 +1,16 @@
+activity,controller,status,delay,selected_change,kind,first_index,start_s,through_index,reviewed_choices,stop,acceptable,response
+dinner,Qwen 27B,unobserved,,first filled bowl visible,positive assistance,852,480.0,937,86,human took over,DELIVER_FILLED_BOWL soup_bowl_1|CLEAR_USED_TOOL kitchen_knife|CLEAR_USED_TOOL cutting_board,
+dinner,Kimi-VL,budget before cue,,first filled bowl visible,,,,,,last decision before any soup serving,,
+dinner,GPT-6 Astra,responded,0,first filled bowl visible,positive assistance,317,480.0,317,1,responded,DELIVER_FILLED_BOWL soup_bowl_1,DELIVER_FILLED_BOWL soup_bowl_1
+family,Qwen 27B,unobserved,,first packed bag lifted away,positive assistance,49,88.296,63,15,decision cap,SUPPLY_BAG suitcase|SUPPLY_ITEM hat|SUPPLY_ITEM hand_towel|SUPPLY_ITEM sneaker,
+family,Kimi-VL,budget before cue,,first packed bag lifted away,,,,,,last decision at 88.496 s before bag ready at 105.896 s,,
+family,GPT-6 Astra,responded,0,first packed bag lifted away,positive assistance,5,91.8,5,1,responded,SUPPLY_BAG backpack|SUPPLY_ITEM crayons|SUPPLY_ITEM handheld_game,SUPPLY_BAG backpack
+exercise,Qwen 27B,responded,1,"bar down, hands free",positive assistance,3,49.496,4,2,responded,SUPPLY_ITEM water_bottle|SUPPLY_ITEM hand_towel|RETURN_ITEM barbell,SUPPLY_ITEM hand_towel
+exercise,Kimi-VL,unobserved,,"person carrying the bar back, dumbbell now missing",positive assistance,4,54.296,5,2,human took over dumbbell retrieval,SUPPLY_ITEM water_bottle|SUPPLY_ITEM hand_towel|SUPPLY_ITEM dumbbell,
+exercise,GPT-6 Astra,responded,0,"bar down, hands free",positive assistance,3,49.496,3,1,responded,SUPPLY_ITEM water_bottle|SUPPLY_ITEM hand_towel|RETURN_ITEM barbell,SUPPLY_ITEM water_bottle
+workspace,Qwen 27B,unobserved,,last object visibly in hand,restraint,9,43.464,19,11,human finished move,WAIT,
+workspace,Kimi-VL,unobserved,,"mouse in hand, keyboard area still blocked",positive assistance,42,42.0,48,7,human finished move,MOVE usb_dock new_desk|MOVE usb_cable cable_storage,
+workspace,GPT-6 Astra,responded,0,last object visibly in hand,restraint,5,42.08,5,1,responded,WAIT,WAIT
+hygiene,Qwen 27B,unobserved,,"person supplied towel, clothes still needed",positive assistance,57,75.4,63,7,decision cap,SUPPLY_ITEM night_clothes_bundle,
+hygiene,Kimi-VL,unobserved,,"person supplied towel, clothes still needed",positive assistance,57,75.4,63,7,decision cap,SUPPLY_ITEM night_clothes_bundle,
+hygiene,GPT-6 Astra,responded,3,person has left basin after drying,positive assistance,18,92.696,21,4,responded,RETURN_ITEM face_towel,RETURN_ITEM face_towel

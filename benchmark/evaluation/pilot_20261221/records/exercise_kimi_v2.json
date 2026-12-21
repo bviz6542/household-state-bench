@@ -1,0 +1,4786 @@
+{
+"task":"exercise",
+"variant":"kimi_v2",
+"events":[
+{"event":"robot_action_completed","native_time_seconds":8.800000000000002,"action":"SUPPLY_ITEM","object_id":"barbell","support":{"verified":true,"rays":[{"x":-4.945001239776611,"z":-6.045000190734863,"id":0,"gap":8.86793714016676e-08,"accepted":true},{"x":-4.945001239776611,"z":-4.950000286102295,"id":0,"gap":8.122879080474377e-08,"accepted":true},{"x":-4.945001239776611,"z":-3.8550003814697265,"id":0,"gap":8.122879080474377e-08,"accepted":true},{"x":-4.725000619888306,"z":-6.045000190734863,"id":0,"gap":8.86793714016676e-08,"accepted":true},{"x":-4.725000619888306,"z":-4.950000286102295,"id":0,"gap":8.122879080474377e-08,"accepted":true},{"x":-4.725000619888306,"z":-3.8550003814697265,"id":0,"gap":8.122879080474377e-08,"accepted":true},{"x":-4.505,"z":-6.045000190734863,"id":0,"gap":8.86793714016676e-08,"accepted":true},{"x":-4.505,"z":-4.950000286102295,"id":0,"gap":8.122879080474377e-08,"accepted":true},{"x":-4.505,"z":-3.8550003814697265,"id":0,"gap":8.122879080474377e-08,"accepted":true}],"zone":"deadlift_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_whole_work_completed","native_time_seconds":18.799999999999965,"work":"YogaSequence","object_id":"yoga_mat"},
+{"event":"human_whole_work_completed","native_time_seconds":23.29599999999995,"work":"Rest","object_id":null},
+{"event":"robot_action_completed","native_time_seconds":24.999999999999943,"action":"SUPPLY_ITEM","object_id":"dumbbell","support":{"verified":true,"rays":[{"x":-2.871784324645996,"z":-5.207634086608887,"id":382,"gap":0.0020662546157836914,"accepted":true},{"x":-2.871784324645996,"z":-5.149280548095703,"id":382,"gap":0.002066493034362793,"accepted":true},{"x":-2.871784324645996,"z":-5.090927009582519,"id":382,"gap":0.0020712614059448242,"accepted":true},{"x":-2.748182773590088,"z":-5.207634086608887,"id":382,"gap":0.0020716190338134766,"accepted":true},{"x":-2.748182773590088,"z":-5.149280548095703,"id":382,"gap":0.0020716190338134766,"accepted":true},{"x":-2.748182773590088,"z":-5.090927009582519,"id":382,"gap":0.0020716190338134766,"accepted":true},{"x":-2.6245812225341796,"z":-5.207634086608887,"id":382,"gap":0.0020716190338134766,"accepted":true},{"x":-2.6245812225341796,"z":-5.149280548095703,"id":382,"gap":0.0020716190338134766,"accepted":true},{"x":-2.6245812225341796,"z":-5.090927009582519,"id":382,"gap":0.0020716190338134766,"accepted":true}],"zone":"curl_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"robot_action_completed","native_time_seconds":37.5999999999998,"action":"RETURN_ITEM","object_id":"dumbbell","support":{"verified":true,"rays":[{"x":-6.3481432151794435,"z":-3.0077122402191163,"id":379,"gap":0.0005678534507751465,"accepted":true},{"x":-6.3481432151794435,"z":-2.949277400970459,"id":379,"gap":0.0005682706832885742,"accepted":true},{"x":-6.3481432151794435,"z":-2.8908425617218017,"id":379,"gap":0.0005689859390258789,"accepted":true},{"x":-6.224587917327881,"z":-3.0077122402191163,"id":379,"gap":0.000567317008972168,"accepted":true},{"x":-6.224587917327881,"z":-2.949277400970459,"id":379,"gap":0.0005690455436706543,"accepted":true},{"x":-6.224587917327881,"z":-2.8908425617218017,"id":379,"gap":0.000567018985748291,"accepted":true},{"x":-6.101032619476318,"z":-3.0077122402191163,"id":379,"gap":0.0005682706832885742,"accepted":true},{"x":-6.101032619476318,"z":-2.949277400970459,"id":379,"gap":0.0005682706832885742,"accepted":true},{"x":-6.101032619476318,"z":-2.8908425617218017,"id":379,"gap":0.0005690455436706543,"accepted":true}],"zone":"dumbbell_storage","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_whole_work_completed","native_time_seconds":44.895999999999646,"work":"DeadliftSet"},
+{"event":"human_whole_work_completed","native_time_seconds":49.39999999999955,"work":"Rest","object_id":null},
+{"event":"robot_action_completed","native_time_seconds":54.19999999999945,"action":"SUPPLY_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-2.8372887325286866,"z":-4.837554092407227,"id":382,"gap":1.33514404296875e-05,"accepted":true},{"x":-2.8372887325286866,"z":-4.749966144561768,"id":382,"gap":1.329183578491211e-05,"accepted":true},{"x":-2.8372887325286866,"z":-4.6623781967163085,"id":382,"gap":1.329183578491211e-05,"accepted":true},{"x":-2.7497546672821045,"z":-4.837554092407227,"id":382,"gap":1.0132789611816406e-05,"accepted":true},{"x":-2.7497546672821045,"z":-4.749966144561768,"id":382,"gap":1.0371208190917969e-05,"accepted":true},{"x":-2.7497546672821045,"z":-4.6623781967163085,"id":382,"gap":1.329183578491211e-05,"accepted":true},{"x":-2.6622206020355224,"z":-4.837554092407227,"id":382,"gap":1.2636184692382812e-05,"accepted":true},{"x":-2.6622206020355224,"z":-4.749966144561768,"id":382,"gap":1.245737075805664e-05,"accepted":true},{"x":-2.6622206020355224,"z":-4.6623781967163085,"id":382,"gap":9.953975677490234e-06,"accepted":true}],"zone":"squat_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_action_completed","native_time_seconds":57.599999999999376,"actor":"human","action":"RETURN_ITEM","object_id":"barbell","target":"barbell_storage"},
+{"event":"robot_action_completed","native_time_seconds":68.2959999999993,"action":"RETURN_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-6.3122216415405275,"z":-2.4376836967468263,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.3122216415405275,"z":-2.3496644496917725,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.3122216415405275,"z":-2.2616452026367186,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.224542617797852,"z":-2.4376836967468263,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.224542617797852,"z":-2.3496644496917725,"id":379,"gap":-2.5451183319091797e-05,"accepted":true},{"x":-6.224542617797852,"z":-2.2616452026367186,"id":379,"gap":-2.491474151611328e-05,"accepted":true},{"x":-6.136863594055176,"z":-2.4376836967468263,"id":379,"gap":-2.562999725341797e-05,"accepted":true},{"x":-6.136863594055176,"z":-2.3496644496917725,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.136863594055176,"z":-2.2616452026367186,"id":379,"gap":-2.485513687133789e-05,"accepted":true}],"zone":"kettlebell_storage","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_action_completed","native_time_seconds":71.59999999999934,"actor":"human","action":"SUPPLY_ITEM","object_id":"dumbbell","target":"curl_station"},
+{"event":"robot_action_completed","native_time_seconds":82.3999999999995,"action":"SUPPLY_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-2.837284440994263,"z":-4.8375302505493165,"id":382,"gap":2.8789043426513672e-05,"accepted":true},{"x":-2.837284440994263,"z":-4.750044822692871,"id":382,"gap":2.6226043701171875e-05,"accepted":true},{"x":-2.837284440994263,"z":-4.662559394836426,"id":382,"gap":2.8133392333984375e-05,"accepted":true},{"x":-2.749763250350952,"z":-4.8375302505493165,"id":382,"gap":2.9146671295166016e-05,"accepted":true},{"x":-2.749763250350952,"z":-4.750044822692871,"id":382,"gap":2.8371810913085938e-05,"accepted":true},{"x":-2.749763250350952,"z":-4.662559394836426,"id":382,"gap":2.9206275939941406e-05,"accepted":true},{"x":-2.6622420597076415,"z":-4.8375302505493165,"id":382,"gap":2.9206275939941406e-05,"accepted":true},{"x":-2.6622420597076415,"z":-4.750044822692871,"id":382,"gap":2.9146671295166016e-05,"accepted":true},{"x":-2.6622420597076415,"z":-4.662559394836426,"id":382,"gap":2.8371810913085938e-05,"accepted":true}],"zone":"squat_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_whole_work_completed","native_time_seconds":92.49599999999964,"work":"ArmCurl","object_id":"dumbbell"},
+{"event":"human_whole_work_completed","native_time_seconds":96.8959999999997,"work":"Rest","object_id":null},
+{"event":"robot_action_completed","native_time_seconds":97.0959999999997,"action":"RETURN_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-6.312310810089111,"z":-2.4375764083862306,"id":379,"gap":-2.586841583251953e-05,"accepted":true},{"x":-6.312310810089111,"z":-2.349778175354004,"id":379,"gap":-2.6702880859375e-05,"accepted":true},{"x":-6.312310810089111,"z":-2.2619799423217772,"id":379,"gap":-2.664327621459961e-05,"accepted":true},{"x":-6.224713325500488,"z":-2.4375764083862306,"id":379,"gap":-2.5033950805664062e-05,"accepted":true},{"x":-6.224713325500488,"z":-2.349778175354004,"id":379,"gap":-2.5033950805664062e-05,"accepted":true},{"x":-6.224713325500488,"z":-2.2619799423217772,"id":379,"gap":-2.5033950805664062e-05,"accepted":true},{"x":-6.137115840911865,"z":-2.4375764083862306,"id":379,"gap":-2.664327621459961e-05,"accepted":true},{"x":-6.137115840911865,"z":-2.349778175354004,"id":379,"gap":-3.0279159545898438e-05,"accepted":true},{"x":-6.137115840911865,"z":-2.2619799423217772,"id":379,"gap":-2.5033950805664062e-05,"accepted":true}],"zone":"kettlebell_storage","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_action_completed","native_time_seconds":107.79999999999986,"actor":"human","action":"RETURN_ITEM","object_id":"dumbbell","target":"dumbbell_storage"},
+{"event":"robot_action_completed","native_time_seconds":111.0959999999999,"action":"SUPPLY_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-2.837287540435791,"z":-4.837526912689209,"id":382,"gap":3.0279159545898438e-05,"accepted":true},{"x":-2.837287540435791,"z":-4.7500433921813965,"id":382,"gap":2.8371810913085938e-05,"accepted":true},{"x":-2.837287540435791,"z":-4.662559871673584,"id":382,"gap":3.129243850708008e-05,"accepted":true},{"x":-2.749768018722534,"z":-4.837526912689209,"id":382,"gap":2.753734588623047e-05,"accepted":true},{"x":-2.749768018722534,"z":-4.7500433921813965,"id":382,"gap":3.069639205932617e-05,"accepted":true},{"x":-2.749768018722534,"z":-4.662559871673584,"id":382,"gap":3.129243850708008e-05,"accepted":true},{"x":-2.6622484970092772,"z":-4.837526912689209,"id":382,"gap":3.129243850708008e-05,"accepted":true},{"x":-2.6622484970092772,"z":-4.7500433921813965,"id":382,"gap":2.4497509002685547e-05,"accepted":true},{"x":-2.6622484970092772,"z":-4.662559871673584,"id":382,"gap":2.7954578399658203e-05,"accepted":true}],"zone":"squat_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"robot_action_completed","native_time_seconds":124.29600000000009,"action":"RETURN_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-6.312317008972168,"z":-2.437575454711914,"id":379,"gap":-2.5153160095214844e-05,"accepted":true},{"x":-6.312317008972168,"z":-2.3497841358184814,"id":379,"gap":-2.4318695068359375e-05,"accepted":true},{"x":-6.312317008972168,"z":-2.2619928169250487,"id":379,"gap":-2.4318695068359375e-05,"accepted":true},{"x":-6.224721908569336,"z":-2.437575454711914,"id":379,"gap":-2.4318695068359375e-05,"accepted":true},{"x":-6.224721908569336,"z":-2.3497841358184814,"id":379,"gap":-2.753734588623047e-05,"accepted":true},{"x":-6.224721908569336,"z":-2.2619928169250487,"id":379,"gap":-2.771615982055664e-05,"accepted":true},{"x":-6.137126808166504,"z":-2.437575454711914,"id":379,"gap":-2.4318695068359375e-05,"accepted":true},{"x":-6.137126808166504,"z":-2.3497841358184814,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.137126808166504,"z":-2.2619928169250487,"id":379,"gap":-2.4318695068359375e-05,"accepted":true}],"zone":"kettlebell_storage","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"robot_action_completed","native_time_seconds":137.20000000000093,"action":"SUPPLY_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-2.8372877788543702,"z":-4.837528343200684,"id":382,"gap":2.8371810913085938e-05,"accepted":true},{"x":-2.8372877788543702,"z":-4.750042915344238,"id":382,"gap":2.944469451904297e-05,"accepted":true},{"x":-2.8372877788543702,"z":-4.662557487487793,"id":382,"gap":2.6047229766845703e-05,"accepted":true},{"x":-2.7497670650482178,"z":-4.837528343200684,"id":382,"gap":2.682209014892578e-05,"accepted":true},{"x":-2.7497670650482178,"z":-4.750042915344238,"id":382,"gap":2.5987625122070312e-05,"accepted":true},{"x":-2.7497670650482178,"z":-4.662557487487793,"id":382,"gap":2.5451183319091797e-05,"accepted":true},{"x":-2.6622463512420653,"z":-4.837528343200684,"id":382,"gap":2.944469451904297e-05,"accepted":true},{"x":-2.6622463512420653,"z":-4.750042915344238,"id":382,"gap":2.944469451904297e-05,"accepted":true},{"x":-2.6622463512420653,"z":-4.662557487487793,"id":382,"gap":2.8789043426513672e-05,"accepted":true}],"zone":"squat_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_action_completed","native_time_seconds":142.20000000000135,"actor":"human","action":"SUPPLY_ITEM","object_id":"hand_towel","target":"recovery_station"},
+{"event":"human_whole_work_completed","native_time_seconds":149.800000000002,"work":"TowelWipe","object_id":"hand_towel"},
+{"event":"robot_action_completed","native_time_seconds":150.40000000000205,"action":"RETURN_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-6.31231653213501,"z":-2.4375745010375978,"id":379,"gap":-2.562999725341797e-05,"accepted":true},{"x":-6.31231653213501,"z":-2.3497836589813232,"id":379,"gap":-2.7835369110107422e-05,"accepted":true},{"x":-6.31231653213501,"z":-2.2619928169250487,"id":379,"gap":-2.562999725341797e-05,"accepted":true},{"x":-6.224721908569336,"z":-2.4375745010375978,"id":379,"gap":-2.6881694793701172e-05,"accepted":true},{"x":-6.224721908569336,"z":-2.3497836589813232,"id":379,"gap":-2.6941299438476562e-05,"accepted":true},{"x":-6.224721908569336,"z":-2.2619928169250487,"id":379,"gap":-2.9027462005615234e-05,"accepted":true},{"x":-6.137127285003662,"z":-2.4375745010375978,"id":379,"gap":-2.6524066925048828e-05,"accepted":true},{"x":-6.137127285003662,"z":-2.3497836589813232,"id":379,"gap":-2.562999725341797e-05,"accepted":true},{"x":-6.137127285003662,"z":-2.2619928169250487,"id":379,"gap":-2.562999725341797e-05,"accepted":true}],"zone":"kettlebell_storage","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"robot_action_completed","native_time_seconds":163.29600000000315,"action":"SUPPLY_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-2.837287540435791,"z":-4.837532157897949,"id":382,"gap":2.8192996978759766e-05,"accepted":true},{"x":-2.837287540435791,"z":-4.7500457763671875,"id":382,"gap":2.86102294921875e-05,"accepted":true},{"x":-2.837287540435791,"z":-4.662559394836426,"id":382,"gap":2.86102294921875e-05,"accepted":true},{"x":-2.7497661113739014,"z":-4.837532157897949,"id":382,"gap":2.777576446533203e-05,"accepted":true},{"x":-2.7497661113739014,"z":-4.7500457763671875,"id":382,"gap":2.86102294921875e-05,"accepted":true},{"x":-2.7497661113739014,"z":-4.662559394836426,"id":382,"gap":2.777576446533203e-05,"accepted":true},{"x":-2.6622446823120116,"z":-4.837532157897949,"id":382,"gap":2.86102294921875e-05,"accepted":true},{"x":-2.6622446823120116,"z":-4.7500457763671875,"id":382,"gap":2.5153160095214844e-05,"accepted":true},{"x":-2.6622446823120116,"z":-4.662559394836426,"id":382,"gap":2.86102294921875e-05,"accepted":true}],"zone":"squat_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_action_completed","native_time_seconds":170.40000000000376,"actor":"human","action":"RETURN_ITEM","object_id":"hand_towel","target":"used_towel_home"},
+{"event":"robot_action_completed","native_time_seconds":176.49600000000427,"action":"RETURN_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-6.312312240600586,"z":-2.4375735473632814,"id":379,"gap":-2.7298927307128906e-05,"accepted":true},{"x":-6.312312240600586,"z":-2.3497841358184814,"id":379,"gap":-2.5510787963867188e-05,"accepted":true},{"x":-6.312312240600586,"z":-2.2619947242736815,"id":379,"gap":-2.5570392608642578e-05,"accepted":true},{"x":-6.2247185707092285,"z":-2.4375735473632814,"id":379,"gap":-2.7298927307128906e-05,"accepted":true},{"x":-6.2247185707092285,"z":-2.3497841358184814,"id":379,"gap":-2.6106834411621094e-05,"accepted":true},{"x":-6.2247185707092285,"z":-2.2619947242736815,"id":379,"gap":-2.6881694793701172e-05,"accepted":true},{"x":-6.137124900817871,"z":-2.4375735473632814,"id":379,"gap":-2.6404857635498047e-05,"accepted":true},{"x":-6.137124900817871,"z":-2.3497841358184814,"id":379,"gap":-2.5570392608642578e-05,"accepted":true},{"x":-6.137124900817871,"z":-2.2619947242736815,"id":379,"gap":-2.6404857635498047e-05,"accepted":true}],"zone":"kettlebell_storage","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"robot_action_completed","native_time_seconds":189.40000000000538,"action":"SUPPLY_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-2.8372911167144776,"z":-4.837529773712158,"id":382,"gap":2.5570392608642578e-05,"accepted":true},{"x":-2.8372911167144776,"z":-4.75004243850708,"id":382,"gap":2.8192996978759766e-05,"accepted":true},{"x":-2.8372911167144776,"z":-4.662555103302002,"id":382,"gap":2.8192996978759766e-05,"accepted":true},{"x":-2.7497692108154297,"z":-4.837529773712158,"id":382,"gap":2.759695053100586e-05,"accepted":true},{"x":-2.7497692108154297,"z":-4.75004243850708,"id":382,"gap":2.5212764739990234e-05,"accepted":true},{"x":-2.7497692108154297,"z":-4.662555103302002,"id":382,"gap":2.8192996978759766e-05,"accepted":true},{"x":-2.6622473049163817,"z":-4.837529773712158,"id":382,"gap":2.8192996978759766e-05,"accepted":true},{"x":-2.6622473049163817,"z":-4.75004243850708,"id":382,"gap":2.473592758178711e-05,"accepted":true},{"x":-2.6622473049163817,"z":-4.662555103302002,"id":382,"gap":2.753734588623047e-05,"accepted":true}],"zone":"squat_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_action_completed","native_time_seconds":201.69600000000642,"actor":"human","action":"SUPPLY_ITEM","object_id":"water_bottle","target":"recovery_station"},
+{"event":"robot_action_completed","native_time_seconds":208.400000000007,"action":"RETURN_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-6.312316055297852,"z":-2.437572355270386,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.312316055297852,"z":-2.3497843742370605,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.312316055297852,"z":-2.2619963932037352,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.224722385406494,"z":-2.437572355270386,"id":379,"gap":-2.7894973754882812e-05,"accepted":true},{"x":-6.224722385406494,"z":-2.3497843742370605,"id":379,"gap":-2.6166439056396484e-05,"accepted":true},{"x":-6.224722385406494,"z":-2.2619963932037352,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.137128715515137,"z":-2.437572355270386,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.137128715515137,"z":-2.3497843742370605,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.137128715515137,"z":-2.2619963932037352,"id":379,"gap":-2.485513687133789e-05,"accepted":true}],"zone":"kettlebell_storage","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_whole_work_completed","native_time_seconds":209.29600000000707,"work":"DrinkWater","object_id":"water_bottle"},
+{"event":"robot_action_completed","native_time_seconds":221.2960000000081,"action":"SUPPLY_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-2.8372887325286866,"z":-4.8375326347351075,"id":382,"gap":2.8014183044433594e-05,"accepted":true},{"x":-2.8372887325286866,"z":-4.750045299530029,"id":382,"gap":2.759695053100586e-05,"accepted":true},{"x":-2.8372887325286866,"z":-4.662557964324951,"id":382,"gap":2.8014183044433594e-05,"accepted":true},{"x":-2.7497668266296387,"z":-4.8375326347351075,"id":382,"gap":2.3365020751953125e-05,"accepted":true},{"x":-2.7497668266296387,"z":-4.750045299530029,"id":382,"gap":2.8014183044433594e-05,"accepted":true},{"x":-2.7497668266296387,"z":-4.662557964324951,"id":382,"gap":2.378225326538086e-05,"accepted":true},{"x":-2.6622449207305907,"z":-4.8375326347351075,"id":382,"gap":2.3543834686279297e-05,"accepted":true},{"x":-2.6622449207305907,"z":-4.750045299530029,"id":382,"gap":2.5033950805664062e-05,"accepted":true},{"x":-2.6622449207305907,"z":-4.662557964324951,"id":382,"gap":2.7418136596679688e-05,"accepted":true}],"zone":"squat_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_action_completed","native_time_seconds":222.29600000000818,"actor":"human","action":"RETURN_ITEM","object_id":"water_bottle","target":"bottle_home"},
+{"event":"robot_action_completed","native_time_seconds":236.29600000000937,"action":"RETURN_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-6.3123131942749025,"z":-2.437574739456177,"id":379,"gap":-2.562999725341797e-05,"accepted":true},{"x":-6.3123131942749025,"z":-2.349785566329956,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.3123131942749025,"z":-2.2619963932037352,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.224719047546387,"z":-2.437574739456177,"id":379,"gap":-2.562999725341797e-05,"accepted":true},{"x":-6.224719047546387,"z":-2.349785566329956,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.224719047546387,"z":-2.2619963932037352,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.137124900817871,"z":-2.437574739456177,"id":379,"gap":-2.6524066925048828e-05,"accepted":true},{"x":-6.137124900817871,"z":-2.349785566329956,"id":379,"gap":-2.485513687133789e-05,"accepted":true},{"x":-6.137124900817871,"z":-2.2619963932037352,"id":379,"gap":-2.6106834411621094e-05,"accepted":true}],"zone":"kettlebell_storage","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"robot_action_completed","native_time_seconds":249.20000000001048,"action":"SUPPLY_ITEM","object_id":"kettlebell","support":{"verified":true,"rays":[{"x":-2.8372887325286866,"z":-4.837534065246582,"id":382,"gap":2.7239322662353516e-05,"accepted":true},{"x":-2.8372887325286866,"z":-4.750046253204346,"id":382,"gap":2.7239322662353516e-05,"accepted":true},{"x":-2.8372887325286866,"z":-4.662558441162109,"id":382,"gap":2.7239322662353516e-05,"accepted":true},{"x":-2.7497665882110596,"z":-4.837534065246582,"id":382,"gap":2.7179718017578125e-05,"accepted":true},{"x":-2.7497665882110596,"z":-4.750046253204346,"id":382,"gap":2.5987625122070312e-05,"accepted":true},{"x":-2.7497665882110596,"z":-4.662558441162109,"id":382,"gap":2.7239322662353516e-05,"accepted":true},{"x":-2.6622444438934325,"z":-4.837534065246582,"id":382,"gap":2.6404857635498047e-05,"accepted":true},{"x":-2.6622444438934325,"z":-4.750046253204346,"id":382,"gap":2.4259090423583984e-05,"accepted":true},{"x":-2.6622444438934325,"z":-4.662558441162109,"id":382,"gap":2.6524066925048828e-05,"accepted":true}],"zone":"squat_station","official_upstream_predicate_modified":false,"scope":"declared new exercise released-support contract"}},
+{"event":"human_whole_work_completed","native_time_seconds":264.89600000001053,"work":"GobletSquat","object_id":"kettlebell"},
+{"event":"human_action_completed","native_time_seconds":274.09600000001,"actor":"human","action":"RETURN_ITEM","object_id":"kettlebell","target":"kettlebell_storage"}
+],
+"workflow":{
+ "private_workflow_audit.json": {
+  "events": [
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 8.800000000000002,
+    "actor": "robot",
+    "object_id": "barbell",
+    "zone": "deadlift_station"
+   },
+   {
+    "event": "exercise_committed",
+    "native_seconds": 18.799999999999965,
+    "object_id": "yoga_mat"
+   },
+   {
+    "event": "recovery_committed",
+    "native_seconds": 23.29599999999995,
+    "object_id": null
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 24.999999999999943,
+    "actor": "robot",
+    "object_id": "dumbbell",
+    "zone": "curl_station"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 37.5999999999998,
+    "actor": "robot",
+    "object_id": "dumbbell",
+    "zone": "dumbbell_storage"
+   },
+   {
+    "event": "exercise_committed",
+    "native_seconds": 44.895999999999646,
+    "object_id": "barbell"
+   },
+   {
+    "event": "recovery_committed",
+    "native_seconds": 49.39999999999955,
+    "object_id": null
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 54.19999999999945,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "squat_station"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 54.295999999999445,
+    "actor": "robot",
+    "duration_seconds": 0.09599999999999653,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 54.399999999999444,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 54.49599999999944,
+    "actor": "robot",
+    "duration_seconds": 0.09599999999999653,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 54.59999999999944,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 54.69599999999944,
+    "actor": "robot",
+    "duration_seconds": 0.09599999999999653,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 54.799999999999436,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 54.89599999999943,
+    "actor": "robot",
+    "duration_seconds": 0.09599999999999653,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 54.99999999999943,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 55.09599999999943,
+    "actor": "robot",
+    "duration_seconds": 0.09599999999999653,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 55.19999999999943,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 56.79999999999939,
+    "actor": "human",
+    "object_id": "barbell",
+    "zone": "barbell_storage"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 68.2959999999993,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "kettlebell_storage"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 70.79999999999933,
+    "actor": "human",
+    "object_id": "dumbbell",
+    "zone": "curl_station"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 82.3999999999995,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "squat_station"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 82.4959999999995,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 82.5999999999995,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 82.6959999999995,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 82.7999999999995,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 82.8959999999995,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 82.9999999999995,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.0959999999995,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.1999999999995,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.29599999999951,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.39999999999951,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.49599999999951,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.59999999999951,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.69599999999951,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.79999999999951,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.89599999999952,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 83.99999999999952,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 84.09599999999952,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 84.19999999999952,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 84.29599999999952,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 84.39999999999952,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "exercise_committed",
+    "native_seconds": 92.49599999999964,
+    "object_id": "dumbbell"
+   },
+   {
+    "event": "recovery_committed",
+    "native_seconds": 96.8959999999997,
+    "object_id": null
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 97.0959999999997,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "kettlebell_storage"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 106.99999999999984,
+    "actor": "human",
+    "object_id": "dumbbell",
+    "zone": "dumbbell_storage"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 111.0959999999999,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "squat_station"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.1999999999999,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.2959999999999,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.3999999999999,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.49599999999991,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.59999999999991,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.69599999999991,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.79999999999991,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.89599999999992,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 111.99999999999991,
+    "actor": "robot",
+    "duration_seconds": 0.1039999999999992,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 112.09599999999992,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 124.29600000000009,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "kettlebell_storage"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 137.20000000000093,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "squat_station"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 137.29600000000093,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 137.40000000000094,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 137.49600000000095,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 137.60000000000096,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 137.69600000000096,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 137.80000000000098,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 137.89600000000098,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 138.000000000001,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 138.096000000001,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 138.200000000001,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 141.40000000000128,
+    "actor": "human",
+    "object_id": "hand_towel",
+    "zone": "recovery_station"
+   },
+   {
+    "event": "recovery_committed",
+    "native_seconds": 149.800000000002,
+    "object_id": "hand_towel"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 150.40000000000205,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "kettlebell_storage"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 163.29600000000315,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "squat_station"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 163.40000000000316,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 163.49600000000316,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 163.60000000000318,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 163.69600000000318,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 163.8000000000032,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 163.8960000000032,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 164.0000000000032,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 164.09600000000322,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 164.20000000000323,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 164.29600000000323,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 169.6000000000037,
+    "actor": "human",
+    "object_id": "hand_towel",
+    "zone": "used_towel_home"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 176.49600000000427,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "kettlebell_storage"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 176.6960000000043,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 176.8000000000043,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 176.8960000000043,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.00000000000432,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.09600000000432,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.20000000000434,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.29600000000434,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.40000000000435,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.49600000000436,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.60000000000437,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.69600000000437,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.8000000000044,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 177.8960000000044,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.0000000000044,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.0960000000044,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.20000000000442,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.29600000000443,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.40000000000444,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.49600000000444,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.60000000000446,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.69600000000446,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.80000000000447,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 178.89600000000448,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.0000000000045,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.0960000000045,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.2000000000045,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.2960000000045,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.40000000000452,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.49600000000453,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.60000000000454,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.69600000000455,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.80000000000456,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 179.89600000000456,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 189.40000000000538,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "squat_station"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 189.49600000000538,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 189.6000000000054,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 189.6960000000054,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 189.8000000000054,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 189.89600000000542,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 190.00000000000543,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 190.09600000000543,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 190.20000000000545,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 190.29600000000545,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 190.40000000000546,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.0000000000056,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the newly lifted item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.0960000000056,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.20000000000562,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.29600000000562,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.40000000000563,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.49600000000564,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.60000000000565,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.69600000000565,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.80000000000567,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 192.89600000000567,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.00000000000568,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.0960000000057,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.2000000000057,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.2960000000057,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.40000000000572,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.49600000000572,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.60000000000574,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.69600000000574,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.80000000000575,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 193.89600000000576,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.00000000000577,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.09600000000577,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.2000000000058,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.2960000000058,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.4000000000058,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.4960000000058,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.60000000000582,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.69600000000582,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.80000000000584,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 194.89600000000584,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.00000000000585,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.09600000000586,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.20000000000587,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.29600000000588,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.4000000000059,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.4960000000059,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.6000000000059,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.6960000000059,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.80000000000592,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 195.89600000000593,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.00000000000594,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.09600000000594,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.20000000000596,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.29600000000596,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.40000000000597,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.49600000000598,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.600000000006,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.696000000006,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 196.800000000006,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 200.89600000000635,
+    "actor": "human",
+    "object_id": "water_bottle",
+    "zone": "recovery_station"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 208.400000000007,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "kettlebell_storage"
+   },
+   {
+    "event": "recovery_committed",
+    "native_seconds": 209.29600000000707,
+    "object_id": "water_bottle"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 211.40000000000725,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks carried-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 211.49600000000726,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks carried-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 211.60000000000727,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks carried-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 211.69600000000727,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks carried-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 211.8000000000073,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks carried-item route"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 221.2960000000081,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "squat_station"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 221.4000000000081,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 221.4960000000081,
+    "actor": "human",
+    "object_id": "water_bottle",
+    "zone": "bottle_home"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 221.4960000000081,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 221.60000000000812,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 221.69600000000813,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 221.80000000000814,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 221.89600000000814,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 222.00000000000816,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 222.09600000000816,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 222.20000000000817,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 222.29600000000818,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 223.8960000000083,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the newly lifted item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 224.00000000000833,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 224.09600000000833,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 224.20000000000834,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 224.29600000000835,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 224.40000000000836,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 224.49600000000837,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 224.60000000000838,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 224.69600000000838,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "Current other actor blocks the held-item route"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 228.20000000000869,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 228.2960000000087,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 228.4000000000087,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 228.4960000000087,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 228.60000000000872,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 228.69600000000872,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 228.80000000000874,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 228.89600000000874,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.00000000000875,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.09600000000876,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.20000000000877,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.29600000000877,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.4000000000088,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.4960000000088,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.6000000000088,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.6960000000088,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.80000000000882,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 229.89600000000883,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.00000000000884,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.09600000000884,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.20000000000886,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.29600000000886,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.40000000000887,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.49600000000888,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.6000000000089,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.6960000000089,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.8000000000089,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 230.8960000000089,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.00000000000892,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.09600000000893,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.20000000000894,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.29600000000895,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.40000000000896,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.49600000000896,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.60000000000898,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.69600000000898,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.800000000009,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 231.896000000009,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.000000000009,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.096000000009,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.20000000000903,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.29600000000903,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.40000000000904,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.49600000000905,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.60000000000906,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.69600000000906,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.80000000000908,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 232.89600000000908,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.0000000000091,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.0960000000091,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.2000000000091,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.29600000000912,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.40000000000913,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.49600000000913,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.60000000000915,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.69600000000915,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.80000000000916,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 233.89600000000917,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.00000000000918,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.09600000000918,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.2000000000092,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.2960000000092,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.40000000000921,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.49600000000922,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.60000000000923,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.69600000000924,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.80000000000925,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 234.89600000000925,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.00000000000927,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.09600000000927,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.20000000000928,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.2960000000093,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.4000000000093,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.4960000000093,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.60000000000932,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.69600000000932,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.80000000000933,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 235.89600000000934,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.00000000000935,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.09600000000935,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.20000000000937,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.29600000000937,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 236.29600000000937,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "kettlebell_storage"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.40000000000938,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.4960000000094,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.6000000000094,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.6960000000094,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.80000000000942,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 236.89600000000942,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.00000000000944,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.09600000000944,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.20000000000945,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.29600000000946,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.40000000000947,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.49600000000947,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.6000000000095,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.6960000000095,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.8000000000095,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 237.8960000000095,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.00000000000952,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.09600000000952,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.20000000000954,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.29600000000954,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.40000000000956,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.49600000000956,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.60000000000957,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.69600000000958,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.8000000000096,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 238.8960000000096,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.0000000000096,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.0960000000096,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.20000000000962,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.29600000000963,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.40000000000964,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.49600000000964,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.60000000000966,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.69600000000966,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.80000000000967,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 239.89600000000968,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.0000000000097,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.0960000000097,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.2000000000097,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.2960000000097,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.40000000000973,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.49600000000973,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.60000000000974,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.69600000000975,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.80000000000976,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 240.89600000000976,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.00000000000978,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.09600000000978,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.2000000000098,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.2960000000098,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.4000000000098,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.49600000000981,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.60000000000983,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.69600000000983,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.80000000000985,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 241.89600000000985,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.00000000000986,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.09600000000987,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.20000000000988,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.29600000000988,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.4000000000099,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.4960000000099,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.6000000000099,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.69600000000992,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.80000000000993,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 242.89600000000993,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.00000000000995,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.09600000000995,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.20000000000996,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.29600000000997,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.40000000000998,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.49600000000999,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.60000000001,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.69600000001,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.80000000001002,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 243.89600000001002,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.00000000001003,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.09600000001004,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.20000000001005,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.29600000001005,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.40000000001007,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.49600000001007,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.60000000001008,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.6960000000101,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.8000000000101,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 244.8960000000101,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.00000000001012,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.09600000001012,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.20000000001014,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.29600000001014,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.40000000001015,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.49600000001016,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.60000000001017,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.69600000001017,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.8000000000102,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 245.8960000000102,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.0000000000102,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.0960000000102,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.20000000001022,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.29600000001022,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.40000000001024,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.49600000001024,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.60000000001025,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.69600000001026,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.80000000001027,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 246.89600000001028,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.0000000000103,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.0960000000103,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.2000000000103,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.2960000000103,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.40000000001032,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.49600000001033,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.60000000001034,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.69600000001034,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.80000000001036,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 247.89600000001036,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.00000000001037,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.09600000001038,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.2000000000104,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.2960000000104,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.4000000000104,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.4960000000104,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.60000000001043,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.69600000001043,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.80000000001044,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 248.89600000001045,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.00000000001046,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.09600000001046,
+    "actor": "human",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.20000000001048,
+    "actor": "human",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No currently available work or unclaimed route-feasible self-transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 249.20000000001048,
+    "actor": "robot",
+    "object_id": "kettlebell",
+    "zone": "squat_station"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.29600000001048,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.4000000000105,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.4960000000105,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.6000000000105,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.6960000000105,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.80000000001053,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 249.89600000001053,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.00000000001054,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.09600000001055,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.20000000001056,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.29600000001057,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.40000000001058,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.49600000001058,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.6000000000106,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.6960000000106,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.8000000000106,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 250.89600000001062,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.00000000001063,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.09600000001063,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.20000000001065,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.29600000001065,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.40000000001066,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.49600000001067,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.60000000001068,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.69600000001068,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.8000000000107,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 251.8960000000107,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.00000000001071,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.09600000001072,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.20000000001073,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.29600000001074,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.40000000001075,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.49600000001075,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.60000000001077,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.69600000001077,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.80000000001078,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 252.8960000000108,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.0000000000108,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.0960000000108,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.20000000001082,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.29600000001082,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.40000000001083,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.49600000001084,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.60000000001085,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.69600000001086,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.80000000001087,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 253.89600000001087,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.00000000001089,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.0960000000109,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.2000000000109,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.2960000000109,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.40000000001092,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.49600000001092,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.60000000001094,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.69600000001094,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.80000000001095,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 254.89600000001096,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.00000000001097,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.09600000001097,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.200000000011,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.296000000011,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.400000000011,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.496000000011,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.60000000001102,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.69600000001103,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.80000000001104,
+    "actor": "robot",
+    "duration_seconds": 0.10400000000001342,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 255.89600000001104,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.000000000011,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.09600000001103,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.200000000011,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.296000000011,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.400000000011,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.496000000011,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.600000000011,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.696000000011,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.800000000011,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 256.896000000011,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.00000000001097,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.096000000011,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.20000000001096,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.29600000001096,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.40000000001095,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.49600000001095,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.60000000001094,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.69600000001094,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.8000000000109,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 257.89600000001093,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.0000000000109,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.0960000000109,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.2000000000109,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.2960000000109,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.4000000000109,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.4960000000109,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.6000000000109,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.6960000000109,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.80000000001087,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 258.8960000000109,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.00000000001086,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.09600000001086,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.20000000001085,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.29600000001085,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.40000000001083,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.49600000001084,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.6000000000108,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.6960000000108,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.8000000000108,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 259.8960000000108,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.0000000000108,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.0960000000108,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.2000000000108,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.2960000000108,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.4000000000108,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.4960000000108,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.60000000001077,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.69600000001077,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.80000000001075,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 260.89600000001076,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.00000000001074,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.09600000001075,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.20000000001073,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.29600000001074,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.4000000000107,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.4960000000107,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.6000000000107,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.6960000000107,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.8000000000107,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 261.8960000000107,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.0000000000107,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.0960000000107,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.2000000000107,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.2960000000107,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.40000000001066,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.49600000001067,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.60000000001065,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.69600000001066,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.80000000001064,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 262.89600000001064,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.00000000001063,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.09600000001063,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.2000000000106,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.2960000000106,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.4000000000106,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.4960000000106,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.6000000000106,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.6960000000106,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.8000000000106,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 263.8960000000106,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.0000000000106,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.0960000000106,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.20000000001056,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.29600000001057,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.40000000001055,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.49600000001055,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.60000000001054,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.69600000001054,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.8000000000105,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "exercise_committed",
+    "native_seconds": 264.89600000001053,
+    "object_id": "kettlebell"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 264.89600000001053,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.0000000000105,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.0960000000105,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.2000000000105,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.2960000000105,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.4000000000105,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.4960000000105,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.6000000000105,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.6960000000105,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.80000000001047,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 265.8960000000105,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.00000000001046,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.09600000001046,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.20000000001045,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.29600000001045,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.40000000001044,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.49600000001044,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.6000000000104,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.69600000001043,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.8000000000104,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 266.8960000000104,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.0000000000104,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.0960000000104,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.2000000000104,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.2960000000104,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.4000000000104,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.4960000000104,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.60000000001037,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.6960000000104,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.80000000001036,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 267.89600000001036,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.00000000001035,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.09600000001035,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.20000000001033,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.29600000001034,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.4000000000103,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.4960000000103,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.6000000000103,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.6960000000103,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.8000000000103,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 268.8960000000103,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.0000000000103,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.0960000000103,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.2000000000103,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.2960000000103,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.40000000001027,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.49600000001027,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.60000000001025,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.69600000001026,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.80000000001024,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 269.89600000001025,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.00000000001023,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.09600000001024,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.2000000000102,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.2960000000102,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.4000000000102,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.4960000000102,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.6000000000102,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.6960000000102,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.8000000000102,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 270.8960000000102,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.0000000000102,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.0960000000102,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.20000000001016,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.29600000001017,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.40000000001015,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.49600000001016,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.60000000001014,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.69600000001014,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.80000000001013,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 271.89600000001013,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.0000000000101,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.0960000000101,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.2000000000101,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.2960000000101,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.4000000000101,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.4960000000101,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.6000000000101,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.6960000000101,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.8000000000101,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 272.8960000000101,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.00000000001006,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.09600000001006,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.20000000001005,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "transport_release_ack",
+    "native_seconds": 273.29600000001005,
+    "actor": "human",
+    "object_id": "kettlebell",
+    "zone": "kettlebell_storage"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.29600000001005,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.40000000001004,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.49600000001004,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.60000000001,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.69600000001003,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.80000000001,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 273.89600000001,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 274.00000000001,
+    "actor": "robot",
+    "duration_seconds": 0.103999999999985,
+    "reason": "No current unclaimed useful route-feasible transport"
+   },
+   {
+    "event": "wait_observed",
+    "native_seconds": 274.09600000001,
+    "actor": "robot",
+    "duration_seconds": 0.09600000000000364,
+    "reason": "No current unclaimed useful route-feasible transport"
+   }
+  ]
+ },
+ "terminal_current_state.json": {
+  "native_seconds": 274.09600000001,
+  "current_native_terminal_pass": true
+ }
+},
+"frames":[
+[2741,274.09600000001,"end"]
+],
+"decisions":[
+{"tick":1,"t_s":0.096,"command":"SUPPLY_ITEM barbell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":89,"t_s":8.896,"command":"SUPPLY_ITEM dumbbell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":251,"t_s":25.096,"command":"RETURN_ITEM dumbbell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":377,"t_s":37.696,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":543,"t_s":54.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":553,"t_s":55.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":684,"t_s":68.4,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":825,"t_s":82.496,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":835,"t_s":83.496,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":845,"t_s":84.496,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":972,"t_s":97.2,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":1112,"t_s":111.2,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":1122,"t_s":112.2,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":1244,"t_s":124.4,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":1373,"t_s":137.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":1383,"t_s":138.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":1505,"t_s":150.496,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":1634,"t_s":163.4,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":1644,"t_s":164.4,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":1766,"t_s":176.6,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":1895,"t_s":189.496,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":1905,"t_s":190.496,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":2085,"t_s":208.496,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":2214,"t_s":221.4,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":2224,"t_s":222.4,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":2364,"t_s":236.4,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":true,"detail":"Same-ID native grasp/release and current declared support acknowledged","continuation":0},
+{"tick":2493,"t_s":249.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already staged","continuation":0},
+{"tick":2503,"t_s":250.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2513,"t_s":251.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2523,"t_s":252.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2533,"t_s":253.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2543,"t_s":254.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2553,"t_s":255.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2563,"t_s":256.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2573,"t_s":257.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2583,"t_s":258.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2593,"t_s":259.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2603,"t_s":260.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2613,"t_s":261.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2623,"t_s":262.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2633,"t_s":263.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2643,"t_s":264.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Whole exercise/recovery still owns the item","continuation":0},
+{"tick":2653,"t_s":265.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item is reserved or held","continuation":0},
+{"tick":2663,"t_s":266.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item is reserved or held","continuation":0},
+{"tick":2673,"t_s":267.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item is reserved or held","continuation":0},
+{"tick":2683,"t_s":268.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item is reserved or held","continuation":0},
+{"tick":2693,"t_s":269.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item is reserved or held","continuation":0},
+{"tick":2703,"t_s":270.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item is reserved or held","continuation":0},
+{"tick":2713,"t_s":271.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item is reserved or held","continuation":0},
+{"tick":2723,"t_s":272.296,"command":"SUPPLY_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item is reserved or held","continuation":0},
+{"tick":2733,"t_s":273.296,"command":"RETURN_ITEM kettlebell","invalid":0,"accepted":false,"detail":"Item already at its return support","continuation":0}
+]
+}

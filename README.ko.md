@@ -1,5 +1,7 @@
 # Household State Bench
 
+[**12월 21일 실험 결과**](benchmark/evaluation/pilot_20261221/README.md) · 다섯 과제, 세 VLM, 여덟 지표와 CPU 재집계 코드
+
 **현재 연구 목표:** 추가 학습 없는 사전학습 VLM의 협업 벤치마크를 만들고,
 실패 원인을 진단해 관측·기억·계획 방식으로 개선한다. SFT/RL은 현재 연구 범위에서 제외한다.
 [연구 범위](docs/research_scope.md) · [원본 Qwen27B 발표 요약](docs/class_presentation_summary.ko.md)

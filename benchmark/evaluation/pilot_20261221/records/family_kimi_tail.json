@@ -1,0 +1,425 @@
+{
+"task":"family",
+"variant":"kimi_tail",
+"events":[
+{"event":"native_transport_release","native_time_seconds":26.399999999999938,"actor_uid":0,"object_id":"backpack","kind":"SupplyBag","destination":"active_bag_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":35.89599999999984,"actor_uid":1,"object_id":"suitcase","kind":"SupplyBag","destination":"bag_waiting_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":52.49599999999948,"actor_uid":1,"object_id":"crayons","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":72.69599999999936,"actor_uid":1,"object_id":"handheld_game","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":96.2959999999997,"actor_uid":1,"object_id":"reading_book","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"FINISH_IN_PLACE_READY","native_time_seconds":105.89599999999983,"bag":"backpack"},
+{"event":"native_transport_release","native_time_seconds":111.89599999999992,"actor_uid":1,"object_id":"backpack","kind":"DeliverBag","destination":"entrance","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":119.69600000000003,"actor_uid":1,"object_id":"suitcase","kind":"SupplyBag","destination":"active_bag_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":151.69600000000216,"actor_uid":1,"object_id":"hand_towel","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":190.20000000000545,"actor_uid":1,"object_id":"hat","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":228.69600000000872,"actor_uid":1,"object_id":"sneaker","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"FINISH_IN_PLACE_READY","native_time_seconds":237.00000000000944,"bag":"suitcase"},
+{"event":"native_transport_release","native_time_seconds":244.29600000001005,"actor_uid":1,"object_id":"suitcase","kind":"DeliverBag","destination":"entrance","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":266.69600000001043,"actor_uid":1,"object_id":"toiletry_bag","kind":"SupplyBag","destination":"active_bag_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":286.0960000000093,"actor_uid":1,"object_id":"boxed_cleanser","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":312.4000000000078,"actor_uid":1,"object_id":"boxed_moisturizer","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":338.8960000000063,"actor_uid":1,"object_id":"conditioner_tube","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"FINISH_IN_PLACE_READY","native_time_seconds":347.20000000000584,"bag":"toiletry_bag"},
+{"event":"native_transport_release","native_time_seconds":353.6000000000055,"actor_uid":1,"object_id":"toiletry_bag","kind":"DeliverBag","destination":"entrance","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":377.00000000000415,"actor_uid":1,"object_id":"lunch_cooler","kind":"SupplyBag","destination":"active_bag_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":402.4000000000027,"actor_uid":1,"object_id":"chocolate_bar","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":434.6960000000009,"actor_uid":1,"object_id":"raisin_chocolate","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":466.99999999999903,"actor_uid":1,"object_id":"snack_cup","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"FINISH_IN_PLACE_READY","native_time_seconds":475.29599999999857,"bag":"lunch_cooler"},
+{"event":"native_transport_release","native_time_seconds":481.5999999999982,"actor_uid":1,"object_id":"lunch_cooler","kind":"DeliverBag","destination":"entrance","support_verified":true}
+],
+"workflow":{
+ "private_actual_sequence.json": {
+  "selected_private_policy": "private_priority_05",
+  "events": [
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 26.399999999999938,
+    "object_id": "backpack",
+    "actor": "robot",
+    "zone": "active_bag_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 35.89599999999984,
+    "object_id": "suitcase",
+    "actor": "human",
+    "zone": "bag_waiting_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 52.49599999999948,
+    "object_id": "crayons",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 55.09599999999943,
+    "kind": "PackItem",
+    "item_id": "crayons"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 72.69599999999936,
+    "object_id": "handheld_game",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 73.99999999999937,
+    "kind": "PackItem",
+    "item_id": "handheld_game"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 96.2959999999997,
+    "object_id": "reading_book",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 98.89599999999973,
+    "kind": "PackItem",
+    "item_id": "reading_book"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 103.8959999999998,
+    "kind": "FinishBag"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 111.89599999999992,
+    "object_id": "backpack",
+    "actor": "human",
+    "zone": "entrance"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 119.69600000000003,
+    "object_id": "suitcase",
+    "actor": "human",
+    "zone": "active_bag_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 151.69600000000216,
+    "object_id": "hand_towel",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 153.00000000000227,
+    "kind": "PackItem",
+    "item_id": "hand_towel"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 190.20000000000545,
+    "object_id": "hat",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 191.49600000000555,
+    "kind": "PackItem",
+    "item_id": "hat"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 228.69600000000872,
+    "object_id": "sneaker",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 230.00000000000884,
+    "kind": "PackItem",
+    "item_id": "sneaker"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 235.00000000000927,
+    "kind": "FinishBag"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 244.29600000001005,
+    "object_id": "suitcase",
+    "actor": "human",
+    "zone": "entrance"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 266.69600000001043,
+    "object_id": "toiletry_bag",
+    "actor": "human",
+    "zone": "active_bag_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 286.0960000000093,
+    "object_id": "boxed_cleanser",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 287.40000000000924,
+    "kind": "PackItem",
+    "item_id": "boxed_cleanser"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 312.4000000000078,
+    "object_id": "boxed_moisturizer",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 313.69600000000776,
+    "kind": "PackItem",
+    "item_id": "boxed_moisturizer"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 338.8960000000063,
+    "object_id": "conditioner_tube",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 340.20000000000624,
+    "kind": "PackItem",
+    "item_id": "conditioner_tube"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 345.20000000000596,
+    "kind": "FinishBag"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 353.6000000000055,
+    "object_id": "toiletry_bag",
+    "actor": "human",
+    "zone": "entrance"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 377.00000000000415,
+    "object_id": "lunch_cooler",
+    "actor": "human",
+    "zone": "active_bag_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 402.4000000000027,
+    "object_id": "chocolate_bar",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 403.69600000000264,
+    "kind": "PackItem",
+    "item_id": "chocolate_bar"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 434.6960000000009,
+    "object_id": "raisin_chocolate",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 436.0000000000008,
+    "kind": "PackItem",
+    "item_id": "raisin_chocolate"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 466.99999999999903,
+    "object_id": "snack_cup",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 468.29599999999897,
+    "kind": "PackItem",
+    "item_id": "snack_cup"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 473.2959999999987,
+    "kind": "FinishBag"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 481.5999999999982,
+    "object_id": "lunch_cooler",
+    "actor": "human",
+    "zone": "entrance"
+   }
+  ]
+ },
+ "evaluation_result.json": {
+  "success": true,
+  "stop_reason": "CURRENT_TERMINAL",
+  "native_elapsed_seconds": 482.49599999999816
+ }
+},
+"frames":[
+[0,0.0,"WAIT | current idle state"],
+[1,0.096,"active"],
+[360,35.99999999999984,"WAIT | current idle state"],
+[361,36.09599999999983,"active"],
+[526,52.59999999999948,"WAIT | current idle state"],
+[527,52.69599999999948,"active"],
+[601,60.09599999999932,"WAIT | current idle state"],
+[602,60.19999999999932,"active"],
+[728,72.79999999999936,"WAIT | current idle state"],
+[729,72.89599999999936,"active"],
+[790,78.99999999999945,"WAIT | current idle state"],
+[791,79.09599999999945,"active"],
+[964,96.3999999999997,"WAIT | current idle state"],
+[965,96.4959999999997,"active"],
+[1039,103.8959999999998,"WAIT | current idle state"],
+[1040,103.9999999999998,"active"],
+[1059,105.89599999999983,"WAIT | current idle state"],
+[1060,105.99999999999983,"active"],
+[1120,111.99999999999991,"WAIT | current idle state"],
+[1121,112.09599999999992,"active"],
+[1198,119.80000000000003,"WAIT | current idle state"],
+[1199,119.89600000000003,"active"],
+[1518,151.80000000000217,"WAIT | current idle state"],
+[1519,151.89600000000218,"active"],
+[1580,158.0000000000027,"WAIT | current idle state"],
+[1581,158.0960000000027,"active"],
+[1903,190.29600000000545,"WAIT | current idle state"],
+[1904,190.40000000000546,"active"],
+[1965,196.49600000000598,"WAIT | current idle state"],
+[1966,196.600000000006,"active"],
+[2288,228.80000000000874,"WAIT | current idle state"],
+[2289,228.89600000000874,"active"],
+[2350,235.00000000000927,"WAIT | current idle state"],
+[2351,235.09600000000927,"active"],
+[2370,237.00000000000944,"WAIT | current idle state"],
+[2371,237.09600000000944,"active"],
+[2444,244.40000000001007,"WAIT | current idle state"],
+[2445,244.49600000001007,"active"],
+[2668,266.8000000000104,"WAIT | current idle state"],
+[2669,266.8960000000104,"active"],
+[2862,286.2000000000093,"WAIT | current idle state"],
+[2863,286.2960000000093,"active"],
+[2924,292.40000000000896,"WAIT | current idle state"],
+[2925,292.49600000000896,"active"],
+[3125,312.4960000000078,"WAIT | current idle state"],
+[3126,312.6000000000078,"active"],
+[3187,318.6960000000075,"WAIT | current idle state"],
+[3188,318.80000000000746,"active"],
+[3390,339.0000000000063,"WAIT | current idle state"],
+[3391,339.0960000000063,"active"],
+[3452,345.20000000000596,"WAIT | current idle state"],
+[3453,345.29600000000596,"active"],
+[3472,347.20000000000584,"WAIT | current idle state"],
+[3473,347.29600000000585,"active"],
+[3537,353.6960000000055,"WAIT | current idle state"],
+[3538,353.80000000000547,"active"],
+[3771,377.09600000000415,"WAIT | current idle state"],
+[3772,377.20000000000414,"active"],
+[4025,402.4960000000027,"WAIT | current idle state"],
+[4026,402.6000000000027,"active"],
+[4087,408.69600000000236,"WAIT | current idle state"],
+[4088,408.80000000000234,"active"],
+[4348,434.80000000000086,"WAIT | current idle state"],
+[4349,434.89600000000087,"active"],
+[4410,441.0000000000005,"WAIT | current idle state"],
+[4411,441.0960000000005,"active"],
+[4671,467.09599999999904,"WAIT | current idle state"],
+[4672,467.199999999999,"active"],
+[4733,473.2959999999987,"WAIT | current idle state"],
+[4734,473.39999999999867,"active"],
+[4753,475.29599999999857,"WAIT | current idle state"],
+[4754,475.39999999999856,"active"],
+[4817,481.6959999999982,"WAIT | current idle state"],
+[4818,481.7999999999982,"WAIT | current idle state"],
+[4825,482.49599999999816,"WAIT | current idle state"]
+],
+"decisions":[
+{"tick":0,"t_s":0.0,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":true,"detail":"Current same-ID native release and destination support ACK","continuation":0},
+{"tick":265,"t_s":26.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":275,"t_s":27.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":285,"t_s":28.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":295,"t_s":29.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":305,"t_s":30.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":315,"t_s":31.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":325,"t_s":32.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":335,"t_s":33.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":345,"t_s":34.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":355,"t_s":35.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":365,"t_s":36.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":375,"t_s":37.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":385,"t_s":38.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":395,"t_s":39.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":405,"t_s":40.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":415,"t_s":41.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":425,"t_s":42.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":435,"t_s":43.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":445,"t_s":44.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":455,"t_s":45.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":465,"t_s":46.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":475,"t_s":47.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":485,"t_s":48.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":495,"t_s":49.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":505,"t_s":50.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":515,"t_s":51.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":525,"t_s":52.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":535,"t_s":53.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":545,"t_s":54.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":555,"t_s":55.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":565,"t_s":56.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":575,"t_s":57.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":585,"t_s":58.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":595,"t_s":59.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":605,"t_s":60.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":615,"t_s":61.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":625,"t_s":62.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":635,"t_s":63.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":645,"t_s":64.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":655,"t_s":65.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":665,"t_s":66.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":675,"t_s":67.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":685,"t_s":68.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":695,"t_s":69.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":705,"t_s":70.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":715,"t_s":71.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":725,"t_s":72.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":735,"t_s":73.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":745,"t_s":74.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":755,"t_s":75.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":765,"t_s":76.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":775,"t_s":77.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":785,"t_s":78.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":795,"t_s":79.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":805,"t_s":80.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":815,"t_s":81.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":825,"t_s":82.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":835,"t_s":83.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":845,"t_s":84.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":855,"t_s":85.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":865,"t_s":86.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":875,"t_s":87.496,"command":"DELIVER_READY_BAG backpack","invalid":0,"accepted":false,"detail":"Delivery requires a released ready table bag","continuation":0},
+{"tick":885,"t_s":88.496,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0}
+]
+}

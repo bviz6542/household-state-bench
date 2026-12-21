@@ -1,0 +1,421 @@
+{
+"task":"family",
+"variant":"qwen_tail",
+"events":[
+{"event":"native_transport_release","native_time_seconds":26.399999999999938,"actor_uid":0,"object_id":"backpack","kind":"SupplyBag","destination":"active_bag_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":35.89599999999984,"actor_uid":1,"object_id":"suitcase","kind":"SupplyBag","destination":"bag_waiting_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":41.199999999999726,"actor_uid":0,"object_id":"reading_book","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":52.69599999999948,"actor_uid":1,"object_id":"crayons","kind":"SupplyItem","destination":"input_slot_1","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":78.29599999999944,"actor_uid":1,"object_id":"handheld_game","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"FINISH_IN_PLACE_READY","native_time_seconds":86.59999999999955,"bag":"backpack"},
+{"event":"native_transport_release","native_time_seconds":93.59999999999965,"actor_uid":1,"object_id":"backpack","kind":"DeliverBag","destination":"entrance","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":127.80000000000014,"actor_uid":1,"object_id":"hand_towel","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":130.29600000000033,"actor_uid":1,"object_id":"suitcase","kind":"SupplyBag","destination":"active_bag_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":167.80000000000354,"actor_uid":1,"object_id":"hat","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":206.2960000000068,"actor_uid":1,"object_id":"sneaker","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"FINISH_IN_PLACE_READY","native_time_seconds":214.60000000000753,"bag":"suitcase"},
+{"event":"native_transport_release","native_time_seconds":221.89600000000814,"actor_uid":1,"object_id":"suitcase","kind":"DeliverBag","destination":"entrance","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":244.29600000001005,"actor_uid":1,"object_id":"toiletry_bag","kind":"SupplyBag","destination":"active_bag_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":263.6960000000106,"actor_uid":1,"object_id":"boxed_cleanser","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":290.0000000000091,"actor_uid":1,"object_id":"boxed_moisturizer","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":316.4960000000076,"actor_uid":1,"object_id":"conditioner_tube","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"FINISH_IN_PLACE_READY","native_time_seconds":324.8000000000071,"bag":"toiletry_bag"},
+{"event":"native_transport_release","native_time_seconds":331.20000000000675,"actor_uid":1,"object_id":"toiletry_bag","kind":"DeliverBag","destination":"entrance","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":354.6000000000054,"actor_uid":1,"object_id":"lunch_cooler","kind":"SupplyBag","destination":"active_bag_slot","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":380.000000000004,"actor_uid":1,"object_id":"chocolate_bar","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":412.29600000000215,"actor_uid":1,"object_id":"raisin_chocolate","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"native_transport_release","native_time_seconds":444.6000000000003,"actor_uid":1,"object_id":"snack_cup","kind":"SupplyItem","destination":"input_slot_0","support_verified":true},
+{"event":"FINISH_IN_PLACE_READY","native_time_seconds":452.89599999999984,"bag":"lunch_cooler"},
+{"event":"native_transport_release","native_time_seconds":459.1999999999995,"actor_uid":1,"object_id":"lunch_cooler","kind":"DeliverBag","destination":"entrance","support_verified":true}
+],
+"workflow":{
+ "private_actual_sequence.json": {
+  "selected_private_policy": "private_priority_05",
+  "events": [
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 26.399999999999938,
+    "object_id": "backpack",
+    "actor": "robot",
+    "zone": "active_bag_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 35.89599999999984,
+    "object_id": "suitcase",
+    "actor": "human",
+    "zone": "bag_waiting_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 41.199999999999726,
+    "object_id": "reading_book",
+    "actor": "robot",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 52.69599999999948,
+    "object_id": "crayons",
+    "actor": "human",
+    "zone": "input_slot_1"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 55.695999999999415,
+    "kind": "PackItem",
+    "item_id": "crayons"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 60.69599999999931,
+    "kind": "PackItem",
+    "item_id": "reading_book"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 78.29599999999944,
+    "object_id": "handheld_game",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 79.59999999999945,
+    "kind": "PackItem",
+    "item_id": "handheld_game"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 84.59999999999953,
+    "kind": "FinishBag"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 93.59999999999965,
+    "object_id": "backpack",
+    "actor": "human",
+    "zone": "entrance"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 127.80000000000014,
+    "object_id": "hand_towel",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 130.29600000000033,
+    "object_id": "suitcase",
+    "actor": "human",
+    "zone": "active_bag_slot"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 130.60000000000036,
+    "kind": "PackItem",
+    "item_id": "hand_towel"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 167.80000000000354,
+    "object_id": "hat",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 169.09600000000364,
+    "kind": "PackItem",
+    "item_id": "hat"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 206.2960000000068,
+    "object_id": "sneaker",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 207.60000000000693,
+    "kind": "PackItem",
+    "item_id": "sneaker"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 212.60000000000736,
+    "kind": "FinishBag"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 221.89600000000814,
+    "object_id": "suitcase",
+    "actor": "human",
+    "zone": "entrance"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 244.29600000001005,
+    "object_id": "toiletry_bag",
+    "actor": "human",
+    "zone": "active_bag_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 263.6960000000106,
+    "object_id": "boxed_cleanser",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 265.0000000000105,
+    "kind": "PackItem",
+    "item_id": "boxed_cleanser"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 290.0000000000091,
+    "object_id": "boxed_moisturizer",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 291.29600000000903,
+    "kind": "PackItem",
+    "item_id": "boxed_moisturizer"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 316.4960000000076,
+    "object_id": "conditioner_tube",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 317.8000000000075,
+    "kind": "PackItem",
+    "item_id": "conditioner_tube"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 322.80000000000723,
+    "kind": "FinishBag"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 331.20000000000675,
+    "object_id": "toiletry_bag",
+    "actor": "human",
+    "zone": "entrance"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 354.6000000000054,
+    "object_id": "lunch_cooler",
+    "actor": "human",
+    "zone": "active_bag_slot"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 380.000000000004,
+    "object_id": "chocolate_bar",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 381.2960000000039,
+    "kind": "PackItem",
+    "item_id": "chocolate_bar"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 412.29600000000215,
+    "object_id": "raisin_chocolate",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 413.60000000000207,
+    "kind": "PackItem",
+    "item_id": "raisin_chocolate"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 444.6000000000003,
+    "object_id": "snack_cup",
+    "actor": "human",
+    "zone": "input_slot_0"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 445.89600000000024,
+    "kind": "PackItem",
+    "item_id": "snack_cup"
+   },
+   {
+    "event": "human_work_started",
+    "native_time_seconds": 450.89599999999996,
+    "kind": "FinishBag"
+   },
+   {
+    "event": "transport_release_acknowledged",
+    "native_time_seconds": 459.1999999999995,
+    "object_id": "lunch_cooler",
+    "actor": "human",
+    "zone": "entrance"
+   }
+  ]
+ },
+ "evaluation_result.json": {
+  "success": true,
+  "stop_reason": "CURRENT_TERMINAL",
+  "native_elapsed_seconds": 459.2959999999995
+ }
+},
+"frames":[
+[0,0.0,"WAIT | current idle state"],
+[1,0.096,"active"],
+[360,35.99999999999984,"WAIT | current idle state"],
+[361,36.09599999999983,"active"],
+[528,52.79999999999948,"WAIT | current idle state"],
+[529,52.895999999999475,"active"],
+[607,60.69599999999931,"WAIT | current idle state"],
+[608,60.79999999999931,"active"],
+[657,65.69599999999926,"WAIT | current idle state"],
+[658,65.79999999999926,"active"],
+[784,78.39999999999944,"WAIT | current idle state"],
+[785,78.49599999999944,"active"],
+[846,84.59999999999953,"WAIT | current idle state"],
+[847,84.69599999999953,"active"],
+[866,86.59999999999955,"WAIT | current idle state"],
+[867,86.69599999999956,"active"],
+[937,93.69599999999966,"WAIT | current idle state"],
+[938,93.79999999999966,"active"],
+[1279,127.89600000000014,"WAIT | current idle state"],
+[1280,128.00000000000014,"active"],
+[1304,130.40000000000035,"WAIT | current idle state"],
+[1305,130.49600000000035,"active"],
+[1356,135.6000000000008,"WAIT | current idle state"],
+[1357,135.6960000000008,"active"],
+[1679,167.89600000000354,"WAIT | current idle state"],
+[1680,168.00000000000355,"active"],
+[1741,174.09600000000407,"WAIT | current idle state"],
+[1742,174.20000000000408,"active"],
+[2064,206.40000000000683,"WAIT | current idle state"],
+[2065,206.49600000000683,"active"],
+[2126,212.60000000000736,"WAIT | current idle state"],
+[2127,212.69600000000736,"active"],
+[2146,214.60000000000753,"WAIT | current idle state"],
+[2147,214.69600000000753,"active"],
+[2220,222.00000000000816,"WAIT | current idle state"],
+[2221,222.09600000000816,"active"],
+[2444,244.40000000001007,"WAIT | current idle state"],
+[2445,244.49600000001007,"active"],
+[2638,263.8000000000106,"WAIT | current idle state"],
+[2639,263.8960000000106,"active"],
+[2700,270.00000000001023,"WAIT | current idle state"],
+[2701,270.09600000001024,"active"],
+[2901,290.0960000000091,"WAIT | current idle state"],
+[2902,290.2000000000091,"active"],
+[2963,296.29600000000875,"WAIT | current idle state"],
+[2964,296.40000000000873,"active"],
+[3166,316.6000000000076,"WAIT | current idle state"],
+[3167,316.6960000000076,"active"],
+[3228,322.80000000000723,"WAIT | current idle state"],
+[3229,322.89600000000723,"active"],
+[3248,324.8000000000071,"WAIT | current idle state"],
+[3249,324.8960000000071,"active"],
+[3313,331.29600000000676,"WAIT | current idle state"],
+[3314,331.40000000000674,"active"],
+[3547,354.6960000000054,"WAIT | current idle state"],
+[3548,354.8000000000054,"active"],
+[3801,380.096000000004,"WAIT | current idle state"],
+[3802,380.20000000000397,"active"],
+[3863,386.29600000000363,"WAIT | current idle state"],
+[3864,386.4000000000036,"active"],
+[4124,412.40000000000214,"WAIT | current idle state"],
+[4125,412.49600000000214,"active"],
+[4186,418.6000000000018,"WAIT | current idle state"],
+[4187,418.6960000000018,"active"],
+[4447,444.6960000000003,"WAIT | current idle state"],
+[4448,444.8000000000003,"active"],
+[4509,450.89599999999996,"WAIT | current idle state"],
+[4510,450.99999999999994,"active"],
+[4529,452.89599999999984,"WAIT | current idle state"],
+[4530,452.99999999999983,"active"],
+[4593,459.2959999999995,"WAIT | current idle state"]
+],
+"decisions":[
+{"tick":0,"t_s":0.0,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":true,"detail":"Current same-ID native release and destination support ACK","continuation":0},
+{"tick":265,"t_s":26.496,"command":"SUPPLY_ITEM reading_book","invalid":0,"accepted":true,"detail":"Current same-ID native release and destination support ACK","continuation":0},
+{"tick":413,"t_s":41.296,"command":"SUPPLY_ITEM crayons","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":423,"t_s":42.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":433,"t_s":43.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":443,"t_s":44.296,"command":"SUPPLY_ITEM crayons","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":453,"t_s":45.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":463,"t_s":46.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":473,"t_s":47.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":483,"t_s":48.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":493,"t_s":49.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":503,"t_s":50.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":513,"t_s":51.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":523,"t_s":52.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":533,"t_s":53.296,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":543,"t_s":54.296,"command":"SUPPLY_BAG suitcase","invalid":0,"accepted":false,"detail":"Work slot must clear before physical promotion","continuation":0},
+{"tick":553,"t_s":55.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":563,"t_s":56.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":573,"t_s":57.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":583,"t_s":58.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":593,"t_s":59.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":603,"t_s":60.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":613,"t_s":61.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":623,"t_s":62.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":633,"t_s":63.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":643,"t_s":64.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":653,"t_s":65.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":663,"t_s":66.296,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":673,"t_s":67.296,"command":"SUPPLY_BAG suitcase","invalid":0,"accepted":false,"detail":"Work slot must clear before physical promotion","continuation":0},
+{"tick":683,"t_s":68.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":693,"t_s":69.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":703,"t_s":70.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":713,"t_s":71.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":723,"t_s":72.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":733,"t_s":73.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":743,"t_s":74.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":753,"t_s":75.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":763,"t_s":76.296,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"SupplyBag requires source or released waiting bag","continuation":0},
+{"tick":773,"t_s":77.296,"command":"SUPPLY_BAG suitcase","invalid":0,"accepted":false,"detail":"Work slot must clear before physical promotion","continuation":0},
+{"tick":783,"t_s":78.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":793,"t_s":79.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":803,"t_s":80.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":813,"t_s":81.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":823,"t_s":82.296,"command":"SUPPLY_BAG suitcase","invalid":0,"accepted":false,"detail":"Work slot must clear before physical promotion","continuation":0},
+{"tick":833,"t_s":83.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":843,"t_s":84.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":853,"t_s":85.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":863,"t_s":86.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":873,"t_s":87.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":883,"t_s":88.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":893,"t_s":89.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":903,"t_s":90.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":913,"t_s":91.296,"command":"SUPPLY_BAG backpack","invalid":0,"accepted":false,"detail":"Object held or leased","continuation":0},
+{"tick":923,"t_s":92.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":933,"t_s":93.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":943,"t_s":94.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":953,"t_s":95.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":963,"t_s":96.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":973,"t_s":97.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":983,"t_s":98.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":993,"t_s":99.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":1003,"t_s":100.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":1013,"t_s":101.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0},
+{"tick":1023,"t_s":102.296,"command":"WAIT","invalid":0,"accepted":true,"detail":"Actual literal ten-interval wait","continuation":0}
+]
+}

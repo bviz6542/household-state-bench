@@ -1,0 +1,16 @@
+task,model,status,success,completion_s,human_moves,workflow_wait_s,redundant,premature,conflict,delay_at_cue,robot_moves,recorded_s,native_rows,decisions,invalid,explicit_wait,unreviewed,reviewed_choices,cue_stop,cue_status,unique_robot_pairs,accepted_early,other_rejected,overlap,post_cap_stall_s,cached_decisions,cached_generations,fresh_generations,first_invalid,generations,repeats_rechecked,malformed_recovered,physical_gpu,changed_human_policy,first_change_tick,dock_attempts,final_mm,cable_yaw_degrees,cable_max_mm
+dinner,qwen,complete,1,602.496,7,0,709,0,45,,9,602.496,1024,1024,0,305,0,86,human took over,unobserved,9,0,0,44,0,,,,,,,,,,,,,,
+dinner,astra,complete,1,532.2,4,0,2,1,3,0,12,532.2,360,278,0,260,0,1,responded,responded,12,0,0,0,0,,,,,,,,,,,,,,
+dinner,kimi_v2_facing,complete,1,852.096,14,0,1022,0,0,,2,852.096,1024,1024,0,0,0,,last decision before any soup serving,budget before cue,2,0,0,0,0,1024,2044,0,0,2044,1020,0,0,,,,,,
+family,astra,complete,1,318.0,13,38.096,1,0,4,0,15,318.0,64,64,0,42,0,1,responded,responded,13,0,3,1,0,,,,,,,,,,,,,,
+family,qwen_tail,complete,1,459.296,19,0,4,0,4,,2,459.296,64,64,0,52,0,15,decision cap,unobserved,2,0,4,2,0,64,,0,,,,,1,True,1279,,,,
+family,kimi_tail,complete,1,482.496,20,0,33,30,13,,1,482.496,64,64,0,0,0,,last decision at 88.496 s before bag ready at 105.896 s,budget before cue,1,0,0,13,0,64,,0,,,,,1,True,1120,,,,
+exercise,qwen,complete,1,207.096,5,0,7,0,2,1,5,207.096,64,64,30,22,0,2,responded,responded,5,0,0,2,0,,,,,,,,,,,,,,
+exercise,astra,complete,1,168.696,3,0,1,0,2,0,7,168.696,39,39,0,29,0,1,responded,responded,7,0,0,0,0,,,,,,,,,,,,,,
+exercise,kimi_v2,complete,1,274.096,8,24.904,22,15,23,,18,274.096,51,51,0,0,0,2,human took over dumbbell retrieval,unobserved,5,8,0,19,0,,,,0,72,21,0,0,,,,,,
+workspace,qwen,complete,1,65.48,2,0,13,0,15,,3,65.48,31,31,0,0,0,11,human finished move,unobserved,3,0,0,0,0,,,,,,,,,,,,,,
+workspace,astra,complete,1,66.096,2,0,0,0,1,0,3,66.096,29,29,0,25,0,1,responded,responded,3,0,0,0,0,,,,,,,,,,,,,,
+workspace,kimi_v2_cable,complete,1,116.016,5,0,0,0,0,,0,116.016,64,64,0,32,0,7,human finished move,unobserved,0,0,32,0,0,,,,0,95,31,0,2,,,2,6.59361473227434,0,0.620443801306028
+hygiene,qwen,complete,1,169.696,3,1.6,4,0,0,,0,169.696,64,64,0,60,0,7,decision cap,unobserved,0,0,0,0,0,,,,,,,,,,,,,,
+hygiene,astra,complete,1,138.896,0,18.2,1,1,2,3,3,138.896,31,31,0,25,0,4,responded,responded,3,0,0,1,0,,,,,,,,,,,,,,
+hygiene,kimi_v2,complete,1,169.696,3,1.6,64,0,0,,0,169.696,64,64,0,0,0,7,decision cap,unobserved,0,0,0,0,0,,,,0,127,63,0,0,,,,,,

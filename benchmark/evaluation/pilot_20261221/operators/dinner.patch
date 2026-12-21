@@ -1,0 +1,125 @@
+--- a/src/household_state_bench/dinner_human_transport_motion_v9.py
++++ b/src/household_state_bench/dinner_human_transport_motion_v9.py
+@@ -160,6 +160,33 @@
+ 
+ 
+ def _fit_existing_reach(env,human,target,*,human_uid,hand,base):
++    # Retry only failed low standing reaches. SDK body sampling point is a seed,
++    # never a grasp target. No change to the EE goal, base, navmesh or tolerances.
++    import math
++    target=_v3(target)
++    yaw=math.atan2(target[2]-base[3][2],target[0]-base[3][0])
++    candidates=[(0.,0.,0.)]
++    if target[1]<.45:
++        candidates += [(.07,-.06,0.),(.12,-.05,0.),(.16,0.,0.),(.08,0.,.08),(.08,0.,-.08),
++                       (0.,-.12,0.),(.12,.06,0.),(-.06,-.06,0.),(0.,0.,.16),(0.,0.,-.16)]
++    last=None
++    for index,(along,vertical,side) in enumerate(candidates):
++        torso_center=(target[0]+along*math.cos(yaw)-side*math.sin(yaw),
++                      target[1]+vertical,target[2]+along*math.sin(yaw)+side*math.cos(yaw))
++        assert _norm(_sub(torso_center,target))<=.20
++        try:
++            result,info=_fit_from_seed(env,human,target,human_uid=human_uid,hand=hand,base=base,torso_center=torso_center)
++            info.update(body_seed_variant=index,body_sample_center=torso_center)
++            if index:
++                print('LOW_REACH_IK',index,info['canonical_endpoint_error_m'],target,flush=True)
++            return result,info
++        except RuntimeError as exc:
++            if 'Native standing reach fit failed:' not in str(exc):raise
++            last=exc
++    raise last
++
++
++def _fit_from_seed(env,human,target,*,human_uid,hand,base,torso_center):
+     """Bounded existing reach-mocap seed compensation, then unchanged FK gate.
+ 
+     As in archived _merge_pose, compensate only the SDK's sampling request.
+@@ -177,7 +204,7 @@
+         # motions. A full single-left reach has a lateral body lean that can
+         # make the requested endpoint physically unreachable even after FK.
+         # Caller already faces the target; this path must not rotate its root.
+-        seed=_prepare(env,target,human_uid,face_target=False)
++        seed=_prepare(env,torso_center,human_uid,face_target=False)
+         balanced_raw=_state(human)
+         balanced_receipt=dict(source=seed.details['seed_source'],body_blend_weight=.5,
+             face_target=False,active_hand=hand,fixed_offset_columns=[list(column)for column in balanced_raw.offset],
+--- a/src/household_state_bench/native_dinner_reference.py
++++ b/src/household_state_bench/native_dinner_reference.py
+@@ -1367,8 +1367,8 @@
+         write('dining_placement_audit_v9.json',dining_position_audits)
+         return receipt
+ 
+-    def destination_route(uid,event):
+-        if(natural_motion and event['destination']=='dining_table'and event['object_id']in soup_bowls
++    def destination_route(uid,event,*,find_table_space=False):
++        if(natural_motion and event['destination']=='dining_table'and (event['object_id']in soup_bowls or find_table_space)
+                 and event['transport_id']not in dining_positions):
+             from .dinner_table_placement_v9 import table_candidates
+             corners,payload,occupied=dining_geometry(event,planning=True)
+@@ -1423,7 +1423,16 @@
+         # The actual grasp may be off centre. Preserve that measured local
+         # point rather than navigating to the station centre and overreaching.
+         keep=agent.ee_transform(0).inverted()@obj.transformation
+-        return route(uid,position,place_keep=keep,place_object=obj)
++        try:
++            return route(uid,position,place_keep=keep,place_object=obj)
++        except RuntimeError as exc:
++            if not (natural_human_transport(uid) and event['destination']=='dining_table'
++                    and event['object_id'] in settings and not find_table_space
++                    and event['transport_id'] not in dining_positions
++                    and str(exc).startswith('No bounded actual navmesh approach passed native human place planning')):
++                raise
++            print('TABLE_FREE_SLOT_SEARCH',event['object_id'],flush=True)
++            return destination_route(uid,event,find_table_space=True)
+ 
+     def update_transport_hold(uid,job):
+         agent=sim.agents_mgr[uid].articulated_agent;obj=objects[job['event']['object_id']]
+@@ -1445,7 +1454,14 @@
+         agent=sim.agents_mgr[uid].articulated_agent
+         before=np.asarray(agent.base_pos,dtype=float).copy();delta=np.asarray(target,dtype=float)-before
+         desired=math.atan2(-float(delta[2]),float(delta[0]))
+-        commanded_yaw=bounded_heading(float(agent.base_rot),desired,dt,max_yaw_rate=math.pi/2)
++        # The composite yaw getter can have a small repeatable stopped error.
++        # Correct the next command only, keeping the desired target fixed.
++        # Do not compensate large errors, other phases, or transient turns.
++        requested_yaw=desired
++        if job.get('phase')=='human_face_place' and angular_tolerance<=.00101:
++            bias=job.get('settled_yaw_bias',0.)
++            requested_yaw=wrapped_angle(desired+bias)
++        commanded_yaw=bounded_heading(float(agent.base_rot),requested_yaw,dt,max_yaw_rate=math.pi/2)
+         agent.base_rot=commanded_yaw
+         after_yaw=np.asarray(agent.base_pos,dtype=float).copy()
+         # SDK yaw changes the composite body transform. Reapply the same
+@@ -1465,12 +1481,21 @@
+             actual_error_radians=wrapped_angle(desired-float(agent.base_rot)),tolerance_radians=angular_tolerance)
+         # Gait offset affects the SDK's composite yaw getter. Decide whether
+         # the command arrived first, then verify its stopped-pose heading.
+-        if abs(wrapped_angle(desired-commanded_yaw))>angular_tolerance:return False
++        if abs(wrapped_angle(requested_yaw-commanded_yaw))>angular_tolerance:return False
+         if grounded:locomotion.stop(uid,carrying=job['held'])
+         if job['held']:update_transport_hold(uid,job)
+         job['last_face_control'].update(actual_yaw=float(agent.base_rot),
+             actual_error_radians=wrapped_angle(desired-float(agent.base_rot)))
+-        return abs(wrapped_angle(desired-float(agent.base_rot)))<=angular_tolerance
++        err=wrapped_angle(desired-float(agent.base_rot))
++        if job.get('phase')=='human_face_place' and angular_tolerance<=.00101:
++            bias=job.get('settled_yaw_bias',0.)
++            if bias or abs(err)>angular_tolerance:
++                log('stopped_yaw_correction',native_time_seconds=float(sim.get_world_time()),
++                    target_yaw=desired,requested_yaw=requested_yaw,measured_yaw=float(agent.base_rot),
++                    error_rad=err,threshold_rad=angular_tolerance,prior_bias_rad=bias)
++            if angular_tolerance<abs(err)<.008:
++                job['settled_yaw_bias']=max(-.008,min(.008,bias+err))
++        return abs(err)<=angular_tolerance
+ 
+     def carry_after_native_pickup(uid,job):
+         if 'container' in job:
+@@ -1643,7 +1668,7 @@
+                 if current_grasp.is_grasped:raise RuntimeError('Natural human release did not empty the actual hand')
+                 if destination!='pot'and not native_support(name,destination):
+                     raise RuntimeError('Natural human release lacks actual native destination support')
+-                if natural_motion and destination=='dining_table'and name in soup_bowls:
++                if natural_motion and destination=='dining_table'and (name in soup_bowls or job['event']['transport_id'] in dining_positions):
+                     verify_table_release(name,job['event'])
+                 motion.acknowledge_release();job['held']=False;last_placed[name]=p.copy()
+                 if soups and name in soup_bowls:bowl_visual.update(name)
